@@ -163,6 +163,8 @@
   .note.dropped { opacity: .55; box-shadow: none; }
   .note.dropped h4 { text-decoration: line-through; text-decoration-thickness: 2px; }
   .topic + .topic { margin-top: 56px; border-top: 2px dashed var(--line); }
+  .note p + p { margin-top: 6px; }
+  .note b { font-weight: 700; }
 
   /* Phép thử */
   .tests { counter-reset: t; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin: 16px 0 0; padding: 0; list-style: none; }
@@ -203,6 +205,7 @@
       <li><a href="#binh-chung">02 · Con vật nào làm binh chủng nào?</a></li>
       <li><a href="#the-gioi">03 · Thế giới của bầy thú</a></li>
       <li><a href="#len-duong">04 · Vì sao bầy thú lên đường?</a></li>
+      <li><a href="#hai-muoi-vung">05 · 20 vùng của chuyến đi</a></li>
     </ul>
   </header>
 
@@ -1268,6 +1271,276 @@
         <li>Sau đó: mỗi vùng mới là một bản cập nhật</li>
       </ol>
       <p class="rule">Làm hết sáu vùng ngay từ đầu sẽ kéo lịch dài gấp nhiều lần. Vùng thành phố phải vui trước đã.</p>
+    </section>
+  </section>
+
+  <!-- ===================== CHỦ ĐỀ 05 ===================== -->
+  <section class="topic" id="hai-muoi-vung">
+    <div class="topic-head">
+      <span class="topic-num">CHỦ ĐỀ 05</span>
+      <h2>20 vùng của chuyến đi</h2>
+    </div>
+    <span class="stamp">Đang brainstorm · 12/11/2026 · chưa chốt vùng nào</span>
+
+    <div class="answer">
+      <p class="label">Yêu cầu của chủ dự án (I-117, I-118)</p>
+      <p style="margin-top:0">Ít nhất 20 vùng, mỗi vùng 7 đến 15 màn, số màn tăng dần.</p>
+      <ul class="chain" style="margin-top: 12px">
+        <li><span style="background:var(--c-art)">Vùng 1–2: 7 màn</span></li>
+        <li><span style="background:var(--c-ux)">Vùng 3–6: 10 màn</span></li>
+        <li><span style="background:var(--c-gameplay)">Vùng 7–11: 12 màn</span></li>
+        <li><span style="background:var(--c-armor)">Vùng 12–16: 14 màn</span></li>
+        <li><span style="background:var(--c-story)">Vùng 17–20: 15 màn</span></li>
+      </ul>
+      <p>Tổng cộng 244 màn (I-119). Mỗi vùng dạy đúng một luật mới và cho một đến hai loài mới gia nhập bầy (I-121).</p>
+    </div>
+
+    <section class="branch-sec" id="vung-7" style="--c: var(--c-art)">
+      <div class="branch-head">
+        <h3>Vùng 1–2</h3>
+        <span class="q">Trong thành phố · học luật cơ bản</span>
+        <span class="pill">7 màn mỗi vùng</span>
+      </div>
+      <ul class="notes">
+        <li class="note">
+          <span class="k">Vùng 1 · 7 màn</span>
+          <h4>Khu phố cũ</h4>
+          <p>Hẻm, mái nhà, thùng rác.</p>
+          <p><b>Loài:</b> chó, mèo, chim sẻ, thạch sùng.</p>
+          <p><b>Luật mới:</b> đi, đánh, chiếm thùng rác.</p>
+        </li>
+        <li class="note">
+          <span class="k">Vùng 2 · 7 màn</span>
+          <h4>Công viên và hồ</h4>
+          <p>Bãi cỏ, cây to, hồ nước.</p>
+          <p><b>Loài:</b> sóc, vịt.</p>
+          <p><b>Luật mới:</b> cỏ cao che chắn, nước cản đường.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="branch-sec" id="vung-10" style="--c: var(--c-ux)">
+      <div class="branch-head">
+        <h3>Vùng 3–6</h3>
+        <span class="q">Rời thành phố · ra vùng quê</span>
+        <span class="pill">10 màn mỗi vùng</span>
+      </div>
+      <ul class="notes">
+        <li class="note">
+          <span class="k">Vùng 3 · 10 màn</span>
+          <h4>Chợ và bến xe</h4>
+          <p>Sạp hàng, đường lớn.</p>
+          <p><b>Loài:</b> gà, bồ câu.</p>
+          <p><b>Luật mới:</b> đường có xe chạy.</p>
+        </li>
+        <li class="note">
+          <span class="k">Vùng 4 · 10 màn</span>
+          <h4>Vườn nhà ngoại ô</h4>
+          <p>Hàng rào, luống rau, chuồng trại.</p>
+          <p><b>Loài:</b> kiến, ong mật.</p>
+          <p><b>Luật mới:</b> hàng rào và hồi máu.</p>
+        </li>
+        <li class="note">
+          <span class="k">Vùng 5 · 10 màn</span>
+          <h4>Đồng lúa</h4>
+          <p>Ruộng nước, bờ ruộng, đống rơm.</p>
+          <p><b>Loài:</b> trâu, ếch.</p>
+          <p><b>Luật mới:</b> ruộng ngập làm chậm quân.</p>
+        </li>
+        <li class="note">
+          <span class="k">Vùng 6 · 10 màn</span>
+          <h4>Bờ sông</h4>
+          <p>Sông lớn chia đôi bản đồ, cầu, bến đò.</p>
+          <p><b>Loài:</b> rái cá, cò.</p>
+          <p><b>Luật mới:</b> thuỷ quân, cây cầu là điểm nghẽn.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="branch-sec" id="vung-12" style="--c: var(--c-gameplay)">
+      <div class="branch-head">
+        <h3>Vùng 7–11</h3>
+        <span class="q">Vào rừng · luật về tầm nhìn và độ cao</span>
+        <span class="pill">12 màn mỗi vùng</span>
+      </div>
+      <ul class="notes">
+        <li class="note">
+          <span class="k">Vùng 7 · 12 màn</span>
+          <h4>Miệt vườn cây trái</h4>
+          <p>Kênh rạch, cầu khỉ, vườn cây.</p>
+          <p><b>Loài:</b> dơi, nhện.</p>
+          <p><b>Luật mới:</b> ngày và đêm.</p>
+        </li>
+        <li class="note">
+          <span class="k">Vùng 8 · 12 màn</span>
+          <h4>Đồi chè</h4>
+          <p>Đồi bậc thang, cao thấp rõ.</p>
+          <p><b>Loài:</b> nhím, chồn hôi.</p>
+          <p><b>Luật mới:</b> đứng trên cao bắn xa hơn.</p>
+        </li>
+        <li class="note">
+          <span class="k">Vùng 9 · 12 màn</span>
+          <h4>Rừng tre</h4>
+          <p>Tre dày, lối mòn hẹp.</p>
+          <p><b>Loài:</b> tắc kè hoa, tê tê.</p>
+          <p><b>Luật mới:</b> tàng hình và tầm nhìn.</p>
+        </li>
+        <li class="note">
+          <span class="k">Vùng 10 · 12 màn</span>
+          <h4>Rừng già</h4>
+          <p>Cây cổ thụ, tán lá nhiều tầng.</p>
+          <p><b>Loài:</b> khỉ, cú.</p>
+          <p><b>Luật mới:</b> leo cây, đánh từ trên tán.</p>
+        </li>
+        <li class="note">
+          <span class="k">Vùng 11 · 12 màn</span>
+          <h4>Hang đá</h4>
+          <p>Hang tối, ngách hẹp.</p>
+          <p><b>Loài:</b> đom đóm, chuột chũi.</p>
+          <p><b>Luật mới:</b> bóng tối cần soi sáng, đào hầm.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="branch-sec" id="vung-14" style="--c: var(--c-armor)">
+      <div class="branch-head">
+        <h3>Vùng 12–16</h3>
+        <span class="q">Ra biển, lên thảo nguyên · bản đồ tự thay đổi</span>
+        <span class="pill">14 màn mỗi vùng</span>
+      </div>
+      <ul class="notes">
+        <li class="note">
+          <span class="k">Vùng 12 · 14 màn</span>
+          <h4>Rừng ngập mặn</h4>
+          <p>Bùn, rễ cây, lạch nước.</p>
+          <p><b>Loài:</b> cá sấu, cua.</p>
+          <p><b>Luật mới:</b> thuỷ triều lên xuống.</p>
+        </li>
+        <li class="note">
+          <span class="k">Vùng 13 · 14 màn</span>
+          <h4>Bờ biển</h4>
+          <p>Bãi cát, ghềnh đá, làng chài.</p>
+          <p><b>Loài:</b> hải âu, rùa.</p>
+          <p><b>Luật mới:</b> sóng đẩy lùi quân ven bờ.</p>
+        </li>
+        <li class="note">
+          <span class="k">Vùng 14 · 14 màn</span>
+          <h4>Quần đảo</h4>
+          <p>Nhiều đảo nhỏ cách nhau bởi biển.</p>
+          <p><b>Loài:</b> bồ nông, cá heo.</p>
+          <p><b>Luật mới:</b> chở quân qua biển.</p>
+        </li>
+        <li class="note">
+          <span class="k">Vùng 15 · 14 màn</span>
+          <h4>Thảo nguyên</h4>
+          <p>Đồng cỏ trống trải, không chỗ nấp.</p>
+          <p><b>Loài:</b> ngựa, voi.</p>
+          <p><b>Luật mới:</b> chạy đà càng dài đánh càng mạnh.</p>
+        </li>
+        <li class="note">
+          <span class="k">Vùng 16 · 14 màn</span>
+          <h4>Đồi cát</h4>
+          <p>Cát nóng, ốc đảo hiếm.</p>
+          <p><b>Loài:</b> lạc đà, bọ hung.</p>
+          <p><b>Luật mới:</b> xa ốc đảo thì quân yếu dần.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="branch-sec" id="vung-15" style="--c: var(--c-story)">
+      <div class="branch-head">
+        <h3>Vùng 17–20</h3>
+        <span class="q">Vượt núi · quay về thành phố</span>
+        <span class="pill">15 màn mỗi vùng</span>
+      </div>
+      <ul class="notes">
+        <li class="note">
+          <span class="k">Vùng 17 · 15 màn</span>
+          <h4>Đèo núi</h4>
+          <p>Lối hẹp, vực sâu.</p>
+          <p><b>Loài:</b> dê núi, diều hâu.</p>
+          <p><b>Luật mới:</b> lối hẹp và đá lở.</p>
+        </li>
+        <li class="note">
+          <span class="k">Vùng 18 · 15 màn</span>
+          <h4>Núi tuyết</h4>
+          <p>Tuyết dày, mặt băng.</p>
+          <p><b>Loài:</b> sói.</p>
+          <p><b>Luật mới:</b> băng trơn, sức mạnh bầy đàn.</p>
+        </li>
+        <li class="note">
+          <span class="k">Vùng 19 · 15 màn</span>
+          <h4>Bãi rác lớn</h4>
+          <p>Núi rác, ống cống, băng chuyền.</p>
+          <p><b>Loài:</b> quạ đổi phe.</p>
+          <p><b>Luật mới:</b> cống ngầm đi tắt, băng chuyền đẩy quân.</p>
+          <div class="tags"><span class="tag">I-124</span></div>
+        </li>
+        <li class="note">
+          <span class="k">Vùng 20 · 15 màn</span>
+          <h4>Trung tâm thành phố</h4>
+          <p>Nhà cao tầng, quảng trường.</p>
+          <p><b>Loài:</b> không có loài mới.</p>
+          <p><b>Luật mới:</b> tổng hợp mọi luật đã học, trận cuối.</p>
+        </li>
+        <li class="note open">
+          <h4>Hai vùng cuối phụ thuộc cốt truyện</h4>
+          <p>Vùng 19 và 20 viết theo "Giành lại thành phố". Chọn cốt truyện khác thì phải đổi.</p>
+          <div class="tags"><span class="tag">I-104</span></div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="branch-sec" id="trong-mot-vung" style="--c: var(--c-progress)">
+      <div class="branch-head">
+        <h3>Bên trong một vùng</h3>
+        <span class="q">7 đến 15 màn thì khác nhau ở đâu?</span>
+        <span class="pill">Claude đề xuất</span>
+      </div>
+      <ul class="notes">
+        <li class="note">
+          <span class="k">Cấu trúc</span>
+          <h4>Mở, biến tấu, trùm</h4>
+          <p>Màn đầu giới thiệu loài và luật mới. Các màn giữa biến tấu, khó dần. Màn cuối đánh trùm giữ vùng.</p>
+          <div class="tags"><span class="tag">I-123</span><span class="tag">I-116</span></div>
+        </li>
+        <li class="note">
+          <span class="k">Đa dạng</span>
+          <h4>Sáu loại màn</h4>
+          <p>Thường, giới hạn lượt, phòng thủ, hộ tống, thu thức ăn, trùm.</p>
+          <div class="tags"><span class="tag">I-122</span></div>
+        </li>
+        <li class="note">
+          <span class="k">Chơi lại</span>
+          <h4>Một đến ba sao mỗi màn</h4>
+          <p>Thắng, thắng nhanh, không mất quân.</p>
+          <div class="tags"><span class="tag">I-126</span></div>
+        </li>
+        <li class="note">
+          <span class="k">Giao diện</span>
+          <h4>Bản đồ thế giới</h4>
+          <p>Chọn vùng và thấy mình đã đi được bao xa.</p>
+          <div class="tags"><span class="tag">I-125</span></div>
+        </li>
+        <li class="note open">
+          <h4>Trùm của từng vùng là con gì?</h4>
+          <p>Chưa nghĩ.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="branch-sec" id="pham-vi-2" style="--c: var(--ink)">
+      <div class="branch-head">
+        <h3 style="color: var(--bg)">Làm sao dựng nổi 244 màn?</h3>
+        <span class="q">Nhận xét của Claude về phạm vi</span>
+        <span class="pill">I-127</span>
+      </div>
+      <ol class="tests">
+        <li>MVP vẫn là vùng 1: đúng 7 màn</li>
+        <li>Làm công cụ dựng màn trước khi dựng vùng 2</li>
+        <li>Mỗi vùng sau là một bản cập nhật</li>
+      </ol>
+      <p class="rule">244 màn không thể viết tay từng cái trong code. Cần một trình tạo bản đồ dùng nội bộ để dựng và thử màn nhanh; sau này có thể mở cho người chơi (I-030).</p>
     </section>
   </section>
 

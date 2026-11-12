@@ -177,10 +177,22 @@ Bảng brainstorm: [brainstorm.html](brainstorm.html), chủ đề 04.
 | I-107 | 2026-11-12 | Cốt truyện "Giải cứu": con đầu đàn hoặc đàn con bị bắt mang đi, cả bầy đuổi theo qua các vùng | Claude | mới | Dễ gây xúc động, nhưng khó trả lời "đánh nhau với ai" |
 | I-108 | 2026-11-12 | Cốt truyện "Rừng mất": thú hoang tràn vào thành phố vì mất rừng; bầy thành phố đi ngược về rừng tìm nguyên nhân | Claude | mới | Thú nhà đấu thú hoang (I-069); phức tạp hơn mức "cốt truyện đơn giản" |
 | I-109 | 2026-11-12 | Thắng xong một vùng thì loài bản địa ở đó gia nhập bầy: mỗi vùng mở khoá quân mới | Claude | mới | Biến "nhiều ý tưởng binh chủng" thành tiến trình dài hạn |
-| I-110 | 2026-11-12 | Chuỗi vùng: thành phố, ngoại ô, đồng ruộng, rừng, đầm lầy, núi, rồi quay lại thành phố | Claude | mới | Mỗi vùng một loại địa hình và một nhóm quân mới |
+| I-110 | 2026-11-12 | Chuỗi vùng: thành phố, ngoại ô, đồng ruộng, rừng, đầm lầy, núi, rồi quay lại thành phố | Claude | gác lại | Chuỗi 7 vùng; được mở rộng thành 20 vùng ở I-120 theo yêu cầu của chủ dự án (I-117) |
 | I-111 | 2026-11-12 | Hai phe khác hình nhưng cùng chỉ số: mỗi quân phe mình có một quân tương ứng bên địch | Claude | mới | Phe địch có cá tính riêng mà không phải cân bằng hai bộ quân; nằm giữa I-068 và I-069 |
 | I-112 | 2026-11-12 | Địa hình thành phố: thùng rác (nguồn thức ăn), cống ngầm (đường tắt), mái nhà, hẻm, công viên, dây điện cho chim đậu | Claude | mới | Cụ thể hoá I-081 cho vùng thành phố |
 | I-113 | 2026-11-12 | Đường có xe chạy: cứ vài lượt xe chạy qua một lần, quân đứng trên đường bị thiệt hại | Claude | mới | Mối nguy của riêng bản đồ thành phố; đề xuất để sau MVP |
 | I-114 | 2026-11-12 | Bộ quân thành phố: chó, mèo, bồ câu, chim sẻ, thạch sùng, sóc công viên | Claude | mới | Nếu khởi đầu ở thành phố thì bốn quân MVP (I-058) nên chọn từ nhóm này |
 | I-115 | 2026-11-12 | MVP chỉ làm vùng thành phố (3 đến 5 bản đồ); mỗi vùng sau là một bản cập nhật | Claude | mới | Giữ phạm vi; thay cho ý "chiến dịch để sau MVP" của I-031 |
 | I-116 | 2026-11-12 | Mỗi vùng có một con trùm giữ vùng, đánh thắng trùm mới qua vùng | Claude | mới | |
+| I-117 | 2026-11-12 | Ít nhất 20 vùng, mỗi vùng từ 7 đến 15 màn | Chủ dự án | đang xét | Danh sách nháp: [regions.md](regions.md) |
+| I-118 | 2026-11-12 | Số màn tăng dần: ban đầu 7, sau 2 vùng lên 10, rồi 12, ... | Chủ dự án | đang xét | Cụ thể hoá ở I-119 |
+| I-119 | 2026-11-12 | Phân bổ số màn: vùng 1–2 có 7 màn, vùng 3–6 có 10, vùng 7–11 có 12, vùng 12–16 có 14, vùng 17–20 có 15; tổng 244 màn | Claude | mới | Theo I-118 |
+| I-120 | 2026-11-12 | Danh sách 20 vùng: khu phố cũ, công viên và hồ, chợ và bến xe, vườn nhà ngoại ô, đồng lúa, bờ sông, miệt vườn cây trái, đồi chè, rừng tre, rừng già, hang đá, rừng ngập mặn, bờ biển, quần đảo, thảo nguyên, đồi cát, đèo núi, núi tuyết, bãi rác lớn, trung tâm thành phố | Claude | mới | Chi tiết từng vùng: [regions.md](regions.md). Mở rộng từ I-110 |
+| I-121 | 2026-11-12 | Mỗi vùng dạy đúng một luật mới và cho một đến hai loài mới gia nhập | Claude | mới | Giữ tiêu chí 2 (dễ hiểu, khó giỏi) dù game có 20 vùng |
+| I-122 | 2026-11-12 | Sáu loại màn: thường, giới hạn lượt, phòng thủ, hộ tống, thu thức ăn, trùm | Claude | mới | Để 244 màn không lặp lại nhau |
+| I-123 | 2026-11-12 | Cấu trúc một vùng: màn đầu giới thiệu loài và luật mới, các màn giữa biến tấu, màn cuối đánh trùm | Claude | mới | |
+| I-124 | 2026-11-12 | Quạ đổi phe: một quân của Bầy Cống bỏ sang phe mình ở vùng gần cuối | Claude | mới | Phụ thuộc I-104, I-105 |
+| I-125 | 2026-11-12 | Màn hình bản đồ thế giới để chọn vùng và thấy mình đã đi được bao xa | Claude | mới | |
+| I-126 | 2026-11-12 | Mỗi màn chấm từ một đến ba sao (thắng, thắng nhanh, không mất quân) để người chơi muốn chơi lại | Claude | mới | Thuộc nhánh tiến trình dài hạn |
+| I-127 | 2026-11-12 | Cần công cụ dựng màn nhanh (trình tạo bản đồ dùng nội bộ) vì 244 màn không thể dựng tay từng cái trong code | Claude | mới | Liên quan I-030; nên làm trước khi dựng vùng 2 |
+| I-128 | 2026-11-12 | Các loài mới theo vùng: cò, cua, hải âu, cá heo, ngựa, lạc đà, dê núi, sói | Claude | mới | Xếp vùng ở [regions.md](regions.md); chưa có vai trò cụ thể |
