@@ -21,10 +21,10 @@ Mỗi vùng dạy đúng một luật mới và cho một đến hai loài mới
 
 | Vùng | Tên | Số màn | Cảnh | Loài gia nhập | Luật mới |
 |---|---|---|---|---|---|
-| 1 | Khu phố cũ | 7 | Hẻm, mái nhà, thùng rác | Chó, mèo, chim sẻ, thạch sùng (bầy khởi đầu) | Luật cơ bản: đi, đánh, chiếm thùng rác |
+| 1 | Bí ẩn trong khu phố | 7 | Trong nhà, mái nhà, sân sau, miệng cống | Chó, mèo, bồ câu, kiến (bầy khởi đầu, theo chủ dự án, I-130) | Luật cơ bản: đi, đánh, chiếm nguồn thức ăn |
 | 2 | Công viên và hồ | 7 | Bãi cỏ, cây to, hồ nước | Sóc, vịt | Địa hình: cỏ cao che chắn, nước cản đường |
-| 3 | Chợ và bến xe | 10 | Sạp hàng, đường lớn | Gà, bồ câu | Đường có xe chạy (I-113) |
-| 4 | Vườn nhà ngoại ô | 10 | Hàng rào, luống rau, chuồng trại | Kiến, ong mật | Hàng rào và hồi máu |
+| 3 | Chợ và bến xe | 10 | Sạp hàng, đường lớn | Gà, chim sẻ | Đường có xe chạy (I-113) |
+| 4 | Vườn nhà ngoại ô | 10 | Hàng rào, luống rau, chuồng trại | Thạch sùng, ong mật | Hàng rào và hồi máu |
 | 5 | Đồng lúa | 10 | Ruộng nước, bờ ruộng, đống rơm | Trâu, ếch | Ruộng ngập làm chậm quân; ếch nhảy qua |
 | 6 | Bờ sông | 10 | Sông lớn chia đôi bản đồ, cầu, bến đò | Rái cá, cò | Thuỷ quân; cây cầu là điểm nghẽn |
 | 7 | Miệt vườn cây trái | 12 | Kênh rạch, cầu khỉ, vườn cây | Dơi, nhện | Ngày và đêm (I-078) |
@@ -43,6 +43,28 @@ Mỗi vùng dạy đúng một luật mới và cho một đến hai loài mới
 | 20 | Trung tâm thành phố | 15 | Nhà cao tầng, quảng trường | Không có loài mới | Tổng hợp mọi luật đã học; trận cuối |
 
 Vùng 19 và 20 viết theo cốt truyện "Giành lại thành phố" (I-104). Nếu chủ dự án chọn cốt truyện khác thì hai vùng cuối phải đổi.
+
+## Vùng 1 chi tiết: Bí ẩn trong khu phố
+
+Ý của chủ dự án (I-129): các con vật phát hiện những hiện tượng lạ trong nhà, nguyên nhân là một phe khác đang âm mưu gì đó. Bảy màn dưới đây là đề xuất của Claude (I-136), chưa chốt.
+
+| Màn | Tên | Hiện tượng lạ | Người chơi học gì | Loại màn |
+|---|---|---|---|---|
+| 1 | Tiếng động trong bếp | Thức ăn trong bát biến mất | Mèo: chọn quân, di chuyển, tấn công | Thường, gần như không thể thua |
+| 2 | Đường kiến bị cắt | Hũ đường bị khoét, đàn kiến mất lối về | Kiến: chiếm nguồn thức ăn, gọi thêm quân | Thu thức ăn |
+| 3 | Bóng lạ trên mái | Có thứ gì bay qua mái nhà mỗi đêm | Bồ câu: quân bay, vượt địa hình | Thường |
+| 4 | Vệt lạ dưới tầng hầm | Dây điện bị cắn, ống nước rò | Chó: cận chiến mạnh; lối hẹp | Giới hạn lượt |
+| 5 | Đêm mất điện | Cả nhà tối om, gián tràn ra | Phối hợp cả bốn quân | Phòng thủ: giữ bếp qua một số lượt |
+| 6 | Sân sau | Vết bò dẫn ra miệng cống; gặp rắn lần đầu | Đối phó quân mạnh của địch; ẩn nấp | Thường |
+| 7 | Miệng cống | Dưới cống có một bản vẽ cả thành phố | Dùng hết những gì đã học | Trùm |
+
+Kết vùng 1: âm mưu lớn hơn một ngôi nhà. Bầy thú đi tiếp sang vùng 2 để tìm hiểu.
+
+Còn bỏ ngỏ ở vùng 1:
+
+- Âm mưu cụ thể là gì (I-132, I-133, I-134).
+- Bồ câu thuộc phe nào, hay có ở cả hai phe (I-131, I-140).
+- Con trùm ở miệng cống là con gì.
 
 ## Cấu trúc một vùng (I-123)
 

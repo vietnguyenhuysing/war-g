@@ -172,7 +172,7 @@ Bảng brainstorm: [brainstorm.html](brainstorm.html), chủ đề 04.
 | I-102 | 2026-11-12 | Khởi đầu là bản đồ thành phố; các con vật quen thuộc trong thành phố đóng vai trò chủ đạo | Chủ dự án | đang xét | |
 | I-103 | 2026-11-12 | Game đi từ màn này qua màn khác, từ vùng này qua vùng khác; cần một phe đối nghịch và một lý do để bầy thú phải lên đường | Chủ dự án | đang xét | Chủ dự án nêu như câu hỏi cần giải. Liên quan I-031 (chiến dịch) |
 | I-104 | 2026-11-12 | Cốt truyện "Giành lại thành phố": một bầy lạ chiếm thành phố, bầy mình bị đuổi ra, đi qua từng vùng gọi đồng minh rồi quay về giành lại nhà | Claude | mới | Claude khuyên chọn: có phe đối nghịch rõ, có lý do đi, màn cuối quay lại nơi bắt đầu |
-| I-105 | 2026-11-12 | Phe đối nghịch "Bầy Cống": chuột cống, gián, quạ, các loài sống bằng rác, tràn lên từ cống ngầm | Claude | mới | Đi kèm I-104 |
+| I-105 | 2026-11-12 | Phe đối nghịch "Bầy Cống": chuột cống, gián, quạ, các loài sống bằng rác, tràn lên từ cống ngầm | Claude | mới | Đi kèm I-104. Chủ dự án sau đó nêu phe địch gồm gián, rắn (I-131) |
 | I-106 | 2026-11-12 | Cốt truyện "Di cư tránh mùa đông": thành phố hết thức ăn, bầy đi về phương nam; mỗi vùng có một bầy bản địa chặn đường | Claude | mới | Không có kẻ địch cố định; ghép được với I-071, I-074 |
 | I-107 | 2026-11-12 | Cốt truyện "Giải cứu": con đầu đàn hoặc đàn con bị bắt mang đi, cả bầy đuổi theo qua các vùng | Claude | mới | Dễ gây xúc động, nhưng khó trả lời "đánh nhau với ai" |
 | I-108 | 2026-11-12 | Cốt truyện "Rừng mất": thú hoang tràn vào thành phố vì mất rừng; bầy thành phố đi ngược về rừng tìm nguyên nhân | Claude | mới | Thú nhà đấu thú hoang (I-069); phức tạp hơn mức "cốt truyện đơn giản" |
@@ -181,7 +181,7 @@ Bảng brainstorm: [brainstorm.html](brainstorm.html), chủ đề 04.
 | I-111 | 2026-11-12 | Hai phe khác hình nhưng cùng chỉ số: mỗi quân phe mình có một quân tương ứng bên địch | Claude | mới | Phe địch có cá tính riêng mà không phải cân bằng hai bộ quân; nằm giữa I-068 và I-069 |
 | I-112 | 2026-11-12 | Địa hình thành phố: thùng rác (nguồn thức ăn), cống ngầm (đường tắt), mái nhà, hẻm, công viên, dây điện cho chim đậu | Claude | mới | Cụ thể hoá I-081 cho vùng thành phố |
 | I-113 | 2026-11-12 | Đường có xe chạy: cứ vài lượt xe chạy qua một lần, quân đứng trên đường bị thiệt hại | Claude | mới | Mối nguy của riêng bản đồ thành phố; đề xuất để sau MVP |
-| I-114 | 2026-11-12 | Bộ quân thành phố: chó, mèo, bồ câu, chim sẻ, thạch sùng, sóc công viên | Claude | mới | Nếu khởi đầu ở thành phố thì bốn quân MVP (I-058) nên chọn từ nhóm này |
+| I-114 | 2026-11-12 | Bộ quân thành phố: chó, mèo, bồ câu, chim sẻ, thạch sùng, sóc công viên | Claude | gác lại | Chủ dự án nêu bầy khởi đầu riêng: chó, mèo, bồ câu, kiến (I-130) |
 | I-115 | 2026-11-12 | MVP chỉ làm vùng thành phố (3 đến 5 bản đồ); mỗi vùng sau là một bản cập nhật | Claude | mới | Giữ phạm vi; thay cho ý "chiến dịch để sau MVP" của I-031 |
 | I-116 | 2026-11-12 | Mỗi vùng có một con trùm giữ vùng, đánh thắng trùm mới qua vùng | Claude | mới | |
 | I-117 | 2026-11-12 | Ít nhất 20 vùng, mỗi vùng từ 7 đến 15 màn | Chủ dự án | đang xét | Danh sách nháp: [regions.md](regions.md) |
@@ -196,3 +196,25 @@ Bảng brainstorm: [brainstorm.html](brainstorm.html), chủ đề 04.
 | I-126 | 2026-11-12 | Mỗi màn chấm từ một đến ba sao (thắng, thắng nhanh, không mất quân) để người chơi muốn chơi lại | Claude | mới | Thuộc nhánh tiến trình dài hạn |
 | I-127 | 2026-11-12 | Cần công cụ dựng màn nhanh (trình tạo bản đồ dùng nội bộ) vì 244 màn không thể dựng tay từng cái trong code | Claude | mới | Liên quan I-030; nên làm trước khi dựng vùng 2 |
 | I-128 | 2026-11-12 | Các loài mới theo vùng: cò, cua, hải âu, cá heo, ngựa, lạc đà, dê núi, sói | Claude | mới | Xếp vùng ở [regions.md](regions.md); chưa có vai trò cụ thể |
+
+## Vùng 1: Bí ẩn trong thành phố
+
+Bảng brainstorm: [brainstorm.html](brainstorm.html), chủ đề 06. Chi tiết 7 màn: [regions.md](regions.md).
+
+| Mã | Ngày | Ý tưởng | Nguồn | Trạng thái | Ghi chú |
+|---|---|---|---|---|---|
+| I-129 | 2026-11-12 | Vùng khởi đầu là một bí ẩn trong thành phố: các con vật phát hiện những hiện tượng lạ trong nhà, nguyên nhân là một phe khác đang âm mưu gì đó | Chủ dự án | đang xét | Mở đầu bằng điều tra thay vì đánh nhau ngay |
+| I-130 | 2026-11-12 | Bầy khởi đầu: chó, mèo, bồ câu, kiến | Chủ dự án | đang xét | Thay cho bộ chó, mèo, chim sẻ, thạch sùng Claude xếp ở vùng 1 |
+| I-131 | 2026-11-12 | Phe đứng sau âm mưu: gián, bồ câu, rắn, ... | Chủ dự án | đang xét | Bồ câu có mặt ở cả hai phe trong lời chủ dự án; chưa rõ là gõ nhầm hay có chủ ý (xem I-140) |
+| I-132 | 2026-11-12 | Âm mưu là làm cho con người bỏ đi để chiếm thành phố: cắn dây điện, phá ống nước, trộm thức ăn | Claude | mới | Claude khuyên chọn: giải thích được mọi hiện tượng lạ trong nhà, và nối thẳng vào "Giành lại thành phố" (I-104) |
+| I-133 | 2026-11-12 | Âm mưu là tích trữ thức ăn vì phe kia biết một tai hoạ sắp tới; chúng không hẳn là kẻ xấu | Claude | mới | Có cú lật ở cuối game; ghép được với I-071, I-106 |
+| I-134 | 2026-11-12 | Âm mưu là nuôi một thứ gì đó dưới cống; nó là con trùm cuối | Claude | mới | |
+| I-135 | 2026-11-12 | Lý do lên đường "Lần theo âm mưu": mỗi vùng để lại một manh mối dẫn sang vùng sau | Claude | mới | Lý do thứ năm bên cạnh I-104, I-106, I-107, I-108; hợp với mở đầu trinh thám |
+| I-136 | 2026-11-12 | Bảy màn của vùng 1 đi theo nhịp điều tra: tiếng động trong bếp, đường kiến bị cắt, bóng lạ trên mái, vệt lạ dưới tầng hầm, đêm mất điện, sân sau, miệng cống | Claude | mới | Chi tiết: [regions.md](regions.md) |
+| I-137 | 2026-11-12 | Bản đồ trong nhà: bếp, phòng khách, mái nhà, tầng hầm, sân sau. Địa hình: gầm tủ (ẩn nấp), bàn ghế (chỗ cao), bát thức ăn (nguồn thức ăn), sàn trơn | Claude | mới | Hình ảnh ít game chiến thuật có; phục vụ tiêu chí 9 |
+| I-138 | 2026-11-12 | Mỗi bản đồ giấu một manh mối: nhặt được thì mở một mẩu truyện ngắn và được tính một sao | Claude | mới | Kể chuyện bằng ván chơi (tiêu chí 10); ghép với I-126 |
+| I-139 | 2026-11-12 | Mỗi con vật một nghề thám tử: chó đánh hơi phát hiện quân ẩn, mèo nhìn được trong đêm, bồ câu do thám từ trên cao, kiến chui qua khe hẹp | Claude | mới | Vai trò trên bản đồ trùng với vai trò trong truyện |
+| I-140 | 2026-11-12 | Bồ câu phản bội: một con bồ câu làm tay trong cho phe địch | Claude | mới | Chỉ dùng nếu "bồ câu" ở phe địch (I-131) là có chủ ý |
+| I-141 | 2026-11-12 | Quân địch chui ra từ lỗ trên tường và miệng cống giữa ván | Claude | mới | "Tiếng sột soạt trong tường" thành luật chơi: phải canh các lỗ |
+| I-142 | 2026-11-12 | Rắn là quân ám sát của phe địch: ít, mạnh, nấp trong chỗ khuất | Claude | mới | Rắn do chủ dự án nêu |
+| I-143 | 2026-11-12 | Gián là quân bầy đàn của phe địch: yếu, rất đông, mạnh lên khi mất điện | Claude | mới | Gián do chủ dự án nêu |
