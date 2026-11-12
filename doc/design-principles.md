@@ -91,6 +91,8 @@ Câu chuyện nằm trong bản đồ, trong các loại quân và nhân vật, 
 | Thần thoại (I-050, I-053) | Tốt nếu chọn chuyện ai cũng biết | Khá | Mạnh | Sơn Tinh đấu Thủy Tinh kể được trong một câu và mở ra cơ chế nước dâng (I-054) |
 | Thú cưng (I-051, I-055) | Tốt | Trung bình | Mạnh | Dễ thương, rộng người chơi; phải thiết kế kỹ để biết con nào khắc con nào |
 
+**Kết quả (D-011):** chủ dự án không chọn hướng nào trong bảng mà chọn hướng riêng: các con vật được trừu tượng hoá thành binh chủng (I-056). Thần thoại bị loại; các hướng còn lại gác lại. Đối chiếu với tiêu chí: hướng con vật mạnh ở tiêu chí 9 (cá tính riêng), và đạt tiêu chí 8 nếu giữ nguyên tắc mỗi con vật một vai trò lấy từ đặc tính ai cũng biết (I-057).
+
 ## Ba câu hỏi để kiểm tra prototype
 
 Sau mỗi lần chơi thử, trả lời ba câu này:

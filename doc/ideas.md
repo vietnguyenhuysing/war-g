@@ -86,14 +86,36 @@ Game cần bối cảnh riêng (theo I-020). Chưa chọn.
 
 | Mã | Ngày | Ý tưởng | Nguồn | Trạng thái | Ghi chú |
 |---|---|---|---|---|---|
-| I-032 | 2026-11-12 | Bối cảnh: vương quốc fantasy (kiếm sĩ, cung thủ, kỵ binh, pháp sư) | Claude | đang xét | Chủ dự án cũng nêu hướng fantasy khi bàn nhánh cốt truyện |
-| I-033 | 2026-11-12 | Bối cảnh: khoa học viễn tưởng (robot, cỗ máy chiến đấu, tàu bay) | Claude | mới | |
-| I-034 | 2026-11-12 | Bối cảnh: quân đồ chơi đánh nhau trên bàn học, sân vườn | Claude | mới | |
+| I-032 | 2026-11-12 | Bối cảnh: vương quốc fantasy (kiếm sĩ, cung thủ, kỵ binh, pháp sư) | Claude | gác lại | Chủ dự án cũng nêu hướng fantasy khi bàn nhánh cốt truyện, sau đó chọn hướng con vật (I-056, D-011) |
+| I-033 | 2026-11-12 | Bối cảnh: khoa học viễn tưởng (robot, cỗ máy chiến đấu, tàu bay) | Claude | gác lại | Chủ dự án chọn hướng con vật (I-056, D-011) |
+| I-034 | 2026-11-12 | Bối cảnh: quân đồ chơi đánh nhau trên bàn học, sân vườn | Claude | gác lại | Chủ dự án chọn hướng con vật (I-056, D-011) |
 | I-048 | 2026-11-12 | Cốt truyện đơn giản, không phức tạp, vì là game mobile | Chủ dự án | đã chốt | D-010 |
-| I-049 | 2026-11-12 | Bối cảnh: chiến tranh hiện đại, giống game tham khảo | Chủ dự án | đang xét | Nhận xét của Claude: vai trò các quân dễ hiểu nhất, nhưng giống game tham khảo nhất nên khó có cá tính riêng |
-| I-050 | 2026-11-12 | Bối cảnh: thần thoại | Chủ dự án | đang xét | Nhận xét của Claude: cá tính mạnh nếu chọn chuyện ai cũng biết; xem I-053 |
-| I-051 | 2026-11-12 | Bối cảnh: thú cưng | Chủ dự án | đang xét | Nhận xét của Claude: dễ thương, rộng người chơi; phải thiết kế kỹ để nhìn là biết con nào khắc con nào; xem I-055 |
+| I-049 | 2026-11-12 | Bối cảnh: chiến tranh hiện đại, giống game tham khảo | Chủ dự án | gác lại | Chủ dự án chọn hướng con vật (I-056, D-011). Nhận xét của Claude: vai trò các quân dễ hiểu nhất, nhưng giống game tham khảo nhất nên khó có cá tính riêng |
+| I-050 | 2026-11-12 | Bối cảnh: thần thoại | Chủ dự án | loại | Chủ dự án không muốn kiểu các vị thần đánh nhau mãi (D-011) |
+| I-051 | 2026-11-12 | Bối cảnh: thú cưng | Chủ dự án | gác lại | Phát triển thành I-056: không chỉ thú cưng mà mọi con vật, mỗi con là một binh chủng |
 | I-052 | 2026-11-12 | Bốn tiêu chí cho cốt truyện và thế giới: hiểu trong 10 giây; nhìn là biết quân nào làm gì; có cá tính riêng; kể bằng ván chơi, không bằng chữ | Claude | đang xét | Chi tiết: [design-principles.md](design-principles.md), tiêu chí 7 đến 10 |
-| I-053 | 2026-11-12 | Thần thoại Việt Nam: Sơn Tinh đấu Thủy Tinh, phe núi đấu phe nước | Claude | mới | Truyện ai ở Việt Nam cũng biết, kể trong một câu; ít game dùng |
-| I-054 | 2026-11-12 | Cơ chế nước dâng theo lượt: nước ngập dần các ô thấp, bản đồ thu hẹp, ép hai bên giao tranh | Claude | mới | Đi kèm I-053; giải quyết tiêu chí 5 và I-041 (ván không kéo lê); có thể là điểm khác biệt của game |
+| I-053 | 2026-11-12 | Thần thoại Việt Nam: Sơn Tinh đấu Thủy Tinh, phe núi đấu phe nước | Claude | loại | Chủ dự án không muốn hướng thần thoại (D-011) |
+| I-054 | 2026-11-12 | Cơ chế nước dâng theo lượt: nước ngập dần các ô thấp, bản đồ thu hẹp, ép hai bên giao tranh | Claude | gác lại | Vốn đi kèm I-053 (đã loại). Cơ chế vẫn dùng lại được mà không cần thần thoại, ví dụ mưa lũ; giải quyết tiêu chí 5 và I-041 |
 | I-055 | 2026-11-12 | Thú cưng tranh giành ngôi nhà và khu vườn (chó, mèo, chim, chuột, ...) | Claude | mới | Một cách cụ thể hoá I-051; không bạo lực, hợp mọi lứa tuổi; có thể ghép với I-034 |
+| I-056 | 2026-11-12 | Bối cảnh: các con vật được trừu tượng hoá thành binh chủng. Ví dụ: kiến, mèo, chó là bộ binh; vịt, gà, diều hâu là không quân | Chủ dự án | đã chốt | D-011. Chủ dự án: hướng này gợi ra nhiều ý tưởng tạo binh chủng |
+| I-068 | 2026-11-12 | Hai bầy giống hệt nhau, chỉ khác màu (đối xứng) | Claude | mới | Đề xuất cho MVP: dễ cân bằng, chỉ phải làm một bộ quân |
+| I-069 | 2026-11-12 | Hai phe khác nhau, mỗi phe một bộ quân riêng: thú nhà đấu thú hoang | Claude | mới | Đề xuất: để sau MVP, vì phải cân bằng hai bộ quân |
+| I-070 | 2026-11-12 | Kích thước cách điệu: quân nào cũng chiếm đúng một ô, bất kể con vật thật to hay nhỏ | Claude | mới | Kiến và chó cùng là bộ binh nên cần quy ước này |
+
+## Binh chủng
+
+Theo I-056: mỗi con vật là một loại quân. Bảng brainstorm: [brainstorm.html](brainstorm.html), chủ đề 02.
+
+| Mã | Ngày | Ý tưởng | Nguồn | Trạng thái | Ghi chú |
+|---|---|---|---|---|---|
+| I-057 | 2026-11-12 | Nguyên tắc: mỗi con vật một vai trò, lấy từ một đặc tính ai cũng biết của con vật đó (chim thì bay, rùa thì cứng, nhím thì có gai) | Claude | đang xét | Phục vụ tiêu chí 8: nhìn là biết quân nào làm gì |
+| I-058 | 2026-11-12 | Bốn quân cho MVP: kiến (rẻ, chiếm công trình), chó (cận chiến mạnh), nhím (bắn xa), diều hâu (bay). Vòng khắc chế: chó thắng nhím, nhím thắng diều hâu, diều hâu thắng chó | Claude | đang xét | Chờ chủ dự án góp ý |
+| I-059 | 2026-11-12 | Kiến là quân bầy đàn: rẻ, đông, từng con yếu; là quân đi chiếm công trình | Claude | mới | Kiến do chủ dự án nêu (bộ binh) |
+| I-060 | 2026-11-12 | Mèo là quân trinh sát: đi nhanh, leo trèo vượt được địa hình khó | Claude | mới | Mèo do chủ dự án nêu (bộ binh) |
+| I-061 | 2026-11-12 | Vịt là quân lưỡng cư: đi bộ, bơi, bay được quãng ngắn | Claude | mới | Vịt do chủ dự án nêu (không quân) |
+| I-062 | 2026-11-12 | Gà là quân mặt đất thay vì không quân, vì gà gần như không bay | Claude | mới | Chủ dự án xếp gà vào không quân; chưa thống nhất |
+| I-063 | 2026-11-12 | Thiết giáp: rùa, trâu, tê giác (chậm, cứng, đánh mạnh) | Claude | mới | |
+| I-064 | 2026-11-12 | Quân bắn xa: nhím bắn gai; mạnh từ xa, yếu khi bị áp sát | Claude | mới | |
+| I-065 | 2026-11-12 | Thuỷ quân: cá, rái cá, cá sấu | Claude | mới | Cần bản đồ có sông hồ; đề xuất để sau MVP |
+| I-066 | 2026-11-12 | Công binh: chuột chũi đào hầm đi xuyên địa hình, hải ly đắp đập làm đổi địa hình | Claude | mới | Đề xuất để sau MVP |
+| I-067 | 2026-11-12 | Không quân khác: ong (đi theo bầy), dơi (mạnh trong sương mù) | Claude | mới | Dơi đi kèm I-026 |
