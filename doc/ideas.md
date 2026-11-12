@@ -119,3 +119,46 @@ Theo I-056: mỗi con vật là một loại quân. Bảng brainstorm: [brainsto
 | I-065 | 2026-11-12 | Thuỷ quân: cá, rái cá, cá sấu | Claude | mới | Cần bản đồ có sông hồ; đề xuất để sau MVP |
 | I-066 | 2026-11-12 | Công binh: chuột chũi đào hầm đi xuyên địa hình, hải ly đắp đập làm đổi địa hình | Claude | mới | Đề xuất để sau MVP |
 | I-067 | 2026-11-12 | Không quân khác: ong (đi theo bầy), dơi (mạnh trong sương mù) | Claude | mới | Dơi đi kèm I-026 |
+| I-083 | 2026-11-12 | Gà là quân hỗ trợ: gáy để tăng sức cho quân xung quanh | Claude | mới | Một cách giải quyết I-062: gà không cần bay cũng không cần đánh |
+| I-084 | 2026-11-12 | Ếch: nhảy qua vật cản và qua đầu quân khác | Claude | mới | |
+| I-085 | 2026-11-12 | Chồn hôi: xịt mùi lên một vùng, quân địch không dám bước vào trong một lượt | Claude | mới | Quân chặn đường |
+| I-086 | 2026-11-12 | Tắc kè hoa: tàng hình cho tới khi tấn công | Claude | mới | |
+| I-087 | 2026-11-12 | Nhện: giăng tơ làm bẫy trên một ô, quân bước vào bị giữ chân | Claude | mới | |
+| I-088 | 2026-11-12 | Bọ hung: đẩy vật cản, hoặc đẩy quân địch lùi một ô | Claude | mới | |
+| I-089 | 2026-11-12 | Tê tê: cuộn tròn để phòng thủ rất cứng, đổi lại lượt đó không đánh được | Claude | mới | |
+| I-090 | 2026-11-12 | Voi: chở quân nhỏ trên lưng, đi qua đâu đạp bằng bụi rậm ở đó | Claude | mới | Vận tải mặt đất |
+| I-091 | 2026-11-12 | Bồ nông: chở quân bay qua địa hình | Claude | mới | Vận tải đường không |
+| I-092 | 2026-11-12 | Sóc: quân kinh tế, thu thức ăn nhanh hơn các quân khác | Claude | mới | Đi kèm I-072 |
+| I-093 | 2026-11-12 | Mối: phá tổ của địch | Claude | mới | Đi kèm I-073 |
+| I-094 | 2026-11-12 | Đom đóm: soi sáng ban đêm và trong sương mù | Claude | mới | Đi kèm I-078, I-026 |
+| I-095 | 2026-11-12 | Khỉ: ném đồ từ xa, leo được lên cây | Claude | mới | Quân bắn xa thứ hai bên cạnh nhím |
+| I-096 | 2026-11-12 | Thằn lằn: đứt đuôi, sống sót qua một đòn lẽ ra bị hạ | Claude | mới | |
+| I-097 | 2026-11-12 | Ong mật: hồi máu cho quân đứng cạnh | Claude | mới | Quân cứu thương |
+| I-098 | 2026-11-12 | Cú: không quân mạnh vào ban đêm | Claude | mới | Đi kèm I-078 |
+| I-099 | 2026-11-12 | Chuột: bộ binh rẻ, chui qua được hàng rào; voi sợ chuột | Claude | mới | |
+
+## Thế giới của bầy thú
+
+Các luật chơi lấy từ thế giới con vật thay cho luật của game chiến tranh. Bảng brainstorm: [brainstorm.html](brainstorm.html), chủ đề 03.
+
+| Mã | Ngày | Ý tưởng | Nguồn | Trạng thái | Ghi chú |
+|---|---|---|---|---|---|
+| I-071 | 2026-11-12 | Tiền đề một câu: mùa đông sắp đến, hai bầy tranh nhau thức ăn trong khu vườn | Claude | mới | Trả lời "vì sao hai bầy đánh nhau"; đạt tiêu chí 7 |
+| I-072 | 2026-11-12 | Tài nguyên là thức ăn thay cho tiền; chiếm các nguồn thức ăn (cây ăn quả, luống rau, thùng rác, ao) | Claude | mới | Thay cho I-023 theo bối cảnh con vật |
+| I-073 | 2026-11-12 | Căn cứ là tổ; mỗi loại tổ sinh một loại quân (hang cho bộ binh, tổ trên cây cho không quân, ao cho thuỷ quân) | Claude | mới | |
+| I-074 | 2026-11-12 | Đồng hồ mùa đông: ván kết thúc sau một số lượt định trước, bầy nào trữ được nhiều thức ăn hơn thì thắng | Claude | mới | Giải quyết tiêu chí 5, I-041 và I-042: ván có độ dài chắc chắn |
+| I-075 | 2026-11-12 | Con đầu đàn: mỗi bầy có một con trên bản đồ, mất đầu đàn là thua | Claude | mới | Thay cho ý chỉ huy I-027; tạo kịch tính nhưng khó cân bằng hơn I-074 |
+| I-076 | 2026-11-12 | Bảng khắc chế theo quan hệ tự nhiên ai cũng biết: mèo bắt chuột, chó đuổi mèo, diều hâu bắt gà | Claude | mới | Thay cho I-025; phục vụ tiêu chí 8. Nếu dùng thì phải chọn lại bốn quân MVP (I-058) |
+| I-077 | 2026-11-12 | Sức mạnh bầy đàn: quân cùng loài đứng cạnh nhau được cộng sức | Claude | mới | Tạo lựa chọn về đội hình; đề xuất để sau MVP |
+| I-078 | 2026-11-12 | Ngày và đêm luân phiên theo lượt; thú đêm (cú, dơi, mèo) mạnh vào ban đêm | Claude | mới | Đơn giản hơn sương mù (I-026); đề xuất để sau MVP |
+| I-079 | 2026-11-12 | Thời tiết: mưa làm chim khó bay, vịt và ếch mạnh lên | Claude | mới | Có thể ghép với I-054 (mưa lũ); đề xuất để sau MVP |
+| I-080 | 2026-11-12 | Mỗi loài một kỹ năng chủ động (tiếng kêu), dùng xong phải chờ vài lượt | Claude | mới | Ví dụ: gà gáy, chó sủa đuổi địch lùi; đề xuất để sau MVP |
+| I-081 | 2026-11-12 | Địa hình của thế giới con vật: cỏ cao (ẩn nấp), bụi rậm, vũng nước, đá, cây (chim đậu được), hàng rào | Claude | mới | Cụ thể hoá I-024 |
+| I-082 | 2026-11-12 | Quân sống sót qua nhiều trận thành "lão làng", mạnh hơn một chút | Claude | mới | Đề xuất để sau MVP |
+
+## Hình ảnh và tên game
+
+| Mã | Ngày | Ý tưởng | Nguồn | Trạng thái | Ghi chú |
+|---|---|---|---|---|---|
+| I-100 | 2026-11-12 | Mỗi quân là một huy hiệu tròn có hình bóng con vật, viền theo màu của bầy | Claude | mới | Một cách hiểu "trừu tượng hoá": dễ vẽ, dễ nhìn trên màn hình nhỏ |
+| I-101 | 2026-11-12 | Tên game ứng viên: "Giữ Tổ", "Bầy", "Trước Mùa Đông" | Claude | mới | Chưa kiểm tra trùng tên trên store |

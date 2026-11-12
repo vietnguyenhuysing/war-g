@@ -201,6 +201,7 @@
     <ul class="topics">
       <li><a href="#game-hay">01 · Thế nào là 1 game hay?</a></li>
       <li><a href="#binh-chung">02 · Con vật nào làm binh chủng nào?</a></li>
+      <li><a href="#the-gioi">03 · Thế giới của bầy thú</a></li>
     </ul>
   </header>
 
@@ -595,6 +596,9 @@
         <li><a href="#ban-xa" style="background:var(--c-story)">Bắn xa</a></li>
         <li><a href="#thuy-quan" style="background:var(--c-ux)">Thuỷ quân</a></li>
         <li><a href="#cong-binh" style="background:var(--c-progress)">Công binh</a></li>
+        <li><a href="#ho-tro" style="background:var(--c-ux)">Hỗ trợ</a></li>
+        <li><a href="#van-tai" style="background:var(--c-armor)">Vận tải</a></li>
+        <li><a href="#chieu-rieng" style="background:var(--c-story)">Quân có chiêu riêng</a></li>
         <li><a href="#mvp" style="background:var(--ink); color:var(--bg)">4 quân cho MVP</a></li>
       </ul>
     </nav>
@@ -623,6 +627,12 @@
           <h4>Mèo</h4>
           <p>Đề xuất của Claude: trinh sát, đi nhanh, leo trèo vượt địa hình khó.</p>
           <div class="tags"><span class="tag">I-060</span></div>
+        </li>
+        <li class="note">
+          <span class="k">Claude</span>
+          <h4>Chuột</h4>
+          <p>Rẻ, chui qua được hàng rào. Voi sợ chuột.</p>
+          <div class="tags"><span class="tag">I-099</span></div>
         </li>
       </ul>
     </section>
@@ -653,8 +663,8 @@
         </li>
         <li class="note open">
           <h4>Gà bay hay đi bộ?</h4>
-          <p>Gà gần như không bay. Claude đề xuất cho làm quân mặt đất. Chưa thống nhất.</p>
-          <div class="tags"><span class="tag">I-062</span></div>
+          <p>Gà gần như không bay. Claude đề xuất: gà là quân hỗ trợ, gáy để tăng sức cho quân xung quanh. Chưa thống nhất.</p>
+          <div class="tags"><span class="tag">I-062</span><span class="tag">I-083</span></div>
         </li>
         <li class="note">
           <span class="k">Claude</span>
@@ -667,6 +677,12 @@
           <h4>Dơi</h4>
           <p>Mạnh khi có sương mù.</p>
           <div class="tags"><span class="tag">I-067</span><span class="tag">I-026</span></div>
+        </li>
+        <li class="note">
+          <span class="k">Claude</span>
+          <h4>Cú</h4>
+          <p>Mạnh vào ban đêm.</p>
+          <div class="tags"><span class="tag">I-098</span></div>
         </li>
       </ul>
     </section>
@@ -712,9 +728,11 @@
           <p>Bắn gai từ xa, trúng cả quân đang bay.</p>
           <div class="tags"><span class="tag">I-064</span></div>
         </li>
-        <li class="note open">
-          <h4>Còn con nào bắn xa?</h4>
-          <p>Mới có một ý.</p>
+        <li class="note">
+          <span class="k">Claude</span>
+          <h4>Khỉ</h4>
+          <p>Ném đồ từ xa, leo được lên cây.</p>
+          <div class="tags"><span class="tag">I-095</span></div>
         </li>
       </ul>
     </section>
@@ -754,6 +772,120 @@
           <p>Đắp đập, làm đổi địa hình.</p>
           <div class="tags"><span class="tag">I-066</span></div>
         </li>
+        <li class="note">
+          <span class="k">Claude</span>
+          <h4>Mối</h4>
+          <p>Phá tổ của địch.</p>
+          <div class="tags"><span class="tag">I-093</span></div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="branch-sec" id="ho-tro" style="--c: var(--c-ux)">
+      <div class="branch-head">
+        <h3>Hỗ trợ</h3>
+        <span class="q">Không đánh giỏi, nhưng làm cả bầy mạnh lên</span>
+        <span class="pill">Claude đề xuất</span>
+      </div>
+      <ul class="notes">
+        <li class="note">
+          <span class="k">Claude</span>
+          <h4>Gà gáy</h4>
+          <p>Gáy để tăng sức cho quân xung quanh.</p>
+          <div class="tags"><span class="tag">I-083</span></div>
+        </li>
+        <li class="note">
+          <span class="k">Claude</span>
+          <h4>Ong mật</h4>
+          <p>Hồi máu cho quân đứng cạnh.</p>
+          <div class="tags"><span class="tag">I-097</span></div>
+        </li>
+        <li class="note">
+          <span class="k">Claude</span>
+          <h4>Sóc</h4>
+          <p>Thu thức ăn nhanh hơn các quân khác.</p>
+          <div class="tags"><span class="tag">I-092</span></div>
+        </li>
+        <li class="note">
+          <span class="k">Claude</span>
+          <h4>Đom đóm</h4>
+          <p>Soi sáng ban đêm và trong sương mù.</p>
+          <div class="tags"><span class="tag">I-094</span></div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="branch-sec" id="van-tai" style="--c: var(--c-armor)">
+      <div class="branch-head">
+        <h3>Vận tải</h3>
+        <span class="q">Chở quân khác đi nhanh hơn</span>
+        <span class="pill">Claude đề xuất · để sau MVP</span>
+      </div>
+      <ul class="notes">
+        <li class="note">
+          <span class="k">Claude</span>
+          <h4>Voi</h4>
+          <p>Chở quân nhỏ trên lưng, đi qua đâu đạp bằng bụi rậm ở đó.</p>
+          <div class="tags"><span class="tag">I-090</span></div>
+        </li>
+        <li class="note">
+          <span class="k">Claude</span>
+          <h4>Bồ nông</h4>
+          <p>Chở quân bay qua địa hình.</p>
+          <div class="tags"><span class="tag">I-091</span></div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="branch-sec" id="chieu-rieng" style="--c: var(--c-story)">
+      <div class="branch-head">
+        <h3>Quân có chiêu riêng</h3>
+        <span class="q">Mỗi con một mẹo mà không quân nào khác có</span>
+        <span class="pill">Claude đề xuất</span>
+      </div>
+      <ul class="notes">
+        <li class="note">
+          <span class="k">Claude</span>
+          <h4>Ếch</h4>
+          <p>Nhảy qua vật cản và qua đầu quân khác.</p>
+          <div class="tags"><span class="tag">I-084</span></div>
+        </li>
+        <li class="note">
+          <span class="k">Claude</span>
+          <h4>Chồn hôi</h4>
+          <p>Xịt mùi lên một vùng, địch không dám bước vào trong một lượt.</p>
+          <div class="tags"><span class="tag">I-085</span></div>
+        </li>
+        <li class="note">
+          <span class="k">Claude</span>
+          <h4>Tắc kè hoa</h4>
+          <p>Tàng hình cho tới khi tấn công.</p>
+          <div class="tags"><span class="tag">I-086</span></div>
+        </li>
+        <li class="note">
+          <span class="k">Claude</span>
+          <h4>Nhện</h4>
+          <p>Giăng tơ làm bẫy, quân bước vào bị giữ chân.</p>
+          <div class="tags"><span class="tag">I-087</span></div>
+        </li>
+        <li class="note">
+          <span class="k">Claude</span>
+          <h4>Bọ hung</h4>
+          <p>Đẩy vật cản, hoặc đẩy quân địch lùi một ô.</p>
+          <div class="tags"><span class="tag">I-088</span></div>
+        </li>
+        <li class="note">
+          <span class="k">Claude</span>
+          <h4>Tê tê</h4>
+          <p>Cuộn tròn thì rất cứng, nhưng lượt đó không đánh được.</p>
+          <div class="tags"><span class="tag">I-089</span></div>
+        </li>
+        <li class="note">
+          <span class="k">Claude</span>
+          <h4>Thằn lằn</h4>
+          <p>Đứt đuôi, sống sót qua một đòn lẽ ra bị hạ.</p>
+          <div class="tags"><span class="tag">I-096</span></div>
+        </li>
       </ul>
     </section>
 
@@ -787,6 +919,184 @@
           <p>Hình biểu tượng đơn giản như quân cờ, hay con vật vẽ đầy đủ?</p>
         </li>
       </ul>
+    </section>
+  </section>
+
+  <!-- ===================== CHỦ ĐỀ 03 ===================== -->
+  <section class="topic" id="the-gioi">
+    <div class="topic-head">
+      <span class="topic-num">CHỦ ĐỀ 03</span>
+      <h2>Thế giới của bầy thú vận hành thế nào?</h2>
+    </div>
+    <span class="stamp">Đang brainstorm · 12/11/2026 · toàn bộ là đề xuất của Claude</span>
+
+    <div class="answer">
+      <p class="label">Tiền đề một câu (I-071)</p>
+      <p style="margin-top:0; font-size: clamp(18px, 2.6vw, 23px); font-weight: 700;">Mùa đông sắp đến, hai bầy tranh nhau thức ăn trong khu vườn.</p>
+      <ul class="chain" style="margin-top: 12px">
+        <li><span>Thức ăn là tiền</span></li>
+        <li><span>Tổ là căn cứ</span></li>
+        <li><span>Mùa đông là đồng hồ</span></li>
+      </ul>
+      <p class="not">Ý chung: thay các luật của game chiến tranh bằng luật lấy từ thế giới con vật, để game có cá tính riêng mà không cần cốt truyện dài.</p>
+    </div>
+
+    <nav class="map" aria-label="Các nhóm ý tưởng">
+      <ul class="chips" style="display:flex; margin-top: 4px">
+        <li><a href="#kinh-te" style="background:var(--c-gameplay)">Thức ăn và tổ</a></li>
+        <li><a href="#thang-thua" style="background:var(--c-story)">Thắng thua</a></li>
+        <li><a href="#danh-nhau" style="background:var(--c-armor)">Đánh nhau</a></li>
+        <li><a href="#ban-do" style="background:var(--c-ux)">Bản đồ và thời gian</a></li>
+        <li><a href="#hinh-ten" style="background:var(--c-art)">Hình và tên</a></li>
+        <li><a href="#goi-mvp" style="background:var(--ink); color:var(--bg)">Gói đề xuất cho MVP</a></li>
+      </ul>
+    </nav>
+
+    <section class="branch-sec" id="kinh-te" style="--c: var(--c-gameplay)">
+      <div class="branch-head">
+        <h3>Thức ăn và tổ</h3>
+        <span class="q">Lấy gì để gọi thêm quân?</span>
+      </div>
+      <ul class="notes">
+        <li class="note">
+          <span class="k">Kinh tế</span>
+          <h4>Thức ăn thay cho tiền</h4>
+          <p>Chiếm cây ăn quả, luống rau, thùng rác, ao để có thức ăn mỗi lượt.</p>
+          <div class="tags"><span class="tag">I-072</span></div>
+        </li>
+        <li class="note">
+          <span class="k">Căn cứ</span>
+          <h4>Tổ sinh ra quân</h4>
+          <p>Hang cho bộ binh, tổ trên cây cho không quân, ao cho thuỷ quân.</p>
+          <div class="tags"><span class="tag">I-073</span></div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="branch-sec" id="thang-thua" style="--c: var(--c-story)">
+      <div class="branch-head">
+        <h3>Thắng thua</h3>
+        <span class="q">Ván kết thúc thế nào để không kéo lê?</span>
+      </div>
+      <ul class="notes">
+        <li class="note">
+          <span class="k">Điều kiện thắng</span>
+          <h4>Đồng hồ mùa đông</h4>
+          <p>Hết số lượt định trước thì mùa đông tới. Bầy nào trữ nhiều thức ăn hơn thì thắng.</p>
+          <div class="tags"><span class="tag">I-074</span></div>
+        </li>
+        <li class="note">
+          <span class="k">Điều kiện thắng</span>
+          <h4>Con đầu đàn</h4>
+          <p>Mỗi bầy một con trên bản đồ. Mất đầu đàn là thua.</p>
+          <div class="tags"><span class="tag">I-075</span></div>
+        </li>
+        <li class="note open">
+          <h4>Chọn cách nào, hay cả hai?</h4>
+          <p>Đồng hồ cho ván có độ dài chắc chắn. Đầu đàn kịch tính hơn nhưng khó cân bằng hơn.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="branch-sec" id="danh-nhau" style="--c: var(--c-armor)">
+      <div class="branch-head">
+        <h3>Đánh nhau</h3>
+        <span class="q">Quân nào thắng quân nào, và vì sao?</span>
+      </div>
+      <ul class="notes">
+        <li class="note">
+          <span class="k">Khắc chế</span>
+          <h4>Theo quan hệ tự nhiên</h4>
+          <p>Mèo bắt chuột, chó đuổi mèo, diều hâu bắt gà. Không cần học bảng khắc chế.</p>
+          <div class="tags"><span class="tag">I-076</span></div>
+        </li>
+        <li class="note">
+          <span class="k">Đội hình</span>
+          <h4>Sức mạnh bầy đàn</h4>
+          <p>Quân cùng loài đứng cạnh nhau được cộng sức.</p>
+          <div class="tags"><span class="tag">I-077</span></div>
+        </li>
+        <li class="note">
+          <span class="k">Kỹ năng</span>
+          <h4>Mỗi loài một tiếng kêu</h4>
+          <p>Kỹ năng chủ động, dùng xong phải chờ vài lượt. Gà gáy, chó sủa đuổi địch lùi.</p>
+          <div class="tags"><span class="tag">I-080</span></div>
+        </li>
+        <li class="note">
+          <span class="k">Lên cấp</span>
+          <h4>Quân lão làng</h4>
+          <p>Sống sót qua nhiều trận thì mạnh hơn một chút.</p>
+          <div class="tags"><span class="tag">I-082</span></div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="branch-sec" id="ban-do" style="--c: var(--c-ux)">
+      <div class="branch-head">
+        <h3>Bản đồ và thời gian</h3>
+        <span class="q">Khu vườn trông ra sao, và thay đổi thế nào?</span>
+      </div>
+      <ul class="notes">
+        <li class="note">
+          <span class="k">Địa hình</span>
+          <h4>Địa hình của khu vườn</h4>
+          <p>Cỏ cao để ẩn nấp, bụi rậm, vũng nước, đá, cây cho chim đậu, hàng rào.</p>
+          <div class="tags"><span class="tag">I-081</span></div>
+        </li>
+        <li class="note">
+          <span class="k">Thời gian</span>
+          <h4>Ngày và đêm</h4>
+          <p>Luân phiên theo lượt. Cú, dơi, mèo mạnh vào ban đêm.</p>
+          <div class="tags"><span class="tag">I-078</span></div>
+        </li>
+        <li class="note">
+          <span class="k">Thời tiết</span>
+          <h4>Mưa</h4>
+          <p>Chim khó bay, vịt và ếch mạnh lên.</p>
+          <div class="tags"><span class="tag">I-079</span></div>
+        </li>
+        <li class="note dropped">
+          <span class="k">Gác lại · có thể dùng lại</span>
+          <h4>Nước dâng theo lượt</h4>
+          <p>Ghép được với mưa: mưa to thì ô thấp ngập dần.</p>
+          <div class="tags"><span class="tag">I-054</span></div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="branch-sec" id="hinh-ten" style="--c: var(--c-art)">
+      <div class="branch-head">
+        <h3>Hình và tên</h3>
+        <span class="q">"Trừu tượng hoá" trông thế nào?</span>
+      </div>
+      <ul class="notes">
+        <li class="note">
+          <span class="k">Hình quân</span>
+          <h4>Huy hiệu hình bóng con vật</h4>
+          <p>Mỗi quân một huy hiệu tròn, viền theo màu của bầy. Dễ vẽ, dễ nhìn trên màn hình nhỏ.</p>
+          <div class="tags"><span class="tag">I-100</span></div>
+        </li>
+        <li class="note">
+          <span class="k">Tên game</span>
+          <h4>Giữ Tổ · Bầy · Trước Mùa Đông</h4>
+          <p>Ba tên ứng viên. Chưa kiểm tra trùng tên trên store.</p>
+          <div class="tags"><span class="tag">I-101</span></div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="branch-sec" id="goi-mvp" style="--c: var(--ink)">
+      <div class="branch-head">
+        <h3 style="color: var(--bg)">Gói đề xuất cho MVP</h3>
+        <span class="q">Nếu chỉ được chọn bốn thứ từ chủ đề này</span>
+      </div>
+      <ol class="tests">
+        <li>Tiền đề mùa đông và thức ăn</li>
+        <li>Thức ăn thay cho tiền, tổ sinh ra quân</li>
+        <li>Đồng hồ mùa đông làm điều kiện thắng</li>
+        <li>Khắc chế theo quan hệ tự nhiên</li>
+      </ol>
+      <p class="rule">Các ý còn lại (đầu đàn, bầy đàn, tiếng kêu, ngày đêm, mưa, lão làng) để sau MVP: mỗi ý thêm một luật phải học, nên thêm từng cái một sau khi lõi đã vui.</p>
     </section>
   </section>
 
