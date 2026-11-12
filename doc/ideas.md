@@ -42,9 +42,37 @@ Mọi ý tưởng đều được ghi ở đây, kể cả ý tưởng có thể
 
 | Mã | Ngày | Ý tưởng | Nguồn | Trạng thái | Ghi chú |
 |---|---|---|---|---|---|
-| I-011 | 2026-11-12 | Lịch trình 6 tuần cho một game casual nhỏ | Claude | đang xét | Chi tiết: [roadmap.md](roadmap.md) |
-| I-012 | 2026-11-12 | Game chỉ có một cơ chế chơi chính, mỗi ván 1–3 phút | Claude | đang xét | Giữ phạm vi nhỏ cho game đầu tay |
-| I-013 | 2026-11-12 | Thể loại: puzzle | Claude | mới | Một trong các lựa chọn thể loại, chưa chọn |
-| I-014 | 2026-11-12 | Thể loại: endless runner | Claude | mới | Một trong các lựa chọn thể loại, chưa chọn |
-| I-015 | 2026-11-12 | Thể loại: arcade phản xạ | Claude | mới | Một trong các lựa chọn thể loại, chưa chọn |
-| I-016 | 2026-11-12 | Thể loại: idle / clicker | Claude | mới | Một trong các lựa chọn thể loại, chưa chọn |
+| I-011 | 2026-11-12 | Lịch trình 6 tuần cho một game casual nhỏ | Claude | gác lại | Không còn hợp sau khi chọn thể loại chiến thuật theo lượt; thay bằng I-022. Bản cũ vẫn giữ ở cuối [roadmap.md](roadmap.md) |
+| I-012 | 2026-11-12 | Game chỉ có một cơ chế chơi chính, mỗi ván 1–3 phút | Claude | gác lại | Không hợp thể loại chiến thuật theo lượt (ván dài hơn, nhiều hệ thống hơn); thay bằng I-021 |
+| I-013 | 2026-11-12 | Thể loại: puzzle | Claude | gác lại | Chủ dự án chọn hướng chiến thuật theo lượt (I-019, D-008) |
+| I-014 | 2026-11-12 | Thể loại: endless runner | Claude | gác lại | Chủ dự án chọn hướng chiến thuật theo lượt (I-019, D-008) |
+| I-015 | 2026-11-12 | Thể loại: arcade phản xạ | Claude | gác lại | Chủ dự án chọn hướng chiến thuật theo lượt (I-019, D-008) |
+| I-016 | 2026-11-12 | Thể loại: idle / clicker | Claude | gác lại | Chủ dự án chọn hướng chiến thuật theo lượt (I-019, D-008) |
+| I-019 | 2026-11-12 | Game chiến thuật theo lượt trên bản đồ ô vuông, tham khảo cơ chế của Advance Wars (GBA) | Chủ dự án | đã chốt | D-008 |
+| I-020 | 2026-11-12 | Nội dung tự làm hoàn toàn: tên game, bối cảnh, nhân vật, các loại quân, hình ảnh, nhạc, bản đồ. Chỉ tham khảo cơ chế chung của thể loại, không làm lại Advance Wars | Claude | đã chốt | Điều kiện Claude đặt ra khi nhận code (D-008) |
+| I-021 | 2026-11-12 | Bản MVP nhỏ: bản đồ nhỏ (khoảng 10x8 ô), 4 loại quân, 1 người đấu với máy, thắng khi diệt hết quân hoặc chiếm căn cứ chính | Claude | đang xét | Giữ phạm vi vừa sức cho game đầu tay |
+| I-022 | 2026-11-12 | Lịch trình bản 2, khoảng 9 tuần, cho game chiến thuật theo lượt | Claude | đang xét | Chi tiết: [roadmap.md](roadmap.md); thay cho I-011 |
+
+## Cơ chế chơi
+
+| Mã | Ngày | Ý tưởng | Nguồn | Trạng thái | Ghi chú |
+|---|---|---|---|---|---|
+| I-023 | 2026-11-12 | Chiếm công trình để có tiền mỗi lượt, dùng tiền mua quân | Claude | mới | Đề xuất: làm ở tuần 4, sau khi phần đánh nhau đã vui |
+| I-024 | 2026-11-12 | Địa hình ảnh hưởng tới di chuyển và phòng thủ (đồng bằng, rừng, núi, sông, đường) | Claude | mới | Đề xuất: có trong MVP |
+| I-025 | 2026-11-12 | Bảng khắc chế giữa các loại quân (loại này mạnh với loại kia) | Claude | mới | Đề xuất: có trong MVP |
+| I-026 | 2026-11-12 | Sương mù: chỉ thấy vùng quân mình nhìn được | Claude | mới | Đề xuất: để sau MVP |
+| I-027 | 2026-11-12 | Chỉ huy có kỹ năng đặc biệt, tích năng lượng rồi kích hoạt | Claude | mới | Đề xuất: để sau MVP |
+| I-028 | 2026-11-12 | Hai người chơi chung một máy, chuyền tay nhau | Claude | mới | Đề xuất: dùng cho prototype tuần 1 vì chưa cần viết AI |
+| I-029 | 2026-11-12 | Chơi online với người khác | Claude | mới | Đề xuất: để sau, cần máy chủ |
+| I-030 | 2026-11-12 | Trình tạo bản đồ cho người chơi | Claude | mới | Đề xuất: để sau MVP |
+| I-031 | 2026-11-12 | Chế độ chiến dịch có cốt truyện, nhiều màn nối tiếp | Claude | mới | Đề xuất: để sau MVP |
+
+## Bối cảnh
+
+Game cần bối cảnh riêng (theo I-020). Chưa chọn.
+
+| Mã | Ngày | Ý tưởng | Nguồn | Trạng thái | Ghi chú |
+|---|---|---|---|---|---|
+| I-032 | 2026-11-12 | Bối cảnh: vương quốc fantasy (kiếm sĩ, cung thủ, kỵ binh, pháp sư) | Claude | mới | |
+| I-033 | 2026-11-12 | Bối cảnh: khoa học viễn tưởng (robot, cỗ máy chiến đấu, tàu bay) | Claude | mới | |
+| I-034 | 2026-11-12 | Bối cảnh: quân đồ chơi đánh nhau trên bàn học, sân vườn | Claude | mới | |

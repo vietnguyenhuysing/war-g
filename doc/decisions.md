@@ -11,3 +11,4 @@ Mỗi quyết định một dòng, mã số tăng dần (`D-001`, `D-002`, ...).
 | D-005 | 2026-11-12 | Tính năng phải chơi thử được mới coi là xong | Code viết xong chưa chắc chạy đúng hay chơi vui | I-005 | |
 | D-006 | 2026-11-12 | Chốt phạm vi theo tuần; ý tưởng mới giữa tuần để tuần sau xét | Tránh phình phạm vi, giữ đúng lịch | I-006 | |
 | D-007 | 2026-11-12 | Claude tự commit sau mỗi phần việc xong, không hỏi từng lần; push và đổi lịch sử vẫn phải hỏi | Chủ dự án chọn "Tự commit"; đỡ gián đoạn, lịch sử vẫn đầy đủ | I-017 | |
+| D-008 | 2026-11-12 | Thể loại: chiến thuật theo lượt trên bản đồ ô vuông, tham khảo cơ chế của Advance Wars. Nội dung (tên, bối cảnh, quân, hình, nhạc, bản đồ) tự làm hoàn toàn | Chủ dự án chọn hướng này; phần nội dung tự làm là điều kiện của Claude: chỉ làm game cùng thể loại, không làm lại một game có sẵn | I-019, I-020 | Các thể loại I-013 đến I-016 gác lại |
