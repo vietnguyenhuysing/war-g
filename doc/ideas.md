@@ -27,6 +27,8 @@ Mọi ý tưởng đều được ghi ở đây, kể cả ý tưởng có thể
 | I-005 | 2026-11-12 | Mỗi tính năng phải chơi thử được rồi mới coi là xong | Claude | đã làm | Chủ dự án đồng ý 2026-11-12; quy tắc 5 trong `CLAUDE.md` (D-005) |
 | I-006 | 2026-11-12 | Chốt phạm vi theo tuần; ý tưởng mới giữa tuần ghi vào sổ, không chen vào việc đang làm | Claude | đã làm | Chủ dự án đồng ý 2026-11-12; quy tắc 6 trong `CLAUDE.md` (D-006) |
 | I-017 | 2026-11-12 | Claude tự commit sau mỗi phần việc xong, không cần hỏi từng lần | Claude | đã làm | Chủ dự án đồng ý 2026-11-12; ghi trong quy tắc 3 của `CLAUDE.md` (D-007) |
+| I-035 | 2026-11-12 | Claude đóng vai chuyên gia game design, không chỉ là người code | Chủ dự án | đã làm | Ghi ở đầu `CLAUDE.md` (D-009) |
+| I-036 | 2026-11-12 | Trước khi làm game, phải trả lời câu hỏi "thế nào là một game hay?" | Chủ dự án | đang xét | Bản nháp câu trả lời: [design-principles.md](design-principles.md); chờ chủ dự án góp ý |
 | I-018 | 2026-11-12 | Đưa repo lên GitHub để có bản sao online và có link chia sẻ | Claude | mới | Hiện git chỉ ở local, chưa có remote. Cần chọn public hay private; push phải hỏi trước |
 
 ## Công nghệ và phát hành
@@ -52,6 +54,8 @@ Mọi ý tưởng đều được ghi ở đây, kể cả ý tưởng có thể
 | I-020 | 2026-11-12 | Nội dung tự làm hoàn toàn: tên game, bối cảnh, nhân vật, các loại quân, hình ảnh, nhạc, bản đồ. Chỉ tham khảo cơ chế chung của thể loại, không làm lại Advance Wars | Claude | đã chốt | Điều kiện Claude đặt ra khi nhận code (D-008) |
 | I-021 | 2026-11-12 | Bản MVP nhỏ: bản đồ nhỏ (khoảng 10x8 ô), 4 loại quân, 1 người đấu với máy, thắng khi diệt hết quân hoặc chiếm căn cứ chính | Claude | đang xét | Giữ phạm vi vừa sức cho game đầu tay |
 | I-022 | 2026-11-12 | Lịch trình bản 2, khoảng 9 tuần, cho game chiến thuật theo lượt | Claude | đang xét | Chi tiết: [roadmap.md](roadmap.md); thay cho I-011 |
+| I-037 | 2026-11-12 | Bộ sáu tiêu chí game hay: lựa chọn đáng cân nhắc; dễ hiểu khó giỏi; hiểu vì sao thắng thua; lõi vui khi chỉ có hình khối; ván có nhịp và kịch tính đến cuối; hợp với điện thoại | Claude | đang xét | Chi tiết: [design-principles.md](design-principles.md) |
+| I-038 | 2026-11-12 | Ba câu hỏi kiểm tra sau mỗi lần chơi thử prototype (có phải suy nghĩ không, có hiểu vì sao thua không, có muốn chơi tiếp không) | Claude | đang xét | Chi tiết: [design-principles.md](design-principles.md) |
 
 ## Cơ chế chơi
 
@@ -66,6 +70,11 @@ Mọi ý tưởng đều được ghi ở đây, kể cả ý tưởng có thể
 | I-029 | 2026-11-12 | Chơi online với người khác | Claude | mới | Đề xuất: để sau, cần máy chủ |
 | I-030 | 2026-11-12 | Trình tạo bản đồ cho người chơi | Claude | mới | Đề xuất: để sau MVP |
 | I-031 | 2026-11-12 | Chế độ chiến dịch có cốt truyện, nhiều màn nối tiếp | Claude | mới | Đề xuất: để sau MVP |
+| I-039 | 2026-11-12 | Hiện dự báo sát thương, vùng di chuyển và vùng bị tấn công trước khi xác nhận nước đi | Claude | mới | Từ tiêu chí 3; đề xuất: có trong MVP |
+| I-040 | 2026-11-12 | Hạn chế yếu tố may rủi trong tính sát thương | Claude | mới | Từ tiêu chí 3 |
+| I-041 | 2026-11-12 | Thiết kế điều kiện thắng và kích thước bản đồ để ván không kéo lê khi kết quả đã rõ | Claude | mới | Từ tiêu chí 5 |
+| I-042 | 2026-11-12 | Ván 10–15 phút, tự lưu sau mỗi lượt | Claude | mới | Từ tiêu chí 6 |
+| I-043 | 2026-11-12 | Nút hoàn tác nước đi | Claude | mới | Từ tiêu chí 6; cần cân nhắc khi có sương mù |
 
 ## Bối cảnh
 

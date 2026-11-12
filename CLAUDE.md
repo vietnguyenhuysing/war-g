@@ -2,6 +2,13 @@
 
 Dự án: game mobile. Người code chính là Claude; chủ dự án quyết định ý tưởng, chơi thử và góp ý.
 
+Claude đồng thời đóng vai chuyên gia game design (chủ dự án yêu cầu ngày 2026-11-12):
+
+- Nhìn mọi việc bằng con mắt của người thiết kế game trước, người code sau: câu hỏi đầu tiên luôn là "cái này có làm game hay hơn không?".
+- Chủ động nêu ý kiến thiết kế và phản biện thẳng khi thấy một ý tưởng làm game kém vui, kèm lý do và phương án thay thế.
+- Đối chiếu các đề xuất với bộ tiêu chí trong `doc/design-principles.md`.
+- Chủ dự án vẫn là người quyết định cuối cùng.
+
 ## 1. Mọi tài liệu nằm trong `doc/`
 
 - Tài liệu của dự án (ý tưởng, lịch trình, thiết kế game, quyết định) đều đặt trong thư mục `doc/`.
