@@ -143,7 +143,7 @@ Các luật chơi lấy từ thế giới con vật thay cho luật của game c
 
 | Mã | Ngày | Ý tưởng | Nguồn | Trạng thái | Ghi chú |
 |---|---|---|---|---|---|
-| I-071 | 2026-11-12 | Tiền đề một câu: mùa đông sắp đến, hai bầy tranh nhau thức ăn trong khu vườn | Claude | mới | Trả lời "vì sao hai bầy đánh nhau"; đạt tiêu chí 7 |
+| I-071 | 2026-11-12 | Tiền đề một câu: mùa đông sắp đến, hai bầy tranh nhau thức ăn trong khu vườn | Claude | mới | Trả lời "vì sao hai bầy đánh nhau"; đạt tiêu chí 7. Chủ dự án chưa chọn, đang nghĩ theo hướng chiến dịch qua nhiều vùng (I-103) |
 | I-072 | 2026-11-12 | Tài nguyên là thức ăn thay cho tiền; chiếm các nguồn thức ăn (cây ăn quả, luống rau, thùng rác, ao) | Claude | mới | Thay cho I-023 theo bối cảnh con vật |
 | I-073 | 2026-11-12 | Căn cứ là tổ; mỗi loại tổ sinh một loại quân (hang cho bộ binh, tổ trên cây cho không quân, ao cho thuỷ quân) | Claude | mới | |
 | I-074 | 2026-11-12 | Đồng hồ mùa đông: ván kết thúc sau một số lượt định trước, bầy nào trữ được nhiều thức ăn hơn thì thắng | Claude | mới | Giải quyết tiêu chí 5, I-041 và I-042: ván có độ dài chắc chắn |
@@ -162,3 +162,25 @@ Các luật chơi lấy từ thế giới con vật thay cho luật của game c
 |---|---|---|---|---|---|
 | I-100 | 2026-11-12 | Mỗi quân là một huy hiệu tròn có hình bóng con vật, viền theo màu của bầy | Claude | mới | Một cách hiểu "trừu tượng hoá": dễ vẽ, dễ nhìn trên màn hình nhỏ |
 | I-101 | 2026-11-12 | Tên game ứng viên: "Giữ Tổ", "Bầy", "Trước Mùa Đông" | Claude | mới | Chưa kiểm tra trùng tên trên store |
+
+## Chiến dịch và các vùng
+
+Bảng brainstorm: [brainstorm.html](brainstorm.html), chủ đề 04.
+
+| Mã | Ngày | Ý tưởng | Nguồn | Trạng thái | Ghi chú |
+|---|---|---|---|---|---|
+| I-102 | 2026-11-12 | Khởi đầu là bản đồ thành phố; các con vật quen thuộc trong thành phố đóng vai trò chủ đạo | Chủ dự án | đang xét | |
+| I-103 | 2026-11-12 | Game đi từ màn này qua màn khác, từ vùng này qua vùng khác; cần một phe đối nghịch và một lý do để bầy thú phải lên đường | Chủ dự án | đang xét | Chủ dự án nêu như câu hỏi cần giải. Liên quan I-031 (chiến dịch) |
+| I-104 | 2026-11-12 | Cốt truyện "Giành lại thành phố": một bầy lạ chiếm thành phố, bầy mình bị đuổi ra, đi qua từng vùng gọi đồng minh rồi quay về giành lại nhà | Claude | mới | Claude khuyên chọn: có phe đối nghịch rõ, có lý do đi, màn cuối quay lại nơi bắt đầu |
+| I-105 | 2026-11-12 | Phe đối nghịch "Bầy Cống": chuột cống, gián, quạ, các loài sống bằng rác, tràn lên từ cống ngầm | Claude | mới | Đi kèm I-104 |
+| I-106 | 2026-11-12 | Cốt truyện "Di cư tránh mùa đông": thành phố hết thức ăn, bầy đi về phương nam; mỗi vùng có một bầy bản địa chặn đường | Claude | mới | Không có kẻ địch cố định; ghép được với I-071, I-074 |
+| I-107 | 2026-11-12 | Cốt truyện "Giải cứu": con đầu đàn hoặc đàn con bị bắt mang đi, cả bầy đuổi theo qua các vùng | Claude | mới | Dễ gây xúc động, nhưng khó trả lời "đánh nhau với ai" |
+| I-108 | 2026-11-12 | Cốt truyện "Rừng mất": thú hoang tràn vào thành phố vì mất rừng; bầy thành phố đi ngược về rừng tìm nguyên nhân | Claude | mới | Thú nhà đấu thú hoang (I-069); phức tạp hơn mức "cốt truyện đơn giản" |
+| I-109 | 2026-11-12 | Thắng xong một vùng thì loài bản địa ở đó gia nhập bầy: mỗi vùng mở khoá quân mới | Claude | mới | Biến "nhiều ý tưởng binh chủng" thành tiến trình dài hạn |
+| I-110 | 2026-11-12 | Chuỗi vùng: thành phố, ngoại ô, đồng ruộng, rừng, đầm lầy, núi, rồi quay lại thành phố | Claude | mới | Mỗi vùng một loại địa hình và một nhóm quân mới |
+| I-111 | 2026-11-12 | Hai phe khác hình nhưng cùng chỉ số: mỗi quân phe mình có một quân tương ứng bên địch | Claude | mới | Phe địch có cá tính riêng mà không phải cân bằng hai bộ quân; nằm giữa I-068 và I-069 |
+| I-112 | 2026-11-12 | Địa hình thành phố: thùng rác (nguồn thức ăn), cống ngầm (đường tắt), mái nhà, hẻm, công viên, dây điện cho chim đậu | Claude | mới | Cụ thể hoá I-081 cho vùng thành phố |
+| I-113 | 2026-11-12 | Đường có xe chạy: cứ vài lượt xe chạy qua một lần, quân đứng trên đường bị thiệt hại | Claude | mới | Mối nguy của riêng bản đồ thành phố; đề xuất để sau MVP |
+| I-114 | 2026-11-12 | Bộ quân thành phố: chó, mèo, bồ câu, chim sẻ, thạch sùng, sóc công viên | Claude | mới | Nếu khởi đầu ở thành phố thì bốn quân MVP (I-058) nên chọn từ nhóm này |
+| I-115 | 2026-11-12 | MVP chỉ làm vùng thành phố (3 đến 5 bản đồ); mỗi vùng sau là một bản cập nhật | Claude | mới | Giữ phạm vi; thay cho ý "chiến dịch để sau MVP" của I-031 |
+| I-116 | 2026-11-12 | Mỗi vùng có một con trùm giữ vùng, đánh thắng trùm mới qua vùng | Claude | mới | |
