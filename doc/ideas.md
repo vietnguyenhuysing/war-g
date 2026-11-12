@@ -86,6 +86,14 @@ Game cần bối cảnh riêng (theo I-020). Chưa chọn.
 
 | Mã | Ngày | Ý tưởng | Nguồn | Trạng thái | Ghi chú |
 |---|---|---|---|---|---|
-| I-032 | 2026-11-12 | Bối cảnh: vương quốc fantasy (kiếm sĩ, cung thủ, kỵ binh, pháp sư) | Claude | mới | |
+| I-032 | 2026-11-12 | Bối cảnh: vương quốc fantasy (kiếm sĩ, cung thủ, kỵ binh, pháp sư) | Claude | đang xét | Chủ dự án cũng nêu hướng fantasy khi bàn nhánh cốt truyện |
 | I-033 | 2026-11-12 | Bối cảnh: khoa học viễn tưởng (robot, cỗ máy chiến đấu, tàu bay) | Claude | mới | |
 | I-034 | 2026-11-12 | Bối cảnh: quân đồ chơi đánh nhau trên bàn học, sân vườn | Claude | mới | |
+| I-048 | 2026-11-12 | Cốt truyện đơn giản, không phức tạp, vì là game mobile | Chủ dự án | đã chốt | D-010 |
+| I-049 | 2026-11-12 | Bối cảnh: chiến tranh hiện đại, giống game tham khảo | Chủ dự án | đang xét | Nhận xét của Claude: vai trò các quân dễ hiểu nhất, nhưng giống game tham khảo nhất nên khó có cá tính riêng |
+| I-050 | 2026-11-12 | Bối cảnh: thần thoại | Chủ dự án | đang xét | Nhận xét của Claude: cá tính mạnh nếu chọn chuyện ai cũng biết; xem I-053 |
+| I-051 | 2026-11-12 | Bối cảnh: thú cưng | Chủ dự án | đang xét | Nhận xét của Claude: dễ thương, rộng người chơi; phải thiết kế kỹ để nhìn là biết con nào khắc con nào; xem I-055 |
+| I-052 | 2026-11-12 | Bốn tiêu chí cho cốt truyện và thế giới: hiểu trong 10 giây; nhìn là biết quân nào làm gì; có cá tính riêng; kể bằng ván chơi, không bằng chữ | Claude | đang xét | Chi tiết: [design-principles.md](design-principles.md), tiêu chí 7 đến 10 |
+| I-053 | 2026-11-12 | Thần thoại Việt Nam: Sơn Tinh đấu Thủy Tinh, phe núi đấu phe nước | Claude | mới | Truyện ai ở Việt Nam cũng biết, kể trong một câu; ít game dùng |
+| I-054 | 2026-11-12 | Cơ chế nước dâng theo lượt: nước ngập dần các ô thấp, bản đồ thu hẹp, ép hai bên giao tranh | Claude | mới | Đi kèm I-053; giải quyết tiêu chí 5 và I-041 (ván không kéo lê); có thể là điểm khác biệt của game |
+| I-055 | 2026-11-12 | Thú cưng tranh giành ngôi nhà và khu vườn (chó, mèo, chim, chuột, ...) | Claude | mới | Một cách cụ thể hoá I-051; không bạo lực, hợp mọi lứa tuổi; có thể ghép với I-034 |
