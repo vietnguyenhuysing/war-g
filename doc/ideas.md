@@ -56,6 +56,9 @@ Mọi ý tưởng đều được ghi ở đây, kể cả ý tưởng có thể
 | I-022 | 2026-11-12 | Lịch trình bản 2, khoảng 9 tuần, cho game chiến thuật theo lượt | Claude | đang xét | Chi tiết: [roadmap.md](roadmap.md); thay cho I-011 |
 | I-037 | 2026-11-12 | Bộ sáu tiêu chí game hay: lựa chọn đáng cân nhắc; dễ hiểu khó giỏi; hiểu vì sao thắng thua; lõi vui khi chỉ có hình khối; ván có nhịp và kịch tính đến cuối; hợp với điện thoại | Claude | đang xét | Chi tiết: [design-principles.md](design-principles.md) |
 | I-038 | 2026-11-12 | Ba câu hỏi kiểm tra sau mỗi lần chơi thử prototype (có phải suy nghĩ không, có hiểu vì sao thua không, có muốn chơi tiếp không) | Claude | đang xét | Chi tiết: [design-principles.md](design-principles.md) |
+| I-044 | 2026-11-12 | Một game gồm nhiều thành phần (cốt truyện, gameplay, ...); bộ tiêu chí game hay phải xét từng thành phần, không chỉ gameplay | Chủ dự án | đang xét | Chủ dự án nhận ra sáu tiêu chí của I-037 chủ yếu nói về gameplay |
+| I-045 | 2026-11-12 | Chia game thành năm thành phần: gameplay; cốt truyện và thế giới; hình ảnh và âm thanh; cảm giác điều khiển và giao diện; tiến trình dài hạn | Claude | đang xét | Ghi ở phần "Phạm vi" của [design-principles.md](design-principles.md) |
+| I-046 | 2026-11-12 | Chọn bối cảnh và cốt truyện sớm (khoảng tuần 2) vì nó quyết định tên và vai trò các loại quân | Claude | mới | |
 
 ## Cơ chế chơi
 

@@ -8,6 +8,20 @@ Một game hay là game liên tục đặt người chơi trước những **l�
 
 Game hay không phải là game có nhiều tính năng, nhiều nội dung hay hình đẹp. Những thứ đó chỉ làm một game vốn đã hay trở nên hay hơn.
 
+## Phạm vi của bản nháp này
+
+Một game gồm năm thành phần (I-045):
+
+| Thành phần | Trả lời câu hỏi | Bản nháp này đã nói tới chưa |
+|---|---|---|
+| Gameplay (luật chơi, cơ chế) | Người chơi làm gì, quyết định gì? | Có: tiêu chí 1 đến 5 |
+| Cốt truyện và thế giới | Vì sao đánh nhau, mình là ai, đối thủ là ai? | Chưa |
+| Hình ảnh và âm thanh | Game nhìn và nghe ra sao? | Chưa |
+| Cảm giác điều khiển và giao diện | Bấm có sướng tay không, có dễ thao tác không? | Một phần: tiêu chí 6 |
+| Tiến trình dài hạn | Vì sao ngày mai người chơi mở game lại? | Chưa |
+
+Sáu tiêu chí dưới đây vì vậy mới là tiêu chí cho **gameplay** và một phần giao diện. Ba thành phần còn lại chưa có tiêu chí (I-044).
+
 ## Sáu tiêu chí
 
 ### 1. Mỗi lựa chọn đều đáng cân nhắc
