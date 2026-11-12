@@ -1,0 +1,42 @@
+# Quy tắc làm việc
+
+Dự án: game mobile. Người code chính là Claude; chủ dự án quyết định ý tưởng, chơi thử và góp ý.
+
+## 1. Mọi tài liệu nằm trong `doc/`
+
+- Tài liệu của dự án (ý tưởng, lịch trình, thiết kế game, quyết định) đều đặt trong thư mục `doc/`.
+- `doc/README.md` là mục lục: thêm file mới vào `doc/` thì thêm một dòng vào mục lục.
+
+## 2. Mọi ý tưởng phải được ghi lại và cất giữ
+
+- Ý tưởng nào xuất hiện trong lúc trao đổi cũng ghi vào `doc/ideas.md`, kể cả ý tưởng có thể sẽ không dùng.
+- Áp dụng cho ý tưởng của cả hai bên: chủ dự án nêu ra hoặc Claude đề xuất.
+- Ghi ngay trong lượt trao đổi mà ý tưởng xuất hiện, không để dồn.
+- Không bao giờ xoá ý tưởng. Ý tưởng không dùng thì đổi trạng thái thành `gác lại` hoặc `loại` và ghi lý do.
+- Cách ghi và các trạng thái: xem phần đầu của `doc/ideas.md`.
+
+## 3. Dùng git để lưu lịch sử thay đổi
+
+- Dự án là một git repo, nhánh chính là `main`.
+- Mỗi commit gói một phần việc trọn vẹn, message nói rõ thay đổi gì.
+- Claude tự commit sau mỗi phần việc xong, không cần hỏi từng lần (chủ dự án đồng ý ngày 2026-11-12).
+- Chỉ áp dụng cho commit trong repo này. Push lên remote, đổi lịch sử (amend, rebase, reset) hay xoá nhánh thì vẫn phải hỏi trước.
+- File sinh ra khi build (`node_modules/`, `dist/`, ...) đưa vào `.gitignore`, không commit.
+
+## 4. Ghi nhật ký quyết định
+
+- Mỗi khi chốt một việc (công nghệ, thể loại, tính năng giữ hay bỏ, ...) thì ghi vào `doc/decisions.md`: chốt gì, vì sao, liên quan tới ý tưởng nào.
+- Đổi quyết định thì ghi một dòng mới và đánh dấu dòng cũ là đã bị thay thế, không sửa đè dòng cũ.
+- Đồng thời cập nhật trạng thái của ý tưởng liên quan trong `doc/ideas.md`.
+
+## 5. Chơi thử được mới coi là xong
+
+- Một tính năng chỉ được coi là xong khi đã chạy và chơi thử được, không chỉ là code đã viết.
+- Claude tự chạy và kiểm tra trước, rồi báo rõ phần nào đã kiểm tra, phần nào chưa.
+- Chủ dự án chơi thử và là người quyết định cuối cùng.
+
+## 6. Chốt phạm vi theo tuần
+
+- Đầu mỗi tuần chốt danh sách việc sẽ làm trong tuần, ghi vào `doc/roadmap.md`.
+- Ý tưởng mới nảy ra giữa tuần thì ghi vào `doc/ideas.md` và để tuần sau xét, không chen vào việc đang làm.
+- Ngoại lệ: chủ dự án nói rõ là muốn làm ngay.
