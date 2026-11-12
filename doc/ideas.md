@@ -29,6 +29,7 @@ Mọi ý tưởng đều được ghi ở đây, kể cả ý tưởng có thể
 | I-017 | 2026-11-12 | Claude tự commit sau mỗi phần việc xong, không cần hỏi từng lần | Claude | đã làm | Chủ dự án đồng ý 2026-11-12; ghi trong quy tắc 3 của `CLAUDE.md` (D-007) |
 | I-035 | 2026-11-12 | Claude đóng vai chuyên gia game design, không chỉ là người code | Chủ dự án | đã làm | Ghi ở đầu `CLAUDE.md` (D-009) |
 | I-036 | 2026-11-12 | Trước khi làm game, phải trả lời câu hỏi "thế nào là một game hay?" | Chủ dự án | đang xét | Bản nháp câu trả lời: [design-principles.md](design-principles.md); chờ chủ dự án góp ý |
+| I-047 | 2026-11-12 | Có một file HTML trình bày các chủ đề thiết kế theo kiểu brainstorm; chủ đề đầu tiên là "Thế nào là 1 game hay" | Chủ dự án | đã làm | [brainstorm.html](brainstorm.html); chủ đề sau thêm vào cùng file |
 | I-018 | 2026-11-12 | Đưa repo lên GitHub để có bản sao online và có link chia sẻ | Claude | mới | Hiện git chỉ ở local, chưa có remote. Cần chọn public hay private; push phải hỏi trước |
 
 ## Công nghệ và phát hành

@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bảng brainstorm</title>
+<style>
+  :root {
+    --bg: #f6f3ea;
+    --dot: #dcd6c6;
+    --ink: #23211c;
+    --muted: #6a6558;
+    --line: #b9b2a0;
+    --panel: #fffdf7;
+    --note-ink: #23211c;
+    --c-gameplay: #ffe27a;
+    --c-story: #ffc2cf;
+    --c-art: #b9dcff;
+    --c-ux: #c3ecb2;
+    --c-progress: #dccbff;
+    --shadow: 0 1px 1px rgba(40, 34, 20, .10), 0 6px 14px rgba(40, 34, 20, .10);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #1d1e22;
+      --dot: #30323a;
+      --ink: #ecebe6;
+      --muted: #a5a39b;
+      --line: #575962;
+      --panel: #26282e;
+      --c-gameplay: #e6cc66;
+      --c-story: #e6a8b6;
+      --c-art: #a2c4e6;
+      --c-ux: #a8d199;
+      --c-progress: #c3b2e8;
+      --shadow: 0 1px 1px rgba(0, 0, 0, .35), 0 6px 14px rgba(0, 0, 0, .35);
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background-color: var(--bg);
+    background-image: radial-gradient(var(--dot) 1.2px, transparent 1.2px);
+    background-size: 22px 22px;
+    color: var(--ink);
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  a { color: inherit; }
+
+  .page { max-width: 1120px; margin: 0 auto; padding: 20px 16px 64px; }
+
+  /* Thanh trên cùng */
+  .top {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px;
+    padding-bottom: 14px; border-bottom: 2px dashed var(--line);
+  }
+  .top h1 { margin: 0; font-size: 18px; letter-spacing: .02em; }
+  .topics { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .topics a {
+    display: inline-block; padding: 4px 12px; border-radius: 999px;
+    border: 1.5px solid var(--ink); text-decoration: none; font-size: 14px; font-weight: 600;
+  }
+  .topics a[aria-current="true"] { background: var(--ink); color: var(--bg); }
+
+  /* Chủ đề */
+  .topic { padding-top: 28px; }
+  .topic-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
+  .topic-num { font-size: 14px; font-weight: 700; color: var(--muted); letter-spacing: .08em; }
+  .topic-head h2 { margin: 0; font-size: clamp(28px, 5vw, 44px); line-height: 1.15; text-wrap: balance; }
+  .stamp {
+    display: inline-block; margin-top: 10px; padding: 2px 10px;
+    border: 1.5px solid var(--muted); border-radius: 6px;
+    color: var(--muted); font-size: 13px; font-weight: 600; rotate: -1deg;
+  }
+
+  /* Câu trả lời ngắn */
+  .answer {
+    margin-top: 22px; padding: 18px; background: var(--panel);
+    border: 2px solid var(--ink); border-radius: 14px; box-shadow: var(--shadow);
+  }
+  .label { margin: 0 0 10px; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .chain { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 0; padding: 0; list-style: none; }
+  .chain li { display: flex; align-items: center; gap: 10px; font-size: clamp(17px, 2.4vw, 21px); font-weight: 700; }
+  .chain li span { padding: 6px 14px; border-radius: 10px; background: var(--c-gameplay); color: var(--note-ink); }
+  .chain li + li::before { content: "→"; color: var(--muted); font-weight: 400; }
+  .answer p { margin: 12px 0 0; max-width: 70ch; }
+  .not { color: var(--muted); }
+  .not s { text-decoration-thickness: 2px; }
+
+  /* Sơ đồ nhánh */
+  .map { margin-top: 26px; }
+  .map svg { display: block; width: 100%; height: auto; }
+  .map text { font-family: inherit; fill: var(--note-ink); }
+  .map .branch { fill: none; stroke-width: 5; stroke-linecap: round; }
+  .map .node rect { stroke: var(--ink); stroke-width: 1.5; }
+  .map .node:hover rect { stroke-width: 3; }
+  .map .t { font-size: 17px; font-weight: 700; }
+  .map .s { font-size: 13px; }
+  .map .center ellipse { fill: var(--ink); }
+  .map .center text { fill: var(--bg); font-size: 22px; font-weight: 800; }
+  .chips { display: none; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .chips a {
+    display: inline-block; padding: 6px 12px; border-radius: 10px;
+    color: var(--note-ink); text-decoration: none; font-weight: 700; font-size: 14px;
+    border: 1.5px solid var(--ink);
+  }
+  @media (max-width: 700px) {
+    .map svg { display: none; }
+    .chips { display: flex; }
+  }
+
+  /* Nhánh */
+  .branch-sec { margin-top: 34px; scroll-margin-top: 12px; }
+  .branch-head {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px;
+    padding-bottom: 8px; border-bottom: 4px solid var(--c);
+  }
+  .branch-head h3 {
+    margin: 0; padding: 4px 14px; border-radius: 10px;
+    background: var(--c); color: var(--note-ink); font-size: 19px;
+  }
+  .branch-head .q { font-style: italic; color: var(--muted); }
+  .pill {
+    margin-left: auto; padding: 2px 10px; border-radius: 999px;
+    border: 1.5px solid var(--line); font-size: 13px; font-weight: 600; color: var(--muted); white-space: nowrap;
+  }
+  .pill.empty { border-style: dashed; }
+
+  .notes {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 18px; margin: 18px 0 0; padding: 0; list-style: none;
+  }
+  .note {
+    padding: 14px 14px 12px; min-height: 132px;
+    background: var(--c); color: var(--note-ink);
+    border-radius: 3px 3px 14px 3px; box-shadow: var(--shadow);
+    transition: rotate .15s ease, translate .15s ease;
+  }
+  .note:nth-child(3n+1) { rotate: -1deg; }
+  .note:nth-child(3n+2) { rotate: .8deg; }
+  .note:nth-child(3n)   { rotate: -.4deg; }
+  .note:hover { rotate: 0deg; translate: 0 -2px; }
+  .note .k { display: block; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; opacity: .7; }
+  .note h4 { margin: 2px 0 6px; font-size: 17px; line-height: 1.25; }
+  .note p { margin: 0; font-size: 14px; line-height: 1.45; }
+  .note .tags { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 4px; }
+  .tag {
+    padding: 0 7px; border-radius: 5px; background: rgba(0, 0, 0, .12);
+    font: 600 12px/1.7 ui-monospace, Consolas, monospace;
+  }
+  /* Câu hỏi mở: viền đứt, nền trong */
+  .note.open {
+    background: transparent; color: var(--ink);
+    border: 2px dashed var(--c); box-shadow: none; border-radius: 12px;
+  }
+  .note.open h4::before { content: "? "; font-weight: 800; }
+  .note.open .tag { background: var(--c); color: var(--note-ink); }
+
+  /* Phép thử */
+  .tests { counter-reset: t; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin: 16px 0 0; padding: 0; list-style: none; }
+  .tests li {
+    counter-increment: t; padding: 14px; background: var(--panel);
+    border: 1.5px solid var(--line); border-radius: 12px; font-weight: 600;
+  }
+  .tests li::before {
+    content: counter(t); display: inline-grid; place-items: center;
+    width: 26px; height: 26px; margin-right: 8px; border-radius: 50%;
+    background: var(--ink); color: var(--bg); font-size: 14px;
+  }
+  .rule { margin: 12px 0 0; color: var(--muted); max-width: 75ch; }
+
+  /* Chú giải */
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 22px 0 0; padding: 0; list-style: none; font-size: 14px; color: var(--muted); }
+  .legend li { display: flex; align-items: center; gap: 8px; }
+  .sw { width: 22px; height: 16px; border-radius: 3px; }
+  .sw.solid { background: var(--c-gameplay); }
+  .sw.dashed { border: 2px dashed var(--c-story); }
+
+  footer { margin-top: 48px; padding-top: 14px; border-top: 2px dashed var(--line); font-size: 14px; color: var(--muted); }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .note { transition: none; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="top">
+    <h1>Bảng brainstorm</h1>
+    <!-- Mỗi chủ đề mới: thêm một <li> ở đây và một <section class="topic"> bên dưới. -->
+    <ul class="topics">
+      <li><a href="#game-hay" aria-current="true">01 · Thế nào là 1 game hay?</a></li>
+    </ul>
+  </header>
+
+  <!-- ===================== CHỦ ĐỀ 01 ===================== -->
+  <section class="topic" id="game-hay">
+    <div class="topic-head">
+      <span class="topic-num">CHỦ ĐỀ 01</span>
+      <h2>Thế nào là 1 game hay?</h2>
+    </div>
+    <span class="stamp">Bản nháp · 12/11/2026 · chưa chốt</span>
+
+    <div class="answer">
+      <p class="label">Câu trả lời ngắn (ý của Claude)</p>
+      <ul class="chain">
+        <li><span>Lựa chọn đáng cân nhắc</span></li>
+        <li><span>Thấy rõ hậu quả</span></li>
+        <li><span>Muốn thử lại để làm tốt hơn</span></li>
+      </ul>
+      <p>Một game hay liên tục đặt người chơi trước những lựa chọn đáng cân nhắc, cho họ thấy rõ hậu quả, và khiến họ muốn thử lại.</p>
+      <p class="not">Không phải: <s>nhiều tính năng</s> · <s>nhiều nội dung</s> · <s>hình đẹp</s>. Những thứ này chỉ làm một game vốn đã hay trở nên hay hơn.</p>
+    </div>
+
+    <!-- Sơ đồ: một câu hỏi, năm nhánh -->
+    <nav class="map" aria-label="Năm thành phần của một game">
+      <svg viewBox="0 0 920 440" role="img" aria-label="Sơ đồ nhánh: câu hỏi ở giữa, năm thành phần của game xung quanh">
+        <path class="branch" stroke="var(--c-gameplay)" d="M460 220 Q300 90 260 80"/>
+        <path class="branch" stroke="var(--c-story)"    d="M460 220 Q620 90 660 80"/>
+        <path class="branch" stroke="var(--c-art)"      d="M460 220 Q640 330 680 330"/>
+        <path class="branch" stroke="var(--c-ux)"       d="M460 220 L460 361"/>
+        <path class="branch" stroke="var(--c-progress)" d="M460 220 Q280 330 240 330"/>
+
+        <g class="center">
+          <ellipse cx="460" cy="220" rx="170" ry="56"/>
+          <text x="460" y="228" text-anchor="middle">Thế nào là 1 game hay?</text>
+        </g>
+
+        <a class="node" href="#gameplay">
+          <rect x="40" y="49" width="220" height="62" rx="14" fill="var(--c-gameplay)"/>
+          <text class="t" x="150" y="76" text-anchor="middle">Gameplay</text>
+          <text class="s" x="150" y="97" text-anchor="middle">5 tiêu chí</text>
+        </a>
+        <a class="node" href="#cot-truyen">
+          <rect x="660" y="49" width="220" height="62" rx="14" fill="var(--c-story)"/>
+          <text class="t" x="770" y="76" text-anchor="middle">Cốt truyện và thế giới</text>
+          <text class="s" x="770" y="97" text-anchor="middle">chưa có tiêu chí</text>
+        </a>
+        <a class="node" href="#hinh-am">
+          <rect x="680" y="299" width="220" height="62" rx="14" fill="var(--c-art)"/>
+          <text class="t" x="790" y="326" text-anchor="middle">Hình ảnh và âm thanh</text>
+          <text class="s" x="790" y="347" text-anchor="middle">chưa có tiêu chí</text>
+        </a>
+        <a class="node" href="#dieu-khien">
+          <rect x="340" y="361" width="240" height="62" rx="14" fill="var(--c-ux)"/>
+          <text class="t" x="460" y="388" text-anchor="middle">Điều khiển và giao diện</text>
+          <text class="s" x="460" y="409" text-anchor="middle">1 tiêu chí</text>
+        </a>
+        <a class="node" href="#tien-trinh">
+          <rect x="20" y="299" width="220" height="62" rx="14" fill="var(--c-progress)"/>
+          <text class="t" x="130" y="326" text-anchor="middle">Tiến trình dài hạn</text>
+          <text class="s" x="130" y="347" text-anchor="middle">chưa có tiêu chí</text>
+        </a>
+      </svg>
+
+      <ul class="chips">
+        <li><a href="#gameplay" style="background:var(--c-gameplay)">Gameplay</a></li>
+        <li><a href="#cot-truyen" style="background:var(--c-story)">Cốt truyện và thế giới</a></li>
+        <li><a href="#hinh-am" style="background:var(--c-art)">Hình ảnh và âm thanh</a></li>
+        <li><a href="#dieu-khien" style="background:var(--c-ux)">Điều khiển và giao diện</a></li>
+        <li><a href="#tien-trinh" style="background:var(--c-progress)">Tiến trình dài hạn</a></li>
+      </ul>
+    </nav>
+
+    <ul class="legend">
+      <li><span class="sw solid"></span> Giấy nhớ màu: ý đã có</li>
+      <li><span class="sw dashed"></span> Viền đứt: câu hỏi còn bỏ ngỏ</li>
+      <li><span class="tag">I-039</span> Mã ý tưởng trong sổ (ideas.md)</li>
+    </ul>
+
+    <!-- Nhánh 1 -->
+    <section class="branch-sec" id="gameplay" style="--c: var(--c-gameplay)">
+      <div class="branch-head">
+        <h3>Gameplay</h3>
+        <span class="q">Người chơi làm gì, quyết định gì?</span>
+        <span class="pill">5 tiêu chí · bản nháp</span>
+      </div>
+      <ul class="notes">
+        <li class="note">
+          <span class="k">Tiêu chí 1</span>
+          <h4>Mỗi lựa chọn đều đáng cân nhắc</h4>
+          <p>Mỗi lượt có ít nhất hai nước đi làm mình phân vân. Có một nước luôn tốt nhất thì không còn là lựa chọn.</p>
+        </li>
+        <li class="note">
+          <span class="k">Tiêu chí 2</span>
+          <h4>Dễ hiểu, khó giỏi</h4>
+          <p>Luật ít, học trong vài phút. Ít loại quân nhưng mỗi loại một vai trò rõ, con số nhỏ dễ nhẩm.</p>
+        </li>
+        <li class="note">
+          <span class="k">Tiêu chí 3</span>
+          <h4>Hiểu vì sao thắng, vì sao thua</h4>
+          <p>Game báo trước điều sẽ xảy ra. Thua mà thấy "lẽ ra mình nên làm khác" thì mới chơi lại.</p>
+          <div class="tags"><span class="tag">I-039</span><span class="tag">I-040</span></div>
+        </li>
+        <li class="note">
+          <span class="k">Tiêu chí 4</span>
+          <h4>Lõi vui khi chỉ có hình khối</h4>
+          <p>Chọn quân, di chuyển, đánh, hết lượt phải vui trước khi có hình đẹp. Lý do tuần 1 chỉ làm prototype.</p>
+        </li>
+        <li class="note">
+          <span class="k">Tiêu chí 5</span>
+          <h4>Ván có nhịp, kịch tính đến cuối</h4>
+          <p>Người đang thua còn cơ hội lật ngược. Kết quả đã rõ thì ván kết thúc nhanh, không kéo lê.</p>
+          <div class="tags"><span class="tag">I-041</span></div>
+        </li>
+        <li class="note open">
+          <h4>Cái gì làm game mình khác?</h4>
+          <p>Một cơ chế riêng, hay ván ngắn hơn cho hợp điện thoại? Chưa có câu trả lời.</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Nhánh 2 -->
+    <section class="branch-sec" id="cot-truyen" style="--c: var(--c-story)">
+      <div class="branch-head">
+        <h3>Cốt truyện và thế giới</h3>
+        <span class="q">Vì sao đánh nhau, mình là ai, đối thủ là ai?</span>
+        <span class="pill empty">chưa có tiêu chí</span>
+      </div>
+      <ul class="notes">
+        <li class="note open">
+          <h4>Vì sao hai bên đánh nhau?</h4>
+          <p>Chưa có câu trả lời.</p>
+        </li>
+        <li class="note open">
+          <h4>Cốt truyện thế nào thì gọi là hay?</h4>
+          <p>Nhánh này chưa có tiêu chí nào.</p>
+        </li>
+        <li class="note">
+          <span class="k">Bối cảnh</span>
+          <h4>Vương quốc fantasy</h4>
+          <p>Kiếm sĩ, cung thủ, kỵ binh, pháp sư.</p>
+          <div class="tags"><span class="tag">I-032</span></div>
+        </li>
+        <li class="note">
+          <span class="k">Bối cảnh</span>
+          <h4>Khoa học viễn tưởng</h4>
+          <p>Robot, cỗ máy chiến đấu, tàu bay.</p>
+          <div class="tags"><span class="tag">I-033</span></div>
+        </li>
+        <li class="note">
+          <span class="k">Bối cảnh</span>
+          <h4>Quân đồ chơi</h4>
+          <p>Đánh nhau trên bàn học, ngoài sân vườn.</p>
+          <div class="tags"><span class="tag">I-034</span></div>
+        </li>
+        <li class="note">
+          <span class="k">Nhân vật</span>
+          <h4>Chỉ huy có kỹ năng riêng</h4>
+          <p>Nhân vật là thứ người chơi nhớ lâu nhất ở thể loại này.</p>
+          <div class="tags"><span class="tag">I-027</span></div>
+        </li>
+        <li class="note">
+          <span class="k">Thời điểm</span>
+          <h4>Chọn bối cảnh sớm, khoảng tuần 2</h4>
+          <p>Vì nó quyết định tên và vai trò các loại quân.</p>
+          <div class="tags"><span class="tag">I-046</span></div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Nhánh 3 -->
+    <section class="branch-sec" id="hinh-am" style="--c: var(--c-art)">
+      <div class="branch-head">
+        <h3>Hình ảnh và âm thanh</h3>
+        <span class="q">Game nhìn và nghe ra sao?</span>
+        <span class="pill empty">chưa có tiêu chí</span>
+      </div>
+      <ul class="notes">
+        <li class="note open">
+          <h4>Phong cách hình nào?</h4>
+          <p>Theo lịch thì chọn ở tuần 6. Chưa có ý nào.</p>
+        </li>
+        <li class="note open">
+          <h4>Hình và tiếng thế nào thì gọi là hay?</h4>
+          <p>Nhánh này chưa có tiêu chí nào.</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Nhánh 4 -->
+    <section class="branch-sec" id="dieu-khien" style="--c: var(--c-ux)">
+      <div class="branch-head">
+        <h3>Điều khiển và giao diện</h3>
+        <span class="q">Bấm có sướng tay không, có dễ thao tác không?</span>
+        <span class="pill">1 tiêu chí · bản nháp</span>
+      </div>
+      <ul class="notes">
+        <li class="note">
+          <span class="k">Tiêu chí 6</span>
+          <h4>Hợp với điện thoại</h4>
+          <p>Chơi được lúc rảnh ngắn, dừng lúc nào cũng được, điều khiển thoải mái bằng ngón tay.</p>
+        </li>
+        <li class="note">
+          <span class="k">Ý cụ thể</span>
+          <h4>Ván 10–15 phút, tự lưu mỗi lượt</h4>
+          <p>Thoát ra giữa chừng không mất gì.</p>
+          <div class="tags"><span class="tag">I-042</span></div>
+        </li>
+        <li class="note">
+          <span class="k">Ý cụ thể</span>
+          <h4>Nút hoàn tác nước đi</h4>
+          <p>Bấm nhầm trên màn hình nhỏ là chuyện thường.</p>
+          <div class="tags"><span class="tag">I-043</span></div>
+        </li>
+        <li class="note">
+          <span class="k">Ý cụ thể</span>
+          <h4>Thấy trước khi xác nhận</h4>
+          <p>Vùng di chuyển, vùng bị tấn công, dự báo sát thương.</p>
+          <div class="tags"><span class="tag">I-039</span></div>
+        </li>
+        <li class="note open">
+          <h4>Bấm thế nào thì "sướng tay"?</h4>
+          <p>Chưa bàn tới.</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Nhánh 5 -->
+    <section class="branch-sec" id="tien-trinh" style="--c: var(--c-progress)">
+      <div class="branch-head">
+        <h3>Tiến trình dài hạn</h3>
+        <span class="q">Vì sao ngày mai người chơi mở game lại?</span>
+        <span class="pill empty">chưa có tiêu chí</span>
+      </div>
+      <ul class="notes">
+        <li class="note open">
+          <h4>Điều gì kéo người chơi quay lại?</h4>
+          <p>Nhánh này chưa có tiêu chí nào.</p>
+        </li>
+        <li class="note">
+          <span class="k">Để sau MVP</span>
+          <h4>Chiến dịch có cốt truyện</h4>
+          <p>Nhiều màn nối tiếp nhau.</p>
+          <div class="tags"><span class="tag">I-031</span></div>
+        </li>
+        <li class="note">
+          <span class="k">Để sau MVP</span>
+          <h4>Trình tạo bản đồ</h4>
+          <p>Người chơi tự làm bản đồ.</p>
+          <div class="tags"><span class="tag">I-030</span></div>
+        </li>
+        <li class="note">
+          <span class="k">Để sau MVP</span>
+          <h4>Chơi online</h4>
+          <p>Đấu với người khác, cần máy chủ.</p>
+          <div class="tags"><span class="tag">I-029</span></div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Phép thử -->
+    <section class="branch-sec" id="phep-thu" style="--c: var(--ink)">
+      <div class="branch-head">
+        <h3 style="color: var(--bg)">Phép thử sau mỗi lần chơi</h3>
+        <span class="q">Làm sao biết prototype có "hay" không?</span>
+        <span class="pill">I-038</span>
+      </div>
+      <ol class="tests">
+        <li>Có lượt nào mình phải dừng lại suy nghĩ không?</li>
+        <li>Lúc thua, mình có biết mình sai ở đâu không?</li>
+        <li>Chơi xong có muốn chơi thêm ván nữa không?</li>
+      </ol>
+      <p class="rule">Cả ba đều "có" thì làm tiếp. Có câu nào "không" thì sửa lõi trước, chưa thêm tính năng.</p>
+    </section>
+
+    <!-- Còn bỏ ngỏ -->
+    <section class="branch-sec" id="bo-ngo" style="--c: var(--line)">
+      <div class="branch-head">
+        <h3>Còn bỏ ngỏ</h3>
+        <span class="q">Chờ ý của chủ dự án</span>
+      </div>
+      <ul class="notes">
+        <li class="note open">
+          <h4>Với bạn, game hay nhất từng chơi là gì, vì sao?</h4>
+          <p>Câu trả lời sẽ cho biết các tiêu chí trên còn thiếu gì.</p>
+        </li>
+        <li class="note open">
+          <h4>Thích nhất điều gì ở game tham khảo?</h4>
+          <p>Tính nước đi, hệ khắc chế, kinh tế, chỉ huy, hay chiến dịch?</p>
+        </li>
+        <li class="note open">
+          <h4>Sửa gì trong sáu tiêu chí?</h4>
+          <p>Chủ dự án đã nói muốn sửa, chưa nói sửa gì.</p>
+        </li>
+      </ul>
+    </section>
+  </section>
+
+  <footer>
+    Nguồn: <a href="design-principles.md">design-principles.md</a> và <a href="ideas.md">ideas.md</a>. Cập nhật lần cuối: 12/11/2026.
+  </footer>
+</div>
+</body>
+</html>
