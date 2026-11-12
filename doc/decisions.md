@@ -15,3 +15,4 @@ Mỗi quyết định một dòng, mã số tăng dần (`D-001`, `D-002`, ...).
 | D-009 | 2026-11-12 | Claude đóng vai chuyên gia game design bên cạnh việc code; chủ dự án vẫn quyết định cuối | Chủ dự án yêu cầu | I-035 | |
 | D-010 | 2026-11-12 | Cốt truyện đơn giản, không làm cốt truyện phức tạp | Chủ dự án quyết định: game mobile không cần cốt truyện phức tạp | I-048 | Bối cảnh cụ thể chưa chọn |
 | D-011 | 2026-11-12 | Bối cảnh: các con vật được trừu tượng hoá thành binh chủng (kiến, mèo, chó là bộ binh; vịt, gà, diều hâu là không quân). Không theo hướng thần thoại | Chủ dự án quyết định: không muốn kiểu các vị thần đánh nhau mãi; hướng con vật gợi ra nhiều ý tưởng tạo binh chủng | I-056 | Loại I-050, I-053. Gác lại I-032, I-033, I-034, I-049, I-051, I-054 |
+| D-012 | 2026-11-12 | Game chơi ở màn hình dọc | Chủ dự án chọn. Lý do Claude nêu khi đề xuất: chơi được một tay, thấy hết bản đồ không cần cuộn | I-149 | Kích thước bản đồ 8 x 11 ô vẫn là số nháp |

@@ -105,7 +105,7 @@ Chỉ kiến chiếm được. Kiến đứng trên bát thức ăn hoặc ổ v
 
 ## Màn hình
 
-Màn hình dọc. Từ trên xuống: thanh trạng thái (lượt thứ mấy, thức ăn), bản đồ, hàng nút dưới cùng (hoàn tác, thông tin, kết thúc lượt). Nút kết thúc lượt nằm góc dưới bên phải, vừa tầm ngón cái.
+Màn hình dọc (đã chốt, D-012). Từ trên xuống: thanh trạng thái (lượt thứ mấy, thức ăn), bản đồ, hàng nút dưới cùng (hoàn tác, thông tin, kết thúc lượt). Nút kết thúc lượt nằm góc dưới bên phải, vừa tầm ngón cái.
 
 ## Để sau, chưa có trong vùng 1
 
@@ -116,7 +116,6 @@ Màn hình dọc. Từ trên xuống: thanh trạng thái (lượt thứ mấy, 
 
 ## Chưa quyết
 
-- Màn hình dọc hay ngang. Claude đề xuất dọc.
 - Có dùng đồng hồ mùa đông (I-074) làm điều kiện thắng không.
 - Giới hạn số quân mỗi bên là bao nhiêu.
 - Phe địch ở vùng 1 dùng quân gì và số liệu ra sao (gián, rắn; xem I-142, I-143).
