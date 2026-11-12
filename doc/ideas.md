@@ -109,7 +109,7 @@ Theo I-056: mỗi con vật là một loại quân. Bảng brainstorm: [brainsto
 | Mã | Ngày | Ý tưởng | Nguồn | Trạng thái | Ghi chú |
 |---|---|---|---|---|---|
 | I-057 | 2026-11-12 | Nguyên tắc: mỗi con vật một vai trò, lấy từ một đặc tính ai cũng biết của con vật đó (chim thì bay, rùa thì cứng, nhím thì có gai) | Claude | đang xét | Phục vụ tiêu chí 8: nhìn là biết quân nào làm gì |
-| I-058 | 2026-11-12 | Bốn quân cho MVP: kiến (rẻ, chiếm công trình), chó (cận chiến mạnh), nhím (bắn xa), diều hâu (bay). Vòng khắc chế: chó thắng nhím, nhím thắng diều hâu, diều hâu thắng chó | Claude | đang xét | Chờ chủ dự án góp ý |
+| I-058 | 2026-11-12 | Bốn quân cho MVP: kiến (rẻ, chiếm công trình), chó (cận chiến mạnh), nhím (bắn xa), diều hâu (bay). Vòng khắc chế: chó thắng nhím, nhím thắng diều hâu, diều hâu thắng chó | Claude | gác lại | Bầy khởi đầu đã đổi thành chó, mèo, bồ câu, kiến (I-130); thay bằng I-158 |
 | I-059 | 2026-11-12 | Kiến là quân bầy đàn: rẻ, đông, từng con yếu; là quân đi chiếm công trình | Claude | mới | Kiến do chủ dự án nêu (bộ binh) |
 | I-060 | 2026-11-12 | Mèo là quân trinh sát: đi nhanh, leo trèo vượt được địa hình khó | Claude | mới | Mèo do chủ dự án nêu (bộ binh) |
 | I-061 | 2026-11-12 | Vịt là quân lưỡng cư: đi bộ, bơi, bay được quãng ngắn | Claude | mới | Vịt do chủ dự án nêu (không quân) |
@@ -218,3 +218,31 @@ Bảng brainstorm: [brainstorm.html](brainstorm.html), chủ đề 06. Chi tiế
 | I-141 | 2026-11-12 | Quân địch chui ra từ lỗ trên tường và miệng cống giữa ván | Claude | mới | "Tiếng sột soạt trong tường" thành luật chơi: phải canh các lỗ |
 | I-142 | 2026-11-12 | Rắn là quân ám sát của phe địch: ít, mạnh, nấp trong chỗ khuất | Claude | mới | Rắn do chủ dự án nêu |
 | I-143 | 2026-11-12 | Gián là quân bầy đàn của phe địch: yếu, rất đông, mạnh lên khi mất điện | Claude | mới | Gián do chủ dự án nêu |
+
+## Gameplay cho mobile
+
+Bản nháp đầy đủ: [gameplay.md](gameplay.md). Bảng brainstorm: [brainstorm.html](brainstorm.html), chủ đề 07.
+
+| Mã | Ngày | Ý tưởng | Nguồn | Trạng thái | Ghi chú |
+|---|---|---|---|---|---|
+| I-144 | 2026-11-12 | Gameplay dựa theo game tham khảo, nhưng phải nhớ đây là game mobile | Chủ dự án | đang xét | Yêu cầu dẫn tới bản nháp [gameplay.md](gameplay.md) |
+| I-145 | 2026-11-12 | Vòng lặp một lượt: nhận thức ăn, đi và hành động với từng quân, gọi quân mới, kết thúc lượt | Claude | mới | |
+| I-146 | 2026-11-12 | Mỗi quân 10 máu; quân bị thương đánh yếu đi theo máu còn lại; sát thương là số nguyên 0 đến 10 | Claude | mới | Giữ từ thể loại; đánh trước có lợi |
+| I-147 | 2026-11-12 | Bị đánh gần thì đánh trả; quân bắn xa không bị đánh trả | Claude | mới | Giữ từ thể loại |
+| I-148 | 2026-11-12 | Bỏ hẳn nhiên liệu và đạn | Claude | mới | Bớt quản lý lặt vặt, hợp ván ngắn |
+| I-149 | 2026-11-12 | Màn hình dọc, chơi một tay; bản đồ khoảng 8 cột x 11 hàng, thấy hết không cần cuộn | Claude | mới | Chưa quyết dọc hay ngang |
+| I-150 | 2026-11-12 | Mỗi bên tối đa 6 đến 8 quân trên bản đồ | Claude | mới | Lượt nhanh, mỗi quân đều quan trọng |
+| I-151 | 2026-11-12 | Ván 5 đến 10 phút, khoảng 8 đến 15 lượt | Claude | mới | Ngắn hơn I-042 (10 đến 15 phút) |
+| I-152 | 2026-11-12 | Điều khiển hai chạm (chạm quân, chạm ô đích để xem trước, chạm lần nữa để xác nhận) và hành động theo ngữ cảnh, không menu nhiều tầng | Claude | mới | |
+| I-153 | 2026-11-12 | Bấm giữ để xem thông tin quân hoặc ô; bấm giữ quân địch để thấy vùng nó đánh tới | Claude | mới | |
+| I-154 | 2026-11-12 | Hoạt ảnh đánh dưới một giây ngay trên bản đồ, không có cảnh riêng; lượt của máy tua nhanh được | Claude | mới | |
+| I-155 | 2026-11-12 | Kinh tế số nhỏ: một tài nguyên là thức ăn, quân giá 1 đến 5, mỗi nguồn cho 1 thức ăn mỗi lượt | Claude | mới | Cụ thể hoá I-072 |
+| I-156 | 2026-11-12 | Chỉ kiến chiếm được; chiếm mất 2 lượt liên tiếp, bị hạ hoặc rời ô thì chiếm lại từ đầu | Claude | mới | |
+| I-157 | 2026-11-12 | Cảnh báo khi bấm kết thúc lượt mà còn quân chưa đi | Claude | mới | |
+| I-158 | 2026-11-12 | Số liệu nháp bốn quân vùng 1: kiến (giá 1, đi 3), chó (giá 3, đi 3), mèo (giá 3, đi 5), bồ câu (giá 2, bay 5), kèm bảng sát thương | Claude | mới | Thay cho I-058 vì bầy khởi đầu đã đổi (I-130). Chi tiết: [gameplay.md](gameplay.md) |
+| I-159 | 2026-11-12 | Vòng khắc chế vùng 1: chó thắng mèo, mèo thắng bồ câu, bồ câu thắng kiến và quấy được chó | Claude | mới | Theo quan hệ tự nhiên (I-076) |
+| I-160 | 2026-11-12 | Địa hình trong nhà có số liệu: sàn, thảm, gầm tủ, đồ đạc, bát thức ăn, ổ, lỗ tường | Claude | mới | Cụ thể hoá I-137 |
+| I-161 | 2026-11-12 | Tự lưu sau mỗi hành động; chơi được khi không có mạng | Claude | mới | Mở rộng I-042 |
+| I-162 | 2026-11-12 | Hướng dẫn ngay trong màn chơi, mỗi màn dạy một thứ, không có trang chữ | Claude | mới | |
+| I-163 | 2026-11-12 | Chơi lại màn ngay bằng một nút | Claude | mới | |
+| I-164 | 2026-11-12 | Nhập hai quân cùng loài bị thương thành một quân khoẻ | Claude | mới | Đề xuất để sau vùng 1 |
