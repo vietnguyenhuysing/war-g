@@ -420,4 +420,18 @@ Claude hỏi bốn câu, mỗi câu kèm vài phương án; chủ dự án trả
 | I-284 | 2026-11-13 | Khi code: luật và con số nằm trong file dữ liệu (cấu hình loài, cấu hình nhà, cấu hình màn), không viết cứng trong code; từng màn ghi đè được giá trị mặc định | Claude | mới | Cách hiện thực I-283 về mặt kỹ thuật; mở rộng I-255 từ nhà ra mọi thứ. Áp dụng từ phase 0 |
 | I-285 | 2026-11-13 | Tìm trên mạng và chép các hình ảnh của game gốc về, tạo một thư mục để chứa | Chủ dự án | gác lại | Claude không làm phần chép hình: hình của game đó có bản quyền, và nội dung game mình phải tự làm (D-008). Phần "có chỗ để tham khảo hình" thì làm theo cách khác: I-286 |
 | I-286 | 2026-11-13 | Thư mục `doc/reference/` chứa danh sách link tới các trang có ảnh chụp game gốc, kèm bảng "nên để ý gì khi xem" | Claude | đã làm | Thay cho I-285. File: [reference/README.md](reference/README.md) |
-| I-287 | 2026-11-13 | Claude tự vẽ sơ đồ bố cục màn hình dọc của game mình bằng hình khối: bản đồ 8 x 11, thanh tài nguyên, bảng thông tin ô, menu gọi quân | Claude | mới | Hình tự làm, dùng để bàn về giao diện mà không cần hình của game khác |
+| I-287 | 2026-11-13 | Claude tự vẽ sơ đồ bố cục màn hình dọc của game mình bằng hình khối: bản đồ 8 x 11, thanh tài nguyên, bảng thông tin ô, menu gọi quân | Claude | đã làm | Chủ dự án bảo vẽ. Ba sơ đồ trong [brainstorm.html](brainstorm.html), chủ đề 11: chọn quân, chiếm nhà, gọi quân. Hình tự làm, dùng để bàn về giao diện mà không cần hình của game khác |
+
+### Bố cục màn hình dọc (vẽ ngày 2026-11-13)
+
+Các ý nảy ra khi Claude vẽ sơ đồ hình khối cho máy rộng 360, cao 780. Bảng brainstorm: [brainstorm.html](brainstorm.html), chủ đề 11.
+
+| Mã | Ngày | Ý tưởng | Nguồn | Trạng thái | Ghi chú |
+|---|---|---|---|---|---|
+| I-288 | 2026-11-13 | Bố cục bốn tầng từ trên xuống: thanh trên (lượt, lương thực, xăng, nút menu) cao 56; bản đồ 8 x 11 chiếm trọn bề ngang, mỗi ô 45, cao 495; bảng thông tin quân và ô cao 95; hàng nút hành động cao 50 | Claude | mới | Cụ thể hoá I-149. Ô 45 đủ to để ngón tay chạm trúng |
+| I-289 | 2026-11-13 | Gọi quân bằng một dải thẻ ngang thay vào chỗ bảng thông tin, không che bản đồ; bốn thẻ vừa một hàng; thiếu tài nguyên thì thẻ bị mờ | Claude | mới | Khớp với ý chọn trước 4 loài cho mỗi màn (I-200). Nhiều hơn 4 loài thì vuốt ngang |
+| I-290 | 2026-11-13 | Thanh máu của nhà chỉ hiện trên bản đồ khi nhà đang bị chiếm dở; nhà đầy máu thì không vẽ thanh | Claude | mới | Bản đồ nhỏ nên phải bớt chi tiết; số đầy đủ nằm ở bảng thông tin |
+| I-291 | 2026-11-13 | Phe mình xuất phát ở nửa dưới bản đồ, phe địch ở nửa trên | Claude | mới | Quân mình gần ngón cái khi chơi một tay |
+| I-292 | 2026-11-13 | Vấn đề: máy màn hình ngắn (360 x 640) chỉ còn chỗ cho khoảng 8 hàng ô 45 sau khi trừ các thanh. Ba hướng: thu ô xuống 40, cho bảng thông tin nổi đè lên bản đồ, hoặc làm bản đồ ít hàng hơn | Claude | mới | Câu hỏi mở; lộ ra khi vẽ sơ đồ. Kích thước 8 x 11 vốn là số nháp (D-012) |
+| I-293 | 2026-11-13 | Vấn đề: quân đứng trên nhà che gần hết ngôi nhà, khó thấy nhà của phe nào. Hướng xử lý: tô màu cả nền ô theo chủ nhà, hoặc vẽ quân lệch xuống để lộ mái nhà | Claude | mới | Câu hỏi mở; lộ ra ở sơ đồ chiếm nhà |
+| I-294 | 2026-11-13 | Máu của đội hiện bằng con số ở góc quân, hay vẽ đúng số con vật trong ô | Claude | mới | Câu hỏi mở. Vẽ số con vật hợp với ý đội bầy đàn hơn nhưng ô chỉ rộng 45; có thể dùng số trên bản đồ và vẽ bầy ở bảng thông tin |

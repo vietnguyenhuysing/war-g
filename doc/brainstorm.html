@@ -186,6 +186,44 @@
   .sw.solid { background: var(--c-gameplay); }
   .sw.dashed { border: 2px dashed var(--c-story); }
 
+  /* Sơ đồ bố cục màn hình (chủ đề 11) */
+  .wires { display: flex; flex-wrap: wrap; justify-content: center; gap: 28px 24px; margin: 22px 0 0; }
+  .wire { flex: 1 1 250px; max-width: 330px; margin: 0; }
+  .wire svg { display: block; width: 100%; height: auto; }
+  .wire figcaption { margin-top: 10px; font-size: 14px; color: var(--muted); text-align: center; }
+  .wire figcaption b { color: var(--ink); }
+  .wire text { font-family: inherit; }
+  .w-frame { fill: var(--panel); stroke: var(--ink); stroke-width: 2; }
+  .w-floor { fill: var(--bg); }
+  .w-gridline { stroke: var(--line); stroke-width: 1; }
+  .w-edge { fill: none; stroke: var(--line); stroke-width: 1.5; }
+  .w-block { fill: var(--line); opacity: .45; }
+  .w-b { stroke: var(--ink); stroke-width: 1.5; stroke-linejoin: round; }
+  .w-own { fill: var(--c-art); }
+  .w-foe { fill: var(--c-story); }
+  .w-neu { fill: var(--panel); }
+  .w-range { fill: var(--c-ux); opacity: .6; }
+  .w-u { stroke: var(--ink); stroke-width: 1.5; }
+  .w-fly { stroke-dasharray: 4 3; }
+  .w-ul { font-size: 15px; font-weight: 800; text-anchor: middle; fill: var(--note-ink); }
+  .w-badge { fill: var(--ink); }
+  .w-bn { font-size: 10px; font-weight: 700; text-anchor: middle; fill: var(--bg); }
+  .w-sel { fill: none; stroke: var(--ink); stroke-width: 3; }
+  .w-box { fill: var(--bg); stroke: var(--line); stroke-width: 1.5; }
+  .w-btn { fill: var(--panel); stroke: var(--ink); stroke-width: 1.5; }
+  .w-main { fill: var(--c-gameplay); }
+  .w-t { font-size: 13px; fill: var(--ink); }
+  .w-tb { font-size: 15px; font-weight: 700; fill: var(--ink); }
+  .w-tm { font-size: 12px; fill: var(--muted); }
+  .w-on { fill: var(--note-ink); }
+  .w-mid { text-anchor: middle; }
+  .w-food { fill: var(--c-gameplay); stroke: var(--ink); stroke-width: 1.2; }
+  .w-fuel { fill: none; stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 3 2; }
+  .w-bar-bg { fill: var(--panel); stroke: var(--ink); stroke-width: 1; }
+  .w-bar-fill { fill: var(--c-armor); }
+  .w-menu { stroke: var(--ink); stroke-width: 2; stroke-linecap: round; }
+  .w-dim { opacity: .4; }
+
   footer { margin-top: 48px; padding-top: 14px; border-top: 2px dashed var(--line); font-size: 14px; color: var(--muted); }
 
   @media (prefers-reduced-motion: reduce) {
@@ -211,6 +249,7 @@
       <li><a href="#chia-phase">08 · Sắp xếp và chia phase</a></li>
       <li><a href="#ne-tranh">09 · Né tránh tính thế nào?</a></li>
       <li><a href="#cu-diem">10 · Cứ điểm và tài nguyên</a></li>
+      <li><a href="#bo-cuc">11 · Bố cục màn hình dọc</a></li>
     </ul>
   </header>
 
@@ -2734,6 +2773,247 @@
           <h4>Luật và tỷ lệ tài nguyên khi hồi máu</h4>
           <p>Chủ dự án sẽ cập nhật khi làm.</p>
           <div class="tags"><span class="tag">I-279</span><span class="tag">I-281</span></div>
+        </li>
+      </ul>
+    </section>
+  </section>
+
+  <!-- CHỦ ĐỀ 11 -->
+  <section class="topic" id="bo-cuc">
+    <div class="topic-head">
+      <span class="topic-num">CHỦ ĐỀ 11</span>
+      <h2>Bố cục màn hình dọc</h2>
+    </div>
+    <span class="stamp">Bản nháp · 13/11/2026 · sơ đồ hình khối, Claude tự vẽ</span>
+
+    <div class="answer">
+      <p class="label">Từ trên xuống dưới</p>
+      <ul class="chain">
+        <li><span>Thanh trên: lượt, tài nguyên</span></li>
+        <li><span>Bản đồ 8 x 11</span></li>
+        <li><span>Bảng thông tin</span></li>
+        <li><span>Nút hành động</span></li>
+      </ul>
+      <p>Vẽ cho máy rộng 360, cao 780. Mỗi ô bản đồ 45, đủ to để ngón tay chạm trúng. Các nút nằm dưới cùng, trong tầm ngón cái. Phe mình ở nửa dưới bản đồ.</p>
+      <p class="not">Hình tròn có chữ là quân: K kiến, C chó, M mèo, B bồ câu; số nhỏ là máu. Hình ngôi nhà là cứ điểm. Xanh là phe mình, hồng là phe địch, trắng là trung lập. Đây là sơ đồ để bàn bố cục, không phải hình của game.</p>
+    </div>
+
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+      <defs>
+        <pattern id="w-cells" width="45" height="45" patternUnits="userSpaceOnUse">
+          <path d="M45 0H0V45" fill="none" class="w-gridline"/>
+        </pattern>
+        <g id="w-house-big"><path d="M22.5 4 41 17v24H4V17z"/></g>
+        <g id="w-house-small"><path d="M22.5 11 36 21v18H9V21z"/></g>
+        <g id="w-ground">
+          <rect width="360" height="495" class="w-floor"/>
+          <rect x="0" y="135" width="90" height="45" class="w-block"/>
+          <rect x="180" y="180" width="90" height="45" class="w-block"/>
+          <rect x="270" y="270" width="90" height="45" class="w-block"/>
+          <rect width="360" height="495" fill="url(#w-cells)"/>
+          <rect width="360" height="495" class="w-edge"/>
+          <use href="#w-house-big" x="225" y="0" class="w-b w-foe"/>
+          <use href="#w-house-small" x="90" y="45" class="w-b w-foe"/>
+          <use href="#w-house-small" x="45" y="225" class="w-b w-neu"/>
+          <use href="#w-house-small" x="270" y="225" class="w-b w-neu"/>
+          <use href="#w-house-big" x="90" y="450" class="w-b w-own"/>
+          <use href="#w-house-small" x="225" y="405" class="w-b w-own"/>
+        </g>
+        <g id="w-units">
+          <g transform="translate(157.5 427.5)"><circle r="15" class="w-u w-own"/><text y="5" class="w-ul">C</text><rect x="5" y="6" width="17" height="12" rx="3" class="w-badge"/><text x="13.5" y="15.5" class="w-bn">10</text></g>
+          <g transform="translate(247.5 382.5)"><circle r="15" class="w-u w-own"/><text y="5" class="w-ul">M</text><rect x="5" y="6" width="17" height="12" rx="3" class="w-badge"/><text x="13.5" y="15.5" class="w-bn">7</text></g>
+          <g transform="translate(292.5 337.5)"><circle r="15" class="w-u w-fly w-own"/><text y="5" class="w-ul">B</text><rect x="5" y="6" width="17" height="12" rx="3" class="w-badge"/><text x="13.5" y="15.5" class="w-bn">10</text></g>
+          <g transform="translate(247.5 112.5)"><circle r="15" class="w-u w-foe"/><text y="5" class="w-ul">K</text><rect x="5" y="6" width="17" height="12" rx="3" class="w-badge"/><text x="13.5" y="15.5" class="w-bn">10</text></g>
+          <g transform="translate(202.5 67.5)"><circle r="15" class="w-u w-foe"/><text y="5" class="w-ul">C</text><rect x="5" y="6" width="17" height="12" rx="3" class="w-badge"/><text x="13.5" y="15.5" class="w-bn">10</text></g>
+          <g transform="translate(112.5 157.5)"><circle r="15" class="w-u w-fly w-foe"/><text y="5" class="w-ul">B</text><rect x="5" y="6" width="17" height="12" rx="3" class="w-badge"/><text x="13.5" y="15.5" class="w-bn">6</text></g>
+        </g>
+        <g id="w-menu-btn">
+          <rect x="310" y="34" width="44" height="44" rx="10" class="w-btn"/>
+          <path d="M322 48h20M322 56h20M322 64h20" class="w-menu"/>
+        </g>
+      </defs>
+    </svg>
+
+    <div class="wires">
+      <figure class="wire">
+        <svg viewBox="0 0 360 780" role="img" aria-label="Sơ đồ màn hình khi chọn một quân: các ô đi được tô xanh lá, bảng thông tin quân và ô ở dưới bản đồ, hai nút Hoàn tác và Kết thúc lượt ở dưới cùng">
+          <rect x="1" y="1" width="358" height="778" rx="28" class="w-frame"/>
+          <text x="14" y="62" class="w-tb">Lượt 3</text>
+          <text x="70" y="62" class="w-tm">· lượt của bạn</text>
+          <circle cx="212" cy="57" r="8" class="w-food"/><text x="225" y="62" class="w-tb">12</text>
+          <path d="M270 48l7 9-7 9-7-9z" class="w-fuel"/><text x="283" y="62" class="w-tm">0</text>
+          <use href="#w-menu-btn"/>
+          <g transform="translate(0 88)">
+            <use href="#w-ground"/>
+            <rect x="90" y="225" width="45" height="45" class="w-range"/>
+            <rect x="45" y="270" width="135" height="45" class="w-range"/>
+            <rect x="0" y="315" width="225" height="45" class="w-range"/>
+            <rect x="0" y="360" width="270" height="45" class="w-range"/>
+            <rect x="0" y="405" width="225" height="45" class="w-range"/>
+            <rect x="45" y="450" width="135" height="45" class="w-range"/>
+            <use href="#w-house-big" x="90" y="450" class="w-b w-own"/>
+            <use href="#w-units"/>
+            <g transform="translate(112.5 382.5)"><circle r="15" class="w-u w-own"/><text y="5" class="w-ul">K</text><rect x="5" y="6" width="17" height="12" rx="3" class="w-badge"/><text x="13.5" y="15.5" class="w-bn">10</text></g>
+            <rect x="90" y="360" width="45" height="45" rx="4" class="w-sel"/>
+          </g>
+          <rect x="8" y="591" width="168" height="95" rx="8" class="w-box"/>
+          <circle cx="36" cy="626" r="15" class="w-u w-own"/><text x="36" y="631" class="w-ul">K</text>
+          <text x="62" y="618" class="w-tb">Kiến</text>
+          <text x="62" y="638" class="w-t">Máu 10/10</text>
+          <text x="62" y="656" class="w-t">Né 2%</text>
+          <text x="62" y="674" class="w-tm">Đi 3 ô</text>
+          <rect x="184" y="591" width="168" height="95" rx="8" class="w-box"/>
+          <text x="196" y="618" class="w-tb">Sàn nhà</text>
+          <text x="196" y="638" class="w-t">Che chắn 0</text>
+          <text x="196" y="656" class="w-tm">Ô đang chọn</text>
+          <rect x="8" y="702" width="110" height="50" rx="12" class="w-btn"/><text x="63" y="732" class="w-t w-mid">Hoàn tác</text>
+          <rect x="126" y="702" width="226" height="50" rx="12" class="w-btn"/><text x="239" y="732" class="w-tb w-mid">Kết thúc lượt</text>
+        </svg>
+        <figcaption><b>1 · Chọn quân.</b> Chạm vào kiến: các ô đi được tô màu, bảng dưới hiện chỉ số của quân và của ô.</figcaption>
+      </figure>
+
+      <figure class="wire">
+        <svg viewBox="0 0 360 780" role="img" aria-label="Sơ đồ màn hình khi kiến đang chiếm một nhà trung lập: thanh máu nhà hiện trên ô, bảng thông tin ghi máu nhà 7 trên 15, nút Chiếm nổi bật ở giữa">
+          <rect x="1" y="1" width="358" height="778" rx="28" class="w-frame"/>
+          <text x="14" y="62" class="w-tb">Lượt 5</text>
+          <text x="70" y="62" class="w-tm">· lượt của bạn</text>
+          <circle cx="212" cy="57" r="8" class="w-food"/><text x="225" y="62" class="w-tb">9</text>
+          <path d="M270 48l7 9-7 9-7-9z" class="w-fuel"/><text x="283" y="62" class="w-tm">0</text>
+          <use href="#w-menu-btn"/>
+          <g transform="translate(0 88)">
+            <use href="#w-ground"/>
+            <use href="#w-units"/>
+            <g transform="translate(67.5 250.5)"><circle r="15" class="w-u w-own"/><text y="5" class="w-ul">K</text><rect x="5" y="6" width="17" height="12" rx="3" class="w-badge"/><text x="13.5" y="15.5" class="w-bn">8</text></g>
+            <rect x="49" y="227" width="37" height="6" rx="2" class="w-bar-bg"/>
+            <rect x="49.5" y="227.5" width="17" height="5" rx="2" class="w-bar-fill"/>
+            <rect x="45" y="225" width="45" height="45" rx="4" class="w-sel"/>
+          </g>
+          <rect x="8" y="591" width="168" height="95" rx="8" class="w-box"/>
+          <circle cx="36" cy="626" r="15" class="w-u w-own"/><text x="36" y="631" class="w-ul">K</text>
+          <text x="62" y="618" class="w-tb">Kiến</text>
+          <text x="62" y="638" class="w-t">Máu 8/10</text>
+          <text x="62" y="656" class="w-t">Né 2%</text>
+          <text x="62" y="674" class="w-tm">Mỗi lượt trừ 8</text>
+          <rect x="184" y="591" width="168" height="95" rx="8" class="w-box"/>
+          <text x="196" y="618" class="w-tb">Nhà nhỏ</text>
+          <text x="262" y="618" class="w-tm">trung lập</text>
+          <text x="196" y="638" class="w-t">Máu nhà 7/15</text>
+          <rect x="196" y="646" width="144" height="8" rx="3" class="w-bar-bg"/>
+          <rect x="196.5" y="646.5" width="67" height="7" rx="3" class="w-bar-fill"/>
+          <text x="196" y="674" class="w-tm">Chiếm xong ở lượt sau</text>
+          <rect x="8" y="702" width="104" height="50" rx="12" class="w-btn"/><text x="60" y="732" class="w-t w-mid">Hoàn tác</text>
+          <rect x="120" y="702" width="128" height="50" rx="12" class="w-btn w-main"/><text x="184" y="732" class="w-tb w-mid w-on">Chiếm</text>
+          <rect x="256" y="702" width="96" height="50" rx="12" class="w-btn"/><text x="304" y="732" class="w-t w-mid">Chờ</text>
+        </svg>
+        <figcaption><b>2 · Chiếm nhà.</b> Kiến đứng trên nhà trung lập. Thanh máu nhà chỉ hiện khi nhà đang bị chiếm dở. Nút Chiếm thay cho đánh trong lượt này.</figcaption>
+      </figure>
+
+      <figure class="wire">
+        <svg viewBox="0 0 360 780" role="img" aria-label="Sơ đồ màn hình khi gọi quân ở nhà lớn: bốn thẻ quân xếp ngang thay chỗ bảng thông tin, hai thẻ bị mờ vì thiếu lương thực, nút Gọi kiến ở dưới cùng">
+          <rect x="1" y="1" width="358" height="778" rx="28" class="w-frame"/>
+          <text x="14" y="62" class="w-tb">Lượt 6</text>
+          <text x="70" y="62" class="w-tm">· lượt của bạn</text>
+          <circle cx="212" cy="57" r="8" class="w-food"/><text x="225" y="62" class="w-tb">2</text>
+          <path d="M270 48l7 9-7 9-7-9z" class="w-fuel"/><text x="283" y="62" class="w-tm">0</text>
+          <use href="#w-menu-btn"/>
+          <g transform="translate(0 88)">
+            <use href="#w-ground"/>
+            <use href="#w-units"/>
+            <g transform="translate(112.5 382.5)"><circle r="15" class="w-u w-own"/><text y="5" class="w-ul">K</text><rect x="5" y="6" width="17" height="12" rx="3" class="w-badge"/><text x="13.5" y="15.5" class="w-bn">10</text></g>
+            <rect x="90" y="450" width="45" height="45" rx="4" class="w-sel"/>
+          </g>
+          <g>
+            <rect x="8" y="591" width="80" height="95" rx="8" class="w-box"/>
+            <rect x="8" y="591" width="80" height="95" rx="8" class="w-sel"/>
+            <circle cx="48" cy="618" r="15" class="w-u w-own"/><text x="48" y="623" class="w-ul">K</text>
+            <text x="48" y="652" class="w-t w-mid">Kiến</text>
+            <circle cx="40" cy="669" r="6" class="w-food"/><text x="51" y="674" class="w-tb">1</text>
+          </g>
+          <g>
+            <rect x="96" y="591" width="80" height="95" rx="8" class="w-box"/>
+            <circle cx="136" cy="618" r="15" class="w-u w-fly w-own"/><text x="136" y="623" class="w-ul">B</text>
+            <text x="136" y="652" class="w-t w-mid">Bồ câu</text>
+            <circle cx="128" cy="669" r="6" class="w-food"/><text x="139" y="674" class="w-tb">2</text>
+          </g>
+          <g class="w-dim">
+            <rect x="184" y="591" width="80" height="95" rx="8" class="w-box"/>
+            <circle cx="224" cy="618" r="15" class="w-u w-own"/><text x="224" y="623" class="w-ul">C</text>
+            <text x="224" y="652" class="w-t w-mid">Chó</text>
+            <circle cx="216" cy="669" r="6" class="w-food"/><text x="227" y="674" class="w-tb">3</text>
+          </g>
+          <g class="w-dim">
+            <rect x="272" y="591" width="80" height="95" rx="8" class="w-box"/>
+            <circle cx="312" cy="618" r="15" class="w-u w-own"/><text x="312" y="623" class="w-ul">M</text>
+            <text x="312" y="652" class="w-t w-mid">Mèo</text>
+            <circle cx="304" cy="669" r="6" class="w-food"/><text x="315" y="674" class="w-tb">3</text>
+          </g>
+          <rect x="8" y="702" width="110" height="50" rx="12" class="w-btn"/><text x="63" y="732" class="w-t w-mid">Huỷ</text>
+          <rect x="126" y="702" width="226" height="50" rx="12" class="w-btn w-main"/><text x="239" y="732" class="w-tb w-mid w-on">Gọi kiến</text>
+        </svg>
+        <figcaption><b>3 · Gọi quân.</b> Chạm vào nhà lớn của mình: bốn thẻ quân thay chỗ bảng thông tin, không che bản đồ. Thiếu lương thực thì thẻ bị mờ.</figcaption>
+      </figure>
+    </div>
+
+    <section class="branch-sec" id="bo-cuc-y" style="--c: var(--c-ux)">
+      <div class="branch-head">
+        <h3>Các lựa chọn trong sơ đồ</h3>
+        <span class="q">Vì sao xếp như vậy</span>
+        <span class="pill">Claude đề xuất</span>
+      </div>
+      <ul class="notes">
+        <li class="note">
+          <span class="k">Khung chung</span>
+          <h4>Bốn tầng, bản đồ chiếm trọn bề ngang</h4>
+          <p>Thanh trên cao 56, bản đồ 495, bảng thông tin 95, nút hành động 50. Bản đồ không cần cuộn.</p>
+          <div class="tags"><span class="tag">I-288</span><span class="tag">I-149</span></div>
+        </li>
+        <li class="note">
+          <span class="k">Ngón cái</span>
+          <h4>Phe mình ở nửa dưới, nút ở dưới cùng</h4>
+          <p>Quân mình và các nút đều gần ngón cái; phe địch ở nửa trên, chỉ cần nhìn.</p>
+          <div class="tags"><span class="tag">I-291</span></div>
+        </li>
+        <li class="note">
+          <span class="k">Gọi quân</span>
+          <h4>Dải thẻ ngang, không che bản đồ</h4>
+          <p>Bốn thẻ vừa một hàng, khớp với ý chọn trước 4 loài cho mỗi màn.</p>
+          <div class="tags"><span class="tag">I-289</span><span class="tag">I-200</span></div>
+        </li>
+        <li class="note">
+          <span class="k">Đỡ rối</span>
+          <h4>Thanh máu nhà chỉ hiện khi bị chiếm dở</h4>
+          <p>Nhà đầy máu thì không vẽ thanh nào. Chi tiết đầy đủ nằm ở bảng thông tin.</p>
+          <div class="tags"><span class="tag">I-290</span></div>
+        </li>
+        <li class="note">
+          <span class="k">Nút theo ngữ cảnh</span>
+          <h4>Nút giữa đổi theo việc đang làm</h4>
+          <p>Đứng trên nhà chiếm được thì hiện Chiếm; chọn nhà gọi quân thì hiện Gọi. Lúc khác chỉ có Hoàn tác và Kết thúc lượt.</p>
+          <div class="tags"><span class="tag">I-152</span><span class="tag">I-265</span></div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="branch-sec" id="bo-cuc-mo" style="--c: var(--line)">
+      <div class="branch-head">
+        <h3>Vấn đề lộ ra khi vẽ</h3>
+        <span class="q">Chưa có lời giải</span>
+      </div>
+      <ul class="notes">
+        <li class="note open">
+          <h4>Máy màn hình ngắn không đủ chỗ</h4>
+          <p>Máy 360 x 640 chỉ còn chỗ cho khoảng 8 hàng ô 45. Thu ô xuống 40, cho bảng thông tin nổi đè lên bản đồ, hay làm bản đồ ít hàng hơn?</p>
+          <div class="tags"><span class="tag">I-292</span></div>
+        </li>
+        <li class="note open">
+          <h4>Quân đứng trên nhà che mất nhà</h4>
+          <p>Ở sơ đồ 2, kiến che gần hết ngôi nhà đang chiếm. Cần cách vẽ để vẫn thấy nhà của phe nào.</p>
+          <div class="tags"><span class="tag">I-293</span></div>
+        </li>
+        <li class="note open">
+          <h4>Máu của đội: hiện số hay hiện số con vật?</h4>
+          <p>Sơ đồ đang hiện số. Đội là bầy đàn thì vẽ số con vật vui hơn, nhưng ô chỉ rộng 45.</p>
+          <div class="tags"><span class="tag">I-294</span></div>
         </li>
       </ul>
     </section>
