@@ -6,6 +6,8 @@ Cách đọc: **CDA** là ý của chủ dự án, **Claude** là đề xuất c
 
 ## Đã chốt
 
+Nguyên tắc chung (D-032): mọi thứ đều tách nhánh và cấu hình được. Giai đoạn này chỉ liệt kê ý tưởng; các luật và con số dưới đây là hướng đi và điểm xuất phát, chỉnh được khi làm.
+
 | Việc | Quyết định |
 |---|---|
 | Thể loại | Chiến thuật theo lượt trên bản đồ ô vuông, nội dung tự làm (D-008) |
