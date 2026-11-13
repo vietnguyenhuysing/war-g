@@ -17,6 +17,10 @@ Cách đọc: **CDA** là ý của chủ dự án, **Claude** là đề xuất c
 | Né tránh | Xác suất cộng dồn, mọi quân đều có; hai chỉ số là tỷ lệ né và tỷ lệ giảm sát thương (D-019, thay D-016) |
 | Điều kiện thắng | Chiếm hết các cứ điểm trên map; nhà chính chỉ là một loại nhà mạnh (D-017). Không có kết thúc sớm (D-018) |
 | Cách làm | Theo phase (D-015) |
+| Xăng | Để gọi quân có máy móc và dùng item; quân thường chỉ tốn lương thực (D-021) |
+| Ai chiếm được nhà | Quân mặt đất; quân bay thì không (D-022) |
+| Nhà nào gọi được quân | Tuỳ cấu hình của từng nhà (D-023) |
+| Nhà đổi chủ | Đầy máu lại ngay (D-024) |
 
 ## 1. Hình ảnh
 
@@ -233,6 +237,10 @@ Chủ dự án đã chọn để nguyên và thử trên prototype (D-020). Các
 | CDA | Thông số: máu, tỷ lệ hồi máu, kháng chiếm, tỷ lệ cộng từng loại tài nguyên (I-182) | 1 |
 | Claude | Chiếm bằng thanh máu của nhà: quân đứng trên nhà mỗi lượt trừ máu nhà một lượng bằng máu của quân (I-198) | 1 |
 | Claude | Thông số gợi ý thêm (I-197), xem bảng bên dưới | 1, 5 |
+| Đã chốt | Chỉ quân mặt đất chiếm được nhà; quân bay thì không (I-251, D-022) | 1 |
+| Đã chốt | Nhà bị chiếm xong thì đổi chủ và đầy máu lại ngay (I-258, D-024) | 1 |
+| Đã chốt | Nhà nào gọi được quân là tuỳ cấu hình của nhà đó (I-254, D-023) | 1 |
+| Claude | Mỗi nhà là một bộ cấu hình; các loại nhà trong bảng dưới chỉ là cấu hình mẫu, từng màn chỉnh riêng được (I-255, I-256) | 1, 3 |
 
 Bảng thông số nhà nháp (I-182 và I-197). Số là số khởi điểm:
 
@@ -244,7 +252,7 @@ Bảng thông số nhà nháp (I-182 và I-197). Số là số khởi điểm:
 | Lương thực mỗi lượt | | 3 | 1 | 2 | 0 | 0 |
 | Xăng mỗi lượt | Từ phase 5 | 1 | 0 | 1 | 0 | 0 |
 | Che chắn | Giảm sát thương cho quân đứng trong | 3 | 1 | 2 | 1 | 4 |
-| Gọi quân | Có gọi quân mới ở đây được không | Có | Không | Có | Không | Không |
+| Gọi quân | Mặc định của cấu hình mẫu; từng nhà chỉnh được (D-023) | Có | Không | Có | Không | Không |
 | Chức năng riêng | | Không có (D-017) | – | – | Hồi 2 máu mỗi lượt cho quân đứng trong | Bắn quân địch đứng kề |
 
 ## 6. Tài nguyên
@@ -253,6 +261,7 @@ Bảng thông số nhà nháp (I-182 và I-197). Số là số khởi điểm:
 |---|---|---|
 | CDA | Hai loại: lương thực và xăng (I-183) | 1, 5 |
 | Claude | Mỗi loại một việc: lương thực để gọi quân, xăng để chạy item và máy móc. Các phase đầu chỉ có lương thực (I-196) | 1, 5 |
+| Đã chốt | Xăng để gọi quân có máy móc: quân thường chỉ tốn lương thực, quân cưỡi máy tốn thêm xăng; item cũng tốn xăng (I-248, D-021) | 5 |
 
 ## 7. Màn chơi
 

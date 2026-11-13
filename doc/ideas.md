@@ -374,3 +374,22 @@ Ngày 2026-11-13 chủ dự án chốt né là xác suất cộng dồn (D-019, 
 | I-244 | 2026-11-13 | Cách xử lý mồi né 4: tỷ lệ cộng dồn chỉ giữ trong một lượt, đầu lượt sau về gốc | Claude | gác lại | Chủ dự án chọn để nguyên, thử trên prototype trước (D-020).  Ít thứ phải nhớ; né sẽ hiếm hơn nhiều |
 | I-245 | 2026-11-13 | Cách xử lý mồi né 5: đội vừa né được thì đòn phản của nó mạnh hơn bình thường | Claude | gác lại | Chủ dự án chọn để nguyên, thử trên prototype trước (D-020).  Tăng thêm cái giá của việc đánh hụt; hợp với I-246 |
 | I-247 | 2026-11-13 | Mồi né đã có giá sẵn nhờ luật hiện có: đội né được thì còn nhiều con hơn nên phản đòn mạnh hơn, và quân mồi cận chiến phải ăn đòn phản đó. Quân bắn xa không bị phản đòn nên thành quân chuyên phá né | Claude | mới | Hệ quả của I-146, I-147 ghép với D-019; cho quân bắn xa thêm một vai trò |
+
+### Cứ điểm và tài nguyên (bàn ngày 2026-11-13)
+
+Claude hỏi bốn câu, mỗi câu kèm vài phương án; chủ dự án trả lời. Bảng brainstorm: [brainstorm.html](brainstorm.html), chủ đề 10.
+
+| Mã | Ngày | Ý tưởng | Nguồn | Trạng thái | Ghi chú |
+|---|---|---|---|---|---|
+| I-248 | 2026-11-13 | Xăng để gọi quân có máy móc: quân thường chỉ tốn lương thực; quân cưỡi máy (mèo ngồi robot hút bụi) tốn thêm xăng khi gọi; item phụ trợ cũng tốn xăng | Claude | đã chốt | Chủ dự án chọn (D-021). Làm rõ I-183, I-196 |
+| I-249 | 2026-11-13 | Xăng chỉ để dùng item, mọi quân chỉ tốn lương thực | Claude | gác lại | Chủ dự án chọn I-248 |
+| I-250 | 2026-11-13 | Xăng để di chuyển: quân có máy mỗi lần đi thì tốn xăng | Claude | gác lại | Chủ dự án chọn I-248 |
+| I-251 | 2026-11-13 | Mọi quân mặt đất đều chiếm được cứ điểm; quân bay thì không | Claude | đã chốt | Chủ dự án chọn (D-022) |
+| I-252 | 2026-11-13 | Mọi quân đều chiếm được cứ điểm, kể cả quân bay | Claude | gác lại | Chủ dự án chọn I-251 |
+| I-253 | 2026-11-13 | Chỉ vài loài chuyên chiếm (như kiến) mới chiếm được cứ điểm | Claude | gác lại | Chủ dự án chọn I-251. Gần với I-156 |
+| I-254 | 2026-11-13 | Nhà nào gọi được quân là tuỳ nhà đó được cấu hình thế nào | Chủ dự án | đã chốt | D-023. Chủ dự án không chọn phương án cố định nào trong ba phương án Claude nêu |
+| I-255 | 2026-11-13 | Mỗi nhà trên bản đồ là một bộ cấu hình: máu, hồi máu, kháng chiếm, tài nguyên mỗi lượt, che chắn, có gọi quân không và gọi được những loài nào. Các loại nhà (lớn, to, vừa, nhỏ, cứu thương, phòng thủ) là các bộ cấu hình mẫu; từng màn chỉnh riêng được | Claude | mới | Cách hiện thực I-254; hợp với công cụ dựng màn (I-127) |
+| I-256 | 2026-11-13 | Cấu hình mẫu mặc định: nhà lớn và nhà thường loại to gọi được quân; nhà vừa, nhỏ chỉ cho tài nguyên | Claude | mới | Một trong ba phương án Claude nêu, nay chỉ là giá trị mặc định của I-255 |
+| I-257 | 2026-11-13 | Chỉ nhà lớn gọi được quân; hoặc mọi nhà đều gọi được quân | Claude | gác lại | Hai phương án cố định còn lại; chủ dự án chọn cấu hình theo từng nhà (I-254) |
+| I-258 | 2026-11-13 | Nhà bị chiếm xong thì đầy máu lại ngay cho chủ mới | Claude | đã chốt | Chủ dự án chọn (D-024) |
+| I-259 | 2026-11-13 | Nhà bị chiếm xong về tay chủ mới với ít máu rồi hồi dần | Claude | gác lại | Chủ dự án chọn I-258 |
