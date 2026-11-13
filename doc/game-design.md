@@ -68,7 +68,7 @@ Bảng khả năng nháp cho các loài đã nhắc tới (I-192). K là không,
 | Đã chốt | Né là xác suất cộng dồn, mọi quân đều có: bị đánh mà không né được thì tỷ lệ cộng thêm đúng bằng tỷ lệ gốc, né được thì về gốc. Quân né cao thì các chỉ số khác thấp (I-231, I-236, I-237, D-019) | 1 |
 | Đã thay | Né không dùng xác suất (I-193, D-016): bị thay bởi D-019 | – |
 | Gác lại | Năm phương án không ngẫu nhiên ở bên dưới (I-210 đến I-214) và thanh né (I-228) | – |
-| ? | Người chơi dùng quân rẻ để mồi né (I-238): để nguyên hay chặn bằng luật? | 1 |
+| Đã chốt | Mồi né (I-238): để nguyên, không thêm luật chặn; thử trên prototype rồi xét lại (D-020) | 1 |
 | Claude | Ở vùng 1 chỉ mèo có né (I-216) | 1 |
 
 Lý do của I-193: đã bỏ bạo kích để tránh may rủi thì né theo xác suất cũng là may rủi cùng loại. Một đòn trượt vì xui làm người chơi thấy thua oan, trái với tiêu chí 3 (hiểu vì sao thắng thua).
@@ -205,7 +205,7 @@ Hai điều rút ra:
 - Với tỷ lệ gốc nhỏ như 1% đến 2% mà chủ dự án muốn, mồi né gần như không bao giờ đáng làm, vì một đội hiếm khi sống qua 7 đến 10 đòn.
 - Mồi né đã có giá sẵn (I-247, theo ý phản đòn của chủ dự án ở I-246): đội né được thì còn nhiều con hơn nên phản đòn mạnh hơn, và quân mồi cận chiến phải ăn đòn phản đó. Quân bắn xa không bị phản đòn nên thành quân chuyên phá né.
 
-Các cách xử lý nếu vẫn thấy mồi né là vấn đề:
+Chủ dự án đã chọn để nguyên và thử trên prototype (D-020). Các cách xử lý dưới đây gác lại, dùng nếu sau khi thử vẫn thấy mồi né là vấn đề:
 
 | Cách | Luật | Nhận xét |
 |---|---|---|
