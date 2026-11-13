@@ -329,3 +329,20 @@ Chủ dự án nhờ Claude đề xuất nhiều cách tính để cùng chọn 
 | I-214 | 2026-11-13 | Né phương án E, trần sát thương: quân có né không bao giờ mất quá một số máu nhất định trong một đòn (ví dụ 4) | Claude | mới | Thủ chặn đòn nhỏ, né chặn đòn lớn: hai chỉ số có hai vai khác hẳn nhau. Lựa chọn thứ hai của Claude |
 | I-215 | 2026-11-13 | Biến thể cho phương án A: né yếu đi khi quân bị thương (né thực tế = né x máu còn lại / 10) | Claude | mới | Cùng kiểu với cách tính công; thêm một phép nhân phải nhẩm |
 | I-216 | 2026-11-13 | Ở vùng 1 chỉ mèo có né; các loài nhanh nhẹn khác (chuột, sóc, thỏ, chim nhỏ) có né khi xuất hiện | Claude | mới | Ít quân có né thì luật mới dễ học |
+
+### Né của một đội (ý của chủ dự án)
+
+Chủ dự án nêu ngày 2026-11-13, tham khảo game gốc và dòng game Super Robot. Phân tích: [game-design.md](game-design.md), phần 4.
+
+| Mã | Ngày | Ý tưởng | Nguồn | Trạng thái | Ghi chú |
+|---|---|---|---|---|---|
+| I-217 | 2026-11-13 | Mỗi quân trên bản đồ là một đội nhiều con, hiện như game gốc (ví dụ đội chuồn chuồn 10 đến 15 con) | Chủ dự án | mới | |
+| I-218 | 2026-11-13 | Hai dạng né: né một phần (ví dụ 10 sát thương còn 4) và né hoàn toàn | Chủ dự án | đang xét | Chủ dự án đang phân vân giữa hai dạng |
+| I-219 | 2026-11-13 | Né một phần thể hiện bằng một phần số con trong đội thoát được sát thương (ví dụ 40%), để làm hiệu ứng đẹp | Chủ dự án | mới | |
+| I-220 | 2026-11-13 | Khi đội còn ít con: nếu né một phần mà sát thương còn lại vẫn đủ hạ cả đội thì chuyển thành né hoàn toàn. Ví dụ đội còn 4 máu, đòn sau khi né vẫn là 4 thì đội không mất gì | Chủ dự án | đang xét | Nối hai dạng né của I-218 thành một luật |
+| I-221 | 2026-11-13 | Né cần một luật kích hoạt không ngẫu nhiên. Đề xuất: ghép với lượt né (I-212), tức đòn đầu tiên mỗi lượt của địch được né theo I-218 và I-220; các đòn sau trong lượt đó gây đủ sát thương | Claude | mới | Claude khuyên chọn. Nếu né luôn kích hoạt thì theo I-220 đội không bao giờ chết; nếu kích hoạt theo xác suất thì trái D-016 |
+| I-222 | 2026-11-13 | Cách kích hoạt khác: mỗi đội có một số lần né trong một màn (ví dụ 2), hồi lại ở nhà cứu thương | Claude | mới | Giống lệnh né chắc chắn một lần ở dòng game robot; thêm một con số phải theo dõi |
+| I-223 | 2026-11-13 | Cách kích hoạt khác: chỉ né được đòn bắn xa, đòn đánh gần thì không né được | Claude | mới | Dễ hiểu ("né đạn"), nhưng quân bắn xa gần như vô dụng trước quân có né |
+| I-224 | 2026-11-13 | Biến thể "còn một con": đòn được né không bao giờ hạ cả đội, đội luôn còn ít nhất 1 con, thay cho né hoàn toàn | Claude | mới | Tránh chuyện đội còn 4 con lại khoẻ hơn đội còn 5 con sau cùng một đòn |
+| I-225 | 2026-11-13 | Máu chính là số con: mỗi đội đúng 10 con, mất 1 máu là mất 1 con | Claude | mới | Nhìn số con là biết máu; khớp với I-146 (10 máu) |
+| I-226 | 2026-11-13 | Trên bản đồ mỗi đội hiện 1 đến 3 con đại diện kèm con số; cả đội chỉ hiện trong khung đánh nhau ngắn (dưới 1,5 giây, bỏ qua được) | Claude | mới | Ô trên điện thoại quá nhỏ cho 10 con. Điều chỉnh I-154 để có chỗ cho hiệu ứng né của I-219 |

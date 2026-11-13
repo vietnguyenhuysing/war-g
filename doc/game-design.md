@@ -102,6 +102,47 @@ Nhận xét của Claude:
 - **Lựa chọn thứ hai là E.** Luật một câu, không có trạng thái phải nhớ, và làm thủ với né thành hai chỉ số khác nhau thật sự.
 - **Không khuyên A:** nếu né chỉ là trừ thẳng thì nên gộp luôn vào thủ, đỡ một chỉ số.
 
+### Né của một đội (ý của chủ dự án, 2026-11-13)
+
+Chủ dự án tham khảo game gốc và dòng game Super Robot, và nêu (I-217 đến I-220):
+
+- Mỗi quân là một **đội** nhiều con, ví dụ chuồn chuồn 10 đến 15 con.
+- Có hai dạng né: **né một phần** (10 sát thương còn 4, thể hiện bằng một phần số con thoát được) và **né hoàn toàn**.
+- Hai dạng nối với nhau bằng một luật: nếu sau khi né một phần mà sát thương còn lại vẫn đủ hạ cả đội thì chuyển thành né hoàn toàn.
+
+Ví dụ với mức né "10 còn 4" (giảm 60%), đội chuồn chuồn bị bắn một đòn 10 sát thương:
+
+| Đội còn | Sát thương sau khi né một phần | Kết quả | Dạng né |
+|---|---|---|---|
+| 10 con | 4 | Còn 6 con | Một phần |
+| 6 con | 4 | Còn 2 con | Một phần |
+| 5 con | 4 | Còn 1 con | Một phần |
+| 4 con | 4, đủ hạ cả đội | Còn 4 con | Hoàn toàn |
+| 2 con | 4, đủ hạ cả đội | Còn 2 con | Hoàn toàn |
+
+**Chỗ còn thiếu: khi nào né kích hoạt?** Luật trên chưa nói đòn nào được né. Có ba khả năng:
+
+- Né luôn kích hoạt: theo dòng cuối của bảng, đội có né không bao giờ chết.
+- Né kích hoạt theo xác suất: trái với D-016 (không dùng xác suất), và ở lúc đội còn ít con nó thành đúng kiểu "hụt hoặc chết" may rủi nhất.
+- Né kích hoạt theo một luật cố định mà người chơi nhìn thấy trước. Đây là hướng Claude đề xuất.
+
+Ba cách kích hoạt cố định:
+
+| Cách | Luật | Nhận xét |
+|---|---|---|
+| Lượt né (I-221), Claude khuyên chọn | Mỗi lượt của địch, đòn đầu tiên đánh vào đội được né; các đòn sau gây đủ | Muốn hạ đội có né phải đánh hai đòn trong một lượt: đòn đầu để phá né, đòn sau để hạ. Người chơi thấy trước toàn bộ |
+| Số lần né mỗi màn (I-222) | Mỗi đội có ví dụ 2 lần né, hồi ở nhà cứu thương | Gần với lệnh né chắc chắn của dòng game robot; thêm một con số phải theo dõi trên mỗi đội |
+| Chỉ né đòn bắn xa (I-223) | Đòn bắn xa thì né, đòn đánh gần thì không | Dễ hiểu, nhưng quân bắn xa gần như vô dụng trước quân có né |
+
+Ghép ý của chủ dự án với lượt né, đội chuồn chuồn còn 2 con bị hai quân địch bắn trong cùng một lượt:
+
+1. Đòn đầu: 10 sát thương, né một phần còn 4, vẫn đủ hạ cả đội nên né hoàn toàn. Đội còn 2 con.
+2. Đòn thứ hai: không còn né, nhận đủ. Đội bị hạ.
+
+**Một điểm lạ của luật "chuyển thành né hoàn toàn":** trong bảng trên, đội còn 5 con kết thúc với 1 con, nhưng đội còn 4 con lại kết thúc với 4 con. Đội yếu hơn ra khỏi cùng một đòn lại khoẻ hơn. Có thể chấp nhận (đội ít con thì dễ lẩn hết), hoặc dùng biến thể I-224: đòn được né không bao giờ hạ cả đội, luôn còn ít nhất 1 con. Với biến thể này đội 5 con và đội 4 con đều còn 1 con.
+
+**Về hình ảnh (I-225, I-226):** nên để mỗi đội đúng 10 con và máu chính là số con, để nhìn là biết máu. Ô trên màn hình dọc quá nhỏ cho 10 con, nên trên bản đồ hiện 1 đến 3 con đại diện kèm con số; cả đội và cảnh một phần số con né đi hiện trong một khung đánh nhau ngắn, bỏ qua được.
+
 ## 5. Cứ điểm (toà nhà)
 
 | | Nội dung | Phase |
