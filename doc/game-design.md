@@ -18,10 +18,11 @@ Cách đọc: **CDA** là ý của chủ dự án, **Claude** là đề xuất c
 | Điều kiện thắng | Chiếm hết các cứ điểm trên map; nhà chính chỉ là một loại nhà mạnh (D-017). Không có kết thúc sớm (D-018) |
 | Cách làm | Theo phase (D-015) |
 | Xăng | Để gọi quân có máy móc và dùng item; quân thường chỉ tốn lương thực (D-021) |
-| Ai chiếm được nhà | Quân mặt đất; quân bay thì không (D-022) |
+| Ai chiếm được nhà | Chỉ quân lính bộ (D-026, thay D-022) |
+| Luật chiếm nhà | Theo game gốc: chiếm là lệnh riêng thay cho đánh, trừ theo máu của quân, bỏ dở thì về đầy ngay, địch đứng trên nhà thì nhà không gọi được quân (D-027) |
 | Nhà nào gọi được quân | Tuỳ cấu hình của từng nhà (D-023) |
 | Nhà đổi chủ | Đầy máu lại ngay (D-024) |
-| Nhà đang bị chiếm dở | Vẫn cho tài nguyên (D-025); cách hiểu "chiếm dở" chờ xác nhận (I-261) |
+| Nhà đang bị chiếm dở | Vẫn cho tài nguyên cho chủ hiện tại (D-025) |
 
 ## 1. Hình ảnh
 
@@ -236,18 +237,21 @@ Chủ dự án đã chọn để nguyên và thử trên prototype (D-020). Các
 | CDA | Nhà cứu thương (I-180) | 5 |
 | CDA | Nhà phòng thủ mạnh (I-181) | 5 |
 | CDA | Thông số: máu, tỷ lệ hồi máu, kháng chiếm, tỷ lệ cộng từng loại tài nguyên (I-182) | 1 |
-| Claude | Chiếm bằng thanh máu của nhà: quân đứng trên nhà mỗi lượt trừ máu nhà một lượng bằng máu của quân (I-198) | 1 |
 | Claude | Thông số gợi ý thêm (I-197), xem bảng bên dưới | 1, 5 |
-| Đã chốt | Chỉ quân mặt đất chiếm được nhà; quân bay thì không (I-251, D-022) | 1 |
+| Đã chốt | Chỉ quân lính bộ chiếm được nhà (I-269, D-026, thay D-022) | 1 |
+| Claude | Loài nào là lính bộ: "chiếm được nhà" là một cờ theo loài; vùng 1 chỉ kiến chiếm được, chó và mèo thì không (I-270) | 1 |
+| Đã chốt | Luật chiếm theo game gốc (D-027): chiếm là một lệnh riêng, lượt đó quân không đánh được (I-265); mỗi lượt trừ máu nhà một lượng bằng máu của quân đang chiếm (I-198); quân chiếm rời ô hoặc bị hạ thì máu nhà về đầy ngay (I-266); quân địch đang đứng trên nhà thì nhà đó không gọi được quân (I-264) | 1 |
 | Đã chốt | Nhà bị chiếm xong thì đổi chủ và đầy máu lại ngay (I-258, D-024) | 1 |
 | Đã chốt | Nhà nào gọi được quân là tuỳ cấu hình của nhà đó (I-254, D-023) | 1 |
 | Claude | Mỗi nhà là một bộ cấu hình; các loại nhà trong bảng dưới chỉ là cấu hình mẫu, từng màn chỉnh riêng được (I-255, I-256) | 1, 3 |
 | Đã chốt | Nhà đang bị chiếm dở vẫn cho tài nguyên (I-260, D-025) | 1 |
-| Claude | Cách hiểu "chiếm dở", chờ xác nhận: thanh máu nhà đã bị trừ nhưng chưa về 0 nên chưa đổi chủ; tài nguyên vẫn về chủ hiện tại, đủ số; bên đang chiếm chưa nhận gì; nhà trung lập không cho ai; quân chiếm rời đi hoặc bị hạ thì nhà hồi máu dần (I-261) | 1 |
-| Claude | Quân địch đang đứng trên nhà thì chủ nhà không gọi được quân ở nhà đó (I-264) | 1 |
+| Đã chốt | "Chiếm dở" nghĩa là: thanh máu nhà đã bị trừ nhưng chưa về 0 nên chưa đổi chủ; tài nguyên vẫn về chủ hiện tại, đủ số; bên đang chiếm chưa nhận gì; nhà trung lập không cho ai (I-261, D-027) | 1 |
+| ? | Thông số "tỷ lệ hồi máu" của nhà còn dùng làm gì, khi bỏ dở đã về đầy ngay? Claude đề xuất bỏ (I-271) | 1 |
+| ? | Quân đứng trên nhà của mình có hồi máu không? Game gốc: hồi 2 máu mỗi lượt, tốn tiền (I-267). Nếu nhà nào cũng hồi thì nhà cứu thương (I-180) mất vai trò | 1, 5 |
 | Gác lại | Nhà bị chiếm dở ngừng cho tài nguyên (I-262), hoặc cho ít dần theo máu còn lại (I-263) | – |
+| Gác lại | Mọi quân mặt đất chiếm được nhà (I-251, D-022 đã bị thay); chỉ số "sức chiếm" theo loài (I-268) | – |
 
-Ví dụ một lần chiếm theo số nháp: nhà thường to của bên A có 20 máu, mỗi lượt cho 2 lương thực. Đội kiến 8 con của bên B đứng lên nhà.
+Ví dụ một lần chiếm theo số nháp: nhà thường to của bên A có 20 máu, mỗi lượt cho 2 lương thực. Đội kiến 8 con của bên B đứng lên nhà và ra lệnh chiếm mỗi lượt. Nếu giữa chừng đội kiến rời ô hoặc bị hạ thì máu nhà về lại 20 ngay.
 
 | Lượt | Máu nhà | Chủ nhà | Lương thực về ai |
 |---|---|---|---|
@@ -258,18 +262,20 @@ Ví dụ một lần chiếm theo số nháp: nhà thường to của bên A có
 
 ### So với game gốc (tra ngày 2026-11-13)
 
+Sau khi xem bảng này, chủ dự án chốt làm theo game gốc ở phần luật chiếm nhà (D-026, D-027). Bảng dưới đã cập nhật theo đó; các dòng còn "Khác" là ý riêng của chủ dự án và vẫn giữ.
+
 Chỉ tham khảo cơ chế. Nguồn: [StrategyWiki](https://strategywiki.org/wiki/Advance_Wars%3A_Dual_Strike/Gameplay), [GameSpot](https://www.gamespot.com/articles/advance-wars-2-black-hole-rising-walkthrough/1100-6072205), [Advance Wars Wiki](https://advancewars.fandom.com/wiki/Base_Capture). Dòng 7 là theo trí nhớ của Claude về game, các nguồn tra được không nói thẳng.
 
 | # | Điểm | Game gốc | Game mình | |
 |---|---|---|---|---|
-| 1 | Ai chiếm được | Chỉ hai loại lính bộ | Mọi quân mặt đất (D-022) | Khác |
+| 1 | Ai chiếm được | Chỉ hai loại lính bộ | Chỉ quân lính bộ (D-026) | Giống |
 | 2 | Thanh chiếm | Mọi nhà đều 20 điểm | Mỗi nhà một lượng máu riêng, có kháng chiếm (I-182) | Khác |
-| 3 | Mỗi lượt trừ | Bằng máu hiện tại của quân, tối đa 10 | Bằng số con của đội (I-198) | Giống |
-| 4 | Chiếm và đánh | Chiếm là lệnh riêng, lượt đó không đánh được | Chưa bàn (I-265) | ? |
-| 5 | Bỏ dở (rời ô hoặc bị hạ) | Thanh chiếm về đầy ngay | Hồi dần theo chỉ số hồi máu (nháp); phương án về đầy ngay: I-266 | Khác |
+| 3 | Mỗi lượt trừ | Bằng máu hiện tại của quân, tối đa 10 | Bằng máu của quân, tức số con còn lại của đội (D-027) | Giống |
+| 4 | Chiếm và đánh | Chiếm là lệnh riêng, lượt đó không đánh được | Như game gốc (D-027) | Giống |
+| 5 | Bỏ dở (rời ô hoặc bị hạ) | Thanh chiếm về đầy ngay | Như game gốc (D-027) | Giống |
 | 6 | Chiếm xong | Đổi chủ, thanh chiếm đầy lại | Đổi chủ, đầy máu lại ngay (D-024) | Giống |
 | 7 | Đang bị chiếm dở | Vẫn là của chủ cũ, vẫn cho tiền đủ số | Vẫn cho tài nguyên (D-025) | Giống |
-| 8 | Địch đứng trên nhà gọi quân | Nhà đó không gọi được quân | Đề xuất giống vậy (I-264) | Giống |
+| 8 | Địch đứng trên nhà gọi quân | Nhà đó không gọi được quân | Như game gốc (D-027) | Giống |
 | 9 | Quân đứng trên nhà mình | Đầu lượt hồi 2 máu, tốn tiền theo số máu hồi | Chưa bàn (I-267) | ? |
 | 10 | Thắng | Chiếm nhà chính hoặc diệt hết quân | Chiếm hết cứ điểm, không kết thúc sớm (D-017, D-018) | Khác |
 | 11 | Tài nguyên | Một loại, mỗi nhà cho như nhau | Hai loại, mỗi nhà cho một lượng riêng (D-021, I-182) | Khác |
@@ -279,7 +285,7 @@ Bảng thông số nhà nháp (I-182 và I-197). Số là số khởi điểm:
 | Thông số | Nghĩa | Nhà chính | Nhà thường nhỏ | Nhà thường to | Nhà cứu thương | Nhà phòng thủ |
 |---|---|---|---|---|---|---|
 | Máu | Hết thì đổi chủ | 30 | 10 | 20 | 15 | 30 |
-| Hồi máu | Mỗi lượt không bị chiếm thì hồi | 5 | 5 | 5 | 5 | 10 |
+| Hồi máu | Mỗi lượt không bị chiếm thì hồi. Không còn tác dụng sau D-027, chờ quyết (I-271) | 5 | 5 | 5 | 5 | 10 |
 | Kháng chiếm | Giảm lượng máu bị trừ mỗi lượt | 2 | 0 | 0 | 0 | 3 |
 | Lương thực mỗi lượt | | 3 | 1 | 2 | 0 | 0 |
 | Xăng mỗi lượt | Từ phase 5 | 1 | 0 | 1 | 0 | 0 |
