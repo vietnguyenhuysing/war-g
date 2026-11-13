@@ -158,6 +158,29 @@ Ví dụ thanh né với tỷ lệ né 50% và tỷ lệ giảm 60%: đòn thứ
 
 Dù chọn đường nào, tỷ lệ né 5% là quá thấp cho một ván 8 đến 15 lượt (I-230).
 
+**Né cộng dồn (I-231, ý của chủ dự án, đang xét):** mỗi lần bị đánh mà không né được thì lần sau tỷ lệ né được cộng thêm đúng bằng tỷ lệ gốc; né được thì về lại tỷ lệ gốc. Kiến gốc 2%: 2%, 4%, 6%, ... cho tới khi né được.
+
+Đây vẫn là xác suất, nên nếu chọn thì D-016 bị thay. So với xác suất thường, cách này công bằng hơn: không thể xui mãi, và sau một lần né thì tỷ lệ tụt về gốc nên khó né liên tiếp.
+
+Số đã tính (I-232):
+
+| Tỷ lệ gốc | Trung bình bao nhiêu đòn thì né được một lần | Tỷ lệ né thực tế | Chắc chắn né ở đòn thứ | Khả năng né ít nhất một lần trong 4 đòn |
+|---|---|---|---|---|
+| 2% | 8,5 | khoảng 12% | 50 | 19% |
+| 5% | 5,3 | khoảng 19% | 20 | 42% |
+| 10% | 3,7 | khoảng 27% | 10 | 70% |
+| 15% | 2,9 | khoảng 34% | 7 | 87% |
+| 20% | 2,5 | khoảng 40% | 5 | 96% |
+
+Bốn vấn đề cần biết:
+
+1. **Vẫn là may rủi.** Phần xem trước không còn cho một con số chắc chắn, mà phải cho hai kết quả kèm tỷ lệ.
+2. **Con số gốc không phải là tỷ lệ né thật.** Ghi "2%" nhưng thực tế né khoảng 12%. Phải hiện tỷ lệ hiện tại trên quân, không chỉ tỷ lệ gốc (I-233).
+3. **Tỷ lệ gốc thấp thì gần như không ai thấy né.** Một đội thường chỉ bị đánh 3 đến 5 đòn là hết. Với gốc 2%, phần lớn các đội chết mà chưa né được lần nào.
+4. **Ghép với luật "còn ít con thì né hoàn toàn" (I-220) thì đòn kết liễu thành tung xúc xắc** (I-235): né được thì đội sống nguyên, không thì chết.
+
+Điểm hay của cách này: tỷ lệ tăng dần và ai cũng thấy, nên bên tấn công có một lựa chọn là cho quân rẻ đánh trước vào đội đang có tỷ lệ né cao, để nếu bị né thì chỉ mất đòn rẻ và tỷ lệ tụt về gốc.
+
 **Về hình ảnh (I-225, I-226):** nên để mỗi đội đúng 10 con và máu chính là số con, để nhìn là biết máu. Ô trên màn hình dọc quá nhỏ cho 10 con, nên trên bản đồ hiện 1 đến 3 con đại diện kèm con số; cả đội và cảnh một phần số con né đi hiện trong một khung đánh nhau ngắn, bỏ qua được.
 
 ## 5. Cứ điểm (toà nhà)
