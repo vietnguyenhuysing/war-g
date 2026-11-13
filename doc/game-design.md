@@ -21,6 +21,7 @@ Cách đọc: **CDA** là ý của chủ dự án, **Claude** là đề xuất c
 | Ai chiếm được nhà | Quân mặt đất; quân bay thì không (D-022) |
 | Nhà nào gọi được quân | Tuỳ cấu hình của từng nhà (D-023) |
 | Nhà đổi chủ | Đầy máu lại ngay (D-024) |
+| Nhà đang bị chiếm dở | Vẫn cho tài nguyên (D-025); cách hiểu "chiếm dở" chờ xác nhận (I-261) |
 
 ## 1. Hình ảnh
 
@@ -241,6 +242,19 @@ Chủ dự án đã chọn để nguyên và thử trên prototype (D-020). Các
 | Đã chốt | Nhà bị chiếm xong thì đổi chủ và đầy máu lại ngay (I-258, D-024) | 1 |
 | Đã chốt | Nhà nào gọi được quân là tuỳ cấu hình của nhà đó (I-254, D-023) | 1 |
 | Claude | Mỗi nhà là một bộ cấu hình; các loại nhà trong bảng dưới chỉ là cấu hình mẫu, từng màn chỉnh riêng được (I-255, I-256) | 1, 3 |
+| Đã chốt | Nhà đang bị chiếm dở vẫn cho tài nguyên (I-260, D-025) | 1 |
+| Claude | Cách hiểu "chiếm dở", chờ xác nhận: thanh máu nhà đã bị trừ nhưng chưa về 0 nên chưa đổi chủ; tài nguyên vẫn về chủ hiện tại, đủ số; bên đang chiếm chưa nhận gì; nhà trung lập không cho ai; quân chiếm rời đi hoặc bị hạ thì nhà hồi máu dần (I-261) | 1 |
+| Claude | Quân địch đang đứng trên nhà thì chủ nhà không gọi được quân ở nhà đó (I-264) | 1 |
+| Gác lại | Nhà bị chiếm dở ngừng cho tài nguyên (I-262), hoặc cho ít dần theo máu còn lại (I-263) | – |
+
+Ví dụ một lần chiếm theo số nháp: nhà thường to của bên A có 20 máu, mỗi lượt cho 2 lương thực. Đội kiến 8 con của bên B đứng lên nhà.
+
+| Lượt | Máu nhà | Chủ nhà | Lương thực về ai |
+|---|---|---|---|
+| Trước khi bị chiếm | 20 | A | A nhận 2 |
+| B chiếm lượt 1 | 12 | A (đang bị chiếm dở) | A vẫn nhận 2 |
+| B chiếm lượt 2 | 4 | A (đang bị chiếm dở) | A vẫn nhận 2 |
+| B chiếm lượt 3 | 0, đầy lại 20 | B | B nhận 2 |
 
 Bảng thông số nhà nháp (I-182 và I-197). Số là số khởi điểm:
 

@@ -28,3 +28,4 @@ Mỗi quyết định một dòng, mã số tăng dần (`D-001`, `D-002`, ...).
 | D-022 | 2026-11-13 | Mọi quân mặt đất chiếm được cứ điểm; quân bay thì không | Chủ dự án chọn. Lý do Claude nêu: quân bay nhanh, nếu chiếm được thì ván thành đua chiếm nhà | I-251 | |
 | D-023 | 2026-11-13 | Nhà nào gọi được quân là tuỳ cấu hình của nhà đó, không có luật cố định theo loại nhà | Chủ dự án quyết định | I-254 | Cách hiện thực đề xuất: I-255 |
 | D-024 | 2026-11-13 | Nhà bị chiếm xong (thanh máu về 0) thì đổi chủ và đầy máu lại ngay | Chủ dự án chọn. Lý do Claude nêu: mỗi lần chiếm được là một bước tiến chắc chắn | I-258 | |
+| D-025 | 2026-11-13 | Nhà đang bị chiếm dở vẫn cho tài nguyên | Chủ dự án quyết định | I-260 | Cách hiểu "chiếm dở" của Claude ghi ở I-261, chờ chủ dự án xác nhận |

@@ -2448,7 +2448,7 @@
       <span class="topic-num">CHỦ ĐỀ 10</span>
       <h2>Cứ điểm và tài nguyên</h2>
     </div>
-    <span class="stamp">Đang bàn · 13/11/2026 · bốn điểm đã chốt</span>
+    <span class="stamp">Đang bàn · 13/11/2026 · năm điểm đã chốt</span>
 
     <div class="answer">
       <p class="label">Vòng quay của một ván</p>
@@ -2491,11 +2491,67 @@
           <p>Bên kia muốn lấy lại phải chiếm từ đầu.</p>
           <div class="tags"><span class="tag">I-258</span><span class="tag">D-024</span></div>
         </li>
+        <li class="note" style="--c: var(--c-story)">
+          <span class="k">Chiếm dở · ý của chủ dự án</span>
+          <h4>Nhà đang bị chiếm dở vẫn cho tài nguyên</h4>
+          <p>Chủ dự án dặn Claude nói rõ cách hiểu "chiếm dở": xem phần bên dưới.</p>
+          <div class="tags"><span class="tag">I-260</span><span class="tag">D-025</span></div>
+        </li>
         <li class="note">
           <span class="k">Từ trước</span>
           <h4>Nhà có thanh máu</h4>
           <p>Máu, hồi máu, kháng chiếm, tỷ lệ cộng tài nguyên. Nhà lớn chỉ là nhà có máu và tài nguyên vượt trội.</p>
           <div class="tags"><span class="tag">I-182</span><span class="tag">I-206</span></div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="branch-sec" id="cu-diem-chiem-do" style="--c: var(--c-story)">
+      <div class="branch-head">
+        <h3>Claude hiểu "chiếm dở" thế này</h3>
+        <span class="q">Chờ chủ dự án xác nhận</span>
+        <span class="pill">Cách hiểu của Claude</span>
+      </div>
+      <ul class="chain">
+        <li><span>Nhà của A: 20 máu</span></li>
+        <li><span>Kiến 8 con của B đứng lên: còn 12</span></li>
+        <li><span>Lượt sau: còn 4</span></li>
+        <li><span>Lượt sau nữa: về 0, nhà sang tay B</span></li>
+      </ul>
+      <ul class="notes">
+        <li class="note">
+          <span class="k">Định nghĩa</span>
+          <h4>Máu nhà đã bị trừ nhưng chưa về 0</h4>
+          <p>Trong ví dụ trên là lúc nhà còn 12 và còn 4 máu. Nhà chưa đổi chủ, vẫn là của A.</p>
+          <div class="tags"><span class="tag">I-261</span></div>
+        </li>
+        <li class="note">
+          <span class="k">Ai nhận</span>
+          <h4>Chủ hiện tại nhận, bên đang chiếm chưa nhận gì</h4>
+          <p>A vẫn nhận lương thực mỗi lượt cho tới khi máu nhà về 0. Từ lúc đổi chủ thì B nhận.</p>
+          <div class="tags"><span class="tag">I-261</span></div>
+        </li>
+        <li class="note">
+          <span class="k">Nhận bao nhiêu</span>
+          <h4>Đủ số, không giảm theo máu còn lại</h4>
+          <p>Nhà còn 4 máu vẫn cho đủ như lúc còn 20.</p>
+          <div class="tags"><span class="tag">I-261</span></div>
+        </li>
+        <li class="note">
+          <span class="k">Nhà trung lập</span>
+          <h4>Đang bị chiếm dở thì không cho ai</h4>
+          <p>Vì chưa có chủ. Chiếm xong mới bắt đầu cho.</p>
+          <div class="tags"><span class="tag">I-261</span></div>
+        </li>
+        <li class="note">
+          <span class="k">Bỏ dở</span>
+          <h4>Quân chiếm rời đi hoặc bị hạ: nhà hồi máu dần</h4>
+          <p>Nhà vẫn của chủ cũ, mỗi lượt hồi theo chỉ số hồi máu, không đầy lại ngay.</p>
+          <div class="tags"><span class="tag">I-261</span></div>
+        </li>
+        <li class="note open">
+          <h4>Chỗ nào Claude hiểu sai?</h4>
+          <p>Nếu ý của chủ dự án khác ở điểm nào trong năm điểm trên thì sửa lại ở đây.</p>
         </li>
       </ul>
     </section>
@@ -2525,11 +2581,17 @@
           <p>Cách đều hai bên, làm điểm tranh chấp chính.</p>
           <div class="tags"><span class="tag">I-208</span></div>
         </li>
+        <li class="note">
+          <span class="k">Giá của việc bị chiếm dở</span>
+          <h4>Địch đứng trên nhà thì nhà đó không gọi được quân</h4>
+          <p>Quân gọi ra xuất hiện ngay trên ô của nhà, mà ô đó đang có quân địch đứng. Chủ nhà vẫn có tài nguyên nhưng mất chỗ gọi quân.</p>
+          <div class="tags"><span class="tag">I-264</span></div>
+        </li>
         <li class="note dropped">
           <span class="k">Gác lại</span>
           <h4>Các phương án không được chọn</h4>
-          <p>Xăng chỉ cho item, xăng để di chuyển, mọi quân đều chiếm được, chỉ vài loài chiếm được, nhà hồi dần sau khi đổi chủ.</p>
-          <div class="tags"><span class="tag">I-249</span><span class="tag">I-250</span><span class="tag">I-252</span><span class="tag">I-253</span><span class="tag">I-259</span></div>
+          <p>Xăng chỉ cho item, xăng để di chuyển, mọi quân đều chiếm được, chỉ vài loài chiếm được, nhà hồi dần sau khi đổi chủ, nhà bị chiếm dở ngừng cho hoặc cho ít dần.</p>
+          <div class="tags"><span class="tag">I-249</span><span class="tag">I-250</span><span class="tag">I-252</span><span class="tag">I-253</span><span class="tag">I-259</span><span class="tag">I-262</span><span class="tag">I-263</span></div>
         </li>
       </ul>
     </section>
@@ -2540,10 +2602,6 @@
         <span class="q">Chờ ý của chủ dự án</span>
       </div>
       <ul class="notes">
-        <li class="note open">
-          <h4>Nhà đang bị chiếm dở có còn cho tài nguyên không?</h4>
-          <p>Chưa bàn.</p>
-        </li>
         <li class="note open">
           <h4>Quân đứng trong nhà của mình có được hồi máu không?</h4>
           <p>Hay chỉ nhà cứu thương mới hồi.</p>

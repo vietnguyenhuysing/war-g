@@ -393,3 +393,8 @@ Claude hỏi bốn câu, mỗi câu kèm vài phương án; chủ dự án trả
 | I-257 | 2026-11-13 | Chỉ nhà lớn gọi được quân; hoặc mọi nhà đều gọi được quân | Claude | gác lại | Hai phương án cố định còn lại; chủ dự án chọn cấu hình theo từng nhà (I-254) |
 | I-258 | 2026-11-13 | Nhà bị chiếm xong thì đầy máu lại ngay cho chủ mới | Claude | đã chốt | Chủ dự án chọn (D-024) |
 | I-259 | 2026-11-13 | Nhà bị chiếm xong về tay chủ mới với ít máu rồi hồi dần | Claude | gác lại | Chủ dự án chọn I-258 |
+| I-260 | 2026-11-13 | Nhà đang bị chiếm dở vẫn cho tài nguyên | Chủ dự án | đã chốt | D-025. Chủ dự án dặn Claude nói rõ cách hiểu "chiếm dở" để khỏi nhầm: xem I-261 |
+| I-261 | 2026-11-13 | Cách hiểu "chiếm dở": nhà có thanh máu đã bị quân địch đứng trên trừ bớt nhưng chưa về 0, nên chưa đổi chủ. Trong lúc đó tài nguyên mỗi lượt vẫn về tay chủ hiện tại, đủ số, không giảm theo máu còn lại; bên đang chiếm chưa nhận được gì. Nhà trung lập đang bị chiếm dở thì không cho ai. Quân chiếm rời đi hoặc bị hạ thì nhà vẫn của chủ cũ và hồi máu dần theo chỉ số hồi máu | Claude | đang xét | Chờ chủ dự án xác nhận cách hiểu |
+| I-262 | 2026-11-13 | Nhà đang bị chiếm dở thì ngừng cho tài nguyên | Claude | gác lại | Phương án còn lại trong câu hỏi; chủ dự án chọn vẫn cho (I-260) |
+| I-263 | 2026-11-13 | Nhà đang bị chiếm dở cho ít tài nguyên hơn, giảm theo máu còn lại của nhà | Claude | gác lại | Claude không đề xuất: thêm một phép tính người chơi khó nhẩm. Chỉ xét lại nếu chủ dự án hiểu "vẫn cho" theo nghĩa này |
+| I-264 | 2026-11-13 | Quân gọi ra xuất hiện ngay trên ô của nhà, nên khi quân địch đang đứng trên nhà thì chủ nhà không gọi được quân ở nhà đó | Claude | mới | Cái giá của việc bị chiếm dở: vẫn có tài nguyên nhưng mất chỗ gọi quân. Hệ quả của I-198 ghép với I-260 |
