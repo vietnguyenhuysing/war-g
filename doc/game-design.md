@@ -256,6 +256,24 @@ Ví dụ một lần chiếm theo số nháp: nhà thường to của bên A có
 | B chiếm lượt 2 | 4 | A (đang bị chiếm dở) | A vẫn nhận 2 |
 | B chiếm lượt 3 | 0, đầy lại 20 | B | B nhận 2 |
 
+### So với game gốc (tra ngày 2026-11-13)
+
+Chỉ tham khảo cơ chế. Nguồn: [StrategyWiki](https://strategywiki.org/wiki/Advance_Wars%3A_Dual_Strike/Gameplay), [GameSpot](https://www.gamespot.com/articles/advance-wars-2-black-hole-rising-walkthrough/1100-6072205), [Advance Wars Wiki](https://advancewars.fandom.com/wiki/Base_Capture). Dòng 7 là theo trí nhớ của Claude về game, các nguồn tra được không nói thẳng.
+
+| # | Điểm | Game gốc | Game mình | |
+|---|---|---|---|---|
+| 1 | Ai chiếm được | Chỉ hai loại lính bộ | Mọi quân mặt đất (D-022) | Khác |
+| 2 | Thanh chiếm | Mọi nhà đều 20 điểm | Mỗi nhà một lượng máu riêng, có kháng chiếm (I-182) | Khác |
+| 3 | Mỗi lượt trừ | Bằng máu hiện tại của quân, tối đa 10 | Bằng số con của đội (I-198) | Giống |
+| 4 | Chiếm và đánh | Chiếm là lệnh riêng, lượt đó không đánh được | Chưa bàn (I-265) | ? |
+| 5 | Bỏ dở (rời ô hoặc bị hạ) | Thanh chiếm về đầy ngay | Hồi dần theo chỉ số hồi máu (nháp); phương án về đầy ngay: I-266 | Khác |
+| 6 | Chiếm xong | Đổi chủ, thanh chiếm đầy lại | Đổi chủ, đầy máu lại ngay (D-024) | Giống |
+| 7 | Đang bị chiếm dở | Vẫn là của chủ cũ, vẫn cho tiền đủ số | Vẫn cho tài nguyên (D-025) | Giống |
+| 8 | Địch đứng trên nhà gọi quân | Nhà đó không gọi được quân | Đề xuất giống vậy (I-264) | Giống |
+| 9 | Quân đứng trên nhà mình | Đầu lượt hồi 2 máu, tốn tiền theo số máu hồi | Chưa bàn (I-267) | ? |
+| 10 | Thắng | Chiếm nhà chính hoặc diệt hết quân | Chiếm hết cứ điểm, không kết thúc sớm (D-017, D-018) | Khác |
+| 11 | Tài nguyên | Một loại, mỗi nhà cho như nhau | Hai loại, mỗi nhà cho một lượng riêng (D-021, I-182) | Khác |
+
 Bảng thông số nhà nháp (I-182 và I-197). Số là số khởi điểm:
 
 | Thông số | Nghĩa | Nhà chính | Nhà thường nhỏ | Nhà thường to | Nhà cứu thương | Nhà phòng thủ |
