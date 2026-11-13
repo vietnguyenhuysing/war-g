@@ -443,3 +443,19 @@ Các ý nảy ra khi Claude vẽ sơ đồ hình khối cho máy rộng 360, cao
 | I-295 | 2026-11-14 | Ban đầu mỗi phe bắt đầu với 1 nhà chính (nhà lớn). Sau đó dựa vào tài nguyên tích luỹ để tạo thêm quân, rồi đi chiếm các nhà trống xung quanh | Chủ dự án | mới | Trả lời I-175 (đầu màn mỗi phe có gì). Khác đề xuất cũ của Claude: I-278 cho mỗi bên thêm 1 nhà nhỏ, I-200 cho vài quân xếp sẵn. Sơ đồ ở chủ đề 11 đã sửa theo ý này |
 | I-296 | 2026-11-14 | Để mở màn không chậm: mỗi phe có sẵn lương thực đủ gọi 1 đến 2 quân ngay lượt đầu, và nhà trống gần nhất chỉ cách nhà lớn 2 đến 3 ô | Claude | mới | Đi kèm I-295. Nếu bắt đầu tay trắng thì mấy lượt đầu chỉ có chờ tài nguyên và đi bộ, ván mobile mất nhịp |
 | I-297 | 2026-11-14 | Xếp nhà trống thành ba vòng: vài nhà sát nhà lớn của mỗi phe (lấy chắc), vài nhà ở giữa bản đồ (tranh chấp), để ván đi qua ba nhịp là mở rộng, đụng độ, rồi công nhà | Claude | mới | Đi kèm I-295; nối với I-208 (nhà lớn trung lập ở giữa) và I-277 (số nhà mỗi màn) |
+
+### Màn hình lobby (vẽ ngày 2026-11-14)
+
+Chủ dự án bảo tìm gợi ý và vẽ wireframe cho lobby. Ba sơ đồ hình khối nằm trong [brainstorm.html](brainstorm.html), chủ đề 12. Gợi ý tra được: nút chơi phải nổi nhất màn hình; việc chính nằm ở một phần ba dưới, trong tầm ngón cái; việc phụ đẩy ra góc hoặc gom vào menu; chấm báo chỉ đặt trên thứ nhận được ngay; nút ở đâu thì ở yên đó; cho thấy tiến trình.
+
+| Mã | Ngày | Ý tưởng | Nguồn | Trạng thái | Ghi chú |
+|---|---|---|---|---|---|
+| I-298 | 2026-11-14 | Lobby chính là con đường của chuyến đi: mỗi vùng một đoạn đường cuộn dọc; màn đã qua có sao, màn kế tiếp nổi bật, màn chưa mở viền đứt | Claude | mới | Game kể chuyện đi qua 20 vùng nên màn hình đầu tiên cho thấy luôn đang ở đâu. Nối với I-126 (chấm sao) |
+| I-299 | 2026-11-14 | Một nút to duy nhất ở phần dưới lobby, luôn ghi "Chơi màn kế tiếp"; bấm một lần là tới bảng trước trận | Claude | mới | Theo gợi ý: nút chơi phải nổi nhất và nằm trong tầm ngón cái |
+| I-300 | 2026-11-14 | Lobby lớn dần theo phase: phase 3 chỉ có con đường và nút chơi; tiền, thể lực, tab, quà thêm vào ở phase 6 đến 8 mà không dời chỗ nút chơi | Claude | mới | Khớp với D-015 (làm theo phase) |
+| I-301 | 2026-11-14 | Thanh năm tab dưới cùng: Shop, Bầy thú, Đi (lobby), Nhiệm vụ, Thêm. Bầy thú là nơi xem loài và cường hoá; Thêm chứa cài đặt và thứ ít dùng | Claude | mới | Gom các mục giữ chân của chủ dự án (I-185, I-188, nhiệm vụ) vào một chỗ quen thuộc |
+| I-302 | 2026-11-14 | Bảng trước trận trượt từ dưới lên khi chạm vào một màn: bản đồ thu nhỏ, mục tiêu, số nhà, ba điều kiện sao, các loài mang theo, thưởng, nút Vào trận | Claude | mới | Không đổi màn hình, đóng lại là về đúng chỗ cũ. Chỗ chọn loài nối với I-200, I-176 |
+| I-303 | 2026-11-14 | Quà hằng ngày và xem quảng cáo là hai nút nổi bên phải lobby; không tự bật bảng che màn hình khi mở game; chấm báo chỉ hiện khi có thứ nhận được ngay | Claude | mới | Nối với I-203 (quảng cáo tự nguyện) |
+| I-304 | 2026-11-14 | Hướng khác cho lobby: một cảnh ổ của bầy thú, các con vật đi lại, mỗi món đồ là một nút (tủ lạnh là shop, bảng ghi chú là nhiệm vụ) | Claude | mới | Hợp chất bựa (D-013) nhưng tốn công vẽ và khó thấy tiến trình. Có thể dùng làm tab Bầy thú thay vì lobby |
+| I-305 | 2026-11-14 | Hướng khác cho lobby: danh sách cuộn, mỗi dòng một màn | Claude | mới | Làm nhanh nhất, nhưng không có cảm giác đang đi đâu. Dùng tạm được cho bản thử đầu tiên |
+| I-306 | 2026-11-14 | Câu hỏi: chuyển giữa 20 vùng bằng cách nào. Cuộn một đường dài 244 màn, hay mỗi vùng một trang và có bản đồ tổng để nhảy vùng | Claude | mới | Câu hỏi mở; chỉ cần trả lời khi có vùng 2 (phase 9) |
