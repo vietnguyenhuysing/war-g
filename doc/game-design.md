@@ -15,7 +15,7 @@ Cách đọc: **CDA** là ý của chủ dự án, **Claude** là đề xuất c
 | Hình ảnh | Động vật nhân hoá, hơi bựa (D-013) |
 | Bạo kích | Không có (D-014) |
 | Né tránh | Là giảm sát thương cố định, không dùng xác suất (D-016) |
-| Điều kiện thắng | Chiếm hết các cứ điểm trên map; nhà chính chỉ là một loại nhà mạnh (D-017) |
+| Điều kiện thắng | Chiếm hết các cứ điểm trên map; nhà chính chỉ là một loại nhà mạnh (D-017). Không có kết thúc sớm (D-018) |
 | Cách làm | Theo phase (D-015) |
 
 ## 1. Hình ảnh
@@ -113,7 +113,7 @@ Bảng thông số nhà nháp (I-182 và I-197). Số là số khởi điểm:
 | CDA | Đầu màn mỗi phe có gì? (I-175) | 2 |
 | CDA | Mang toàn bộ quân hay một số cố định chọn trước? (I-176) | 2 |
 | Loại | Thắng khi chiếm nhà chính của địch (I-199): chủ dự án không chọn | – |
-| Claude | Kết thúc sớm: bên nào hết quân và hết nhà gọi được quân thì ván tự kết thúc, không phải đi chiếm nốt từng nhà (I-207) | 1 |
+| Loại | Kết thúc sớm khi một bên hết quân và hết nhà gọi quân (I-207): chủ dự án không chọn, phải chiếm cho hết (D-018) | – |
 | Claude | Đầu màn: nhà chính và vài quân xếp sẵn theo màn. Người chơi chọn trước một số loài cố định, ví dụ 4, được gọi trong màn đó (I-200) | 2 |
 | ? | Mục 5 trong ghi chú của chủ dự án còn một gạch đầu dòng viết dở ("có") | – |
 
