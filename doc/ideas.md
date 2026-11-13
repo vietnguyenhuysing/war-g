@@ -54,7 +54,7 @@ Mọi ý tưởng đều được ghi ở đây, kể cả ý tưởng có thể
 | I-019 | 2026-11-12 | Game chiến thuật theo lượt trên bản đồ ô vuông, tham khảo cơ chế của Advance Wars (GBA) | Chủ dự án | đã chốt | D-008 |
 | I-020 | 2026-11-12 | Nội dung tự làm hoàn toàn: tên game, bối cảnh, nhân vật, các loại quân, hình ảnh, nhạc, bản đồ. Chỉ tham khảo cơ chế chung của thể loại, không làm lại Advance Wars | Claude | đã chốt | Điều kiện Claude đặt ra khi nhận code (D-008) |
 | I-021 | 2026-11-12 | Bản MVP nhỏ: bản đồ nhỏ (khoảng 10x8 ô), 4 loại quân, 1 người đấu với máy, thắng khi diệt hết quân hoặc chiếm căn cứ chính | Claude | đang xét | Giữ phạm vi vừa sức cho game đầu tay |
-| I-022 | 2026-11-12 | Lịch trình bản 2, khoảng 9 tuần, cho game chiến thuật theo lượt | Claude | đang xét | Chi tiết: [roadmap.md](roadmap.md); thay cho I-011 |
+| I-022 | 2026-11-12 | Lịch trình bản 2, khoảng 9 tuần, cho game chiến thuật theo lượt | Claude | gác lại | Thay cho I-011. Gác lại ngày 2026-11-13: chủ dự án muốn chia theo phase (I-167); thay bằng I-204 |
 | I-037 | 2026-11-12 | Bộ sáu tiêu chí game hay: lựa chọn đáng cân nhắc; dễ hiểu khó giỏi; hiểu vì sao thắng thua; lõi vui khi chỉ có hình khối; ván có nhịp và kịch tính đến cuối; hợp với điện thoại | Claude | đang xét | Chi tiết: [design-principles.md](design-principles.md) |
 | I-038 | 2026-11-12 | Ba câu hỏi kiểm tra sau mỗi lần chơi thử prototype (có phải suy nghĩ không, có hiểu vì sao thua không, có muốn chơi tiếp không) | Claude | đang xét | Chi tiết: [design-principles.md](design-principles.md) |
 | I-044 | 2026-11-12 | Một game gồm nhiều thành phần (cốt truyện, gameplay, ...); bộ tiêu chí game hay phải xét từng thành phần, không chỉ gameplay | Chủ dự án | đang xét | Chủ dự án nhận ra sáu tiêu chí của I-037 chủ yếu nói về gameplay |
@@ -116,7 +116,7 @@ Theo I-056: mỗi con vật là một loại quân. Bảng brainstorm: [brainsto
 | I-062 | 2026-11-12 | Gà là quân mặt đất thay vì không quân, vì gà gần như không bay | Claude | mới | Chủ dự án xếp gà vào không quân; chưa thống nhất |
 | I-063 | 2026-11-12 | Thiết giáp: rùa, trâu, tê giác (chậm, cứng, đánh mạnh) | Claude | mới | |
 | I-064 | 2026-11-12 | Quân bắn xa: nhím bắn gai; mạnh từ xa, yếu khi bị áp sát | Claude | mới | |
-| I-065 | 2026-11-12 | Thuỷ quân: cá, rái cá, cá sấu | Claude | mới | Cần bản đồ có sông hồ; đề xuất để sau MVP |
+| I-065 | 2026-11-12 | Thuỷ quân: cá, rái cá, cá sấu | Claude | mới | Cần bản đồ có sông hồ; đề xuất để sau MVP. Riêng cá: chủ dự án tạm thời bỏ qua (I-166) |
 | I-066 | 2026-11-12 | Công binh: chuột chũi đào hầm đi xuyên địa hình, hải ly đắp đập làm đổi địa hình | Claude | mới | Đề xuất để sau MVP |
 | I-067 | 2026-11-12 | Không quân khác: ong (đi theo bầy), dơi (mạnh trong sương mù) | Claude | mới | Dơi đi kèm I-026 |
 | I-083 | 2026-11-12 | Gà là quân hỗ trợ: gáy để tăng sức cho quân xung quanh | Claude | mới | Một cách giải quyết I-062: gà không cần bay cũng không cần đánh |
@@ -160,7 +160,7 @@ Các luật chơi lấy từ thế giới con vật thay cho luật của game c
 
 | Mã | Ngày | Ý tưởng | Nguồn | Trạng thái | Ghi chú |
 |---|---|---|---|---|---|
-| I-100 | 2026-11-12 | Mỗi quân là một huy hiệu tròn có hình bóng con vật, viền theo màu của bầy | Claude | mới | Một cách hiểu "trừu tượng hoá": dễ vẽ, dễ nhìn trên màn hình nhỏ |
+| I-100 | 2026-11-12 | Mỗi quân là một huy hiệu tròn có hình bóng con vật, viền theo màu của bầy | Claude | gác lại | Chủ dự án chọn kiểu nhân hoá và hơi bựa (I-165, D-013) |
 | I-101 | 2026-11-12 | Tên game ứng viên: "Giữ Tổ", "Bầy", "Trước Mùa Đông" | Claude | mới | Chưa kiểm tra trùng tên trên store |
 
 ## Chiến dịch và các vùng
@@ -236,8 +236,8 @@ Bản nháp đầy đủ: [gameplay.md](gameplay.md). Bảng brainstorm: [brains
 | I-152 | 2026-11-12 | Điều khiển hai chạm (chạm quân, chạm ô đích để xem trước, chạm lần nữa để xác nhận) và hành động theo ngữ cảnh, không menu nhiều tầng | Claude | mới | |
 | I-153 | 2026-11-12 | Bấm giữ để xem thông tin quân hoặc ô; bấm giữ quân địch để thấy vùng nó đánh tới | Claude | mới | |
 | I-154 | 2026-11-12 | Hoạt ảnh đánh dưới một giây ngay trên bản đồ, không có cảnh riêng; lượt của máy tua nhanh được | Claude | mới | |
-| I-155 | 2026-11-12 | Kinh tế số nhỏ: một tài nguyên là thức ăn, quân giá 1 đến 5, mỗi nguồn cho 1 thức ăn mỗi lượt | Claude | mới | Cụ thể hoá I-072 |
-| I-156 | 2026-11-12 | Chỉ kiến chiếm được; chiếm mất 2 lượt liên tiếp, bị hạ hoặc rời ô thì chiếm lại từ đầu | Claude | mới | |
+| I-155 | 2026-11-12 | Kinh tế số nhỏ: một tài nguyên là thức ăn, quân giá 1 đến 5, mỗi nguồn cho 1 thức ăn mỗi lượt | Claude | mới | Cụ thể hoá I-072. Chủ dự án sau đó nêu hai tài nguyên, lương thực và xăng (I-183) |
+| I-156 | 2026-11-12 | Chỉ kiến chiếm được; chiếm mất 2 lượt liên tiếp, bị hạ hoặc rời ô thì chiếm lại từ đầu | Claude | gác lại | Chủ dự án muốn nhà có thanh máu (I-182); thay bằng I-198 |
 | I-157 | 2026-11-12 | Cảnh báo khi bấm kết thúc lượt mà còn quân chưa đi | Claude | mới | |
 | I-158 | 2026-11-12 | Số liệu nháp bốn quân vùng 1: kiến (giá 1, đi 3), chó (giá 3, đi 3), mèo (giá 3, đi 5), bồ câu (giá 2, bay 5), kèm bảng sát thương | Claude | mới | Thay cho I-058 vì bầy khởi đầu đã đổi (I-130). Chi tiết: [gameplay.md](gameplay.md) |
 | I-159 | 2026-11-12 | Vòng khắc chế vùng 1: chó thắng mèo, mèo thắng bồ câu, bồ câu thắng kiến và quấy được chó | Claude | mới | Theo quan hệ tự nhiên (I-076) |
@@ -246,3 +246,68 @@ Bản nháp đầy đủ: [gameplay.md](gameplay.md). Bảng brainstorm: [brains
 | I-162 | 2026-11-12 | Hướng dẫn ngay trong màn chơi, mỗi màn dạy một thứ, không có trang chữ | Claude | mới | |
 | I-163 | 2026-11-12 | Chơi lại màn ngay bằng một nút | Claude | mới | |
 | I-164 | 2026-11-12 | Nhập hai quân cùng loài bị thương thành một quân khoẻ | Claude | mới | Đề xuất để sau vùng 1 |
+
+## Ghi chú của chủ dự án ngày 2026-11-13
+
+Chủ dự án gửi một danh sách ý tưởng về hình ảnh, gameplay và giữ chân, kèm yêu cầu sắp xếp lại theo logic và chia phase. Bản sắp xếp: [game-design.md](game-design.md). Kế hoạch phase: [roadmap.md](roadmap.md).
+
+### Hình ảnh
+
+| Mã | Ngày | Ý tưởng | Nguồn | Trạng thái | Ghi chú |
+|---|---|---|---|---|---|
+| I-165 | 2026-11-13 | Hình ảnh: đại diện là động vật, thể hiện kiểu nhân hoá và hơi bựa. Ví dụ: mèo ngồi trên robot hút bụi cầm bazooka, kiến vác ba lô | Chủ dự án | đã chốt | D-013. Trả lời câu hỏi "trừu tượng hoá là vẽ thế nào"; thay cho I-100 |
+| I-166 | 2026-11-13 | Tạm thời bỏ qua cá | Chủ dự án | đã chốt | Phần cá của I-065 gác lại |
+
+### Gameplay
+
+| Mã | Ngày | Ý tưởng | Nguồn | Trạng thái | Ghi chú |
+|---|---|---|---|---|---|
+| I-167 | 2026-11-13 | Sắp xếp ý tưởng theo logic và làm theo phase, không làm hết một lần | Chủ dự án | đã chốt | D-015. Kế hoạch: I-204 |
+| I-168 | 2026-11-13 | Mỗi loài đặc trưng cho một vùng đất hoặc khu vực: chó, mèo ở thành phố; kiến, gián, rết ở dưới đất. Bàn thêm khi làm map cụ thể | Chủ dự án | mới | Khớp với I-109, I-121 |
+| I-169 | 2026-11-13 | Các binh chủng: bộ binh, không binh, thuỷ binh, ...; chia binh chủng nhưng không giới hạn sáng tạo, kết hợp nhiều ý tưởng để tạo điểm mạnh và điểm yếu | Chủ dự án | mới | |
+| I-170 | 2026-11-13 | Mỗi binh chủng có ba mức khả năng: không làm được (kiến không bơi, mèo không bay), làm được nhưng yếu (gà bay được quãng ngắn), mạnh (chim bay vượt địa hình, vượt sông). Trên cánh đồng đa số quân đi được nhiều ô hơn | Chủ dự án | mới | Cụ thể hoá ở I-192. Giải quyết luôn chuyện gà (I-062): gà bay được nhưng yếu |
+| I-171 | 2026-11-13 | Item phụ trợ: giúp một binh chủng làm được việc vốn nó không làm được (mèo gắn thêm tên lửa) | Chủ dự án | mới | |
+| I-172 | 2026-11-13 | Tính sức mạnh bằng các chỉ số công, thủ, né tránh, máu, ...; tham khảo game gốc; tận dụng địa hình để tăng sức mạnh | Chủ dự án | mới | Né tránh: xem I-193 |
+| I-173 | 2026-11-13 | Game không làm bạo kích | Chủ dự án | đã chốt | D-014 |
+| I-174 | 2026-11-13 | Cách thắng tuỳ màn, chủ yếu là chiếm được hết các cứ điểm trên map. Một số màn có giới hạn thời gian, tạm thời bỏ qua | Chủ dự án | mới | Xem I-199 |
+| I-175 | 2026-11-13 | Bố trí màn chơi: lúc mới vào, mỗi phe (người chơi và máy) có gì | Chủ dự án | mới | Câu hỏi mở; đề xuất ở I-200 |
+| I-176 | 2026-11-13 | Quân tham gia một màn là toàn bộ quân người chơi có, hay một số lượng cố định được chọn trước | Chủ dự án | mới | Câu hỏi mở; đề xuất ở I-200 |
+| I-177 | 2026-11-13 | Các vị trí chiếm đóng (toà nhà) chia nhiều loại, mỗi loại một chức năng | Chủ dự án | mới | |
+| I-178 | 2026-11-13 | Nhà chính (nhà lớn): mỗi bên được cấp một căn lúc bắt đầu màn, cho lượng tài nguyên lớn | Chủ dự án | mới | |
+| I-179 | 2026-11-13 | Nhà thường: chia to, vừa, nhỏ; mỗi nhà cho một vài loại tài nguyên cố định, nhiều ít tuỳ loại | Chủ dự án | mới | |
+| I-180 | 2026-11-13 | Nhà cứu thương | Chủ dự án | mới | |
+| I-181 | 2026-11-13 | Nhà phòng thủ mạnh | Chủ dự án | mới | |
+| I-182 | 2026-11-13 | Thông số của nhà: máu (hết thanh máu thì bị bên kia chiếm), tỷ lệ hồi máu, kháng chiếm (tốc độ giảm máu khi bị chiếm), tỷ lệ cộng của từng loại tài nguyên | Chủ dự án | mới | Chủ dự án nhờ gợi ý thêm: I-197 |
+| I-183 | 2026-11-13 | Hai tài nguyên: lương thực và xăng | Chủ dự án | mới | Khác I-155 (một tài nguyên); xem I-196 |
+
+### Giữ chân
+
+| Mã | Ngày | Ý tưởng | Nguồn | Trạng thái | Ghi chú |
+|---|---|---|---|---|---|
+| I-184 | 2026-11-13 | Xác định: bắt đầu game người chơi có gì, qua mỗi màn nhận được gì | Chủ dự án | mới | Câu hỏi mở |
+| I-185 | 2026-11-13 | Cường hoá: tăng sức mạnh cho từng binh chủng đang có, hoặc cường hoá chung | Chủ dự án | mới | Xem I-201 |
+| I-186 | 2026-11-13 | Nhận quà hằng ngày | Chủ dự án | mới | |
+| I-187 | 2026-11-13 | Xem quảng cáo để nhận nhiều thưởng hơn | Chủ dự án | mới | Liên quan I-010 |
+| I-188 | 2026-11-13 | Mua thêm binh chủng trong shop bằng tiền thắng trận | Chủ dự án | mới | Xem I-202 |
+| I-189 | 2026-11-13 | Nhiệm vụ | Chủ dự án | mới | |
+| I-190 | 2026-11-13 | Chơi lại các màn đã qua để nhận tài nguyên; màn đã thắng thì cho skip | Chủ dự án | mới | |
+| I-191 | 2026-11-13 | Thể lực: mỗi màn tốn bao nhiêu thể lực, tốc độ hồi thể lực | Chủ dự án | mới | Xem I-203 |
+
+### Đề xuất của Claude đi kèm
+
+| Mã | Ngày | Ý tưởng | Nguồn | Trạng thái | Ghi chú |
+|---|---|---|---|---|---|
+| I-192 | 2026-11-13 | Bảng khả năng: năm kiểu di chuyển (đi bộ, leo trèo, bơi, bay, đào) nhân ba mức (không, yếu, mạnh) cho mỗi loài | Claude | mới | Cụ thể hoá I-170; một bảng duy nhất thay cho nhiều luật riêng lẻ |
+| I-193 | 2026-11-13 | Né tránh không dùng xác suất: thay bằng một lượng giảm sát thương cố định cho loài nhanh nhẹn | Claude | mới | Né theo xác suất là may rủi, trái với I-040 và tiêu chí 3. Chờ chủ dự án quyết |
+| I-194 | 2026-11-13 | Công thức: sát thương = công x máu còn lại / 10, trừ thủ, trừ che chắn địa hình; ra số nguyên | Claude | mới | Mở rộng I-146 theo các chỉ số của I-172 |
+| I-195 | 2026-11-13 | Mỗi quân có một ô gắn item; dùng item thì tốn xăng | Claude | mới | Nối I-171 với I-183 |
+| I-196 | 2026-11-13 | Lương thực để gọi quân, xăng để chạy item và máy móc; các phase đầu chỉ dùng lương thực | Claude | mới | Cho hai tài nguyên hai việc khác nhau, và hoãn độ phức tạp |
+| I-197 | 2026-11-13 | Thông số nhà gợi ý thêm: điểm che chắn cho quân đứng trong, loại quân gọi được ở nhà đó, tầm nhìn, vùng ảnh hưởng (hồi máu hoặc bắn quân đứng kề), cấp nhà, số lượt nghỉ sau khi đổi chủ, loài nào chiếm được, có tính vào điều kiện thắng không | Claude | mới | Theo lời nhờ ở I-182 |
+| I-198 | 2026-11-13 | Chiếm bằng thanh máu của nhà: quân đứng trên nhà mỗi lượt trừ máu nhà một lượng bằng máu của quân đó; hết máu thì nhà đổi chủ | Claude | mới | Hiện thực hoá I-182; thay cho I-156 |
+| I-199 | 2026-11-13 | Thắng khi chiếm được nhà chính của địch hoặc chiếm hết cứ điểm, cái nào tới trước | Claude | mới | Bổ sung cho I-174 để ván không kéo lê khi kết quả đã rõ (tiêu chí 5) |
+| I-200 | 2026-11-13 | Đầu màn mỗi phe có nhà chính và vài quân xếp sẵn theo màn; người chơi chọn trước một số loài cố định (ví dụ 4) được phép gọi trong màn đó | Claude | mới | Trả lời I-175, I-176: chọn đội hình là một lựa chọn đáng cân nhắc trước trận, và màn dễ cân bằng hơn |
+| I-201 | 2026-11-13 | Cường hoá theo chiều ngang: mở kỹ năng hoặc biến thể mới thay vì cộng thẳng chỉ số; nếu cộng chỉ số thì có trần theo vùng | Claude | mới | Cộng chỉ số không trần làm hỏng cân bằng màn chơi và biến chiến thuật thành cày cuốc |
+| I-202 | 2026-11-13 | Loài mới mở qua cốt truyện; shop bán item và đồ trang bị bằng tiền thắng trận | Claude | mới | Dung hoà I-188 với I-109 |
+| I-203 | 2026-11-13 | Bản đầu không có thể lực, hoặc thể lực rất rộng rãi; quảng cáo chỉ là loại tự nguyện xem để nhận thưởng | Claude | mới | Game chưa có đủ nội dung thì thể lực chỉ làm người chơi bỏ đi |
+| I-204 | 2026-11-13 | Kế hoạch mười phase, mỗi phase kết thúc bằng một thứ chơi thử được | Claude | đang xét | Chi tiết: [roadmap.md](roadmap.md); thay cho I-022 |
+| I-205 | 2026-11-13 | Trang bị và phương tiện làm từ đồ gia dụng: robot hút bụi là xe, quạt máy, nồi làm mũ, lon nước, bật lửa | Claude | mới | Mở rộng ví dụ của I-165; hợp với bản đồ trong nhà (I-137) |

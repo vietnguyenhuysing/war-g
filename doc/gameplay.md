@@ -4,6 +4,8 @@
 
 Mọi con số trong file này là số khởi điểm để làm prototype. Chúng sẽ đổi sau khi chơi thử.
 
+**Cập nhật 2026-11-13:** chủ dự án đã gửi thêm ghi chú về chỉ số, cứ điểm và tài nguyên, được sắp xếp trong [game-design.md](game-design.md). Ba chỗ trong file này đã cũ so với ghi chú đó: luật chiếm (nay là thanh máu của nhà, I-198), điều kiện thắng (nay chủ yếu là chiếm cứ điểm, I-174, I-199) và tài nguyên (nay có thêm xăng, I-183). Phần vòng lặp một lượt và điều khiển trên điện thoại vẫn dùng được.
+
 ## Một câu
 
 Hai bầy thú lần lượt đi quân trên một bản đồ ô vuông nhỏ; chiếm nguồn thức ăn để gọi thêm quân, dùng địa hình và khắc chế để thắng trong một ván 5 đến 10 phút.

@@ -1,0 +1,147 @@
+# Bản thiết kế tổng
+
+**Trạng thái: bản sắp xếp ngày 2026-11-13, phần lớn chưa chốt.** Đây là ghi chú của chủ dự án (I-165 đến I-191 trong [ideas.md](ideas.md)) được xếp lại theo logic, kèm đề xuất của Claude và câu hỏi còn mở. Cột "Phase" cho biết phần đó làm ở phase nào trong [roadmap.md](roadmap.md).
+
+Cách đọc: **CDA** là ý của chủ dự án, **Claude** là đề xuất của Claude, **?** là câu hỏi chưa có câu trả lời.
+
+## Đã chốt
+
+| Việc | Quyết định |
+|---|---|
+| Thể loại | Chiến thuật theo lượt trên bản đồ ô vuông, nội dung tự làm (D-008) |
+| Bối cảnh | Con vật làm binh chủng (D-011) |
+| Cốt truyện | Đơn giản (D-010) |
+| Màn hình | Dọc (D-012) |
+| Hình ảnh | Động vật nhân hoá, hơi bựa (D-013) |
+| Bạo kích | Không có (D-014) |
+| Cách làm | Theo phase (D-015) |
+
+## 1. Hình ảnh
+
+| | Nội dung | Phase |
+|---|---|---|
+| CDA | Đại diện là động vật, nhân hoá và hơi bựa: mèo ngồi trên robot hút bụi cầm bazooka, kiến vác ba lô (I-165) | 4 |
+| CDA | Tạm thời bỏ qua cá (I-166) | – |
+| Claude | Trang bị và phương tiện làm từ đồ gia dụng: robot hút bụi là xe, nồi làm mũ, lon nước, bật lửa (I-205) | 4, 5 |
+| ? | Vẽ bằng gì: pixel, vẽ tay, hay hình có sẵn? Ai vẽ? | 4 |
+
+## 2. Loài và vùng đất
+
+| | Nội dung | Phase |
+|---|---|---|
+| CDA | Mỗi loài đặc trưng cho một vùng: chó, mèo ở thành phố; kiến, gián, rết ở dưới đất. Bàn kỹ khi làm map cụ thể (I-168) | 3, 9 |
+| Claude | Thắng một vùng thì loài ở đó gia nhập bầy (I-109); mỗi vùng dạy một luật mới (I-121). Danh sách nháp 20 vùng: [regions.md](regions.md) | 9 |
+
+## 3. Binh chủng và khả năng
+
+| | Nội dung | Phase |
+|---|---|---|
+| CDA | Bộ binh, không binh, thuỷ binh, ...; kết hợp nhiều ý tưởng để tạo điểm mạnh yếu, không bị khuôn binh chủng giới hạn (I-169) | 1, 9 |
+| CDA | Ba mức khả năng: không làm được, làm được nhưng yếu, mạnh (I-170) | 1 |
+| CDA | Item phụ trợ cho quân làm được việc vốn không làm được: mèo gắn tên lửa (I-171) | 5 |
+| Claude | Gom thành một bảng khả năng: năm kiểu di chuyển nhân ba mức (I-192). Xem bảng bên dưới | 1 |
+| Claude | Mỗi quân một ô gắn item, dùng item tốn xăng (I-195) | 5 |
+
+Bảng khả năng nháp cho các loài đã nhắc tới (I-192). K là không, Y là yếu, M là mạnh:
+
+| Loài | Đi bộ | Leo trèo | Bơi | Bay | Đào |
+|---|---|---|---|---|---|
+| Chó | M | K | Y | K | Y |
+| Mèo | M | M | K | K | K |
+| Kiến | Y | M | K | K | M |
+| Bồ câu | Y | K | K | M | K |
+| Gà | M | K | K | Y | K |
+| Vịt | Y | K | M | Y | K |
+
+Đọc bảng: "yếu" nghĩa là làm được nhưng tốn nhiều bước hơn hoặc chỉ đi được quãng ngắn. Item phụ trợ là thứ nâng một ô từ K lên Y hoặc M trong một thời gian.
+
+## 4. Tính sức mạnh
+
+| | Nội dung | Phase |
+|---|---|---|
+| CDA | Các chỉ số: công, thủ, né tránh, máu, ...; tham khảo game gốc (I-172) | 1 |
+| CDA | Không làm bạo kích (I-173, đã chốt) | – |
+| CDA | Tận dụng địa hình để tăng sức mạnh (I-172) | 1 |
+| Claude | Sát thương = công x máu còn lại / 10, trừ thủ, trừ che chắn địa hình; ra số nguyên, hiện trước khi xác nhận (I-194) | 1 |
+| Claude | Né tránh không dùng xác suất, đổi thành một lượng giảm sát thương cố định cho loài nhanh nhẹn (I-193) | 1 |
+| ? | Né tránh: giữ xác suất hay đổi thành giảm cố định? | 1 |
+
+Lý do của I-193: đã bỏ bạo kích để tránh may rủi thì né theo xác suất cũng là may rủi cùng loại. Một đòn trượt vì xui làm người chơi thấy thua oan, trái với tiêu chí 3 (hiểu vì sao thắng thua).
+
+## 5. Cứ điểm (toà nhà)
+
+| | Nội dung | Phase |
+|---|---|---|
+| CDA | Nhiều loại nhà, mỗi loại một chức năng (I-177) | 1, 5 |
+| CDA | Nhà chính: mỗi bên một căn lúc đầu màn, cho nhiều tài nguyên (I-178) | 1 |
+| CDA | Nhà thường: to, vừa, nhỏ; cho tài nguyên cố định tuỳ loại (I-179) | 1 |
+| CDA | Nhà cứu thương (I-180) | 5 |
+| CDA | Nhà phòng thủ mạnh (I-181) | 5 |
+| CDA | Thông số: máu, tỷ lệ hồi máu, kháng chiếm, tỷ lệ cộng từng loại tài nguyên (I-182) | 1 |
+| Claude | Chiếm bằng thanh máu của nhà: quân đứng trên nhà mỗi lượt trừ máu nhà một lượng bằng máu của quân (I-198) | 1 |
+| Claude | Thông số gợi ý thêm (I-197), xem bảng bên dưới | 1, 5 |
+
+Bảng thông số nhà nháp (I-182 và I-197). Số là số khởi điểm:
+
+| Thông số | Nghĩa | Nhà chính | Nhà thường nhỏ | Nhà thường to | Nhà cứu thương | Nhà phòng thủ |
+|---|---|---|---|---|---|---|
+| Máu | Hết thì đổi chủ | 30 | 10 | 20 | 15 | 30 |
+| Hồi máu | Mỗi lượt không bị chiếm thì hồi | 5 | 5 | 5 | 5 | 10 |
+| Kháng chiếm | Giảm lượng máu bị trừ mỗi lượt | 2 | 0 | 0 | 0 | 3 |
+| Lương thực mỗi lượt | | 3 | 1 | 2 | 0 | 0 |
+| Xăng mỗi lượt | Từ phase 5 | 1 | 0 | 1 | 0 | 0 |
+| Che chắn | Giảm sát thương cho quân đứng trong | 3 | 1 | 2 | 1 | 4 |
+| Gọi quân | Có gọi quân mới ở đây được không | Có | Không | Có | Không | Không |
+| Chức năng riêng | | Mất là thua | – | – | Hồi 2 máu mỗi lượt cho quân đứng trong | Bắn quân địch đứng kề |
+
+## 6. Tài nguyên
+
+| | Nội dung | Phase |
+|---|---|---|
+| CDA | Hai loại: lương thực và xăng (I-183) | 1, 5 |
+| Claude | Mỗi loại một việc: lương thực để gọi quân, xăng để chạy item và máy móc. Các phase đầu chỉ có lương thực (I-196) | 1, 5 |
+
+## 7. Màn chơi
+
+| | Nội dung | Phase |
+|---|---|---|
+| CDA | Cách thắng tuỳ màn, chủ yếu là chiếm hết cứ điểm; màn có thời gian thì tạm bỏ qua (I-174) | 1 |
+| CDA | Đầu màn mỗi phe có gì? (I-175) | 2 |
+| CDA | Mang toàn bộ quân hay một số cố định chọn trước? (I-176) | 2 |
+| Claude | Thắng khi chiếm nhà chính của địch hoặc chiếm hết cứ điểm, cái nào tới trước (I-199) | 1 |
+| Claude | Đầu màn: nhà chính và vài quân xếp sẵn theo màn. Người chơi chọn trước một số loài cố định, ví dụ 4, được gọi trong màn đó (I-200) | 2 |
+| ? | Mục 5 trong ghi chú của chủ dự án còn một gạch đầu dòng viết dở ("có") | – |
+
+Vòng lặp một lượt và cách điều khiển trên điện thoại: xem [gameplay.md](gameplay.md).
+
+## 8. Giữ chân
+
+| | Nội dung | Phase |
+|---|---|---|
+| CDA | Bắt đầu game có gì, qua mỗi màn nhận được gì? (I-184) | 6 |
+| CDA | Cường hoá từng binh chủng hoặc cường hoá chung (I-185) | 6 |
+| CDA | Mua thêm binh chủng trong shop bằng tiền thắng trận (I-188) | 6 |
+| CDA | Nhiệm vụ (I-189) | 6 |
+| CDA | Chơi lại màn đã qua để nhận tài nguyên; màn đã thắng cho skip (I-190) | 6 |
+| CDA | Quà hằng ngày (I-186) | 8 |
+| CDA | Xem quảng cáo nhận thêm thưởng (I-187) | 8 |
+| CDA | Thể lực: mỗi màn tốn bao nhiêu, hồi nhanh chậm thế nào (I-191) | 8 |
+| Claude | Cường hoá theo chiều ngang (mở kỹ năng, biến thể), hoặc cộng chỉ số có trần theo vùng (I-201) | 6 |
+| Claude | Loài mới mở qua cốt truyện; shop bán item và trang bị (I-202) | 6 |
+| Claude | Bản đầu không có thể lực hoặc rất rộng rãi; quảng cáo chỉ là loại tự nguyện (I-203) | 8 |
+| Claude | Một đến ba sao mỗi màn (I-126), bản đồ thế giới (I-125) | 3, 6 |
+
+Hai điểm cần cẩn thận ở phần này:
+
+- **Cường hoá và cân bằng.** Game chiến thuật hay ở chỗ thắng bằng nước đi. Nếu cộng chỉ số không giới hạn thì màn nào cũng thắng được bằng cách cày, và việc dựng màn cho vừa sức trở nên bất khả thi vì không biết người chơi mạnh cỡ nào.
+- **Thể lực.** Thể lực giới hạn số màn chơi mỗi ngày. Với game mới ra, ít nội dung, nó thường đuổi người chơi đi trước khi họ kịp thích game.
+
+## Chỗ ghi chú mới khác với các bản nháp trước
+
+| Bản nháp trước | Ghi chú ngày 2026-11-13 | Xử lý |
+|---|---|---|
+| Một tài nguyên (I-155) | Lương thực và xăng (I-183) | Theo chủ dự án; xăng vào từ phase 5 (I-196) |
+| Chỉ kiến chiếm được, mất 2 lượt (I-156) | Nhà có thanh máu (I-182) | Theo chủ dự án (I-198); I-156 gác lại |
+| Thắng khi chiếm ổ chính hoặc diệt hết ([gameplay.md](gameplay.md)) | Chủ yếu là chiếm hết cứ điểm (I-174) | Đề xuất gộp (I-199), chờ chủ dự án |
+| Huy hiệu hình bóng con vật (I-100) | Nhân hoá, hơi bựa (I-165) | Theo chủ dự án; I-100 gác lại |
+| Không may rủi (I-040) | Có chỉ số né tránh (I-172) | Chưa thống nhất (I-193) |

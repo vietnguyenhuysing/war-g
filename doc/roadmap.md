@@ -1,6 +1,55 @@
 # Lịch trình làm game
 
-**Trạng thái: bản nháp 2, chưa chốt.** Đề xuất ngày 2026-11-12 (ý tưởng I-022 trong [ideas.md](ideas.md)).
+**Trạng thái: bản nháp 3, chia theo phase, chưa chốt.** Đề xuất ngày 2026-11-13 (ý tưởng I-204 trong [ideas.md](ideas.md)), theo yêu cầu của chủ dự án: làm theo phase, không làm hết một lần (D-015).
+
+Nội dung của từng phần thiết kế: [game-design.md](game-design.md).
+
+## Nguyên tắc chia phase
+
+- Mỗi phase kết thúc bằng một thứ chơi thử được, và trả lời một câu hỏi.
+- Phase sau chỉ bắt đầu khi câu hỏi của phase trước có câu trả lời "được".
+- Thứ gì làm game vui thì làm trước; thứ gì giữ chân và kiếm tiền thì làm sau, vì game chưa vui thì không có gì để giữ.
+
+## Mười phase
+
+| Phase | Tên | Làm gì | Chơi thử được gì | Câu hỏi phải trả lời |
+|---|---|---|---|---|
+| 0 | Lõi đánh nhau | Bản đồ dọc ô vuông, 4 quân (kiến, chó, mèo, bồ câu), di chuyển, tấn công, đổi lượt. Hình khối, hai người chơi chung máy | Một trận đánh trên một bản đồ | Đánh nhau có vui không? |
+| 1 | Một ván trọn vẹn | Bảng khả năng (không, yếu, mạnh), công, thủ, máu, địa hình, nhà chính và nhà thường có thanh máu, lương thực, gọi quân, thắng bằng chiếm cứ điểm | Một ván từ đầu tới lúc phân thắng thua | Ván có nhịp không, có kéo lê không? |
+| 2 | Đấu với máy | Đối thủ máy, bố trí đầu màn, chọn loài mang vào màn | Một người chơi được một mình | Máy có đủ khôn để ván còn thú vị không? |
+| 3 | Vùng 1 | Công cụ dựng màn, 7 màn, phe địch, hướng dẫn trong màn, tự lưu, chấm sao | Cả vùng 1 từ màn 1 tới màn trùm | Người mới có tự học được cách chơi không? |
+| 4 | Hình và tiếng | Hình động vật nhân hoá hơi bựa, hiệu ứng, âm thanh, giao diện | Vùng 1 với hình và tiếng thật | Nhìn một ảnh có nhận ra game mình không? |
+| 5 | Mở rộng luật | Nhà cứu thương, nhà phòng thủ, item phụ trợ, xăng | Vài màn dùng nhà mới và item | Luật mới có thêm lựa chọn hay chỉ thêm rối? |
+| 6 | Giữ chân, lớp 1 | Thưởng qua màn, cường hoá, shop bằng tiền thắng trận, nhiệm vụ, chơi lại và skip màn đã thắng | Vòng lặp chơi, nhận thưởng, mạnh lên, chơi tiếp | Người chơi có lý do mở game lại không? |
+| 7 | Phát hành thử | Đóng gói Android, tối ưu, thử trên máy thật, closed test trên Google Play | Bản cài được trên điện thoại | Người lạ chơi có hiểu và có thích không? |
+| 8 | Giữ chân, lớp 2 | Quà hằng ngày, quảng cáo tự nguyện nhận thưởng, thể lực nếu vẫn muốn | Bản có đủ hệ thống kiếm tiền | Thêm các thứ này có làm người chơi khó chịu không? |
+| 9 trở đi | Thế giới | Mỗi vùng mới là một bản cập nhật: loài mới, binh chủng mới (thuỷ binh, ...), luật mới của vùng | Từng vùng một | – |
+
+## Ý tưởng nào vào phase nào
+
+| Nhóm ý tưởng của chủ dự án | Phase |
+|---|---|
+| Ba mức khả năng của binh chủng (I-170); công, thủ, máu (I-172); nhà chính, nhà thường, thông số nhà (I-178, I-179, I-182); lương thực (I-183); thắng bằng chiếm cứ điểm (I-174) | 1 |
+| Bố trí đầu màn, chọn quân mang vào (I-175, I-176) | 2 |
+| Loài theo vùng (I-168), phần thành phố và dưới đất | 3 |
+| Hình nhân hoá hơi bựa (I-165) | 4 |
+| Item phụ trợ (I-171), nhà cứu thương (I-180), nhà phòng thủ (I-181), xăng (I-183) | 5 |
+| Bắt đầu có gì, qua màn được gì (I-184); cường hoá (I-185); shop (I-188); nhiệm vụ (I-189); chơi lại và skip (I-190) | 6 |
+| Quà hằng ngày (I-186), quảng cáo (I-187), thể lực (I-191) | 8 |
+| Thuỷ binh và các binh chủng khác (I-169), các vùng sau | 9 trở đi |
+| Màn có giới hạn thời gian (I-174) | Chưa xếp; chủ dự án nói tạm bỏ qua |
+
+## Lưu ý
+
+- Chưa ước lượng thời gian cho từng phase. Phase 0 đến 4 gần bằng phần việc của lịch 9 tuần ở bản nháp 2, nhưng luật chơi giờ nhiều hơn nên sẽ dài hơn.
+- Theo quy tắc 6, khi bắt đầu một phase thì chia nó thành các tuần và chốt việc của từng tuần ở đây.
+- Tài khoản Google Play cần tạo trước phase 7: phí 25 USD một lần; tài khoản cá nhân mới có thể phải chạy closed test trước khi lên production, cần kiểm tra lại quy định lúc đó.
+
+---
+
+## Bản nháp 2 (gác lại)
+
+Lịch 9 tuần (I-022). Gác lại ngày 2026-11-13 vì chủ dự án muốn chia theo phase và phạm vi game đã lớn hơn nhiều.
 
 Mục tiêu: một game chiến thuật theo lượt trên bản đồ ô vuông (D-008), bản MVP phát hành được trên Android trong khoảng 9 tuần.
 
@@ -18,7 +67,7 @@ Công nghệ đề xuất: Phaser 3 + TypeScript + Vite, đóng gói Android b�
 | 8 | Đóng gói Android | Build bằng Capacitor, tối ưu, sửa lỗi trên máy thật | Cài Android Studio, thử trên máy thật |
 | 9 | Phát hành | Icon, ảnh chụp màn hình, mô tả store, bản build ký số | Tạo tài khoản Google Play, upload game |
 
-## Lưu ý
+### Lưu ý của bản nháp 2
 
 - Tuần 1 quan trọng nhất: phần di chuyển và đánh nhau không vui thì sửa ngay, chưa làm tiếp.
 - Tuần 3 (AI) là phần khó đoán thời gian nhất, có thể kéo sang tuần 4.
