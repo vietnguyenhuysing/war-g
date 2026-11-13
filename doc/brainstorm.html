@@ -250,6 +250,12 @@
   .l-sun { fill: var(--c-gameplay); stroke: var(--ink); stroke-width: 1.5; }
   .l-tree { fill: var(--c-ux); stroke: var(--ink); stroke-width: 1.5; }
   .l-water { fill: var(--c-art); stroke: var(--ink); stroke-width: 1.5; }
+  /* Sơ đồ binh chủng (chủ đề 13) */
+  .u-big { font-size: 44px; font-weight: 800; text-anchor: middle; fill: var(--note-ink); }
+  .u-pip-on { fill: var(--ink); }
+  .u-pip-off { fill: none; stroke: var(--line); stroke-width: 1.5; }
+  .u-tabline { stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
+  .u-quote { font-size: 13px; font-style: italic; text-anchor: middle; fill: var(--muted); }
 
   footer { margin-top: 48px; padding-top: 14px; border-top: 2px dashed var(--line); font-size: 14px; color: var(--muted); }
 
@@ -278,6 +284,7 @@
       <li><a href="#cu-diem">10 · Cứ điểm và tài nguyên</a></li>
       <li><a href="#bo-cuc">11 · Bố cục màn hình dọc</a></li>
       <li><a href="#lobby">12 · Màn hình lobby</a></li>
+      <li><a href="#binh-chung-ui">13 · Danh sách và chi tiết binh chủng</a></li>
     </ul>
   </header>
 
@@ -3389,6 +3396,268 @@
           <h4>Chọn loài ở bảng trước trận hay ở tab Bầy thú?</h4>
           <p>Sơ đồ đang để ở bảng trước trận. Phần này dính tới phân chia binh chủng, để dành.</p>
           <div class="tags"><span class="tag">I-176</span></div>
+        </li>
+      </ul>
+    </section>
+  </section>
+
+  <!-- CHỦ ĐỀ 13 -->
+  <section class="topic" id="binh-chung-ui">
+    <div class="topic-head">
+      <span class="topic-num">CHỦ ĐỀ 13</span>
+      <h2>Danh sách và chi tiết binh chủng</h2>
+    </div>
+    <span class="stamp">Thiết kế sơ bộ · 14/11/2026 · sơ đồ hình khối, Claude tự vẽ · sửa khi làm thật</span>
+
+    <div class="answer">
+      <p class="label">Ý chính (đề xuất của Claude)</p>
+      <ul class="chain">
+        <li><span>Danh sách: lưới thẻ, loài chưa mở có ổ khoá</span></li>
+        <li><span>Chạm thẻ: trang chi tiết ba tab</span></li>
+        <li><span>Tab Khắc chế là thứ dùng nhiều nhất</span></li>
+      </ul>
+      <p>Hai màn hình này nằm trong tab Bầy thú. Chúng trả lời hai câu người chơi hay hỏi: mình đang có những loài nào, và loài này đánh ai thì lợi.</p>
+      <p class="not">Số trong sơ đồ lấy từ bảng nháp bốn quân vùng 1. Công và thủ chưa có công thức nên chỉ là số giữ chỗ. Hàng nút lọc cũng là tạm, chờ tới lúc bàn phân chia binh chủng.</p>
+    </div>
+
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+      <defs>
+        <g id="u-locked">
+          <rect width="104" height="128" rx="10" class="l-slot"/>
+          <circle cx="52" cy="40" r="26" class="l-lock"/>
+          <text x="52" y="46" class="l-numlock">?</text>
+          <use href="#l-padlock" transform="translate(52 104) scale(.75)"/>
+        </g>
+        <g id="u-tabs5">
+          <path d="M1 698h358v53a28 28 0 0 1-28 28H29a28 28 0 0 1-28-28z" class="l-tabbar"/>
+          <rect x="74" y="704" width="68" height="52" rx="12" class="w-btn l-tab-on"/>
+          <text x="36" y="736" class="w-t w-mid">Shop</text>
+          <text x="108" y="736" class="w-tb w-mid w-on">Bầy thú</text>
+          <text x="180" y="736" class="w-t w-mid">Đi</text>
+          <text x="252" y="736" class="w-t w-mid">Nhiệm vụ</text>
+          <text x="324" y="736" class="w-t w-mid">Thêm</text>
+        </g>
+        <g id="u-head">
+          <rect x="10" y="34" width="44" height="44" rx="10" class="w-btn"/><path d="M36 46l-9 10 9 10" class="l-ico"/>
+          <text x="66" y="52" class="w-tm">LOÀI 1 / 4</text>
+          <text x="66" y="72" class="w-tb">Kiến</text>
+          <rect x="14" y="96" width="332" height="174" rx="14" class="l-art1"/>
+          <circle cx="180" cy="176" r="50" class="w-u w-own"/><text x="180" y="192" class="u-big">K</text>
+          <circle cx="38" cy="183" r="15" class="w-btn"/><path d="M41 177l-6 6 6 6" class="l-ico"/>
+          <circle cx="322" cy="183" r="15" class="w-btn"/><path d="M319 177l6 6-6 6" class="l-ico"/>
+          <text x="26" y="258" class="w-tm">Hình động của cả đội</text>
+          <text x="180" y="294" class="u-quote">"Đông, rẻ, và lúc nào cũng đói."</text>
+          <path d="M14 338H346" class="w-gridline"/>
+        </g>
+      </defs>
+    </svg>
+
+    <div class="wires">
+      <figure class="wire">
+        <svg viewBox="0 0 360 780" role="img" aria-label="Sơ đồ màn hình danh sách binh chủng: hàng nút lọc ở trên, lưới ba cột gồm bốn thẻ loài đã có và tám thẻ loài chưa mở có ổ khoá, thanh tab dưới cùng">
+          <rect x="1" y="1" width="358" height="778" rx="28" class="w-frame"/>
+          <text x="14" y="62" class="w-tb">Bầy thú</text>
+          <text x="346" y="62" class="w-tm w-end">4 / 40 loài</text>
+          <rect x="14" y="94" width="70" height="30" rx="15" class="w-btn l-tab-on"/><text x="49" y="114" class="w-t w-mid w-on">Tất cả</text>
+          <rect x="92" y="94" width="78" height="30" rx="15" class="w-btn"/><text x="131" y="114" class="w-t w-mid">Mặt đất</text>
+          <rect x="178" y="94" width="54" height="30" rx="15" class="w-btn"/><text x="205" y="114" class="w-t w-mid">Bay</text>
+          <rect x="240" y="94" width="60" height="30" rx="15" class="w-btn"/><text x="270" y="114" class="w-t w-mid">Nước</text>
+
+          <rect x="14" y="138" width="104" height="128" rx="10" class="w-box"/>
+          <circle cx="66" cy="178" r="26" class="w-u w-own"/><text x="66" y="183" class="w-ul">K</text>
+          <text x="66" y="224" class="w-t w-mid">Kiến</text>
+          <circle cx="58" cy="244" r="5.5" class="w-food"/><text x="68" y="249" class="w-t">1</text>
+
+          <rect x="128" y="138" width="104" height="128" rx="10" class="w-box"/>
+          <circle cx="180" cy="178" r="26" class="w-u w-own"/><text x="180" y="183" class="w-ul">C</text>
+          <text x="180" y="224" class="w-t w-mid">Chó</text>
+          <circle cx="172" cy="244" r="5.5" class="w-food"/><text x="182" y="249" class="w-t">3</text>
+
+          <rect x="242" y="138" width="104" height="128" rx="10" class="w-box"/>
+          <circle cx="294" cy="178" r="26" class="w-u w-own"/><text x="294" y="183" class="w-ul">M</text>
+          <text x="294" y="224" class="w-t w-mid">Mèo</text>
+          <circle cx="286" cy="244" r="5.5" class="w-food"/><text x="296" y="249" class="w-t">3</text>
+
+          <rect x="14" y="276" width="104" height="128" rx="10" class="w-box"/>
+          <circle cx="66" cy="316" r="26" class="w-u w-fly w-own"/><text x="66" y="321" class="w-ul">B</text>
+          <text x="66" y="362" class="w-t w-mid">Bồ câu</text>
+          <circle cx="58" cy="382" r="5.5" class="w-food"/><text x="68" y="387" class="w-t">2</text>
+          <rect x="78" y="282" width="34" height="18" rx="9" class="l-badge"/><text x="95" y="295" class="l-badge-t">Mới</text>
+
+          <use href="#u-locked" x="128" y="276"/><text x="180" y="362" class="w-tm w-mid">Vùng 2</text>
+          <use href="#u-locked" x="242" y="276"/><text x="294" y="362" class="w-tm w-mid">Vùng 2</text>
+          <use href="#u-locked" x="14" y="414"/><text x="66" y="500" class="w-tm w-mid">Vùng 3</text>
+          <use href="#u-locked" x="128" y="414"/><text x="180" y="500" class="w-tm w-mid">Vùng 3</text>
+          <use href="#u-locked" x="242" y="414"/><text x="294" y="500" class="w-tm w-mid">Vùng 4</text>
+          <use href="#u-locked" x="14" y="552"/><text x="66" y="638" class="w-tm w-mid">Vùng 4</text>
+          <use href="#u-locked" x="128" y="552"/><text x="180" y="638" class="w-tm w-mid">Vùng 5</text>
+          <use href="#u-locked" x="242" y="552"/><text x="294" y="638" class="w-tm w-mid">Vùng 5</text>
+          <use href="#u-tabs5"/>
+        </svg>
+        <figcaption><b>1 · Danh sách.</b> Lưới ba cột: hình, tên, giá gọi. Loài chưa mở là thẻ viền đứt có ổ khoá, ghi vùng sẽ gặp.</figcaption>
+      </figure>
+
+      <figure class="wire">
+        <svg viewBox="0 0 360 780" role="img" aria-label="Sơ đồ trang chi tiết của kiến, tab Chỉ số: hình lớn ở trên, năm thanh chỉ số, hai ô né, hàng năm kiểu di chuyển, giá gọi và nhãn chiếm được nhà">
+          <rect x="1" y="1" width="358" height="778" rx="28" class="w-frame"/>
+          <use href="#u-head"/>
+          <text x="70" y="326" class="w-tb w-mid">Chỉ số</text>
+          <text x="180" y="326" class="w-t w-mid">Khắc chế</text>
+          <text x="290" y="326" class="w-t w-mid">Cường hoá</text>
+          <path d="M30 338H110" class="u-tabline"/>
+
+          <text x="20" y="366" class="w-t">Máu (số con)</text><rect x="120" y="357" width="170" height="9" rx="3" class="w-bar-bg"/><rect x="120.5" y="357.5" width="169" height="8" rx="3" class="w-bar-fill"/><text x="340" y="366" class="w-tb w-end">10</text>
+          <text x="20" y="392" class="w-t">Công</text><rect x="120" y="383" width="170" height="9" rx="3" class="w-bar-bg"/><rect x="120.5" y="383.5" width="68" height="8" rx="3" class="w-bar-fill"/><text x="340" y="392" class="w-tb w-end">2</text>
+          <text x="20" y="418" class="w-t">Thủ</text><rect x="120" y="409" width="170" height="9" rx="3" class="w-bar-bg"/><rect x="120.5" y="409.5" width="34" height="8" rx="3" class="w-bar-fill"/><text x="340" y="418" class="w-tb w-end">1</text>
+          <text x="20" y="444" class="w-t">Bước đi</text><rect x="120" y="435" width="170" height="9" rx="3" class="w-bar-bg"/><rect x="120.5" y="435.5" width="102" height="8" rx="3" class="w-bar-fill"/><text x="340" y="444" class="w-tb w-end">3 ô</text>
+          <text x="20" y="470" class="w-t">Tầm đánh</text><rect x="120" y="461" width="170" height="9" rx="3" class="w-bar-bg"/><rect x="120.5" y="461.5" width="34" height="8" rx="3" class="w-bar-fill"/><text x="340" y="470" class="w-tb w-end">1 ô</text>
+
+          <rect x="14" y="486" width="162" height="52" rx="8" class="w-box"/>
+          <text x="26" y="506" class="w-tm">Tỷ lệ né</text><text x="26" y="527" class="w-tb">2%</text>
+          <rect x="184" y="486" width="162" height="52" rx="8" class="w-box"/>
+          <text x="196" y="506" class="w-tm">Né được thì giảm</text><text x="196" y="527" class="w-tb">60% sát thương</text>
+
+          <text x="20" y="562" class="w-tm">DI CHUYỂN</text>
+          <text x="48" y="584" class="w-t w-mid">Đi bộ</text><circle cx="41" cy="598" r="4.5" class="u-pip-on"/><circle cx="55" cy="598" r="4.5" class="u-pip-on"/>
+          <text x="114" y="584" class="w-t w-mid">Leo</text><circle cx="107" cy="598" r="4.5" class="u-pip-on"/><circle cx="121" cy="598" r="4.5" class="u-pip-off"/>
+          <text x="180" y="584" class="w-t w-mid">Bơi</text><circle cx="173" cy="598" r="4.5" class="u-pip-off"/><circle cx="187" cy="598" r="4.5" class="u-pip-off"/>
+          <text x="246" y="584" class="w-t w-mid">Bay</text><circle cx="239" cy="598" r="4.5" class="u-pip-off"/><circle cx="253" cy="598" r="4.5" class="u-pip-off"/>
+          <text x="312" y="584" class="w-t w-mid">Đào</text><circle cx="305" cy="598" r="4.5" class="u-pip-on"/><circle cx="319" cy="598" r="4.5" class="u-pip-on"/>
+
+          <text x="20" y="636" class="w-tm">GIÁ GỌI</text>
+          <circle cx="86" cy="631" r="7" class="w-food"/><text x="98" y="636" class="w-tb">1</text>
+          <path d="M126 623l6 8-6 8-6-8z" class="w-fuel"/><text x="138" y="636" class="w-tm">0</text>
+          <rect x="196" y="616" width="150" height="30" rx="15" class="w-btn l-tab-on"/><text x="271" y="636" class="w-t w-mid w-on">Chiếm được nhà</text>
+
+          <rect x="24" y="676" width="312" height="52" rx="14" class="w-btn"/><text x="180" y="707" class="w-t w-mid">Xem loài kế tiếp</text>
+        </svg>
+        <figcaption><b>2 · Chi tiết, tab Chỉ số.</b> Hình lớn ở trên, kéo ngang để sang loài khác. Bên dưới là chỉ số, hai con số của né, năm kiểu di chuyển (hai chấm là mạnh, một chấm là yếu, không chấm là không làm được).</figcaption>
+      </figure>
+
+      <figure class="wire">
+        <svg viewBox="0 0 360 780" role="img" aria-label="Sơ đồ trang chi tiết của kiến, tab Khắc chế: hàng trên là kiến đánh từng loài mất bao nhiêu máu, hàng dưới là kiến bị từng loài đánh mất bao nhiêu máu, cuối cùng là ba đặc điểm">
+          <rect x="1" y="1" width="358" height="778" rx="28" class="w-frame"/>
+          <use href="#u-head"/>
+          <text x="70" y="326" class="w-t w-mid">Chỉ số</text>
+          <text x="180" y="326" class="w-tb w-mid">Khắc chế</text>
+          <text x="290" y="326" class="w-t w-mid">Cường hoá</text>
+          <path d="M136 338H224" class="u-tabline"/>
+
+          <text x="20" y="364" class="w-tm">KIẾN ĐÁNH · địch mất bao nhiêu máu trên 10</text>
+          <circle cx="60" cy="398" r="18" class="w-u w-foe"/><text x="60" y="403" class="w-ul">K</text><text x="60" y="438" class="w-tb w-mid">5</text>
+          <circle cx="140" cy="398" r="18" class="w-u w-foe"/><text x="140" y="403" class="w-ul">C</text><text x="140" y="438" class="w-tb w-mid">1</text>
+          <circle cx="220" cy="398" r="18" class="w-u w-foe"/><text x="220" y="403" class="w-ul">M</text><text x="220" y="438" class="w-tb w-mid">2</text>
+          <circle cx="300" cy="398" r="18" class="w-u w-fly w-foe w-dim"/><text x="300" y="403" class="w-ul w-dim">B</text><text x="300" y="438" class="w-tm w-mid">không tới</text>
+
+          <text x="20" y="476" class="w-tm">KIẾN BỊ ĐÁNH · mình mất bao nhiêu máu trên 10</text>
+          <circle cx="60" cy="510" r="18" class="w-u w-foe"/><text x="60" y="515" class="w-ul">K</text><text x="60" y="550" class="w-tb w-mid">5</text>
+          <circle cx="140" cy="510" r="24" class="l-ring"/>
+          <circle cx="140" cy="510" r="18" class="w-u w-foe"/><text x="140" y="515" class="w-ul">C</text><text x="140" y="550" class="w-tb w-mid">8</text>
+          <text x="140" y="568" class="w-tm w-mid">kỵ nhất</text>
+          <circle cx="220" cy="510" r="18" class="w-u w-foe"/><text x="220" y="515" class="w-ul">M</text><text x="220" y="550" class="w-tb w-mid">7</text>
+          <circle cx="300" cy="510" r="18" class="w-u w-fly w-foe"/><text x="300" y="515" class="w-ul">B</text><text x="300" y="550" class="w-tb w-mid">6</text>
+
+          <text x="20" y="598" class="w-tm">ĐẶC ĐIỂM</text>
+          <text x="20" y="620" class="w-t">• Chiếm được nhà</text>
+          <text x="20" y="640" class="w-t">• Rẻ nhất, gọi được từ lượt đầu</text>
+          <text x="20" y="660" class="w-t">• Không đánh tới quân đang bay</text>
+
+          <rect x="24" y="676" width="312" height="52" rx="14" class="w-btn"/><text x="180" y="707" class="w-t w-mid">Thử trong bãi tập</text>
+        </svg>
+        <figcaption><b>3 · Chi tiết, tab Khắc chế.</b> Hai hàng lấy thẳng từ bảng sát thương: mình đánh ai được bao nhiêu, ai đánh mình đau nhất. Loài kỵ nhất được khoanh lại.</figcaption>
+      </figure>
+    </div>
+
+    <section class="branch-sec" id="binh-chung-ui-y" style="--c: var(--c-ux)">
+      <div class="branch-head">
+        <h3>Các lựa chọn trong sơ đồ</h3>
+        <span class="q">Vì sao xếp như vậy</span>
+        <span class="pill">Claude đề xuất</span>
+      </div>
+      <ul class="notes">
+        <li class="note">
+          <span class="k">Danh sách</span>
+          <h4>Lưới thẻ ba cột</h4>
+          <p>Mỗi thẻ có hình, tên, giá gọi. Một màn hình thấy được 12 loài, đủ cho cả bầy của vài vùng đầu.</p>
+          <div class="tags"><span class="tag">I-314</span></div>
+        </li>
+        <li class="note">
+          <span class="k">Loài chưa mở</span>
+          <h4>Thẻ có ổ khoá, ghi vùng sẽ gặp</h4>
+          <p>Người chơi thấy còn bao nhiêu loài phía trước và phải đi tới đâu để gặp. Cùng cách với thẻ vùng ở lobby.</p>
+          <div class="tags"><span class="tag">I-314</span><span class="tag">I-310</span></div>
+        </li>
+        <li class="note">
+          <span class="k">Chi tiết</span>
+          <h4>Hình lớn ở trên, ba tab ở dưới</h4>
+          <p>Chỉ số, Khắc chế, Cường hoá. Chia tab để một màn hình không phải nhồi hết mọi thứ. Kéo ngang để sang loài kế.</p>
+          <div class="tags"><span class="tag">I-316</span></div>
+        </li>
+        <li class="note">
+          <span class="k">Tab Chỉ số</span>
+          <h4>Né có hai ô riêng</h4>
+          <p>Tỷ lệ né và mức giảm sát thương là hai con số khác nhau (D-019), nên tách ra hai ô để khỏi lẫn.</p>
+          <div class="tags"><span class="tag">I-317</span><span class="tag">D-019</span></div>
+        </li>
+        <li class="note">
+          <span class="k">Tab Chỉ số</span>
+          <h4>Năm kiểu di chuyển bằng chấm</h4>
+          <p>Hai chấm là mạnh, một chấm là yếu, không chấm là không làm được. Đúng ba mức chủ dự án nêu.</p>
+          <div class="tags"><span class="tag">I-317</span><span class="tag">I-192</span></div>
+        </li>
+        <li class="note">
+          <span class="k">Tab Khắc chế</span>
+          <h4>Đánh ai lợi, gặp ai thì né</h4>
+          <p>Đây là thứ người chơi cần nhất khi chọn loài. Lấy thẳng từ bảng sát thương, không bắt tự suy ra từ công và thủ.</p>
+          <div class="tags"><span class="tag">I-318</span></div>
+        </li>
+        <li class="note">
+          <span class="k">Chất bựa</span>
+          <h4>Mỗi loài một câu giới thiệu</h4>
+          <p>Một dòng dưới hình, là chỗ để giọng điệu của game lộ ra.</p>
+          <div class="tags"><span class="tag">I-319</span><span class="tag">D-013</span></div>
+        </li>
+        <li class="note">
+          <span class="k">Trong trận</span>
+          <h4>Nhấn giữ một quân để mở đúng trang này</h4>
+          <p>Kể cả quân địch. Người chơi không phải nhớ chỉ số, và chỉ cần học một màn hình.</p>
+          <div class="tags"><span class="tag">I-320</span></div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="branch-sec" id="binh-chung-ui-mo" style="--c: var(--line)">
+      <div class="branch-head">
+        <h3>Để dành và còn bỏ ngỏ</h3>
+        <span class="q">Sửa khi làm thật</span>
+      </div>
+      <ul class="notes">
+        <li class="note open">
+          <h4>Hàng nút lọc chia theo gì?</h4>
+          <p>Sơ đồ ghi tạm Mặt đất, Bay, Nước. Chờ tới lúc bàn phân chia binh chủng.</p>
+          <div class="tags"><span class="tag">I-315</span></div>
+        </li>
+        <li class="note open">
+          <h4>Công và thủ là số gì?</h4>
+          <p>Chưa có công thức. Nếu game chỉ dùng bảng sát thương thì có thể bỏ hai thanh này và để tab Khắc chế gánh.</p>
+          <div class="tags"><span class="tag">I-323</span></div>
+        </li>
+        <li class="note open">
+          <h4>Tab Cường hoá có gì?</h4>
+          <p>Chưa vẽ. Phụ thuộc vào việc cường hoá là cộng chỉ số hay mở kỹ năng mới.</p>
+          <div class="tags"><span class="tag">I-185</span><span class="tag">I-201</span></div>
+        </li>
+        <li class="note">
+          <span class="k">Để dành</span>
+          <h4>Bãi tập</h4>
+          <p>Một bản đồ nhỏ để thử loài vừa xem với vài quân địch đứng yên.</p>
+          <div class="tags"><span class="tag">I-321</span></div>
+        </li>
+        <li class="note">
+          <span class="k">Để dành</span>
+          <h4>Nhãn "Mới" trên loài vừa mở</h4>
+          <p>Hiện cho tới khi người chơi mở trang chi tiết của loài đó.</p>
+          <div class="tags"><span class="tag">I-322</span></div>
         </li>
       </ul>
     </section>

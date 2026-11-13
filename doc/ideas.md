@@ -466,3 +466,20 @@ Chủ dự án bảo tìm gợi ý và vẽ wireframe cho lobby. Ba sơ đồ h�
 | I-311 | 2026-11-14 | Trong vùng: đường màn chơi nằm trên một cảnh rộng hơn màn hình, kéo ngang; mở ra ở màn kế tiếp; màn bị cắt ở mép phải và một thanh cuộn nhỏ báo là còn kéo được | Claude | mới | Cụ thể hoá I-308. Vùng 7 màn kéo khoảng hai màn hình, vùng 15 màn khoảng bốn |
 | I-312 | 2026-11-14 | Khi chưa có hình, thẻ vùng dùng khối màu và tên vùng; 20 hình hoặc ảnh động tượng trưng làm ở phase hình ảnh | Claude | mới | Ảnh động cho 20 vùng là khối lượng vẽ đáng kể; có thể làm hình tĩnh trước, thêm chuyển động nhẹ sau |
 | I-313 | 2026-11-14 | Nhảy nhanh giữa các vùng: chạm vào số "3 / 20" dưới slideshow thì hiện danh sách vùng để chọn | Claude | mới | Kéo từng thẻ qua 20 vùng thì lâu. Chỉ cần khi game đã có nhiều vùng |
+
+### Màn hình danh sách và chi tiết binh chủng (vẽ ngày 2026-11-14)
+
+Chủ dự án bảo thiết kế sơ bộ, cứ thoải mái đề xuất, sẽ sửa khi làm thật. Ba sơ đồ hình khối nằm trong [brainstorm.html](brainstorm.html), chủ đề 13. Số trong sơ đồ lấy từ bảng nháp bốn quân vùng 1 trong gameplay.md.
+
+| Mã | Ngày | Ý tưởng | Nguồn | Trạng thái | Ghi chú |
+|---|---|---|---|---|---|
+| I-314 | 2026-11-14 | Danh sách binh chủng (tab Bầy thú) là lưới thẻ ba cột: mỗi thẻ có hình, tên, giá gọi. Loài chưa mở là thẻ viền đứt có ổ khoá, ghi vùng sẽ gặp loài đó | Claude | mới | Cùng cách với thẻ vùng chưa mở ở lobby (I-310). Một màn hình thấy 12 loài |
+| I-315 | 2026-11-14 | Hàng nút lọc phía trên danh sách: Tất cả, Mặt đất, Bay, Nước | Claude | mới | Tên các nút chỉ là tạm; chờ tới lúc bàn phân chia binh chủng |
+| I-316 | 2026-11-14 | Trang chi tiết binh chủng: hình động lớn của cả đội ở trên, kéo ngang hoặc bấm mũi tên để sang loài kế; bên dưới là ba tab Chỉ số, Khắc chế, Cường hoá | Claude | mới | Chia tab để một màn hình không phải nhồi hết mọi thứ |
+| I-317 | 2026-11-14 | Tab Chỉ số: năm thanh (máu tức số con, công, thủ, bước đi, tầm đánh); hai ô riêng cho né (tỷ lệ né, mức giảm sát thương khi né được); một hàng năm kiểu di chuyển, mỗi kiểu hai chấm (hai là mạnh, một là yếu, không chấm là không làm được); giá gọi bằng lương thực và xăng; nhãn đặc điểm như "Chiếm được nhà" | Claude | mới | Hiển thị cho D-019 (né hai chỉ số), I-192 (bảng khả năng), D-021 (hai tài nguyên), D-026 (lính bộ chiếm nhà) |
+| I-318 | 2026-11-14 | Tab Khắc chế: một hàng "loài này đánh ai, địch mất bao nhiêu máu" và một hàng "ai đánh loài này, mình mất bao nhiêu máu", lấy thẳng từ bảng sát thương; loài kỵ nhất được khoanh lại; thêm ba dòng đặc điểm | Claude | mới | Thứ người chơi cần nhất khi chọn loài; không bắt tự suy ra từ công và thủ |
+| I-319 | 2026-11-14 | Mỗi loài có một câu giới thiệu bựa dài một dòng, đặt dưới hình ở trang chi tiết | Claude | mới | Chỗ để giọng điệu của game lộ ra (D-013). Ví dụ cho kiến: "Đông, rẻ, và lúc nào cũng đói." |
+| I-320 | 2026-11-14 | Trong trận, nhấn giữ một quân (kể cả quân địch) thì mở đúng trang chi tiết này | Claude | mới | Người chơi không phải nhớ chỉ số, và chỉ cần học một màn hình |
+| I-321 | 2026-11-14 | Nút "Thử trong bãi tập" ở trang chi tiết: một bản đồ nhỏ để thử loài đó với vài quân địch đứng yên | Claude | mới | Để dành; có ích khi game đã có nhiều loài |
+| I-322 | 2026-11-14 | Loài vừa mở có nhãn "Mới" trên thẻ cho tới khi người chơi mở trang chi tiết của nó | Claude | mới | Để dành |
+| I-323 | 2026-11-14 | Câu hỏi: công và thủ là con số gì. Nếu game chỉ dùng bảng sát thương (I-146) thì bỏ hai thanh công và thủ ở tab Chỉ số, để tab Khắc chế gánh phần này | Claude | mới | Câu hỏi mở; nối với việc công thức công thủ chưa có |
