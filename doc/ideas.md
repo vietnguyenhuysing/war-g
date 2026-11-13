@@ -483,3 +483,14 @@ Chủ dự án bảo thiết kế sơ bộ, cứ thoải mái đề xuất, sẽ
 | I-321 | 2026-11-14 | Nút "Thử trong bãi tập" ở trang chi tiết: một bản đồ nhỏ để thử loài đó với vài quân địch đứng yên | Claude | mới | Để dành; có ích khi game đã có nhiều loài |
 | I-322 | 2026-11-14 | Loài vừa mở có nhãn "Mới" trên thẻ cho tới khi người chơi mở trang chi tiết của nó | Claude | mới | Để dành |
 | I-323 | 2026-11-14 | Câu hỏi: công và thủ là con số gì. Nếu game chỉ dùng bảng sát thương (I-146) thì bỏ hai thanh công và thủ ở tab Chỉ số, để tab Khắc chế gánh phần này | Claude | mới | Câu hỏi mở; nối với việc công thức công thủ chưa có |
+
+### Tách máu và số con (ghi ngày 2026-11-14)
+
+| Mã | Ngày | Ý tưởng | Nguồn | Trạng thái | Ghi chú |
+|---|---|---|---|---|---|
+| I-324 | 2026-11-14 | Tách máu và số con thành hai chỉ số, vì số con ảnh hưởng tới việc chiếm công trình: máu hết thì quân coi như bị diệt; số con là thứ dùng khi chiếm công trình (dù chỉ lính bộ chiếm được nhà). Ví dụ: kiến có 30 con, tổng máu 300, tức mỗi con 10 máu; bị mèo đánh mất 100 máu thì còn 200 máu và 20 con; bị chó táp mất 150 máu thì còn 150 máu và 15 con | Chủ dự án | đã chốt | D-033. Thay cho ý "máu chính là số con, mỗi đội đúng 10 con" của Claude (I-225, I-226). Làm rõ D-027: lượng trừ máu nhà mỗi lượt là số con. Sơ đồ ở chủ đề 11 và 13 đã sửa theo |
+| I-325 | 2026-11-14 | Số con = tổng máu còn lại chia cho máu mỗi con, làm tròn lên: một con đang bị thương vẫn tính là còn | Claude | mới | Ví dụ của chủ dự án đều chia hết; đây là cách xử lý khi không chia hết (còn 195 máu thì tính 20 con). Làm tròn lên thì đội không bao giờ còn 0 con khi vẫn còn máu |
+| I-326 | 2026-11-14 | Mỗi loài có số con và máu mỗi con riêng: loài nhỏ thì đông con, mỗi con ít máu (kiến 30 con x 10 máu); loài to thì ít con, mỗi con nhiều máu (ví dụ chó 5 con x 60 máu). Tổng máu có thể ngang nhau nhưng loài đông con chiếm nhà nhanh hơn | Claude | mới | Hệ quả của I-324: tự nó cho lính bộ đông con vai trò chiếm nhà, không cần thêm chỉ số "sức chiếm" (I-268) |
+| I-327 | 2026-11-14 | Tính lại máu của nhà theo thang mới: với đội kiến 30 con, nhà thường nhỏ 45, nhà thường to 60, nhà lớn 90, để vẫn mất ít nhất 2 lượt mới chiếm xong (D-030). Hồi máu trên nhà tính theo phần trăm tổng máu thay vì "2 máu" | Claude | mới | Số nháp. Bảng thông số nhà bản nháp 2 đang theo thang cũ (đội 10 máu); D-029 (10% giá quân cho mỗi máu) cũng cần đổi đơn vị, ví dụ theo từng con |
+| I-328 | 2026-11-14 | Câu hỏi: sức đánh của đội giảm theo số con còn lại, giảm theo máu còn lại, hay không giảm | Claude | mới | Câu hỏi mở. Bản nháp cũ: sát thương nhân với máu còn lại / 10 (I-194). Giảm theo số con thì dễ hiểu nhất: còn nửa đội thì đánh bằng nửa |
+| I-329 | 2026-11-14 | Hiển thị: trên bản đồ, con số ở góc quân là số con; thanh máu và tổng máu hiện ở bảng thông tin; trang chi tiết binh chủng tách hai dòng "Số con" và "Máu" | Claude | mới | Trả lời một phần I-294 (hiện số hay hiện số con vật) |

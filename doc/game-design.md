@@ -29,6 +29,7 @@ Nguyên tắc chung (D-032): mọi thứ đều tách nhánh và cấu hình đ�
 | Quân đứng trên nhà mình | Nhà nào cũng hồi; mỗi máu tốn 10% giá quân; luật và tỷ lệ sẽ cập nhật thêm khi làm (D-029) |
 | Số của các loại nhà | Ít nhất 2 lượt mới chiếm xong; kháng chiếm mặc định 0 trừ nhà phòng thủ (D-030) |
 | Số nhà mỗi màn | Ít, không nhiều như game gốc (D-031) |
+| Máu và số con | Hai chỉ số riêng: máu hết thì quân bị diệt; số con dùng khi chiếm công trình và giảm theo máu (D-033) |
 
 ## 1. Hình ảnh
 
@@ -77,6 +78,9 @@ Bảng khả năng nháp cho các loài đã nhắc tới (I-192). K là không,
 | CDA | Không làm bạo kích (I-173, đã chốt) | – |
 | CDA | Tận dụng địa hình để tăng sức mạnh (I-172) | 1 |
 | Claude | Sát thương = công x máu còn lại / 10, trừ thủ, trừ che chắn địa hình; ra số nguyên, hiện trước khi xác nhận (I-194) | 1 |
+| Đã chốt | Máu và số con là hai chỉ số riêng: máu hết thì quân bị diệt; số con dùng khi chiếm công trình và giảm theo máu. Ví dụ kiến 30 con, tổng máu 300, mỗi con 10 máu; mất 100 máu thì còn 200 máu, 20 con (I-324, D-033) | 1 |
+| Claude | Số con = máu còn lại chia máu mỗi con, làm tròn lên (I-325). Mỗi loài có số con và máu mỗi con riêng; loài đông con chiếm nhà nhanh hơn (I-326) | 1 |
+| ? | Sức đánh giảm theo số con, theo máu, hay không giảm? (I-328) | 1 |
 | Đã chốt | Né là xác suất cộng dồn, mọi quân đều có: bị đánh mà không né được thì tỷ lệ cộng thêm đúng bằng tỷ lệ gốc, né được thì về gốc. Quân né cao thì các chỉ số khác thấp (I-231, I-236, I-237, D-019) | 1 |
 | Đã thay | Né không dùng xác suất (I-193, D-016): bị thay bởi D-019 | – |
 | Gác lại | Năm phương án không ngẫu nhiên ở bên dưới (I-210 đến I-214) và thanh né (I-228) | – |
@@ -302,6 +306,8 @@ Chủ dự án bảo tham khảo game gốc cho bốn điểm này. Cột cuối
 | Quân đứng trên nhà mình | Đầu lượt hồi 2 máu; mỗi máu tốn 10% giá quân; nhà nào cũng hồi (nhà thường cho quân mặt đất, sân bay cho quân bay, cảng cho tàu) | Mỗi nhà một số hồi riêng: nhà lớn 2, nhà to 1, nhà nhỏ 0, cứu thương 4. Không tốn tài nguyên (I-272, I-273) |
 | Số của các loại nhà | Nhà nào cũng như nhau: 20 điểm chiếm, cho 1000 tiền mỗi lượt (bằng giá quân rẻ nhất), che chắn 3 sao, nhà chính 4 sao. Khác nhau ở chức năng | Giữ máu và tài nguyên khác nhau theo ý chủ dự án; sửa hai chỗ theo game gốc: tối thiểu 2 lượt mới chiếm xong, kháng chiếm mặc định 0 (I-275, I-276) |
 | Số nhà mỗi màn | Trình dựng màn: bản đồ tối đa 30 x 20, tối đa 60 nhà, tức trần 10% số ô | 5% đến 10% số ô: 3 đến 5 nhà ở màn đầu, tới 7 đến 9 về sau (I-277, I-278) |
+
+Lưu ý sau D-033 (tách máu và số con): bảng dưới còn theo thang cũ, đội 10 máu. Theo thang mới thì lượng trừ mỗi lượt là số con; số nháp cho đội kiến 30 con là nhà thường nhỏ 45, nhà thường to 60, nhà lớn 90 (I-327).
 
 Bảng thông số nhà, bản nháp 2 (theo D-028 đến D-030; con số vẫn chỉnh được khi chơi thử):
 
