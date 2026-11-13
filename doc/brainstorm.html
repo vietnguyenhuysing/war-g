@@ -243,6 +243,13 @@
   .l-sheet { fill: var(--panel); stroke: var(--ink); stroke-width: 2; }
   .l-slot { fill: var(--bg); stroke: var(--line); stroke-width: 1.5; stroke-dasharray: 4 3; }
   .l-ico { fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
+  .l-art1 { fill: var(--c-art); opacity: .45; }
+  .l-art2 { fill: var(--c-ux); opacity: .5; }
+  .l-art3 { fill: var(--c-armor); opacity: .5; }
+  .l-roof { fill: var(--c-armor); stroke: var(--ink); stroke-width: 1.5; stroke-linejoin: round; }
+  .l-sun { fill: var(--c-gameplay); stroke: var(--ink); stroke-width: 1.5; }
+  .l-tree { fill: var(--c-ux); stroke: var(--ink); stroke-width: 1.5; }
+  .l-water { fill: var(--c-art); stroke: var(--ink); stroke-width: 1.5; }
 
   footer { margin-top: 48px; padding-top: 14px; border-top: 2px dashed var(--line); font-size: 14px; color: var(--muted); }
 
@@ -3062,98 +3069,149 @@
     <span class="stamp">Bản nháp · 14/11/2026 · sơ đồ hình khối, Claude tự vẽ</span>
 
     <div class="answer">
-      <p class="label">Ý chính (đề xuất của Claude)</p>
+      <p class="label">Ý chính (chủ dự án góp ý ngày 14/11)</p>
       <ul class="chain">
-        <li><span>Lobby chính là con đường của chuyến đi</span></li>
-        <li><span>Một nút to: chơi màn kế tiếp</span></li>
-        <li><span>Thứ khác mở dần theo phase</span></li>
+        <li><span>Lobby: mỗi vùng một hình, kéo ngang để đổi vùng</span></li>
+        <li><span>Vùng chưa mở có ổ khoá</span></li>
+        <li><span>Vào vùng rồi mới thấy các màn, trải theo chiều ngang</span></li>
       </ul>
-      <p>Game kể chuyện bầy thú đi qua 20 vùng, nên màn hình đầu tiên cho thấy luôn mình đang ở đâu trên đường. Các tính năng giữ chân (shop, nhiệm vụ, quà, thể lực) chỉ hiện ra khi phase làm tới chúng.</p>
-      <p class="not">Hình tròn có số là màn chơi: xanh là đã qua, vàng là màn kế tiếp, viền đứt là chưa mở. Đây là sơ đồ để bàn bố cục, không phải hình của game.</p>
+      <p>Bản vẽ đầu của Claude đặt cả con đường màn chơi theo chiều dọc ngay ở lobby. Chủ dự án thấy như vậy bị bó, nên đổi thành hai tầng: lobby chỉ có slideshow các vùng, còn các màn nằm bên trong từng vùng và trải ngang.</p>
+      <p class="not">Hình nhà, cây, hồ trong thẻ vùng chỉ là chỗ giữ chỗ cho hình hoặc ảnh động tượng trưng của vùng. Hình tròn có số là màn chơi: xanh là đã qua, vàng là màn kế tiếp, viền đứt là chưa mở.</p>
     </div>
 
     <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
       <defs>
+        <clipPath id="l-clip"><rect x="2" y="2" width="356" height="776" rx="27"/></clipPath>
         <path id="l-star" d="M0-7 2.1-2.4 7-2.2 3.2 1 4.3 6 0 3.3-4.3 6-3.2 1-7-2.2-2.1-2.4z"/>
-        <g id="l-journey">
-          <path d="M90 570 220 520 130 450 250 385 150 320 260 255 180 190" class="l-path"/>
-          <circle cx="90" cy="570" r="22" class="l-node l-done"/><text x="90" y="576" class="l-num">1</text>
-          <use href="#l-star" x="74" y="603" class="l-star-on"/><use href="#l-star" x="90" y="603" class="l-star-on"/><use href="#l-star" x="106" y="603" class="l-star-on"/>
-          <circle cx="220" cy="520" r="22" class="l-node l-done"/><text x="220" y="526" class="l-num">2</text>
-          <use href="#l-star" x="204" y="553" class="l-star-on"/><use href="#l-star" x="220" y="553" class="l-star-on"/><use href="#l-star" x="236" y="553" class="l-star-off"/>
-          <circle cx="130" cy="450" r="32" class="l-ring"/>
-          <circle cx="130" cy="450" r="26" class="l-node l-cur"/><text x="130" y="456" class="l-num">3</text>
-          <circle cx="250" cy="385" r="22" class="l-lock"/><text x="250" y="390" class="l-numlock">4</text>
-          <circle cx="150" cy="320" r="22" class="l-lock"/><text x="150" y="325" class="l-numlock">5</text>
-          <circle cx="260" cy="255" r="22" class="l-lock"/><text x="260" y="260" class="l-numlock">6</text>
-          <circle cx="180" cy="190" r="28" class="l-lock"/><text x="180" y="195" class="l-numlock">7</text>
-          <text x="216" y="186" class="w-tm">Màn cuối</text>
-          <text x="216" y="202" class="w-tm">của vùng</text>
+        <g id="l-padlock">
+          <path d="M-6-3v-6a6 6 0 0 1 12 0v6" class="l-ico"/>
+          <rect x="-10" y="-3" width="20" height="16" rx="3" class="w-btn"/>
+          <circle cy="5" r="2" class="w-badge"/>
         </g>
-        <g id="l-region">
-          <text x="14" y="110" class="w-tm">VÙNG 1</text>
-          <text x="14" y="132" class="w-tb">Bí ẩn trong khu phố</text>
-          <text x="346" y="110" class="w-tm w-end">2/7 màn</text>
-          <use href="#l-star" x="300" y="127" class="l-star-on"/><text x="346" y="132" class="w-t w-end">5/21</text>
+        <g id="l-art-1">
+          <rect width="256" height="280" rx="14" class="l-art1"/>
+          <circle cx="204" cy="54" r="24" class="l-sun"/>
+          <rect x="24" y="150" width="80" height="100" class="w-btn"/><path d="M16 150 64 104 112 150z" class="l-roof"/>
+          <rect x="50" y="176" width="28" height="28" class="w-box"/>
+          <rect x="124" y="120" width="96" height="130" class="w-btn"/><path d="M114 120 172 66 230 120z" class="l-roof"/>
+          <rect x="144" y="150" width="22" height="30" class="w-box"/><rect x="180" y="150" width="22" height="30" class="w-box"/>
+          <path d="M0 250H256" class="l-ico"/>
+          <text x="12" y="270" class="w-tm">Hình hoặc ảnh động tượng trưng</text>
+        </g>
+        <g id="l-art-2">
+          <rect width="256" height="280" rx="14" class="l-art2"/>
+          <rect x="58" y="150" width="14" height="76" class="w-btn"/><circle cx="65" cy="118" r="44" class="l-tree"/>
+          <rect x="204" y="176" width="10" height="50" class="w-btn"/><circle cx="209" cy="156" r="28" class="l-tree"/>
+          <ellipse cx="150" cy="240" rx="64" ry="20" class="l-water"/>
+        </g>
+        <g id="l-scene-1">
+          <rect x="2" y="96" width="356" height="504" class="l-art1"/>
+          <rect x="20" y="170" width="70" height="80" class="w-btn"/><path d="M12 170 55 132 98 170z" class="l-roof"/>
+          <rect x="120" y="150" width="84" height="100" class="w-btn"/><path d="M110 150 162 106 214 150z" class="l-roof"/>
+          <rect x="236" y="176" width="66" height="74" class="w-btn"/><path d="M228 176 269 140 310 176z" class="l-roof"/>
+          <rect x="330" y="156" width="80" height="94" class="w-btn"/><path d="M320 156 370 114 420 156z" class="l-roof"/>
+          <path d="M2 250H358" class="l-ico"/>
+        </g>
+        <g id="l-hjourney">
+          <path d="M50 470 120 360 200 440 280 330 352 410 430 320" class="l-path"/>
+          <circle cx="50" cy="470" r="22" class="l-node l-done"/><text x="50" y="476" class="l-num">1</text>
+          <use href="#l-star" x="34" y="503" class="l-star-on"/><use href="#l-star" x="50" y="503" class="l-star-on"/><use href="#l-star" x="66" y="503" class="l-star-on"/>
+          <circle cx="120" cy="360" r="22" class="l-node l-done"/><text x="120" y="366" class="l-num">2</text>
+          <use href="#l-star" x="104" y="393" class="l-star-on"/><use href="#l-star" x="120" y="393" class="l-star-on"/><use href="#l-star" x="136" y="393" class="l-star-off"/>
+          <circle cx="200" cy="440" r="32" class="l-ring"/>
+          <circle cx="200" cy="440" r="26" class="l-node l-cur"/><text x="200" y="446" class="l-num">3</text>
+          <circle cx="280" cy="330" r="22" class="l-lock"/><text x="280" y="335" class="l-numlock">4</text>
+          <circle cx="352" cy="410" r="22" class="l-lock"/><text x="352" y="415" class="l-numlock">5</text>
+          <circle cx="430" cy="320" r="22" class="l-lock"/>
+        </g>
+        <g id="l-inhead">
+          <rect x="10" y="34" width="44" height="44" rx="10" class="w-btn"/><path d="M36 46l-9 10 9 10" class="l-ico"/>
+          <text x="66" y="52" class="w-tm">VÙNG 1</text>
+          <text x="66" y="72" class="w-tb">Bí ẩn trong khu phố</text>
+          <use href="#l-star" x="304" y="57" class="l-star-on"/><text x="346" y="62" class="w-t w-end">5/21</text>
         </g>
       </defs>
     </svg>
 
     <div class="wires">
       <figure class="wire">
-        <svg viewBox="0 0 360 780" role="img" aria-label="Sơ đồ lobby bản đầu: tên vùng ở trên, con đường bảy màn chơi ở giữa, một nút to Chơi màn 3 ở dưới">
+        <svg viewBox="0 0 360 780" role="img" aria-label="Sơ đồ lobby: một thẻ lớn của vùng 1 ở giữa có hình tượng trưng, tên vùng và tiến độ; mép phải ló ra thẻ của vùng kế tiếp; bên dưới là nút Chơi tiếp màn 3">
           <rect x="1" y="1" width="358" height="778" rx="28" class="w-frame"/>
           <rect x="14" y="40" width="120" height="32" rx="8" class="l-slot"/><text x="74" y="61" class="w-tm w-mid">Tên game</text>
           <use href="#w-menu-btn"/>
-          <use href="#l-region"/>
-          <use href="#l-journey"/>
+          <g clip-path="url(#l-clip)">
+            <rect x="332" y="124" width="280" height="396" rx="20" class="w-btn"/>
+            <rect x="344" y="136" width="256" height="250" rx="14" class="l-art2"/>
+          </g>
+          <rect x="40" y="104" width="280" height="436" rx="20" class="w-btn"/>
+          <g transform="translate(52 116)"><use href="#l-art-1"/></g>
+          <text x="56" y="424" class="w-tm">VÙNG 1</text>
+          <text x="56" y="448" class="w-tb">Bí ẩn trong khu phố</text>
+          <rect x="56" y="462" width="248" height="8" rx="3" class="w-bar-bg"/><rect x="56.5" y="462.5" width="71" height="7" rx="3" class="w-bar-fill"/>
+          <text x="56" y="494" class="w-t">2/7 màn</text>
+          <use href="#l-star" x="262" y="489" class="l-star-on"/><text x="304" y="494" class="w-t w-end">5/21</text>
+          <text x="180" y="524" class="w-tm w-mid">Chạm vào thẻ để vào vùng</text>
+          <path d="M136 567l-7 7 7 7" class="l-ico w-dim"/><text x="180" y="579" class="w-t w-mid">1 / 20</text><path d="M224 567l7 7-7 7" class="l-ico"/>
           <rect x="24" y="624" width="312" height="60" rx="16" class="w-btn w-main"/>
-          <text x="180" y="660" class="w-tb w-mid w-on">Chơi màn 3</text>
-          <text x="180" y="724" class="w-tm w-mid">Chạm vào màn đã qua để chơi lại</text>
+          <text x="180" y="652" class="w-tb w-mid w-on">Chơi tiếp màn 3</text>
+          <text x="180" y="672" class="w-tm w-mid w-on">Vùng 1 · Bóng lạ trên mái</text>
+          <text x="180" y="724" class="w-tm w-mid">Kéo sang trái để xem vùng kế tiếp</text>
         </svg>
-        <figcaption><b>1 · Bản đầu (phase 3).</b> Chỉ có con đường của vùng 1 và một nút chơi. Chưa có shop, nhiệm vụ hay thể lực.</figcaption>
+        <figcaption><b>1 · Lobby, vùng đang chơi.</b> Mỗi vùng là một thẻ có hình hoặc ảnh động tượng trưng. Kéo từ phải qua trái để sang vùng kế.</figcaption>
       </figure>
 
       <figure class="wire">
-        <svg viewBox="0 0 360 780" role="img" aria-label="Sơ đồ lobby bản đầy đủ: thanh trên có tiền và thể lực, con đường màn chơi ở giữa, hai nút nổi Quà và Quảng cáo bên phải, nút Chơi màn 3, và thanh năm tab dưới cùng">
+        <svg viewBox="0 0 360 780" role="img" aria-label="Sơ đồ lobby khi kéo sang vùng 2 chưa mở: thẻ vùng bị làm mờ, có ổ khoá ở giữa và dòng chữ qua hết vùng 1 để mở; nút Chơi tiếp màn 3 vẫn ở dưới">
           <rect x="1" y="1" width="358" height="778" rx="28" class="w-frame"/>
-          <circle cx="34" cy="56" r="18" class="w-u w-own"/><text x="34" y="61" class="w-ul">M</text>
-          <circle cx="78" cy="56" r="9" class="w-food"/><text x="92" y="61" class="w-tb">1.250</text>
-          <path d="M172 45l-8 13h7l-3 10 9-14h-7z" class="l-ico"/><text x="186" y="61" class="w-tb">18/20</text>
-          <circle cx="252" cy="56" r="9" class="w-btn"/><path d="M248 56h8M252 52v8" class="l-ico"/>
+          <rect x="14" y="40" width="120" height="32" rx="8" class="l-slot"/><text x="74" y="61" class="w-tm w-mid">Tên game</text>
           <use href="#w-menu-btn"/>
-          <use href="#l-region"/>
-          <use href="#l-journey"/>
-          <circle cx="326" cy="300" r="20" class="w-btn"/><path d="M316 296h20v12h-20zM316 296l10-6 10 6M326 290v18" class="l-ico"/>
-          <circle cx="341" cy="285" r="8" class="l-badge"/><text x="341" y="289" class="l-badge-t">1</text>
-          <text x="326" y="336" class="w-tm w-mid">Quà</text>
-          <circle cx="326" cy="372" r="20" class="w-btn"/><path d="M320 363v18l14-9z" class="l-ico"/>
-          <text x="326" y="408" class="w-tm w-mid">Xem QC</text>
+          <g clip-path="url(#l-clip)">
+            <rect x="-252" y="124" width="280" height="396" rx="20" class="w-btn"/>
+            <rect x="-240" y="136" width="256" height="250" rx="14" class="l-art1"/>
+            <rect x="332" y="124" width="280" height="396" rx="20" class="w-btn"/>
+            <rect x="344" y="136" width="256" height="250" rx="14" class="l-art3"/>
+          </g>
+          <rect x="40" y="104" width="280" height="436" rx="20" class="w-btn"/>
+          <g transform="translate(52 116)" class="w-dim"><use href="#l-art-2"/></g>
+          <use href="#l-padlock" transform="translate(180 250) scale(2.6)"/>
+          <text x="56" y="424" class="w-tm">VÙNG 2 · CHƯA MỞ</text>
+          <text x="56" y="448" class="w-tb">Công viên và hồ</text>
+          <text x="56" y="476" class="w-t">Qua hết vùng 1 để mở</text>
+          <text x="56" y="496" class="w-tm">Còn 5 màn nữa</text>
+          <path d="M136 567l-7 7 7 7" class="l-ico"/><text x="180" y="579" class="w-t w-mid">2 / 20</text><path d="M224 567l7 7-7 7" class="l-ico"/>
+          <rect x="24" y="624" width="312" height="60" rx="16" class="w-btn w-main"/>
+          <text x="180" y="652" class="w-tb w-mid w-on">Chơi tiếp màn 3</text>
+          <text x="180" y="672" class="w-tm w-mid w-on">Về vùng 1</text>
+          <text x="180" y="724" class="w-tm w-mid">Vùng chưa mở vẫn thấy tên và hình mờ</text>
+        </svg>
+        <figcaption><b>2 · Lobby, vùng chưa mở.</b> Thẻ bị làm mờ và có ổ khoá, ghi rõ còn bao nhiêu màn nữa thì mở. Nút chơi tiếp vẫn ở chỗ cũ.</figcaption>
+      </figure>
+
+      <figure class="wire">
+        <svg viewBox="0 0 360 780" role="img" aria-label="Sơ đồ màn hình trong vùng 1: các màn chơi xếp thành một đường trải ngang trên cảnh của vùng, màn thứ năm bị cắt ở mép phải cho biết còn kéo tiếp được; bên dưới là nút Chơi màn 3">
+          <rect x="1" y="1" width="358" height="778" rx="28" class="w-frame"/>
+          <g clip-path="url(#l-clip)"><use href="#l-scene-1"/><use href="#l-hjourney"/></g>
+          <use href="#l-inhead"/>
+          <circle cx="336" cy="290" r="14" class="w-btn"/><path d="M333 284l6 6-6 6" class="l-ico"/>
+          <rect x="24" y="578" width="312" height="5" rx="2.5" class="w-bar-bg"/><rect x="24" y="578" width="150" height="5" rx="2.5" class="w-badge"/>
           <rect x="24" y="624" width="312" height="60" rx="16" class="w-btn w-main"/>
           <text x="180" y="652" class="w-tb w-mid w-on">Chơi màn 3</text>
-          <text x="180" y="672" class="w-tm w-mid w-on">tốn 5 thể lực</text>
-          <path d="M1 698h358v53a28 28 0 0 1-28 28H29a28 28 0 0 1-28-28z" class="l-tabbar"/>
-          <rect x="146" y="704" width="68" height="52" rx="12" class="w-btn l-tab-on"/>
-          <text x="36" y="736" class="w-t w-mid">Shop</text>
-          <text x="108" y="736" class="w-t w-mid">Bầy thú</text>
-          <text x="180" y="736" class="w-tb w-mid w-on">Đi</text>
-          <text x="252" y="736" class="w-t w-mid">Nhiệm vụ</text>
-          <circle cx="284" cy="714" r="8" class="l-badge"/><text x="284" y="718" class="l-badge-t">2</text>
-          <text x="324" y="736" class="w-t w-mid">Thêm</text>
+          <text x="180" y="672" class="w-tm w-mid w-on">Bóng lạ trên mái</text>
+          <text x="180" y="724" class="w-tm w-mid">Kéo ngang để xem các màn còn lại</text>
         </svg>
-        <figcaption><b>2 · Bản đầy đủ (phase 6 đến 8).</b> Thêm tiền, thể lực, năm tab dưới cùng và hai nút nổi. Con đường và nút chơi vẫn ở đúng chỗ cũ.</figcaption>
+        <figcaption><b>3 · Trong vùng.</b> Các màn trải theo chiều ngang trên cảnh của vùng, rộng hơn màn hình. Màn bị cắt ở mép phải báo là còn nữa.</figcaption>
       </figure>
 
       <figure class="wire">
-        <svg viewBox="0 0 360 780" role="img" aria-label="Sơ đồ bảng trước trận: bảng trượt từ dưới lên che nửa dưới lobby, có bản đồ thu nhỏ, mục tiêu, ba điều kiện sao, bốn ô chọn loài mang theo và nút Vào trận">
+        <svg viewBox="0 0 360 780" role="img" aria-label="Sơ đồ bảng trước trận: bảng trượt từ dưới lên che nửa dưới màn hình trong vùng, có bản đồ thu nhỏ, mục tiêu, ba điều kiện sao, bốn ô chọn loài mang theo và nút Vào trận">
           <rect x="1" y="1" width="358" height="778" rx="28" class="w-frame"/>
-          <use href="#l-region"/>
-          <use href="#l-journey"/>
+          <g clip-path="url(#l-clip)"><use href="#l-scene-1"/><use href="#l-hjourney"/></g>
+          <use href="#l-inhead"/>
           <rect x="1" y="1" width="358" height="778" rx="28" class="l-scrim"/>
           <path d="M1 256a20 20 0 0 1 20-20h318a20 20 0 0 1 20 20v495a28 28 0 0 1-28 28H29a28 28 0 0 1-28-28z" class="l-sheet"/>
           <rect x="150" y="246" width="60" height="5" rx="2.5" class="w-badge"/>
           <text x="20" y="284" class="w-tm">MÀN 3</text>
-          <text x="20" y="306" class="w-tb">Tên của màn</text>
+          <text x="20" y="306" class="w-tb">Bóng lạ trên mái</text>
           <use href="#l-star" x="296" y="296" class="l-star-off"/><use href="#l-star" x="314" y="296" class="l-star-off"/><use href="#l-star" x="332" y="296" class="l-star-off"/>
           <g transform="translate(20 324) scale(.3111)"><use href="#w-ground"/></g>
           <text x="148" y="338" class="w-tm">Mục tiêu</text>
@@ -3175,7 +3233,7 @@
           <rect x="20" y="656" width="100" height="56" rx="14" class="w-btn"/><text x="70" y="689" class="w-t w-mid">Đóng</text>
           <rect x="128" y="656" width="212" height="56" rx="14" class="w-btn w-main"/><text x="234" y="690" class="w-tb w-mid w-on">Vào trận</text>
         </svg>
-        <figcaption><b>3 · Bảng trước trận.</b> Chạm vào một màn thì bảng trượt lên: bản đồ thu nhỏ, mục tiêu, ba điều kiện sao và các loài mang theo.</figcaption>
+        <figcaption><b>4 · Bảng trước trận.</b> Chạm vào một màn thì bảng trượt lên: bản đồ thu nhỏ, mục tiêu, ba điều kiện sao và các loài mang theo.</figcaption>
       </figure>
     </div>
 
@@ -3226,22 +3284,52 @@
         <span class="pill">Claude đề xuất</span>
       </div>
       <ul class="notes">
-        <li class="note">
-          <span class="k">Khung chính</span>
-          <h4>Lobby là con đường của chuyến đi</h4>
-          <p>Mỗi vùng một đoạn đường, cuộn dọc. Màn đã qua có sao, màn kế tiếp nổi bật, màn chưa mở viền đứt.</p>
-          <div class="tags"><span class="tag">I-298</span><span class="tag">I-126</span></div>
+        <li class="note" style="--c: var(--c-story)">
+          <span class="k">Lobby · ý của chủ dự án</span>
+          <h4>Slideshow các vùng, kéo từ phải qua trái</h4>
+          <p>Mỗi vùng thể hiện bằng một hình hoặc ảnh động tượng trưng. Vùng nào chưa mở thì có ổ khoá.</p>
+          <div class="tags"><span class="tag">I-307</span></div>
+        </li>
+        <li class="note" style="--c: var(--c-story)">
+          <span class="k">Trong vùng · ý của chủ dự án</span>
+          <h4>Các màn trải theo chiều ngang</h4>
+          <p>Xếp dọc trên màn hình dọc thì bó. Đường màn chơi là chi tiết chỉ thấy sau khi đã vào vùng.</p>
+          <div class="tags"><span class="tag">I-308</span></div>
         </li>
         <li class="note">
           <span class="k">Nút chơi</span>
-          <h4>Một nút to luôn ghi "Chơi màn kế tiếp"</h4>
-          <p>Mở game lên, bấm một lần là tới bảng trước trận. Không phải tìm màn trên đường.</p>
-          <div class="tags"><span class="tag">I-299</span></div>
+          <h4>"Chơi tiếp màn N" luôn nằm dưới slideshow</h4>
+          <p>Lobby mở ra ở vùng đang chơi. Đang xem vùng khác thì nút vẫn đưa về màn kế tiếp, nên vào trận chỉ mất một lần bấm.</p>
+          <div class="tags"><span class="tag">I-309</span><span class="tag">I-299</span></div>
+        </li>
+        <li class="note">
+          <span class="k">Vùng chưa mở</span>
+          <h4>Hình mờ, ổ khoá, ghi còn bao nhiêu màn</h4>
+          <p>Vẫn thấy tên vùng và hình mờ để gợi tò mò; ghi rõ điều kiện mở.</p>
+          <div class="tags"><span class="tag">I-310</span></div>
+        </li>
+        <li class="note">
+          <span class="k">Trong vùng</span>
+          <h4>Cảnh rộng hơn màn hình, kéo ngang</h4>
+          <p>Mở ra ở màn kế tiếp. Màn bị cắt ở mép phải và thanh cuộn nhỏ báo là còn kéo được.</p>
+          <div class="tags"><span class="tag">I-311</span></div>
+        </li>
+        <li class="note">
+          <span class="k">Hình của vùng</span>
+          <h4>Chưa có hình thì dùng khối màu và tên vùng</h4>
+          <p>20 hình tượng trưng là việc của phase hình ảnh. Trước đó mỗi vùng một màu là đủ để thử.</p>
+          <div class="tags"><span class="tag">I-312</span></div>
+        </li>
+        <li class="note dropped">
+          <span class="k">Bản vẽ đầu · gác lại</span>
+          <h4>Lobby là con đường màn chơi xếp dọc</h4>
+          <p>Chủ dự án thấy bị bó. Thay bằng slideshow vùng ở lobby và đường màn trải ngang trong vùng.</p>
+          <div class="tags"><span class="tag">I-298</span></div>
         </li>
         <li class="note">
           <span class="k">Lớn dần</span>
           <h4>Tính năng nào làm tới thì mới hiện</h4>
-          <p>Phase 3 chỉ có đường và nút chơi. Tab, tiền, thể lực, quà thêm vào sau mà không dời nút chơi.</p>
+          <p>Phase 3 chỉ có thẻ vùng và nút chơi. Tab, tiền, thể lực, quà thêm vào sau mà không dời nút chơi.</p>
           <div class="tags"><span class="tag">I-300</span><span class="tag">D-015</span></div>
         </li>
         <li class="note">
@@ -3293,9 +3381,9 @@
       </div>
       <ul class="notes">
         <li class="note open">
-          <h4>Chuyển giữa 20 vùng bằng cách nào?</h4>
-          <p>Cuộn một đường dài 244 màn, hay mỗi vùng một trang và có bản đồ tổng để nhảy vùng.</p>
-          <div class="tags"><span class="tag">I-306</span></div>
+          <h4>Kéo qua 20 thẻ vùng có lâu quá không?</h4>
+          <p>Về sau có thể cần một cách nhảy nhanh, ví dụ chạm vào số "3 / 20" để hiện danh sách vùng. Lúc mới có một hai vùng thì chưa cần.</p>
+          <div class="tags"><span class="tag">I-313</span><span class="tag">I-306</span></div>
         </li>
         <li class="note open">
           <h4>Chọn loài ở bảng trước trận hay ở tab Bầy thú?</h4>
