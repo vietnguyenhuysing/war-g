@@ -435,3 +435,11 @@ Các ý nảy ra khi Claude vẽ sơ đồ hình khối cho máy rộng 360, cao
 | I-292 | 2026-11-13 | Vấn đề: máy màn hình ngắn (360 x 640) chỉ còn chỗ cho khoảng 8 hàng ô 45 sau khi trừ các thanh. Ba hướng: thu ô xuống 40, cho bảng thông tin nổi đè lên bản đồ, hoặc làm bản đồ ít hàng hơn | Claude | mới | Câu hỏi mở; lộ ra khi vẽ sơ đồ. Kích thước 8 x 11 vốn là số nháp (D-012) |
 | I-293 | 2026-11-13 | Vấn đề: quân đứng trên nhà che gần hết ngôi nhà, khó thấy nhà của phe nào. Hướng xử lý: tô màu cả nền ô theo chủ nhà, hoặc vẽ quân lệch xuống để lộ mái nhà | Claude | mới | Câu hỏi mở; lộ ra ở sơ đồ chiếm nhà |
 | I-294 | 2026-11-13 | Máu của đội hiện bằng con số ở góc quân, hay vẽ đúng số con vật trong ô | Claude | mới | Câu hỏi mở. Vẽ số con vật hợp với ý đội bầy đàn hơn nhưng ô chỉ rộng 45; có thể dùng số trên bản đồ và vẽ bầy ở bảng thông tin |
+
+### Mở màn (ghi ngày 2026-11-14)
+
+| Mã | Ngày | Ý tưởng | Nguồn | Trạng thái | Ghi chú |
+|---|---|---|---|---|---|
+| I-295 | 2026-11-14 | Ban đầu mỗi phe bắt đầu với 1 nhà chính (nhà lớn). Sau đó dựa vào tài nguyên tích luỹ để tạo thêm quân, rồi đi chiếm các nhà trống xung quanh | Chủ dự án | mới | Trả lời I-175 (đầu màn mỗi phe có gì). Khác đề xuất cũ của Claude: I-278 cho mỗi bên thêm 1 nhà nhỏ, I-200 cho vài quân xếp sẵn. Sơ đồ ở chủ đề 11 đã sửa theo ý này |
+| I-296 | 2026-11-14 | Để mở màn không chậm: mỗi phe có sẵn lương thực đủ gọi 1 đến 2 quân ngay lượt đầu, và nhà trống gần nhất chỉ cách nhà lớn 2 đến 3 ô | Claude | mới | Đi kèm I-295. Nếu bắt đầu tay trắng thì mấy lượt đầu chỉ có chờ tài nguyên và đi bộ, ván mobile mất nhịp |
+| I-297 | 2026-11-14 | Xếp nhà trống thành ba vòng: vài nhà sát nhà lớn của mỗi phe (lấy chắc), vài nhà ở giữa bản đồ (tranh chấp), để ván đi qua ba nhịp là mở rộng, đụng độ, rồi công nhà | Claude | mới | Đi kèm I-295; nối với I-208 (nhà lớn trung lập ở giữa) và I-277 (số nhà mỗi màn) |
