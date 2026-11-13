@@ -239,7 +239,7 @@ Chủ dự án đã chọn để nguyên và thử trên prototype (D-020). Các
 | CDA | Thông số: máu, tỷ lệ hồi máu, kháng chiếm, tỷ lệ cộng từng loại tài nguyên (I-182) | 1 |
 | Claude | Thông số gợi ý thêm (I-197), xem bảng bên dưới | 1, 5 |
 | Đã chốt | Chỉ quân lính bộ chiếm được nhà (I-269, D-026, thay D-022) | 1 |
-| Claude | Loài nào là lính bộ: "chiếm được nhà" là một cờ theo loài; vùng 1 chỉ kiến chiếm được, chó và mèo thì không (I-270) | 1 |
+| Claude | Loài nào là lính bộ: "chiếm được nhà" là một cờ theo loài; vùng 1 chỉ kiến chiếm được, chó và mèo thì không (I-270). Để dành: chủ dự án sẽ bàn khi tới phần phân chia binh chủng | 1 |
 | Đã chốt | Luật chiếm theo game gốc (D-027): chiếm là một lệnh riêng, lượt đó quân không đánh được (I-265); mỗi lượt trừ máu nhà một lượng bằng máu của quân đang chiếm (I-198); quân chiếm rời ô hoặc bị hạ thì máu nhà về đầy ngay (I-266); quân địch đang đứng trên nhà thì nhà đó không gọi được quân (I-264) | 1 |
 | Đã chốt | Nhà bị chiếm xong thì đổi chủ và đầy máu lại ngay (I-258, D-024) | 1 |
 | Đã chốt | Nhà nào gọi được quân là tuỳ cấu hình của nhà đó (I-254, D-023) | 1 |
