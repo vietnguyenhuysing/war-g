@@ -30,6 +30,7 @@ Nguyên tắc chung (D-032): mọi thứ đều tách nhánh và cấu hình đ�
 | Số của các loại nhà | Ít nhất 2 lượt mới chiếm xong; kháng chiếm mặc định 0 trừ nhà phòng thủ (D-030) |
 | Số nhà mỗi màn | Ít, không nhiều như game gốc (D-031) |
 | Máu và số con | Hai chỉ số riêng: máu hết thì quân bị diệt; số con dùng khi chiếm công trình và giảm theo máu (D-033) |
+| Sức đánh | Giảm theo số con còn lại của đội (D-034) |
 
 ## 1. Hình ảnh
 
@@ -80,7 +81,8 @@ Bảng khả năng nháp cho các loài đã nhắc tới (I-192). K là không,
 | Claude | Sát thương = công x máu còn lại / 10, trừ thủ, trừ che chắn địa hình; ra số nguyên, hiện trước khi xác nhận (I-194) | 1 |
 | Đã chốt | Máu và số con là hai chỉ số riêng: máu hết thì quân bị diệt; số con dùng khi chiếm công trình và giảm theo máu. Ví dụ kiến 30 con, tổng máu 300, mỗi con 10 máu; mất 100 máu thì còn 200 máu, 20 con (I-324, D-033) | 1 |
 | Claude | Số con = máu còn lại chia máu mỗi con, làm tròn lên (I-325). Mỗi loài có số con và máu mỗi con riêng; loài đông con chiếm nhà nhanh hơn (I-326) | 1 |
-| ? | Sức đánh giảm theo số con, theo máu, hay không giảm? (I-328) | 1 |
+| Đã chốt | Sức đánh của đội giảm theo số con còn lại (I-328, D-034). Công thức nháp: sát thương lúc đủ đội x số con còn lại / số con ban đầu (I-330) | 1 |
+| Claude | Cần để ý khi cân bằng: đánh trước làm đội kia mất con nên đòn phản yếu đi; đội né được thì giữ nguyên số con nên phản đòn đủ lực (I-331) | 1 |
 | Đã chốt | Né là xác suất cộng dồn, mọi quân đều có: bị đánh mà không né được thì tỷ lệ cộng thêm đúng bằng tỷ lệ gốc, né được thì về gốc. Quân né cao thì các chỉ số khác thấp (I-231, I-236, I-237, D-019) | 1 |
 | Đã thay | Né không dùng xác suất (I-193, D-016): bị thay bởi D-019 | – |
 | Gác lại | Năm phương án không ngẫu nhiên ở bên dưới (I-210 đến I-214) và thanh né (I-228) | – |
