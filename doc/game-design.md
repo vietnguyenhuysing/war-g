@@ -66,9 +66,41 @@ Bảng khả năng nháp cho các loài đã nhắc tới (I-192). K là không,
 | CDA | Tận dụng địa hình để tăng sức mạnh (I-172) | 1 |
 | Claude | Sát thương = công x máu còn lại / 10, trừ thủ, trừ che chắn địa hình; ra số nguyên, hiện trước khi xác nhận (I-194) | 1 |
 | Đã chốt | Né tránh không dùng xác suất, là một lượng giảm sát thương cố định cho loài nhanh nhẹn (I-193, D-016) | 1 |
-| ? | Né tránh giảm bao nhiêu, và loài nào có? | 1 |
+| ? | Né tránh tính theo cách nào? Năm phương án ở bên dưới (I-210 đến I-214), chờ chủ dự án chọn | 1 |
+| Claude | Ở vùng 1 chỉ mèo có né (I-216) | 1 |
 
 Lý do của I-193: đã bỏ bạo kích để tránh may rủi thì né theo xác suất cũng là may rủi cùng loại. Một đòn trượt vì xui làm người chơi thấy thua oan, trái với tiêu chí 3 (hiểu vì sao thắng thua).
+
+### Năm phương án tính né tránh
+
+Đề xuất của Claude ngày 2026-11-13, chờ chủ dự án chọn. Cả năm đều không dùng xác suất (D-016).
+
+| Phương án | Luật | Điểm mạnh | Điểm yếu |
+|---|---|---|---|
+| A. Trừ thẳng (I-210) | Mỗi đòn nhận vào bị trừ N sát thương | Dễ hiểu nhất | Giống hệt chỉ số thủ, nên thừa một chỉ số. Đòn nhỏ thành 0: quân yếu vô dụng trước quân có né |
+| B. Phần trăm (I-211) | Mỗi đòn giảm 20% hoặc 40%, làm tròn | Công bằng với đòn to lẫn đòn nhỏ | Khó nhẩm; với thang 0 đến 10 thì làm tròn hay cho kết quả bất ngờ |
+| C. Lượt né (I-212) | Mỗi lượt của địch, đòn đầu tiên chỉ gây một nửa (làm tròn lên); các đòn sau gây đủ | Thứ tự đánh thành lựa chọn; quân rẻ có việc: đánh trước để phá né | Phải hiện rõ trên quân là còn né hay đã hết |
+| D. Cần chỗ để né (I-213) | Trừ 2 sát thương khi còn ít nhất 2 ô trống kề bên; bị vây thì mất né | Thưởng cho việc bao vây, vị trí quan trọng hơn | Khó nhìn ra nhất: phải đếm ô trống quanh quân |
+| E. Trần sát thương (I-214) | Một đòn không bao giờ gây quá 4 máu | Khác hẳn thủ: thủ chặn đòn nhỏ, né chặn đòn lớn. Không cần nhớ trạng thái | Quân mạnh mất tác dụng trước quân có né; phải có nhiều đòn nhỏ mới hạ được |
+
+Cùng một tình huống cho cả năm: mèo đầy máu, trong lượt của địch bị chó đánh (7 sát thương) và kiến đánh (2 sát thương).
+
+| Phương án | Chó đánh | Kiến đánh | Mèo mất tổng cộng | Ghi chú |
+|---|---|---|---|---|
+| Không có né | 7 | 2 | 9 | |
+| A, né 2 | 5 | 0 | 5 | Kiến không làm gì được |
+| B, giảm 40% | 4 | 1 | 5 | 7 x 0,6 = 4,2 làm tròn 4; 2 x 0,6 = 1,2 làm tròn 1 |
+| C, chó đánh trước | 4 | 2 | 6 | Né bị chó "tiêu" mất |
+| C, kiến đánh trước | 7 | 1 | 8 | Kiến phá né, chó đánh đủ |
+| D, mèo còn chỗ né | 5 | 0 | 5 | Như phương án A |
+| D, mèo bị vây | 7 | 2 | 9 | Mất né hoàn toàn |
+| E, trần 4 | 4 | 2 | 6 | |
+
+Nhận xét của Claude:
+
+- **Khuyên chọn C.** Nó là phương án duy nhất mà người chơi đối diện quân có né phải nghĩ thêm một bước (đánh bằng con nào trước), tức là thêm lựa chọn đáng cân nhắc (tiêu chí 1) mà không thêm phép tính. Nó cũng cho quân rẻ như kiến một vai trò trong đánh nhau.
+- **Lựa chọn thứ hai là E.** Luật một câu, không có trạng thái phải nhớ, và làm thủ với né thành hai chỉ số khác nhau thật sự.
+- **Không khuyên A:** nếu né chỉ là trừ thẳng thì nên gộp luôn vào thủ, đỡ một chỉ số.
 
 ## 5. Cứ điểm (toà nhà)
 

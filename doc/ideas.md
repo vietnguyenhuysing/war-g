@@ -315,3 +315,17 @@ Chủ dự án gửi một danh sách ý tưởng về hình ảnh, gameplay và
 | I-207 | 2026-11-13 | Kết thúc sớm: khi một bên không còn quân và không còn nhà nào gọi được quân thì ván tự kết thúc, bên kia thắng, không phải đi chiếm nốt từng nhà | Claude | loại | Chủ dự án quyết định không kết thúc sớm, phải chiếm cho hết (D-018) |
 | I-208 | 2026-11-13 | Nhà lớn trung lập đặt ở giữa bản đồ, cách đều hai bên, để thành điểm tranh chấp chính của màn | Claude | mới | Cách đặt cho I-206: snowball đến từ việc thắng trận giữa bản đồ, không đến từ vị trí xuất phát |
 | I-209 | 2026-11-13 | Gọi loại nhà này là "nhà lớn" thay cho "nhà chính", vì nó không còn là nhà duy nhất của mỗi bên | Claude | mới | Tên trong tài liệu; tên trong game tính sau |
+
+### Các phương án tính né tránh
+
+Chủ dự án nhờ Claude đề xuất nhiều cách tính để cùng chọn (2026-11-13). Né tránh đã chốt là không dùng xác suất (D-016). So sánh đầy đủ: [game-design.md](game-design.md), phần 4.
+
+| Mã | Ngày | Ý tưởng | Nguồn | Trạng thái | Ghi chú |
+|---|---|---|---|---|---|
+| I-210 | 2026-11-13 | Né phương án A, trừ thẳng: loài có né N thì mỗi đòn nhận vào bị trừ N sát thương | Claude | mới | Dễ nhất, nhưng trùng vai với chỉ số thủ; đòn nhỏ thành 0 |
+| I-211 | 2026-11-13 | Né phương án B, giảm theo phần trăm: né 1 bậc giảm 20%, 2 bậc giảm 40%, làm tròn | Claude | mới | Công bằng với mọi cỡ đòn, nhưng khó nhẩm và làm tròn hay gây bất ngờ |
+| I-212 | 2026-11-13 | Né phương án C, lượt né: mỗi lượt của địch, đòn đầu tiên đánh vào quân có né chỉ gây một nửa sát thương (làm tròn lên); các đòn sau gây đủ | Claude | mới | Claude khuyên chọn: tạo lựa chọn về thứ tự đánh, quân rẻ có việc để làm (đánh trước để phá né) |
+| I-213 | 2026-11-13 | Né phương án D, cần chỗ để né: quân có né được trừ 2 sát thương khi còn ít nhất 2 ô trống kề bên; bị vây thì mất né | Claude | mới | Thưởng cho việc bao vây; khó nhìn ra hơn các phương án khác |
+| I-214 | 2026-11-13 | Né phương án E, trần sát thương: quân có né không bao giờ mất quá một số máu nhất định trong một đòn (ví dụ 4) | Claude | mới | Thủ chặn đòn nhỏ, né chặn đòn lớn: hai chỉ số có hai vai khác hẳn nhau. Lựa chọn thứ hai của Claude |
+| I-215 | 2026-11-13 | Biến thể cho phương án A: né yếu đi khi quân bị thương (né thực tế = né x máu còn lại / 10) | Claude | mới | Cùng kiểu với cách tính công; thêm một phép nhân phải nhẩm |
+| I-216 | 2026-11-13 | Ở vùng 1 chỉ mèo có né; các loài nhanh nhẹn khác (chuột, sóc, thỏ, chim nhỏ) có né khi xuất hiện | Claude | mới | Ít quân có né thì luật mới dễ học |
