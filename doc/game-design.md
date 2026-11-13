@@ -15,6 +15,7 @@ Cách đọc: **CDA** là ý của chủ dự án, **Claude** là đề xuất c
 | Hình ảnh | Động vật nhân hoá, hơi bựa (D-013) |
 | Bạo kích | Không có (D-014) |
 | Né tránh | Là giảm sát thương cố định, không dùng xác suất (D-016) |
+| Điều kiện thắng | Chiếm hết các cứ điểm trên map; nhà chính chỉ là một loại nhà mạnh (D-017) |
 | Cách làm | Theo phase (D-015) |
 
 ## 1. Hình ảnh
@@ -75,6 +76,8 @@ Lý do của I-193: đã bỏ bạo kích để tránh may rủi thì né theo x
 |---|---|---|
 | CDA | Nhiều loại nhà, mỗi loại một chức năng (I-177) | 1, 5 |
 | CDA | Nhà chính: mỗi bên một căn lúc đầu màn, cho nhiều tài nguyên (I-178) | 1 |
+| Đã chốt | Nhà chính chỉ là một loại nhà có máu và tài nguyên mỗi lượt vượt trội, không có luật riêng. Một số màn có thêm 1 đến 2 nhà loại này trên map để bên chiếm được snowball (I-206, D-017) | 1 |
+| Claude | Nhà lớn trung lập đặt giữa bản đồ, cách đều hai bên, làm điểm tranh chấp chính (I-208) | 1, 3 |
 | CDA | Nhà thường: to, vừa, nhỏ; cho tài nguyên cố định tuỳ loại (I-179) | 1 |
 | CDA | Nhà cứu thương (I-180) | 5 |
 | CDA | Nhà phòng thủ mạnh (I-181) | 5 |
@@ -93,7 +96,7 @@ Bảng thông số nhà nháp (I-182 và I-197). Số là số khởi điểm:
 | Xăng mỗi lượt | Từ phase 5 | 1 | 0 | 1 | 0 | 0 |
 | Che chắn | Giảm sát thương cho quân đứng trong | 3 | 1 | 2 | 1 | 4 |
 | Gọi quân | Có gọi quân mới ở đây được không | Có | Không | Có | Không | Không |
-| Chức năng riêng | | Mất là thua | – | – | Hồi 2 máu mỗi lượt cho quân đứng trong | Bắn quân địch đứng kề |
+| Chức năng riêng | | Không có (D-017) | – | – | Hồi 2 máu mỗi lượt cho quân đứng trong | Bắn quân địch đứng kề |
 
 ## 6. Tài nguyên
 
@@ -106,10 +109,11 @@ Bảng thông số nhà nháp (I-182 và I-197). Số là số khởi điểm:
 
 | | Nội dung | Phase |
 |---|---|---|
-| CDA | Cách thắng tuỳ màn, chủ yếu là chiếm hết cứ điểm; màn có thời gian thì tạm bỏ qua (I-174) | 1 |
+| Đã chốt | Thắng bằng cách chiếm hết cứ điểm trên map (I-174, D-017). Màn có thời gian thì tạm bỏ qua | 1 |
 | CDA | Đầu màn mỗi phe có gì? (I-175) | 2 |
 | CDA | Mang toàn bộ quân hay một số cố định chọn trước? (I-176) | 2 |
-| Claude | Thắng khi chiếm nhà chính của địch hoặc chiếm hết cứ điểm, cái nào tới trước (I-199) | 1 |
+| Loại | Thắng khi chiếm nhà chính của địch (I-199): chủ dự án không chọn | – |
+| Claude | Kết thúc sớm: bên nào hết quân và hết nhà gọi được quân thì ván tự kết thúc, không phải đi chiếm nốt từng nhà (I-207) | 1 |
 | Claude | Đầu màn: nhà chính và vài quân xếp sẵn theo màn. Người chơi chọn trước một số loài cố định, ví dụ 4, được gọi trong màn đó (I-200) | 2 |
 | ? | Mục 5 trong ghi chú của chủ dự án còn một gạch đầu dòng viết dở ("có") | – |
 
@@ -143,6 +147,6 @@ Hai điểm cần cẩn thận ở phần này:
 |---|---|---|
 | Một tài nguyên (I-155) | Lương thực và xăng (I-183) | Theo chủ dự án; xăng vào từ phase 5 (I-196) |
 | Chỉ kiến chiếm được, mất 2 lượt (I-156) | Nhà có thanh máu (I-182) | Theo chủ dự án (I-198); I-156 gác lại |
-| Thắng khi chiếm ổ chính hoặc diệt hết ([gameplay.md](gameplay.md)) | Chủ yếu là chiếm hết cứ điểm (I-174) | Đề xuất gộp (I-199), chờ chủ dự án |
+| Thắng khi chiếm ổ chính hoặc diệt hết ([gameplay.md](gameplay.md)) | Chủ yếu là chiếm hết cứ điểm (I-174) | Theo chủ dự án: phải chiếm hết (D-017); I-199 loại |
 | Huy hiệu hình bóng con vật (I-100) | Nhân hoá, hơi bựa (I-165) | Theo chủ dự án; I-100 gác lại |
 | Không may rủi (I-040) | Có chỉ số né tránh (I-172) | Đã thống nhất: né tránh là giảm sát thương cố định (D-016) |

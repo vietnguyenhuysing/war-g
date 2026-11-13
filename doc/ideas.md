@@ -269,7 +269,7 @@ Chủ dự án gửi một danh sách ý tưởng về hình ảnh, gameplay và
 | I-171 | 2026-11-13 | Item phụ trợ: giúp một binh chủng làm được việc vốn nó không làm được (mèo gắn thêm tên lửa) | Chủ dự án | mới | |
 | I-172 | 2026-11-13 | Tính sức mạnh bằng các chỉ số công, thủ, né tránh, máu, ...; tham khảo game gốc; tận dụng địa hình để tăng sức mạnh | Chủ dự án | mới | Riêng né tránh đã chốt là giảm sát thương cố định, không xác suất (I-193, D-016) |
 | I-173 | 2026-11-13 | Game không làm bạo kích | Chủ dự án | đã chốt | D-014 |
-| I-174 | 2026-11-13 | Cách thắng tuỳ màn, chủ yếu là chiếm được hết các cứ điểm trên map. Một số màn có giới hạn thời gian, tạm thời bỏ qua | Chủ dự án | mới | Xem I-199 |
+| I-174 | 2026-11-13 | Cách thắng tuỳ màn, chủ yếu là chiếm được hết các cứ điểm trên map. Một số màn có giới hạn thời gian, tạm thời bỏ qua | Chủ dự án | đã chốt | D-017: phải chiếm hết cứ điểm. Phần màn có giới hạn thời gian vẫn tạm bỏ qua |
 | I-175 | 2026-11-13 | Bố trí màn chơi: lúc mới vào, mỗi phe (người chơi và máy) có gì | Chủ dự án | mới | Câu hỏi mở; đề xuất ở I-200 |
 | I-176 | 2026-11-13 | Quân tham gia một màn là toàn bộ quân người chơi có, hay một số lượng cố định được chọn trước | Chủ dự án | mới | Câu hỏi mở; đề xuất ở I-200 |
 | I-177 | 2026-11-13 | Các vị trí chiếm đóng (toà nhà) chia nhiều loại, mỗi loại một chức năng | Chủ dự án | mới | |
@@ -304,10 +304,14 @@ Chủ dự án gửi một danh sách ý tưởng về hình ảnh, gameplay và
 | I-196 | 2026-11-13 | Lương thực để gọi quân, xăng để chạy item và máy móc; các phase đầu chỉ dùng lương thực | Claude | mới | Cho hai tài nguyên hai việc khác nhau, và hoãn độ phức tạp |
 | I-197 | 2026-11-13 | Thông số nhà gợi ý thêm: điểm che chắn cho quân đứng trong, loại quân gọi được ở nhà đó, tầm nhìn, vùng ảnh hưởng (hồi máu hoặc bắn quân đứng kề), cấp nhà, số lượt nghỉ sau khi đổi chủ, loài nào chiếm được, có tính vào điều kiện thắng không | Claude | mới | Theo lời nhờ ở I-182 |
 | I-198 | 2026-11-13 | Chiếm bằng thanh máu của nhà: quân đứng trên nhà mỗi lượt trừ máu nhà một lượng bằng máu của quân đó; hết máu thì nhà đổi chủ | Claude | mới | Hiện thực hoá I-182; thay cho I-156 |
-| I-199 | 2026-11-13 | Thắng khi chiếm được nhà chính của địch hoặc chiếm hết cứ điểm, cái nào tới trước | Claude | mới | Bổ sung cho I-174 để ván không kéo lê khi kết quả đã rõ (tiêu chí 5) |
+| I-199 | 2026-11-13 | Thắng khi chiếm được nhà chính của địch hoặc chiếm hết cứ điểm, cái nào tới trước | Claude | loại | Chủ dự án quyết định phải chiếm hết; nhà chính chỉ là một loại nhà mạnh (D-017, I-206). Lo ngại về ván kéo lê chuyển sang I-207 |
 | I-200 | 2026-11-13 | Đầu màn mỗi phe có nhà chính và vài quân xếp sẵn theo màn; người chơi chọn trước một số loài cố định (ví dụ 4) được phép gọi trong màn đó | Claude | mới | Trả lời I-175, I-176: chọn đội hình là một lựa chọn đáng cân nhắc trước trận, và màn dễ cân bằng hơn |
 | I-201 | 2026-11-13 | Cường hoá theo chiều ngang: mở kỹ năng hoặc biến thể mới thay vì cộng thẳng chỉ số; nếu cộng chỉ số thì có trần theo vùng | Claude | mới | Cộng chỉ số không trần làm hỏng cân bằng màn chơi và biến chiến thuật thành cày cuốc |
 | I-202 | 2026-11-13 | Loài mới mở qua cốt truyện; shop bán item và đồ trang bị bằng tiền thắng trận | Claude | mới | Dung hoà I-188 với I-109 |
 | I-203 | 2026-11-13 | Bản đầu không có thể lực, hoặc thể lực rất rộng rãi; quảng cáo chỉ là loại tự nguyện xem để nhận thưởng | Claude | mới | Game chưa có đủ nội dung thì thể lực chỉ làm người chơi bỏ đi |
 | I-204 | 2026-11-13 | Kế hoạch mười phase, mỗi phase kết thúc bằng một thứ chơi thử được | Claude | đang xét | Chi tiết: [roadmap.md](roadmap.md); thay cho I-022 |
 | I-205 | 2026-11-13 | Trang bị và phương tiện làm từ đồ gia dụng: robot hút bụi là xe, quạt máy, nồi làm mũ, lon nước, bật lửa | Claude | mới | Mở rộng ví dụ của I-165; hợp với bản đồ trong nhà (I-137) |
+| I-206 | 2026-11-13 | Nhà chính thực ra chỉ là một loại nhà có máu và tài nguyên nhận được mỗi lượt vượt trội. Một số màn có thêm 1 đến 2 nhà loại này trên map để bên chiếm được snowball | Chủ dự án | đã chốt | D-017. Làm rõ I-178 |
+| I-207 | 2026-11-13 | Kết thúc sớm: khi một bên không còn quân và không còn nhà nào gọi được quân thì ván tự kết thúc, bên kia thắng, không phải đi chiếm nốt từng nhà | Claude | mới | Không đổi điều kiện thắng của D-017, chỉ bỏ đoạn dọn dẹp khi kết quả đã chắc chắn (tiêu chí 5) |
+| I-208 | 2026-11-13 | Nhà lớn trung lập đặt ở giữa bản đồ, cách đều hai bên, để thành điểm tranh chấp chính của màn | Claude | mới | Cách đặt cho I-206: snowball đến từ việc thắng trận giữa bản đồ, không đến từ vị trí xuất phát |
+| I-209 | 2026-11-13 | Gọi loại nhà này là "nhà lớn" thay cho "nhà chính", vì nó không còn là nhà duy nhất của mỗi bên | Claude | mới | Tên trong tài liệu; tên trong game tính sau |
