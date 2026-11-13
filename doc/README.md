@@ -9,6 +9,7 @@
 | [game-design.md](game-design.md) | Bản thiết kế tổng: hình ảnh, loài, binh chủng, chỉ số, cứ điểm, tài nguyên, màn chơi, giữ chân; mỗi phần ghi rõ ý của ai và làm ở phase nào |
 | [gameplay.md](gameplay.md) | Gameplay: vòng lặp một lượt, luật giữ lại từ thể loại, điều chỉnh cho mobile, số liệu bốn quân vùng 1 (bản nháp, chưa chốt) |
 | [regions.md](regions.md) | 20 vùng của chuyến đi: số màn, cảnh, loài gia nhập, luật mới của từng vùng (bản nháp, chưa chốt) |
+| [reference/README.md](reference/README.md) | Tham khảo hình ảnh từ game gốc: chỉ có link tới trang ảnh chụp và bảng "nên để ý gì khi xem", không chứa file hình |
 | [roadmap.md](roadmap.md) | Kế hoạch làm game chia mười phase (bản nháp 3, chưa chốt); các bản nháp cũ ở cuối file |
 
 Quy tắc làm việc nằm ở [../CLAUDE.md](../CLAUDE.md).
