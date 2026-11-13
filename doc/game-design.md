@@ -14,7 +14,7 @@ Cách đọc: **CDA** là ý của chủ dự án, **Claude** là đề xuất c
 | Màn hình | Dọc (D-012) |
 | Hình ảnh | Động vật nhân hoá, hơi bựa (D-013) |
 | Bạo kích | Không có (D-014) |
-| Né tránh | Là giảm sát thương cố định, không dùng xác suất (D-016) |
+| Né tránh | Xác suất cộng dồn, mọi quân đều có; hai chỉ số là tỷ lệ né và tỷ lệ giảm sát thương (D-019, thay D-016) |
 | Điều kiện thắng | Chiếm hết các cứ điểm trên map; nhà chính chỉ là một loại nhà mạnh (D-017). Không có kết thúc sớm (D-018) |
 | Cách làm | Theo phase (D-015) |
 
@@ -65,8 +65,10 @@ Bảng khả năng nháp cho các loài đã nhắc tới (I-192). K là không,
 | CDA | Không làm bạo kích (I-173, đã chốt) | – |
 | CDA | Tận dụng địa hình để tăng sức mạnh (I-172) | 1 |
 | Claude | Sát thương = công x máu còn lại / 10, trừ thủ, trừ che chắn địa hình; ra số nguyên, hiện trước khi xác nhận (I-194) | 1 |
-| Đã chốt | Né tránh không dùng xác suất, là một lượng giảm sát thương cố định cho loài nhanh nhẹn (I-193, D-016) | 1 |
-| ? | Né tránh tính theo cách nào? Năm phương án ở bên dưới (I-210 đến I-214), chờ chủ dự án chọn | 1 |
+| Đã chốt | Né là xác suất cộng dồn, mọi quân đều có: bị đánh mà không né được thì tỷ lệ cộng thêm đúng bằng tỷ lệ gốc, né được thì về gốc. Quân né cao thì các chỉ số khác thấp (I-231, I-236, I-237, D-019) | 1 |
+| Đã thay | Né không dùng xác suất (I-193, D-016): bị thay bởi D-019 | – |
+| Gác lại | Năm phương án không ngẫu nhiên ở bên dưới (I-210 đến I-214) và thanh né (I-228) | – |
+| ? | Người chơi dùng quân rẻ để mồi né (I-238): để nguyên hay chặn bằng luật? | 1 |
 | Claude | Ở vùng 1 chỉ mèo có né (I-216) | 1 |
 
 Lý do của I-193: đã bỏ bạo kích để tránh may rủi thì né theo xác suất cũng là may rủi cùng loại. Một đòn trượt vì xui làm người chơi thấy thua oan, trái với tiêu chí 3 (hiểu vì sao thắng thua).
@@ -158,9 +160,9 @@ Ví dụ thanh né với tỷ lệ né 50% và tỷ lệ giảm 60%: đòn thứ
 
 Dù chọn đường nào, tỷ lệ né 5% là quá thấp cho một ván 8 đến 15 lượt (I-230).
 
-**Né cộng dồn (I-231, ý của chủ dự án, đang xét):** mỗi lần bị đánh mà không né được thì lần sau tỷ lệ né được cộng thêm đúng bằng tỷ lệ gốc; né được thì về lại tỷ lệ gốc. Kiến gốc 2%: 2%, 4%, 6%, ... cho tới khi né được.
+**Né cộng dồn (I-231, đã chốt ở D-019):** mỗi lần bị đánh mà không né được thì lần sau tỷ lệ né được cộng thêm đúng bằng tỷ lệ gốc; né được thì về lại tỷ lệ gốc. Kiến gốc 2%: 2%, 4%, 6%, ... cho tới khi né được.
 
-Đây vẫn là xác suất, nên nếu chọn thì D-016 bị thay. So với xác suất thường, cách này công bằng hơn: không thể xui mãi, và sau một lần né thì tỷ lệ tụt về gốc nên khó né liên tiếp.
+Đây là xác suất; D-016 đã bị thay bởi D-019. So với xác suất thường, cách này công bằng hơn: không thể xui mãi, và sau một lần né thì tỷ lệ tụt về gốc nên khó né liên tiếp.
 
 Số đã tính (I-232):
 
@@ -180,6 +182,40 @@ Bốn vấn đề cần biết:
 4. **Ghép với luật "còn ít con thì né hoàn toàn" (I-220) thì đòn kết liễu thành tung xúc xắc** (I-235): né được thì đội sống nguyên, không thì chết.
 
 Điểm hay của cách này: tỷ lệ tăng dần và ai cũng thấy, nên bên tấn công có một lựa chọn là cho quân rẻ đánh trước vào đội đang có tỷ lệ né cao, để nếu bị né thì chỉ mất đòn rẻ và tỷ lệ tụt về gốc.
+
+**Chuyện mồi né (I-238, chủ dự án đang suy nghĩ):** người chơi cho quân rẻ đánh trước vào đội đang có tỷ lệ né cao, để nếu bị né thì chỉ mất đòn rẻ và tỷ lệ tụt về gốc cho đòn chính.
+
+Phép tính (I-239). Gọi tỷ lệ né hiện tại của mục tiêu là c, tỷ lệ gốc là p:
+
+- Đánh thẳng đòn chính: bị né với khả năng c.
+- Mồi trước rồi mới đánh đòn chính: bị né với khả năng c + p − c x c.
+
+Vậy mồi chỉ có lợi khi c lớn hơn căn bậc hai của p. Dưới ngưỡng đó, đòn mồi trượt né sẽ cộng thêm tỷ lệ và làm đòn chính dễ bị né hơn.
+
+| Tỷ lệ gốc | Mồi có lợi khi tỷ lệ hiện tại trên | Tức là sau bao nhiêu đòn liên tiếp không né được |
+|---|---|---|
+| 1% | 10% | 10 |
+| 2% | 14% | 7 |
+| 5% | 22% | 4 |
+| 10% | 32% | 3 |
+| 20% | 45% | 2 |
+
+Hai điều rút ra:
+
+- Với tỷ lệ gốc nhỏ như 1% đến 2% mà chủ dự án muốn, mồi né gần như không bao giờ đáng làm, vì một đội hiếm khi sống qua 7 đến 10 đòn.
+- Mồi né đã có giá sẵn (I-247, theo ý phản đòn của chủ dự án ở I-246): đội né được thì còn nhiều con hơn nên phản đòn mạnh hơn, và quân mồi cận chiến phải ăn đòn phản đó. Quân bắn xa không bị phản đòn nên thành quân chuyên phá né.
+
+Các cách xử lý nếu vẫn thấy mồi né là vấn đề:
+
+| Cách | Luật | Nhận xét |
+|---|---|---|
+| Để nguyên (I-241), Claude khuyên chọn | Không thêm luật | Mồi là lựa chọn có điều kiện và có giá; thử trên prototype rồi mới quyết |
+| Đòn yếu không tính (I-242) | Đòn dưới 2 sát thương không kích hoạt né, không cộng dồn | Chặn việc mồi bằng quân gần như vô hại |
+| Né xong giảm một nửa (I-243) | Né được thì tỷ lệ giảm một nửa, không về gốc | Mồi kém hiệu quả; tỷ lệ né thực tế tăng, phải tính lại |
+| Cộng dồn trong một lượt (I-244) | Đầu lượt sau về gốc | Ít thứ phải nhớ; né hiếm hơn nhiều |
+| Né xong phản mạnh (I-245) | Đội vừa né được thì đòn phản mạnh hơn | Tăng giá của việc đánh hụt |
+
+**Công cụ cân bằng (I-240):** giá trị của né gần bằng tỷ lệ né thực tế nhân tỷ lệ giảm sát thương. Gốc 10% (thực tế 27%) với mức giảm 60% thì đội đó chịu ít hơn khoảng 16% sát thương; các chỉ số khác của nó nên thấp đi tương ứng.
 
 **Về hình ảnh (I-225, I-226):** nên để mỗi đội đúng 10 con và máu chính là số con, để nhìn là biết máu. Ô trên màn hình dọc quá nhỏ cho 10 con, nên trên bản đồ hiện 1 đến 3 con đại diện kèm con số; cả đội và cảnh một phần số con né đi hiện trong một khung đánh nhau ngắn, bỏ qua được.
 
@@ -262,4 +298,4 @@ Hai điểm cần cẩn thận ở phần này:
 | Chỉ kiến chiếm được, mất 2 lượt (I-156) | Nhà có thanh máu (I-182) | Theo chủ dự án (I-198); I-156 gác lại |
 | Thắng khi chiếm ổ chính hoặc diệt hết ([gameplay.md](gameplay.md)) | Chủ yếu là chiếm hết cứ điểm (I-174) | Theo chủ dự án: phải chiếm hết (D-017); I-199 loại |
 | Huy hiệu hình bóng con vật (I-100) | Nhân hoá, hơi bựa (I-165) | Theo chủ dự án; I-100 gác lại |
-| Không may rủi (I-040) | Có chỉ số né tránh (I-172) | Đã thống nhất: né tránh là giảm sát thương cố định (D-016) |
+| Không may rủi (I-040) | Có chỉ số né tránh (I-172) | Chủ dự án chọn né cộng dồn có xác suất (D-019, thay D-016). Bạo kích vẫn không có |
