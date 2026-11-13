@@ -23,6 +23,10 @@ Cách đọc: **CDA** là ý của chủ dự án, **Claude** là đề xuất c
 | Nhà nào gọi được quân | Tuỳ cấu hình của từng nhà (D-023) |
 | Nhà đổi chủ | Đầy máu lại ngay (D-024) |
 | Nhà đang bị chiếm dở | Vẫn cho tài nguyên cho chủ hiện tại (D-025) |
+| Hồi máu của nhà | Là số máu nhà hồi mỗi đầu lượt cho quân phe mình đứng trên nó; nhà không tự hồi (D-028) |
+| Quân đứng trên nhà mình | Nhà nào cũng hồi; mỗi máu tốn 10% giá quân; luật và tỷ lệ sẽ cập nhật thêm khi làm (D-029) |
+| Số của các loại nhà | Ít nhất 2 lượt mới chiếm xong; kháng chiếm mặc định 0 trừ nhà phòng thủ (D-030) |
+| Số nhà mỗi màn | Ít, không nhiều như game gốc (D-031) |
 
 ## 1. Hình ảnh
 
@@ -246,10 +250,14 @@ Chủ dự án đã chọn để nguyên và thử trên prototype (D-020). Các
 | Claude | Mỗi nhà là một bộ cấu hình; các loại nhà trong bảng dưới chỉ là cấu hình mẫu, từng màn chỉnh riêng được (I-255, I-256) | 1, 3 |
 | Đã chốt | Nhà đang bị chiếm dở vẫn cho tài nguyên (I-260, D-025) | 1 |
 | Đã chốt | "Chiếm dở" nghĩa là: thanh máu nhà đã bị trừ nhưng chưa về 0 nên chưa đổi chủ; tài nguyên vẫn về chủ hiện tại, đủ số; bên đang chiếm chưa nhận gì; nhà trung lập không cho ai (I-261, D-027) | 1 |
-| Claude | Đổi nghĩa "tỷ lệ hồi máu" của nhà: là số máu nhà hồi mỗi đầu lượt cho quân phe mình đứng trên nó. Trả lời cả hai câu: thông số còn dùng làm gì (I-271) và quân đứng trên nhà mình có hồi máu không (I-267). Nhà cứu thương hồi nhiều nhất nên vẫn có vai trò (I-272) | 1, 5 |
-| Claude | Hồi máu không tốn tài nguyên (I-273); phương án tốn lương thực như game gốc để dành (I-274) | 1 |
-| Claude | Nhà nào cũng mất ít nhất 2 lượt mới chiếm xong: nhà nhỏ 15 máu (I-275). Kháng chiếm mặc định 0, trừ nhà phòng thủ (I-276) | 1 |
-| Claude | Số nhà mỗi màn khoảng 5% đến 10% số ô: bản đồ 8 x 11 có 3 đến 5 nhà ở các màn đầu, về sau 7 đến 9 (I-277). Mỗi bên bắt đầu với 1 nhà lớn và 1 nhà nhỏ, giữa bản đồ 1 đến 3 nhà trung lập (I-278) | 1, 3 |
+| Đã chốt | "Tỷ lệ hồi máu" của nhà đổi nghĩa: là số máu nhà hồi mỗi đầu lượt cho quân phe mình đứng trên nó; nhà không tự hồi (I-272, D-028) | 1 |
+| Đã chốt | Quân đứng trên nhà mình: nhà nào cũng hồi, mỗi máu tốn 10% giá quân; chủ dự án sẽ cập nhật thêm luật và tỷ lệ khi làm (I-279, D-029) | 1 |
+| Claude | Số hồi mẫu: nhà nào cũng 2 máu mỗi lượt, nhà cứu thương 4; không đủ tài nguyên thì không hồi (I-282) | 1, 5 |
+| Claude | Nhân nền kinh tế lên 10 lần (kiến giá 10, nhà cho 10 đến 30 mỗi lượt) để 10% giá quân ra số nguyên (I-281). Để dành tới lúc cập nhật tỷ lệ | 1 |
+| Đã chốt | Nhà nào cũng mất ít nhất 2 lượt mới chiếm xong: nhà nhỏ 15 máu (I-275). Kháng chiếm mặc định 0, trừ nhà phòng thủ (I-276). D-030 | 1 |
+| Đã chốt | Số nhà mỗi màn ít, không nhiều như game gốc (I-280, D-031) | 1 |
+| Claude | Con số nháp: bản đồ 8 x 11 có 3 đến 5 nhà ở các màn đầu, về sau 7 đến 9 (I-277). Mỗi bên bắt đầu với 1 nhà lớn và 1 nhà nhỏ, giữa bản đồ 1 đến 3 nhà trung lập (I-278) | 1, 3 |
+| Gác lại | Bỏ hẳn thông số hồi máu (I-271); hồi máu không tốn tài nguyên (I-273); hồi máu tốn một giá cố định (I-274) | – |
 | Gác lại | Nhà bị chiếm dở ngừng cho tài nguyên (I-262), hoặc cho ít dần theo máu còn lại (I-263) | – |
 | Gác lại | Mọi quân mặt đất chiếm được nhà (I-251, D-022 đã bị thay); chỉ số "sức chiếm" theo loài (I-268) | – |
 
@@ -284,7 +292,7 @@ Chỉ tham khảo cơ chế. Nguồn: [StrategyWiki](https://strategywiki.org/wi
 
 ### Bốn điểm còn bỏ ngỏ, tham khảo game gốc (tra ngày 2026-11-13)
 
-Chủ dự án bảo tham khảo game gốc cho bốn điểm này. Cột cuối là đề xuất của Claude, chưa chốt. Nguồn: [Giant Bomb](https://www.giantbomb.com/games/3030-12719/), [StrategyWiki](https://strategywiki.org/wiki/Advance_Wars%3A_Dual_Strike/Gameplay), [RPGHQ](https://rpghq.org/forums/viewtopic.php?p=49696), [Destructoid](https://www.destructoid.com/what-is-the-biggest-map-size-you-can-make-in-advance-wars-12-re-boot-camp/), [ludo.guide](https://www.ludo.guide/guide/advance-wars/design-map-restrictions). Chưa tìm được số nhà của từng màn trong chiến dịch của game gốc.
+Chủ dự án bảo tham khảo game gốc cho bốn điểm này. Cột cuối là đề xuất ban đầu của Claude. Kết quả: điểm 1 và 3 chốt theo đề xuất (D-028, D-030); điểm 2 chủ dự án chọn theo game gốc, nhà nào cũng hồi và tốn 10% giá quân mỗi máu (D-029); điểm 4 chốt hướng ít nhà (D-031). Nguồn: [Giant Bomb](https://www.giantbomb.com/games/3030-12719/), [StrategyWiki](https://strategywiki.org/wiki/Advance_Wars%3A_Dual_Strike/Gameplay), [RPGHQ](https://rpghq.org/forums/viewtopic.php?p=49696), [Destructoid](https://www.destructoid.com/what-is-the-biggest-map-size-you-can-make-in-advance-wars-12-re-boot-camp/), [ludo.guide](https://www.ludo.guide/guide/advance-wars/design-map-restrictions). Chưa tìm được số nhà của từng màn trong chiến dịch của game gốc.
 
 | Điểm | Game gốc | Đề xuất cho game mình |
 |---|---|---|
@@ -293,14 +301,15 @@ Chủ dự án bảo tham khảo game gốc cho bốn điểm này. Cột cuối
 | Số của các loại nhà | Nhà nào cũng như nhau: 20 điểm chiếm, cho 1000 tiền mỗi lượt (bằng giá quân rẻ nhất), che chắn 3 sao, nhà chính 4 sao. Khác nhau ở chức năng | Giữ máu và tài nguyên khác nhau theo ý chủ dự án; sửa hai chỗ theo game gốc: tối thiểu 2 lượt mới chiếm xong, kháng chiếm mặc định 0 (I-275, I-276) |
 | Số nhà mỗi màn | Trình dựng màn: bản đồ tối đa 30 x 20, tối đa 60 nhà, tức trần 10% số ô | 5% đến 10% số ô: 3 đến 5 nhà ở màn đầu, tới 7 đến 9 về sau (I-277, I-278) |
 
-Bảng thông số nhà, bản nháp 2 (theo các đề xuất trên, chưa chốt):
+Bảng thông số nhà, bản nháp 2 (theo D-028 đến D-030; con số vẫn chỉnh được khi chơi thử):
 
 | Thông số | Nghĩa | Nhà lớn | Nhà thường nhỏ | Nhà thường to | Nhà cứu thương | Nhà phòng thủ |
 |---|---|---|---|---|---|---|
 | Máu | Hết thì đổi chủ | 30 | 15 | 20 | 15 | 30 |
 | Kháng chiếm | Giảm lượng máu bị trừ mỗi lượt | 0 | 0 | 0 | 0 | 3 |
 | Số lượt chiếm | Với đội đầy 10 máu | 3 | 2 | 2 | 2 | 5 |
-| Hồi máu cho quân | Mỗi đầu lượt, cho quân phe mình đứng trên nhà | 2 | 0 | 1 | 4 | 0 |
+| Hồi máu cho quân | Mỗi đầu lượt, cho quân phe mình đứng trên nhà; nhà nào cũng hồi (D-029). Số mẫu: I-282 | 2 | 2 | 2 | 4 | 2 |
+| Giá hồi máu | 10% giá quân cho mỗi máu (D-029); tỷ lệ sẽ cập nhật khi làm | như nhau | như nhau | như nhau | như nhau | như nhau |
 | Lương thực mỗi lượt | Quân rẻ nhất giá 1 | 3 | 1 | 2 | 0 | 0 |
 | Xăng mỗi lượt | Từ phase 5 | 1 | 0 | 1 | 0 | 0 |
 | Che chắn | Giảm sát thương cho quân đứng trong | 3 | 1 | 2 | 1 | 4 |
