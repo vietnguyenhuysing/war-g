@@ -130,7 +130,7 @@ Ba cách kích hoạt cố định:
 
 | Cách | Luật | Nhận xét |
 |---|---|---|
-| Lượt né (I-221), Claude khuyên chọn | Mỗi lượt của địch, đòn đầu tiên đánh vào đội được né; các đòn sau gây đủ | Muốn hạ đội có né phải đánh hai đòn trong một lượt: đòn đầu để phá né, đòn sau để hạ. Người chơi thấy trước toàn bộ |
+| Lượt né (I-221), phương án gọn nhất | Mỗi lượt của địch, đòn đầu tiên đánh vào đội được né; các đòn sau gây đủ | Muốn hạ đội có né phải đánh hai đòn trong một lượt: đòn đầu để phá né, đòn sau để hạ. Người chơi thấy trước toàn bộ |
 | Số lần né mỗi màn (I-222) | Mỗi đội có ví dụ 2 lần né, hồi ở nhà cứu thương | Gần với lệnh né chắc chắn của dòng game robot; thêm một con số phải theo dõi trên mỗi đội |
 | Chỉ né đòn bắn xa (I-223) | Đòn bắn xa thì né, đòn đánh gần thì không | Dễ hiểu, nhưng quân bắn xa gần như vô dụng trước quân có né |
 
@@ -140,6 +140,23 @@ Ghép ý của chủ dự án với lượt né, đội chuồn chuồn còn 2 c
 2. Đòn thứ hai: không còn né, nhận đủ. Đội bị hạ.
 
 **Một điểm lạ của luật "chuyển thành né hoàn toàn":** trong bảng trên, đội còn 5 con kết thúc với 1 con, nhưng đội còn 4 con lại kết thúc với 4 con. Đội yếu hơn ra khỏi cùng một đòn lại khoẻ hơn. Có thể chấp nhận (đội ít con thì dễ lẩn hết), hoặc dùng biến thể I-224: đòn được né không bao giờ hạ cả đội, luôn còn ít nhất 1 con. Với biến thể này đội 5 con và đội 4 con đều còn 1 con.
+
+**Làm rõ thêm của chủ dự án (I-227):** né gồm hai chỉ số.
+
+- **Tỷ lệ né:** khả năng né được một đòn, không phải 100% (ví dụ 5%).
+- **Tỷ lệ giảm sát thương:** khi né được thì đòn giảm bao nhiêu.
+
+Tỷ lệ né hiểu theo nghĩa xác suất thì trái với D-016. Ba đường đi, chờ chủ dự án chọn:
+
+| Đường | Tỷ lệ né nghĩa là gì | Hệ quả |
+|---|---|---|
+| Xác suất thật | Mỗi đòn tung ngẫu nhiên | Phải đảo D-016. Đây sẽ là yếu tố may rủi duy nhất trong đánh nhau. Cần các điều kiện ở I-229 |
+| Thanh né (I-228), Claude khuyên chọn | Mỗi lần bị đánh thanh né tăng thêm đúng tỷ lệ né; đầy 100 thì đòn kế được né | Giữ D-016 và giữ đủ hai chỉ số. Tỷ lệ 25% là cứ 4 đòn né 1 đòn, ai cũng thấy trước |
+| Đòn đầu mỗi lượt (I-221) | Không còn chỉ số tỷ lệ né, chỉ còn tỷ lệ giảm sát thương | Giữ D-016, luật gọn nhất, nhưng mất một chỉ số |
+
+Ví dụ thanh né với tỷ lệ né 50% và tỷ lệ giảm 60%: đòn thứ nhất trúng đủ, thanh lên 50; đòn thứ hai trúng đủ, thanh lên 100; đòn thứ ba được né, 10 sát thương còn 4, thanh về 0.
+
+Dù chọn đường nào, tỷ lệ né 5% là quá thấp cho một ván 8 đến 15 lượt (I-230).
 
 **Về hình ảnh (I-225, I-226):** nên để mỗi đội đúng 10 con và máu chính là số con, để nhìn là biết máu. Ô trên màn hình dọc quá nhỏ cho 10 con, nên trên bản đồ hiện 1 đến 3 con đại diện kèm con số; cả đội và cảnh một phần số con né đi hiện trong một khung đánh nhau ngắn, bỏ qua được.
 
