@@ -267,7 +267,7 @@ Chủ dự án gửi một danh sách ý tưởng về hình ảnh, gameplay và
 | I-169 | 2026-11-13 | Các binh chủng: bộ binh, không binh, thuỷ binh, ...; chia binh chủng nhưng không giới hạn sáng tạo, kết hợp nhiều ý tưởng để tạo điểm mạnh và điểm yếu | Chủ dự án | mới | |
 | I-170 | 2026-11-13 | Mỗi binh chủng có ba mức khả năng: không làm được (kiến không bơi, mèo không bay), làm được nhưng yếu (gà bay được quãng ngắn), mạnh (chim bay vượt địa hình, vượt sông). Trên cánh đồng đa số quân đi được nhiều ô hơn | Chủ dự án | mới | Cụ thể hoá ở I-192. Giải quyết luôn chuyện gà (I-062): gà bay được nhưng yếu |
 | I-171 | 2026-11-13 | Item phụ trợ: giúp một binh chủng làm được việc vốn nó không làm được (mèo gắn thêm tên lửa) | Chủ dự án | mới | |
-| I-172 | 2026-11-13 | Tính sức mạnh bằng các chỉ số công, thủ, né tránh, máu, ...; tham khảo game gốc; tận dụng địa hình để tăng sức mạnh | Chủ dự án | mới | Né tránh: xem I-193 |
+| I-172 | 2026-11-13 | Tính sức mạnh bằng các chỉ số công, thủ, né tránh, máu, ...; tham khảo game gốc; tận dụng địa hình để tăng sức mạnh | Chủ dự án | mới | Riêng né tránh đã chốt là giảm sát thương cố định, không xác suất (I-193, D-016) |
 | I-173 | 2026-11-13 | Game không làm bạo kích | Chủ dự án | đã chốt | D-014 |
 | I-174 | 2026-11-13 | Cách thắng tuỳ màn, chủ yếu là chiếm được hết các cứ điểm trên map. Một số màn có giới hạn thời gian, tạm thời bỏ qua | Chủ dự án | mới | Xem I-199 |
 | I-175 | 2026-11-13 | Bố trí màn chơi: lúc mới vào, mỗi phe (người chơi và máy) có gì | Chủ dự án | mới | Câu hỏi mở; đề xuất ở I-200 |
@@ -298,7 +298,7 @@ Chủ dự án gửi một danh sách ý tưởng về hình ảnh, gameplay và
 | Mã | Ngày | Ý tưởng | Nguồn | Trạng thái | Ghi chú |
 |---|---|---|---|---|---|
 | I-192 | 2026-11-13 | Bảng khả năng: năm kiểu di chuyển (đi bộ, leo trèo, bơi, bay, đào) nhân ba mức (không, yếu, mạnh) cho mỗi loài | Claude | mới | Cụ thể hoá I-170; một bảng duy nhất thay cho nhiều luật riêng lẻ |
-| I-193 | 2026-11-13 | Né tránh không dùng xác suất: thay bằng một lượng giảm sát thương cố định cho loài nhanh nhẹn | Claude | mới | Né theo xác suất là may rủi, trái với I-040 và tiêu chí 3. Chờ chủ dự án quyết |
+| I-193 | 2026-11-13 | Né tránh không dùng xác suất: thay bằng một lượng giảm sát thương cố định cho loài nhanh nhẹn | Claude | đã chốt | D-016. Né theo xác suất là may rủi, trái với I-040 và tiêu chí 3 |
 | I-194 | 2026-11-13 | Công thức: sát thương = công x máu còn lại / 10, trừ thủ, trừ che chắn địa hình; ra số nguyên | Claude | mới | Mở rộng I-146 theo các chỉ số của I-172 |
 | I-195 | 2026-11-13 | Mỗi quân có một ô gắn item; dùng item thì tốn xăng | Claude | mới | Nối I-171 với I-183 |
 | I-196 | 2026-11-13 | Lương thực để gọi quân, xăng để chạy item và máy móc; các phase đầu chỉ dùng lương thực | Claude | mới | Cho hai tài nguyên hai việc khác nhau, và hoãn độ phức tạp |

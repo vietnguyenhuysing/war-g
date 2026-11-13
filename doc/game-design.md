@@ -14,6 +14,7 @@ Cách đọc: **CDA** là ý của chủ dự án, **Claude** là đề xuất c
 | Màn hình | Dọc (D-012) |
 | Hình ảnh | Động vật nhân hoá, hơi bựa (D-013) |
 | Bạo kích | Không có (D-014) |
+| Né tránh | Là giảm sát thương cố định, không dùng xác suất (D-016) |
 | Cách làm | Theo phase (D-015) |
 
 ## 1. Hình ảnh
@@ -63,8 +64,8 @@ Bảng khả năng nháp cho các loài đã nhắc tới (I-192). K là không,
 | CDA | Không làm bạo kích (I-173, đã chốt) | – |
 | CDA | Tận dụng địa hình để tăng sức mạnh (I-172) | 1 |
 | Claude | Sát thương = công x máu còn lại / 10, trừ thủ, trừ che chắn địa hình; ra số nguyên, hiện trước khi xác nhận (I-194) | 1 |
-| Claude | Né tránh không dùng xác suất, đổi thành một lượng giảm sát thương cố định cho loài nhanh nhẹn (I-193) | 1 |
-| ? | Né tránh: giữ xác suất hay đổi thành giảm cố định? | 1 |
+| Đã chốt | Né tránh không dùng xác suất, là một lượng giảm sát thương cố định cho loài nhanh nhẹn (I-193, D-016) | 1 |
+| ? | Né tránh giảm bao nhiêu, và loài nào có? | 1 |
 
 Lý do của I-193: đã bỏ bạo kích để tránh may rủi thì né theo xác suất cũng là may rủi cùng loại. Một đòn trượt vì xui làm người chơi thấy thua oan, trái với tiêu chí 3 (hiểu vì sao thắng thua).
 
@@ -144,4 +145,4 @@ Hai điểm cần cẩn thận ở phần này:
 | Chỉ kiến chiếm được, mất 2 lượt (I-156) | Nhà có thanh máu (I-182) | Theo chủ dự án (I-198); I-156 gác lại |
 | Thắng khi chiếm ổ chính hoặc diệt hết ([gameplay.md](gameplay.md)) | Chủ yếu là chiếm hết cứ điểm (I-174) | Đề xuất gộp (I-199), chờ chủ dự án |
 | Huy hiệu hình bóng con vật (I-100) | Nhân hoá, hơi bựa (I-165) | Theo chủ dự án; I-100 gác lại |
-| Không may rủi (I-040) | Có chỉ số né tránh (I-172) | Chưa thống nhất (I-193) |
+| Không may rủi (I-040) | Có chỉ số né tránh (I-172) | Đã thống nhất: né tránh là giảm sát thương cố định (D-016) |
