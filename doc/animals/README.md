@@ -12,6 +12,19 @@ Mỗi loài một file, theo yêu cầu của chủ dự án (D-036): để sau 
 - **Thêm loài mới:** chép [_mau.md](_mau.md), đổi tên file, điền nội dung, thêm vào mục lục cuối file này và vào units.md phần 13.
 - **Đổi binh chủng của một loài:** sửa cả front matter của loài đó lẫn units.md phần 13. Về sau có script kiểm tra hai chỗ này khớp nhau (I-380).
 
+## Bản xem bằng trình duyệt (I-391)
+
+- [animals.html](../animals.html): mỗi loài một thẻ, có ô tìm tên (gõ có dấu hay không dấu đều được), lọc theo binh chủng và nhóm, tiến độ hoạt ảnh và âm thanh của từng loài.
+- Tên loài trong bảng phủ binh chủng bấm vào được: ở units.md thì mở file md của loài, ở units.html thì mở thẻ của loài trong animals.html.
+- **Trang này sinh tự động từ các file md, đừng sửa tay.** Sửa file md xong thì chạy lệnh dưới ở thư mục gốc của dự án:
+
+```bash
+node tools/gen-animals-html.js
+```
+
+- Có chân dung thì thẻ tự hiện hình: đặt file theo tên `media/<id>/<id>-chan-dung-<mô tả>.png` (hoặc jpg, webp) rồi chạy lại lệnh trên.
+- Mở bằng cách bấm đúp file animals.html. Muốn xem qua localhost, ví dụ trong khung xem trước của app, thì chạy `node tools/serve-doc.js` rồi mở http://localhost:8737/animals.html.
+
 ## Front matter (phần đầu file, cho dev)
 
 Phần nằm giữa hai dòng `---` ở đầu mỗi file. Khoá viết tiếng Anh, không dấu, để code đọc thẳng; sau này script đọc phần này để tạo file cấu hình cho game (I-380).
@@ -83,6 +96,7 @@ Mỗi file loài có bảng hoạt ảnh lấy từ danh sách này, tuỳ loài
 ## Câu hỏi còn mở
 
 - **Bầy có nhiều loài cùng làm một binh chủng bộ binh thì loài nào ra trận (I-387)?** Ví dụ kiến và chim sẻ cùng là bộ binh súng. Đề xuất: màn chơi quyết định, ghi trong cấu hình của màn; người chơi không chọn (D-037).
+- **Vẹt và hamster có phải bầy khởi đầu không?** File của hai loài ghi "bầy khởi đầu, có trong bầy từ đầu game". Bảng phủ binh chủng thì không in đậm hai loài này, vì vùng 1 chỉ dùng bốn binh chủng của prototype (súng máy, súng cối, pháo binh mở sau, I-339). Cần thống nhất một cách ghi.
 - **Rùa:** đã đổi sang bộ binh chống giáp và xe tăng để khớp ví dụ "rùa làm bộ binh" của chủ dự án (I-384).
 
 ## Mục lục theo vùng
