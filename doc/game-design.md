@@ -67,6 +67,7 @@ Nguyên tắc chung (D-032): mọi thứ đều tách nhánh và cấu hình đ�
 | Claude | Cùng khung bộ binh mang vũ khí khác nhau thành binh chủng khác nhau: súng trường, súng máy, bazooka, tên lửa vác vai, súng cối (I-345) | 1, 9 |
 | Claude | Vũ khí bộ binh khắc chế ở mức yếu, quân chuyên dụng ở mức mạnh (I-346). Vũ khí làm item mua trong trận, tốn xăng (I-347) | 5 |
 | Claude | Vũ khí bằng đồ gia dụng: pháo hoa cầm tay, ống nhựa bắn hạt đậu, bẫy chuột (I-348). Hiệp đồng binh chủng để dành (I-349) | 4, 5 |
+| Claude | Bản chi tiết mười binh chủng, chín vũ khí, bảng sát thương, thông số, cách tính và khắc chế: [units.md](units.md) (I-350 đến I-360) | 1, 5 |
 
 Vũ khí lục quân ngoài đời và cách dùng trong game (I-343 đến I-346, nháp):
 
