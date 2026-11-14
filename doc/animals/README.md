@@ -1,6 +1,6 @@
 # Con vật
 
-Mỗi loài một file, theo yêu cầu của chủ dự án (D-036): để sau này dễ dev, và để gắn dần hình ảnh, clip hiệu ứng, âm thanh cho từng loài.
+Mỗi loài một file (D-036): để sau này dễ dev, và để gắn dần hình ảnh, clip hiệu ứng, âm thanh cho từng loài.
 
 **Trạng thái: nháp, chưa chốt.** Có 116 loài: 6 loài bầy nhà, 103 loài bản địa, 7 loài Bầy Cống. Danh sách lấy từ [units.md](../units.md) phần 13 (con vật theo vùng).
 
@@ -97,7 +97,7 @@ Mỗi file loài có bảng hoạt ảnh lấy từ danh sách này, tuỳ loài
 
 - **Bầy có nhiều loài cùng làm một binh chủng bộ binh thì loài nào ra trận (I-387)?** Ví dụ kiến và chim sẻ cùng là bộ binh súng. Đề xuất: màn chơi quyết định, ghi trong cấu hình của màn; người chơi không chọn (D-037).
 - **Vẹt và hamster có phải bầy khởi đầu không?** File của hai loài ghi "bầy khởi đầu, có trong bầy từ đầu game". Bảng phủ binh chủng thì không in đậm hai loài này, vì vùng 1 chỉ dùng bốn binh chủng của prototype (súng máy, súng cối, pháo binh mở sau, I-339). Cần thống nhất một cách ghi.
-- **Rùa:** đã đổi sang bộ binh chống giáp và xe tăng để khớp ví dụ "rùa làm bộ binh" của chủ dự án (I-384).
+- **Rùa:** đã đổi sang bộ binh chống giáp và xe tăng để khớp ví dụ "rùa làm bộ binh" (I-384).
 
 ## Mục lục theo vùng
 

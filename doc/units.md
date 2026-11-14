@@ -1,6 +1,6 @@
 # Binh chủng
 
-**Trạng thái: bản nháp của Claude, chưa chốt.** Viết ngày 2026-11-14 theo yêu cầu của chủ dự án: gom mọi thứ về quân vào một chỗ, gồm các binh chủng, vũ khí, khắc chế và thông số. Mọi con số ở đây là số khởi điểm để làm prototype; chúng nằm trong file cấu hình khi code và sẽ đổi sau khi chơi thử (D-032).
+**Trạng thái: bản nháp, chưa chốt.** Viết ngày 2026-11-14 để gom mọi thứ về quân vào một chỗ, gồm các binh chủng, vũ khí, khắc chế và thông số. Mọi con số ở đây là số khởi điểm để làm prototype; chúng nằm trong file cấu hình khi code và sẽ đổi sau khi chơi thử (D-032).
 
 Những gì đã chốt mà file này dựa vào:
 
@@ -81,7 +81,7 @@ Mười binh chủng nháp, chia theo nhóm. Con vật chỉ là gợi ý hình 
 | Công binh (I-342) | Hải ly | Sửa cầu, dựng chướng ngại, gỡ bẫy |
 | Bộ binh cơ giới (I-342) | Kiến ngồi xe đồ chơi | Bộ binh ngồi xe: vừa nhanh vừa chiếm được nhà |
 | Trực thăng (I-355) | Chuồn chuồn | Quân bay thấp: đánh được cả bộ binh và xe; bộ binh súng bắn tới được ở mức yếu |
-| Thuỷ binh | Vịt lái xuồng (I-339) | Câu hỏi mở của chủ dự án; cần map có nước |
+| Thuỷ binh | Vịt lái xuồng (I-339) | Câu hỏi mở; cần map có nước |
 
 Bốn binh chủng của prototype giữ nguyên bốn con vật cũ của vùng 1 (I-338). Chúng đủ để thử hai vòng khắc chế: bộ binh súng thắng chống giáp, chống giáp thắng xe tăng, xe tăng thắng bộ binh súng; và máy bay thắng xe tăng.
 
@@ -117,7 +117,7 @@ Số máu mục tiêu mất khi bên đánh còn đủ quân, đứng trên ô k
 | Máy bắn đá | 150 | 130 | 90 | – |
 | Bom | 120 | 150 | 140 | – |
 
-Ba mức khả năng của chủ dự án (I-170) đọc trên bảng này như sau (I-346):
+Ba mức khả năng (I-170) đọc trên bảng này như sau (I-346):
 
 | Mức | Khoảng số | Ví dụ |
 |---|---|---|
@@ -296,7 +296,7 @@ Một chỗ cần thử: máy bay đánh trước xe phòng không thì sau đò
 
 ## 9. Vũ khí làm item (phase 5)
 
-Theo ý item của chủ dự án (I-171) và I-347: trong trận, mua cho một đội một món vũ khí để nó làm được việc vốn không làm được. Item tốn xăng (D-021). Mỗi quân một ô item (I-195). Số nháp (I-358):
+Theo ý item (I-171) và I-347: trong trận, mua cho một đội một món vũ khí để nó làm được việc vốn không làm được. Item tốn xăng (D-021). Mỗi quân một ô item (I-195). Số nháp (I-358):
 
 | Item | Vũ khí ngoài đời | Tác dụng | Lần dùng | Xăng |
 |---|---|---|---|---|
@@ -333,7 +333,7 @@ D-029 nói mỗi máu hồi tốn 10% giá quân. Thang cũ là đội 10 máu, 
 
 ## 12. Đặc tính con vật cho bộ binh (đang xét)
 
-Ý của chủ dự án (I-361): thêm đặc tính của con vật, chỉ cho bộ binh. Ví dụ rùa làm bộ binh: trên cạn mỗi lượt đi 2 ô, xuống nước đi 4 ô.
+Ý tưởng (I-361): thêm đặc tính của con vật, chỉ cho bộ binh. Ví dụ rùa làm bộ binh: trên cạn mỗi lượt đi 2 ô, xuống nước đi 4 ô.
 
 ### Vì sao chỉ bộ binh là hợp lý
 
@@ -344,9 +344,9 @@ Lính đi bộ thì cơ thể quyết định đi nhanh hay chậm, bơi hay leo
 1. **Đặc tính không đụng vào chiến đấu** (I-362). Vũ khí, lớp giáp, bảng sát thương giữ nguyên theo binh chủng. Rùa cầm bazooka đánh xe tăng y như chó cầm bazooka. Bảng khắc chế ở phần 8 không phải sửa.
 2. **Đặc tính là một hàng bước tốn riêng** (I-363), thay hàng "Chân" ở phần 7. Không cần luật mới.
 3. **Con nào cũng có đánh đổi** (I-364). Không con nào hơn hẳn con khác ở mọi map.
-4. **Bản gọn trước:** con vật chỉ đổi di chuyển. **Bản rộng để sau:** con vật đổi thêm số con x máu mỗi con, tức đổi tốc độ chiếm nhà. Mình khuyên bản gọn, vì bản rộng làm nhoè vai trò "bộ binh súng chiếm nhà nhanh nhất".
+4. **Bản gọn trước:** con vật chỉ đổi di chuyển. **Bản rộng để sau:** con vật đổi thêm số con x máu mỗi con, tức đổi tốc độ chiếm nhà. Nên làm bản gọn, vì bản rộng làm nhoè vai trò "bộ binh súng chiếm nhà nhanh nhất".
 
-### Ví dụ của chủ dự án viết thành số
+### Ví dụ rùa viết thành số
 
 Rùa có 4 bước. Ô cạn tốn 2, ô nước tốn 1.
 
@@ -377,7 +377,7 @@ Mèo chỉ làm xe trinh sát và xe tăng (D-037) nên hàng mèo không dùng 
 
 ### Loài nào làm bộ binh (D-037)
 
-Chủ dự án chốt: bầy mình không chọn con vật cho bộ binh trước trận. Mỗi loài giữ cố định binh chủng của nó ở mọi nơi (I-372): kiến luôn là bộ binh súng và bộ binh phòng không, chó luôn là bộ binh chống giáp và xe phòng không, mèo luôn là xe trinh sát và xe tăng. Hai cách của I-366 (chọn con vật trước trận, mỗi cặp con vật và vũ khí là một quân riêng) đã loại.
+Đã chốt: bầy mình không chọn con vật cho bộ binh trước trận. Mỗi loài giữ cố định binh chủng của nó ở mọi nơi (I-372): kiến luôn là bộ binh súng và bộ binh phòng không, chó luôn là bộ binh chống giáp và xe phòng không, mèo luôn là xe trinh sát và xe tăng. Hai cách của I-366 (chọn con vật trước trận, mỗi cặp con vật và vũ khí là một quân riêng) đã loại.
 
 Hệ quả:
 
@@ -390,7 +390,7 @@ Bầy có nhiều loài cùng làm một binh chủng bộ binh thì loài nào 
 
 | Cách | Luật | Nhận xét |
 |---|---|---|
-| Màn chơi quyết định, mình khuyên | Cấu hình của mỗi màn ghi loài nào đảm nhận từng binh chủng. Mặc định là loài bầy nhà (kiến, vẹt, chó, hamster); loài vừa gia nhập được đưa vào các màn sau đó, trên map hợp với đặc tính của nó | Không thêm màn hình chọn nào. Loài mới gia nhập có đất dụng võ (I-369) |
+| Màn chơi quyết định, nên chọn | Cấu hình của mỗi màn ghi loài nào đảm nhận từng binh chủng. Mặc định là loài bầy nhà (kiến, vẹt, chó, hamster); loài vừa gia nhập được đưa vào các màn sau đó, trên map hợp với đặc tính của nó | Không thêm màn hình chọn nào. Loài mới gia nhập có đất dụng võ (I-369) |
 | Loài mới thay hẳn loài cũ | Chim sẻ gia nhập thì từ đó bộ binh súng là chim sẻ | Đơn giản, nhưng mất dần các loài quen như kiến |
 | Mỗi cặp là một quân trong menu gọi quân | Bộ binh súng kiến, bộ binh súng chim sẻ, ... là các quân riêng | Người chơi lại được chọn, ngược với D-037; menu dài tới 26 dòng bộ binh |
 
@@ -405,7 +405,7 @@ Bầy có nhiều loài cùng làm một binh chủng bộ binh thì loài nào 
 
 ## 13. Con vật theo vùng
 
-Yêu cầu của chủ dự án (I-370): mỗi vùng 5 đến 8 loài, các loài của một vùng phủ được tất cả binh chủng. Danh sách dưới đây là đề xuất của Claude, chưa chốt.
+Yêu cầu (I-370): mỗi vùng 5 đến 8 loài, các loài của một vùng phủ được tất cả binh chủng. Danh sách dưới đây là đề xuất, chưa chốt.
 
 Thông tin chi tiết từng loài (tính cách, hình ảnh, hoạt ảnh, hiệu ứng, âm thanh) nằm trong thư mục [animals/](animals/README.md), mỗi loài một file (D-036). Bấm tên một loài trong bảng hoặc danh sách dưới đây để mở file của loài đó. Bản xem bằng trình duyệt, mỗi loài một thẻ: [animals.html](animals.html) (I-391).
 

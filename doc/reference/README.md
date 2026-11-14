@@ -16,7 +16,7 @@ Mục đích: xem để học cách **bố cục và truyền đạt thông tin*
 | [VGChartz: Advance Wars 2](https://www.vgchartz.com/game/12461/advance-wars-2-black-hole-rising/screenshots) | Trang ảnh chụp riêng |
 | [StrategyWiki: Advance Wars](https://strategywiki.org/wiki/Advance_Wars) | Hướng dẫn từng màn, có sơ đồ bản đồ |
 
-Các link trên lấy từ kết quả tìm kiếm ngày 2026-11-13; Claude chưa mở từng trang để xem ảnh.
+Các link trên lấy từ kết quả tìm kiếm ngày 2026-11-13; chưa mở từng trang để xem ảnh.
 
 ## Nên để ý gì khi xem
 
@@ -35,4 +35,4 @@ Các link trên lấy từ kết quả tìm kiếm ngày 2026-11-13; Claude chư
 
 - Xem trực tiếp trên các trang ở trên.
 - Nếu bạn có game, tự chụp màn hình để xem riêng là việc của bạn; đừng đưa vào repo hay vào game.
-- Claude có thể tự vẽ sơ đồ bố cục màn hình dọc của game mình bằng hình khối (I-287) để bàn cho dễ.
+- Có thể tự vẽ sơ đồ bố cục màn hình dọc của game mình bằng hình khối (I-287) để bàn cho dễ.

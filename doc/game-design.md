@@ -1,8 +1,8 @@
 # Bản thiết kế tổng
 
-**Trạng thái: bản sắp xếp ngày 2026-11-13, phần lớn chưa chốt.** Đây là ghi chú của chủ dự án (I-165 đến I-191 trong [ideas.md](ideas.md)) được xếp lại theo logic, kèm đề xuất của Claude và câu hỏi còn mở. Cột "Phase" cho biết phần đó làm ở phase nào trong [roadmap.md](roadmap.md).
+**Trạng thái: bản sắp xếp ngày 2026-11-13, phần lớn chưa chốt.** Đây là các ghi chú ý tưởng (I-165 đến I-191 trong [ideas.md](ideas.md)) được xếp lại theo logic, kèm đề xuất và câu hỏi còn mở. Cột "Phase" cho biết phần đó làm ở phase nào trong [roadmap.md](roadmap.md).
 
-Cách đọc: **CDA** là ý của chủ dự án, **Claude** là đề xuất của Claude, **?** là câu hỏi chưa có câu trả lời.
+Cách đọc: cột đầu là trạng thái của ý. **Đề xuất** là chưa chốt; **Đã chốt**, **Gác lại**, **Loại** như tên gọi; **?** là câu hỏi chưa có câu trả lời.
 
 ## Đã chốt
 
@@ -38,9 +38,9 @@ Nguyên tắc chung (D-032): mọi thứ đều tách nhánh và cấu hình đ�
 
 | | Nội dung | Phase |
 |---|---|---|
-| CDA | Đại diện là động vật, nhân hoá và hơi bựa: mèo ngồi trên robot hút bụi cầm bazooka, kiến vác ba lô (I-165) | 4 |
-| CDA | Tạm thời bỏ qua cá (I-166) | – |
-| Claude | Trang bị và phương tiện làm từ đồ gia dụng: robot hút bụi là xe, nồi làm mũ, lon nước, bật lửa (I-205) | 4, 5 |
+| Đề xuất | Đại diện là động vật, nhân hoá và hơi bựa: mèo ngồi trên robot hút bụi cầm bazooka, kiến vác ba lô (I-165) | 4 |
+| Đề xuất | Tạm thời bỏ qua cá (I-166) | – |
+| Đề xuất | Trang bị và phương tiện làm từ đồ gia dụng: robot hút bụi là xe, nồi làm mũ, lon nước, bật lửa (I-205) | 4, 5 |
 | Đã chốt | Mỗi con vật một file chi tiết trong [animals/](animals/README.md) (D-036). Đề xuất đi kèm: khung xe và vũ khí chung (I-378), hoạt ảnh chuẩn chia phần chung và phần riêng (I-382), bị diệt không chết thảm (I-383) | 4, 5 |
 | ? | Vẽ bằng gì: pixel, vẽ tay, hay hình có sẵn? Ai vẽ? | 4 |
 
@@ -48,30 +48,30 @@ Nguyên tắc chung (D-032): mọi thứ đều tách nhánh và cấu hình đ�
 
 | | Nội dung | Phase |
 |---|---|---|
-| CDA | Mỗi loài đặc trưng cho một vùng: chó, mèo ở thành phố; kiến, gián, rết ở dưới đất. Bàn kỹ khi làm map cụ thể (I-168) | 3, 9 |
-| Claude | Thắng một vùng thì loài ở đó gia nhập bầy (I-109); mỗi vùng dạy một luật mới (I-121). Danh sách nháp 20 vùng: [regions.md](regions.md) | 9 |
-| CDA | Mỗi vùng 5 đến 8 loài, phủ được tất cả binh chủng (I-370). Danh sách nháp của Claude cho 20 vùng và bộ quân Bầy Cống: [units.md](units.md) phần 13 (I-371 đến I-377) | 4, 9 |
+| Đề xuất | Mỗi loài đặc trưng cho một vùng: chó, mèo ở thành phố; kiến, gián, rết ở dưới đất. Bàn kỹ khi làm map cụ thể (I-168) | 3, 9 |
+| Đề xuất | Thắng một vùng thì loài ở đó gia nhập bầy (I-109); mỗi vùng dạy một luật mới (I-121). Danh sách nháp 20 vùng: [regions.md](regions.md) | 9 |
+| Đề xuất | Mỗi vùng 5 đến 8 loài, phủ được tất cả binh chủng (I-370). Danh sách nháp cho 20 vùng và bộ quân Bầy Cống: [units.md](units.md) phần 13 (I-371 đến I-377) | 4, 9 |
 
 ## 3. Binh chủng và khả năng
 
 | | Nội dung | Phase |
 |---|---|---|
-| CDA | Bộ binh, không binh, thuỷ binh, ...; kết hợp nhiều ý tưởng để tạo điểm mạnh yếu, không bị khuôn binh chủng giới hạn (I-169) | 1, 9 |
+| Đề xuất | Bộ binh, không binh, thuỷ binh, ...; kết hợp nhiều ý tưởng để tạo điểm mạnh yếu, không bị khuôn binh chủng giới hạn (I-169) | 1, 9 |
 | Đã chốt | Binh chủng mô phỏng theo đời thực: bộ binh, không binh, giáp binh. Con vật chỉ để trừu tượng hoá và sáng tạo hình ảnh: kiến cầm súng, mèo lái moto, mèo lái xe tăng, chó cầm bazooka. Khắc chế là giữa các binh chủng, không giữa các loài (I-332, D-035) | 1 |
-| Claude | Một quân = binh chủng (chỉ số, khắc chế, chiếm nhà, xăng) + con vật đảm nhận (hình ảnh). Cùng binh chủng khoác được nhiều con vật, kể cả cho phe địch (I-333) | 1 |
-| Claude | Sáu binh chủng nháp: bộ binh súng, bộ binh chống giáp, xe trinh sát, xe tăng, xe phòng không, máy bay (I-334). Vòng khắc chế nháp ở bảng bên dưới (I-335) | 1, 5 |
-| Claude | Khắc chế làm bằng bảng sát thương theo cặp binh chủng, không bằng công và thủ cộng hệ số (I-336) | 1 |
-| Claude | Số con theo binh chủng: bộ binh đông con ít máu; xe và máy bay là số chiếc, ít chiếc nhiều máu (I-337) | 1 |
-| Claude | Prototype dùng bốn binh chủng: kiến cầm súng, chó vác bazooka, mèo lái xe tăng, bồ câu lái máy bay (I-338) | 0, 1 |
-| Claude | Mỗi vùng mở thêm một binh chủng hoặc một con vật mới làm hình cho binh chủng có sẵn (I-339) | 9 |
+| Đề xuất | Một quân = binh chủng (chỉ số, khắc chế, chiếm nhà, xăng) + con vật đảm nhận (hình ảnh). Cùng binh chủng khoác được nhiều con vật, kể cả cho phe địch (I-333) | 1 |
+| Đề xuất | Sáu binh chủng nháp: bộ binh súng, bộ binh chống giáp, xe trinh sát, xe tăng, xe phòng không, máy bay (I-334). Vòng khắc chế nháp ở bảng bên dưới (I-335) | 1, 5 |
+| Đề xuất | Khắc chế làm bằng bảng sát thương theo cặp binh chủng, không bằng công và thủ cộng hệ số (I-336) | 1 |
+| Đề xuất | Số con theo binh chủng: bộ binh đông con ít máu; xe và máy bay là số chiếc, ít chiếc nhiều máu (I-337) | 1 |
+| Đề xuất | Prototype dùng bốn binh chủng: kiến cầm súng, chó vác bazooka, mèo lái xe tăng, bồ câu lái máy bay (I-338) | 0, 1 |
+| Đề xuất | Mỗi vùng mở thêm một binh chủng hoặc một con vật mới làm hình cho binh chủng có sẵn (I-339) | 9 |
 | Gác lại | Khắc chế theo quan hệ tự nhiên giữa các loài (I-076, I-159); câu hỏi "loài nào là lính bộ" (I-270) | – |
-| CDA | Lục quân dùng được nhiều loại vũ khí để khắc chế các quân khác (I-343) | 1, 5 |
-| Claude | Khắc chế tính theo vũ khí x lớp giáp (không giáp, giáp nhẹ, giáp nặng, trên không) thay vì từng cặp binh chủng (I-344) | 1 |
-| Claude | Cùng khung bộ binh mang vũ khí khác nhau thành binh chủng khác nhau: súng trường, súng máy, bazooka, tên lửa vác vai, súng cối (I-345) | 1, 9 |
-| Claude | Vũ khí bộ binh khắc chế ở mức yếu, quân chuyên dụng ở mức mạnh (I-346). Vũ khí làm item mua trong trận, tốn xăng (I-347) | 5 |
-| Claude | Vũ khí bằng đồ gia dụng: pháo hoa cầm tay, ống nhựa bắn hạt đậu, bẫy chuột (I-348). Hiệp đồng binh chủng để dành (I-349) | 4, 5 |
-| Claude | Bản chi tiết mười binh chủng, chín vũ khí, bảng sát thương, thông số, cách tính và khắc chế: [units.md](units.md) (I-350 đến I-360) | 1, 5 |
-| CDA | Đang xét: thêm đặc tính con vật, chỉ cho bộ binh; ví dụ rùa trên cạn đi 2 ô, dưới nước 4 ô (I-361). Đề xuất của Claude: đặc tính chỉ đổi di chuyển, không đụng khắc chế (I-362 đến I-369). Chi tiết ở [units.md](units.md) phần 12 | 1, 9 |
+| Đề xuất | Lục quân dùng được nhiều loại vũ khí để khắc chế các quân khác (I-343) | 1, 5 |
+| Đề xuất | Khắc chế tính theo vũ khí x lớp giáp (không giáp, giáp nhẹ, giáp nặng, trên không) thay vì từng cặp binh chủng (I-344) | 1 |
+| Đề xuất | Cùng khung bộ binh mang vũ khí khác nhau thành binh chủng khác nhau: súng trường, súng máy, bazooka, tên lửa vác vai, súng cối (I-345) | 1, 9 |
+| Đề xuất | Vũ khí bộ binh khắc chế ở mức yếu, quân chuyên dụng ở mức mạnh (I-346). Vũ khí làm item mua trong trận, tốn xăng (I-347) | 5 |
+| Đề xuất | Vũ khí bằng đồ gia dụng: pháo hoa cầm tay, ống nhựa bắn hạt đậu, bẫy chuột (I-348). Hiệp đồng binh chủng để dành (I-349) | 4, 5 |
+| Đề xuất | Bản chi tiết mười binh chủng, chín vũ khí, bảng sát thương, thông số, cách tính và khắc chế: [units.md](units.md) (I-350 đến I-360) | 1, 5 |
+| Đang xét | Thêm đặc tính con vật, chỉ cho bộ binh; ví dụ rùa trên cạn đi 2 ô, dưới nước 4 ô (I-361). Đề xuất: đặc tính chỉ đổi di chuyển, không đụng khắc chế (I-362 đến I-369). Chi tiết ở [units.md](units.md) phần 12 | 1, 9 |
 | Đã chốt | Mỗi loài giữ cố định binh chủng của nó ở mọi nơi, kể cả sau khi gia nhập bầy; bầy mình không chọn con vật cho bộ binh trước trận (I-372, D-037). Đề xuất đi kèm: màn chơi quyết định loài nào ra trận khi nhiều loài cùng một binh chủng (I-387), chuyển đặc tính leo trèo của mèo sang các loài vốn biết leo (I-388), gặp đặc tính ở phe địch trước (I-389), đặc tính theo nhóm leo, bơi, chạy, chui (I-390) | 1, 9 |
 
 Vũ khí lục quân ngoài đời và cách dùng trong game (I-343 đến I-346, nháp):
@@ -100,10 +100,10 @@ Các ý còn lại của phần 3:
 
 | | Nội dung | Phase |
 |---|---|---|
-| CDA | Ba mức khả năng: không làm được, làm được nhưng yếu, mạnh (I-170) | 1 |
-| CDA | Item phụ trợ cho quân làm được việc vốn không làm được: mèo gắn tên lửa (I-171) | 5 |
-| Claude | Gom thành một bảng khả năng: năm kiểu di chuyển nhân ba mức (I-192). Xem bảng bên dưới | 1 |
-| Claude | Mỗi quân một ô gắn item, dùng item tốn xăng (I-195) | 5 |
+| Đề xuất | Ba mức khả năng: không làm được, làm được nhưng yếu, mạnh (I-170) | 1 |
+| Đề xuất | Item phụ trợ cho quân làm được việc vốn không làm được: mèo gắn tên lửa (I-171) | 5 |
+| Đề xuất | Gom thành một bảng khả năng: năm kiểu di chuyển nhân ba mức (I-192). Xem bảng bên dưới | 1 |
+| Đề xuất | Mỗi quân một ô gắn item, dùng item tốn xăng (I-195) | 5 |
 
 Bảng khả năng nháp cho các loài đã nhắc tới (I-192), viết trước D-035; sau D-035 bảng này nên gắn với binh chủng thay vì loài. K là không, Y là yếu, M là mạnh:
 
@@ -122,26 +122,26 @@ Bảng khả năng nháp cho các loài đã nhắc tới (I-192), viết trư�
 
 | | Nội dung | Phase |
 |---|---|---|
-| CDA | Các chỉ số: công, thủ, né tránh, máu, ...; tham khảo game gốc (I-172) | 1 |
-| CDA | Không làm bạo kích (I-173, đã chốt) | – |
-| CDA | Tận dụng địa hình để tăng sức mạnh (I-172) | 1 |
-| Claude | Sát thương = công x máu còn lại / 10, trừ thủ, trừ che chắn địa hình; ra số nguyên, hiện trước khi xác nhận (I-194). Phần nhân theo máu còn lại đã thay bằng số con (D-034); thứ tự tính nháp mới nhất ở [units.md](units.md) phần 6 (I-351); công và thủ có là con số riêng hay không thì chưa chốt (I-323) | 1 |
+| Đề xuất | Các chỉ số: công, thủ, né tránh, máu, ...; tham khảo game gốc (I-172) | 1 |
+| Đã chốt | Không làm bạo kích (I-173, D-014) | – |
+| Đề xuất | Tận dụng địa hình để tăng sức mạnh (I-172) | 1 |
+| Đề xuất | Sát thương = công x máu còn lại / 10, trừ thủ, trừ che chắn địa hình; ra số nguyên, hiện trước khi xác nhận (I-194). Phần nhân theo máu còn lại đã thay bằng số con (D-034); thứ tự tính nháp mới nhất ở [units.md](units.md) phần 6 (I-351); công và thủ có là con số riêng hay không thì chưa chốt (I-323) | 1 |
 | Đã chốt | Máu và số con là hai chỉ số riêng: máu hết thì quân bị diệt; số con dùng khi chiếm công trình và giảm theo máu. Ví dụ kiến 30 con, tổng máu 300, mỗi con 10 máu; mất 100 máu thì còn 200 máu, 20 con (I-324, D-033) | 1 |
-| Claude | Số con = máu còn lại chia máu mỗi con, làm tròn lên (I-325). Mỗi loài có số con và máu mỗi con riêng; loài đông con chiếm nhà nhanh hơn (I-326) | 1 |
+| Đề xuất | Số con = máu còn lại chia máu mỗi con, làm tròn lên (I-325). Mỗi loài có số con và máu mỗi con riêng; loài đông con chiếm nhà nhanh hơn (I-326) | 1 |
 | Đã chốt | Sức đánh của đội giảm theo số con còn lại (I-328, D-034). Công thức nháp: sát thương lúc đủ đội x số con còn lại / số con ban đầu (I-330) | 1 |
-| Claude | Cần để ý khi cân bằng: đánh trước làm đội kia mất con nên đòn phản yếu đi; đội né được thì giữ nguyên số con nên phản đòn đủ lực (I-331) | 1 |
+| Đề xuất | Cần để ý khi cân bằng: đánh trước làm đội kia mất con nên đòn phản yếu đi; đội né được thì giữ nguyên số con nên phản đòn đủ lực (I-331) | 1 |
 | Đã chốt | Né là xác suất cộng dồn, mọi quân đều có: bị đánh mà không né được thì tỷ lệ cộng thêm đúng bằng tỷ lệ gốc, né được thì về gốc. Quân né cao thì các chỉ số khác thấp (I-231, I-236, I-237, D-019) | 1 |
 | Đã thay | Né không dùng xác suất (I-193, D-016): bị thay bởi D-019 | – |
 | Gác lại | Năm phương án không ngẫu nhiên ở bên dưới (I-210 đến I-214) và thanh né (I-228) | – |
 | Đã chốt | Mồi né (I-238): để nguyên, không thêm luật chặn; thử trên prototype rồi xét lại (D-020) | 1 |
-| Claude | Ở vùng 1 chỉ mèo có né (I-216) | 1 |
-| Claude | Loạt gợi ý về chỉ số, làm theo yêu cầu của chủ dự án: công và thủ theo cách lai (số gốc lấy từ bảng, Công và Thủ là phần trăm cộng thêm, che chắn nhập vào Thủ) hoặc cách mỗi con một đòn (I-394 đến I-398); các chỉ số có thể thêm như sức phản đòn, xuyên che chắn, hệ số chiếm, chỗ, tầm nhìn (I-399 đến I-406); cách đặt con số (I-407 đến I-410); cách hiện cho người chơi (I-411 đến I-414); cường hoá và độ khó (I-415 đến I-417); các chỉ số khuyên chưa nên thêm (I-418). Chưa ý nào được chốt. Bảng brainstorm: [brainstorm.html](brainstorm.html), chủ đề 15 | 1, 5, 9 |
+| Đề xuất | Ở vùng 1 chỉ mèo có né (I-216) | 1 |
+| Đề xuất | Loạt gợi ý về chỉ số: công và thủ theo cách lai (số gốc lấy từ bảng, Công và Thủ là phần trăm cộng thêm, che chắn nhập vào Thủ) hoặc cách mỗi con một đòn (I-394 đến I-398); các chỉ số có thể thêm như sức phản đòn, xuyên che chắn, hệ số chiếm, chỗ, tầm nhìn (I-399 đến I-406); cách đặt con số (I-407 đến I-410); cách hiện cho người chơi (I-411 đến I-414); cường hoá và độ khó (I-415 đến I-417); các chỉ số khuyên chưa nên thêm (I-418). Chưa ý nào được chốt. Bảng brainstorm: [brainstorm.html](brainstorm.html), chủ đề 15 | 1, 5, 9 |
 
 Lý do của I-193: đã bỏ bạo kích để tránh may rủi thì né theo xác suất cũng là may rủi cùng loại. Một đòn trượt vì xui làm người chơi thấy thua oan, trái với tiêu chí 3 (hiểu vì sao thắng thua).
 
 ### Năm phương án tính né tránh
 
-Đề xuất của Claude ngày 2026-11-13, chờ chủ dự án chọn. Cả năm đều không dùng xác suất (D-016).
+Đề xuất ngày 2026-11-13, chờ chọn. Cả năm đều không dùng xác suất (D-016).
 
 | Phương án | Luật | Điểm mạnh | Điểm yếu |
 |---|---|---|---|
@@ -164,15 +164,15 @@ Cùng một tình huống cho cả năm: mèo đầy máu, trong lượt của �
 | D, mèo bị vây | 7 | 2 | 9 | Mất né hoàn toàn |
 | E, trần 4 | 4 | 2 | 6 | |
 
-Nhận xét của Claude:
+Nhận xét:
 
 - **Khuyên chọn C.** Nó là phương án duy nhất mà người chơi đối diện quân có né phải nghĩ thêm một bước (đánh bằng con nào trước), tức là thêm lựa chọn đáng cân nhắc (tiêu chí 1) mà không thêm phép tính. Nó cũng cho quân rẻ như kiến một vai trò trong đánh nhau.
 - **Lựa chọn thứ hai là E.** Luật một câu, không có trạng thái phải nhớ, và làm thủ với né thành hai chỉ số khác nhau thật sự.
 - **Không khuyên A:** nếu né chỉ là trừ thẳng thì nên gộp luôn vào thủ, đỡ một chỉ số.
 
-### Né của một đội (ý của chủ dự án, 2026-11-13)
+### Né của một đội (2026-11-13)
 
-Chủ dự án tham khảo game gốc và dòng game Super Robot, và nêu (I-217 đến I-220):
+Tham khảo game gốc và dòng game Super Robot (I-217 đến I-220):
 
 - Mỗi quân là một **đội** nhiều con, ví dụ chuồn chuồn 10 đến 15 con.
 - Có hai dạng né: **né một phần** (10 sát thương còn 4, thể hiện bằng một phần số con thoát được) và **né hoàn toàn**.
@@ -192,7 +192,7 @@ Ví dụ với mức né "10 còn 4" (giảm 60%), đội chuồn chuồn bị b
 
 - Né luôn kích hoạt: theo dòng cuối của bảng, đội có né không bao giờ chết.
 - Né kích hoạt theo xác suất: trái với D-016 (không dùng xác suất), và ở lúc đội còn ít con nó thành đúng kiểu "hụt hoặc chết" may rủi nhất.
-- Né kích hoạt theo một luật cố định mà người chơi nhìn thấy trước. Đây là hướng Claude đề xuất.
+- Né kích hoạt theo một luật cố định mà người chơi nhìn thấy trước. Đây là hướng được đề xuất.
 
 Ba cách kích hoạt cố định:
 
@@ -202,24 +202,24 @@ Ba cách kích hoạt cố định:
 | Số lần né mỗi màn (I-222) | Mỗi đội có ví dụ 2 lần né, hồi ở nhà cứu thương | Gần với lệnh né chắc chắn của dòng game robot; thêm một con số phải theo dõi trên mỗi đội |
 | Chỉ né đòn bắn xa (I-223) | Đòn bắn xa thì né, đòn đánh gần thì không | Dễ hiểu, nhưng quân bắn xa gần như vô dụng trước quân có né |
 
-Ghép ý của chủ dự án với lượt né, đội chuồn chuồn còn 2 con bị hai quân địch bắn trong cùng một lượt:
+Ghép ý này với lượt né, đội chuồn chuồn còn 2 con bị hai quân địch bắn trong cùng một lượt:
 
 1. Đòn đầu: 10 sát thương, né một phần còn 4, vẫn đủ hạ cả đội nên né hoàn toàn. Đội còn 2 con.
 2. Đòn thứ hai: không còn né, nhận đủ. Đội bị hạ.
 
 **Một điểm lạ của luật "chuyển thành né hoàn toàn":** trong bảng trên, đội còn 5 con kết thúc với 1 con, nhưng đội còn 4 con lại kết thúc với 4 con. Đội yếu hơn ra khỏi cùng một đòn lại khoẻ hơn. Có thể chấp nhận (đội ít con thì dễ lẩn hết), hoặc dùng biến thể I-224: đòn được né không bao giờ hạ cả đội, luôn còn ít nhất 1 con. Với biến thể này đội 5 con và đội 4 con đều còn 1 con.
 
-**Làm rõ thêm của chủ dự án (I-227):** né gồm hai chỉ số.
+**Làm rõ thêm (I-227):** né gồm hai chỉ số.
 
 - **Tỷ lệ né:** khả năng né được một đòn, không phải 100% (ví dụ 5%).
 - **Tỷ lệ giảm sát thương:** khi né được thì đòn giảm bao nhiêu.
 
-Tỷ lệ né hiểu theo nghĩa xác suất thì trái với D-016. Ba đường đi, chờ chủ dự án chọn:
+Tỷ lệ né hiểu theo nghĩa xác suất thì trái với D-016. Ba đường đi, chờ chọn:
 
 | Đường | Tỷ lệ né nghĩa là gì | Hệ quả |
 |---|---|---|
 | Xác suất thật | Mỗi đòn tung ngẫu nhiên | Phải đảo D-016. Đây sẽ là yếu tố may rủi duy nhất trong đánh nhau. Cần các điều kiện ở I-229 |
-| Thanh né (I-228), Claude khuyên chọn | Mỗi lần bị đánh thanh né tăng thêm đúng tỷ lệ né; đầy 100 thì đòn kế được né | Giữ D-016 và giữ đủ hai chỉ số. Tỷ lệ 25% là cứ 4 đòn né 1 đòn, ai cũng thấy trước |
+| Thanh né (I-228), nên chọn | Mỗi lần bị đánh thanh né tăng thêm đúng tỷ lệ né; đầy 100 thì đòn kế được né | Giữ D-016 và giữ đủ hai chỉ số. Tỷ lệ 25% là cứ 4 đòn né 1 đòn, ai cũng thấy trước |
 | Đòn đầu mỗi lượt (I-221) | Không còn chỉ số tỷ lệ né, chỉ còn tỷ lệ giảm sát thương | Giữ D-016, luật gọn nhất, nhưng mất một chỉ số |
 
 Ví dụ thanh né với tỷ lệ né 50% và tỷ lệ giảm 60%: đòn thứ nhất trúng đủ, thanh lên 50; đòn thứ hai trúng đủ, thanh lên 100; đòn thứ ba được né, 10 sát thương còn 4, thanh về 0.
@@ -249,7 +249,7 @@ Bốn vấn đề cần biết:
 
 Điểm hay của cách này: tỷ lệ tăng dần và ai cũng thấy, nên bên tấn công có một lựa chọn là cho quân rẻ đánh trước vào đội đang có tỷ lệ né cao, để nếu bị né thì chỉ mất đòn rẻ và tỷ lệ tụt về gốc.
 
-**Chuyện mồi né (I-238, chủ dự án đang suy nghĩ):** người chơi cho quân rẻ đánh trước vào đội đang có tỷ lệ né cao, để nếu bị né thì chỉ mất đòn rẻ và tỷ lệ tụt về gốc cho đòn chính.
+**Chuyện mồi né (I-238, đang suy nghĩ):** người chơi cho quân rẻ đánh trước vào đội đang có tỷ lệ né cao, để nếu bị né thì chỉ mất đòn rẻ và tỷ lệ tụt về gốc cho đòn chính.
 
 Phép tính (I-239). Gọi tỷ lệ né hiện tại của mục tiêu là c, tỷ lệ gốc là p:
 
@@ -268,14 +268,14 @@ Vậy mồi chỉ có lợi khi c lớn hơn căn bậc hai của p. Dưới ng�
 
 Hai điều rút ra:
 
-- Với tỷ lệ gốc nhỏ như 1% đến 2% mà chủ dự án muốn, mồi né gần như không bao giờ đáng làm, vì một đội hiếm khi sống qua 7 đến 10 đòn.
-- Mồi né đã có giá sẵn (I-247, theo ý phản đòn của chủ dự án ở I-246): đội né được thì còn nhiều con hơn nên phản đòn mạnh hơn, và quân mồi cận chiến phải ăn đòn phản đó. Quân bắn xa không bị phản đòn nên thành quân chuyên phá né.
+- Với tỷ lệ gốc nhỏ như 1% đến 2% đã chọn, mồi né gần như không bao giờ đáng làm, vì một đội hiếm khi sống qua 7 đến 10 đòn.
+- Mồi né đã có giá sẵn (I-247, theo ý phản đòn ở I-246): đội né được thì còn nhiều con hơn nên phản đòn mạnh hơn, và quân mồi cận chiến phải ăn đòn phản đó. Quân bắn xa không bị phản đòn nên thành quân chuyên phá né.
 
-Chủ dự án đã chọn để nguyên và thử trên prototype (D-020). Các cách xử lý dưới đây gác lại, dùng nếu sau khi thử vẫn thấy mồi né là vấn đề:
+Đã chọn để nguyên và thử trên prototype (D-020). Các cách xử lý dưới đây gác lại, dùng nếu sau khi thử vẫn thấy mồi né là vấn đề:
 
 | Cách | Luật | Nhận xét |
 |---|---|---|
-| Để nguyên (I-241), Claude khuyên chọn | Không thêm luật | Mồi là lựa chọn có điều kiện và có giá; thử trên prototype rồi mới quyết |
+| Để nguyên (I-241), nên chọn | Không thêm luật | Mồi là lựa chọn có điều kiện và có giá; thử trên prototype rồi mới quyết |
 | Đòn yếu không tính (I-242) | Đòn dưới 2 sát thương không kích hoạt né, không cộng dồn | Chặn việc mồi bằng quân gần như vô hại |
 | Né xong giảm một nửa (I-243) | Né được thì tỷ lệ giảm một nửa, không về gốc | Mồi kém hiệu quả; tỷ lệ né thực tế tăng, phải tính lại |
 | Cộng dồn trong một lượt (I-244) | Đầu lượt sau về gốc | Ít thứ phải nhớ; né hiếm hơn nhiều |
@@ -289,30 +289,30 @@ Chủ dự án đã chọn để nguyên và thử trên prototype (D-020). Các
 
 | | Nội dung | Phase |
 |---|---|---|
-| CDA | Nhiều loại nhà, mỗi loại một chức năng (I-177) | 1, 5 |
-| CDA | Nhà chính: mỗi bên một căn lúc đầu màn, cho nhiều tài nguyên (I-178) | 1 |
+| Đề xuất | Nhiều loại nhà, mỗi loại một chức năng (I-177) | 1, 5 |
+| Đề xuất | Nhà chính: mỗi bên một căn lúc đầu màn, cho nhiều tài nguyên (I-178) | 1 |
 | Đã chốt | Nhà chính chỉ là một loại nhà có máu và tài nguyên mỗi lượt vượt trội, không có luật riêng. Một số màn có thêm 1 đến 2 nhà loại này trên map để bên chiếm được snowball (I-206, D-017) | 1 |
-| Claude | Nhà lớn trung lập đặt giữa bản đồ, cách đều hai bên, làm điểm tranh chấp chính (I-208) | 1, 3 |
-| CDA | Nhà thường: to, vừa, nhỏ; cho tài nguyên cố định tuỳ loại (I-179) | 1 |
-| CDA | Nhà cứu thương (I-180) | 5 |
-| CDA | Nhà phòng thủ mạnh (I-181) | 5 |
-| CDA | Thông số: máu, tỷ lệ hồi máu, kháng chiếm, tỷ lệ cộng từng loại tài nguyên (I-182) | 1 |
-| Claude | Thông số gợi ý thêm (I-197), xem bảng bên dưới | 1, 5 |
+| Đề xuất | Nhà lớn trung lập đặt giữa bản đồ, cách đều hai bên, làm điểm tranh chấp chính (I-208) | 1, 3 |
+| Đề xuất | Nhà thường: to, vừa, nhỏ; cho tài nguyên cố định tuỳ loại (I-179) | 1 |
+| Đề xuất | Nhà cứu thương (I-180) | 5 |
+| Đề xuất | Nhà phòng thủ mạnh (I-181) | 5 |
+| Đề xuất | Thông số: máu, tỷ lệ hồi máu, kháng chiếm, tỷ lệ cộng từng loại tài nguyên (I-182) | 1 |
+| Đề xuất | Thông số gợi ý thêm (I-197), xem bảng bên dưới | 1, 5 |
 | Đã chốt | Chỉ quân lính bộ chiếm được nhà (I-269, D-026, thay D-022) | 1 |
-| Claude | Loài nào là lính bộ: "chiếm được nhà" là một cờ theo loài; vùng 1 chỉ kiến chiếm được, chó và mèo thì không (I-270). Để dành: chủ dự án sẽ bàn khi tới phần phân chia binh chủng | 1 |
+| Đề xuất | Loài nào là lính bộ: "chiếm được nhà" là một cờ theo loài; vùng 1 chỉ kiến chiếm được, chó và mèo thì không (I-270). Để dành: sẽ bàn khi tới phần phân chia binh chủng | 1 |
 | Đã chốt | Luật chiếm theo game gốc (D-027): chiếm là một lệnh riêng, lượt đó quân không đánh được (I-265); mỗi lượt trừ máu nhà một lượng bằng máu của quân đang chiếm (I-198); quân chiếm rời ô hoặc bị hạ thì máu nhà về đầy ngay (I-266); quân địch đang đứng trên nhà thì nhà đó không gọi được quân (I-264) | 1 |
 | Đã chốt | Nhà bị chiếm xong thì đổi chủ và đầy máu lại ngay (I-258, D-024) | 1 |
 | Đã chốt | Nhà nào gọi được quân là tuỳ cấu hình của nhà đó (I-254, D-023) | 1 |
-| Claude | Mỗi nhà là một bộ cấu hình; các loại nhà trong bảng dưới chỉ là cấu hình mẫu, từng màn chỉnh riêng được (I-255, I-256) | 1, 3 |
+| Đề xuất | Mỗi nhà là một bộ cấu hình; các loại nhà trong bảng dưới chỉ là cấu hình mẫu, từng màn chỉnh riêng được (I-255, I-256) | 1, 3 |
 | Đã chốt | Nhà đang bị chiếm dở vẫn cho tài nguyên (I-260, D-025) | 1 |
 | Đã chốt | "Chiếm dở" nghĩa là: thanh máu nhà đã bị trừ nhưng chưa về 0 nên chưa đổi chủ; tài nguyên vẫn về chủ hiện tại, đủ số; bên đang chiếm chưa nhận gì; nhà trung lập không cho ai (I-261, D-027) | 1 |
 | Đã chốt | "Tỷ lệ hồi máu" của nhà đổi nghĩa: là số máu nhà hồi mỗi đầu lượt cho quân phe mình đứng trên nó; nhà không tự hồi (I-272, D-028) | 1 |
-| Đã chốt | Quân đứng trên nhà mình: nhà nào cũng hồi, mỗi máu tốn 10% giá quân; chủ dự án sẽ cập nhật thêm luật và tỷ lệ khi làm (I-279, D-029) | 1 |
-| Claude | Số hồi mẫu: nhà nào cũng 2 máu mỗi lượt, nhà cứu thương 4; không đủ tài nguyên thì không hồi (I-282) | 1, 5 |
-| Claude | Nhân nền kinh tế lên 10 lần (kiến giá 10, nhà cho 10 đến 30 mỗi lượt) để 10% giá quân ra số nguyên (I-281). Để dành tới lúc cập nhật tỷ lệ | 1 |
+| Đã chốt | Quân đứng trên nhà mình: nhà nào cũng hồi, mỗi máu tốn 10% giá quân; luật và tỷ lệ sẽ cập nhật thêm khi làm (I-279, D-029) | 1 |
+| Đề xuất | Số hồi mẫu: nhà nào cũng 2 máu mỗi lượt, nhà cứu thương 4; không đủ tài nguyên thì không hồi (I-282) | 1, 5 |
+| Đề xuất | Nhân nền kinh tế lên 10 lần (kiến giá 10, nhà cho 10 đến 30 mỗi lượt) để 10% giá quân ra số nguyên (I-281). Để dành tới lúc cập nhật tỷ lệ | 1 |
 | Đã chốt | Nhà nào cũng mất ít nhất 2 lượt mới chiếm xong: nhà nhỏ 15 máu (I-275). Kháng chiếm mặc định 0, trừ nhà phòng thủ (I-276). D-030 | 1 |
 | Đã chốt | Số nhà mỗi màn ít, không nhiều như game gốc (I-280, D-031) | 1 |
-| Claude | Con số nháp: bản đồ 8 x 11 có 3 đến 5 nhà ở các màn đầu, về sau 7 đến 9 (I-277). Mỗi bên bắt đầu với 1 nhà lớn và 1 nhà nhỏ, giữa bản đồ 1 đến 3 nhà trung lập (I-278) | 1, 3 |
+| Đề xuất | Con số nháp: bản đồ 8 x 11 có 3 đến 5 nhà ở các màn đầu, về sau 7 đến 9 (I-277). Mỗi bên bắt đầu với 1 nhà lớn và 1 nhà nhỏ, giữa bản đồ 1 đến 3 nhà trung lập (I-278) | 1, 3 |
 | Gác lại | Bỏ hẳn thông số hồi máu (I-271); hồi máu không tốn tài nguyên (I-273); hồi máu tốn một giá cố định (I-274) | – |
 | Gác lại | Nhà bị chiếm dở ngừng cho tài nguyên (I-262), hoặc cho ít dần theo máu còn lại (I-263) | – |
 | Gác lại | Mọi quân mặt đất chiếm được nhà (I-251, D-022 đã bị thay); chỉ số "sức chiếm" theo loài (I-268) | – |
@@ -328,9 +328,9 @@ Ví dụ một lần chiếm theo số nháp: nhà thường to của bên A có
 
 ### So với game gốc (tra ngày 2026-11-13)
 
-Sau khi xem bảng này, chủ dự án chốt làm theo game gốc ở phần luật chiếm nhà (D-026, D-027). Bảng dưới đã cập nhật theo đó; các dòng còn "Khác" là ý riêng của chủ dự án và vẫn giữ.
+Sau khi xem bảng này, đã chốt làm theo game gốc ở phần luật chiếm nhà (D-026, D-027). Bảng dưới đã cập nhật theo đó; các dòng còn "Khác" là chỗ cố ý khác game gốc và vẫn giữ.
 
-Chỉ tham khảo cơ chế. Nguồn: [StrategyWiki](https://strategywiki.org/wiki/Advance_Wars%3A_Dual_Strike/Gameplay), [GameSpot](https://www.gamespot.com/articles/advance-wars-2-black-hole-rising-walkthrough/1100-6072205), [Advance Wars Wiki](https://advancewars.fandom.com/wiki/Base_Capture). Dòng 7 là theo trí nhớ của Claude về game, các nguồn tra được không nói thẳng.
+Chỉ tham khảo cơ chế. Nguồn: [StrategyWiki](https://strategywiki.org/wiki/Advance_Wars%3A_Dual_Strike/Gameplay), [GameSpot](https://www.gamespot.com/articles/advance-wars-2-black-hole-rising-walkthrough/1100-6072205), [Advance Wars Wiki](https://advancewars.fandom.com/wiki/Base_Capture). Dòng 7 là theo trí nhớ về game, các nguồn tra được không nói thẳng.
 
 | # | Điểm | Game gốc | Game mình | |
 |---|---|---|---|---|
@@ -348,13 +348,13 @@ Chỉ tham khảo cơ chế. Nguồn: [StrategyWiki](https://strategywiki.org/wi
 
 ### Bốn điểm còn bỏ ngỏ, tham khảo game gốc (tra ngày 2026-11-13)
 
-Chủ dự án bảo tham khảo game gốc cho bốn điểm này. Cột cuối là đề xuất ban đầu của Claude. Kết quả: điểm 1 và 3 chốt theo đề xuất (D-028, D-030); điểm 2 chủ dự án chọn theo game gốc, nhà nào cũng hồi và tốn 10% giá quân mỗi máu (D-029); điểm 4 chốt hướng ít nhà (D-031). Nguồn: [Giant Bomb](https://www.giantbomb.com/games/3030-12719/), [StrategyWiki](https://strategywiki.org/wiki/Advance_Wars%3A_Dual_Strike/Gameplay), [RPGHQ](https://rpghq.org/forums/viewtopic.php?p=49696), [Destructoid](https://www.destructoid.com/what-is-the-biggest-map-size-you-can-make-in-advance-wars-12-re-boot-camp/), [ludo.guide](https://www.ludo.guide/guide/advance-wars/design-map-restrictions). Chưa tìm được số nhà của từng màn trong chiến dịch của game gốc.
+Bốn điểm này tham khảo game gốc. Cột cuối là đề xuất ban đầu. Kết quả: điểm 1 và 3 chốt theo đề xuất (D-028, D-030); điểm 2 chọn theo game gốc, nhà nào cũng hồi và tốn 10% giá quân mỗi máu (D-029); điểm 4 chốt hướng ít nhà (D-031). Nguồn: [Giant Bomb](https://www.giantbomb.com/games/3030-12719/), [StrategyWiki](https://strategywiki.org/wiki/Advance_Wars%3A_Dual_Strike/Gameplay), [RPGHQ](https://rpghq.org/forums/viewtopic.php?p=49696), [Destructoid](https://www.destructoid.com/what-is-the-biggest-map-size-you-can-make-in-advance-wars-12-re-boot-camp/), [ludo.guide](https://www.ludo.guide/guide/advance-wars/design-map-restrictions). Chưa tìm được số nhà của từng màn trong chiến dịch của game gốc.
 
 | Điểm | Game gốc | Đề xuất cho game mình |
 |---|---|---|
 | Nhà tự hồi máu | Không có. Thanh chiếm chỉ có hai trạng thái: đang bị chiếm, hoặc đầy | Bỏ nghĩa cũ; giữ thông số nhưng đổi nghĩa thành hồi máu cho quân (I-272) |
 | Quân đứng trên nhà mình | Đầu lượt hồi 2 máu; mỗi máu tốn 10% giá quân; nhà nào cũng hồi (nhà thường cho quân mặt đất, sân bay cho quân bay, cảng cho tàu) | Mỗi nhà một số hồi riêng: nhà lớn 2, nhà to 1, nhà nhỏ 0, cứu thương 4. Không tốn tài nguyên (I-272, I-273) |
-| Số của các loại nhà | Nhà nào cũng như nhau: 20 điểm chiếm, cho 1000 tiền mỗi lượt (bằng giá quân rẻ nhất), che chắn 3 sao, nhà chính 4 sao. Khác nhau ở chức năng | Giữ máu và tài nguyên khác nhau theo ý chủ dự án; sửa hai chỗ theo game gốc: tối thiểu 2 lượt mới chiếm xong, kháng chiếm mặc định 0 (I-275, I-276) |
+| Số của các loại nhà | Nhà nào cũng như nhau: 20 điểm chiếm, cho 1000 tiền mỗi lượt (bằng giá quân rẻ nhất), che chắn 3 sao, nhà chính 4 sao. Khác nhau ở chức năng | Giữ máu và tài nguyên khác nhau; sửa hai chỗ theo game gốc: tối thiểu 2 lượt mới chiếm xong, kháng chiếm mặc định 0 (I-275, I-276) |
 | Số nhà mỗi màn | Trình dựng màn: bản đồ tối đa 30 x 20, tối đa 60 nhà, tức trần 10% số ô | 5% đến 10% số ô: 3 đến 5 nhà ở màn đầu, tới 7 đến 9 về sau (I-277, I-278) |
 
 Lưu ý sau D-033 (tách máu và số con): bảng dưới còn theo thang cũ, đội 10 máu. Theo thang mới thì lượng trừ mỗi lượt là số con; số nháp cho đội kiến 30 con là nhà thường nhỏ 45, nhà thường to 60, nhà lớn 90 (I-327).
@@ -391,8 +391,8 @@ Bảng thông số nhà, bản nháp 1 (I-182 và I-197), đã cũ sau D-027; gi
 
 | | Nội dung | Phase |
 |---|---|---|
-| CDA | Hai loại: lương thực và xăng (I-183) | 1, 5 |
-| Claude | Mỗi loại một việc: lương thực để gọi quân, xăng để chạy item và máy móc. Các phase đầu chỉ có lương thực (I-196) | 1, 5 |
+| Đề xuất | Hai loại: lương thực và xăng (I-183) | 1, 5 |
+| Đề xuất | Mỗi loại một việc: lương thực để gọi quân, xăng để chạy item và máy móc. Các phase đầu chỉ có lương thực (I-196) | 1, 5 |
 | Đã chốt | Xăng để gọi quân có máy móc: quân thường chỉ tốn lương thực, quân cưỡi máy tốn thêm xăng; item cũng tốn xăng (I-248, D-021) | 5 |
 
 ## 7. Màn chơi
@@ -400,15 +400,15 @@ Bảng thông số nhà, bản nháp 1 (I-182 và I-197), đã cũ sau D-027; gi
 | | Nội dung | Phase |
 |---|---|---|
 | Đã chốt | Thắng bằng cách chiếm hết cứ điểm trên map (I-174, D-017). Màn có thời gian thì tạm bỏ qua | 1 |
-| CDA | Đầu màn mỗi phe có gì? (I-175) | 2 |
-| CDA | Mở màn: mỗi phe bắt đầu với 1 nhà chính (nhà lớn); dựa vào tài nguyên tích luỹ để tạo thêm quân, rồi chiếm các nhà trống xung quanh (I-295) | 1 |
-| Claude | Để mở màn không chậm: có sẵn lương thực đủ gọi 1 đến 2 quân ngay lượt đầu; nhà trống gần nhất cách nhà lớn 2 đến 3 ô (I-296) | 1 |
-| Claude | Nhà trống xếp thành ba vòng: sát nhà mình, giữa bản đồ, sát nhà địch; ván đi qua ba nhịp mở rộng, đụng độ, công nhà (I-297) | 1, 3 |
-| CDA | Mang toàn bộ quân hay một số cố định chọn trước? (I-176) | 2 |
-| Loại | Thắng khi chiếm nhà chính của địch (I-199): chủ dự án không chọn | – |
-| Loại | Kết thúc sớm khi một bên hết quân và hết nhà gọi quân (I-207): chủ dự án không chọn, phải chiếm cho hết (D-018) | – |
-| Claude | Đầu màn: nhà chính và vài quân xếp sẵn theo màn. Người chơi chọn trước một số loài cố định, ví dụ 4, được gọi trong màn đó (I-200) | 2 |
-| ? | Mục 5 trong ghi chú của chủ dự án còn một gạch đầu dòng viết dở ("có") | – |
+| ? | Đầu màn mỗi phe có gì? (I-175) | 2 |
+| Đề xuất | Mở màn: mỗi phe bắt đầu với 1 nhà chính (nhà lớn); dựa vào tài nguyên tích luỹ để tạo thêm quân, rồi chiếm các nhà trống xung quanh (I-295) | 1 |
+| Đề xuất | Để mở màn không chậm: có sẵn lương thực đủ gọi 1 đến 2 quân ngay lượt đầu; nhà trống gần nhất cách nhà lớn 2 đến 3 ô (I-296) | 1 |
+| Đề xuất | Nhà trống xếp thành ba vòng: sát nhà mình, giữa bản đồ, sát nhà địch; ván đi qua ba nhịp mở rộng, đụng độ, công nhà (I-297) | 1, 3 |
+| ? | Mang toàn bộ quân hay một số cố định chọn trước? (I-176) | 2 |
+| Loại | Thắng khi chiếm nhà chính của địch (I-199): không chọn | – |
+| Loại | Kết thúc sớm khi một bên hết quân và hết nhà gọi quân (I-207): không chọn, phải chiếm cho hết (D-018) | – |
+| Đề xuất | Đầu màn: nhà chính và vài quân xếp sẵn theo màn. Người chơi chọn trước một số loài cố định, ví dụ 4, được gọi trong màn đó (I-200) | 2 |
+| ? | Mục 5 trong ghi chú gốc còn một gạch đầu dòng viết dở ("có") | – |
 
 Vòng lặp một lượt và cách điều khiển trên điện thoại: xem [gameplay.md](gameplay.md).
 
@@ -416,18 +416,18 @@ Vòng lặp một lượt và cách điều khiển trên điện thoại: xem [
 
 | | Nội dung | Phase |
 |---|---|---|
-| CDA | Bắt đầu game có gì, qua mỗi màn nhận được gì? (I-184) | 6 |
-| CDA | Cường hoá từng binh chủng hoặc cường hoá chung (I-185) | 6 |
-| CDA | Mua thêm binh chủng trong shop bằng tiền thắng trận (I-188) | 6 |
-| CDA | Nhiệm vụ (I-189) | 6 |
-| CDA | Chơi lại màn đã qua để nhận tài nguyên; màn đã thắng cho skip (I-190) | 6 |
-| CDA | Quà hằng ngày (I-186) | 8 |
-| CDA | Xem quảng cáo nhận thêm thưởng (I-187) | 8 |
-| CDA | Thể lực: mỗi màn tốn bao nhiêu, hồi nhanh chậm thế nào (I-191) | 8 |
-| Claude | Cường hoá theo chiều ngang (mở kỹ năng, biến thể), hoặc cộng chỉ số có trần theo vùng (I-201) | 6 |
-| Claude | Loài mới mở qua cốt truyện; shop bán item và trang bị (I-202) | 6 |
-| Claude | Bản đầu không có thể lực hoặc rất rộng rãi; quảng cáo chỉ là loại tự nguyện (I-203) | 8 |
-| Claude | Một đến ba sao mỗi màn (I-126), bản đồ thế giới (I-125) | 3, 6 |
+| ? | Bắt đầu game có gì, qua mỗi màn nhận được gì? (I-184) | 6 |
+| Đề xuất | Cường hoá từng binh chủng hoặc cường hoá chung (I-185) | 6 |
+| Đề xuất | Mua thêm binh chủng trong shop bằng tiền thắng trận (I-188) | 6 |
+| Đề xuất | Nhiệm vụ (I-189) | 6 |
+| Đề xuất | Chơi lại màn đã qua để nhận tài nguyên; màn đã thắng cho skip (I-190) | 6 |
+| Đề xuất | Quà hằng ngày (I-186) | 8 |
+| Đề xuất | Xem quảng cáo nhận thêm thưởng (I-187) | 8 |
+| Đề xuất | Thể lực: mỗi màn tốn bao nhiêu, hồi nhanh chậm thế nào (I-191) | 8 |
+| Đề xuất | Cường hoá theo chiều ngang (mở kỹ năng, biến thể), hoặc cộng chỉ số có trần theo vùng (I-201) | 6 |
+| Đề xuất | Loài mới mở qua cốt truyện; shop bán item và trang bị (I-202) | 6 |
+| Đề xuất | Bản đầu không có thể lực hoặc rất rộng rãi; quảng cáo chỉ là loại tự nguyện (I-203) | 8 |
+| Đề xuất | Một đến ba sao mỗi màn (I-126), bản đồ thế giới (I-125) | 3, 6 |
 
 Hai điểm cần cẩn thận ở phần này:
 
@@ -438,8 +438,8 @@ Hai điểm cần cẩn thận ở phần này:
 
 | Bản nháp trước | Ghi chú ngày 2026-11-13 | Xử lý |
 |---|---|---|
-| Một tài nguyên (I-155) | Lương thực và xăng (I-183) | Theo chủ dự án; xăng vào từ phase 5 (I-196) |
-| Chỉ kiến chiếm được, mất 2 lượt (I-156) | Nhà có thanh máu (I-182) | Theo chủ dự án (I-198); I-156 gác lại |
-| Thắng khi chiếm ổ chính hoặc diệt hết ([gameplay.md](gameplay.md)) | Chủ yếu là chiếm hết cứ điểm (I-174) | Theo chủ dự án: phải chiếm hết (D-017); I-199 loại |
-| Huy hiệu hình bóng con vật (I-100) | Nhân hoá, hơi bựa (I-165) | Theo chủ dự án; I-100 gác lại |
-| Không may rủi (I-040) | Có chỉ số né tránh (I-172) | Chủ dự án chọn né cộng dồn có xác suất (D-019, thay D-016). Bạo kích vẫn không có |
+| Một tài nguyên (I-155) | Lương thực và xăng (I-183) | Đã đổi; xăng vào từ phase 5 (I-196) |
+| Chỉ kiến chiếm được, mất 2 lượt (I-156) | Nhà có thanh máu (I-182) | Đã đổi (I-198); I-156 gác lại |
+| Thắng khi chiếm ổ chính hoặc diệt hết ([gameplay.md](gameplay.md)) | Chủ yếu là chiếm hết cứ điểm (I-174) | Phải chiếm hết (D-017); I-199 loại |
+| Huy hiệu hình bóng con vật (I-100) | Nhân hoá, hơi bựa (I-165) | Đã đổi; I-100 gác lại |
+| Không may rủi (I-040) | Có chỉ số né tránh (I-172) | Đã chọn né cộng dồn có xác suất (D-019, thay D-016). Bạo kích vẫn không có |

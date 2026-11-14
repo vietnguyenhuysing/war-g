@@ -101,6 +101,6 @@ Bỏ file vào `media/rua/` rồi thêm một dòng vào bảng; cách đặt t�
 
 - I-370: danh sách con vật theo vùng
 - I-371: cách xếp binh chủng theo dáng và tính con vật
-- I-361: ví dụ rùa làm bộ binh của chủ dự án
+- I-361: ví dụ rùa làm bộ binh
 - I-367: đặc tính di chuyển
 - I-384: đổi rùa sang bộ binh chống giáp và xe tăng

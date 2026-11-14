@@ -1,6 +1,6 @@
 # Lịch trình làm game
 
-**Trạng thái: bản nháp 3, chia theo phase, chưa chốt.** Đề xuất ngày 2026-11-13 (ý tưởng I-204 trong [ideas.md](ideas.md)), theo yêu cầu của chủ dự án: làm theo phase, không làm hết một lần (D-015).
+**Trạng thái: bản nháp 3, chia theo phase, chưa chốt.** Đề xuất ngày 2026-11-13 (ý tưởng I-204 trong [ideas.md](ideas.md)), theo yêu cầu: làm theo phase, không làm hết một lần (D-015).
 
 Nội dung của từng phần thiết kế: [game-design.md](game-design.md).
 
@@ -27,7 +27,7 @@ Nội dung của từng phần thiết kế: [game-design.md](game-design.md).
 
 ## Ý tưởng nào vào phase nào
 
-| Nhóm ý tưởng của chủ dự án | Phase |
+| Nhóm ý tưởng | Phase |
 |---|---|
 | Ba mức khả năng của binh chủng (I-170); công, thủ, máu (I-172); nhà chính, nhà thường, thông số nhà (I-178, I-179, I-182); lương thực (I-183); thắng bằng chiếm cứ điểm (I-174) | 1 |
 | Bố trí đầu màn, chọn quân mang vào (I-175, I-176) | 2 |
@@ -37,7 +37,7 @@ Nội dung của từng phần thiết kế: [game-design.md](game-design.md).
 | Bắt đầu có gì, qua màn được gì (I-184); cường hoá (I-185); shop (I-188); nhiệm vụ (I-189); chơi lại và skip (I-190) | 6 |
 | Quà hằng ngày (I-186), quảng cáo (I-187), thể lực (I-191) | 8 |
 | Thuỷ binh và các binh chủng khác (I-169), các vùng sau | 9 trở đi |
-| Màn có giới hạn thời gian (I-174) | Chưa xếp; chủ dự án nói tạm bỏ qua |
+| Màn có giới hạn thời gian (I-174) | Chưa xếp; tạm bỏ qua |
 
 ## Lưu ý
 
@@ -49,7 +49,7 @@ Nội dung của từng phần thiết kế: [game-design.md](game-design.md).
 
 ## Bản nháp 2 (gác lại)
 
-Lịch 9 tuần (I-022). Gác lại ngày 2026-11-13 vì chủ dự án muốn chia theo phase và phạm vi game đã lớn hơn nhiều.
+Lịch 9 tuần (I-022). Gác lại ngày 2026-11-13 vì đổi sang chia theo phase và phạm vi game đã lớn hơn nhiều.
 
 Mục tiêu: một game chiến thuật theo lượt trên bản đồ ô vuông (D-008), bản MVP phát hành được trên Android trong khoảng 9 tuần.
 
