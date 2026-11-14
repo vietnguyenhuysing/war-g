@@ -70,7 +70,7 @@ Mười binh chủng nháp, chia theo nhóm. Con vật chỉ là gợi ý hình 
 | 7 | Pháo binh | Pháo binh | Sóc ngồi máy bắn đá bắn hạt dẻ (I-341) | Bắn xa 2 đến 3 ô, giáp mỏng | Sau prototype |
 | 8 | Bộ binh súng máy | Bộ binh | Bọ hung ôm súng máy (I-359) | Ít con hơn, đánh bộ binh mạnh hơn, chậm | Các vùng sau |
 | 9 | Bộ binh phòng không | Bộ binh | Ếch vác pháo hoa cầm tay (I-348, I-359) | Chỉ bắn được quân bay, ở mức yếu | Các vùng sau |
-| 10 | Bộ binh súng cối | Bộ binh (bắn xa) | Chuột hamster với ống nhựa bắn hạt đậu (I-348, I-359) | Bắn vòng cầu tầm 2 vào bộ binh | Các vùng sau |
+| 10 | Bộ binh súng cối | Bộ binh (bắn xa) | Hamster với ống nhựa bắn hạt đậu (I-348, I-359) | Bắn vòng cầu tầm 2 vào bộ binh | Các vùng sau |
 
 Để dành, chưa có số:
 
@@ -383,3 +383,269 @@ Bộ binh chống giáp và bộ binh súng máy có 2 bước thay vì 3 (phầ
 - **Hiện đặc tính rõ:** một biểu tượng nhỏ trên quân (sóng nước cho rùa) và một dòng "Giỏi / Đánh đổi" ở trang chi tiết.
 - **Để dành (I-368):** đặc tính chiến đấu gắn với địa hình, ví dụ rùa đứng trong nước được thêm 2 điểm che chắn. Chỉ xét sau khi thử đặc tính di chuyển.
 - **Chạm tới D-035:** D-035 nói con vật chỉ là hình ảnh. Nếu chốt ý này thì cần một quyết định mới: với bộ binh, con vật có thêm đặc tính di chuyển, khắc chế vẫn giữa các binh chủng.
+
+## 13. Con vật theo vùng
+
+Yêu cầu của chủ dự án (I-370): mỗi vùng 5 đến 8 loài, các loài của một vùng phủ được tất cả binh chủng. Danh sách dưới đây là đề xuất của Claude, chưa chốt.
+
+Cách đọc:
+
+- Ở mỗi vùng, quân của vùng đó khoác hình các loài này. Loài in đậm là loài gia nhập bầy sau khi thắng vùng, lấy theo [regions.md](regions.md); ở vùng 1 là bầy khởi đầu.
+- Vùng 1 là bầy nhà (phe mình); đối thủ ở vùng 1 là Bầy Cống. Vùng 19 là sào huyệt của Bầy Cống, vùng 20 là Bầy Cống bản tinh nhuệ.
+- Đây là kế hoạch hình ảnh. Binh chủng vẫn mở dần theo vùng (I-339): vùng 1 chỉ có bốn binh chủng của prototype, nên vẹt và hamster chưa cần xuất hiện ngay.
+
+### Cách xếp (I-371 đến I-373)
+
+1. **Mỗi loài đảm nhận 1 đến 2 binh chủng.** 5 loài x 2 = 10, nên 5 đến 8 loài là vừa đủ phủ mười binh chủng.
+2. **Xếp theo dáng và tính của con vật**, để nhìn con vật là đoán được việc của nó:
+
+| Dáng, tính | Binh chủng | Ví dụ |
+|---|---|---|
+| Nhỏ, đông | Bộ binh súng, bộ binh súng máy | Kiến, cào cào, đỉa, gián |
+| Có càng, sừng, mỏ to, hay húc | Bộ binh chống giáp | Chó, ngỗng, tê giác, mỏ sừng |
+| Có gai, cổ cao, tai to, lưỡi bắn lên | Bộ binh phòng không, xe phòng không | Nhím, hươu cao cổ, thỏ, ếch |
+| Biết ném, phun, lao từ trên xuống | Bộ binh súng cối, pháo binh | Sóc, khỉ, bọ xít, bói cá |
+| Nhanh | Xe trinh sát | Mèo, thỏ, còng, cáo |
+| To, có giáp, có mai | Xe tăng | Trâu, tê tê, rùa, voi |
+| Biết bay | Máy bay | Vùng nào cũng có ít nhất một loài bay |
+
+3. **Một loài giữ nguyên binh chủng ở mọi vùng nó xuất hiện:** bói cá ở vùng 6 và 12, còng ở vùng 12 và 13, bọ cạp ở vùng 11 và 16. Loài cùng họ cũng nên giống nhau: nhím, nhím biển, kỳ nhông gai đều là phòng không; cáo sa mạc và cáo tuyết đều là trinh sát và xe phòng không.
+4. **Loài đã gia nhập bầy thì không xuất hiện làm quân bản địa ở vùng sau,** để người chơi không nhầm quân mình với quân địch.
+
+### Bảng phủ binh chủng
+
+Mỗi ô là loài đảm nhận binh chủng đó ở vùng đó. In đậm là loài gia nhập bầy (ở vùng 1 là bầy khởi đầu).
+
+| Vùng | BB súng | BB súng máy | Chống giáp | BB phòng không | Súng cối | Trinh sát | Xe tăng | Xe phòng không | Pháo binh | Máy bay |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 · Bí ẩn trong khu phố | **Kiến** | Vẹt | **Chó** | **Kiến** | Hamster | **Mèo** | **Mèo** | **Chó** | Hamster | **Bồ câu** |
+| 2 · Công viên và hồ | Cào cào | Cào cào | Ngỗng | Bọ ngựa | **Sóc** | Thỏ | Ngỗng | Thỏ | **Sóc** | **Vịt** |
+| 3 · Chợ và bến xe | **Chim sẻ** | Chim sáo | Ngan | Chim sáo | **Gà** | Dê | Lợn | Lợn | **Gà** | **Chim sẻ** |
+| 4 · Vườn nhà ngoại ô | Sâu | **Ong mật** | Cóc | **Thạch sùng** | Bọ xít | **Thạch sùng** | Ốc sên | Cóc | Bọ xít | **Ong mật** |
+| 5 · Đồng lúa | Đỉa | Đỉa | **Trâu** | **Ếch** | Ốc bươu | Lươn | **Trâu** | **Ếch** | Ốc bươu | Chuồn chuồn |
+| 6 · Bờ sông | Hến | Tôm càng | Tôm càng | Hến | Bói cá | **Rái cá** | Hải ly | **Cò** | Hải ly | **Cò** |
+| 7 · Miệt vườn cây trái | Ve sầu | **Nhện** | Kỳ đà | **Nhện** | Chào mào | Cầy hương | Kỳ đà | **Dơi** | Chào mào | **Dơi** |
+| 8 · Đồi chè | Rầy | Rầy | Lợn rừng | **Nhím** | **Chồn hôi** | Mèo rừng | Lợn rừng | **Nhím** | **Chồn hôi** | Họa mi |
+| 9 · Rừng tre | Mối | Mối | Dúi | **Tắc kè hoa** | **Tắc kè hoa** | Cheo cheo | **Tê tê** | Gõ kiến | Dúi | Gõ kiến |
+| 10 · Rừng già | Bọ que | Vượn | Mỏ sừng | Bọ que | **Khỉ** | Mang | Gấu | **Cú** | **Khỉ** | **Cú** |
+| 11 · Hang đá | Dế | Dế | Bọ cạp | Kỳ nhông | Bọ cạp | Rết | **Chuột chũi** | **Đom đóm** | **Chuột chũi** | **Đom đóm** |
+| 12 · Rừng ngập mặn | Ba khía | **Cua** | **Cua** | Ba khía | Bói cá | Còng | **Cá sấu** | Diệc | Tôm tít | Diệc |
+| 13 · Bờ biển | Ốc mượn hồn | Bạch tuộc | Ốc mượn hồn | Nhím biển | Bạch tuộc | Còng | **Rùa** | Nhím biển | **Rùa** | **Hải âu** |
+| 14 · Quần đảo | Chim yến | Chim yến | Cua dừa | Chim điên | Chim điên | Thằn lằn | Tôm hùm | **Cá heo** | Tôm hùm | **Bồ nông** |
+| 15 · Thảo nguyên | Chó đồng cỏ | Chó đồng cỏ | Tê giác | Hươu cao cổ | Đà điểu | **Ngựa** | **Voi** | Hươu cao cổ | **Voi** | Sếu |
+| 16 · Đồi cát | Châu chấu sa mạc | **Bọ hung** | Bọ cạp | Kỳ nhông gai | Bọ cạp | Cáo sa mạc | **Lạc đà** | Cáo sa mạc | **Bọ hung** | Kền kền |
+| 17 · Đèo núi | Nhạn | Ong đá | **Dê núi** | Nhạn | Voọc | **Dê núi** | Lửng | **Diều hâu** | Voọc | **Diều hâu** |
+| 18 · Núi tuyết | Chim cánh cụt | **Sói** | **Sói** | Ngỗng trời | Chim cánh cụt | Cáo tuyết | Bò Tây Tạng | Cáo tuyết | Bò Tây Tạng | Ngỗng trời |
+| 19 · Bãi rác lớn | Gián | Gián | Rắn | Ruồi | Chuột cống | Chuột cống | Gấu mèo | Muỗi | Gấu mèo | Muỗi, **Quạ** |
+| 20 · Trung tâm thành phố | Gián | Gián | Rắn | Ruồi | Chuột cống | Chuột cống | Gấu mèo | Muỗi | Gấu mèo | Muỗi |
+
+Tổng cộng 116 loài, 187 cặp loài và binh chủng.
+
+### Từng vùng
+
+**Vùng 1 · Bí ẩn trong khu phố** (6 loài). Trong nhà, mái nhà, sân sau, miệng cống. Bầy nhà (phe mình). Đối thủ ở vùng này là Bầy Cống.
+
+- **Kiến** (bầy khởi đầu): bộ binh súng, bộ binh phòng không. Đàn kiến cầm súng; kiến vác pháo hoa to gấp mấy lần mình. Để dành: bộ binh cơ giới (kiến ngồi xe đồ chơi).
+- Vẹt: bộ binh súng máy. Nói liên thanh, bắn cũng liên thanh.
+- **Chó** (bầy khởi đầu): bộ binh chống giáp, xe phòng không. Chó vác bazooka; chó ngồi xe phòng không sủa lên trời.
+- Hamster: bộ binh súng cối, pháo binh. Nhét đầy hạt trong má làm đạn. Gọi là hamster, tránh chữ "chuột" vì chuột thuộc Bầy Cống.
+- **Mèo** (bầy khởi đầu): xe trinh sát, xe tăng. Mèo lái moto; mèo ngồi robot hút bụi.
+- **Bồ câu** (bầy khởi đầu): máy bay. Bồ câu lái máy bay.
+
+**Vùng 2 · Công viên và hồ** (6 loài). Bãi cỏ, cây to, hồ nước.
+
+- Cào cào: bộ binh súng, bộ binh súng máy. Nhảy tanh tách khắp bãi cỏ.
+- Bọ ngựa: bộ binh phòng không. Giơ hai càng chộp quân bay.
+- Ngỗng: bộ binh chống giáp, xe tăng. Con vật hung dữ nhất công viên.
+- **Sóc** (gia nhập): bộ binh súng cối, pháo binh. Ném hạt dẻ từ trên cây; máy bắn đá bắn hạt dẻ.
+- Thỏ: xe trinh sát, xe phòng không. Chạy nhanh; đôi tai dài làm ra-đa.
+- **Vịt** (gia nhập): máy bay. Bay theo đàn. Để dành: thuỷ binh (vịt lái xuồng).
+
+**Vùng 3 · Chợ và bến xe** (6 loài). Sạp hàng, đường lớn.
+
+- **Chim sẻ** (gia nhập): bộ binh súng, máy bay. Đông như chợ; lái máy bay giấy.
+- Chim sáo: bộ binh súng máy, bộ binh phòng không. Nói liên thanh; bắn pháo hoa lên trời.
+- Ngan: bộ binh chống giáp. Ngan hung dữ vác bazooka.
+- **Gà** (gia nhập): bộ binh súng cối, pháo binh. Gà mái bắn trứng: súng cối và máy bắn trứng.
+- Dê: xe trinh sát. Dê buộc ở chợ, nhảy phốc lên xe máy.
+- Lợn: xe tăng, xe phòng không. To như xe tăng; mũi hếch lên trời.
+
+**Vùng 4 · Vườn nhà ngoại ô** (6 loài). Hàng rào, luống rau, chuồng trại.
+
+- Sâu: bộ binh súng. Sâu xanh đông nghịt luống rau.
+- **Ong mật** (gia nhập): bộ binh súng máy, máy bay. Chích liên thanh; bay theo đàn.
+- Cóc: bộ binh chống giáp, xe phòng không. Cóc tía vác bazooka; lưỡi bắn lên trời.
+- **Thạch sùng** (gia nhập): bộ binh phòng không, xe trinh sát. Bắt côn trùng bay; chạy nhanh trên tường.
+- Ốc sên: xe tăng. Chậm mà chắc, vỏ là giáp.
+- Bọ xít: bộ binh súng cối, pháo binh. Bắn mùi hôi vòng cầu.
+
+**Vùng 5 · Đồng lúa** (6 loài). Ruộng nước, bờ ruộng, đống rơm.
+
+- Đỉa: bộ binh súng, bộ binh súng máy. Đông nghịt dưới ruộng, bám dai.
+- **Ếch** (gia nhập): bộ binh phòng không, xe phòng không. Vác pháo hoa; lưỡi bắn lên trời.
+- **Trâu** (gia nhập): bộ binh chống giáp, xe tăng. Húc như bazooka; to như xe tăng.
+- Ốc bươu: bộ binh súng cối, pháo binh. Bắn trứng hồng vòng cầu.
+- Lươn: xe trinh sát. Trơn, luồn nhanh.
+- Chuồn chuồn: máy bay. Bay thấp báo mưa. Để dành: trực thăng.
+
+**Vùng 6 · Bờ sông** (6 loài). Sông lớn chia đôi bản đồ, cầu, bến đò.
+
+- Hến: bộ binh súng, bộ binh phòng không. Đông; há vỏ bắn pháo hoa.
+- Tôm càng: bộ binh chống giáp, bộ binh súng máy. Càng to như bazooka; kẹp liên thanh.
+- Bói cá: bộ binh súng cối. Lao từ trên xuống như đạn cối.
+- **Rái cá** (gia nhập): xe trinh sát. Bơi nhanh, chạy nhanh. Để dành: thuỷ binh.
+- Hải ly: xe tăng, pháo binh. Xe tăng bằng khúc gỗ; máy bắn đá bằng cành cây. Để dành: công binh.
+- **Cò** (gia nhập): máy bay, xe phòng không. Bay lả bay la; cổ dài ngóng trời làm ra-đa.
+
+**Vùng 7 · Miệt vườn cây trái** (6 loài). Kênh rạch, cầu khỉ, vườn cây.
+
+- Ve sầu: bộ binh súng. Kêu inh ỏi, đông như mùa hè.
+- **Nhện** (gia nhập): bộ binh súng máy, bộ binh phòng không. Tám chân tám súng; giăng lưới bắt quân bay.
+- Kỳ đà: bộ binh chống giáp, xe tăng. To, da dày.
+- Chào mào: bộ binh súng cối, pháo binh. Nhả hạt trái cây vòng cầu.
+- Cầy hương: xe trinh sát. Chạy đêm, nhanh nhẹn.
+- **Dơi** (gia nhập): máy bay, xe phòng không. Bay đêm; ra-đa siêu âm.
+
+**Vùng 8 · Đồi chè** (6 loài). Đồi bậc thang, cao thấp rõ.
+
+- Rầy: bộ binh súng, bộ binh súng máy. Rầy xanh hại chè, đông vô số.
+- **Nhím** (gia nhập): bộ binh phòng không, xe phòng không. Bắn gai lên trời.
+- Lợn rừng: bộ binh chống giáp, xe tăng. Lao húc.
+- **Chồn hôi** (gia nhập): bộ binh súng cối, pháo binh. Bom mùi hôi bắn vòng cầu.
+- Mèo rừng: xe trinh sát. Như mèo nhà: nhanh, lái xe trinh sát.
+- Họa mi: máy bay. Hót vang trên đồi.
+
+**Vùng 9 · Rừng tre** (6 loài). Tre dày, lối mòn hẹp.
+
+- Mối: bộ binh súng, bộ binh súng máy. Đông, gặm tre. Để dành: công binh.
+- **Tắc kè hoa** (gia nhập): bộ binh phòng không, bộ binh súng cối. Đổi màu tàng hình; lưỡi bắn xa.
+- Dúi: bộ binh chống giáp, pháo binh. Răng gặm tre gặm luôn thép; bắn đốt tre.
+- Cheo cheo: xe trinh sát. Con hươu nhỏ nhất, chạy lẹ.
+- **Tê tê** (gia nhập): xe tăng. Cuộn tròn trong lớp vảy giáp.
+- Gõ kiến: máy bay, xe phòng không. Gõ cộc cộc; mổ máy bay.
+
+**Vùng 10 · Rừng già** (7 loài). Cây cổ thụ, tán lá nhiều tầng.
+
+- Bọ que: bộ binh súng, bộ binh phòng không. Giả làm cành cây.
+- Vượn: bộ binh súng máy. Hú vang, đu cành bắn liên thanh.
+- Mỏ sừng: bộ binh chống giáp. Cái mỏ to như nòng bazooka.
+- **Khỉ** (gia nhập): bộ binh súng cối, pháo binh. Ném trái cây, ném đá.
+- Mang: xe trinh sát. Chạy nhanh trong rừng.
+- Gấu: xe tăng. To khoẻ.
+- **Cú** (gia nhập): máy bay, xe phòng không. Bay đêm; mắt to như ra-đa.
+
+**Vùng 11 · Hang đá** (6 loài). Hang tối, ngách hẹp, thạch nhũ.
+
+- Dế: bộ binh súng, bộ binh súng máy. Gáy rền trong hang.
+- Bọ cạp: bộ binh chống giáp, bộ binh súng cối. Đuôi chích như bazooka, cong như nòng cối.
+- Kỳ nhông: bộ binh phòng không. Bò trên trần hang, bắn lên.
+- Rết: xe trinh sát. Trăm chân chạy nhanh.
+- **Chuột chũi** (gia nhập): xe tăng, pháo binh. Lái máy khoan đất; hất đá vòng cầu. Để dành: công binh.
+- **Đom đóm** (gia nhập): máy bay, xe phòng không. Bay soi sáng; làm đèn pha phòng không.
+
+**Vùng 12 · Rừng ngập mặn** (7 loài). Bùn, rễ cây, lạch nước.
+
+- Ba khía: bộ binh súng, bộ binh phòng không. Đông nghịt trên bùn; giơ càng lên trời.
+- **Cua** (gia nhập): bộ binh chống giáp, bộ binh súng máy. Càng kẹp như bazooka; kẹp liên thanh.
+- Bói cá: bộ binh súng cối. Như ở vùng 6: lao xuống như đạn cối.
+- Còng: xe trinh sát. Chạy ngang thoăn thoắt.
+- **Cá sấu** (gia nhập): xe tăng. Da như giáp. Để dành: thuỷ binh.
+- Tôm tít: pháo binh. Cú đấm mạnh như đạn pháo.
+- Diệc: máy bay, xe phòng không. Như cò: cổ dài ngóng trời.
+
+**Vùng 13 · Bờ biển** (6 loài). Bãi cát, ghềnh đá, làng chài.
+
+- Ốc mượn hồn: bộ binh súng, bộ binh chống giáp. Đông trên bãi cát; mượn vỏ ốc làm ống bazooka.
+- Bạch tuộc: bộ binh súng máy, bộ binh súng cối. Tám tay bắn liên thanh; phun mực vòng cầu.
+- Nhím biển: bộ binh phòng không, xe phòng không. Như nhím: gai bắn lên trời.
+- Còng: xe trinh sát. Như ở vùng 12: chạy ngang thoăn thoắt.
+- **Rùa** (gia nhập): xe tăng, pháo binh. Mai rùa là giáp, cũng là bệ pháo. Để dành: thuỷ binh.
+- **Hải âu** (gia nhập): máy bay. Lượn trên sóng.
+
+**Vùng 14 · Quần đảo** (7 loài). Nhiều đảo nhỏ cách nhau bởi biển.
+
+- Chim yến: bộ binh súng, bộ binh súng máy. Đông như tổ yến; ríu rít liên thanh.
+- Cua dừa: bộ binh chống giáp. Cái càng to nhất.
+- Chim điên: bộ binh phòng không, bộ binh súng cối. Lao xuống biển như đạn cối.
+- Thằn lằn: xe trinh sát. Chạy nhanh trên đá.
+- Tôm hùm: xe tăng, pháo binh. Giáp dày; càng như nòng pháo.
+- **Cá heo** (gia nhập): xe phòng không. Sóng âm làm ra-đa. Để dành: thuỷ binh.
+- **Bồ nông** (gia nhập): máy bay. Túi mỏ chở quân qua biển. Để dành: vận tải (luật mới của vùng).
+
+**Vùng 15 · Thảo nguyên** (7 loài). Đồng cỏ trống trải, không chỗ nấp.
+
+- Chó đồng cỏ: bộ binh súng, bộ binh súng máy. Ló lên từ hang, đông nghịt.
+- Tê giác: bộ binh chống giáp. Sừng như bazooka.
+- Hươu cao cổ: bộ binh phòng không, xe phòng không. Cổ cao như tháp ra-đa.
+- Đà điểu: bộ binh súng cối. Trứng to làm đạn cối.
+- **Ngựa** (gia nhập): xe trinh sát. Phi nước đại. Để dành: bộ binh cơ giới (lính cưỡi ngựa).
+- **Voi** (gia nhập): xe tăng, pháo binh. To nhất; vòi phun như pháo.
+- Sếu: máy bay. Bay thành hàng.
+
+**Vùng 16 · Đồi cát** (7 loài). Cát nóng, ốc đảo hiếm.
+
+- Châu chấu sa mạc: bộ binh súng. Kéo đến thành mây.
+- **Bọ hung** (gia nhập): bộ binh súng máy, pháo binh. Ôm súng máy; lăn viên phân làm đạn pháo.
+- Bọ cạp: bộ binh chống giáp, bộ binh súng cối. Như ở vùng 11: đuôi chích, cong như nòng cối.
+- Kỳ nhông gai: bộ binh phòng không. Như nhím: gai khắp mình bắn lên trời.
+- Cáo sa mạc: xe trinh sát, xe phòng không. Chạy nhanh; tai to làm ra-đa.
+- **Lạc đà** (gia nhập): xe tăng. Bền, chở được nhiều. Để dành: vận tải, tiếp tế (luật mới của vùng).
+- Kền kền: máy bay. Lượn vòng chờ thời.
+
+**Vùng 17 · Đèo núi** (6 loài). Lối hẹp, vực sâu.
+
+- Nhạn: bộ binh súng, bộ binh phòng không. Làm tổ trên vách đá, đông; bắn lên trời.
+- Ong đá: bộ binh súng máy. Như ong mật: chích liên thanh.
+- **Dê núi** (gia nhập): bộ binh chống giáp, xe trinh sát. Húc như bazooka; nhảy vách nhanh như xe địa hình.
+- Voọc: bộ binh súng cối, pháo binh. Như khỉ: ném đá từ vách, gây đá lở.
+- Lửng: xe tăng. Cứng đầu, không sợ gì.
+- **Diều hâu** (gia nhập): máy bay, xe phòng không. Mắt tinh như ra-đa.
+
+**Vùng 18 · Núi tuyết** (5 loài). Tuyết dày, mặt băng.
+
+- Chim cánh cụt: bộ binh súng, bộ binh súng cối. Trượt bụng trên băng; ném cầu tuyết vòng cầu.
+- **Sói** (gia nhập): bộ binh chống giáp, bộ binh súng máy. Săn theo bầy.
+- Cáo tuyết: xe trinh sát, xe phòng không. Như cáo sa mạc: nhanh, tai thính.
+- Bò Tây Tạng: xe tăng, pháo binh. Lông dày như giáp; kéo máy bắn cầu tuyết.
+- Ngỗng trời: máy bay, bộ binh phòng không. Bay cao nhất; vác pháo hoa.
+
+**Vùng 19 · Bãi rác lớn** (7 loài). Núi rác, ống cống, băng chuyền. Sào huyệt của Bầy Cống.
+
+- Gián: bộ binh súng, bộ binh súng máy. Rất đông, mạnh lên khi mất điện (I-143).
+- Rắn: bộ binh chống giáp. Ít, mạnh, nấp chờ phục kích (I-142).
+- Ruồi: bộ binh phòng không. Bu quanh quân bay.
+- Chuột cống: bộ binh súng cối, xe trinh sát. Ném rác vòng cầu; chạy nhanh trong cống.
+- Gấu mèo: xe tăng, pháo binh. Xe tăng chắp vá từ rác; máy bắn đá bắn rác.
+- Muỗi: máy bay, xe phòng không. Vo ve; vòi chích như nòng pháo phòng không.
+- **Quạ** (gia nhập): máy bay. Không quân tinh nhuệ của Bầy Cống, đổi phe ở vùng này (I-124).
+
+**Vùng 20 · Trung tâm thành phố** (6 loài). Nhà cao tầng, quảng trường. Bầy Cống bản tinh nhuệ, không có loài mới; thêm trùm cuối.
+
+- Gián: bộ binh súng, bộ binh súng máy. Bản tinh nhuệ.
+- Rắn: bộ binh chống giáp. Bản tinh nhuệ.
+- Ruồi: bộ binh phòng không. Bản tinh nhuệ.
+- Chuột cống: bộ binh súng cối, xe trinh sát. Bản tinh nhuệ.
+- Gấu mèo: xe tăng, pháo binh. Bản tinh nhuệ.
+- Muỗi: máy bay, xe phòng không. Bản tinh nhuệ; quạ đã đổi phe nên muỗi gánh phần máy bay.
+
+### Bầy Cống (I-374)
+
+Phe địch xuyên suốt (I-105): gián, rắn, ruồi, chuột cống, gấu mèo, muỗi, quạ. Xuất hiện từ vùng 1 (gián, rắn), làm chủ vùng 19 và 20. Quạ là không quân tinh nhuệ và đổi phe ở vùng 19 (I-124); sau đó muỗi gánh phần máy bay. Đây là câu trả lời nháp cho câu hỏi phe địch dùng binh chủng nào (I-142, I-143).
+
+### Gợi ý cho các binh chủng để dành (I-377)
+
+| Binh chủng để dành | Loài gợi ý |
+|---|---|
+| Thuỷ binh | Vịt (vùng 2), rái cá (6), cá sấu (12), rùa (13), cá heo (14) |
+| Trực thăng | Chuồn chuồn (5) |
+| Công binh | Hải ly (6), mối (9), chuột chũi (11) |
+| Bộ binh cơ giới | Kiến ngồi xe đồ chơi (1), lính cưỡi ngựa (15) |
+| Vận tải, theo luật mới của vùng 14 và 16 | Bồ nông (14), lạc đà (16) |
+
+### Cần để ý
+
+- **Nhận ra binh chủng khi con vật đổi theo vùng (I-375).** Người chơi phải nhận ra binh chủng bằng dáng xe và vũ khí, không bằng con vật: mọi xe tăng cùng một dáng, mọi bazooka cùng một ống, huy hiệu số con có thêm biểu tượng binh chủng. Con vật chỉ là người lái, người cầm.
+- **Chi phí vẽ (I-376).** 116 loài, 187 cặp loài và binh chủng là rất nhiều hình. Cách giảm: vẽ ghép, xe và vũ khí vẽ một lần dùng chung, mỗi loài chỉ vẽ phần con vật gắn vào; và chỉ vẽ cặp nào màn chơi thật sự dùng.
+- **Không có cá** vì đang tạm bỏ qua cá (I-166). Cá heo là thú nên vẫn có.
+- **Vùng 15 đến 18 có thú nước ngoài** (hươu cao cổ, chim cánh cụt, bò Tây Tạng), vì danh sách vùng đã có ngựa, voi, lạc đà, sói.
+- **Nếu chốt đặc tính con vật cho bộ binh (I-361),** các loài bộ binh của mỗi vùng nên có đặc tính hợp với địa hình vùng đó (I-369): đỉa và ốc bươu ở ruộng nước, ba khía ở bãi bùn.

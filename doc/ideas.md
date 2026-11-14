@@ -555,3 +555,18 @@ Chủ dự án hỏi: nếu thêm đặc tính của con vật vào, chỉ cho b
 | I-367 | 2026-11-14 | Bảng đặc tính nháp cho bộ binh: kiến (30 con, chui gầm và leo đồ đạc dễ, không xuống nước), rùa (bơi giỏi, chậm trên cạn), chó (chạy nhanh trên sàn, không leo), mèo (leo giỏi, không xuống nước), gián của phe địch (chui từ lỗ tường này sang lỗ tường khác) | Claude | mới | Số ở units.md phần 12. Gián nối với I-141 |
 | I-368 | 2026-11-14 | Để dành: đặc tính chiến đấu gắn với địa hình, ví dụ rùa đứng trong nước được thêm 2 điểm che chắn | Claude | mới | Chỉ xét sau khi thử đặc tính di chuyển; thêm vào chiến đấu thì bảng khắc chế khó đọc hơn |
 | I-369 | 2026-11-14 | Map của mỗi vùng có nhiều loại ô hợp với đặc tính của con vật vùng đó (vùng có rùa thì nhiều nước), để con vật mới mở có đất dụng võ | Claude | mới | Nối I-168 (mỗi loài đặc trưng một vùng) và I-339 (mỗi vùng mở một con vật hoặc binh chủng mới) |
+
+### Con vật theo vùng (ghi ngày 2026-11-14)
+
+Chủ dự án yêu cầu liệt kê con vật cho từng vùng. Danh sách đầy đủ: [units.md](units.md) phần 13, bản xem: [units.html](units.html#con-vat-vung).
+
+| Mã | Ngày | Ý tưởng | Nguồn | Trạng thái | Ghi chú |
+|---|---|---|---|---|---|
+| I-370 | 2026-11-14 | Liệt kê con vật cho từng vùng: mỗi vùng 5 đến 8 loài, các loài của một vùng phủ được tất cả binh chủng | Chủ dự án | mới | Claude lập danh sách nháp cho 20 vùng: 116 loài, 187 cặp loài và binh chủng. Giữ đúng các loài gia nhập trong regions.md; xếp luôn các loài còn trôi nổi (mối vùng 9, hải ly vùng 6, thằn lằn vùng 14, ong vùng 4 và 17) |
+| I-371 | 2026-11-14 | Mỗi loài đảm nhận 1 đến 2 binh chủng, xếp theo dáng và tính của con vật: nhỏ và đông là bộ binh súng; có càng, sừng, hay húc là chống giáp; có gai, cổ cao, tai to, lưỡi bắn lên là phòng không; biết ném, phun, lao từ trên xuống là súng cối và pháo binh; nhanh là trinh sát; to, có giáp là xe tăng; biết bay là máy bay | Claude | mới | 5 loài x 2 = 10 nên 5 đến 8 loài là vừa đủ phủ mười binh chủng. Nhìn con vật là đoán được việc của nó |
+| I-372 | 2026-11-14 | Một loài giữ nguyên binh chủng ở mọi vùng nó xuất hiện (bói cá, còng, bọ cạp); loài cùng họ cũng nên giống nhau (nhím, nhím biển, kỳ nhông gai đều là phòng không) | Claude | mới | Người chơi học một lần là nhớ; hình vẽ dùng lại được |
+| I-373 | 2026-11-14 | Loài đã gia nhập bầy thì không xuất hiện làm quân bản địa ở vùng sau | Claude | mới | Tránh nhầm quân mình với quân địch. Cùng lý do: gọi "chuột hamster" là hamster, vì chuột thuộc Bầy Cống |
+| I-374 | 2026-11-14 | Bộ quân Bầy Cống phủ đủ binh chủng: gián (bộ binh súng, súng máy), rắn (chống giáp), ruồi (bộ binh phòng không), chuột cống (súng cối, trinh sát), gấu mèo (xe tăng, pháo binh), muỗi (máy bay, xe phòng không), quạ (máy bay, đổi phe ở vùng 19) | Claude | mới | Câu trả lời nháp cho I-142, I-143 (phe địch dùng binh chủng nào). Ruồi, muỗi, gấu mèo là loài mới thêm vào Bầy Cống (I-105) |
+| I-375 | 2026-11-14 | Nhận ra binh chủng bằng dáng xe và vũ khí, không bằng con vật: mọi xe tăng cùng một dáng, mọi bazooka cùng một ống; huy hiệu số con có thêm biểu tượng binh chủng | Claude | mới | Cần khi mỗi vùng một bộ con vật khác nhau (I-370). Nối I-333 |
+| I-376 | 2026-11-14 | Vẽ ghép: xe và vũ khí vẽ một lần dùng chung, mỗi loài chỉ vẽ phần con vật gắn vào; chỉ vẽ cặp loài và binh chủng nào màn chơi thật sự dùng | Claude | mới | 116 loài, 187 cặp là quá nhiều để vẽ riêng từng cặp |
+| I-377 | 2026-11-14 | Loài gợi ý cho các binh chủng để dành: thuỷ binh (vịt, rái cá, cá sấu, rùa, cá heo), trực thăng (chuồn chuồn), công binh (hải ly, mối, chuột chũi), bộ binh cơ giới (kiến ngồi xe đồ chơi, lính cưỡi ngựa), vận tải (bồ nông, lạc đà) | Claude | mới | Nối I-342, I-355 và luật vận tải của vùng 14, 16 |

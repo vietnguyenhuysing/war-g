@@ -280,6 +280,30 @@
   .considering { margin-top: 18px; padding: 16px; border: 2px dashed var(--c-progress); border-radius: 14px; }
   .considering > h3:first-child { margin-top: 0; }
 
+  /* Con vật theo vùng */
+  .chip { display: inline-block; padding: 0 7px; border-radius: 6px; font-size: 12px; font-weight: 700; line-height: 1.7; white-space: nowrap; color: var(--note-ink); border: 1px solid rgba(0, 0, 0, .25); }
+  .chip.inf { background: var(--c-gameplay); }
+  .chip.arm { background: var(--c-armor); }
+  .chip.air { background: var(--c-art); }
+  .chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+  th.g-inf { box-shadow: inset 0 -4px 0 var(--c-gameplay); }
+  th.g-arm { box-shadow: inset 0 -4px 0 var(--c-armor); }
+  th.g-air { box-shadow: inset 0 -4px 0 var(--c-art); }
+  .regions { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin: 16px 0 0; padding: 0; list-style: none; }
+  .region { padding: 14px; background: var(--panel); border: 1.5px solid var(--line); border-radius: 12px; }
+  .region.home { border: 2.5px solid var(--c-ux); }
+  .region.enemy { border: 2.5px solid var(--c-story); }
+  .region .k { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .region h4 { margin: 2px 0 0; font-size: 19px; line-height: 1.25; }
+  .region .scene { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
+  .sp { display: grid; gap: 8px; margin: 10px 0 0; padding: 0; list-style: none; }
+  .sp li { padding-top: 8px; border-top: 1px dashed var(--line); }
+  .sp-top { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+  .sp-name { font-weight: 700; }
+  .joined { padding: 0 8px; border-radius: 999px; border: 1.5px solid var(--ink); font-size: 11px; font-weight: 700; }
+  .sp-look { margin: 4px 0 0; font-size: 13px; }
+  .sp-extra { margin: 2px 0 0; font-size: 12px; font-style: italic; color: var(--muted); }
+
   footer { margin-top: 48px; padding-top: 14px; border-top: 2px dashed var(--line); font-size: 14px; color: var(--muted); }
   footer p { margin: 6px 0 0; }
 
@@ -308,6 +332,7 @@
       <li><a href="#hoi-mau">10 · Hồi máu</a></li>
       <li><a href="#bo-ngo">11 · Còn bỏ ngỏ</a></li>
       <li><a href="#dac-tinh">12 · Đặc tính con vật</a></li>
+      <li><a href="#con-vat-vung">13 · Con vật theo vùng</a></li>
     </ul>
   </header>
 
@@ -572,7 +597,7 @@
         <li class="unit" style="--c: var(--c-gameplay)">
           <div class="unit-top"><span class="k">Bộ binh · bắn xa · chiếm nhà</span><span class="when">Các vùng sau</span></div>
           <h4>Bộ binh súng cối</h4>
-          <p class="animal">Chuột hamster với ống nhựa bắn hạt đậu (I-348, I-359)</p>
+          <p class="animal">Hamster với ống nhựa bắn hạt đậu (I-348, I-359)</p>
           <p class="role">Bắn vòng cầu tầm 2 vào bộ binh</p>
           <dl>
             <dt>Đội</dt><dd>15 con × 20 máu = 300</dd>
@@ -1042,6 +1067,877 @@
       <li><b>Hiện đặc tính rõ:</b> một biểu tượng nhỏ trên quân (sóng nước cho rùa) và một dòng "Giỏi / Đánh đổi" ở trang chi tiết.</li>
       <li><b>Để dành (I-368):</b> đặc tính chiến đấu gắn với địa hình, ví dụ rùa đứng trong nước được thêm 2 điểm che chắn. Chỉ xét sau khi thử đặc tính di chuyển.</li>
       <li><b>Chạm tới D-035:</b> D-035 nói con vật chỉ là hình ảnh. Nếu chốt ý này thì cần một quyết định mới: với bộ binh, con vật có thêm đặc tính di chuyển, khắc chế vẫn giữa các binh chủng.</li>
+    </ul>
+  </section>
+
+  <!-- ===================== 13 ===================== -->
+  <section class="topic" id="con-vat-vung">
+    <div class="topic-head"><span class="topic-num">PHẦN 13</span><h2>Con vật theo vùng</h2></div>
+    <span class="stamp">Đề xuất của Claude · chưa chốt</span>
+
+    <div class="answer">
+      <p class="label">Yêu cầu của chủ dự án (I-370)</p>
+      <p style="margin-top: 0"><b>Mỗi vùng 5 đến 8 loài, các loài của một vùng phủ được tất cả binh chủng.</b></p>
+      <p>Cách làm: mỗi loài đảm nhận 1 đến 2 binh chủng, nên 5 loài × 2 = 10 là vừa đủ phủ mười binh chủng. Tổng cộng 116 loài, 187 cặp loài và binh chủng.</p>
+      <p class="muted">Ở mỗi vùng, quân của vùng đó khoác hình các loài này. Nhãn "gia nhập" là loài gia nhập bầy sau khi thắng vùng, lấy theo regions.md; ở vùng 1 là bầy khởi đầu. Vùng 1 là bầy nhà; vùng 19 và 20 là Bầy Cống. Đây là kế hoạch hình ảnh: binh chủng vẫn mở dần theo vùng (I-339).</p>
+    </div>
+
+    <h3>Cách xếp (I-371 đến I-373)</h3>
+    <p>Xếp theo dáng và tính của con vật, để nhìn con vật là đoán được việc của nó:</p>
+    <div class="scroll">
+      <table class="sticky">
+        <thead><tr><th scope="col">Dáng, tính</th><th scope="col">Binh chủng</th><th scope="col">Ví dụ</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Nhỏ, đông</th><td><span class="chip inf">BB súng</span> <span class="chip inf">BB súng máy</span></td><td>Kiến, cào cào, đỉa, gián</td></tr>
+          <tr><th scope="row">Có càng, sừng, mỏ to, hay húc</th><td><span class="chip inf">Chống giáp</span></td><td>Chó, ngỗng, tê giác, mỏ sừng</td></tr>
+          <tr><th scope="row">Có gai, cổ cao, tai to, lưỡi bắn lên</th><td><span class="chip inf">BB phòng không</span> <span class="chip arm">Xe phòng không</span></td><td>Nhím, hươu cao cổ, thỏ, ếch</td></tr>
+          <tr><th scope="row">Biết ném, phun, lao từ trên xuống</th><td><span class="chip inf">Súng cối</span> <span class="chip arm">Pháo binh</span></td><td>Sóc, khỉ, bọ xít, bói cá</td></tr>
+          <tr><th scope="row">Nhanh</th><td><span class="chip arm">Trinh sát</span></td><td>Mèo, thỏ, còng, cáo</td></tr>
+          <tr><th scope="row">To, có giáp, có mai</th><td><span class="chip arm">Xe tăng</span></td><td>Trâu, tê tê, rùa, voi</td></tr>
+          <tr><th scope="row">Biết bay</th><td><span class="chip air">Máy bay</span></td><td>Vùng nào cũng có ít nhất một loài bay</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul class="plain">
+      <li><b>Một loài giữ nguyên binh chủng ở mọi vùng nó xuất hiện:</b> bói cá ở vùng 6 và 12, còng ở vùng 12 và 13, bọ cạp ở vùng 11 và 16. Loài cùng họ cũng nên giống nhau: nhím, nhím biển, kỳ nhông gai đều là phòng không; cáo sa mạc và cáo tuyết đều là trinh sát và xe phòng không.</li>
+      <li><b>Loài đã gia nhập bầy thì không xuất hiện làm quân bản địa ở vùng sau,</b> để người chơi không nhầm quân mình với quân địch.</li>
+    </ul>
+
+    <h3>Bảng phủ binh chủng</h3>
+    <p>Mỗi ô là loài đảm nhận binh chủng đó ở vùng đó. In đậm là loài gia nhập bầy (ở vùng 1 là bầy khởi đầu). Gạch màu dưới tên cột: vàng là bộ binh, cam là xe, xanh là máy bay.</p>
+    <div class="scroll">
+      <table class="sticky nowrap">
+        <thead><tr><th scope="col">Vùng</th><th scope="col" class="ctr g-inf">BB súng</th><th scope="col" class="ctr g-inf">BB súng máy</th><th scope="col" class="ctr g-inf">Chống giáp</th><th scope="col" class="ctr g-inf">BB phòng không</th><th scope="col" class="ctr g-inf">Súng cối</th><th scope="col" class="ctr g-arm">Trinh sát</th><th scope="col" class="ctr g-arm">Xe tăng</th><th scope="col" class="ctr g-arm">Xe phòng không</th><th scope="col" class="ctr g-arm">Pháo binh</th><th scope="col" class="ctr g-air">Máy bay</th></tr></thead>
+        <tbody>
+            <tr><th scope="row">1 · Bí ẩn trong khu phố</th><td><b>Kiến</b></td><td>Vẹt</td><td><b>Chó</b></td><td><b>Kiến</b></td><td>Hamster</td><td><b>Mèo</b></td><td><b>Mèo</b></td><td><b>Chó</b></td><td>Hamster</td><td><b>Bồ câu</b></td></tr>
+            <tr><th scope="row">2 · Công viên và hồ</th><td>Cào cào</td><td>Cào cào</td><td>Ngỗng</td><td>Bọ ngựa</td><td><b>Sóc</b></td><td>Thỏ</td><td>Ngỗng</td><td>Thỏ</td><td><b>Sóc</b></td><td><b>Vịt</b></td></tr>
+            <tr><th scope="row">3 · Chợ và bến xe</th><td><b>Chim sẻ</b></td><td>Chim sáo</td><td>Ngan</td><td>Chim sáo</td><td><b>Gà</b></td><td>Dê</td><td>Lợn</td><td>Lợn</td><td><b>Gà</b></td><td><b>Chim sẻ</b></td></tr>
+            <tr><th scope="row">4 · Vườn nhà ngoại ô</th><td>Sâu</td><td><b>Ong mật</b></td><td>Cóc</td><td><b>Thạch sùng</b></td><td>Bọ xít</td><td><b>Thạch sùng</b></td><td>Ốc sên</td><td>Cóc</td><td>Bọ xít</td><td><b>Ong mật</b></td></tr>
+            <tr><th scope="row">5 · Đồng lúa</th><td>Đỉa</td><td>Đỉa</td><td><b>Trâu</b></td><td><b>Ếch</b></td><td>Ốc bươu</td><td>Lươn</td><td><b>Trâu</b></td><td><b>Ếch</b></td><td>Ốc bươu</td><td>Chuồn chuồn</td></tr>
+            <tr><th scope="row">6 · Bờ sông</th><td>Hến</td><td>Tôm càng</td><td>Tôm càng</td><td>Hến</td><td>Bói cá</td><td><b>Rái cá</b></td><td>Hải ly</td><td><b>Cò</b></td><td>Hải ly</td><td><b>Cò</b></td></tr>
+            <tr><th scope="row">7 · Miệt vườn cây trái</th><td>Ve sầu</td><td><b>Nhện</b></td><td>Kỳ đà</td><td><b>Nhện</b></td><td>Chào mào</td><td>Cầy hương</td><td>Kỳ đà</td><td><b>Dơi</b></td><td>Chào mào</td><td><b>Dơi</b></td></tr>
+            <tr><th scope="row">8 · Đồi chè</th><td>Rầy</td><td>Rầy</td><td>Lợn rừng</td><td><b>Nhím</b></td><td><b>Chồn hôi</b></td><td>Mèo rừng</td><td>Lợn rừng</td><td><b>Nhím</b></td><td><b>Chồn hôi</b></td><td>Họa mi</td></tr>
+            <tr><th scope="row">9 · Rừng tre</th><td>Mối</td><td>Mối</td><td>Dúi</td><td><b>Tắc kè hoa</b></td><td><b>Tắc kè hoa</b></td><td>Cheo cheo</td><td><b>Tê tê</b></td><td>Gõ kiến</td><td>Dúi</td><td>Gõ kiến</td></tr>
+            <tr><th scope="row">10 · Rừng già</th><td>Bọ que</td><td>Vượn</td><td>Mỏ sừng</td><td>Bọ que</td><td><b>Khỉ</b></td><td>Mang</td><td>Gấu</td><td><b>Cú</b></td><td><b>Khỉ</b></td><td><b>Cú</b></td></tr>
+            <tr><th scope="row">11 · Hang đá</th><td>Dế</td><td>Dế</td><td>Bọ cạp</td><td>Kỳ nhông</td><td>Bọ cạp</td><td>Rết</td><td><b>Chuột chũi</b></td><td><b>Đom đóm</b></td><td><b>Chuột chũi</b></td><td><b>Đom đóm</b></td></tr>
+            <tr><th scope="row">12 · Rừng ngập mặn</th><td>Ba khía</td><td><b>Cua</b></td><td><b>Cua</b></td><td>Ba khía</td><td>Bói cá</td><td>Còng</td><td><b>Cá sấu</b></td><td>Diệc</td><td>Tôm tít</td><td>Diệc</td></tr>
+            <tr><th scope="row">13 · Bờ biển</th><td>Ốc mượn hồn</td><td>Bạch tuộc</td><td>Ốc mượn hồn</td><td>Nhím biển</td><td>Bạch tuộc</td><td>Còng</td><td><b>Rùa</b></td><td>Nhím biển</td><td><b>Rùa</b></td><td><b>Hải âu</b></td></tr>
+            <tr><th scope="row">14 · Quần đảo</th><td>Chim yến</td><td>Chim yến</td><td>Cua dừa</td><td>Chim điên</td><td>Chim điên</td><td>Thằn lằn</td><td>Tôm hùm</td><td><b>Cá heo</b></td><td>Tôm hùm</td><td><b>Bồ nông</b></td></tr>
+            <tr><th scope="row">15 · Thảo nguyên</th><td>Chó đồng cỏ</td><td>Chó đồng cỏ</td><td>Tê giác</td><td>Hươu cao cổ</td><td>Đà điểu</td><td><b>Ngựa</b></td><td><b>Voi</b></td><td>Hươu cao cổ</td><td><b>Voi</b></td><td>Sếu</td></tr>
+            <tr><th scope="row">16 · Đồi cát</th><td>Châu chấu sa mạc</td><td><b>Bọ hung</b></td><td>Bọ cạp</td><td>Kỳ nhông gai</td><td>Bọ cạp</td><td>Cáo sa mạc</td><td><b>Lạc đà</b></td><td>Cáo sa mạc</td><td><b>Bọ hung</b></td><td>Kền kền</td></tr>
+            <tr><th scope="row">17 · Đèo núi</th><td>Nhạn</td><td>Ong đá</td><td><b>Dê núi</b></td><td>Nhạn</td><td>Voọc</td><td><b>Dê núi</b></td><td>Lửng</td><td><b>Diều hâu</b></td><td>Voọc</td><td><b>Diều hâu</b></td></tr>
+            <tr><th scope="row">18 · Núi tuyết</th><td>Chim cánh cụt</td><td><b>Sói</b></td><td><b>Sói</b></td><td>Ngỗng trời</td><td>Chim cánh cụt</td><td>Cáo tuyết</td><td>Bò Tây Tạng</td><td>Cáo tuyết</td><td>Bò Tây Tạng</td><td>Ngỗng trời</td></tr>
+            <tr><th scope="row">19 · Bãi rác lớn</th><td>Gián</td><td>Gián</td><td>Rắn</td><td>Ruồi</td><td>Chuột cống</td><td>Chuột cống</td><td>Gấu mèo</td><td>Muỗi</td><td>Gấu mèo</td><td>Muỗi, <b>Quạ</b></td></tr>
+            <tr><th scope="row">20 · Trung tâm thành phố</th><td>Gián</td><td>Gián</td><td>Rắn</td><td>Ruồi</td><td>Chuột cống</td><td>Chuột cống</td><td>Gấu mèo</td><td>Muỗi</td><td>Gấu mèo</td><td>Muỗi</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Từng vùng</h3>
+    <ul class="regions">
+        <li class="region home">
+          <span class="k">Vùng 1 · 6 loài</span>
+          <h4>Bí ẩn trong khu phố</h4>
+          <p class="scene">Trong nhà, mái nhà, sân sau, miệng cống. Bầy nhà (phe mình). Đối thủ ở vùng này là Bầy Cống.</p>
+          <ul class="sp">
+            <li>
+              <div class="sp-top"><span class="sp-name">Kiến</span><span class="joined">bầy khởi đầu</span></div>
+              <div class="chips"><span class="chip inf">BB súng</span><span class="chip inf">BB phòng không</span></div>
+              <p class="sp-look">Đàn kiến cầm súng; kiến vác pháo hoa to gấp mấy lần mình.</p>
+              <p class="sp-extra">Để dành: bộ binh cơ giới (kiến ngồi xe đồ chơi).</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Vẹt</span></div>
+              <div class="chips"><span class="chip inf">BB súng máy</span></div>
+              <p class="sp-look">Nói liên thanh, bắn cũng liên thanh.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Chó</span><span class="joined">bầy khởi đầu</span></div>
+              <div class="chips"><span class="chip inf">Chống giáp</span><span class="chip arm">Xe phòng không</span></div>
+              <p class="sp-look">Chó vác bazooka; chó ngồi xe phòng không sủa lên trời.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Hamster</span></div>
+              <div class="chips"><span class="chip inf">Súng cối</span><span class="chip arm">Pháo binh</span></div>
+              <p class="sp-look">Nhét đầy hạt trong má làm đạn. Gọi là hamster, tránh chữ "chuột" vì chuột thuộc Bầy Cống.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Mèo</span><span class="joined">bầy khởi đầu</span></div>
+              <div class="chips"><span class="chip arm">Trinh sát</span><span class="chip arm">Xe tăng</span></div>
+              <p class="sp-look">Mèo lái moto; mèo ngồi robot hút bụi.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Bồ câu</span><span class="joined">bầy khởi đầu</span></div>
+              <div class="chips"><span class="chip air">Máy bay</span></div>
+              <p class="sp-look">Bồ câu lái máy bay.</p>
+            </li>
+          </ul>
+        </li>
+        <li class="region">
+          <span class="k">Vùng 2 · 6 loài</span>
+          <h4>Công viên và hồ</h4>
+          <p class="scene">Bãi cỏ, cây to, hồ nước.</p>
+          <ul class="sp">
+            <li>
+              <div class="sp-top"><span class="sp-name">Cào cào</span></div>
+              <div class="chips"><span class="chip inf">BB súng</span><span class="chip inf">BB súng máy</span></div>
+              <p class="sp-look">Nhảy tanh tách khắp bãi cỏ.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Bọ ngựa</span></div>
+              <div class="chips"><span class="chip inf">BB phòng không</span></div>
+              <p class="sp-look">Giơ hai càng chộp quân bay.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Ngỗng</span></div>
+              <div class="chips"><span class="chip inf">Chống giáp</span><span class="chip arm">Xe tăng</span></div>
+              <p class="sp-look">Con vật hung dữ nhất công viên.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Sóc</span><span class="joined">gia nhập</span></div>
+              <div class="chips"><span class="chip inf">Súng cối</span><span class="chip arm">Pháo binh</span></div>
+              <p class="sp-look">Ném hạt dẻ từ trên cây; máy bắn đá bắn hạt dẻ.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Thỏ</span></div>
+              <div class="chips"><span class="chip arm">Trinh sát</span><span class="chip arm">Xe phòng không</span></div>
+              <p class="sp-look">Chạy nhanh; đôi tai dài làm ra-đa.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Vịt</span><span class="joined">gia nhập</span></div>
+              <div class="chips"><span class="chip air">Máy bay</span></div>
+              <p class="sp-look">Bay theo đàn.</p>
+              <p class="sp-extra">Để dành: thuỷ binh (vịt lái xuồng).</p>
+            </li>
+          </ul>
+        </li>
+        <li class="region">
+          <span class="k">Vùng 3 · 6 loài</span>
+          <h4>Chợ và bến xe</h4>
+          <p class="scene">Sạp hàng, đường lớn.</p>
+          <ul class="sp">
+            <li>
+              <div class="sp-top"><span class="sp-name">Chim sẻ</span><span class="joined">gia nhập</span></div>
+              <div class="chips"><span class="chip inf">BB súng</span><span class="chip air">Máy bay</span></div>
+              <p class="sp-look">Đông như chợ; lái máy bay giấy.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Chim sáo</span></div>
+              <div class="chips"><span class="chip inf">BB súng máy</span><span class="chip inf">BB phòng không</span></div>
+              <p class="sp-look">Nói liên thanh; bắn pháo hoa lên trời.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Ngan</span></div>
+              <div class="chips"><span class="chip inf">Chống giáp</span></div>
+              <p class="sp-look">Ngan hung dữ vác bazooka.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Gà</span><span class="joined">gia nhập</span></div>
+              <div class="chips"><span class="chip inf">Súng cối</span><span class="chip arm">Pháo binh</span></div>
+              <p class="sp-look">Gà mái bắn trứng: súng cối và máy bắn trứng.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Dê</span></div>
+              <div class="chips"><span class="chip arm">Trinh sát</span></div>
+              <p class="sp-look">Dê buộc ở chợ, nhảy phốc lên xe máy.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Lợn</span></div>
+              <div class="chips"><span class="chip arm">Xe tăng</span><span class="chip arm">Xe phòng không</span></div>
+              <p class="sp-look">To như xe tăng; mũi hếch lên trời.</p>
+            </li>
+          </ul>
+        </li>
+        <li class="region">
+          <span class="k">Vùng 4 · 6 loài</span>
+          <h4>Vườn nhà ngoại ô</h4>
+          <p class="scene">Hàng rào, luống rau, chuồng trại.</p>
+          <ul class="sp">
+            <li>
+              <div class="sp-top"><span class="sp-name">Sâu</span></div>
+              <div class="chips"><span class="chip inf">BB súng</span></div>
+              <p class="sp-look">Sâu xanh đông nghịt luống rau.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Ong mật</span><span class="joined">gia nhập</span></div>
+              <div class="chips"><span class="chip inf">BB súng máy</span><span class="chip air">Máy bay</span></div>
+              <p class="sp-look">Chích liên thanh; bay theo đàn.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Cóc</span></div>
+              <div class="chips"><span class="chip inf">Chống giáp</span><span class="chip arm">Xe phòng không</span></div>
+              <p class="sp-look">Cóc tía vác bazooka; lưỡi bắn lên trời.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Thạch sùng</span><span class="joined">gia nhập</span></div>
+              <div class="chips"><span class="chip inf">BB phòng không</span><span class="chip arm">Trinh sát</span></div>
+              <p class="sp-look">Bắt côn trùng bay; chạy nhanh trên tường.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Ốc sên</span></div>
+              <div class="chips"><span class="chip arm">Xe tăng</span></div>
+              <p class="sp-look">Chậm mà chắc, vỏ là giáp.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Bọ xít</span></div>
+              <div class="chips"><span class="chip inf">Súng cối</span><span class="chip arm">Pháo binh</span></div>
+              <p class="sp-look">Bắn mùi hôi vòng cầu.</p>
+            </li>
+          </ul>
+        </li>
+        <li class="region">
+          <span class="k">Vùng 5 · 6 loài</span>
+          <h4>Đồng lúa</h4>
+          <p class="scene">Ruộng nước, bờ ruộng, đống rơm.</p>
+          <ul class="sp">
+            <li>
+              <div class="sp-top"><span class="sp-name">Đỉa</span></div>
+              <div class="chips"><span class="chip inf">BB súng</span><span class="chip inf">BB súng máy</span></div>
+              <p class="sp-look">Đông nghịt dưới ruộng, bám dai.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Ếch</span><span class="joined">gia nhập</span></div>
+              <div class="chips"><span class="chip inf">BB phòng không</span><span class="chip arm">Xe phòng không</span></div>
+              <p class="sp-look">Vác pháo hoa; lưỡi bắn lên trời.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Trâu</span><span class="joined">gia nhập</span></div>
+              <div class="chips"><span class="chip inf">Chống giáp</span><span class="chip arm">Xe tăng</span></div>
+              <p class="sp-look">Húc như bazooka; to như xe tăng.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Ốc bươu</span></div>
+              <div class="chips"><span class="chip inf">Súng cối</span><span class="chip arm">Pháo binh</span></div>
+              <p class="sp-look">Bắn trứng hồng vòng cầu.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Lươn</span></div>
+              <div class="chips"><span class="chip arm">Trinh sát</span></div>
+              <p class="sp-look">Trơn, luồn nhanh.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Chuồn chuồn</span></div>
+              <div class="chips"><span class="chip air">Máy bay</span></div>
+              <p class="sp-look">Bay thấp báo mưa.</p>
+              <p class="sp-extra">Để dành: trực thăng.</p>
+            </li>
+          </ul>
+        </li>
+        <li class="region">
+          <span class="k">Vùng 6 · 6 loài</span>
+          <h4>Bờ sông</h4>
+          <p class="scene">Sông lớn chia đôi bản đồ, cầu, bến đò.</p>
+          <ul class="sp">
+            <li>
+              <div class="sp-top"><span class="sp-name">Hến</span></div>
+              <div class="chips"><span class="chip inf">BB súng</span><span class="chip inf">BB phòng không</span></div>
+              <p class="sp-look">Đông; há vỏ bắn pháo hoa.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Tôm càng</span></div>
+              <div class="chips"><span class="chip inf">Chống giáp</span><span class="chip inf">BB súng máy</span></div>
+              <p class="sp-look">Càng to như bazooka; kẹp liên thanh.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Bói cá</span></div>
+              <div class="chips"><span class="chip inf">Súng cối</span></div>
+              <p class="sp-look">Lao từ trên xuống như đạn cối.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Rái cá</span><span class="joined">gia nhập</span></div>
+              <div class="chips"><span class="chip arm">Trinh sát</span></div>
+              <p class="sp-look">Bơi nhanh, chạy nhanh.</p>
+              <p class="sp-extra">Để dành: thuỷ binh.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Hải ly</span></div>
+              <div class="chips"><span class="chip arm">Xe tăng</span><span class="chip arm">Pháo binh</span></div>
+              <p class="sp-look">Xe tăng bằng khúc gỗ; máy bắn đá bằng cành cây.</p>
+              <p class="sp-extra">Để dành: công binh.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Cò</span><span class="joined">gia nhập</span></div>
+              <div class="chips"><span class="chip air">Máy bay</span><span class="chip arm">Xe phòng không</span></div>
+              <p class="sp-look">Bay lả bay la; cổ dài ngóng trời làm ra-đa.</p>
+            </li>
+          </ul>
+        </li>
+        <li class="region">
+          <span class="k">Vùng 7 · 6 loài</span>
+          <h4>Miệt vườn cây trái</h4>
+          <p class="scene">Kênh rạch, cầu khỉ, vườn cây.</p>
+          <ul class="sp">
+            <li>
+              <div class="sp-top"><span class="sp-name">Ve sầu</span></div>
+              <div class="chips"><span class="chip inf">BB súng</span></div>
+              <p class="sp-look">Kêu inh ỏi, đông như mùa hè.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Nhện</span><span class="joined">gia nhập</span></div>
+              <div class="chips"><span class="chip inf">BB súng máy</span><span class="chip inf">BB phòng không</span></div>
+              <p class="sp-look">Tám chân tám súng; giăng lưới bắt quân bay.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Kỳ đà</span></div>
+              <div class="chips"><span class="chip inf">Chống giáp</span><span class="chip arm">Xe tăng</span></div>
+              <p class="sp-look">To, da dày.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Chào mào</span></div>
+              <div class="chips"><span class="chip inf">Súng cối</span><span class="chip arm">Pháo binh</span></div>
+              <p class="sp-look">Nhả hạt trái cây vòng cầu.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Cầy hương</span></div>
+              <div class="chips"><span class="chip arm">Trinh sát</span></div>
+              <p class="sp-look">Chạy đêm, nhanh nhẹn.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Dơi</span><span class="joined">gia nhập</span></div>
+              <div class="chips"><span class="chip air">Máy bay</span><span class="chip arm">Xe phòng không</span></div>
+              <p class="sp-look">Bay đêm; ra-đa siêu âm.</p>
+            </li>
+          </ul>
+        </li>
+        <li class="region">
+          <span class="k">Vùng 8 · 6 loài</span>
+          <h4>Đồi chè</h4>
+          <p class="scene">Đồi bậc thang, cao thấp rõ.</p>
+          <ul class="sp">
+            <li>
+              <div class="sp-top"><span class="sp-name">Rầy</span></div>
+              <div class="chips"><span class="chip inf">BB súng</span><span class="chip inf">BB súng máy</span></div>
+              <p class="sp-look">Rầy xanh hại chè, đông vô số.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Nhím</span><span class="joined">gia nhập</span></div>
+              <div class="chips"><span class="chip inf">BB phòng không</span><span class="chip arm">Xe phòng không</span></div>
+              <p class="sp-look">Bắn gai lên trời.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Lợn rừng</span></div>
+              <div class="chips"><span class="chip inf">Chống giáp</span><span class="chip arm">Xe tăng</span></div>
+              <p class="sp-look">Lao húc.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Chồn hôi</span><span class="joined">gia nhập</span></div>
+              <div class="chips"><span class="chip inf">Súng cối</span><span class="chip arm">Pháo binh</span></div>
+              <p class="sp-look">Bom mùi hôi bắn vòng cầu.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Mèo rừng</span></div>
+              <div class="chips"><span class="chip arm">Trinh sát</span></div>
+              <p class="sp-look">Như mèo nhà: nhanh, lái xe trinh sát.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Họa mi</span></div>
+              <div class="chips"><span class="chip air">Máy bay</span></div>
+              <p class="sp-look">Hót vang trên đồi.</p>
+            </li>
+          </ul>
+        </li>
+        <li class="region">
+          <span class="k">Vùng 9 · 6 loài</span>
+          <h4>Rừng tre</h4>
+          <p class="scene">Tre dày, lối mòn hẹp.</p>
+          <ul class="sp">
+            <li>
+              <div class="sp-top"><span class="sp-name">Mối</span></div>
+              <div class="chips"><span class="chip inf">BB súng</span><span class="chip inf">BB súng máy</span></div>
+              <p class="sp-look">Đông, gặm tre.</p>
+              <p class="sp-extra">Để dành: công binh.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Tắc kè hoa</span><span class="joined">gia nhập</span></div>
+              <div class="chips"><span class="chip inf">BB phòng không</span><span class="chip inf">Súng cối</span></div>
+              <p class="sp-look">Đổi màu tàng hình; lưỡi bắn xa.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Dúi</span></div>
+              <div class="chips"><span class="chip inf">Chống giáp</span><span class="chip arm">Pháo binh</span></div>
+              <p class="sp-look">Răng gặm tre gặm luôn thép; bắn đốt tre.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Cheo cheo</span></div>
+              <div class="chips"><span class="chip arm">Trinh sát</span></div>
+              <p class="sp-look">Con hươu nhỏ nhất, chạy lẹ.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Tê tê</span><span class="joined">gia nhập</span></div>
+              <div class="chips"><span class="chip arm">Xe tăng</span></div>
+              <p class="sp-look">Cuộn tròn trong lớp vảy giáp.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Gõ kiến</span></div>
+              <div class="chips"><span class="chip air">Máy bay</span><span class="chip arm">Xe phòng không</span></div>
+              <p class="sp-look">Gõ cộc cộc; mổ máy bay.</p>
+            </li>
+          </ul>
+        </li>
+        <li class="region">
+          <span class="k">Vùng 10 · 7 loài</span>
+          <h4>Rừng già</h4>
+          <p class="scene">Cây cổ thụ, tán lá nhiều tầng.</p>
+          <ul class="sp">
+            <li>
+              <div class="sp-top"><span class="sp-name">Bọ que</span></div>
+              <div class="chips"><span class="chip inf">BB súng</span><span class="chip inf">BB phòng không</span></div>
+              <p class="sp-look">Giả làm cành cây.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Vượn</span></div>
+              <div class="chips"><span class="chip inf">BB súng máy</span></div>
+              <p class="sp-look">Hú vang, đu cành bắn liên thanh.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Mỏ sừng</span></div>
+              <div class="chips"><span class="chip inf">Chống giáp</span></div>
+              <p class="sp-look">Cái mỏ to như nòng bazooka.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Khỉ</span><span class="joined">gia nhập</span></div>
+              <div class="chips"><span class="chip inf">Súng cối</span><span class="chip arm">Pháo binh</span></div>
+              <p class="sp-look">Ném trái cây, ném đá.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Mang</span></div>
+              <div class="chips"><span class="chip arm">Trinh sát</span></div>
+              <p class="sp-look">Chạy nhanh trong rừng.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Gấu</span></div>
+              <div class="chips"><span class="chip arm">Xe tăng</span></div>
+              <p class="sp-look">To khoẻ.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Cú</span><span class="joined">gia nhập</span></div>
+              <div class="chips"><span class="chip air">Máy bay</span><span class="chip arm">Xe phòng không</span></div>
+              <p class="sp-look">Bay đêm; mắt to như ra-đa.</p>
+            </li>
+          </ul>
+        </li>
+        <li class="region">
+          <span class="k">Vùng 11 · 6 loài</span>
+          <h4>Hang đá</h4>
+          <p class="scene">Hang tối, ngách hẹp, thạch nhũ.</p>
+          <ul class="sp">
+            <li>
+              <div class="sp-top"><span class="sp-name">Dế</span></div>
+              <div class="chips"><span class="chip inf">BB súng</span><span class="chip inf">BB súng máy</span></div>
+              <p class="sp-look">Gáy rền trong hang.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Bọ cạp</span></div>
+              <div class="chips"><span class="chip inf">Chống giáp</span><span class="chip inf">Súng cối</span></div>
+              <p class="sp-look">Đuôi chích như bazooka, cong như nòng cối.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Kỳ nhông</span></div>
+              <div class="chips"><span class="chip inf">BB phòng không</span></div>
+              <p class="sp-look">Bò trên trần hang, bắn lên.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Rết</span></div>
+              <div class="chips"><span class="chip arm">Trinh sát</span></div>
+              <p class="sp-look">Trăm chân chạy nhanh.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Chuột chũi</span><span class="joined">gia nhập</span></div>
+              <div class="chips"><span class="chip arm">Xe tăng</span><span class="chip arm">Pháo binh</span></div>
+              <p class="sp-look">Lái máy khoan đất; hất đá vòng cầu.</p>
+              <p class="sp-extra">Để dành: công binh.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Đom đóm</span><span class="joined">gia nhập</span></div>
+              <div class="chips"><span class="chip air">Máy bay</span><span class="chip arm">Xe phòng không</span></div>
+              <p class="sp-look">Bay soi sáng; làm đèn pha phòng không.</p>
+            </li>
+          </ul>
+        </li>
+        <li class="region">
+          <span class="k">Vùng 12 · 7 loài</span>
+          <h4>Rừng ngập mặn</h4>
+          <p class="scene">Bùn, rễ cây, lạch nước.</p>
+          <ul class="sp">
+            <li>
+              <div class="sp-top"><span class="sp-name">Ba khía</span></div>
+              <div class="chips"><span class="chip inf">BB súng</span><span class="chip inf">BB phòng không</span></div>
+              <p class="sp-look">Đông nghịt trên bùn; giơ càng lên trời.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Cua</span><span class="joined">gia nhập</span></div>
+              <div class="chips"><span class="chip inf">Chống giáp</span><span class="chip inf">BB súng máy</span></div>
+              <p class="sp-look">Càng kẹp như bazooka; kẹp liên thanh.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Bói cá</span></div>
+              <div class="chips"><span class="chip inf">Súng cối</span></div>
+              <p class="sp-look">Như ở vùng 6: lao xuống như đạn cối.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Còng</span></div>
+              <div class="chips"><span class="chip arm">Trinh sát</span></div>
+              <p class="sp-look">Chạy ngang thoăn thoắt.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Cá sấu</span><span class="joined">gia nhập</span></div>
+              <div class="chips"><span class="chip arm">Xe tăng</span></div>
+              <p class="sp-look">Da như giáp.</p>
+              <p class="sp-extra">Để dành: thuỷ binh.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Tôm tít</span></div>
+              <div class="chips"><span class="chip arm">Pháo binh</span></div>
+              <p class="sp-look">Cú đấm mạnh như đạn pháo.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Diệc</span></div>
+              <div class="chips"><span class="chip air">Máy bay</span><span class="chip arm">Xe phòng không</span></div>
+              <p class="sp-look">Như cò: cổ dài ngóng trời.</p>
+            </li>
+          </ul>
+        </li>
+        <li class="region">
+          <span class="k">Vùng 13 · 6 loài</span>
+          <h4>Bờ biển</h4>
+          <p class="scene">Bãi cát, ghềnh đá, làng chài.</p>
+          <ul class="sp">
+            <li>
+              <div class="sp-top"><span class="sp-name">Ốc mượn hồn</span></div>
+              <div class="chips"><span class="chip inf">BB súng</span><span class="chip inf">Chống giáp</span></div>
+              <p class="sp-look">Đông trên bãi cát; mượn vỏ ốc làm ống bazooka.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Bạch tuộc</span></div>
+              <div class="chips"><span class="chip inf">BB súng máy</span><span class="chip inf">Súng cối</span></div>
+              <p class="sp-look">Tám tay bắn liên thanh; phun mực vòng cầu.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Nhím biển</span></div>
+              <div class="chips"><span class="chip inf">BB phòng không</span><span class="chip arm">Xe phòng không</span></div>
+              <p class="sp-look">Như nhím: gai bắn lên trời.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Còng</span></div>
+              <div class="chips"><span class="chip arm">Trinh sát</span></div>
+              <p class="sp-look">Như ở vùng 12: chạy ngang thoăn thoắt.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Rùa</span><span class="joined">gia nhập</span></div>
+              <div class="chips"><span class="chip arm">Xe tăng</span><span class="chip arm">Pháo binh</span></div>
+              <p class="sp-look">Mai rùa là giáp, cũng là bệ pháo.</p>
+              <p class="sp-extra">Để dành: thuỷ binh.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Hải âu</span><span class="joined">gia nhập</span></div>
+              <div class="chips"><span class="chip air">Máy bay</span></div>
+              <p class="sp-look">Lượn trên sóng.</p>
+            </li>
+          </ul>
+        </li>
+        <li class="region">
+          <span class="k">Vùng 14 · 7 loài</span>
+          <h4>Quần đảo</h4>
+          <p class="scene">Nhiều đảo nhỏ cách nhau bởi biển.</p>
+          <ul class="sp">
+            <li>
+              <div class="sp-top"><span class="sp-name">Chim yến</span></div>
+              <div class="chips"><span class="chip inf">BB súng</span><span class="chip inf">BB súng máy</span></div>
+              <p class="sp-look">Đông như tổ yến; ríu rít liên thanh.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Cua dừa</span></div>
+              <div class="chips"><span class="chip inf">Chống giáp</span></div>
+              <p class="sp-look">Cái càng to nhất.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Chim điên</span></div>
+              <div class="chips"><span class="chip inf">BB phòng không</span><span class="chip inf">Súng cối</span></div>
+              <p class="sp-look">Lao xuống biển như đạn cối.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Thằn lằn</span></div>
+              <div class="chips"><span class="chip arm">Trinh sát</span></div>
+              <p class="sp-look">Chạy nhanh trên đá.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Tôm hùm</span></div>
+              <div class="chips"><span class="chip arm">Xe tăng</span><span class="chip arm">Pháo binh</span></div>
+              <p class="sp-look">Giáp dày; càng như nòng pháo.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Cá heo</span><span class="joined">gia nhập</span></div>
+              <div class="chips"><span class="chip arm">Xe phòng không</span></div>
+              <p class="sp-look">Sóng âm làm ra-đa.</p>
+              <p class="sp-extra">Để dành: thuỷ binh.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Bồ nông</span><span class="joined">gia nhập</span></div>
+              <div class="chips"><span class="chip air">Máy bay</span></div>
+              <p class="sp-look">Túi mỏ chở quân qua biển.</p>
+              <p class="sp-extra">Để dành: vận tải (luật mới của vùng).</p>
+            </li>
+          </ul>
+        </li>
+        <li class="region">
+          <span class="k">Vùng 15 · 7 loài</span>
+          <h4>Thảo nguyên</h4>
+          <p class="scene">Đồng cỏ trống trải, không chỗ nấp.</p>
+          <ul class="sp">
+            <li>
+              <div class="sp-top"><span class="sp-name">Chó đồng cỏ</span></div>
+              <div class="chips"><span class="chip inf">BB súng</span><span class="chip inf">BB súng máy</span></div>
+              <p class="sp-look">Ló lên từ hang, đông nghịt.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Tê giác</span></div>
+              <div class="chips"><span class="chip inf">Chống giáp</span></div>
+              <p class="sp-look">Sừng như bazooka.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Hươu cao cổ</span></div>
+              <div class="chips"><span class="chip inf">BB phòng không</span><span class="chip arm">Xe phòng không</span></div>
+              <p class="sp-look">Cổ cao như tháp ra-đa.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Đà điểu</span></div>
+              <div class="chips"><span class="chip inf">Súng cối</span></div>
+              <p class="sp-look">Trứng to làm đạn cối.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Ngựa</span><span class="joined">gia nhập</span></div>
+              <div class="chips"><span class="chip arm">Trinh sát</span></div>
+              <p class="sp-look">Phi nước đại.</p>
+              <p class="sp-extra">Để dành: bộ binh cơ giới (lính cưỡi ngựa).</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Voi</span><span class="joined">gia nhập</span></div>
+              <div class="chips"><span class="chip arm">Xe tăng</span><span class="chip arm">Pháo binh</span></div>
+              <p class="sp-look">To nhất; vòi phun như pháo.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Sếu</span></div>
+              <div class="chips"><span class="chip air">Máy bay</span></div>
+              <p class="sp-look">Bay thành hàng.</p>
+            </li>
+          </ul>
+        </li>
+        <li class="region">
+          <span class="k">Vùng 16 · 7 loài</span>
+          <h4>Đồi cát</h4>
+          <p class="scene">Cát nóng, ốc đảo hiếm.</p>
+          <ul class="sp">
+            <li>
+              <div class="sp-top"><span class="sp-name">Châu chấu sa mạc</span></div>
+              <div class="chips"><span class="chip inf">BB súng</span></div>
+              <p class="sp-look">Kéo đến thành mây.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Bọ hung</span><span class="joined">gia nhập</span></div>
+              <div class="chips"><span class="chip inf">BB súng máy</span><span class="chip arm">Pháo binh</span></div>
+              <p class="sp-look">Ôm súng máy; lăn viên phân làm đạn pháo.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Bọ cạp</span></div>
+              <div class="chips"><span class="chip inf">Chống giáp</span><span class="chip inf">Súng cối</span></div>
+              <p class="sp-look">Như ở vùng 11: đuôi chích, cong như nòng cối.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Kỳ nhông gai</span></div>
+              <div class="chips"><span class="chip inf">BB phòng không</span></div>
+              <p class="sp-look">Như nhím: gai khắp mình bắn lên trời.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Cáo sa mạc</span></div>
+              <div class="chips"><span class="chip arm">Trinh sát</span><span class="chip arm">Xe phòng không</span></div>
+              <p class="sp-look">Chạy nhanh; tai to làm ra-đa.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Lạc đà</span><span class="joined">gia nhập</span></div>
+              <div class="chips"><span class="chip arm">Xe tăng</span></div>
+              <p class="sp-look">Bền, chở được nhiều.</p>
+              <p class="sp-extra">Để dành: vận tải, tiếp tế (luật mới của vùng).</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Kền kền</span></div>
+              <div class="chips"><span class="chip air">Máy bay</span></div>
+              <p class="sp-look">Lượn vòng chờ thời.</p>
+            </li>
+          </ul>
+        </li>
+        <li class="region">
+          <span class="k">Vùng 17 · 6 loài</span>
+          <h4>Đèo núi</h4>
+          <p class="scene">Lối hẹp, vực sâu.</p>
+          <ul class="sp">
+            <li>
+              <div class="sp-top"><span class="sp-name">Nhạn</span></div>
+              <div class="chips"><span class="chip inf">BB súng</span><span class="chip inf">BB phòng không</span></div>
+              <p class="sp-look">Làm tổ trên vách đá, đông; bắn lên trời.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Ong đá</span></div>
+              <div class="chips"><span class="chip inf">BB súng máy</span></div>
+              <p class="sp-look">Như ong mật: chích liên thanh.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Dê núi</span><span class="joined">gia nhập</span></div>
+              <div class="chips"><span class="chip inf">Chống giáp</span><span class="chip arm">Trinh sát</span></div>
+              <p class="sp-look">Húc như bazooka; nhảy vách nhanh như xe địa hình.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Voọc</span></div>
+              <div class="chips"><span class="chip inf">Súng cối</span><span class="chip arm">Pháo binh</span></div>
+              <p class="sp-look">Như khỉ: ném đá từ vách, gây đá lở.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Lửng</span></div>
+              <div class="chips"><span class="chip arm">Xe tăng</span></div>
+              <p class="sp-look">Cứng đầu, không sợ gì.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Diều hâu</span><span class="joined">gia nhập</span></div>
+              <div class="chips"><span class="chip air">Máy bay</span><span class="chip arm">Xe phòng không</span></div>
+              <p class="sp-look">Mắt tinh như ra-đa.</p>
+            </li>
+          </ul>
+        </li>
+        <li class="region">
+          <span class="k">Vùng 18 · 5 loài</span>
+          <h4>Núi tuyết</h4>
+          <p class="scene">Tuyết dày, mặt băng.</p>
+          <ul class="sp">
+            <li>
+              <div class="sp-top"><span class="sp-name">Chim cánh cụt</span></div>
+              <div class="chips"><span class="chip inf">BB súng</span><span class="chip inf">Súng cối</span></div>
+              <p class="sp-look">Trượt bụng trên băng; ném cầu tuyết vòng cầu.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Sói</span><span class="joined">gia nhập</span></div>
+              <div class="chips"><span class="chip inf">Chống giáp</span><span class="chip inf">BB súng máy</span></div>
+              <p class="sp-look">Săn theo bầy.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Cáo tuyết</span></div>
+              <div class="chips"><span class="chip arm">Trinh sát</span><span class="chip arm">Xe phòng không</span></div>
+              <p class="sp-look">Như cáo sa mạc: nhanh, tai thính.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Bò Tây Tạng</span></div>
+              <div class="chips"><span class="chip arm">Xe tăng</span><span class="chip arm">Pháo binh</span></div>
+              <p class="sp-look">Lông dày như giáp; kéo máy bắn cầu tuyết.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Ngỗng trời</span></div>
+              <div class="chips"><span class="chip air">Máy bay</span><span class="chip inf">BB phòng không</span></div>
+              <p class="sp-look">Bay cao nhất; vác pháo hoa.</p>
+            </li>
+          </ul>
+        </li>
+        <li class="region enemy">
+          <span class="k">Vùng 19 · 7 loài</span>
+          <h4>Bãi rác lớn</h4>
+          <p class="scene">Núi rác, ống cống, băng chuyền. Sào huyệt của Bầy Cống.</p>
+          <ul class="sp">
+            <li>
+              <div class="sp-top"><span class="sp-name">Gián</span></div>
+              <div class="chips"><span class="chip inf">BB súng</span><span class="chip inf">BB súng máy</span></div>
+              <p class="sp-look">Rất đông, mạnh lên khi mất điện (I-143).</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Rắn</span></div>
+              <div class="chips"><span class="chip inf">Chống giáp</span></div>
+              <p class="sp-look">Ít, mạnh, nấp chờ phục kích (I-142).</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Ruồi</span></div>
+              <div class="chips"><span class="chip inf">BB phòng không</span></div>
+              <p class="sp-look">Bu quanh quân bay.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Chuột cống</span></div>
+              <div class="chips"><span class="chip inf">Súng cối</span><span class="chip arm">Trinh sát</span></div>
+              <p class="sp-look">Ném rác vòng cầu; chạy nhanh trong cống.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Gấu mèo</span></div>
+              <div class="chips"><span class="chip arm">Xe tăng</span><span class="chip arm">Pháo binh</span></div>
+              <p class="sp-look">Xe tăng chắp vá từ rác; máy bắn đá bắn rác.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Muỗi</span></div>
+              <div class="chips"><span class="chip air">Máy bay</span><span class="chip arm">Xe phòng không</span></div>
+              <p class="sp-look">Vo ve; vòi chích như nòng pháo phòng không.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Quạ</span><span class="joined">gia nhập</span></div>
+              <div class="chips"><span class="chip air">Máy bay</span></div>
+              <p class="sp-look">Không quân tinh nhuệ của Bầy Cống, đổi phe ở vùng này (I-124).</p>
+            </li>
+          </ul>
+        </li>
+        <li class="region enemy">
+          <span class="k">Vùng 20 · 6 loài</span>
+          <h4>Trung tâm thành phố</h4>
+          <p class="scene">Nhà cao tầng, quảng trường. Bầy Cống bản tinh nhuệ, không có loài mới; thêm trùm cuối.</p>
+          <ul class="sp">
+            <li>
+              <div class="sp-top"><span class="sp-name">Gián</span></div>
+              <div class="chips"><span class="chip inf">BB súng</span><span class="chip inf">BB súng máy</span></div>
+              <p class="sp-look">Bản tinh nhuệ.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Rắn</span></div>
+              <div class="chips"><span class="chip inf">Chống giáp</span></div>
+              <p class="sp-look">Bản tinh nhuệ.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Ruồi</span></div>
+              <div class="chips"><span class="chip inf">BB phòng không</span></div>
+              <p class="sp-look">Bản tinh nhuệ.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Chuột cống</span></div>
+              <div class="chips"><span class="chip inf">Súng cối</span><span class="chip arm">Trinh sát</span></div>
+              <p class="sp-look">Bản tinh nhuệ.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Gấu mèo</span></div>
+              <div class="chips"><span class="chip arm">Xe tăng</span><span class="chip arm">Pháo binh</span></div>
+              <p class="sp-look">Bản tinh nhuệ.</p>
+            </li>
+            <li>
+              <div class="sp-top"><span class="sp-name">Muỗi</span></div>
+              <div class="chips"><span class="chip air">Máy bay</span><span class="chip arm">Xe phòng không</span></div>
+              <p class="sp-look">Bản tinh nhuệ; quạ đã đổi phe nên muỗi gánh phần máy bay.</p>
+            </li>
+          </ul>
+        </li>
+    </ul>
+
+    <p class="warn"><b>Bầy Cống (I-374):</b> phe địch xuyên suốt (I-105) gồm gián, rắn, ruồi, chuột cống, gấu mèo, muỗi, quạ. Xuất hiện từ vùng 1 (gián, rắn), làm chủ vùng 19 và 20. Quạ là không quân tinh nhuệ và đổi phe ở vùng 19 (I-124); sau đó muỗi gánh phần máy bay. Đây là câu trả lời nháp cho câu hỏi phe địch dùng binh chủng nào (I-142, I-143).</p>
+
+    <h3>Gợi ý cho các binh chủng để dành (I-377)</h3>
+    <div class="scroll">
+      <table>
+        <thead><tr><th scope="col">Binh chủng để dành</th><th scope="col">Loài gợi ý</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Thuỷ binh</th><td>Vịt (vùng 2), rái cá (6), cá sấu (12), rùa (13), cá heo (14)</td></tr>
+          <tr><th scope="row">Trực thăng</th><td>Chuồn chuồn (5)</td></tr>
+          <tr><th scope="row">Công binh</th><td>Hải ly (6), mối (9), chuột chũi (11)</td></tr>
+          <tr><th scope="row">Bộ binh cơ giới</th><td>Kiến ngồi xe đồ chơi (1), lính cưỡi ngựa (15)</td></tr>
+          <tr><th scope="row">Vận tải, theo luật mới của vùng 14 và 16</th><td>Bồ nông (14), lạc đà (16)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Cần để ý</h3>
+    <ul class="plain">
+      <li><b>Nhận ra binh chủng khi con vật đổi theo vùng (I-375).</b> Người chơi phải nhận ra binh chủng bằng dáng xe và vũ khí, không bằng con vật: mọi xe tăng cùng một dáng, mọi bazooka cùng một ống, huy hiệu số con có thêm biểu tượng binh chủng. Con vật chỉ là người lái, người cầm.</li>
+      <li><b>Chi phí vẽ (I-376).</b> 116 loài, 187 cặp loài và binh chủng là rất nhiều hình. Cách giảm: vẽ ghép, xe và vũ khí vẽ một lần dùng chung, mỗi loài chỉ vẽ phần con vật gắn vào; và chỉ vẽ cặp nào màn chơi thật sự dùng.</li>
+      <li><b>Không có cá</b> vì đang tạm bỏ qua cá (I-166). Cá heo là thú nên vẫn có.</li>
+      <li><b>Vùng 15 đến 18 có thú nước ngoài</b> (hươu cao cổ, chim cánh cụt, bò Tây Tạng), vì danh sách vùng đã có ngựa, voi, lạc đà, sói.</li>
+      <li><b>Nếu chốt đặc tính con vật cho bộ binh (I-361),</b> các loài bộ binh của mỗi vùng nên có đặc tính hợp với địa hình vùng đó (I-369): đỉa và ốc bươu ở ruộng nước, ba khía ở bãi bùn.</li>
     </ul>
   </section>
 

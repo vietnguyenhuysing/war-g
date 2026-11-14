@@ -19,6 +19,8 @@ Mỗi vùng dạy đúng một luật mới và cho một đến hai loài mới
 
 ## Danh sách vùng (I-120)
 
+Loài bản địa của từng vùng (5 đến 8 loài, phủ đủ binh chủng) và bộ quân của Bầy Cống: [units.md](units.md) phần 13 (I-370 đến I-377).
+
 | Vùng | Tên | Số màn | Cảnh | Loài gia nhập | Luật mới |
 |---|---|---|---|---|---|
 | 1 | Bí ẩn trong khu phố | 7 | Trong nhà, mái nhà, sân sau, miệng cống | Chó, mèo, bồ câu, kiến (bầy khởi đầu, theo chủ dự án, I-130) | Luật cơ bản: đi, đánh, chiếm nguồn thức ăn |
@@ -88,5 +90,5 @@ Còn bỏ ngỏ ở vùng 1:
 ## Còn bỏ ngỏ
 
 - Con trùm của từng vùng là con gì.
-- Một số loài đã có trong sổ chưa được xếp vào vùng nào: mối, hải ly, thằn lằn, ong (bầy), chuột (chuột hiện thuộc phe Bầy Cống).
+- Một số loài đã có trong sổ chưa được xếp vào vùng nào: mối, hải ly, thằn lằn, ong (bầy), chuột (chuột hiện thuộc phe Bầy Cống). Đã xếp nháp ở units.md phần 13: mối vùng 9, hải ly vùng 6, thằn lằn vùng 14, ong vùng 4 và 17, chuột cống ở Bầy Cống.
 - Ai dựng 244 màn và bằng công cụ gì (I-127).

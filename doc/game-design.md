@@ -48,6 +48,7 @@ Nguyên tắc chung (D-032): mọi thứ đều tách nhánh và cấu hình đ�
 |---|---|---|
 | CDA | Mỗi loài đặc trưng cho một vùng: chó, mèo ở thành phố; kiến, gián, rết ở dưới đất. Bàn kỹ khi làm map cụ thể (I-168) | 3, 9 |
 | Claude | Thắng một vùng thì loài ở đó gia nhập bầy (I-109); mỗi vùng dạy một luật mới (I-121). Danh sách nháp 20 vùng: [regions.md](regions.md) | 9 |
+| CDA | Mỗi vùng 5 đến 8 loài, phủ được tất cả binh chủng (I-370). Danh sách nháp của Claude cho 20 vùng và bộ quân Bầy Cống: [units.md](units.md) phần 13 (I-371 đến I-377) | 4, 9 |
 
 ## 3. Binh chủng và khả năng
 

@@ -10,8 +10,8 @@
 | [gameplay.md](gameplay.md) | Gameplay: vòng lặp một lượt, luật giữ lại từ thể loại, điều chỉnh cho mobile, số liệu bốn quân vùng 1 (bản nháp, chưa chốt) |
 | [regions.md](regions.md) | 20 vùng của chuyến đi: số màn, cảnh, loài gia nhập, luật mới của từng vùng (bản nháp, chưa chốt) |
 | [reference/README.md](reference/README.md) | Tham khảo hình ảnh từ game gốc: chỉ có link tới trang ảnh chụp và bảng "nên để ý gì khi xem", không chứa file hình |
-| [units.md](units.md) | Binh chủng chi tiết: danh sách binh chủng, vũ khí, bảng sát thương vũ khí x lớp giáp, thông số từng quân, cách tính sát thương, di chuyển, khắc chế, item vũ khí, đặc tính con vật cho bộ binh (bản nháp, chưa chốt) |
-| [units.html](units.html) | Bản xem bằng trình duyệt của units.md: thẻ cho từng binh chủng, bảng sát thương và bảng khắc chế tô màu, phần "Thử một đòn" để tự tính một đòn đánh |
+| [units.md](units.md) | Binh chủng chi tiết: danh sách binh chủng, vũ khí, bảng sát thương vũ khí x lớp giáp, thông số từng quân, cách tính sát thương, di chuyển, khắc chế, item vũ khí, đặc tính con vật cho bộ binh, con vật của 20 vùng (bản nháp, chưa chốt) |
+| [units.html](units.html) | Bản xem bằng trình duyệt của units.md: thẻ cho từng binh chủng, bảng sát thương và bảng khắc chế tô màu, phần "Thử một đòn" để tự tính một đòn đánh, thẻ con vật của 20 vùng |
 | [roadmap.md](roadmap.md) | Kế hoạch làm game chia mười phase (bản nháp 3, chưa chốt); các bản nháp cũ ở cuối file |
 
 Quy tắc làm việc nằm ở [../CLAUDE.md](../CLAUDE.md).
