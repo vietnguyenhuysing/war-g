@@ -135,6 +135,7 @@ Bảng khả năng nháp cho các loài đã nhắc tới (I-192), viết trư�
 | Gác lại | Năm phương án không ngẫu nhiên ở bên dưới (I-210 đến I-214) và thanh né (I-228) | – |
 | Đã chốt | Mồi né (I-238): để nguyên, không thêm luật chặn; thử trên prototype rồi xét lại (D-020) | 1 |
 | Claude | Ở vùng 1 chỉ mèo có né (I-216) | 1 |
+| Claude | Loạt gợi ý về chỉ số, làm theo yêu cầu của chủ dự án: công và thủ theo cách lai (số gốc lấy từ bảng, Công và Thủ là phần trăm cộng thêm, che chắn nhập vào Thủ) hoặc cách mỗi con một đòn (I-394 đến I-398); các chỉ số có thể thêm như sức phản đòn, xuyên che chắn, hệ số chiếm, chỗ, tầm nhìn (I-399 đến I-406); cách đặt con số (I-407 đến I-410); cách hiện cho người chơi (I-411 đến I-414); cường hoá và độ khó (I-415 đến I-417); các chỉ số khuyên chưa nên thêm (I-418). Chưa ý nào được chốt. Bảng brainstorm: [brainstorm.html](brainstorm.html), chủ đề 15 | 1, 5, 9 |
 
 Lý do của I-193: đã bỏ bạo kích để tránh may rủi thì né theo xác suất cũng là may rủi cùng loại. Một đòn trượt vì xui làm người chơi thấy thua oan, trái với tiêu chí 3 (hiểu vì sao thắng thua).
 

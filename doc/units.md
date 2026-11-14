@@ -55,6 +55,8 @@ Khắc chế tính theo **vũ khí x lớp giáp** (I-344): mỗi binh chủng m
 
 **Còn chỉ số công và thủ (câu hỏi I-323)?** Với cách tính vũ khí x giáp thì không cần hai con số riêng. "Công" chính là hàng của vũ khí trong bảng sát thương; "thủ" là lớp giáp cộng che chắn của ô đang đứng cộng né. Trang chi tiết binh chủng vẫn có thể vẽ hai thanh công và thủ cho dễ nhìn, nhưng chúng được tính ra từ bảng, không phải con số người làm game điền tay.
 
+**Loạt gợi ý về chỉ số (I-394 đến I-418).** Bốn cách làm công và thủ, các chỉ số có thể thêm, cách đặt con số và cách hiện cho người chơi nằm ở [brainstorm.html](brainstorm.html), chủ đề 15. Chưa ý nào được chốt, nên bảng thông số ở phần 5 chưa đổi theo các gợi ý đó.
+
 ## 3. Danh sách binh chủng
 
 Mười binh chủng nháp, chia theo nhóm. Con vật chỉ là gợi ý hình ảnh.
@@ -327,6 +329,7 @@ D-029 nói mỗi máu hồi tốn 10% giá quân. Thang cũ là đội 10 máu, 
 | Phe địch dùng binh chủng nào | I-142, I-143 |
 | Có thêm đặc tính con vật cho bộ binh không; bản gọn hay bản rộng | I-361, I-362 |
 | Bầy có nhiều loài cùng làm một binh chủng bộ binh thì loài nào ra trận | I-387, D-037 |
+| Công và thủ làm theo cách nào; có thêm chỉ số nào không | I-323, I-394 đến I-406 |
 
 ## 12. Đặc tính con vật cho bộ binh (đang xét)
 

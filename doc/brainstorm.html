@@ -269,6 +269,44 @@
   .k-sub { font-size: 12px; text-anchor: middle; fill: var(--note-ink); opacity: .75; }
   .k-line { fill: none; stroke: var(--ink); stroke-width: 2; }
   .k-head { fill: var(--ink); }
+  /* Bảng chỉ số gợi ý (chủ đề 15) */
+  .s-fig { margin: 22px 0 0; }
+  .s-wrap {
+    overflow-x: auto; background: var(--panel);
+    border: 2px solid var(--ink); border-radius: 14px; box-shadow: var(--shadow);
+  }
+  .s-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 14px; }
+  .s-table th, .s-table td { padding: 8px 12px; text-align: left; vertical-align: top; border-top: 1px solid var(--line); }
+  .s-table thead th {
+    border-top: 0; font-size: 12px; letter-spacing: .06em; text-transform: uppercase;
+    color: var(--muted); white-space: nowrap;
+  }
+  .s-table tbody th, .s-table thead th:first-child {
+    position: sticky; left: 0; z-index: 1; background: var(--panel); border-right: 1px solid var(--line);
+  }
+  .s-table tbody th { font-weight: 700; white-space: nowrap; }
+  .s-table td { min-width: 8.5em; }
+  .s-st {
+    display: inline-block; padding: 0 9px; border-radius: 999px;
+    font-size: 12px; font-weight: 700; line-height: 1.8; white-space: nowrap; color: var(--note-ink);
+  }
+  .s-fix { background: var(--c-ux); }
+  .s-draft { background: var(--c-gameplay); }
+  .s-new { background: var(--c-story); }
+  .s-later { background: transparent; border: 1.5px dashed var(--line); color: var(--muted); }
+  .s-fig .legend { margin-top: 12px; }
+  .s-fig figcaption { margin-top: 10px; font-size: 14px; color: var(--muted); max-width: 75ch; }
+  /* Ý Claude khuyên chưa nên thêm: nền trong, viền liền */
+  .note.hold {
+    background: transparent; color: var(--ink);
+    border: 2px solid var(--line); box-shadow: none; border-radius: 12px;
+  }
+  .note.hold .tag { background: transparent; border: 1px solid var(--line); }
+  /* Nhánh màu xám ở chế độ tối: chữ sáng để đọc được */
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .branch-sec[style*="var(--line)"] .branch-head h3,
+    :root:not([data-theme="light"]) .branch-sec[style*="var(--line)"] .note.open .tag { color: var(--ink); }
+  }
 
   footer { margin-top: 48px; padding-top: 14px; border-top: 2px dashed var(--line); font-size: 14px; color: var(--muted); }
 
@@ -299,6 +337,7 @@
       <li><a href="#lobby">12 · Màn hình lobby</a></li>
       <li><a href="#binh-chung-ui">13 · Danh sách và chi tiết binh chủng</a></li>
       <li><a href="#binh-chung-that">14 · Binh chủng theo đời thực</a></li>
+      <li><a href="#chi-so">15 · Chỉ số của binh lính</a></li>
     </ul>
   </header>
 
@@ -3952,8 +3991,361 @@
     </section>
   </section>
 
+  <!-- CHỦ ĐỀ 15 -->
+  <section class="topic" id="chi-so">
+    <div class="topic-head">
+      <span class="topic-num">CHỦ ĐỀ 15</span>
+      <h2>Chỉ số của binh lính</h2>
+    </div>
+    <span class="stamp">Đang bàn · 14/11/2026 · loạt gợi ý của Claude · chưa có gì chốt</span>
+
+    <div class="answer">
+      <p class="label">Gợi ý chính của Claude</p>
+      <ul class="chain">
+        <li><span>Bảng vũ khí x giáp cho số gốc</span></li>
+        <li><span>Công và Thủ là phần trăm cộng thêm</span></li>
+        <li><span>Che chắn nhập vào Thủ</span></li>
+      </ul>
+      <p>Giữ bảng vũ khí x lớp giáp để nhìn là đoán được ai khắc ai. Thêm hai con số Công và Thủ, mặc định bằng 0, để địa hình, nhà, item và cường hoá có chung một chỗ cộng vào. Khi Công và Thủ bằng 0 thì kết quả giống hệt bản nháp đang có, nên không phải đổi số nào trong <a href="units.html"><b>units.html</b></a>.</p>
+      <p class="not">Chủ dự án bảo làm một loạt gợi ý về chỉ số. Chưa con số nào của quân được chốt; số ở đây là số nháp để dễ hình dung.</p>
+    </div>
+
+    <figure class="s-fig">
+      <div class="s-wrap" tabindex="0" role="region" aria-label="Bảng chỉ số gợi ý cho một quân">
+        <table class="s-table">
+          <thead>
+            <tr><th scope="col">Chỉ số</th><th scope="col">Bộ binh súng</th><th scope="col">Xe tăng</th><th scope="col">Hiện ở đâu</th><th scope="col">Tình trạng</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Số con</th><td>30</td><td>3</td><td>Trên quân</td><td><span class="s-st s-fix">Luật đã chốt</span></td></tr>
+            <tr><th scope="row">Máu mỗi con</th><td>10</td><td>120</td><td>Trang chi tiết</td><td><span class="s-st s-fix">Luật đã chốt</span></td></tr>
+            <tr><th scope="row">Tổng máu</th><td>300</td><td>360</td><td>Thanh máu trên quân</td><td><span class="s-st s-fix">Luật đã chốt</span></td></tr>
+            <tr><th scope="row">Vũ khí</th><td>Súng trường</td><td>Pháo xe tăng</td><td>Bảng thông tin</td><td><span class="s-st s-draft">Bản nháp</span></td></tr>
+            <tr><th scope="row">Lớp giáp</th><td>Không giáp</td><td>Giáp nặng</td><td>Bảng thông tin</td><td><span class="s-st s-draft">Bản nháp</span></td></tr>
+            <tr><th scope="row">Công</th><td>0</td><td>0</td><td>Bảng thông tin</td><td><span class="s-st s-new">Gợi ý mới</span></td></tr>
+            <tr><th scope="row">Thủ</th><td>0, cộng ô đang đứng</td><td>0, cộng ô đang đứng</td><td>Bảng thông tin</td><td><span class="s-st s-new">Gợi ý mới</span></td></tr>
+            <tr><th scope="row">Bước đi</th><td>3, đi chân</td><td>4, bánh xích</td><td>Bảng thông tin</td><td><span class="s-st s-draft">Bản nháp</span></td></tr>
+            <tr><th scope="row">Tầm đánh</th><td>1</td><td>1</td><td>Bảng thông tin</td><td><span class="s-st s-draft">Bản nháp</span></td></tr>
+            <tr><th scope="row">Né</th><td>Gốc 2%, giảm 50%</td><td>Gốc 1%, giảm 30%</td><td>Bảng thông tin</td><td><span class="s-st s-fix">Luật đã chốt</span></td></tr>
+            <tr><th scope="row">Giá</th><td>1 lương thực</td><td>5 lương thực, 2 xăng</td><td>Menu gọi quân</td><td><span class="s-st s-fix">Luật đã chốt</span></td></tr>
+            <tr><th scope="row">Chiếm nhà</th><td>Có</td><td>Không</td><td>Trang chi tiết</td><td><span class="s-st s-fix">Luật đã chốt</span></td></tr>
+            <tr><th scope="row">Hệ số chiếm</th><td>1</td><td>Không có</td><td>Trang chi tiết</td><td><span class="s-st s-new">Gợi ý mới</span></td></tr>
+            <tr><th scope="row">Sức phản đòn</th><td>100%</td><td>100%</td><td>Trang chi tiết</td><td><span class="s-st s-new">Gợi ý mới</span></td></tr>
+            <tr><th scope="row">Xuyên che chắn</th><td>0</td><td>0</td><td>Trang chi tiết</td><td><span class="s-st s-new">Gợi ý mới</span></td></tr>
+            <tr><th scope="row">Tầm nhìn</th><td>2 ô</td><td>3 ô</td><td>Trang chi tiết, từ vùng 9</td><td><span class="s-st s-later">Để dành</span></td></tr>
+            <tr><th scope="row">Chỗ</th><td>1</td><td>2</td><td>Menu gọi quân</td><td><span class="s-st s-later">Để dành</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul class="legend">
+        <li><span class="s-st s-fix">Luật đã chốt</span> luật thì đã chốt, con số vẫn là nháp</li>
+        <li><span class="s-st s-draft">Bản nháp</span> đã có trong units.html</li>
+        <li><span class="s-st s-new">Gợi ý mới</span> ý của chủ đề này</li>
+        <li><span class="s-st s-later">Để dành</span> chỉ thêm khi có luật đi kèm</li>
+      </ul>
+      <figcaption>Một quân sẽ có những chỉ số nào nếu theo các gợi ý bên dưới. Hai cột ví dụ lấy số từ bản nháp trong units.html. "Bảng thông tin" là bảng hiện dưới bản đồ khi chọn một quân (chủ đề 11).</figcaption>
+    </figure>
+
+    <section class="branch-sec" id="chi-so-cong-thu" style="--c: var(--c-gameplay)">
+      <div class="branch-head">
+        <h3>Công và thủ: bốn cách làm</h3>
+        <span class="q">Chủ dự án ghi "công, thủ, né, máu"; bản nháp đang không có công và thủ</span>
+        <span class="pill">Claude nghiêng về cách 3</span>
+      </div>
+      <ul class="notes">
+        <li class="note">
+          <span class="k">Cách 1 · bản nháp đang dùng</span>
+          <h4>Chỉ dùng bảng</h4>
+          <p>Không có con số công thủ. Sức đánh là hàng của vũ khí trong bảng, sức chịu là lớp giáp.</p>
+          <p>Khắc chế rõ nhất, nhưng cường hoá và item không có chỗ để cộng.</p>
+          <div class="tags"><span class="tag">I-344</span><span class="tag">I-323</span></div>
+        </li>
+        <li class="note">
+          <span class="k">Cách 2 · sát ghi chú của chủ dự án nhất</span>
+          <h4>Công trừ Thủ</h4>
+          <p>Mỗi quân có Công và Thủ. Đòn đánh là Công nhân hệ số khắc chế rồi trừ Thủ.</p>
+          <p>Quen với người chơi mobile, dễ cường hoá. Nhưng khắc chế mờ đi, và phép trừ thẳng dễ ra đòn bằng 0.</p>
+          <div class="tags"><span class="tag">I-172</span><span class="tag">I-194</span></div>
+        </li>
+        <li class="note">
+          <span class="k">Cách 3 · Claude nghiêng về cách này</span>
+          <h4>Bảng cho số gốc, Công và Thủ cộng phần trăm</h4>
+          <p>Sát thương = số gốc x số con còn / số con đủ x (100 + Công − Thủ)%.</p>
+          <p>Kiến bắn bộ binh đang nấp trong nhà có Thủ 20: 110 x 80% = 88. Kẹp trong khoảng 30% đến 200% để không quân nào thành bất tử.</p>
+          <div class="tags"><span class="tag">I-394</span></div>
+        </li>
+        <li class="note">
+          <span class="k">Cách 4 · đáng thử trên giấy</span>
+          <h4>Mỗi con một đòn, giáp trừ từng đòn</h4>
+          <p>30 kiến, mỗi con đánh 4: gặp bộ binh ra 120, gặp xe tăng giáp 3 chỉ còn 30. 15 chó vác bazooka, mỗi con đánh 13: gặp xe tăng vẫn ra 150.</p>
+          <p>Đông mà yếu thì sợ giáp, đúng lẽ thường. Nhưng bazooka bắn bộ binh cũng mạnh như bắn xe, phải thêm luật riêng.</p>
+          <div class="tags"><span class="tag">I-395</span><span class="tag">D-034</span></div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="branch-sec" id="chi-so-nguon" style="--c: var(--c-ux)">
+      <div class="branch-head">
+        <h3>Công và Thủ lấy từ đâu</h3>
+        <span class="q">Nếu theo cách 3</span>
+        <span class="pill">Claude đề xuất</span>
+      </div>
+      <ul class="notes">
+        <li class="note">
+          <span class="k">Địa hình</span>
+          <h4>Che chắn nhập vào Thủ</h4>
+          <p>Mỗi điểm che chắn của ô là Thủ +10: thảm +10, gầm tủ +20, nhà +10 đến +40. Người chơi chỉ phải nhớ một con số.</p>
+          <p>Quân bay vẫn không nhận Thủ từ ô.</p>
+          <div class="tags"><span class="tag">I-396</span><span class="tag">I-352</span></div>
+        </li>
+        <li class="note">
+          <span class="k">Địa hình tăng sức mạnh</span>
+          <h4>Chỗ cao cộng Công và tầm</h4>
+          <p>Đứng trên bàn, tủ mà đánh xuống: Công +10. Quân bắn xa đứng trên đó: tầm +1. Khỉ và tắc kè hoa cầm súng cối mà có đặc tính leo thì rất hợp.</p>
+          <p>Đồ đạc đang có che chắn 2; thêm cả Công thì thành pháo đài, nên bớt còn 1.</p>
+          <div class="tags"><span class="tag">I-397</span><span class="tag">I-172</span><span class="tag">I-388</span></div>
+        </li>
+        <li class="note">
+          <span class="k">Số gốc</span>
+          <h4>Công gốc và Thủ gốc mặc định bằng 0</h4>
+          <p>Chỉ đặt khác 0 khi cần tách hai binh chủng dùng chung vũ khí hoặc chung lớp giáp. Ví dụ xe trinh sát Công −20 để bắn yếu hơn bộ binh súng máy dù cùng cầm súng máy.</p>
+          <p>Càng ít số khác 0 càng tốt: mỗi số là một ngoại lệ phải nhớ.</p>
+          <div class="tags"><span class="tag">I-398</span><span class="tag">I-356</span></div>
+        </li>
+        <li class="note">
+          <span class="k">Các nguồn khác</span>
+          <h4>Nhà, item, cường hoá, sao</h4>
+          <p>Cùng cộng vào hai con số đó, mỗi nguồn một dòng trong bảng thông tin. Không nguồn nào cần công thức riêng.</p>
+          <div class="tags"><span class="tag">I-394</span><span class="tag">I-185</span><span class="tag">I-347</span></div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="branch-sec" id="chi-so-them" style="--c: var(--c-armor)">
+      <div class="branch-head">
+        <h3>Chỉ số có thể thêm</h3>
+        <span class="q">Mỗi chỉ số thêm vào là một thứ người chơi phải học</span>
+        <span class="pill">Claude đề xuất</span>
+      </div>
+      <ul class="notes">
+        <li class="note">
+          <span class="k">Nên thử ở prototype</span>
+          <h4>Sức phản đòn</h4>
+          <p>Phần trăm sức đánh khi đánh trả, mặc định 100. Bộ binh súng máy 130 (quân giữ chốt), xe trinh sát 70 (quân đánh nhanh).</p>
+          <p>Đánh thẳng vào ổ súng máy thì đau, nên phải gọi súng cối: có phối hợp binh chủng mà không cần thêm luật.</p>
+          <div class="tags"><span class="tag">I-400</span></div>
+        </li>
+        <li class="note">
+          <span class="k">Nên thử ở prototype</span>
+          <h4>Xuyên che chắn</h4>
+          <p>Bỏ qua một phần Thủ đến từ ô đang đứng. Súng cối và bom bỏ qua 20.</p>
+          <p>Thắng là phải chiếm hết nhà, nên ván nào cũng có quân cố thủ trong nhà. Cần một quân chuyên moi chúng ra.</p>
+          <div class="tags"><span class="tag">I-401</span><span class="tag">D-017</span></div>
+        </li>
+        <li class="note">
+          <span class="k">Cần chỉnh thì dùng</span>
+          <h4>Hệ số chiếm</h4>
+          <p>Mỗi lượt nhà mất số máu bằng số con x hệ số chiếm, mặc định 1. Chỉnh được tốc độ chiếm mà không đụng số con, vốn còn quyết định sức đánh.</p>
+          <p>Công binh sau này có thể là 2.</p>
+          <div class="tags"><span class="tag">I-399</span><span class="tag">D-033</span></div>
+        </li>
+        <li class="note">
+          <span class="k">Nếu có giới hạn số quân</span>
+          <h4>Chỗ</h4>
+          <p>Mỗi bên có 8 chỗ; bộ binh chiếm 1, xe và máy bay chiếm 2. Cuối ván thừa lương thực cũng không gọi được toàn xe tăng, và một lượt không dài ra.</p>
+          <div class="tags"><span class="tag">I-404</span><span class="tag">I-150</span></div>
+        </li>
+        <li class="note">
+          <span class="k">Từ vùng 9</span>
+          <h4>Tầm nhìn</h4>
+          <p>Chỉ cần khi có sương mù hoặc bóng tối. Nháp: bộ binh 2 ô, xe 3, máy bay 4, xe trinh sát 5. Trước vùng 9 game không hiện chỉ số này.</p>
+          <div class="tags"><span class="tag">I-403</span><span class="tag">I-026</span></div>
+        </li>
+        <li class="note">
+          <span class="k">Để dành</span>
+          <h4>Sát thương lan</h4>
+          <p>Súng cối, máy bắn đá, bom gây thêm 30% lên các ô kề mục tiêu. Buộc người chơi giãn đội hình.</p>
+          <p>Bản đồ nhỏ nên rất mạnh, và phần xem trước phải hiện nhiều con số hơn.</p>
+          <div class="tags"><span class="tag">I-402</span></div>
+        </li>
+        <li class="note">
+          <span class="k">Để dành</span>
+          <h4>Sao kinh nghiệm trong trận</h4>
+          <p>Hạ một đội địch thì lên 1 sao, tối đa 3; mỗi sao Công +5, Thủ +5; hết trận là mất.</p>
+          <p>Cho người chơi lý do giữ quân sống, nhưng bên đang thắng lại càng mạnh.</p>
+          <div class="tags"><span class="tag">I-405</span></div>
+        </li>
+        <li class="note">
+          <span class="k">Để dành</span>
+          <h4>Đi tiếp sau khi đánh</h4>
+          <p>Xe trinh sát đánh xong được đi nốt số bước còn lại: đánh rồi rút.</p>
+          <p>Thêm một thao tác trên điện thoại và làm nút hoàn tác rắc rối hơn.</p>
+          <div class="tags"><span class="tag">I-406</span><span class="tag">I-043</span></div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="branch-sec" id="chi-so-dat-so" style="--c: var(--c-art)">
+      <div class="branch-head">
+        <h3>Cách đặt con số</h3>
+        <span class="q">Để mười binh chủng không nhoè vào nhau</span>
+        <span class="pill">Claude đề xuất</span>
+      </div>
+      <ul class="notes">
+        <li class="note">
+          <span class="k">Thang máu</span>
+          <h4>Mọi đội đúng 300 máu</h4>
+          <p>Một phần mười luôn là 30 máu, thanh máu của mọi quân so được với nhau, 150 trong bảng luôn là nửa cây máu. Độ bền khác nhau nằm ở lớp giáp và Thủ.</p>
+          <p>Bản nháp đang để 240 đến 360. Đổi thì bớt một cần chỉnh.</p>
+          <div class="tags"><span class="tag">I-407</span><span class="tag">I-357</span><span class="tag">I-360</span></div>
+        </li>
+        <li class="note">
+          <span class="k">Phép thử</span>
+          <h4>Mỗi binh chủng một đỉnh, một đáy</h4>
+          <p>Mỗi binh chủng có đúng một thứ nhất game và ít nhất một thứ thuộc hàng tệ nhất, để nhớ được nó bằng một câu.</p>
+          <p>Soát bản nháp: bộ binh súng máy và bộ binh phòng không chưa có đỉnh rõ.</p>
+          <div class="tags"><span class="tag">I-408</span></div>
+        </li>
+        <li class="note">
+          <span class="k">Công cụ làm game</span>
+          <h4>Giá tính từ điểm chỉ số</h4>
+          <p>Quy mỗi chỉ số ra điểm, cộng lại thành giá. Người chơi không thấy; người làm game thì khỏi đoán giá khi thêm binh chủng thứ 11. Phần né đã làm thử.</p>
+          <div class="tags"><span class="tag">I-409</span><span class="tag">I-240</span></div>
+        </li>
+        <li class="note">
+          <span class="k">Nhẩm được</span>
+          <h4>Số tròn</h4>
+          <p>Số gốc trong bảng là bội của 5 hoặc 10, Công và Thủ đi từng bậc 5 hoặc 10, máu mỗi con chia hết tổng máu. Người chơi nhẩm ra kết quả trước khi bấm.</p>
+          <div class="tags"><span class="tag">I-410</span></div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="branch-sec" id="chi-so-hien" style="--c: var(--c-progress)">
+      <div class="branch-head">
+        <h3>Hiện cho người chơi thế nào</h3>
+        <span class="q">Mười mấy chỉ số trên một màn hình điện thoại</span>
+        <span class="pill">Claude đề xuất</span>
+      </div>
+      <ul class="notes">
+        <li class="note">
+          <span class="k">Bố cục</span>
+          <h4>Ba tầng hiển thị</h4>
+          <p>Trên quân: số con và thanh máu. Bảng thông tin khi chọn quân: vũ khí, giáp, Công, Thủ, bước, tầm, né. Trang chi tiết khi bấm giữ: mọi thứ còn lại.</p>
+          <div class="tags"><span class="tag">I-411</span><span class="tag">I-320</span></div>
+        </li>
+        <li class="note">
+          <span class="k">Tab Chỉ số</span>
+          <h4>Năm thanh tóm tắt</h4>
+          <p>Đánh bộ binh, Đánh xe, Đánh máy bay, Bền, Cơ động; mỗi thanh 1 đến 5 nấc, game tự tính từ file cấu hình.</p>
+          <p>Thay cho năm thanh máu, công, thủ, bước, tầm của bản phác trước.</p>
+          <div class="tags"><span class="tag">I-412</span><span class="tag">I-317</span><span class="tag">I-323</span></div>
+        </li>
+        <li class="note">
+          <span class="k">Bảng thông tin</span>
+          <h4>Chỉ số đổi màu khi được cộng trừ</h4>
+          <p>Thủ hiện màu xanh khi ô đang đứng cộng thêm, màu đỏ khi bị trừ. Chạm vào thì hiện từng nguồn: thảm +10, nhà +10.</p>
+          <div class="tags"><span class="tag">I-413</span></div>
+        </li>
+        <li class="note">
+          <span class="k">Xem trước đòn đánh</span>
+          <h4>Bấm giữ để xem từng dòng</h4>
+          <p>Mặc định chỉ hiện kết quả. Bấm giữ thì hiện cách ra số: gốc 110, còn 20 trên 30 con, Thủ 20, ra 59.</p>
+          <div class="tags"><span class="tag">I-414</span><span class="tag">I-351</span></div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="branch-sec" id="chi-so-cuong-hoa" style="--c: var(--c-story)">
+      <div class="branch-head">
+        <h3>Cường hoá và độ khó</h3>
+        <span class="q">Chỉ số lớn dần thì giữ cân bằng thế nào</span>
+        <span class="pill">Claude đề xuất</span>
+      </div>
+      <ul class="notes">
+        <li class="note">
+          <span class="k">Giữ bản đồ</span>
+          <h4>Cường hoá không đụng bước đi và tầm đánh</h4>
+          <p>Chỉ cộng Công, Thủ, máu mỗi con; mỗi bậc một lượng nhỏ; có trần theo vùng.</p>
+          <p>Bước đi và tầm đánh quyết định bản đồ: đổi hai số này là hỏng các màn đã dựng.</p>
+          <div class="tags"><span class="tag">I-415</span><span class="tag">I-201</span></div>
+        </li>
+        <li class="note">
+          <span class="k">Chọn, không cày</span>
+          <h4>Mỗi binh chủng hai nhánh, chọn một</h4>
+          <p>Bộ binh súng: Đông hơn (+3 con, chiếm nhanh hơn) hoặc Lì hơn (Thủ +10). Đổi nhánh lúc nào cũng được, không mất gì.</p>
+          <div class="tags"><span class="tag">I-416</span><span class="tag">I-185</span></div>
+        </li>
+        <li class="note">
+          <span class="k">Cảnh giác</span>
+          <h4>Màn khó không phải vì địch được nhân chỉ số</h4>
+          <p>Khó hơn nhờ đội hình, bản đồ, số nhà. Nếu buộc phải cộng chỉ số cho địch thì không quá 20 và ghi rõ ở bảng trước trận.</p>
+          <p>Không thì cường hoá thành bắt buộc, chiến thuật thành cày.</p>
+          <div class="tags"><span class="tag">I-417</span></div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="branch-sec" id="chi-so-chua-nen" style="--c: var(--line)">
+      <div class="branch-head">
+        <h3>Claude khuyên chưa nên thêm</h3>
+        <span class="q">Vẫn ghi lại để sau này xét</span>
+      </div>
+      <ul class="notes">
+        <li class="note hold">
+          <span class="k">Chưa nên</span>
+          <h4>Đạn và nhiên liệu trong trận</h4>
+          <p>Ván ngắn, thêm một thứ phải canh. Đã đề xuất bỏ từ trước.</p>
+          <div class="tags"><span class="tag">I-418</span><span class="tag">I-148</span></div>
+        </li>
+        <li class="note hold">
+          <span class="k">Chưa nên</span>
+          <h4>Sĩ khí</h4>
+          <p>Khó hiện rõ trên màn hình nhỏ; quân tự yếu đi mà người chơi không hiểu vì sao.</p>
+          <div class="tags"><span class="tag">I-418</span></div>
+        </li>
+        <li class="note hold">
+          <span class="k">Chưa nên</span>
+          <h4>Ai nhanh hơn thì đánh trước</h4>
+          <p>Luật "ai tới lượt thì đánh trước" đã đủ rõ. Thêm chỉ số tốc độ thì phần xem trước khó đoán.</p>
+          <div class="tags"><span class="tag">I-418</span></div>
+        </li>
+        <li class="note hold">
+          <span class="k">Chưa nên</span>
+          <h4>Phí nuôi quân mỗi lượt</h4>
+          <p>Kinh tế đang là số nhỏ; trừ thêm mỗi lượt làm ván dài ra, trong khi phải chiếm hết nhà mới thắng.</p>
+          <div class="tags"><span class="tag">I-418</span><span class="tag">D-018</span></div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="branch-sec" id="chi-so-mo" style="--c: var(--line)">
+      <div class="branch-head">
+        <h3>Còn bỏ ngỏ</h3>
+        <span class="q">Chưa cần giải ngay</span>
+      </div>
+      <ul class="notes">
+        <li class="note open">
+          <h4>Công và thủ theo cách nào trong bốn cách?</h4>
+          <p>Chọn cách nào thì bảng chỉ số ở đầu chủ đề đổi theo cách đó.</p>
+          <div class="tags"><span class="tag">I-323</span></div>
+        </li>
+        <li class="note open">
+          <h4>Tổng máu bằng nhau hay khác nhau?</h4>
+          <p>300 cho mọi đội, hay 240 đến 360 như bản nháp.</p>
+          <div class="tags"><span class="tag">I-407</span><span class="tag">I-357</span></div>
+        </li>
+        <li class="note open">
+          <h4>Có giới hạn số quân mỗi bên không?</h4>
+          <p>Có thì mới cần chỉ số Chỗ.</p>
+          <div class="tags"><span class="tag">I-150</span><span class="tag">I-404</span></div>
+        </li>
+      </ul>
+    </section>
+  </section>
+
   <footer>
-    Nguồn: <a href="design-principles.md">design-principles.md</a> và <a href="ideas.md">ideas.md</a>. Bản sắp xếp đầy đủ: <a href="game-design.md">game-design.md</a>. Kế hoạch phase: <a href="roadmap.md">roadmap.md</a>. Cập nhật lần cuối: 13/11/2026.
+    Nguồn: <a href="design-principles.md">design-principles.md</a> và <a href="ideas.md">ideas.md</a>. Bản sắp xếp đầy đủ: <a href="game-design.md">game-design.md</a>. Kế hoạch phase: <a href="roadmap.md">roadmap.md</a>. Cập nhật lần cuối: 14/11/2026.
   </footer>
 </div>
 </body>
