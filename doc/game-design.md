@@ -125,7 +125,7 @@ Bảng khả năng nháp cho các loài đã nhắc tới (I-192), viết trư�
 | CDA | Các chỉ số: công, thủ, né tránh, máu, ...; tham khảo game gốc (I-172) | 1 |
 | CDA | Không làm bạo kích (I-173, đã chốt) | – |
 | CDA | Tận dụng địa hình để tăng sức mạnh (I-172) | 1 |
-| Claude | Sát thương = công x máu còn lại / 10, trừ thủ, trừ che chắn địa hình; ra số nguyên, hiện trước khi xác nhận (I-194) | 1 |
+| Claude | Sát thương = công x máu còn lại / 10, trừ thủ, trừ che chắn địa hình; ra số nguyên, hiện trước khi xác nhận (I-194). Phần nhân theo máu còn lại đã thay bằng số con (D-034); thứ tự tính nháp mới nhất ở [units.md](units.md) phần 6 (I-351); công và thủ có là con số riêng hay không thì chưa chốt (I-323) | 1 |
 | Đã chốt | Máu và số con là hai chỉ số riêng: máu hết thì quân bị diệt; số con dùng khi chiếm công trình và giảm theo máu. Ví dụ kiến 30 con, tổng máu 300, mỗi con 10 máu; mất 100 máu thì còn 200 máu, 20 con (I-324, D-033) | 1 |
 | Claude | Số con = máu còn lại chia máu mỗi con, làm tròn lên (I-325). Mỗi loài có số con và máu mỗi con riêng; loài đông con chiếm nhà nhanh hơn (I-326) | 1 |
 | Đã chốt | Sức đánh của đội giảm theo số con còn lại (I-328, D-034). Công thức nháp: sát thương lúc đủ đội x số con còn lại / số con ban đầu (I-330) | 1 |

@@ -6,6 +6,8 @@ Mọi con số trong file này là số khởi điểm để làm prototype. Ch�
 
 **Cập nhật 2026-11-13:** chủ dự án đã gửi thêm ghi chú về chỉ số, cứ điểm và tài nguyên, được sắp xếp trong [game-design.md](game-design.md). Ba chỗ trong file này đã cũ so với ghi chú đó: luật chiếm (nay là thanh máu của nhà, I-198), điều kiện thắng (nay là chiếm hết cứ điểm, D-017) và tài nguyên (nay có thêm xăng, I-183). Phần vòng lặp một lượt và điều khiển trên điện thoại vẫn dùng được.
 
+**Cập nhật 2026-11-14:** phần số liệu quân trong file này cũng đã cũ, gồm "mỗi quân có 10 máu" (I-146), bảng "Bốn quân của vùng 1" tính theo loài (I-158), bảng sát thương và cách tính đi kèm. Những gì đã chốt sau đó: máu và số con là hai chỉ số riêng (D-033), sức đánh giảm theo số con chứ không theo máu (D-034), chỉ số và khắc chế gắn với binh chủng chứ không gắn với loài (D-035), quân chiếm được nhà là lính bộ nói chung, không còn riêng kiến (D-026). Bản nháp số liệu quân hiện tại nằm ở [units.md](units.md); con số ở đó cũng chưa chốt.
+
 ## Một câu
 
 Hai bầy thú lần lượt đi quân trên một bản đồ ô vuông nhỏ; chiếm nguồn thức ăn để gọi thêm quân, dùng địa hình và khắc chế để thắng trong một ván 5 đến 10 phút.
@@ -54,6 +56,8 @@ Thêm ba thứ game tham khảo không có mà mobile cần:
 - Chơi lại màn ngay bằng một nút (I-163), và chấm một đến ba sao (I-126).
 
 ## Bốn quân của vùng 1 (I-158)
+
+**Phần này đã cũ** (xem ghi chú ngày 2026-11-14 ở đầu file). Số liệu quân hiện tại: [units.md](units.md), phần 5 và phần 6.
 
 Theo bầy khởi đầu chủ dự án chọn (I-130).
 
