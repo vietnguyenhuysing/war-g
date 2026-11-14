@@ -68,6 +68,7 @@ Nguyên tắc chung (D-032): mọi thứ đều tách nhánh và cấu hình đ�
 | Claude | Vũ khí bộ binh khắc chế ở mức yếu, quân chuyên dụng ở mức mạnh (I-346). Vũ khí làm item mua trong trận, tốn xăng (I-347) | 5 |
 | Claude | Vũ khí bằng đồ gia dụng: pháo hoa cầm tay, ống nhựa bắn hạt đậu, bẫy chuột (I-348). Hiệp đồng binh chủng để dành (I-349) | 4, 5 |
 | Claude | Bản chi tiết mười binh chủng, chín vũ khí, bảng sát thương, thông số, cách tính và khắc chế: [units.md](units.md) (I-350 đến I-360) | 1, 5 |
+| CDA | Đang xét: thêm đặc tính con vật, chỉ cho bộ binh; ví dụ rùa trên cạn đi 2 ô, dưới nước 4 ô (I-361). Đề xuất của Claude: đặc tính chỉ đổi di chuyển, không đụng khắc chế (I-362 đến I-369). Chi tiết ở [units.md](units.md) phần 12 | 1, 9 |
 
 Vũ khí lục quân ngoài đời và cách dùng trong game (I-343 đến I-346, nháp):
 

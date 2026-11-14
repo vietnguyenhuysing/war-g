@@ -22,6 +22,7 @@ Một quân trên bản đồ là **binh chủng + con vật** (I-333):
 
 - **Binh chủng** quyết định mọi thứ về luật: chỉ số, vũ khí, lớp giáp, cách di chuyển, có chiếm nhà không, tốn xăng không.
 - **Con vật** chỉ là hình ảnh và giọng điệu. Cùng một binh chủng khoác được nhiều con vật: phe mình mèo lái xe tăng, phe địch gián lái xe tăng. Thêm con vật mới không phải cân bằng lại gì.
+- **Đang xét (I-361):** riêng với bộ binh, con vật có thêm đặc tính về di chuyển. Xem phần 12.
 
 Binh chủng chia hai tầng, giống cách quân đội chia (I-340):
 
@@ -233,12 +234,14 @@ Bốn kiểu di chuyển (I-353), thay cho phần di chuyển trong bảng khả
 | Đồ đạc (bàn, tủ) | 3 | – | – | 1 | 2 |
 | Nhà (cứ điểm) | 1 | 1 | 1 | 1 | Theo bảng nhà, 1 đến 4 |
 | Lỗ tường | 1 | – | – | – | 0 |
+| Nước (vũng nước, chậu, bồn tắm) | 3 | – | – | 1 | 0 |
 
 Đọc bảng:
 
 - **Bộ binh** đi được mọi chỗ, kể cả leo đồ đạc (chậm) và chui gầm tủ. Gầm tủ là chỗ bộ binh trốn xe và máy bay.
 - **Xe bánh** nhanh trên sàn nhưng sa lầy trên thảm. **Xe xích** đi thảm bình thường nhưng không leo được gì.
 - **Quân bay** bay qua đồ đạc nhưng không chui gầm được, và không được che chắn.
+- **Nước** (I-365): bộ binh thường lội được nhưng tốn 3, tức mỗi lượt qua được đúng một ô; xe không vào được. Con vật có đặc tính bơi thì khác, xem phần 12.
 - So với bản nháp cũ: trước đây chỉ mèo leo được đồ đạc. Sau D-035 leo trèo là việc của kiểu di chuyển, không của loài.
 
 ## 8. Khắc chế
@@ -320,3 +323,61 @@ D-029 nói mỗi máu hồi tốn 10% giá quân. Thang cũ là đội 10 máu, 
 | Con vật nào cho xe phòng không và các binh chủng mới | I-359 |
 | Tab Cường hoá cộng vào chỉ số nào, có trần không | I-185, I-201 |
 | Phe địch dùng binh chủng nào | I-142, I-143 |
+| Có thêm đặc tính con vật cho bộ binh không; bản gọn hay bản rộng | I-361, I-362 |
+| Chọn con vật trước trận hay mỗi cặp con vật + vũ khí là một quân riêng | I-366 |
+
+## 12. Đặc tính con vật cho bộ binh (đang xét)
+
+Ý của chủ dự án (I-361): thêm đặc tính của con vật, chỉ cho bộ binh. Ví dụ rùa làm bộ binh: trên cạn mỗi lượt đi 2 ô, xuống nước đi 4 ô.
+
+### Vì sao chỉ bộ binh là hợp lý
+
+Lính đi bộ thì cơ thể quyết định đi nhanh hay chậm, bơi hay leo. Lính ngồi trong xe tăng thì xe quyết định, con vật chỉ là người lái. Nên giới hạn ở bộ binh vừa hợp lẽ thường vừa giữ cho phần xe và máy bay gọn.
+
+### Quy tắc đề xuất
+
+1. **Đặc tính không đụng vào chiến đấu** (I-362). Vũ khí, lớp giáp, bảng sát thương giữ nguyên theo binh chủng. Rùa cầm bazooka đánh xe tăng y như chó cầm bazooka. Bảng khắc chế ở phần 8 không phải sửa.
+2. **Đặc tính là một hàng bước tốn riêng** (I-363), thay hàng "Chân" ở phần 7. Không cần luật mới.
+3. **Con nào cũng có đánh đổi** (I-364). Không con nào hơn hẳn con khác ở mọi map.
+4. **Bản gọn trước:** con vật chỉ đổi di chuyển. **Bản rộng để sau:** con vật đổi thêm số con x máu mỗi con, tức đổi tốc độ chiếm nhà. Mình khuyên bản gọn, vì bản rộng làm nhoè vai trò "bộ binh súng chiếm nhà nhanh nhất".
+
+### Ví dụ của chủ dự án viết thành số
+
+Rùa có 4 bước. Ô cạn tốn 2, ô nước tốn 1.
+
+| Đường đi trong một lượt | Bước tốn | Đi được |
+|---|---|---|
+| Toàn trên cạn | 2 + 2 | 2 ô |
+| Toàn dưới nước | 1 + 1 + 1 + 1 | 4 ô |
+| 1 ô cạn rồi xuống nước | 2 + 1 + 1 | 3 ô |
+
+Đường lẫn cạn và nước tự tính được, không cần luật riêng. Khi chọn quân, các ô đi tới được sáng lên, nên người chơi không phải tự nhẩm.
+
+### Bảng đặc tính nháp (I-367)
+
+Số trong ô là bước tốn; dấu gạch là không vào được. Hàng đầu là bộ binh không có đặc tính, để so.
+
+| Con vật | Bước | Sàn | Thảm | Gầm tủ | Đồ đạc | Nước | Giỏi | Đánh đổi |
+|---|---|---|---|---|---|---|---|---|
+| Mặc định | 3 | 1 | 1 | 2 | 3 | 3 | – | – |
+| Kiến | 3 | 1 | 1 | 1 | 2 | – | Chui gầm, leo đồ đạc dễ | Không xuống nước |
+| Rùa | 4 | 2 | 2 | 2 | – | 1 | Bơi: 4 ô dưới nước | Chậm trên cạn, không leo |
+| Chó | 4 | 1 | 1 | 3 | – | 2 | Chạy: 4 ô trên sàn | Không leo, chui gầm khó |
+| Mèo | 3 | 1 | 1 | 2 | 1 | – | Leo: đồ đạc như sàn | Không xuống nước |
+| Gián (phe địch) | 3 | 1 | 1 | 1 | 2 | 3 | Đứng ở lỗ tường thì sang lỗ tường khác tốn 1 bước (I-141) | Chỉ phe địch có |
+
+Bộ binh chống giáp và bộ binh súng máy có 2 bước thay vì 3 (phần 5). Khi ghép, giữ nguyên hàng bước tốn của con vật và trừ đi 1 bước, ví dụ rùa cầm bazooka có 3 bước.
+
+### Chọn con vật thế nào (I-366)
+
+| Cách | Luật | Nhận xét |
+|---|---|---|
+| Chọn trước trận, mình khuyên | Trước trận, mỗi binh chủng bộ binh chọn con vật đảm nhận, ví dụ map nhiều nước thì bộ binh súng là rùa. Trong trận, menu gọi quân giữ nguyên | Thêm một quyết định đáng cân nhắc trước trận theo map, không thêm chạm nào trong trận |
+| Mỗi cặp là một quân | Kiến cầm súng, rùa cầm súng, rùa cầm bazooka, ... là các quân riêng | Dễ làm, nhưng danh sách phình ra: 5 con vật x 5 vũ khí là 25 quân |
+
+### Cần để ý
+
+- **Map phải có đất cho đặc tính** (I-369). Map không có nước thì rùa chỉ là bộ binh chậm. Vùng nào mở con vật nào thì map của vùng đó nên có nhiều loại ô hợp với nó.
+- **Hiện đặc tính rõ:** một biểu tượng nhỏ trên quân (sóng nước cho rùa) và một dòng "Giỏi / Đánh đổi" ở trang chi tiết.
+- **Để dành (I-368):** đặc tính chiến đấu gắn với địa hình, ví dụ rùa đứng trong nước được thêm 2 điểm che chắn. Chỉ xét sau khi thử đặc tính di chuyển.
+- **Chạm tới D-035:** D-035 nói con vật chỉ là hình ảnh. Nếu chốt ý này thì cần một quyết định mới: với bộ binh, con vật có thêm đặc tính di chuyển, khắc chế vẫn giữa các binh chủng.
