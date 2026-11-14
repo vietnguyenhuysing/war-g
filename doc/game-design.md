@@ -62,6 +62,22 @@ Nguyên tắc chung (D-032): mọi thứ đều tách nhánh và cấu hình đ�
 | Claude | Prototype dùng bốn binh chủng: kiến cầm súng, chó vác bazooka, mèo lái xe tăng, bồ câu lái máy bay (I-338) | 0, 1 |
 | Claude | Mỗi vùng mở thêm một binh chủng hoặc một con vật mới làm hình cho binh chủng có sẵn (I-339) | 9 |
 | Gác lại | Khắc chế theo quan hệ tự nhiên giữa các loài (I-076, I-159); câu hỏi "loài nào là lính bộ" (I-270) | – |
+| CDA | Lục quân dùng được nhiều loại vũ khí để khắc chế các quân khác (I-343) | 1, 5 |
+| Claude | Khắc chế tính theo vũ khí x lớp giáp (không giáp, giáp nhẹ, giáp nặng, trên không) thay vì từng cặp binh chủng (I-344) | 1 |
+| Claude | Cùng khung bộ binh mang vũ khí khác nhau thành binh chủng khác nhau: súng trường, súng máy, bazooka, tên lửa vác vai, súng cối (I-345) | 1, 9 |
+| Claude | Vũ khí bộ binh khắc chế ở mức yếu, quân chuyên dụng ở mức mạnh (I-346). Vũ khí làm item mua trong trận, tốn xăng (I-347) | 5 |
+| Claude | Vũ khí bằng đồ gia dụng: pháo hoa cầm tay, ống nhựa bắn hạt đậu, bẫy chuột (I-348). Hiệp đồng binh chủng để dành (I-349) | 4, 5 |
+
+Vũ khí lục quân ngoài đời và cách dùng trong game (I-343 đến I-346, nháp):
+
+| Vũ khí ngoài đời | Khắc chế gì | Gợi ý trong game |
+|---|---|---|
+| Súng trường, súng máy | Bộ binh | Vũ khí của bộ binh súng; súng máy mạnh hơn với đội đông con |
+| Súng chống tăng, bazooka, tên lửa chống tăng vác vai | Xe | Vũ khí của bộ binh chống giáp |
+| Tên lửa phòng không vác vai | Trực thăng, máy bay bay thấp | Bộ binh phòng không, mức yếu; xe phòng không mức mạnh |
+| Súng cối | Bộ binh nấp sau vật cản | Bộ binh bắn vòng cầu tầm 2, yếu hơn pháo binh |
+| Mìn | Xe và bộ binh đi qua | Bẫy đặt trên ô, của công binh hoặc item |
+| Lựu đạn | Công sự | Có thể cho đánh mạnh hơn vào quân đứng trong nhà |
 
 Sáu binh chủng nháp (I-334, I-335). Con vật chỉ là gợi ý hình ảnh:
 
