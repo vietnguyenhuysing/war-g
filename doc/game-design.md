@@ -11,7 +11,7 @@ Nguyên tắc chung (D-032): mọi thứ đều tách nhánh và cấu hình đ�
 | Việc | Quyết định |
 |---|---|
 | Thể loại | Chiến thuật theo lượt trên bản đồ ô vuông, nội dung tự làm (D-008) |
-| Bối cảnh | Con vật làm binh chủng (D-011) |
+| Bối cảnh | Thế giới con vật, không thần thoại (D-011); con vật chỉ là hình ảnh, binh chủng theo đời thực (D-035) |
 | Cốt truyện | Đơn giản (D-010) |
 | Màn hình | Dọc (D-012) |
 | Hình ảnh | Động vật nhân hoá, hơi bựa (D-013) |
@@ -31,6 +31,7 @@ Nguyên tắc chung (D-032): mọi thứ đều tách nhánh và cấu hình đ�
 | Số nhà mỗi màn | Ít, không nhiều như game gốc (D-031) |
 | Máu và số con | Hai chỉ số riêng: máu hết thì quân bị diệt; số con dùng khi chiếm công trình và giảm theo máu (D-033) |
 | Sức đánh | Giảm theo số con còn lại của đội (D-034) |
+| Binh chủng | Mô phỏng đời thực (bộ binh, không binh, giáp binh); con vật chỉ là hình ảnh; khắc chế giữa các binh chủng (D-035) |
 
 ## 1. Hình ảnh
 
@@ -53,12 +54,31 @@ Nguyên tắc chung (D-032): mọi thứ đều tách nhánh và cấu hình đ�
 | | Nội dung | Phase |
 |---|---|---|
 | CDA | Bộ binh, không binh, thuỷ binh, ...; kết hợp nhiều ý tưởng để tạo điểm mạnh yếu, không bị khuôn binh chủng giới hạn (I-169) | 1, 9 |
+| Đã chốt | Binh chủng mô phỏng theo đời thực: bộ binh, không binh, giáp binh. Con vật chỉ để trừu tượng hoá và sáng tạo hình ảnh: kiến cầm súng, mèo lái moto, mèo lái xe tăng, chó cầm bazooka. Khắc chế là giữa các binh chủng, không giữa các loài (I-332, D-035) | 1 |
+| Claude | Một quân = binh chủng (chỉ số, khắc chế, chiếm nhà, xăng) + con vật đảm nhận (hình ảnh). Cùng binh chủng khoác được nhiều con vật, kể cả cho phe địch (I-333) | 1 |
+| Claude | Sáu binh chủng nháp: bộ binh súng, bộ binh chống giáp, xe trinh sát, xe tăng, xe phòng không, máy bay (I-334). Vòng khắc chế nháp ở bảng bên dưới (I-335) | 1, 5 |
+| Claude | Khắc chế làm bằng bảng sát thương theo cặp binh chủng, không bằng công và thủ cộng hệ số (I-336) | 1 |
+| Claude | Số con theo binh chủng: bộ binh đông con ít máu; xe và máy bay là số chiếc, ít chiếc nhiều máu (I-337) | 1 |
+| Claude | Prototype dùng bốn binh chủng: kiến cầm súng, chó vác bazooka, mèo lái xe tăng, bồ câu lái máy bay (I-338) | 0, 1 |
+| Claude | Mỗi vùng mở thêm một binh chủng hoặc một con vật mới làm hình cho binh chủng có sẵn (I-339) | 9 |
+| Gác lại | Khắc chế theo quan hệ tự nhiên giữa các loài (I-076, I-159); câu hỏi "loài nào là lính bộ" (I-270) | – |
+
+Sáu binh chủng nháp (I-334, I-335). Con vật chỉ là gợi ý hình ảnh:
+
+| Binh chủng | Nhóm | Con vật gợi ý | Chiếm nhà | Xăng | Mạnh với | Sợ |
+|---|---|---|---|---|---|---|
+| Bộ binh súng | Bộ binh | Kiến cầm súng | Có | Không | Bộ binh chống giáp | Xe tăng, xe trinh sát |
+| Bộ binh chống giáp | Bộ binh | Chó vác bazooka | Có | Không | Xe tăng, xe trinh sát | Bộ binh súng đông con, máy bay |
+| Xe trinh sát | Giáp binh | Mèo lái moto | Không | Có | Bộ binh | Bộ binh chống giáp, xe tăng |
+| Xe tăng | Giáp binh | Mèo lái xe tăng, mèo ngồi robot hút bụi | Không | Có | Bộ binh, xe trinh sát, phòng không | Bộ binh chống giáp, máy bay |
+| Xe phòng không | Giáp binh | Chưa chọn | Không | Có | Máy bay | Xe tăng |
+| Máy bay | Không binh | Bồ câu lái máy bay | Không | Có | Xe tăng, bộ binh chống giáp | Xe phòng không |
 | CDA | Ba mức khả năng: không làm được, làm được nhưng yếu, mạnh (I-170) | 1 |
 | CDA | Item phụ trợ cho quân làm được việc vốn không làm được: mèo gắn tên lửa (I-171) | 5 |
 | Claude | Gom thành một bảng khả năng: năm kiểu di chuyển nhân ba mức (I-192). Xem bảng bên dưới | 1 |
 | Claude | Mỗi quân một ô gắn item, dùng item tốn xăng (I-195) | 5 |
 
-Bảng khả năng nháp cho các loài đã nhắc tới (I-192). K là không, Y là yếu, M là mạnh:
+Bảng khả năng nháp cho các loài đã nhắc tới (I-192), viết trước D-035; sau D-035 bảng này nên gắn với binh chủng thay vì loài. K là không, Y là yếu, M là mạnh:
 
 | Loài | Đi bộ | Leo trèo | Bơi | Bay | Đào |
 |---|---|---|---|---|---|

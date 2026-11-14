@@ -256,6 +256,19 @@
   .u-pip-off { fill: none; stroke: var(--line); stroke-width: 1.5; }
   .u-tabline { stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
   .u-quote { font-size: 13px; font-style: italic; text-anchor: middle; fill: var(--muted); }
+  /* Sơ đồ khắc chế (chủ đề 14) */
+  .k-map { margin: 22px 0 0; }
+  .k-map svg { display: block; width: 100%; max-width: 640px; height: auto; margin: 0 auto; }
+  .k-map figcaption { margin-top: 8px; font-size: 14px; color: var(--muted); text-align: center; }
+  .k-map text { font-family: inherit; }
+  .k-node { stroke: var(--ink); stroke-width: 1.5; }
+  .k-inf { fill: var(--c-gameplay); }
+  .k-arm { fill: var(--c-armor); }
+  .k-air { fill: var(--c-art); }
+  .k-name { font-size: 15px; font-weight: 700; text-anchor: middle; fill: var(--note-ink); }
+  .k-sub { font-size: 12px; text-anchor: middle; fill: var(--note-ink); opacity: .75; }
+  .k-line { fill: none; stroke: var(--ink); stroke-width: 2; }
+  .k-head { fill: var(--ink); }
 
   footer { margin-top: 48px; padding-top: 14px; border-top: 2px dashed var(--line); font-size: 14px; color: var(--muted); }
 
@@ -285,6 +298,7 @@
       <li><a href="#bo-cuc">11 · Bố cục màn hình dọc</a></li>
       <li><a href="#lobby">12 · Màn hình lobby</a></li>
       <li><a href="#binh-chung-ui">13 · Danh sách và chi tiết binh chủng</a></li>
+      <li><a href="#binh-chung-that">14 · Binh chủng theo đời thực</a></li>
     </ul>
   </header>
 
@@ -3458,10 +3472,10 @@
           <rect x="1" y="1" width="358" height="778" rx="28" class="w-frame"/>
           <text x="14" y="62" class="w-tb">Bầy thú</text>
           <text x="346" y="62" class="w-tm w-end">4 / 40 loài</text>
-          <rect x="14" y="94" width="70" height="30" rx="15" class="w-btn l-tab-on"/><text x="49" y="114" class="w-t w-mid w-on">Tất cả</text>
-          <rect x="92" y="94" width="78" height="30" rx="15" class="w-btn"/><text x="131" y="114" class="w-t w-mid">Mặt đất</text>
-          <rect x="178" y="94" width="54" height="30" rx="15" class="w-btn"/><text x="205" y="114" class="w-t w-mid">Bay</text>
-          <rect x="240" y="94" width="60" height="30" rx="15" class="w-btn"/><text x="270" y="114" class="w-t w-mid">Nước</text>
+          <rect x="14" y="94" width="62" height="30" rx="15" class="w-btn l-tab-on"/><text x="45" y="114" class="w-t w-mid w-on">Tất cả</text>
+          <rect x="84" y="94" width="70" height="30" rx="15" class="w-btn"/><text x="119" y="114" class="w-t w-mid">Bộ binh</text>
+          <rect x="162" y="94" width="82" height="30" rx="15" class="w-btn"/><text x="203" y="114" class="w-t w-mid">Giáp binh</text>
+          <rect x="252" y="94" width="94" height="30" rx="15" class="w-btn"/><text x="299" y="114" class="w-t w-mid">Không binh</text>
 
           <rect x="14" y="138" width="104" height="128" rx="10" class="w-box"/>
           <circle cx="66" cy="178" r="26" class="w-u w-own"/><text x="66" y="183" class="w-ul">K</text>
@@ -3647,7 +3661,7 @@
       <ul class="notes">
         <li class="note open">
           <h4>Hàng nút lọc chia theo gì?</h4>
-          <p>Sơ đồ ghi tạm Mặt đất, Bay, Nước. Chờ tới lúc bàn phân chia binh chủng.</p>
+          <p>Sau D-035 lọc theo binh chủng: Bộ binh, Giáp binh, Không binh. Tên vẫn là tạm.</p>
           <div class="tags"><span class="tag">I-315</span></div>
         </li>
         <li class="note open">
@@ -3671,6 +3685,175 @@
           <h4>Nhãn "Mới" trên loài vừa mở</h4>
           <p>Hiện cho tới khi người chơi mở trang chi tiết của loài đó.</p>
           <div class="tags"><span class="tag">I-322</span></div>
+        </li>
+      </ul>
+    </section>
+  </section>
+
+  <!-- CHỦ ĐỀ 14 -->
+  <section class="topic" id="binh-chung-that">
+    <div class="topic-head">
+      <span class="topic-num">CHỦ ĐỀ 14</span>
+      <h2>Binh chủng theo đời thực</h2>
+    </div>
+    <span class="stamp">Đang bàn · 14/11/2026 · một điểm đã chốt</span>
+
+    <div class="answer">
+      <p class="label">Chủ dự án làm rõ</p>
+      <ul class="chain">
+        <li><span>Binh chủng theo đời thực</span></li>
+        <li><span>Con vật chỉ là hình ảnh</span></li>
+        <li><span>Binh chủng mới khắc nhau</span></li>
+      </ul>
+      <p>Bộ binh, không binh, giáp binh như ngoài đời. Con vật để trừu tượng hoá và sáng tạo hình ảnh: kiến cầm súng, mèo lái moto, mèo lái xe tăng, chó cầm bazooka. Khắc chế là giữa súng, xe tăng, máy bay, không phải giữa mèo với chó (D-035).</p>
+      <p class="not">Thay cho cách hiểu cũ "kiến, mèo, chó là bộ binh; vịt, gà, diều hâu là không quân" và vòng khắc chế theo loài.</p>
+    </div>
+
+    <figure class="k-map">
+      <svg viewBox="0 0 640 400" role="img" aria-label="Sơ đồ khắc chế nháp giữa sáu binh chủng. Mũi tên chỉ từ bên thắng sang bên thua. Máy bay thắng xe tăng và bộ binh chống giáp. Phòng không thắng máy bay. Xe tăng thắng phòng không, xe trinh sát và bộ binh súng. Bộ binh chống giáp thắng xe tăng và xe trinh sát. Xe trinh sát thắng bộ binh súng. Bộ binh súng thắng bộ binh chống giáp.">
+        <defs>
+          <marker id="k-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" class="k-head"/></marker>
+        </defs>
+        <g marker-end="url(#k-arrow)">
+          <path d="M455 70H193" class="k-line"/>
+          <path d="M478 94 388 180" class="k-line"/>
+          <path d="M530 326V102" class="k-line"/>
+          <path d="M382 234 476 320" class="k-line"/>
+          <path d="M255 210H193" class="k-line"/>
+          <path d="M280 234 194 320" class="k-line"/>
+          <path d="M160 94 274 180" class="k-line"/>
+          <path d="M110 94V178" class="k-line"/>
+          <path d="M110 234V318" class="k-line"/>
+          <path d="M35 344C4 300 4 120 31 80" class="k-line"/>
+        </g>
+        <rect x="35" y="46" width="150" height="48" rx="10" class="k-node k-inf"/><text x="110" y="67" class="k-name">Chống giáp</text><text x="110" y="85" class="k-sub">chó vác bazooka</text>
+        <rect x="35" y="186" width="150" height="48" rx="10" class="k-node k-arm"/><text x="110" y="207" class="k-name">Xe trinh sát</text><text x="110" y="225" class="k-sub">mèo lái moto</text>
+        <rect x="35" y="326" width="150" height="48" rx="10" class="k-node k-inf"/><text x="110" y="347" class="k-name">Bộ binh súng</text><text x="110" y="365" class="k-sub">kiến cầm súng</text>
+        <rect x="255" y="186" width="150" height="48" rx="10" class="k-node k-arm"/><text x="330" y="207" class="k-name">Xe tăng</text><text x="330" y="225" class="k-sub">mèo lái xe tăng</text>
+        <rect x="455" y="46" width="150" height="48" rx="10" class="k-node k-air"/><text x="530" y="67" class="k-name">Máy bay</text><text x="530" y="85" class="k-sub">bồ câu lái máy bay</text>
+        <rect x="455" y="326" width="150" height="48" rx="10" class="k-node k-arm"/><text x="530" y="347" class="k-name">Phòng không</text><text x="530" y="365" class="k-sub">chưa chọn con vật</text>
+      </svg>
+      <figcaption>Khắc chế nháp giữa sáu binh chủng (I-335). Mũi tên chỉ từ bên thắng sang bên thua. Vàng là bộ binh, cam là giáp binh, xanh là không binh.</figcaption>
+    </figure>
+
+    <section class="branch-sec" id="binh-chung-that-de-xuat" style="--c: var(--c-gameplay)">
+      <div class="branch-head">
+        <h3>Sáu binh chủng nháp</h3>
+        <span class="q">Con vật chỉ là gợi ý hình ảnh</span>
+        <span class="pill">Claude đề xuất</span>
+      </div>
+      <ul class="notes">
+        <li class="note">
+          <span class="k">Bộ binh · chiếm nhà</span>
+          <h4>Bộ binh súng</h4>
+          <p>Kiến cầm súng. Rẻ, đông con, chiếm nhà nhanh. Thua xe.</p>
+          <div class="tags"><span class="tag">I-334</span></div>
+        </li>
+        <li class="note">
+          <span class="k">Bộ binh · chiếm nhà</span>
+          <h4>Bộ binh chống giáp</h4>
+          <p>Chó vác bazooka. Chậm, đắt hơn, chuyên bắn xe. Thua bộ binh súng đông con và máy bay.</p>
+          <div class="tags"><span class="tag">I-334</span></div>
+        </li>
+        <li class="note" style="--c: var(--c-armor)">
+          <span class="k">Giáp binh · tốn xăng</span>
+          <h4>Xe trinh sát</h4>
+          <p>Mèo lái moto. Đi nhanh, săn bộ binh, chặn đường. Giáp mỏng.</p>
+          <div class="tags"><span class="tag">I-334</span></div>
+        </li>
+        <li class="note" style="--c: var(--c-armor)">
+          <span class="k">Giáp binh · tốn xăng</span>
+          <h4>Xe tăng</h4>
+          <p>Mèo lái xe tăng, hoặc ngồi robot hút bụi. Mạnh với bộ binh và xe nhẹ. Sợ bazooka và máy bay.</p>
+          <div class="tags"><span class="tag">I-334</span></div>
+        </li>
+        <li class="note" style="--c: var(--c-armor)">
+          <span class="k">Giáp binh · tốn xăng</span>
+          <h4>Xe phòng không</h4>
+          <p>Chuyên bắn quân bay. Yếu khi bị xe tăng áp sát. Chưa chọn con vật.</p>
+          <div class="tags"><span class="tag">I-334</span></div>
+        </li>
+        <li class="note" style="--c: var(--c-art)">
+          <span class="k">Không binh · tốn xăng</span>
+          <h4>Máy bay</h4>
+          <p>Bồ câu lái máy bay. Bay qua mọi địa hình, đánh xe từ trên cao. Sợ phòng không.</p>
+          <div class="tags"><span class="tag">I-334</span></div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="branch-sec" id="binh-chung-that-cach" style="--c: var(--c-ux)">
+      <div class="branch-head">
+        <h3>Cách ráp lại với những gì đã chốt</h3>
+        <span class="q">Đề xuất đi kèm</span>
+        <span class="pill">Claude đề xuất</span>
+      </div>
+      <ul class="notes">
+        <li class="note">
+          <span class="k">Một quân gồm hai phần</span>
+          <h4>Binh chủng + con vật đảm nhận</h4>
+          <p>Binh chủng quyết định chỉ số, khắc chế, chiếm nhà, tốn xăng. Con vật chỉ là hình. Phe mình mèo lái xe tăng, phe địch gián lái xe tăng: cùng một binh chủng.</p>
+          <div class="tags"><span class="tag">I-333</span></div>
+        </li>
+        <li class="note">
+          <span class="k">Khắc chế</span>
+          <h4>Bảng sát thương theo cặp binh chủng</h4>
+          <p>Binh chủng ít nên bảng gọn. Thêm con vật mới không phải cân bằng lại. Thủ chủ yếu đến từ che chắn của địa hình và nhà.</p>
+          <div class="tags"><span class="tag">I-336</span><span class="tag">I-323</span></div>
+        </li>
+        <li class="note">
+          <span class="k">Số con</span>
+          <h4>Bộ binh tính con, xe tính chiếc</h4>
+          <p>30 kiến x 10 máu; 3 xe tăng x 100 máu. Xe không chiếm nhà nên số chiếc chỉ ảnh hưởng sức đánh.</p>
+          <div class="tags"><span class="tag">I-337</span><span class="tag">D-033</span><span class="tag">D-034</span></div>
+        </li>
+        <li class="note">
+          <span class="k">Xăng</span>
+          <h4>Xe và máy bay tốn xăng</h4>
+          <p>Khớp sẵn với luật đã chốt: quân cưỡi máy tốn thêm xăng khi gọi. Bộ binh chỉ tốn lương thực.</p>
+          <div class="tags"><span class="tag">D-021</span></div>
+        </li>
+        <li class="note">
+          <span class="k">Prototype</span>
+          <h4>Giữ bốn con vật cũ, đổi thành bốn binh chủng</h4>
+          <p>Kiến cầm súng, chó vác bazooka, mèo lái xe tăng, bồ câu lái máy bay. Đủ để thử hai vòng khắc chế.</p>
+          <div class="tags"><span class="tag">I-338</span></div>
+        </li>
+        <li class="note">
+          <span class="k">Qua vùng</span>
+          <h4>Mỗi vùng mở một binh chủng hoặc một con vật mới</h4>
+          <p>Ví dụ vùng hồ có vịt lái xuồng. Vẫn giữ phần thưởng khi qua vùng.</p>
+          <div class="tags"><span class="tag">I-339</span></div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="branch-sec" id="binh-chung-that-mo" style="--c: var(--line)">
+      <div class="branch-head">
+        <h3>Còn bỏ ngỏ và ý cũ</h3>
+        <span class="q">Chưa cần giải ngay</span>
+      </div>
+      <ul class="notes">
+        <li class="note open">
+          <h4>Có thuỷ binh không?</h4>
+          <p>Chủ dự án từng nhắc thuỷ binh. Vùng 2 là công viên và hồ, có thể là chỗ ra mắt xuồng.</p>
+          <div class="tags"><span class="tag">I-169</span></div>
+        </li>
+        <li class="note open">
+          <h4>Xe phòng không do con vật nào lái?</h4>
+          <p>Chưa có gợi ý nào thấy hợp.</p>
+        </li>
+        <li class="note dropped">
+          <span class="k">Gác lại</span>
+          <h4>Khắc chế theo quan hệ tự nhiên giữa các loài</h4>
+          <p>Mèo bắt chuột, chó đuổi mèo. Nay khắc chế là giữa các binh chủng.</p>
+          <div class="tags"><span class="tag">I-076</span><span class="tag">I-159</span></div>
+        </li>
+        <li class="note dropped">
+          <span class="k">Hết cần</span>
+          <h4>Loài nào là lính bộ?</h4>
+          <p>Lính bộ là một binh chủng; con vật nào khoác cũng được.</p>
+          <div class="tags"><span class="tag">I-270</span></div>
         </li>
       </ul>
     </section>
