@@ -16,6 +16,8 @@ Những gì đã chốt mà file này dựa vào:
 
 Phần còn lại là đề xuất. Số hiệu ý tưởng (I-xxx) trỏ về [ideas.md](ideas.md).
 
+Bản xem bằng trình duyệt: [units.html](units.html), có thẻ cho từng binh chủng, bảng tô màu và phần "Thử một đòn" để tự tính. File này là nguồn số liệu: sửa số ở đây thì sửa cả units.html.
+
 ## 1. Một quân gồm những gì
 
 Một quân trên bản đồ là **binh chủng + con vật** (I-333):
@@ -152,7 +154,7 @@ Cách đặt số (I-357):
 | Bộ binh súng | Chiếm nhà nhanh nhất vì đông con nhất |
 | Bộ binh chống giáp | Chiếm nhà. Chậm |
 | Xe tăng | Giáp nặng: súng trường gần như không làm gì được |
-| Máy bay | Bay qua mọi ô trừ gầm tủ. Không được che chắn của địa hình (I-352). Không đánh được quân bay khác |
+| Máy bay | Bay qua mọi ô trừ gầm tủ và lỗ tường. Không được che chắn của địa hình (I-352). Không đánh được quân bay khác |
 | Xe phòng không | Bắn máy bay mạnh nhất game |
 | Xe trinh sát | Nhanh nhất mặt đất, né cao nhất |
 | Pháo binh | Bắn xa: không phản đòn, không bị phản đòn. Không vừa đi vừa bắn trong một lượt (I-354). Không đánh được quân đứng sát |
