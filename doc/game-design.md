@@ -40,6 +40,7 @@ Nguyên tắc chung (D-032): mọi thứ đều tách nhánh và cấu hình đ�
 | CDA | Đại diện là động vật, nhân hoá và hơi bựa: mèo ngồi trên robot hút bụi cầm bazooka, kiến vác ba lô (I-165) | 4 |
 | CDA | Tạm thời bỏ qua cá (I-166) | – |
 | Claude | Trang bị và phương tiện làm từ đồ gia dụng: robot hút bụi là xe, nồi làm mũ, lon nước, bật lửa (I-205) | 4, 5 |
+| Đã chốt | Mỗi con vật một file chi tiết trong [animals/](animals/README.md) (D-036). Đề xuất đi kèm: khung xe và vũ khí chung (I-378), hoạt ảnh chuẩn chia phần chung và phần riêng (I-382), bị diệt không chết thảm (I-383) | 4, 5 |
 | ? | Vẽ bằng gì: pixel, vẽ tay, hay hình có sẵn? Ai vẽ? | 4 |
 
 ## 2. Loài và vùng đất

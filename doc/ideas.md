@@ -570,3 +570,19 @@ Chủ dự án yêu cầu liệt kê con vật cho từng vùng. Danh sách đ�
 | I-375 | 2026-11-14 | Nhận ra binh chủng bằng dáng xe và vũ khí, không bằng con vật: mọi xe tăng cùng một dáng, mọi bazooka cùng một ống; huy hiệu số con có thêm biểu tượng binh chủng | Claude | mới | Cần khi mỗi vùng một bộ con vật khác nhau (I-370). Nối I-333 |
 | I-376 | 2026-11-14 | Vẽ ghép: xe và vũ khí vẽ một lần dùng chung, mỗi loài chỉ vẽ phần con vật gắn vào; chỉ vẽ cặp loài và binh chủng nào màn chơi thật sự dùng | Claude | mới | 116 loài, 187 cặp là quá nhiều để vẽ riêng từng cặp |
 | I-377 | 2026-11-14 | Loài gợi ý cho các binh chủng để dành: thuỷ binh (vịt, rái cá, cá sấu, rùa, cá heo), trực thăng (chuồn chuồn), công binh (hải ly, mối, chuột chũi), bộ binh cơ giới (kiến ngồi xe đồ chơi, lính cưỡi ngựa), vận tải (bồ nông, lạc đà) | Claude | mới | Nối I-342, I-355 và luật vận tải của vùng 14, 16 |
+
+### Thư mục con vật (ghi ngày 2026-11-14)
+
+Chủ dự án yêu cầu mỗi con vật một file thông tin chi tiết riêng. Thư mục: [animals/](animals/README.md).
+
+| Mã | Ngày | Ý tưởng | Nguồn | Trạng thái | Ghi chú |
+|---|---|---|---|---|---|
+| I-378 | 2026-11-14 | Khung xe và vũ khí chung cho mọi loài: xe trinh sát là xe máy đồ chơi gắn súng bắn nước, xe tăng là robot hút bụi gắn pháo, xe phòng không là xe đẩy gắn giàn pháo hoa, pháo binh là máy bắn đá làm từ cái muỗng và dây thun, máy bay là máy bay đồ chơi bằng xốp; vũ khí bộ binh theo units.md phần 4. Mỗi loài chỉ khác ở con vật ngồi trên và đạn riêng | Claude | mới | Làm cụ thể I-375. units.md phần 4 đổi hai ô theo: pháo phòng không (trước là gai nhím), máy bắn đá (trước là bắn hạt dẻ) |
+| I-379 | 2026-11-14 | Tạo thư mục con vật, mỗi con một file md thông tin chi tiết riêng, để sau này dễ dev và còn cập nhật hình ảnh, clip hiệu ứng | Chủ dự án | đã chốt | D-036. Thư mục doc/animals/ gồm 116 file loài, README (quy ước, mục lục) và file mẫu _mau.md. Claude viết nháp tính cách, câu giới thiệu (I-319), nét nhận diện, tiếng đặc trưng, đạn riêng cho cả 116 loài |
+| I-380 | 2026-11-14 | Front matter cho dev ở đầu mỗi file loài: id, name, faction, regions, joins_at, roles, reserve_roles, trait, status; tên file chính là id, viết không dấu. Phase 0 viết script đọc front matter ra file cấu hình của game và kiểm tra khớp với units.md phần 13 | Claude | mới | "Dế" đổi tên thành "dế mèn" để tên file không trùng với "dê" |
+| I-381 | 2026-11-14 | File con vật không ghi chỉ số, chỉ trỏ về binh chủng trong units.md | Claude | mới | Theo D-035. Nếu ghi số thì mỗi lần cân bằng phải sửa 116 file và dễ lệch |
+| I-382 | 2026-11-14 | Danh sách hoạt ảnh chuẩn theo nhóm (bộ binh, xe, máy bay), mỗi hoạt ảnh chia phần chung vẽ một lần và phần riêng của loài; hiệu ứng vũ khí dùng chung, loài chỉ có đạn riêng và tiếng riêng | Claude | mới | Cụ thể hoá I-376 (vẽ ghép) |
+| I-383 | 2026-11-14 | Bị diệt không chết thảm: bộ binh chạy tán loạn khỏi bản đồ, xe bung bánh và con vật nhảy ra chạy mất, máy bay rơi và con vật bung dù | Claude | mới | Hợp giọng hơi bựa (D-013) và hợp mọi lứa tuổi |
+| I-384 | 2026-11-14 | Đổi rùa sang bộ binh chống giáp và xe tăng; ốc mượn hồn sang bộ binh súng và pháo binh | Claude | mới | Cho khớp ví dụ "rùa làm bộ binh" của chủ dự án (I-361). Trước đó rùa là xe tăng và pháo binh, ốc mượn hồn là bộ binh súng và chống giáp |
+| I-385 | 2026-11-14 | Câu hỏi: bầy của mình có được chọn con vật cho từng binh chủng bộ binh trước trận không (I-366), hay mỗi loài giữ cố định binh chủng của nó (I-372) | Claude | mới | Câu trả lời quyết định đặc tính di chuyển của mèo (đang làm xe) có dùng tới không |
+| I-386 | 2026-11-14 | Hình và clip nặng làm repo phình to: khi bắt đầu có nhiều file thì xét dùng Git LFS hoặc để ngoài repo | Claude | mới | Để dành tới lúc có file thật |

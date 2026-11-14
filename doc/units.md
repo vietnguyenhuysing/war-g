@@ -95,8 +95,8 @@ Mười binh chủng dùng chín vũ khí. Xe trinh sát dùng chung súng máy 
 | Tên lửa vác vai | Tên lửa phòng không vác vai | Pháo hoa cầm tay (I-348) | Bộ binh phòng không | 1 |
 | Súng cối | Súng cối, bắn vòng cầu | Ống nhựa bắn hạt đậu (I-348) | Bộ binh súng cối | 2 |
 | Pháo xe tăng | Pháo xe tăng | Pháo trên robot hút bụi | Xe tăng | 1 |
-| Pháo phòng không | Pháo và tên lửa phòng không trên xe | Gai nhím bắn lên trời | Xe phòng không | 1 |
-| Máy bắn đá | Pháo binh | Máy bắn đá bắn hạt dẻ | Pháo binh | 2 đến 3 |
+| Pháo phòng không | Pháo và tên lửa phòng không trên xe | Giàn pháo hoa trên xe đẩy (I-378) | Xe phòng không | 1 |
+| Máy bắn đá | Pháo binh | Máy bắn đá làm từ cái muỗng và dây thun (I-378) | Pháo binh | 2 đến 3 |
 | Bom | Bom và tên lửa của máy bay cường kích | Thả bóng nước, thả trứng | Máy bay | 1 |
 
 ### Bảng sát thương: vũ khí x lớp giáp (I-350)
@@ -388,6 +388,8 @@ Bộ binh chống giáp và bộ binh súng máy có 2 bước thay vì 3 (phầ
 
 Yêu cầu của chủ dự án (I-370): mỗi vùng 5 đến 8 loài, các loài của một vùng phủ được tất cả binh chủng. Danh sách dưới đây là đề xuất của Claude, chưa chốt.
 
+Thông tin chi tiết từng loài (tính cách, hình ảnh, hoạt ảnh, hiệu ứng, âm thanh) nằm trong thư mục [animals/](animals/README.md), mỗi loài một file (D-036).
+
 Cách đọc:
 
 - Ở mỗi vùng, quân của vùng đó khoác hình các loài này. Loài in đậm là loài gia nhập bầy sau khi thắng vùng, lấy theo [regions.md](regions.md); ở vùng 1 là bầy khởi đầu.
@@ -428,9 +430,9 @@ Mỗi ô là loài đảm nhận binh chủng đó ở vùng đó. In đậm là
 | 8 · Đồi chè | Rầy | Rầy | Lợn rừng | **Nhím** | **Chồn hôi** | Mèo rừng | Lợn rừng | **Nhím** | **Chồn hôi** | Họa mi |
 | 9 · Rừng tre | Mối | Mối | Dúi | **Tắc kè hoa** | **Tắc kè hoa** | Cheo cheo | **Tê tê** | Gõ kiến | Dúi | Gõ kiến |
 | 10 · Rừng già | Bọ que | Vượn | Mỏ sừng | Bọ que | **Khỉ** | Mang | Gấu | **Cú** | **Khỉ** | **Cú** |
-| 11 · Hang đá | Dế | Dế | Bọ cạp | Kỳ nhông | Bọ cạp | Rết | **Chuột chũi** | **Đom đóm** | **Chuột chũi** | **Đom đóm** |
+| 11 · Hang đá | Dế mèn | Dế mèn | Bọ cạp | Kỳ nhông | Bọ cạp | Rết | **Chuột chũi** | **Đom đóm** | **Chuột chũi** | **Đom đóm** |
 | 12 · Rừng ngập mặn | Ba khía | **Cua** | **Cua** | Ba khía | Bói cá | Còng | **Cá sấu** | Diệc | Tôm tít | Diệc |
-| 13 · Bờ biển | Ốc mượn hồn | Bạch tuộc | Ốc mượn hồn | Nhím biển | Bạch tuộc | Còng | **Rùa** | Nhím biển | **Rùa** | **Hải âu** |
+| 13 · Bờ biển | Ốc mượn hồn | Bạch tuộc | **Rùa** | Nhím biển | Bạch tuộc | Còng | **Rùa** | Nhím biển | Ốc mượn hồn | **Hải âu** |
 | 14 · Quần đảo | Chim yến | Chim yến | Cua dừa | Chim điên | Chim điên | Thằn lằn | Tôm hùm | **Cá heo** | Tôm hùm | **Bồ nông** |
 | 15 · Thảo nguyên | Chó đồng cỏ | Chó đồng cỏ | Tê giác | Hươu cao cổ | Đà điểu | **Ngựa** | **Voi** | Hươu cao cổ | **Voi** | Sếu |
 | 16 · Đồi cát | Châu chấu sa mạc | **Bọ hung** | Bọ cạp | Kỳ nhông gai | Bọ cạp | Cáo sa mạc | **Lạc đà** | Cáo sa mạc | **Bọ hung** | Kền kền |
@@ -536,7 +538,7 @@ Tổng cộng 116 loài, 187 cặp loài và binh chủng.
 
 **Vùng 11 · Hang đá** (6 loài). Hang tối, ngách hẹp, thạch nhũ.
 
-- Dế: bộ binh súng, bộ binh súng máy. Gáy rền trong hang.
+- Dế mèn: bộ binh súng, bộ binh súng máy. Gáy rền trong hang.
 - Bọ cạp: bộ binh chống giáp, bộ binh súng cối. Đuôi chích như bazooka, cong như nòng cối.
 - Kỳ nhông: bộ binh phòng không. Bò trên trần hang, bắn lên.
 - Rết: xe trinh sát. Trăm chân chạy nhanh.
@@ -555,11 +557,11 @@ Tổng cộng 116 loài, 187 cặp loài và binh chủng.
 
 **Vùng 13 · Bờ biển** (6 loài). Bãi cát, ghềnh đá, làng chài.
 
-- Ốc mượn hồn: bộ binh súng, bộ binh chống giáp. Đông trên bãi cát; mượn vỏ ốc làm ống bazooka.
+- Ốc mượn hồn: bộ binh súng, pháo binh. Đông trên bãi cát; bắn vỏ ốc bằng máy bắn đá.
 - Bạch tuộc: bộ binh súng máy, bộ binh súng cối. Tám tay bắn liên thanh; phun mực vòng cầu.
 - Nhím biển: bộ binh phòng không, xe phòng không. Như nhím: gai bắn lên trời.
 - Còng: xe trinh sát. Như ở vùng 12: chạy ngang thoăn thoắt.
-- **Rùa** (gia nhập): xe tăng, pháo binh. Mai rùa là giáp, cũng là bệ pháo. Để dành: thuỷ binh.
+- **Rùa** (gia nhập): bộ binh chống giáp, xe tăng. Mai rùa là giáp: vác bazooka chậm mà chắc, lái xe tăng càng chắc. Để dành: thuỷ binh.
 - **Hải âu** (gia nhập): máy bay. Lượn trên sóng.
 
 **Vùng 14 · Quần đảo** (7 loài). Nhiều đảo nhỏ cách nhau bởi biển.
