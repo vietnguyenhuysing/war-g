@@ -632,3 +632,12 @@ Chủ dự án bảo làm một loạt gợi ý về chỉ số cho binh lính, 
 | I-416 | 2026-11-14 | Mỗi binh chủng có hai nhánh cường hoá, chọn một, đổi lại lúc nào cũng được. Ví dụ bộ binh súng: Đông hơn (+3 con, chiếm nhanh hơn) hoặc Lì hơn (Thủ +10) | Claude | mới | Cụ thể hoá phần "biến thể" của I-201. Người chơi chọn theo màn sắp đánh thay vì cày cho đủ (tiêu chí 1) |
 | I-417 | 2026-11-14 | Màn khó hơn nhờ đội hình địch, bản đồ và số nhà, không nhờ nhân chỉ số của địch. Nếu buộc phải cộng chỉ số cho địch thì không quá 20 (Công hoặc Thủ) và ghi rõ ở bảng trước trận | Claude | mới | Lời cảnh giác của Claude: địch được nhân chỉ số thì cường hoá thành bắt buộc và chiến thuật thành cày cuốc (I-201) |
 | I-418 | 2026-11-14 | Các chỉ số Claude khuyên chưa nên thêm: đạn và nhiên liệu trong trận; sĩ khí; chỉ số tốc độ quyết định ai đánh trước; phí nuôi quân mỗi lượt | Claude | mới | Ghi lại để sau này xét. Lý do lần lượt: ván ngắn, thêm một thứ phải canh (đã đề xuất bỏ ở I-148); khó hiện rõ trên màn hình nhỏ, quân tự yếu đi mà người chơi không hiểu vì sao; luật "ai tới lượt thì đánh trước" đã đủ rõ, thêm vào thì phần xem trước khó đoán; kinh tế đang là số nhỏ (I-155), trừ thêm mỗi lượt làm ván dài ra trong khi phải chiếm hết nhà mới thắng (D-018) |
+
+### Cách trình bày bảng brainstorm (ghi ngày 2026-11-14)
+
+Khi xem chủ đề 15, chủ dự án bảo bỏ các ghi chú "Claude" và "chủ dự án": không cần biết ý tưởng tới từ đâu.
+
+| Mã | Ngày | Ý tưởng | Nguồn | Trạng thái | Ghi chú |
+|---|---|---|---|---|---|
+| I-419 | 2026-11-14 | Bỏ các ghi chú "Claude" và "chủ dự án" trên bảng brainstorm: không cần biết ý tưởng tới từ đâu | Chủ dự án | đã làm | D-039. Đã gỡ khỏi cả 15 chủ đề của brainstorm.html; thẻ chỉ còn ghi trạng thái của ý (đề xuất, đang xét, đã chốt, để dành) |
+| I-420 | 2026-11-14 | Bỏ luôn phần ghi nguồn ở các tài liệu còn lại: cột "Nguồn" của ideas.md, cột đầu của game-design.md, và các câu như "ý của chủ dự án", "bản nháp của Claude" trong units.md và các file khác | Claude | mới | Câu hỏi cho chủ dự án. Sổ ý tưởng và game-design.md là sổ ghi chép có khuôn riêng nên hỏi trước khi đổi khuôn |
