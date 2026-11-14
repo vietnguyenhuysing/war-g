@@ -326,7 +326,7 @@ D-029 nói mỗi máu hồi tốn 10% giá quân. Thang cũ là đội 10 máu, 
 | Tab Cường hoá cộng vào chỉ số nào, có trần không | I-185, I-201 |
 | Phe địch dùng binh chủng nào | I-142, I-143 |
 | Có thêm đặc tính con vật cho bộ binh không; bản gọn hay bản rộng | I-361, I-362 |
-| Chọn con vật trước trận hay mỗi cặp con vật + vũ khí là một quân riêng | I-366 |
+| Bầy có nhiều loài cùng làm một binh chủng bộ binh thì loài nào ra trận | I-387, D-037 |
 
 ## 12. Đặc tính con vật cho bộ binh (đang xét)
 
@@ -365,22 +365,38 @@ Số trong ô là bước tốn; dấu gạch là không vào được. Hàng đ
 | Kiến | 3 | 1 | 1 | 1 | 2 | – | Chui gầm, leo đồ đạc dễ | Không xuống nước |
 | Rùa | 4 | 2 | 2 | 2 | – | 1 | Bơi: 4 ô dưới nước | Chậm trên cạn, không leo |
 | Chó | 4 | 1 | 1 | 3 | – | 2 | Chạy: 4 ô trên sàn | Không leo, chui gầm khó |
-| Mèo | 3 | 1 | 1 | 2 | 1 | – | Leo: đồ đạc như sàn | Không xuống nước |
+| Mèo (không dùng, D-037) | 3 | 1 | 1 | 2 | 1 | – | Leo: đồ đạc như sàn | Không xuống nước |
 | Gián (phe địch) | 3 | 1 | 1 | 1 | 2 | 3 | Đứng ở lỗ tường thì sang lỗ tường khác tốn 1 bước (I-141) | Chỉ phe địch có |
 
-Bộ binh chống giáp và bộ binh súng máy có 2 bước thay vì 3 (phần 5). Khi ghép, giữ nguyên hàng bước tốn của con vật và trừ đi 1 bước, ví dụ rùa cầm bazooka có 3 bước.
+Bộ binh chống giáp, bộ binh súng máy và bộ binh súng cối có 2 bước thay vì 3 (phần 5). Khi ghép, giữ nguyên hàng bước tốn của con vật và trừ đi 1 bước, ví dụ rùa cầm bazooka có 3 bước.
 
-### Chọn con vật thế nào (I-366)
+Mèo chỉ làm xe trinh sát và xe tăng (D-037) nên hàng mèo không dùng tới. Gợi ý chuyển đặc tính leo sang các loài vốn biết leo: thạch sùng, nhện, tắc kè hoa, khỉ (I-388).
+
+### Loài nào làm bộ binh (D-037)
+
+Chủ dự án chốt: bầy mình không chọn con vật cho bộ binh trước trận. Mỗi loài giữ cố định binh chủng của nó ở mọi nơi (I-372): kiến luôn là bộ binh súng và bộ binh phòng không, chó luôn là bộ binh chống giáp và xe phòng không, mèo luôn là xe trinh sát và xe tăng. Hai cách của I-366 (chọn con vật trước trận, mỗi cặp con vật và vũ khí là một quân riêng) đã loại.
+
+Hệ quả:
+
+- **Chỉ loài có binh chủng bộ binh mới cần đặc tính.** Mèo không bao giờ làm bộ binh nên hàng mèo ở bảng trên không dùng tới (I-388).
+- **Đặc tính thành công cụ của người làm màn, không còn là lựa chọn của người chơi.** Map nhiều nước mà quân mình có rùa thì người chơi tận dụng được, nhưng không tự đổi kiến thành rùa được.
+
+### Còn bỏ ngỏ: loài nào ra trận (I-387)
+
+Bầy có nhiều loài cùng làm một binh chủng bộ binh thì loài nào ra trận? Cuối game bầy có 26 cặp loài và binh chủng bộ binh: bộ binh súng có kiến và chim sẻ; súng máy, chống giáp, phòng không, súng cối mỗi binh chủng 6 loài.
 
 | Cách | Luật | Nhận xét |
 |---|---|---|
-| Chọn trước trận, mình khuyên | Trước trận, mỗi binh chủng bộ binh chọn con vật đảm nhận, ví dụ map nhiều nước thì bộ binh súng là rùa. Trong trận, menu gọi quân giữ nguyên | Thêm một quyết định đáng cân nhắc trước trận theo map, không thêm chạm nào trong trận |
-| Mỗi cặp là một quân | Kiến cầm súng, rùa cầm súng, rùa cầm bazooka, ... là các quân riêng | Dễ làm, nhưng danh sách phình ra: 5 con vật x 5 vũ khí là 25 quân |
+| Màn chơi quyết định, mình khuyên | Cấu hình của mỗi màn ghi loài nào đảm nhận từng binh chủng. Mặc định là loài bầy nhà (kiến, vẹt, chó, hamster); loài vừa gia nhập được đưa vào các màn sau đó, trên map hợp với đặc tính của nó | Không thêm màn hình chọn nào. Loài mới gia nhập có đất dụng võ (I-369) |
+| Loài mới thay hẳn loài cũ | Chim sẻ gia nhập thì từ đó bộ binh súng là chim sẻ | Đơn giản, nhưng mất dần các loài quen như kiến |
+| Mỗi cặp là một quân trong menu gọi quân | Bộ binh súng kiến, bộ binh súng chim sẻ, ... là các quân riêng | Người chơi lại được chọn, ngược với D-037; menu dài tới 26 dòng bộ binh |
 
 ### Cần để ý
 
 - **Map phải có đất cho đặc tính** (I-369). Map không có nước thì rùa chỉ là bộ binh chậm. Vùng nào mở con vật nào thì map của vùng đó nên có nhiều loại ô hợp với nó.
+- **Gặp đặc tính ở phe địch trước** (I-389). Loài giữ cố định binh chủng ở mọi nơi, nên ở vùng 13, rùa của phe bản địa vác bazooka bơi nhanh trong nước; thắng vùng thì rùa gia nhập và bơi cho mình. Người chơi học đặc tính khi bị nó đánh, rồi mới được dùng.
 - **Hiện đặc tính rõ:** một biểu tượng nhỏ trên quân (sóng nước cho rùa) và một dòng "Giỏi / Đánh đổi" ở trang chi tiết.
+- **Đặc tính theo nhóm** (I-390): leo, bơi, chạy, chui; mỗi loài bộ binh thuộc một nhóm hoặc không có. Bảng nháp ở trên đã khớp: kiến chui, rùa bơi, chó chạy, mèo leo. Người chơi chỉ nhớ bốn biểu tượng thay vì từng loài.
 - **Để dành (I-368):** đặc tính chiến đấu gắn với địa hình, ví dụ rùa đứng trong nước được thêm 2 điểm che chắn. Chỉ xét sau khi thử đặc tính di chuyển.
 - **Chạm tới D-035:** D-035 nói con vật chỉ là hình ảnh. Nếu chốt ý này thì cần một quyết định mới: với bộ binh, con vật có thêm đặc tính di chuyển, khắc chế vẫn giữa các binh chủng.
 
@@ -411,7 +427,7 @@ Cách đọc:
 | To, có giáp, có mai | Xe tăng | Trâu, tê tê, rùa, voi |
 | Biết bay | Máy bay | Vùng nào cũng có ít nhất một loài bay |
 
-3. **Một loài giữ nguyên binh chủng ở mọi vùng nó xuất hiện:** bói cá ở vùng 6 và 12, còng ở vùng 12 và 13, bọ cạp ở vùng 11 và 16. Loài cùng họ cũng nên giống nhau: nhím, nhím biển, kỳ nhông gai đều là phòng không; cáo sa mạc và cáo tuyết đều là trinh sát và xe phòng không.
+3. **Một loài giữ nguyên binh chủng ở mọi vùng nó xuất hiện, kể cả sau khi gia nhập bầy** (đã chốt, D-037): bói cá ở vùng 6 và 12, còng ở vùng 12 và 13, bọ cạp ở vùng 11 và 16. Loài cùng họ cũng nên giống nhau: nhím, nhím biển, kỳ nhông gai đều là phòng không; cáo sa mạc và cáo tuyết đều là trinh sát và xe phòng không.
 4. **Loài đã gia nhập bầy thì không xuất hiện làm quân bản địa ở vùng sau,** để người chơi không nhầm quân mình với quân địch.
 
 ### Bảng phủ binh chủng

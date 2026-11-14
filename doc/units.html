@@ -158,6 +158,7 @@
   .nowrap th, .nowrap td, th.nowrap { white-space: nowrap; }
   td.blocked { color: var(--muted); background: repeating-linear-gradient(135deg, transparent 0 5px, var(--line-soft) 5px 7px); }
   tr.base th, tr.base td { color: var(--muted); font-style: italic; }
+  tr.unused th, tr.unused td { color: var(--muted); }
 
   /* Ô màu trong hai bảng khắc chế */
   td.cell { text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; border: 2px solid var(--panel); }
@@ -989,7 +990,7 @@
       <li class="note open"><h4>Tab Cường hoá cộng vào chỉ số nào, có trần không</h4><div class="tags"><span class="tag">I-185</span><span class="tag">I-201</span></div></li>
       <li class="note open"><h4>Phe địch dùng binh chủng nào</h4><div class="tags"><span class="tag">I-142</span><span class="tag">I-143</span></div></li>
       <li class="note open"><h4>Có thêm đặc tính con vật cho bộ binh không; bản gọn hay bản rộng</h4><div class="tags"><span class="tag">I-361</span><span class="tag">I-362</span></div></li>
-      <li class="note open"><h4>Chọn con vật trước trận hay mỗi cặp con vật và vũ khí là một quân riêng</h4><div class="tags"><span class="tag">I-366</span></div></li>
+      <li class="note open"><h4>Bầy có nhiều loài cùng làm một binh chủng bộ binh thì loài nào ra trận</h4><div class="tags"><span class="tag">I-387</span><span class="tag">D-037</span></div></li>
     </ul>
   </section>
 
@@ -1043,20 +1044,34 @@
             <tr><th scope="row">Kiến</th><td class="num">3</td><td class="num">1</td><td class="num">1</td><td class="num">1</td><td class="num">2</td><td class="num blocked" title="Không vào được">–</td><td>Chui gầm, leo đồ đạc dễ</td><td>Không xuống nước</td></tr>
             <tr><th scope="row">Rùa</th><td class="num">4</td><td class="num">2</td><td class="num">2</td><td class="num">2</td><td class="num blocked" title="Không vào được">–</td><td class="num">1</td><td>Bơi: 4 ô dưới nước</td><td>Chậm trên cạn, không leo</td></tr>
             <tr><th scope="row">Chó</th><td class="num">4</td><td class="num">1</td><td class="num">1</td><td class="num">3</td><td class="num blocked" title="Không vào được">–</td><td class="num">2</td><td>Chạy: 4 ô trên sàn</td><td>Không leo, chui gầm khó</td></tr>
-            <tr><th scope="row">Mèo</th><td class="num">3</td><td class="num">1</td><td class="num">1</td><td class="num">2</td><td class="num">1</td><td class="num blocked" title="Không vào được">–</td><td>Leo: đồ đạc như sàn</td><td>Không xuống nước</td></tr>
+            <tr class="unused"><th scope="row">Mèo (không dùng, D-037)</th><td class="num">3</td><td class="num">1</td><td class="num">1</td><td class="num">2</td><td class="num">1</td><td class="num blocked" title="Không vào được">–</td><td>Leo: đồ đạc như sàn</td><td>Không xuống nước</td></tr>
             <tr><th scope="row">Gián (phe địch)</th><td class="num">3</td><td class="num">1</td><td class="num">1</td><td class="num">1</td><td class="num">2</td><td class="num">3</td><td>Đứng ở lỗ tường thì sang lỗ tường khác tốn 1 bước (I-141)</td><td>Chỉ phe địch có</td></tr>
         </tbody>
       </table>
     </div>
-    <p>Bộ binh chống giáp và bộ binh súng máy có 2 bước thay vì 3. Khi ghép, giữ nguyên hàng bước tốn của con vật và trừ đi 1 bước, ví dụ rùa cầm bazooka có 3 bước.</p>
+    <p>Bộ binh chống giáp, bộ binh súng máy và bộ binh súng cối có 2 bước thay vì 3. Khi ghép, giữ nguyên hàng bước tốn của con vật và trừ đi 1 bước, ví dụ rùa cầm bazooka có 3 bước.</p>
+    <p>Mèo chỉ làm xe trinh sát và xe tăng (D-037) nên hàng mèo không dùng tới. Gợi ý chuyển đặc tính leo sang các loài vốn biết leo: thạch sùng, nhện, tắc kè hoa, khỉ (I-388).</p>
 
-    <h3>Chọn con vật thế nào (I-366)</h3>
+    <h3>Loài nào làm bộ binh (D-037)</h3>
+    <div class="answer">
+      <p class="label">Chủ dự án chốt</p>
+      <p style="margin-top: 0"><b>Bầy mình không chọn con vật cho bộ binh trước trận. Mỗi loài giữ cố định binh chủng của nó ở mọi nơi</b> (I-372): kiến luôn là bộ binh súng và bộ binh phòng không, chó luôn là bộ binh chống giáp và xe phòng không, mèo luôn là xe trinh sát và xe tăng.</p>
+      <p class="muted">Hai cách của I-366 (chọn con vật trước trận, mỗi cặp con vật và vũ khí là một quân riêng) đã loại.</p>
+    </div>
+    <ul class="plain">
+      <li><b>Chỉ loài có binh chủng bộ binh mới cần đặc tính.</b> Mèo không bao giờ làm bộ binh nên hàng mèo ở bảng trên không dùng tới (I-388).</li>
+      <li><b>Đặc tính thành công cụ của người làm màn, không còn là lựa chọn của người chơi.</b> Map nhiều nước mà quân mình có rùa thì người chơi tận dụng được, nhưng không tự đổi kiến thành rùa được.</li>
+    </ul>
+
+    <h3>Còn bỏ ngỏ: loài nào ra trận (I-387)</h3>
+    <p>Bầy có nhiều loài cùng làm một binh chủng bộ binh thì loài nào ra trận? Cuối game bầy có 26 cặp loài và binh chủng bộ binh: bộ binh súng có kiến và chim sẻ; súng máy, chống giáp, phòng không, súng cối mỗi binh chủng 6 loài.</p>
     <div class="scroll">
       <table>
         <thead><tr><th scope="col">Cách</th><th scope="col">Luật</th><th scope="col">Nhận xét</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Chọn trước trận (Claude khuyên)</th><td>Trước trận, mỗi binh chủng bộ binh chọn con vật đảm nhận, ví dụ map nhiều nước thì bộ binh súng là rùa. Trong trận, menu gọi quân giữ nguyên</td><td>Thêm một quyết định đáng cân nhắc trước trận theo map, không thêm chạm nào trong trận</td></tr>
-          <tr><th scope="row">Mỗi cặp là một quân</th><td>Kiến cầm súng, rùa cầm súng, rùa cầm bazooka, ... là các quân riêng</td><td>Dễ làm, nhưng danh sách phình ra: 5 con vật × 5 vũ khí là 25 quân</td></tr>
+          <tr><th scope="row">Màn chơi quyết định (Claude khuyên)</th><td>Cấu hình của mỗi màn ghi loài nào đảm nhận từng binh chủng. Mặc định là loài bầy nhà (kiến, vẹt, chó, hamster); loài vừa gia nhập được đưa vào các màn sau đó, trên map hợp với đặc tính của nó</td><td>Không thêm màn hình chọn nào. Loài mới gia nhập có đất dụng võ (I-369)</td></tr>
+          <tr><th scope="row">Loài mới thay hẳn loài cũ</th><td>Chim sẻ gia nhập thì từ đó bộ binh súng là chim sẻ</td><td>Đơn giản, nhưng mất dần các loài quen như kiến</td></tr>
+          <tr><th scope="row">Mỗi cặp là một quân trong menu gọi quân</th><td>Bộ binh súng kiến, bộ binh súng chim sẻ, ... là các quân riêng</td><td>Người chơi lại được chọn, ngược với D-037; menu dài tới 26 dòng bộ binh</td></tr>
         </tbody>
       </table>
     </div>
@@ -1064,7 +1079,9 @@
     <h3>Cần để ý</h3>
     <ul class="plain">
       <li><b>Map phải có đất cho đặc tính</b> (I-369). Map không có nước thì rùa chỉ là bộ binh chậm. Vùng nào mở con vật nào thì map của vùng đó nên có nhiều loại ô hợp với nó.</li>
+      <li><b>Gặp đặc tính ở phe địch trước</b> (I-389). Loài giữ cố định binh chủng ở mọi nơi, nên ở vùng 13, rùa của phe bản địa vác bazooka bơi nhanh trong nước; thắng vùng thì rùa gia nhập và bơi cho mình. Người chơi học đặc tính khi bị nó đánh, rồi mới được dùng.</li>
       <li><b>Hiện đặc tính rõ:</b> một biểu tượng nhỏ trên quân (sóng nước cho rùa) và một dòng "Giỏi / Đánh đổi" ở trang chi tiết.</li>
+      <li><b>Đặc tính theo nhóm</b> (I-390): leo, bơi, chạy, chui; mỗi loài bộ binh thuộc một nhóm hoặc không có. Bảng nháp ở trên đã khớp: kiến chui, rùa bơi, chó chạy, mèo leo. Người chơi chỉ nhớ bốn biểu tượng thay vì từng loài.</li>
       <li><b>Để dành (I-368):</b> đặc tính chiến đấu gắn với địa hình, ví dụ rùa đứng trong nước được thêm 2 điểm che chắn. Chỉ xét sau khi thử đặc tính di chuyển.</li>
       <li><b>Chạm tới D-035:</b> D-035 nói con vật chỉ là hình ảnh. Nếu chốt ý này thì cần một quyết định mới: với bộ binh, con vật có thêm đặc tính di chuyển, khắc chế vẫn giữa các binh chủng.</li>
     </ul>
@@ -1100,7 +1117,7 @@
       </table>
     </div>
     <ul class="plain">
-      <li><b>Một loài giữ nguyên binh chủng ở mọi vùng nó xuất hiện:</b> bói cá ở vùng 6 và 12, còng ở vùng 12 và 13, bọ cạp ở vùng 11 và 16. Loài cùng họ cũng nên giống nhau: nhím, nhím biển, kỳ nhông gai đều là phòng không; cáo sa mạc và cáo tuyết đều là trinh sát và xe phòng không.</li>
+      <li><b>Một loài giữ nguyên binh chủng ở mọi vùng nó xuất hiện, kể cả sau khi gia nhập bầy</b> (đã chốt, D-037): bói cá ở vùng 6 và 12, còng ở vùng 12 và 13, bọ cạp ở vùng 11 và 16. Loài cùng họ cũng nên giống nhau: nhím, nhím biển, kỳ nhông gai đều là phòng không; cáo sa mạc và cáo tuyết đều là trinh sát và xe phòng không.</li>
       <li><b>Loài đã gia nhập bầy thì không xuất hiện làm quân bản địa ở vùng sau,</b> để người chơi không nhầm quân mình với quân địch.</li>
     </ul>
 

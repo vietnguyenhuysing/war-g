@@ -80,6 +80,8 @@ Danh sách chuẩn ở [README](README.md). Cột "Phần chung" vẽ một lầ
 
 Chưa có. Nếu chốt I-361 thì điền bước đi và số bước tốn trên sàn, thảm, gầm tủ, đồ đạc, nước, kèm một điểm giỏi và một đánh đổi (mẫu ở [units.md](../units.md) phần 12).
 
+Gợi ý (I-388): nhận đặc tính leo, tức hàng leo trèo nháp trước đây của mèo: đồ đạc tốn 1 bước như sàn, không xuống nước. Khỉ vốn leo cây, hợp với luật leo cây của vùng 10 (quân trên tán chỉ bị quân bay và quân leo đánh tới).
+
 ## Vùng và cốt truyện
 
 - **Vùng 10 · Rừng già.** Cảnh: cây cổ thụ, tán lá nhiều tầng. Luật mới của vùng: leo cây: quân trên tán chỉ bị quân bay và quân leo đánh tới.
@@ -97,3 +99,4 @@ Bỏ file vào `media/khi/` rồi thêm một dòng vào bảng; cách đặt t�
 
 - I-370: danh sách con vật theo vùng
 - I-371: cách xếp binh chủng theo dáng và tính con vật
+- I-388: gợi ý nhận đặc tính leo

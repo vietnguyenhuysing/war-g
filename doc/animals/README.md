@@ -7,6 +7,7 @@ Mỗi loài một file, theo yêu cầu của chủ dự án (D-036): để sau 
 ## Nguyên tắc
 
 - **Con vật chỉ là hình ảnh** (D-035). Chỉ số, vũ khí, khắc chế thuộc về binh chủng, nằm ở [units.md](../units.md). File con vật không ghi chỉ số để 116 file không bị lệch số khi chỉnh cân bằng (I-381).
+- **Mỗi loài giữ cố định binh chủng của nó ở mọi nơi** (D-037), kể cả sau khi gia nhập bầy. Bầy mình không chọn con vật cho bộ binh trước trận. Loài không có binh chủng bộ binh thì không có đặc tính di chuyển, ví dụ mèo.
 - **Tên file là `id` của loài:** tên tiếng Việt bỏ dấu, nối bằng gạch ngang. Ví dụ `bo-cau.md`, `tac-ke-hoa.md`. Riêng "dế" đổi tên thành "dế mèn" (`de-men.md`) để không trùng với "dê" (`de.md`).
 - **Thêm loài mới:** chép [_mau.md](_mau.md), đổi tên file, điền nội dung, thêm vào mục lục cuối file này và vào units.md phần 13.
 - **Đổi binh chủng của một loài:** sửa cả front matter của loài đó lẫn units.md phần 13. Về sau có script kiểm tra hai chỗ này khớp nhau (I-380).
@@ -24,7 +25,7 @@ Phần nằm giữa hai dòng `---` ở đầu mỗi file. Khoá viết tiếng 
 | `joins_at` | Vào bầy mình khi nào | `0` là có từ đầu game; số vùng là gia nhập sau khi thắng vùng đó; để trống là không gia nhập |
 | `roles` | Binh chủng loài này đảm nhận | Mã binh chủng, bảng dưới |
 | `reserve_roles` | Binh chủng để dành có thể đảm nhận | Mã binh chủng để dành, bảng dưới |
-| `trait` | Đặc tính di chuyển khi làm bộ binh (I-361, đang xét) | Trùng `id` nếu có; để trống nếu chưa có |
+| `trait` | Đặc tính di chuyển khi làm bộ binh (I-361, đang xét) | Trùng `id` nếu có; để trống nếu chưa có hoặc loài không làm bộ binh (D-037) |
 | `status` | Trạng thái file | `nhap` hoặc `da-chot` |
 
 Mã binh chủng:
@@ -81,7 +82,7 @@ Mỗi file loài có bảng hoạt ảnh lấy từ danh sách này, tuỳ loài
 
 ## Câu hỏi còn mở
 
-- **Bầy của mình có được đổi con vật cho bộ binh trước trận không (I-385)?** I-366 đề xuất chọn con vật cho từng binh chủng bộ binh trước trận; I-372 lại để mỗi loài giữ cố định binh chủng. Câu trả lời quyết định đặc tính của mèo (đang làm xe) có dùng tới không.
+- **Bầy có nhiều loài cùng làm một binh chủng bộ binh thì loài nào ra trận (I-387)?** Ví dụ kiến và chim sẻ cùng là bộ binh súng. Đề xuất: màn chơi quyết định, ghi trong cấu hình của màn; người chơi không chọn (D-037).
 - **Rùa:** đã đổi sang bộ binh chống giáp và xe tăng để khớp ví dụ "rùa làm bộ binh" của chủ dự án (I-384).
 
 ## Mục lục theo vùng

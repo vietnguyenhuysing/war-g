@@ -76,6 +76,8 @@ Danh sách chuẩn ở [README](README.md). Cột "Phần chung" vẽ một lầ
 
 Chưa có. Nếu chốt I-361 thì điền bước đi và số bước tốn trên sàn, thảm, gầm tủ, đồ đạc, nước, kèm một điểm giỏi và một đánh đổi (mẫu ở [units.md](../units.md) phần 12).
 
+Gợi ý (I-388): nhận đặc tính leo, tức hàng leo trèo nháp trước đây của mèo: đồ đạc tốn 1 bước như sàn, không xuống nước. Tắc kè hoa vốn sống trên cành cây.
+
 ## Vùng và cốt truyện
 
 - **Vùng 9 · Rừng tre.** Cảnh: tre dày, lối mòn hẹp. Luật mới của vùng: tàng hình và tầm nhìn (I-026).
@@ -94,3 +96,4 @@ Bỏ file vào `media/tac-ke-hoa/` rồi thêm một dòng vào bảng; cách đ
 - I-370: danh sách con vật theo vùng
 - I-371: cách xếp binh chủng theo dáng và tính con vật
 - I-026: tàng hình và tầm nhìn
+- I-388: gợi ý nhận đặc tính leo

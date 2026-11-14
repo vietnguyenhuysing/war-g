@@ -74,6 +74,8 @@ Danh sách chuẩn ở [README](README.md). Cột "Phần chung" vẽ một lầ
 
 Chưa có. Nếu chốt I-361 thì điền bước đi và số bước tốn trên sàn, thảm, gầm tủ, đồ đạc, nước, kèm một điểm giỏi và một đánh đổi (mẫu ở [units.md](../units.md) phần 12).
 
+Gợi ý (I-388): nhận đặc tính leo, tức hàng leo trèo nháp trước đây của mèo: đồ đạc tốn 1 bước như sàn, không xuống nước. Nhện vốn bò trên tường và giăng tơ trên nóc tủ.
+
 ## Vùng và cốt truyện
 
 - **Vùng 7 · Miệt vườn cây trái.** Cảnh: kênh rạch, cầu khỉ, vườn cây. Luật mới của vùng: ngày và đêm (I-078).
@@ -91,3 +93,4 @@ Bỏ file vào `media/nhen/` rồi thêm một dòng vào bảng; cách đặt t
 
 - I-370: danh sách con vật theo vùng
 - I-371: cách xếp binh chủng theo dáng và tính con vật
+- I-388: gợi ý nhận đặc tính leo

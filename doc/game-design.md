@@ -32,6 +32,7 @@ Nguyên tắc chung (D-032): mọi thứ đều tách nhánh và cấu hình đ�
 | Máu và số con | Hai chỉ số riêng: máu hết thì quân bị diệt; số con dùng khi chiếm công trình và giảm theo máu (D-033) |
 | Sức đánh | Giảm theo số con còn lại của đội (D-034) |
 | Binh chủng | Mô phỏng đời thực (bộ binh, không binh, giáp binh); con vật chỉ là hình ảnh; khắc chế giữa các binh chủng (D-035) |
+| Loài và binh chủng | Mỗi loài giữ cố định binh chủng của nó ở mọi nơi; bầy mình không chọn con vật cho bộ binh trước trận (D-037) |
 
 ## 1. Hình ảnh
 
@@ -71,6 +72,7 @@ Nguyên tắc chung (D-032): mọi thứ đều tách nhánh và cấu hình đ�
 | Claude | Vũ khí bằng đồ gia dụng: pháo hoa cầm tay, ống nhựa bắn hạt đậu, bẫy chuột (I-348). Hiệp đồng binh chủng để dành (I-349) | 4, 5 |
 | Claude | Bản chi tiết mười binh chủng, chín vũ khí, bảng sát thương, thông số, cách tính và khắc chế: [units.md](units.md) (I-350 đến I-360) | 1, 5 |
 | CDA | Đang xét: thêm đặc tính con vật, chỉ cho bộ binh; ví dụ rùa trên cạn đi 2 ô, dưới nước 4 ô (I-361). Đề xuất của Claude: đặc tính chỉ đổi di chuyển, không đụng khắc chế (I-362 đến I-369). Chi tiết ở [units.md](units.md) phần 12 | 1, 9 |
+| Đã chốt | Mỗi loài giữ cố định binh chủng của nó ở mọi nơi, kể cả sau khi gia nhập bầy; bầy mình không chọn con vật cho bộ binh trước trận (I-372, D-037). Đề xuất đi kèm: màn chơi quyết định loài nào ra trận khi nhiều loài cùng một binh chủng (I-387), chuyển đặc tính leo trèo của mèo sang các loài vốn biết leo (I-388), gặp đặc tính ở phe địch trước (I-389), đặc tính theo nhóm leo, bơi, chạy, chui (I-390) | 1, 9 |
 
 Vũ khí lục quân ngoài đời và cách dùng trong game (I-343 đến I-346, nháp):
 
@@ -93,6 +95,11 @@ Sáu binh chủng nháp (I-334, I-335). Con vật chỉ là gợi ý hình ảnh
 | Xe tăng | Giáp binh | Mèo lái xe tăng, mèo ngồi robot hút bụi | Không | Có | Bộ binh, xe trinh sát, phòng không | Bộ binh chống giáp, máy bay |
 | Xe phòng không | Giáp binh | Chưa chọn | Không | Có | Máy bay | Xe tăng |
 | Máy bay | Không binh | Bồ câu lái máy bay | Không | Có | Xe tăng, bộ binh chống giáp | Xe phòng không |
+
+Các ý còn lại của phần 3:
+
+| | Nội dung | Phase |
+|---|---|---|
 | CDA | Ba mức khả năng: không làm được, làm được nhưng yếu, mạnh (I-170) | 1 |
 | CDA | Item phụ trợ cho quân làm được việc vốn không làm được: mèo gắn tên lửa (I-171) | 5 |
 | Claude | Gom thành một bảng khả năng: năm kiểu di chuyển nhân ba mức (I-192). Xem bảng bên dưới | 1 |

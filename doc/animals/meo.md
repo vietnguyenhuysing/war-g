@@ -6,7 +6,7 @@ regions: [1]
 joins_at: 0
 roles: [xe-trinh-sat, xe-tang]
 reserve_roles: []
-trait: meo
+trait:
 status: nhap
 ---
 
@@ -70,13 +70,9 @@ Danh sách chuẩn ở [README](README.md). Cột "Phần chung" vẽ một lầ
 
 ## Đặc tính khi làm bộ binh (đang xét, I-361)
 
-Số trong ô là số bước tốn để vào ô đó; dấu gạch là không vào được. Lấy từ bảng đặc tính nháp (I-367).
+Không áp dụng: mèo chỉ làm xe trinh sát và xe tăng, và mỗi loài giữ cố định binh chủng của nó (D-037), nên mèo không bao giờ làm bộ binh.
 
-| Bước | Sàn | Thảm | Gầm tủ | Đồ đạc | Nước | Giỏi | Đánh đổi |
-|---|---|---|---|---|---|---|---|
-| 3 | 1 | 1 | 2 | 1 | – | Leo: đồ đạc như sàn | Không xuống nước |
-
-Mèo hiện chỉ làm xe nên đặc tính này chưa dùng tới, trừ khi bầy của mình được chọn con vật cho bộ binh trước trận (I-366; câu hỏi I-385).
+Hàng đặc tính leo trèo nháp trước đây của mèo (đồ đạc tốn 1 bước như sàn, không xuống nước) vẫn ghi ở [units.md](../units.md) phần 12. Gợi ý chuyển sang các loài vốn biết leo: thạch sùng, nhện, tắc kè hoa, khỉ (I-388).
 
 ## Vùng và cốt truyện
 
@@ -99,3 +95,5 @@ Bỏ file vào `media/meo/` rồi thêm một dòng vào bảng; cách đặt t�
 - I-130: bầy khởi đầu
 - I-338: mèo lái xe tăng trong prototype
 - I-367: đặc tính di chuyển
+- I-385: giữ cố định binh chủng của loài (D-037), mèo không làm bộ binh
+- I-388: chuyển đặc tính leo trèo của mèo sang loài khác
