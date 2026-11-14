@@ -586,6 +586,7 @@ Chủ dự án yêu cầu mỗi con vật một file thông tin chi tiết riên
 | I-384 | 2026-11-14 | Đổi rùa sang bộ binh chống giáp và xe tăng; ốc mượn hồn sang bộ binh súng và pháo binh | Claude | mới | Cho khớp ví dụ "rùa làm bộ binh" của chủ dự án (I-361). Trước đó rùa là xe tăng và pháo binh, ốc mượn hồn là bộ binh súng và chống giáp |
 | I-385 | 2026-11-14 | Câu hỏi: bầy của mình có được chọn con vật cho từng binh chủng bộ binh trước trận không (I-366), hay mỗi loài giữ cố định binh chủng của nó (I-372) | Claude | đã chốt | Câu trả lời quyết định đặc tính di chuyển của mèo (đang làm xe) có dùng tới không. Chủ dự án chọn giữ cố định (D-037), nên đặc tính của mèo không dùng tới; gợi ý chuyển: I-388 |
 | I-386 | 2026-11-14 | Hình và clip nặng làm repo phình to: khi bắt đầu có nhiều file thì xét dùng Git LFS hoặc để ngoài repo | Claude | mới | Để dành tới lúc có file thật |
+| I-391 | 2026-11-14 | Bản xem bằng trình duyệt cho thư mục con vật (animals.html): mỗi loài một thẻ chi tiết, sinh ra từ các file md; tên loài trong bảng phủ binh chủng (units.md và units.html phần 13) bấm vào là tới thẻ của loài đó | Claude | mới | Nảy ra khi chủ dự án hỏi bảng phủ binh chủng đã có thiết kế chi tiết từng con chưa. Bảng chỉ có tên, chi tiết nằm ở 116 file md riêng, chưa ô nào có link. File md vẫn là nguồn, giống units.md với units.html |
 
 ### Giữ cố định binh chủng của loài (ghi ngày 2026-11-14)
 
