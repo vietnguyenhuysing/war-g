@@ -87,7 +87,7 @@ Ba chỉ số này không tính bằng phần trăm. Mức tối đa đặt cho 
 | Chỉ số | Tối đa | Cao nhất hiện nay | Vì sao chọn số này |
 |---|---|---|---|
 | Số con | 30 | 30 (kiến) | Chiếm nhà mỗi lượt trừ đúng số con (D-052). Với tối đa 30 con, nhà nhỏ 45 máu vẫn mất ít nhất 2 lượt (D-030). 30 hình nhỏ cũng là mức còn nhìn rõ trên một ô màn hình điện thoại |
-| Tổng máu | 600 | 400 (gấu mèo) | Trần cho đơn vị thường. Trùm được vượt trần: trùm vùng 1 đề xuất 750 (I-505), nhìn thanh máu dài hơn hẳn là biết trùm. Các vùng sau khó lên nhờ đông quân, luật mới và địa hình, không nhờ phình máu, để bảng khắc chế lúc nào cũng còn đúng |
+| Tổng máu | 600 | 400 (gấu mèo) | Trần cho đơn vị thường. Trùm được vượt trần: trùm vùng 1 có 750 (D-067), nhìn thanh máu dài hơn hẳn là biết trùm. Các vùng sau khó lên nhờ đông quân, luật mới và địa hình, không nhờ phình máu, để bảng khắc chế lúc nào cũng còn đúng |
 | Sức đánh khi đủ quân (số con x Công) | 300 | 255 (chuột) | Bản trước đề xuất 220, nhưng chuột đã lên 255 (D-053) nên nâng lên 300, dư khoảng 18% cho cường hoá. Trần 300 không còn tự chặn việc hạ trọn một đơn vị trong một đòn (xe tăng 300 sức đánh đánh xe jeep là hạ trọn), nên điều đó soát theo từng cặp khắc chế khi đặt số cho từng loài |
 
 Hệ quả cho từng cá thể: máu mỗi cá thể tối đa = 600 chia số con (kiến 30 con thì tối đa 20 máu mỗi con); Công mỗi cá thể tối đa = 300 chia số con (kiến tối đa 10, chuột 15 con tối đa 20, xe tăng 3 con tối đa 100).
