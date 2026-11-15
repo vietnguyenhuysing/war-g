@@ -34,6 +34,7 @@ const PAGES = [
   ['cong-trinh.md', 'cong-trinh.html'],
   ['nang-cap.md', 'nang-cap.html'],
   ['reference/README.md', 'reference.html'],
+  ['tham-khao-mobile.md', 'tham-khao-mobile.html'],
 ];
 
 const STATUS = {

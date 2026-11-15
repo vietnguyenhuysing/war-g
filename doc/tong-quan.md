@@ -16,6 +16,7 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Các binh chủng dành cho về sau (pháo binh, phòng không, ...), vũ khí, bước đi trên từng loại ô | [Binh chủng (kho)](units.md) |
 | Từng loại công trình: máu, mấy lượt chiếm, lương thực, Thủ, hồi máu, gọi quân, hình ở từng vùng | [Công trình](cong-trinh.md) |
 | Nâng cấp giữa các màn: huy hiệu, kỹ năng, ô mang (bản nháp) | [Nâng cấp](nang-cap.md) |
+| Game mobile khác làm nâng cấp, độ khó, thể lực thế nào | [Game mobile](tham-khao-mobile.md) |
 | Luật nhà, chiếm nhà, tài nguyên, giữ chân người chơi | [Thiết kế tổng](game-design.md), phần 5 đến 8 |
 | Một lượt chơi diễn ra thế nào, điều khiển trên điện thoại | [Gameplay](gameplay.md), hai phần đầu |
 | Làm game theo thứ tự nào | [Lịch phase](roadmap.md) |

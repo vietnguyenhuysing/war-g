@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tham khảo game mobile: nâng cấp, độ khó, cày</title>
+<!-- Sinh từ doc/tham-khao-mobile.md bằng: node tools/gen-doc-html.js. Đừng sửa tay. -->
+<style>
+:root{--bg:#f6f3ea;--ink:#23211c;--muted:#6a6558;--line:#d6cfbc;--panel:#fffdf7;--head:#efe9d9;--link:#1c5cab;--hl:#fff3b0;
+--p-new:#dbe9fb;--p-new-i:#1c4f8f;--p-review:#fde7c2;--p-review-i:#8a5300;--p-fixed:#cfeccf;--p-fixed-i:#1f6a1f;--p-done:#a9dba9;--p-done-i:#174f17;
+--p-hold:#e6e2d8;--p-hold-i:#5c574b;--p-drop:#f6d0d0;--p-drop-i:#8c2020;--p-draft:#e4dcf9;--p-draft-i:#4b3290;--p-ask:#ffe27a;--p-ask-i:#5a4600;
+--h1:#dbe9fb;--h2:#a9cbf3;--h3:#6fa5e8;--h4:#2a78d6;--h5:#1c5cab;--h0:#f2efe6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1e22;--ink:#ecebe6;--muted:#a5a39b;--line:#3c3e46;--panel:#26282e;--head:#2e3037;--link:#86b6ef;--hl:#4a4320;
+--p-new:#1d3557;--p-new-i:#b9d4f7;--p-review:#4a3713;--p-review-i:#f5d08a;--p-fixed:#1f3d22;--p-fixed-i:#a8dfa8;--p-done:#2b5a2b;--p-done-i:#d4f2d4;
+--p-hold:#36363a;--p-hold-i:#c4c1b8;--p-drop:#4a2222;--p-drop-i:#f2b3b3;--p-draft:#33295a;--p-draft-i:#d2c6f7;--p-ask:#5a4a10;--p-ask-i:#ffe9a0;
+--h1:#1d3557;--h2:#1c4f8f;--h3:#2a78d6;--h4:#5598e7;--h5:#a9cbf3;--h0:#2a2b30}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:90%;margin:0 auto;padding:16px 16px 48px}
+h1{font-size:28px;line-height:1.25;margin:16px 0 8px}
+h2{font-size:22px;margin:36px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+h3{font-size:18px;margin:26px 0 8px}h4{font-size:16px;margin:20px 0 6px}
+h2,h3,h4,tr{scroll-margin-top:100px}
+.anchor{opacity:0;margin-left:-18px;width:18px;display:inline-block;color:var(--muted);text-decoration:none}
+h2:hover .anchor,h3:hover .anchor,h4:hover .anchor{opacity:1}
+a{color:var(--link)}a.code{font-variant-numeric:tabular-nums;white-space:nowrap;text-decoration:none;border-bottom:1px dotted var(--link)}
+code{background:var(--head);padding:1px 5px;border-radius:4px;font-size:.9em}
+pre{background:var(--panel);border:1px solid var(--line);padding:12px;border-radius:8px;overflow-x:auto}
+pre code{background:none;padding:0}
+blockquote{margin:12px 0;padding:4px 14px;border-left:4px solid var(--line);color:var(--muted)}
+hr{border:0;border-top:1px dashed var(--line);margin:32px 0}
+ul,ol{padding-left:24px}li{margin:3px 0}
+.tw{overflow-x:auto;margin:12px 0 18px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:15px}
+th,td{padding:7px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{position:sticky;top:0;background:var(--head);font-weight:700;z-index:1}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:color-mix(in srgb,var(--head) 60%,transparent)}
+tr:target td{background:var(--hl)!important}
+.tw.wide table{min-width:760px}
+td.c-code{white-space:nowrap;font-weight:600}td.c-code a{text-decoration:none}
+td.c-date{white-space:nowrap;font-variant-numeric:tabular-nums}
+td.c-none{color:var(--muted);text-align:center}
+.pill{display:inline-block;padding:1px 9px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+.p-new{background:var(--p-new);color:var(--p-new-i)}.p-review{background:var(--p-review);color:var(--p-review-i)}
+.p-fixed{background:var(--p-fixed);color:var(--p-fixed-i)}.p-done{background:var(--p-done);color:var(--p-done-i)}
+.p-hold{background:var(--p-hold);color:var(--p-hold-i)}.p-drop{background:var(--p-drop);color:var(--p-drop-i)}
+.p-draft{background:var(--p-draft);color:var(--p-draft-i)}.p-ask{background:var(--p-ask);color:var(--p-ask-i)}
+table.matrix td,table.matrix th{text-align:center}table.matrix td:first-child,table.matrix th:first-child{text-align:left}
+td.heat{font-weight:700;font-variant-numeric:tabular-nums}
+.h0{background:var(--h0)}.h1{background:var(--h1)}.h2{background:var(--h2)}.h3{background:var(--h3);color:#fff}.h4{background:var(--h4);color:#fff}.h5{background:var(--h5);color:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .h4,:root:not([data-theme="light"]) .h5{color:#0b0b0b}}
+details.toc{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:12px 0}
+details.toc summary{cursor:pointer;font-weight:700}
+details.toc ul{list-style:none;padding-left:0;margin:8px 0;columns:2 280px}
+details.toc li{break-inside:avoid}details.toc li.l3{padding-left:16px;font-size:14px}
+details.toc a{text-decoration:none}
+.filter{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0;position:sticky;top:50px;z-index:4;background:var(--bg);padding:6px 0}
+.filter input,.filter select{font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}
+.filter input{flex:1;min-width:180px}.filter .n{color:var(--muted);font-size:14px}
+.hide{display:none}
+footer{max-width:90%;margin:0 auto;padding:0 16px 32px;color:var(--muted);font-size:13px}
+@media (max-width:700px){main,footer{max-width:none}}
+@media (max-width:600px){body{font-size:15px}h1{font-size:24px}h2{font-size:20px}table{font-size:14px}th,td{padding:6px 8px}}
+
+.lc-wrap{--lc-in:#2a78d6;--lc-out:#3f8a3a;--lc-up:#1f6a1f;--lc-up-bg:#e3f4e1;--lc-down:#a12d2d;--lc-down-bg:#fbe5e3;--lc-bar:#5b7fae}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .lc-wrap{--lc-in:#5598e7;--lc-out:#6dbb66;--lc-up:#9fdc98;--lc-up-bg:#1f3d22;--lc-down:#f2a7a7;--lc-down-bg:#4a2222;--lc-bar:#7fa3d1}}
+:root[data-theme="dark"] .lc-wrap{--lc-in:#5598e7;--lc-out:#6dbb66;--lc-up:#9fdc98;--lc-up-bg:#1f3d22;--lc-down:#f2a7a7;--lc-down-bg:#4a2222;--lc-bar:#7fa3d1}
+.lc-jump{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.lc-jump a{display:inline-flex;gap:5px;align-items:center;padding:3px 10px;border:1px solid var(--line);border-radius:999px;background:var(--panel);text-decoration:none;font-size:14px;color:var(--ink)}
+.lc-pair{margin:18px 0}.lc-pair-h{font-weight:700;color:var(--muted);font-size:14px;text-transform:uppercase;letter-spacing:.04em;margin:0 0 6px}
+.lc-pair-g{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lc-card{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-top:4px solid var(--lc-side);border-radius:10px;padding:12px 14px;scroll-margin-top:100px;min-width:0;text-align:left}
+.lc-card:target{box-shadow:0 0 0 3px var(--hl,#ffd84d)}
+.lc-trong-nha{--lc-side:var(--lc-in)}.lc-ngoai-vuon{--lc-side:var(--lc-out)}
+.lc-card header{display:flex;gap:10px;align-items:center}
+.lc-ic{font-size:34px;line-height:1}
+.lc-card h4{margin:0;font-size:20px;line-height:1.3}
+.lc-sub{font-size:13px;color:var(--muted)}
+.lc-trait{margin:8px 0 4px;font-style:italic}
+.lc-pm{margin:4px 0 10px;display:flex;flex-wrap:wrap;gap:6px;font-size:14px}
+.lc-pm span{padding:1px 8px;border-radius:999px;font-weight:600}
+.lc-up{color:var(--lc-up)}.lc-down{color:var(--lc-down)}
+.lc-pm .lc-up{background:var(--lc-up-bg)}.lc-pm .lc-down{background:var(--lc-down-bg)}
+.lc-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}
+.lc-tile{border:1px solid var(--line);border-radius:8px;padding:5px 8px;background:var(--bg);min-width:0}
+.lc-tile span{display:block;font-size:12px;color:var(--muted)}
+.lc-tile b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.lc-tile small{display:block;font-size:12px;color:var(--muted)}
+.lc-tile.lc-up{background:var(--lc-up-bg);border-color:var(--lc-up)}.lc-tile.lc-down{background:var(--lc-down-bg);border-color:var(--lc-down)}
+.lc-bars{display:grid;gap:7px;margin:0 0 12px}
+.lc-bar{display:grid;grid-template-columns:7.2em 1fr auto;align-items:center;column-gap:8px;font-size:14px}
+.lc-bl{color:var(--muted)}
+.lc-track{position:relative;height:10px;border-radius:999px;background:var(--bg);border:1px solid var(--line);overflow:hidden}
+.lc-track i{position:absolute;left:0;top:0;bottom:0;background:var(--lc-bar);border-radius:999px}
+.lc-track em{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--ink);opacity:.6}
+.lc-bar b{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.lc-bar small{grid-column:2/4;font-size:12px;color:var(--muted);line-height:1.3}
+.lc-bar.lc-up i{background:var(--lc-up)}.lc-bar.lc-down i{background:var(--lc-down)}
+.lc-bar.lc-up b{color:var(--lc-up)}.lc-bar.lc-down b{color:var(--lc-down)}
+.lc-kv{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;column-gap:16px;font-size:14px}
+.lc-kv li{display:flex;flex-wrap:wrap;gap:0 8px;justify-content:space-between;border-bottom:1px dotted var(--line);padding:3px 0;margin:0}
+.lc-kv li span{color:var(--muted)}.lc-kv li small{flex-basis:100%;color:var(--muted);font-size:12px}
+.lc-embed{border:1px solid var(--line);border-left:4px solid var(--lc-side);border-radius:8px;padding:10px 12px;margin:12px 0;background:var(--panel)}
+.lc-embed-h{margin:0 0 6px;font-size:14px}
+@media (max-width:760px){.lc-pair-g{grid-template-columns:1fr}}
+@media (max-width:420px){.lc-kv{grid-template-columns:1fr}.lc-tiles{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<!--dl-nav--><style>
+.dl-bar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:6px;padding:6px 10px;
+  background:var(--panel,#fffdf7);border-bottom:1px solid var(--line,#d6cfbc);font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink,#23211c)}
+.dl-nav{display:flex;gap:2px;align-items:center;overflow-x:auto;scrollbar-width:thin;flex:1;min-width:0}
+.dl-nav .g{flex:none;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted,#6a6558);margin:0 2px 0 10px}
+.dl-nav .g:first-child{margin-left:0}
+.dl-nav a{flex:none;padding:4px 9px;border-radius:999px;text-decoration:none;color:var(--ink,#23211c);white-space:nowrap}
+.dl-nav a:hover{background:var(--line-soft,#e4ddca)}
+.dl-nav a.on{background:var(--ink,#23211c);color:var(--panel,#fffdf7);font-weight:700}
+.dl-nav a.home{font-weight:700}
+.dl-nav a.st-cu,.dl-nav a.st-mot-phan{opacity:.8}
+.dl-find{position:relative;flex:none}
+.dl-find input{font:inherit;width:190px;padding:5px 10px;border:1px solid var(--line,#d6cfbc);border-radius:999px;background:var(--bg,#f6f3ea);color:var(--ink,#23211c)}
+.dl-res{position:absolute;right:0;top:calc(100% + 6px);width:min(560px,calc(100vw - 20px));max-height:70vh;overflow:auto;background:var(--panel,#fffdf7);
+  border:1px solid var(--line,#d6cfbc);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.18);padding:6px;display:none}
+.dl-res.open{display:block}
+.dl-res a{display:block;padding:7px 9px;border-radius:8px;text-decoration:none;color:var(--ink,#23211c)}
+.dl-res a:hover,.dl-res a.sel{background:var(--line-soft,#e4ddca)}
+.dl-res .p{font-size:12px;font-weight:700;color:var(--muted,#6a6558)}
+.dl-res .x{font-size:14px}
+.dl-res mark{background:#ffe27a;color:#23211c;border-radius:3px}
+.dl-res .none{padding:8px;color:var(--muted,#6a6558)}
+.dl-st{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;padding:6px 14px;font:13px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;border-bottom:1px solid var(--line,#d6cfbc)}
+.dl-st b{padding:1px 8px;border-radius:999px;font-size:12px;white-space:nowrap}
+.dl-st.st-dung{background:#e3f3e3;color:#1f4d1f}.dl-st.st-dung b{background:#a9dba9}
+.dl-st.st-mot-phan{background:#fdf0d5;color:#5c3c00}.dl-st.st-mot-phan b{background:#f5d08a}
+.dl-st.st-cu{background:#f8dddd;color:#6b1a1a}.dl-st.st-cu b{background:#f0a9a9}
+.dl-st.st-nhap{background:#ece6fb;color:#3a2a75}.dl-st.st-nhap b{background:#d2c6f7}
+.dl-st a{color:inherit}
+a.dl-code{white-space:nowrap;text-decoration:none;border-bottom:1px dotted currentColor;color:inherit}
+@media (max-width:640px){.dl-find input{width:110px}.dl-find input:focus{width:170px}}
+</style><div class="dl-bar"><nav class="dl-nav" aria-label="Các trang tài liệu"><span class="g">Bắt đầu</span><a href="brainstorm.html" class="home st-dung">★ Brainstorm</a><a href="tong-quan.html" class="st-dung">Tổng quan</a><span class="g">Thiết kế</span><a href="chi-so-dot-dau.html" class="st-dung">Chỉ số đơn vị</a><a href="vung-1.html" class="st-dung">Vùng 1</a><a href="cong-trinh.html" class="st-dung">Công trình</a><a href="nang-cap.html" class="st-nhap">Nâng cấp</a><a href="regions.html" class="st-mot-phan">20 vùng</a><a href="animals.html" class="st-mot-phan">Con vật</a><a href="game-design.html" class="st-mot-phan">Thiết kế tổng</a><a href="units.html" class="st-mot-phan">Binh chủng (kho)</a><a href="gameplay.html" class="st-cu">Gameplay</a><span class="g">Sổ sách</span><a href="ideas.html" class="st-dung">Ý tưởng</a><a href="decisions.html" class="st-dung">Quyết định</a><span class="g">Cách làm</span><a href="roadmap.html" class="st-nhap">Lịch phase</a><a href="design-principles.html" class="st-nhap">Tiêu chí game hay</a><a href="quy-tac.html" class="st-dung">Quy tắc làm việc</a><a href="tham-khao-mobile.html" class="on st-dung" aria-current="page">Game mobile</a><a href="reference.html" class="st-dung">Tham khảo</a></nav><div class="dl-find"><input id="dl-q" type="search" placeholder="Tìm mọi trang…" autocomplete="off" aria-label="Tìm trong mọi trang"><div class="dl-res" id="dl-res" role="listbox"></div></div></div><div class="dl-st st-dung"><b>Đang dùng</b><span>Tra ngày 2026-11-15: nâng cấp, độ khó, cày ở các game mobile; phần gợi ý là đề xuất. Đã chốt gì và tìm ở đâu: <a href="tong-quan.html">Tổng quan</a>.</span></div><!--/dl-nav-->
+<main>
+<h1>Tham khảo game mobile: nâng cấp, độ khó, cày</h1>
+<details class="toc" open><summary>Các phần trong trang</summary><ul><li class="l2"><a href="#1-cac-huong-nang-cap-quan-minh">1. Các hướng nâng cấp quân mình</a></li><li class="l2"><a href="#2-cach-lam-quan-dich-manh-dan">2. Cách làm quân địch mạnh dần</a></li><li class="l2"><a href="#3-cho-cay-nhung-khong-de-cay-qua-tay">3. Cho cày nhưng không để cày quá tay</a></li><li class="l2"><a href="#4-goi-y-cho-game-minh">4. Gợi ý cho game mình</a></li><li class="l2"><a href="#5-nguon">5. Nguồn</a></li></ul></details>
+
+<p><strong>Trạng thái:</strong> tra ngày 2026-11-15 để chuẩn bị cho trang <a href="nang-cap.html">Nâng cấp</a> (<a class="code" href="decisions.html#D-076">D-076</a>). Chỉ tham khảo cơ chế, không chép nội dung (<a class="code" href="decisions.html#D-008">D-008</a>). Phần lớn nguồn là wiki của người chơi và trang hướng dẫn; số liệu có thể đã đổi theo bản cập nhật. Chỗ nào là hiểu biết chung chưa kiểm được nguồn thì ghi rõ.</p>
+<p>Các game tra: Fire Emblem Heroes (chiến thuật theo lượt, gần thể loại mình nhất), Langrisser Mobile (chiến thuật theo lượt, có khắc chế binh chủng), Arknights (thủ thành, rất nổi về cách cày), Kingdom Rush (thủ thành, mua một lần, không thể lực), AFK Arena và AFK Journey (treo máy), Epic Seven, Blue Archive (nhập vai sưu tầm).</p>
+<h2 id="1-cac-huong-nang-cap-quan-minh"><a class="anchor" href="#1-cac-huong-nang-cap-quan-minh">#</a>1. Các hướng nâng cấp quân mình</h2>
+<div class="tw"><table><thead><tr><th>Game</th><th>Nâng cấp bằng gì</th><th>Điểm đáng học</th></tr></thead><tbody>
+<tr><td>Fire Emblem Heroes</td><td>Lên cấp (tối đa 40); ghép bản trùng của cùng nhân vật (hiện &quot;+X&quot; cạnh cấp); hoa rồng cộng thêm chỉ số; truyền kỹ năng giữa các nhân vật</td><td>Nhiều tầng, mỗi tầng cộng một chút; cấp có trần rõ</td></tr>
+<tr><td>Langrisser Mobile</td><td>Tướng lên cấp và chuyển lớp (lần đầu đi một đường, sau đó tách nhiều nhánh để chọn); <strong>lính được huấn luyện riêng</strong>, mỗi loại lính một đường</td><td>Gần game mình nhất: khắc chế bộ binh, thương, kỵ binh; lính là một trục nâng cấp riêng</td></tr>
+<tr><td>Arknights</td><td>Lên cấp; <strong>thăng hạng</strong> (mỗi hạng mở trần cấp mới, cần nguyên liệu tinh anh); nâng kỹ năng</td><td>Trần cấp gắn với thăng hạng: muốn lên tiếp phải đi lấy nguyên liệu đặc biệt</td></tr>
+<tr><td>Kingdom Rush</td><td>Cây nâng cấp cho từng loại tháp, mua bằng <strong>sao</strong> kiếm từ màn; tổng số sao đủ mua hết cây</td><td>Nâng cấp có tổng giới hạn: cày tới đâu cũng chỉ max được bấy nhiêu</td></tr>
+<tr><td>Advance Wars phần 3</td><td>Kỹ năng của tướng, mang tối đa 4 cái (trang <a href="reference.html">Tham khảo</a>)</td><td>Ô mang có giới hạn, phải chọn</td></tr>
+</tbody></table></div>
+<p>Năm kiểu thường gặp:</p>
+<ol><li><strong>Cấp:</strong> cộng đều từng chút, dễ hiểu nhất. Game nào cũng có.</li><li><strong>Thăng hạng có trần:</strong> đến mốc thì phải có nguyên liệu hiếm mới lên tiếp. Tạo mục tiêu cày rõ ràng.</li><li><strong>Nhánh để chọn:</strong> đến mốc thì chọn một trong hai ba hướng. Người chơi thấy bầy của mình khác bầy người khác.</li><li><strong>Cây nâng cấp vĩnh viễn có tổng giới hạn:</strong> cày lâu cũng chỉ tới trần.</li><li><strong>Ô mang theo:</strong> sức mạnh không cộng hết cùng lúc, phải chọn trước trận.</li></ol>
+<h2 id="2-cach-lam-quan-dich-manh-dan"><a class="anchor" href="#2-cach-lam-quan-dich-manh-dan">#</a>2. Cách làm quân địch mạnh dần</h2>
+<div class="tw"><table><thead><tr><th>Game</th><th>Cách làm</th><th>Điểm đáng học</th></tr></thead><tbody>
+<tr><td>Fire Emblem Heroes</td><td>Mỗi chương có cấp địch gợi ý, tăng dần qua các chương; <strong>cùng một bản đồ có ba độ khó</strong> (Thường, Khó, Rất khó) với cấp địch khác nhau, ví dụ một chương đầu là 7, 17, 27; đến các chương sau độ khó cao nhất chạm cấp 40</td><td>Một bản đồ dùng được ba lần; người chơi tự chọn mức</td></tr>
+<tr><td>AFK Arena, AFK Journey</td><td>Sức mạnh địch tăng đều qua từng màn; màn hình chuẩn bị so &quot;sức mạnh&quot; hai bên. Theo một hướng dẫn của người chơi, ở các chương đầu đội mình chỉ cần khoảng 50 đến 70% sức mạnh của địch vẫn thắng nhờ xếp đội khéo. Có sự kiện <strong>hạ cấp địch của một màn khi nhiều người chơi đã qua màn đó</strong></td><td>Hiện rõ con số so sánh; có cách gỡ cho người bị kẹt lâu</td></tr>
+<tr><td>Arknights Endfield</td><td>Cấp tối thiểu của địch tăng theo một chỉ số khám phá của cả tài khoản</td><td>Độ khó đi theo tiến trình, không theo từng màn lẻ</td></tr>
+<tr><td>Kingdom Rush</td><td>Màn sau có <strong>loại địch mới</strong>: giáp dày, kháng phép, bay, né đòn cận chiến; buộc đổi cách đặt tháp. Ở độ khó cao, máu, giáp, kháng phép, sát thương của từng loại địch đều tăng</td><td>Khó lên bằng loại địch mới cần cách đánh mới, không chỉ bằng số to hơn</td></tr>
+</tbody></table></div>
+<p>Bốn kiểu thường gặp: <strong>cấp địch theo màn</strong>; <strong>nhiều độ khó trên cùng màn</strong>; <strong>loại địch mới đòi cách đánh mới</strong>; <strong>cứu trợ khi kẹt</strong> (hạ cấp địch, gợi ý đi cày chỗ nào).</p>
+<h2 id="3-cho-cay-nhung-khong-de-cay-qua-tay"><a class="anchor" href="#3-cho-cay-nhung-khong-de-cay-qua-tay">#</a>3. Cho cày nhưng không để cày quá tay</h2>
+<div class="tw"><table><thead><tr><th>Cách</th><th>Game</th><th>Làm thế nào</th></tr></thead><tbody>
+<tr><td>Thể lực</td><td>Fire Emblem Heroes, Arknights, Epic Seven, Blue Archive</td><td>Mỗi trận tốn thể lực, thể lực hồi theo thời gian; màn khó tốn nhiều hơn (Fire Emblem Heroes: độ khó cao nhất thường 10, màn thường 2 đến 7)</td></tr>
+<tr><td>Giới hạn lần mỗi ngày</td><td>Blue Archive</td><td>Màn Khó (rơi nguyên liệu hiếm) chơi tối đa 3 lần mỗi ngày, trả đá quý thì thêm 3 lần</td></tr>
+<tr><td>Màn tài nguyên mở theo ngày trong tuần</td><td>Arknights</td><td>Mỗi màn nguyên liệu chỉ mở vài ngày trong tuần</td></tr>
+<tr><td>Tự chơi lại khi đã đạt tối đa</td><td>Arknights</td><td>Thắng 3 sao (không mượn quân) thì mở &quot;tự triển khai&quot;; bản mới cho chọn nhân thưởng tới 6 lần cho một lần chạy, tốn thể lực tương ứng</td></tr>
+<tr><td>Lặp tự động có giới hạn</td><td>Epic Seven</td><td>Lặp trận tự động, số lần lặp tối đa theo thú cưng đang dùng (15 đến 20 lần)</td></tr>
+<tr><td>Thưởng treo máy có trần thời gian</td><td>AFK Arena</td><td>Thưởng treo máy chỉ tích tối đa 12 giờ, phải vào game nhận</td></tr>
+<tr><td>Hết năng lượng vẫn chơi, nhưng không có thưởng</td><td>Một số game nhập vai</td><td>Không khoá người chơi, chỉ khoá phần thưởng</td></tr>
+<tr><td>Không có thể lực, tổng thưởng có trần</td><td>Kingdom Rush</td><td>Sao lấy được có hạn (cả chế độ thử thách), mua hết cây nâng cấp là thôi</td></tr>
+</tbody></table></div>
+<p>Ghi chú: thể lực hồi theo thời gian (ví dụ Arknights khoảng 1 điểm mỗi 6 phút) là hiểu biết chung, chưa kiểm được nguồn trong lần tra này.</p>
+<h2 id="4-goi-y-cho-game-minh"><a class="anchor" href="#4-goi-y-cho-game-minh">#</a>4. Gợi ý cho game mình</h2>
+<p>Đây là đề xuất, chưa chốt; ghi ở sổ ý tưởng <a class="code" href="ideas.html#I-539">I-539</a> đến <a class="code" href="ideas.html#I-544">I-544</a>. Nguyên tắc: lấy ít hệ thống, mỗi cái có lý do, để người chơi điện thoại không bị ngợp.</p>
+<p><strong>Nâng cấp quân mình</strong> (thêm vào trang <a href="nang-cap.html">Nâng cấp</a>):</p>
+<ul><li>Giữ <strong>cấp binh chủng</strong> 1 đến 10 (<a class="code" href="ideas.html#I-535">I-535</a>).</li><li>Thêm <strong>thăng hạng ở cấp 4 và cấp 7</strong>, kiểu Langrisser: đến mốc thì chọn một trong hai nhánh cho binh chủng đó, ví dụ bộ binh &quot;đông hơn&quot; hay &quot;lì hơn&quot; (<a class="code" href="ideas.html#I-416">I-416</a>). Cần một nguyên liệu hiếm rơi từ màn Khó (<a class="code" href="ideas.html#I-539">I-539</a>).</li><li>Giữ <strong>ô kỹ năng</strong> tối đa 4 (khuôn Advance Wars phần 3).</li></ul>
+<p><strong>Làm địch mạnh dần:</strong></p>
+<ul><li>Giữ <strong>cấp địch theo màn</strong> (<a class="code" href="ideas.html#I-534">I-534</a>).</li><li><strong>Mỗi màn đã thắng mở bản Khó</strong> trên cùng bản đồ, địch cao hơn 2 cấp, rơi nguyên liệu hiếm để thăng hạng; thay cho &quot;thử thách&quot; (<a class="code" href="ideas.html#I-540">I-540</a>).</li><li>Mỗi vùng ra <strong>loài địch mới hoặc luật mới</strong> đòi cách đánh mới, như Kingdom Rush; đã có sẵn trong 20 vùng (regions.md).</li><li><strong>Cứu trợ khi kẹt:</strong> thua cùng một màn 3 lần thì màn hình gợi ý binh chủng nên nâng và màn nên cày (<a class="code" href="ideas.html#I-541">I-541</a>).</li></ul>
+<p><strong>Cho cày mà không cày quá tay:</strong></p>
+<ul><li><strong>Thể lực rộng rãi</strong> (<a class="code" href="ideas.html#I-203">I-203</a>): đủ chơi thoải mái 30 đến 45 phút một lần; màn Khó tốn gấp đôi (<a class="code" href="ideas.html#I-542">I-542</a>).</li><li><strong>Quét nhanh</strong> màn đã 3 sao, tốn thể lực như đánh thật (<a class="code" href="ideas.html#I-537">I-537</a>).</li><li><strong>Màn Khó chơi tối đa 3 lần mỗi ngày</strong> cho mỗi màn, như Blue Archive: nguyên liệu hiếm không cày một mạch được (<a class="code" href="ideas.html#I-543">I-543</a>).</li><li><strong>Trần cấp theo vùng</strong> (<a class="code" href="ideas.html#I-535">I-535</a>) và tổng thưởng có trần, như Kingdom Rush.</li><li>Không dùng màn mở theo ngày trong tuần, không dùng thưởng treo máy: thêm hệ thống mà game theo lượt không cần (<a class="code" href="ideas.html#I-544">I-544</a>).</li></ul>
+<h2 id="5-nguon"><a class="anchor" href="#5-nguon">#</a>5. Nguồn</h2>
+<ul><li>Fire Emblem Heroes: <a href="https://game8.co/games/fire-emblem-heroes/archives/267936" target="_blank" rel="noopener">Game8, cấp và thể lực từng chương</a>, <a href="https://feheroes.fandom.com/wiki/Version_updates" target="_blank" rel="noopener">Fire Emblem Heroes Wiki, lịch sử bản cập nhật</a>, <a href="https://breezewiki.discard.no/feheroes/wiki/Basics" target="_blank" rel="noopener">bài cơ bản</a></li><li>Langrisser Mobile: <a href="https://www.pocketgamer.com/langrisser-mobile/langrisser-mobile-cheats-and-tips-how-to-get-the-most-powerful-party/" target="_blank" rel="noopener">PocketGamer, mẹo đội hình</a>, <a href="https://www.levelwinner.com/?p=21655" target="_blank" rel="noopener">Level Winner, huấn luyện lính</a></li><li>Arknights: <a href="https://arknights.wiki.gg/wiki/Elite_material" target="_blank" rel="noopener">nguyên liệu tinh anh</a>, <a href="https://arknights.wiki.gg/wiki/Promotion" target="_blank" rel="noopener">thăng hạng</a>, <a href="https://arknights.wiki.gg/wiki/Supply_operations" target="_blank" rel="noopener">màn tài nguyên</a>, <a href="https://arknights.wiki.gg/wiki/Gameplay_and_Base_Changes" target="_blank" rel="noopener">thay đổi lối chơi, tự triển khai</a>, <a href="https://allthings.how/arknights-endfield-how-exploration-level-works-and-how-to-raise-it" target="_blank" rel="noopener">Arknights Endfield, cấp khám phá</a></li><li>Kingdom Rush: <a href="https://kingdomrushtd.fandom.com/wiki/Upgrades" target="_blank" rel="noopener">nâng cấp</a>, <a href="https://wikily.gg/kingdom-rush/game-modes" target="_blank" rel="noopener">chế độ chơi</a>, <a href="https://kingdomrushtd.fandom.com/wiki/Iron_Challenge" target="_blank" rel="noopener">Iron Challenge</a>, <a href="https://wikily.gg/kingdom-rush-6-genesis/difficulty" target="_blank" rel="noopener">độ khó</a>, <a href="https://wikily.gg/kingdom-rush-6-genesis/damage-and-armor" target="_blank" rel="noopener">giáp và kháng phép</a></li><li>AFK Arena, AFK Journey: <a href="https://www.prydwen.gg/afk-journey/guides/game-modes" target="_blank" rel="noopener">chế độ chơi</a>, <a href="https://afk.guide/afk-arena-beginner-guide/" target="_blank" rel="noopener">hướng dẫn người mới</a>, <a href="https://afk.guide/chasmic-altar" target="_blank" rel="noopener">Chasmic Altar</a></li><li>Epic Seven: <a href="https://www.pocketgamer.com/epic-seven/epic-seven-gets-pet-improvements-and-hero-balances-in-its-latest-update" target="_blank" rel="noopener">lặp trận tự động</a></li><li>Blue Archive: <a href="https://game8.jp/blue-archive/635474" target="_blank" rel="noopener">Game8 (tiếng Nhật), màn Khó 3 lần mỗi ngày</a></li><li>Năng lượng nói chung: <a href="https://itemlevel.net/crystal-of-atlan-how-energy-and-stamina-works/" target="_blank" rel="noopener">Crystal of Atlan</a>, <a href="https://atlas-atherlabs.super.site/sipher/wiki/game-feature/energy" target="_blank" rel="noopener">Sipher Odyssey</a>, <a href="https://thegameswiki.com/nte/wiki/stamina-system" target="_blank" rel="noopener">Neverness to Everness</a></li></ul>
+</main>
+<footer>Trang này sinh tự động từ doc/tham-khao-mobile.md. Nội dung chỉ sửa ở file gốc rồi chạy lại <code>node tools/gen-doc-html.js</code>.</footer>
+
+<!--dl-codes--><script>(function(){var cur="tham-khao-mobile.html";
+var re=/\b([ID])-(\d{3})\b/g,skip={A:1,SCRIPT:1,STYLE:1,TEXTAREA:1,INPUT:1,SELECT:1,OPTION:1};
+var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+for(var p=n.parentNode;p&&p!==document.body;p=p.parentNode){if(skip[p.nodeName]||(p.classList&&p.classList.contains('dl-bar')))return NodeFilter.FILTER_REJECT;}
+re.lastIndex=0;return re.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP;}});
+var list=[];while(w.nextNode())list.push(w.currentNode);
+list.forEach(function(n){var s=n.nodeValue,f=document.createDocumentFragment(),last=0,m;re.lastIndex=0;
+while((m=re.exec(s))){f.appendChild(document.createTextNode(s.slice(last,m.index)));
+var page=m[1]==='I'?'ideas.html':'decisions.html',a=document.createElement('a');
+a.href=(page===cur?'':page)+'#'+m[0];a.className='dl-code';a.textContent=m[0];f.appendChild(a);last=re.lastIndex;}
+f.appendChild(document.createTextNode(s.slice(last)));n.parentNode.replaceChild(f,n);});
+// Tìm mọi trang
+var q=document.getElementById('dl-q'),box=document.getElementById('dl-res');if(!q)return;
+var norm=function(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase();};
+var esc=function(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+var idx=null,loading=false,sel=-1,waiting=[];
+function load(cb){if(idx)return cb();waiting.push(cb);if(loading)return;loading=true;var sc=document.createElement('script');sc.src='search-index.js';
+sc.onload=function(){idx=(window.DOC_INDEX||[]).map(function(r){return{p:r[0],t:r[1],h:r[2],a:r[3],x:r[4],n:norm(r[1]+' '+r[2]+' '+r[4])};});var w=waiting;waiting=[];w.forEach(function(f){f();});};
+sc.onerror=function(){box.innerHTML='<div class="none">Chưa có dữ liệu tìm kiếm. Chạy node tools/gen-doc-html.js.</div>';box.classList.add('open');};document.head.appendChild(sc);}
+// norm từng ký tự để vị trí trong chữ không dấu khớp với chữ gốc
+function normEach(text){var out='';for(var i=0;i<text.length;i++){var c=norm(text[i]);out+=c.length===1?c:(c[0]||' ');}return out;}
+function mark(text,words){var nt=normEach(text),on=new Array(text.length).fill(false);
+words.forEach(function(w){var i=nt.indexOf(w);while(i>=0){for(var k=i;k<i+w.length;k++)on[k]=true;i=nt.indexOf(w,i+w.length);}});
+var out='',open=false;for(var i=0;i<text.length;i++){if(on[i]&&!open){out+='<mark>';open=true;}if(!on[i]&&open){out+='</mark>';open=false;}out+=esc(text[i]);}
+return out+(open?'</mark>':'');}
+function snip(x,w){var i=normEach(x).indexOf(w[0]);var a=Math.max(0,i-60);return(a>0?'…':'')+x.slice(a,a+200)+(x.length>a+200?'…':'');}
+function run(){var v=norm(q.value.trim());if(v.length<2){box.classList.remove('open');return;}
+load(function(){var words=v.split(/\s+/).filter(Boolean);var res=[];
+for(var i=0;i<idx.length&&res.length<40;i++){var r=idx[i],ok=true;for(var j=0;j<words.length;j++){if(r.n.indexOf(words[j])<0){ok=false;break;}}if(ok)res.push(r);}
+sel=-1;box.innerHTML=res.length?res.map(function(r){var s=snip(r.x,words);
+return '<a href="'+r.p+(r.a?'#'+r.a:'')+'"><div class="p">'+esc(r.t)+(r.h?' · '+esc(r.h):'')+'</div><div class="x">'+mark(s,words)+'</div></a>';}).join('')
+:'<div class="none">Không thấy. Thử gõ ít chữ hơn.</div>';box.classList.add('open');});}
+q.addEventListener('input',run);q.addEventListener('focus',function(){load(function(){});if(q.value)run();});
+q.addEventListener('keydown',function(e){var items=box.querySelectorAll('a');if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();
+sel=Math.max(0,Math.min(items.length-1,sel+(e.key==='ArrowDown'?1:-1)));items.forEach(function(a,i){a.classList.toggle('sel',i===sel);});if(items[sel])items[sel].scrollIntoView({block:'nearest'});}
+else if(e.key==='Enter'&&items.length){(items[sel>=0?sel:0]).click();}else if(e.key==='Escape'){box.classList.remove('open');q.blur();}});
+document.addEventListener('click',function(e){if(!e.target.closest('.dl-find'))box.classList.remove('open');});
+document.addEventListener('keydown',function(e){if(e.key==='/'&&document.activeElement.tagName!=='INPUT'&&document.activeElement.tagName!=='TEXTAREA'){e.preventDefault();q.focus();}});
+})();</script><!--/dl-codes-->
+</body>
+</html>

@@ -1,0 +1,85 @@
+# Tham khảo game mobile: nâng cấp, độ khó, cày
+
+**Trạng thái:** tra ngày 2026-11-15 để chuẩn bị cho trang [Nâng cấp](nang-cap.md) (D-076). Chỉ tham khảo cơ chế, không chép nội dung (D-008). Phần lớn nguồn là wiki của người chơi và trang hướng dẫn; số liệu có thể đã đổi theo bản cập nhật. Chỗ nào là hiểu biết chung chưa kiểm được nguồn thì ghi rõ.
+
+Các game tra: Fire Emblem Heroes (chiến thuật theo lượt, gần thể loại mình nhất), Langrisser Mobile (chiến thuật theo lượt, có khắc chế binh chủng), Arknights (thủ thành, rất nổi về cách cày), Kingdom Rush (thủ thành, mua một lần, không thể lực), AFK Arena và AFK Journey (treo máy), Epic Seven, Blue Archive (nhập vai sưu tầm).
+
+## 1. Các hướng nâng cấp quân mình
+
+| Game | Nâng cấp bằng gì | Điểm đáng học |
+|---|---|---|
+| Fire Emblem Heroes | Lên cấp (tối đa 40); ghép bản trùng của cùng nhân vật (hiện "+X" cạnh cấp); hoa rồng cộng thêm chỉ số; truyền kỹ năng giữa các nhân vật | Nhiều tầng, mỗi tầng cộng một chút; cấp có trần rõ |
+| Langrisser Mobile | Tướng lên cấp và chuyển lớp (lần đầu đi một đường, sau đó tách nhiều nhánh để chọn); **lính được huấn luyện riêng**, mỗi loại lính một đường | Gần game mình nhất: khắc chế bộ binh, thương, kỵ binh; lính là một trục nâng cấp riêng |
+| Arknights | Lên cấp; **thăng hạng** (mỗi hạng mở trần cấp mới, cần nguyên liệu tinh anh); nâng kỹ năng | Trần cấp gắn với thăng hạng: muốn lên tiếp phải đi lấy nguyên liệu đặc biệt |
+| Kingdom Rush | Cây nâng cấp cho từng loại tháp, mua bằng **sao** kiếm từ màn; tổng số sao đủ mua hết cây | Nâng cấp có tổng giới hạn: cày tới đâu cũng chỉ max được bấy nhiêu |
+| Advance Wars phần 3 | Kỹ năng của tướng, mang tối đa 4 cái (trang [Tham khảo](reference/README.md)) | Ô mang có giới hạn, phải chọn |
+
+Năm kiểu thường gặp:
+
+1. **Cấp:** cộng đều từng chút, dễ hiểu nhất. Game nào cũng có.
+2. **Thăng hạng có trần:** đến mốc thì phải có nguyên liệu hiếm mới lên tiếp. Tạo mục tiêu cày rõ ràng.
+3. **Nhánh để chọn:** đến mốc thì chọn một trong hai ba hướng. Người chơi thấy bầy của mình khác bầy người khác.
+4. **Cây nâng cấp vĩnh viễn có tổng giới hạn:** cày lâu cũng chỉ tới trần.
+5. **Ô mang theo:** sức mạnh không cộng hết cùng lúc, phải chọn trước trận.
+
+## 2. Cách làm quân địch mạnh dần
+
+| Game | Cách làm | Điểm đáng học |
+|---|---|---|
+| Fire Emblem Heroes | Mỗi chương có cấp địch gợi ý, tăng dần qua các chương; **cùng một bản đồ có ba độ khó** (Thường, Khó, Rất khó) với cấp địch khác nhau, ví dụ một chương đầu là 7, 17, 27; đến các chương sau độ khó cao nhất chạm cấp 40 | Một bản đồ dùng được ba lần; người chơi tự chọn mức |
+| AFK Arena, AFK Journey | Sức mạnh địch tăng đều qua từng màn; màn hình chuẩn bị so "sức mạnh" hai bên. Theo một hướng dẫn của người chơi, ở các chương đầu đội mình chỉ cần khoảng 50 đến 70% sức mạnh của địch vẫn thắng nhờ xếp đội khéo. Có sự kiện **hạ cấp địch của một màn khi nhiều người chơi đã qua màn đó** | Hiện rõ con số so sánh; có cách gỡ cho người bị kẹt lâu |
+| Arknights Endfield | Cấp tối thiểu của địch tăng theo một chỉ số khám phá của cả tài khoản | Độ khó đi theo tiến trình, không theo từng màn lẻ |
+| Kingdom Rush | Màn sau có **loại địch mới**: giáp dày, kháng phép, bay, né đòn cận chiến; buộc đổi cách đặt tháp. Ở độ khó cao, máu, giáp, kháng phép, sát thương của từng loại địch đều tăng | Khó lên bằng loại địch mới cần cách đánh mới, không chỉ bằng số to hơn |
+
+Bốn kiểu thường gặp: **cấp địch theo màn**; **nhiều độ khó trên cùng màn**; **loại địch mới đòi cách đánh mới**; **cứu trợ khi kẹt** (hạ cấp địch, gợi ý đi cày chỗ nào).
+
+## 3. Cho cày nhưng không để cày quá tay
+
+| Cách | Game | Làm thế nào |
+|---|---|---|
+| Thể lực | Fire Emblem Heroes, Arknights, Epic Seven, Blue Archive | Mỗi trận tốn thể lực, thể lực hồi theo thời gian; màn khó tốn nhiều hơn (Fire Emblem Heroes: độ khó cao nhất thường 10, màn thường 2 đến 7) |
+| Giới hạn lần mỗi ngày | Blue Archive | Màn Khó (rơi nguyên liệu hiếm) chơi tối đa 3 lần mỗi ngày, trả đá quý thì thêm 3 lần |
+| Màn tài nguyên mở theo ngày trong tuần | Arknights | Mỗi màn nguyên liệu chỉ mở vài ngày trong tuần |
+| Tự chơi lại khi đã đạt tối đa | Arknights | Thắng 3 sao (không mượn quân) thì mở "tự triển khai"; bản mới cho chọn nhân thưởng tới 6 lần cho một lần chạy, tốn thể lực tương ứng |
+| Lặp tự động có giới hạn | Epic Seven | Lặp trận tự động, số lần lặp tối đa theo thú cưng đang dùng (15 đến 20 lần) |
+| Thưởng treo máy có trần thời gian | AFK Arena | Thưởng treo máy chỉ tích tối đa 12 giờ, phải vào game nhận |
+| Hết năng lượng vẫn chơi, nhưng không có thưởng | Một số game nhập vai | Không khoá người chơi, chỉ khoá phần thưởng |
+| Không có thể lực, tổng thưởng có trần | Kingdom Rush | Sao lấy được có hạn (cả chế độ thử thách), mua hết cây nâng cấp là thôi |
+
+Ghi chú: thể lực hồi theo thời gian (ví dụ Arknights khoảng 1 điểm mỗi 6 phút) là hiểu biết chung, chưa kiểm được nguồn trong lần tra này.
+
+## 4. Gợi ý cho game mình
+
+Đây là đề xuất, chưa chốt; ghi ở sổ ý tưởng I-539 đến I-544. Nguyên tắc: lấy ít hệ thống, mỗi cái có lý do, để người chơi điện thoại không bị ngợp.
+
+**Nâng cấp quân mình** (thêm vào trang [Nâng cấp](nang-cap.md)):
+
+- Giữ **cấp binh chủng** 1 đến 10 (I-535).
+- Thêm **thăng hạng ở cấp 4 và cấp 7**, kiểu Langrisser: đến mốc thì chọn một trong hai nhánh cho binh chủng đó, ví dụ bộ binh "đông hơn" hay "lì hơn" (I-416). Cần một nguyên liệu hiếm rơi từ màn Khó (I-539).
+- Giữ **ô kỹ năng** tối đa 4 (khuôn Advance Wars phần 3).
+
+**Làm địch mạnh dần:**
+
+- Giữ **cấp địch theo màn** (I-534).
+- **Mỗi màn đã thắng mở bản Khó** trên cùng bản đồ, địch cao hơn 2 cấp, rơi nguyên liệu hiếm để thăng hạng; thay cho "thử thách" (I-540).
+- Mỗi vùng ra **loài địch mới hoặc luật mới** đòi cách đánh mới, như Kingdom Rush; đã có sẵn trong 20 vùng (regions.md).
+- **Cứu trợ khi kẹt:** thua cùng một màn 3 lần thì màn hình gợi ý binh chủng nên nâng và màn nên cày (I-541).
+
+**Cho cày mà không cày quá tay:**
+
+- **Thể lực rộng rãi** (I-203): đủ chơi thoải mái 30 đến 45 phút một lần; màn Khó tốn gấp đôi (I-542).
+- **Quét nhanh** màn đã 3 sao, tốn thể lực như đánh thật (I-537).
+- **Màn Khó chơi tối đa 3 lần mỗi ngày** cho mỗi màn, như Blue Archive: nguyên liệu hiếm không cày một mạch được (I-543).
+- **Trần cấp theo vùng** (I-535) và tổng thưởng có trần, như Kingdom Rush.
+- Không dùng màn mở theo ngày trong tuần, không dùng thưởng treo máy: thêm hệ thống mà game theo lượt không cần (I-544).
+
+## 5. Nguồn
+
+- Fire Emblem Heroes: [Game8, cấp và thể lực từng chương](https://game8.co/games/fire-emblem-heroes/archives/267936), [Fire Emblem Heroes Wiki, lịch sử bản cập nhật](https://feheroes.fandom.com/wiki/Version_updates), [bài cơ bản](https://breezewiki.discard.no/feheroes/wiki/Basics)
+- Langrisser Mobile: [PocketGamer, mẹo đội hình](https://www.pocketgamer.com/langrisser-mobile/langrisser-mobile-cheats-and-tips-how-to-get-the-most-powerful-party/), [Level Winner, huấn luyện lính](https://www.levelwinner.com/?p=21655)
+- Arknights: [nguyên liệu tinh anh](https://arknights.wiki.gg/wiki/Elite_material), [thăng hạng](https://arknights.wiki.gg/wiki/Promotion), [màn tài nguyên](https://arknights.wiki.gg/wiki/Supply_operations), [thay đổi lối chơi, tự triển khai](https://arknights.wiki.gg/wiki/Gameplay_and_Base_Changes), [Arknights Endfield, cấp khám phá](https://allthings.how/arknights-endfield-how-exploration-level-works-and-how-to-raise-it)
+- Kingdom Rush: [nâng cấp](https://kingdomrushtd.fandom.com/wiki/Upgrades), [chế độ chơi](https://wikily.gg/kingdom-rush/game-modes), [Iron Challenge](https://kingdomrushtd.fandom.com/wiki/Iron_Challenge), [độ khó](https://wikily.gg/kingdom-rush-6-genesis/difficulty), [giáp và kháng phép](https://wikily.gg/kingdom-rush-6-genesis/damage-and-armor)
+- AFK Arena, AFK Journey: [chế độ chơi](https://www.prydwen.gg/afk-journey/guides/game-modes), [hướng dẫn người mới](https://afk.guide/afk-arena-beginner-guide/), [Chasmic Altar](https://afk.guide/chasmic-altar)
+- Epic Seven: [lặp trận tự động](https://www.pocketgamer.com/epic-seven/epic-seven-gets-pet-improvements-and-hero-balances-in-its-latest-update)
+- Blue Archive: [Game8 (tiếng Nhật), màn Khó 3 lần mỗi ngày](https://game8.jp/blue-archive/635474)
+- Năng lượng nói chung: [Crystal of Atlan](https://itemlevel.net/crystal-of-atlan-how-energy-and-stamina-works/), [Sipher Odyssey](https://atlas-atherlabs.super.site/sipher/wiki/game-feature/energy), [Neverness to Everness](https://thegameswiki.com/nte/wiki/stamina-system)

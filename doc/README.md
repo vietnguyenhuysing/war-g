@@ -29,6 +29,7 @@
 | [chi-so-dot-dau.md](chi-so-dot-dau.md) | [chi-so-dot-dau.html](html/chi-so-dot-dau.html) | Chỉ số đơn vị đợt đầu: phe trong nhà đấu phe ngoài vườn, năm binh chủng, công thức sát thương, bảng khắc chế, kết quả mọi cặp đánh, góp ý theo màn |
 | [animals/README.md](animals/README.md) | [animals.html](html/animals.html) | Con vật: mỗi loài một file (116 loài) gồm phần đầu file cho dev, tính cách, hình ảnh, hoạt ảnh, hiệu ứng, âm thanh; README là quy ước và mục lục theo vùng, _mau.md là file mẫu |
 | [reference/README.md](reference/README.md) | [reference.html](html/reference.html) | Tham khảo hình ảnh từ game gốc: chỉ có link tới trang ảnh chụp, không chứa file hình |
+| [tham-khao-mobile.md](tham-khao-mobile.md) | [tham-khao-mobile.html](html/tham-khao-mobile.html) | Tham khảo game mobile: các hướng nâng cấp quân, cách làm địch mạnh dần, cách cho cày mà không cày quá tay (Fire Emblem Heroes, Langrisser Mobile, Arknights, Kingdom Rush, AFK Arena, Epic Seven, Blue Archive) và gợi ý cho game mình |
 | [../CLAUDE.md](../CLAUDE.md) | [quy-tac.html](html/quy-tac.html) | Quy tắc làm việc của dự án |
 
 ## Trang HTML không có file md
