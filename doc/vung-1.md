@@ -212,20 +212,20 @@ Gấu mèo đầu đàn (đề xuất, I-443):
 
 ## 4. Danh sách đơn vị của vùng 1
 
-Đội hình đã chốt (D-042). Bấm tên loài để mở thẻ chi tiết của nó. Số là đề xuất ở [chi-so-dot-dau.md](chi-so-dot-dau.md): mỗi binh chủng một bộ số (D-044), mỗi loài chỉnh một điểm mạnh và một điểm yếu nhỏ (D-045).
+Đội hình đã chốt (D-042). Bấm tên loài để mở thẻ chi tiết của nó. Số là đề xuất ở [chi-so-dot-dau.md](chi-so-dot-dau.md): mỗi cặp cùng binh chủng có một con nặng và một con nhẹ, khác nhau nhiều và khác giá (D-053, D-054).
 
 | Loài | Phe | Binh chủng | Có từ màn | Cá thể x máu | Công mỗi cá thể | Thủ gốc | Bước | Né gốc | Phản đòn | Xuyên che chắn | Giá | Điểm mạnh | Điểm yếu |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | [Kiến](chi-so-dot-dau.md#loai-kien) | Trong nhà | Bộ binh | 1 | 30 x 10 | 5 | 10 | 3 | 6% | 100% | 0 | 1 | Đông, rẻ, chiếm nhà nhanh | Đánh yếu, Thủ thấp, chậm |
-| [Chó](chi-so-dot-dau.md#loai-cho) | Trong nhà | Xe jeep | 2 | 4 x 60 | 44 | 10 | 6 | 5% | 70% | 0 | 3 | Công 44 | Né 5% |
-| [Mèo](chi-so-dot-dau.md#loai-meo) | Trong nhà | Xe tăng | 3 | 3 x 120 | 60 | 15 | 5 | 1% | 100% | 20 | 5 | Bước 5 | Thủ 15 |
-| [Vẹt nhỏ](chi-so-dot-dau.md#loai-vet-nho) | Trong nhà | Trực thăng | 4 | 3 x 90 | 55 | 15 | 4 | 4% | 80% | 0 | 6 | Thủ 15 | Bước 4 |
-| [Bồ câu](chi-so-dot-dau.md#loai-bo-cau) | Trong nhà | Máy bay vận chuyển | 8 | 2 x 90 | 0 | 0 | 7 | 2% | – | 0 | 3 | Bước 7 | Máu 180 |
+| [Chó](chi-so-dot-dau.md#loai-cho) | Trong nhà | Xe jeep | 2 | 4 x 70 | 45 | 15 | 5 | 4% | 70% | 0 | 4 | Lì, cắn đau, thắng sóc khi đụng mặt | Chậm hơn sóc, đắt hơn |
+| [Mèo](chi-so-dot-dau.md#loai-meo) | Trong nhà | Xe tăng | 3 | 3 x 100 | 65 | 15 | 5 | 3% | 100% | 20 | 5 | Nhanh, đánh mạnh, rẻ hơn gấu mèo | Mỏng, thua gấu mèo khi đụng mặt |
+| [Vẹt nhỏ](chi-so-dot-dau.md#loai-vet-nho) | Trong nhà | Trực thăng | 4 | 3 x 80 | 65 | 10 | 4 | 3% | 80% | 0 | 7 | Mổ rất đau, thắng chim sẻ | Chậm, đắt |
+| [Bồ câu](chi-so-dot-dau.md#loai-bo-cau) | Trong nhà | Máy bay vận chuyển | 8 | 2 x 100 | 0 | 0 | 8 | 8% | – | 0 | 3 | Bay xa nhất, rẻ | Mỏng |
 | [Chuột](chi-so-dot-dau.md#loai-chuot) | Ngoài vườn | Bộ binh | 1 | 15 x 17 | 17 | 20 | 4 | 4% | 100% | 0 | 2 | Đánh mạnh, Thủ cao, nhanh hơn | Ít con, chiếm nhà chậm, đắt |
-| [Sóc](chi-so-dot-dau.md#loai-soc) | Ngoài vườn | Xe jeep | 2 | 4 x 60 | 36 | 10 | 6 | 12% | 70% | 0 | 3 | Né 12% | Công 36 |
-| [Gấu mèo](chi-so-dot-dau.md#loai-gau-meo) | Ngoài vườn | Xe tăng | 3 | 3 x 120 | 60 | 25 | 3 | 1% | 100% | 20 | 5 | Thủ 25 | Bước 3 |
-| [Chim sẻ](chi-so-dot-dau.md#loai-chim-se) | Ngoài vườn | Trực thăng | 5 | 3 x 90 | 50 | 10 | 6 | 4% | 80% | 0 | 6 | Bước 6 | Công 50 |
-| [Ngỗng](chi-so-dot-dau.md#loai-ngong) | Ngoài vườn | Máy bay vận chuyển | 9 | 2 x 120 | 0 | 0 | 5 | 2% | – | 0 | 3 | Máu 240 | Bước 5 |
+| [Sóc](chi-so-dot-dau.md#loai-soc) | Ngoài vườn | Xe jeep | 2 | 6 x 45 | 25 | 0 | 8 | 15% | 70% | 0 | 3 | Nhanh nhất, né giỏi, rẻ | Thua chó khi đụng mặt |
+| [Gấu mèo](chi-so-dot-dau.md#loai-gau-meo) | Ngoài vườn | Xe tăng | 3 | 4 x 100 | 40 | 30 | 3 | 0% | 100% | 20 | 7 | Lì đòn, thắng mèo khi đụng mặt | Chậm, đắt |
+| [Chim sẻ](chi-so-dot-dau.md#loai-chim-se) | Ngoài vườn | Trực thăng | 5 | 10 x 20 | 12 | 0 | 7 | 12% | 80% | 0 | 4 | Bầy đông, bay nhanh, né giỏi, rẻ | Mổ nhẹ, thua vẹt nhỏ |
+| [Ngỗng](chi-so-dot-dau.md#loai-ngong) | Ngoài vườn | Máy bay vận chuyển | 9 | 2 x 150 | 0 | 20 | 5 | 0% | – | 0 | 5 | To, chắc, khó bắn rơi | Bay chậm, đắt |
 
 Giá tính bằng lương thực; xăng chỉ có từ phase 5. Bảng khắc chế giữa các binh chủng: [chi-so-dot-dau.md](chi-so-dot-dau.md) phần 5.
 

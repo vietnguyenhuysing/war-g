@@ -41,9 +41,10 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Đội hình đợt đầu. Trong nhà: kiến bộ binh (màn 1), chó xe jeep (màn 2), mèo xe tăng (màn 3), vẹt nhỏ trực thăng (màn 4), bồ câu máy bay vận chuyển (màn 8). Ngoài vườn: chuột, sóc, gấu mèo, chim sẻ, ngỗng | D-042 |
 | Mỗi binh chủng có số riêng ở mọi chỉ số | D-044 |
 | Mọi đơn vị có điểm mạnh đi kèm điểm yếu; không đơn vị nào mạnh toàn diện (tiêu chí 11 trong [Tiêu chí game hay](design-principles.md)) | D-051 |
-| Hai loài cùng binh chủng chênh nhau một chút: một điểm mạnh, một điểm yếu, cùng giá | D-045 |
+| ~~Hai loài cùng binh chủng chênh nhau một chút, cùng giá~~ (đã thay bởi D-053, D-054) | D-045 |
 | Đơn vị đầu game chỉ khác nhau ở chỉ số gốc, không có khả năng đặc biệt; số lượt chiếm nhà chỉ theo số con | D-052 |
 | Kiến và chuột khác nhau nhiều: kiến đông, rẻ, chiếm nhà nhanh; chuột ít con mà đánh mạnh, một đội chuột hạ được hai đội kiến | D-053 |
+| Mỗi cặp cùng binh chủng có một con nặng (thắng khi đụng mặt) và một con nhẹ (nhanh, rẻ hoặc đông), khác giá | D-054 |
 | Mỗi loài một thẻ chỉ số với số cuối cùng; bảng binh chủng là số gốc | D-048 |
 | Chỉ số phần trăm vẽ thành thanh có mức tối đa; trang Con vật cũng có khối chỉ số | D-049 |
 | Mức tối đa: Thủ 60, né 40% (kể cả cộng dồn), giảm khi né 70%, sức phản đòn 100%; không đơn vị nào vượt qua | D-050 |

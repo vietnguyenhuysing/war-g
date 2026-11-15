@@ -171,4 +171,4 @@ const CARD_CSS = `
 @media (max-width:420px){.lc-kv{grid-template-columns:1fr}.lc-tiles{grid-template-columns:repeat(2,1fr)}}
 `;
 
-module.exports = { CARD_CSS, cardsHtml, embedHtml, species };
+module.exports = { CARD_CSS, cardsHtml, embedHtml, species, parse, num, SRC };

@@ -36,3 +36,21 @@ Các link trên lấy từ kết quả tìm kiếm ngày 2026-11-13; chưa mở 
 - Xem trực tiếp trên các trang ở trên.
 - Nếu bạn có game, tự chụp màn hình để xem riêng là việc của bạn; đừng đưa vào repo hay vào game.
 - Có thể tự vẽ sơ đồ bố cục màn hình dọc của game mình bằng hình khối (I-287) để bàn cho dễ.
+
+## Số liệu của game gốc (để cân tỉ lệ, không chép)
+
+| Trang | Có gì |
+|---|---|
+| [StrategyWiki: Advance Wars 2, Units](https://strategywiki.org/wiki/Advance_Wars_2:_Black_Hole_Rising/Units) | Bảng giá, bước đi, tầm nhìn, đạn, kiểu đi của mọi loại quân; bảng tốn bước theo địa hình và thời tiết |
+| [StrategyWiki: Advance Wars Days of Ruin, Units](https://strategywiki.org/wiki/Advance_Wars:_Days_of_Ruin/Units) | Giá, bước, tầm nhìn, xăng của phần 4 |
+| [Advance Wars Wiki: Damage Formula](https://advancewars.fandom.com/wiki/Damage_Formula) | Công thức sát thương: sát thương gốc theo cặp quân, nhân theo máu còn của bên đánh, trừ theo phòng thủ địa hình, cộng may rủi |
+| [Advance Wars By Web Wiki: Units](https://awbw.fandom.com/wiki/Units) | Bảng quân của bản chơi trên web |
+
+Các trang fandom chặn công cụ đọc tự động; mở bằng trình duyệt thì xem được. Tìm ngày 2026-11-15.
+
+Điều học được (chỉ tỉ lệ, không lấy số):
+
+- Trong game gốc mọi quân đều 10 máu; khác nhau nằm ở bảng sát thương theo cặp. Game mình khác: máu, số con, Thủ riêng từng loài.
+- Bản nặng của cùng một vai đắt gấp 2 đến 3 lần và chậm hơn 1 ô (bộ binh thường so với bộ binh mang súng chống xe; xe tăng so với xe tăng hạng trung). Cặp nặng, nhẹ của mình (D-054) theo đúng tinh thần đó.
+- Quân rẻ nhất và quân xe tăng cơ bản cách nhau khoảng 7 lần giá; của mình đang là 1 và 5 đến 7.
+- Xe chở quân không có vũ khí nhưng chịu được nhiều đòn; trực thăng chở quân chỉ chở 1 bộ binh.

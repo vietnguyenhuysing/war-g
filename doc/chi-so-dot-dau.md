@@ -30,7 +30,7 @@ Mỗi binh chủng có bộ số riêng ở mọi chỉ số (D-044). Không ch�
 
 ### Thẻ từng loài: số dùng trong game (D-048)
 
-Mỗi loài một thẻ, xếp theo cặp cùng binh chủng: bên trái là phe trong nhà, bên phải là phe ngoài vườn. Hai con cùng binh chủng không có bộ số giống hệt nhau: điểm mạnh có dấu ▲, điểm yếu có dấu ▼. Các cặp xe jeep, xe tăng, trực thăng, máy bay vận chuyển so với số gốc của binh chủng, mỗi con một điểm mạnh và một điểm yếu nhỏ (D-045). Riêng kiến và chuột khác nhau nhiều và so thẳng với nhau (D-053). Số trên thẻ là số cuối cùng mà game dùng.
+Mỗi loài một thẻ, xếp theo cặp cùng binh chủng: bên trái là phe trong nhà, bên phải là phe ngoài vườn. Hai con cùng binh chủng không có bộ số giống hệt nhau: điểm mạnh có dấu ▲, điểm yếu có dấu ▼. Hai con trong một cặp khác nhau nhiều, khác giá, và so thẳng với nhau (D-053, D-054): một con nặng, thắng khi đụng mặt; một con nhẹ, thắng nhờ nhanh, rẻ hoặc đông. Số trên thẻ là số cuối cùng mà game dùng.
 
 <!--the-loai-->
 | Chỉ số | Kiến | Chuột | Chó | Sóc | Mèo | Gấu mèo | Vẹt nhỏ | Chim sẻ | Bồ câu | Ngỗng |
@@ -39,15 +39,15 @@ Mỗi loài một thẻ, xếp theo cặp cùng binh chủng: bên trái là phe
 | Phe | Trong nhà | Ngoài vườn | Trong nhà | Ngoài vườn | Trong nhà | Ngoài vườn | Trong nhà | Ngoài vườn | Trong nhà | Ngoài vườn |
 | Binh chủng | Bộ binh | Bộ binh | Xe jeep | Xe jeep | Xe tăng | Xe tăng | Trực thăng | Trực thăng | Máy bay vận chuyển | Máy bay vận chuyển |
 | Có từ màn | 1 | 1 | 2 | 2 | 3 | 3 | 4 | 5 | 8 | 9 |
-| Số cá thể | ▲ 30 (chuột 15) | ▼ 15 (kiến 30) | 4 | 4 | 3 | 3 | 3 | 3 | 2 | 2 |
-| Máu mỗi cá thể | 10 | 17 | 60 | 60 | 120 | 120 | 90 | 90 | ▼ 90 (gốc 100) | ▲ 120 (gốc 100) |
-| Tổng máu | ▲ 300 (chuột 255) | ▼ 255 (kiến 300) | 240 | 240 | 360 | 360 | 270 | 270 | ▼ 180 (gốc 200) | ▲ 240 (gốc 200) |
-| Công mỗi cá thể | ▼ 5 (chuột 17) | ▲ 17 (kiến 5) | ▲ 44 (gốc 40) | ▼ 36 (gốc 40) | 60 | 60 | 55 | ▼ 50 (gốc 55) | 0 | 0 |
-| Sức đánh khi đủ quân | ▼ 150 (chuột 255) | ▲ 255 (kiến 150) | ▲ 176 (gốc 160) | ▼ 144 (gốc 160) | 180 | 180 | 165 | ▼ 150 (gốc 165) | 0 | 0 |
-| Thủ gốc | ▼ 10 (chuột 20) | ▲ 20 (kiến 10) | 10 | 10 | ▼ 15 (gốc 20) | ▲ 25 (gốc 20) | ▲ 15 (gốc 10) | 10 | 0 | 0 |
-| Bước đi | ▼ 3 (chuột 4) | ▲ 4 (kiến 3) | 6 | 6 | ▲ 5 (gốc 4) | ▼ 3 (gốc 4) | ▼ 4 (gốc 5) | ▲ 6 (gốc 5) | ▲ 7 (gốc 6) | ▼ 5 (gốc 6) |
-| Né gốc | ▲ 6% (chuột 4%) | ▼ 4% (kiến 6%) | ▼ 5% (gốc 8%) | ▲ 12% (gốc 8%) | 1% | 1% | 4% | 4% | 2% | 2% |
-| Giá: lương thực | ▲ 1 (chuột 2) | ▼ 2 (kiến 1) | 3 | 3 | 5 | 5 | 6 | 6 | 3 | 3 |
+| Số cá thể | ▲ 30 (chuột 15) | ▼ 15 (kiến 30) | 4 | 6 | 3 | 4 | 3 | 10 | 2 | 2 |
+| Máu mỗi cá thể | 10 | 17 | 70 | 45 | 100 | 100 | 80 | 20 | 100 | 150 |
+| Tổng máu | ▲ 300 (chuột 255) | ▼ 255 (kiến 300) | ▲ 280 (sóc 270) | ▼ 270 (chó 280) | ▼ 300 (gấu mèo 400) | ▲ 400 (mèo 300) | ▲ 240 (chim sẻ 200) | ▼ 200 (vẹt nhỏ 240) | ▼ 200 (ngỗng 300) | ▲ 300 (bồ câu 200) |
+| Công mỗi cá thể | ▼ 5 (chuột 17) | ▲ 17 (kiến 5) | ▲ 45 (sóc 25) | ▼ 25 (chó 45) | ▲ 65 (gấu mèo 40) | ▼ 40 (mèo 65) | ▲ 65 (chim sẻ 12) | ▼ 12 (vẹt nhỏ 65) | 0 | 0 |
+| Sức đánh khi đủ quân | ▼ 150 (chuột 255) | ▲ 255 (kiến 150) | ▲ 180 (sóc 150) | ▼ 150 (chó 180) | ▲ 195 (gấu mèo 160) | ▼ 160 (mèo 195) | ▲ 195 (chim sẻ 120) | ▼ 120 (vẹt nhỏ 195) | 0 | 0 |
+| Thủ gốc | ▼ 10 (chuột 20) | ▲ 20 (kiến 10) | ▲ 15 (sóc 0) | ▼ 0 (chó 15) | ▼ 15 (gấu mèo 30) | ▲ 30 (mèo 15) | ▲ 10 (chim sẻ 0) | ▼ 0 (vẹt nhỏ 10) | ▼ 0 (ngỗng 20) | ▲ 20 (bồ câu 0) |
+| Bước đi | ▼ 3 (chuột 4) | ▲ 4 (kiến 3) | ▼ 5 (sóc 8) | ▲ 8 (chó 5) | ▲ 5 (gấu mèo 3) | ▼ 3 (mèo 5) | ▼ 4 (chim sẻ 7) | ▲ 7 (vẹt nhỏ 4) | ▲ 8 (ngỗng 5) | ▼ 5 (bồ câu 8) |
+| Né gốc | ▲ 6% (chuột 4%) | ▼ 4% (kiến 6%) | ▼ 4% (sóc 15%) | ▲ 15% (chó 4%) | ▲ 3% (gấu mèo 0%) | ▼ 0% (mèo 3%) | ▼ 3% (chim sẻ 12%) | ▲ 12% (vẹt nhỏ 3%) | ▲ 8% (ngỗng 0%) | ▼ 0% (bồ câu 8%) |
+| Giá: lương thực | ▲ 1 (chuột 2) | ▼ 2 (kiến 1) | ▼ 4 (sóc 3) | ▲ 3 (chó 4) | ▲ 5 (gấu mèo 7) | ▼ 7 (mèo 5) | ▼ 7 (chim sẻ 4) | ▲ 4 (vẹt nhỏ 7) | ▲ 3 (ngỗng 5) | ▼ 5 (bồ câu 3) |
 | Chiếm nhà | Có: đủ quân trừ 30 máu nhà mỗi lượt | Có: đủ quân trừ 15 máu nhà mỗi lượt | Không | Không | Không | Không | Không | Không | Không | Không |
 | Vũ khí | Súng trường | Súng trường | Súng máy | Súng máy | Pháo xe tăng | Pháo xe tăng | Tên lửa | Tên lửa | Không có | Không có |
 | Lớp giáp | Không giáp | Không giáp | Giáp nhẹ | Giáp nhẹ | Giáp nặng | Giáp nặng | Bay thấp | Bay thấp | Bay | Bay |
@@ -62,7 +62,7 @@ Mỗi loài một thẻ, xếp theo cặp cùng binh chủng: bên trái là phe
 | Tầm nhìn (để dành) | 2 ô | 2 ô | 4 ô | 4 ô | 2 ô | 2 ô | 4 ô | 4 ô | 3 ô | 3 ô |
 | Chỗ (để dành) | 1 | 1 | 2 | 2 | 3 | 3 | 3 | 3 | 2 | 2 |
 | Trang con vật | kien | chuot-cong | cho | soc | meo | gau-meo | vet | chim-se | bo-cau | ngong |
-| Nét riêng | Đông, rẻ, chiếm nhà nhanh; từng con nhỏ xíu nên đánh tay đôi là thua, phải bu đông mới hạ được chuột | Ít con mà lì, cắn đau: một đội chuột hạ được hai đội kiến; nhưng đắt hơn và chiếm nhà chậm | Cắn mạnh; to xác nên khó né | Lanh lẹ nhưng cắn yếu | Nhanh nhẹn, ít lì | To béo, lì đòn, chậm | Bám chắc, ít bị hạ; bay vòng vèo nên chậm | Bay nhanh, mổ nhẹ | Bay đường xa giỏi, thân mảnh | To, chắc, bay chậm |
+| Nét riêng | Đông, rẻ, chiếm nhà nhanh; từng con nhỏ xíu nên đánh tay đôi là thua, phải bu đông mới hạ được chuột | Ít con mà lì, cắn đau: một đội chuột hạ được hai đội kiến; nhưng đắt hơn và chiếm nhà chậm | To, cắn đau, lì: đụng mặt sóc là thắng; nhưng chậm hơn sóc 3 ô và đắt hơn | Nhanh nhất bản đồ, né giỏi, rẻ: chạy vòng ra sau cắn bộ binh; đụng mặt chó là thua | Nhanh, đánh mạnh, rẻ hơn gấu mèo: tới nơi trước để nghiền xe jeep; nhưng mỏng, đụng mặt gấu mèo là thua | Pháo đài: lì đòn, đứng giữ chỗ, thắng mèo khi đụng mặt; nhưng chậm, đắt, đánh xe jeep và bộ binh yếu hơn mèo | Săn xe tăng: ít con nhưng mổ rất đau; chậm và đắt | Bầy 10 con bay nhanh, né giỏi, rẻ: quấy rối khắp nơi; mổ nhẹ, đụng mặt vẹt nhỏ là thua | Bay xa nhất, rẻ, né được; thân mảnh | To, chắc, khó bắn rơi; bay chậm và đắt |
 
 Dev đọc bảng trên như sau: mỗi cột là một loài; ô có ▲ hoặc ▼ là điểm mạnh hoặc yếu; trong ngoặc là số để so: "gốc x" là số gốc của binh chủng, "chuột x" hay "kiến x" là số của con cùng cặp. Dòng "Trang con vật" là tên file trong doc/animals/, để trang Con vật gắn đúng thẻ vào đúng loài. Đổi số gốc của binh chủng hoặc đặc tính loài thì sửa cả bảng này, bảng số gốc và bảng đặc tính ở dưới.
 
@@ -78,7 +78,7 @@ Bốn chỉ số dưới đây tính bằng phần trăm. Trên thẻ, mỗi ch�
 | Giảm khi né | 70% | Phần sát thương bớt đi khi né được | Né được vẫn ăn ít nhất 30% đòn, không có cú né "miễn nhiễm" |
 | Sức phản đòn | 100% | Sức đánh trả so với sức đánh chủ động | Không ai đánh trả mạnh hơn khi tự mình ra đòn, nên đánh trước luôn có lợi |
 
-Hiện chưa loài nào chạm mức tối đa: Thủ cao nhất là 25 (gấu mèo), né gốc cao nhất 12% (sóc). Sóc né cộng dồn 12, 24, 36 rồi dừng ở 40.
+Hiện chưa loài nào chạm mức tối đa: Thủ cao nhất là 30 (gấu mèo), né gốc cao nhất 15% (sóc). Sóc né cộng dồn 15, 30 rồi dừng ở 40.
 
 ### Đề xuất mức tối đa cho máu, sức đánh, số con (I-457, chưa chốt)
 
@@ -87,7 +87,7 @@ Ba chỉ số này không tính bằng phần trăm. Mức tối đa đặt cho 
 | Chỉ số | Tối đa | Cao nhất hiện nay | Vì sao chọn số này |
 |---|---|---|---|
 | Số con | 30 | 30 (kiến) | Chiếm nhà mỗi lượt trừ đúng số con (D-052). Với tối đa 30 con, nhà nhỏ 45 máu vẫn mất ít nhất 2 lượt (D-030). 30 hình nhỏ cũng là mức còn nhìn rõ trên một ô màn hình điện thoại |
-| Tổng máu | 600 | 360 (mèo, gấu mèo); trùm gấu mèo đầu đàn 600 | Trùm vùng 1 chạm đúng trần: nhìn thanh máu đầy là biết trùm. Các vùng sau khó lên nhờ đông quân, luật mới và địa hình, không nhờ phình máu, để bảng khắc chế lúc nào cũng còn đúng |
+| Tổng máu | 600 | 400 (gấu mèo); trùm gấu mèo đầu đàn 600 | Trùm vùng 1 chạm đúng trần: nhìn thanh máu đầy là biết trùm. Các vùng sau khó lên nhờ đông quân, luật mới và địa hình, không nhờ phình máu, để bảng khắc chế lúc nào cũng còn đúng |
 | Sức đánh khi đủ quân (số con x Công) | 300 | 255 (chuột) | Bản trước đề xuất 220, nhưng chuột đã lên 255 (D-053) nên nâng lên 300, dư khoảng 18% cho cường hoá. Trần 300 không còn tự chặn việc hạ trọn một đơn vị trong một đòn (xe tăng 300 sức đánh đánh xe jeep là hạ trọn), nên điều đó soát theo từng cặp khắc chế khi đặt số cho từng loài |
 
 Hệ quả cho từng cá thể: máu mỗi cá thể tối đa = 600 chia số con (kiến 30 con thì tối đa 20 máu mỗi con); Công mỗi cá thể tối đa = 300 chia số con (kiến tối đa 10, chuột 15 con tối đa 20, xe tăng 3 con tối đa 100).
@@ -138,35 +138,24 @@ Nghĩa từng chỉ số và vì sao mỗi binh chủng một số:
 - **Giá:** xăng chỉ có từ phase 5 (I-196); trước đó bỏ qua. Nếu nhân nền kinh tế lên 10 lần (I-281) thì nhân mọi giá lên 10.
 - **Tầm nhìn, chỗ:** để dành, chỉ dùng khi có sương mù (tầm nhìn) hoặc giới hạn quân theo chỗ (chỗ). Đã điền số để thấy vai trò: quân nhanh và quân bay nhìn xa; xe to chiếm nhiều chỗ.
 
-### Đặc tính loài: chênh một chút (D-045)
+### Mỗi cặp một con nặng, một con nhẹ (D-054)
 
-Bảng số gốc ở trên là số của binh chủng. Riêng kiến và chuột khác nhau nhiều, khác giá (D-053, thay D-045 cho cặp này). Các loài khác lấy đúng bộ số đó rồi chỉnh **một điểm mạnh và một điểm yếu**, mỗi điểm khoảng 10 đến 20% (I-439). Hai loài cùng binh chủng vẫn cùng giá, cùng vũ khí, cùng hàng trong bảng khắc chế, nên người chơi vẫn chỉ cần học một bảng khắc chế.
+Bảng số gốc ở trên chỉ còn để tham khảo và để đọc bảng khắc chế; số thật của từng loài nằm trên thẻ. Hai con cùng binh chủng khác nhau nhiều và khác giá (thay D-045). Mỗi cặp có một con **nặng** (thắng khi đụng mặt) và một con **nhẹ** (thắng nhờ nhanh, rẻ hoặc đông). Phe trong nhà có hai con nặng (chó, vẹt nhỏ) và ba con nhẹ (kiến, mèo, bồ câu), nên người chơi có lúc mạnh hơn, có lúc phải dùng mẹo.
 
-| Loài | Phe | Binh chủng | Điểm mạnh | Điểm yếu | Vì sao |
-|---|---|---|---|---|---|
-| Kiến | Trong nhà | Bộ binh | Đông (30 con), nhiều máu hơn (300), rẻ (giá 1), né 6%, chiếm nhà nhanh | Sức đánh và Thủ chỉ bằng khoảng nửa chuột, chậm hơn 1 ô | Khác nhiều, so với chuột (D-053) |
-| Chuột | Ngoài vườn | Bộ binh | Sức đánh 255, Thủ 20, bước 4: một đội chuột hạ được hai đội kiến | Ít con (15) nên chiếm nhà chậm, ít máu hơn (255), đắt hơn (giá 2), né 4% | Khác nhiều, so với kiến (D-053) |
-| Chó | Trong nhà | Xe jeep | Công 44 (thay 40) | Né gốc 5% (thay 8%) | Cắn mạnh; to xác nên khó né |
-| Sóc | Ngoài vườn | Xe jeep | Né gốc 12% (thay 8%) | Công 36 (thay 40) | Lanh lẹ nhưng cắn yếu |
-| Mèo | Trong nhà | Xe tăng | Bước 5 (thay 4) | Thủ gốc 15 (thay 20) | Nhanh nhẹn, ít lì |
-| Gấu mèo | Ngoài vườn | Xe tăng | Thủ gốc 25 (thay 20) | Bước 3 (thay 4) | To béo, lì đòn, chậm |
-| Vẹt nhỏ | Trong nhà | Trực thăng | Thủ gốc 15 (thay 10) | Bước 4 (thay 5) | Bám chắc, ít bị hạ; bay vòng vèo nên chậm |
-| Chim sẻ | Ngoài vườn | Trực thăng | Bước 6 (thay 5) | Công 50 (thay 55) | Bay nhanh, mổ nhẹ |
-| Bồ câu | Trong nhà | Máy bay vận chuyển | Bước 7 (thay 6) | Máu mỗi cá thể 90, tổng 180 | Bay đường xa giỏi, thân mảnh |
-| Ngỗng | Ngoài vườn | Máy bay vận chuyển | Máu mỗi cá thể 120, tổng 240 | Bước 5 (thay 6) | To, chắc, bay chậm |
-
-Thử hai loài cùng binh chủng đánh nhau (cả hai đủ quân, đứng trên sàn, không né):
-
-| Trận | Bên đánh gây ra | Bị trả lại |
+| Cặp | Con nặng | Con nhẹ |
 |---|---|---|
-| Chó đánh sóc | 66% | 19% |
-| Sóc đánh chó | 54% | 23% |
-| Mèo đánh gấu mèo | 38% | 28% |
-| Gấu mèo đánh mèo | 43% | 25% |
-| Vẹt nhỏ đánh chim sẻ | 33% | 23% |
-| Chim sẻ đánh vẹt nhỏ | 29% | 26% |
+| Bộ binh | Chuột: 15 con, sức đánh 255, Thủ 20, giá 2 | Kiến: 30 con, 300 máu, rẻ (giá 1), chiếm nhà nhanh gấp đôi |
+| Xe jeep | Chó: 280 máu, sức đánh 180, Thủ 15, giá 4 | Sóc: bước 8, né 15%, giá 3 |
+| Xe tăng | Gấu mèo: 400 máu, Thủ 30, giá 7 | Mèo: bước 5, sức đánh 195, giá 5 |
+| Trực thăng | Vẹt nhỏ: sức đánh 195, giá 7 | Chim sẻ: 10 con, bước 7, né 12%, giá 4 |
+| Máy bay vận chuyển | Ngỗng: 300 máu, Thủ 20, giá 5 | Bồ câu: bước 8, né 8%, giá 3 |
 
-Chênh lệch nhỏ và có bù: chó đánh mạnh hơn nhưng sóc né nhiều hơn (né không tính trong bảng); gấu mèo lì hơn nhưng mèo tới nơi trước một lượt. Vòng khắc chế giữa các binh chủng không đổi: vẹt nhỏ đánh sóc vẫn lỗ (gây 25%, mất 26%).
+Giả lập bằng tools/sim-loai.js (đủ quân, đứng trên sàn, có né, 4000 lần mỗi trận):
+
+- **Trong cặp, con nặng thắng khi đụng mặt:** chó đánh sóc thắng 100%, sóc đánh trước cũng chỉ thắng 11%; gấu mèo thắng mèo cả khi mèo đánh trước (mèo thắng 9%); vẹt nhỏ thắng chim sẻ 100%.
+- **Vòng khắc chế vẫn đúng với mọi con:** xe tăng (mèo, gấu mèo) đánh trước thắng cả chó lẫn sóc 100%; xe jeep (chó, sóc) đánh trước thắng cả vẹt nhỏ lẫn chim sẻ 98 đến 100%; trực thăng thắng cả hai xe tăng vì xe tăng không bắn được quân bay.
+- **Xe jeep vẫn là sát thủ bộ binh:** sóc đánh trước thắng chuột 99%, chó thắng chuột 100%.
+- **Không đòn nào hạ trọn một đơn vị đầy máu.** Đòn đau nhất: chó đánh bồ câu 90%, vẹt nhỏ đánh bồ câu 88%, mèo đánh sóc 87%.
 
 Chiếm nhà theo số nháp (nhà nhỏ 45 máu, nhà to 60, nhà lớn 90, I-327), khi đội đủ quân. Mỗi lượt trừ máu nhà đúng bằng số con, không có hệ số riêng (D-052):
 
