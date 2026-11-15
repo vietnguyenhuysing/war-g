@@ -1,6 +1,6 @@
 # Vùng 1: Bí ẩn trong khu phố
 
-**Trạng thái:** đội hình hai phe và màn nhận từng đơn vị đã chốt (D-042). Số màn, nội dung từng màn và mọi con số là đề xuất, chưa chốt (I-440 đến I-444); chúng nằm trong file cấu hình của màn khi code và chỉnh được sau khi chơi thử (D-032). Viết ngày 2026-11-15.
+**Trạng thái:** đã chốt đội hình hai phe, màn nhận từng đơn vị (D-042) và số màn là 10 (D-046). Nội dung từng màn và mọi con số là đề xuất, chưa chốt (I-441 đến I-444); chúng nằm trong file cấu hình của màn khi code và chỉnh được sau khi chơi thử (D-032). Viết ngày 2026-11-15.
 
 Thay cho bảng 7 màn cũ trong [regions.md](regions.md) (I-136), vì đội hình mới tới màn 8 mới có bồ câu.
 
@@ -11,7 +11,7 @@ Thay cho bảng 7 màn cũ trong [regions.md](regions.md) (I-136), vì đội h�
 | Phe mình | Phe trong nhà: kiến, chó, mèo, vẹt nhỏ, bồ câu |
 | Đối thủ | Phe ngoài vườn: chuột, sóc, gấu mèo, chim sẻ, ngỗng |
 | Câu chuyện | Đồ ăn trong nhà biến mất, đồ đạc bị lục tung. Bầy thú trong nhà lần theo dấu vết và phát hiện phe ngoài vườn đang lẻn vào nhà theo lệnh của một con gấu mèo đầu đàn. Ở màn cuối, trong ổ của nó có một tấm bản đồ cả thành phố: chuyện lớn hơn một ngôi nhà, nên bầy thú lên đường sang vùng 2 |
-| Số màn | **10 màn** (I-440). Mỗi màn dạy đúng một điều mới |
+| Số màn | **10 màn** (đã chốt, D-046). Mỗi màn dạy đúng một điều mới |
 | Bản đồ | Màn hình dọc 8 cột x 11 hàng, thấy hết không cần cuộn (I-149) |
 | Địa hình dùng ở vùng này | Sàn, thảm, gầm tủ và gầm ghế, đồ đạc, nhà, nước (bước tốn: [units.md](units.md) phần 7) |
 | Cách thắng mặc định | Chiếm hết nhà trên bản đồ (D-017, D-018). Vài màn có mục tiêu khác, ghi ở từng màn |
@@ -231,7 +231,6 @@ Giá tính bằng lương thực; xăng chỉ có từ phase 5. Bảng khắc ch
 
 ## 5. Còn bỏ ngỏ
 
-- Vùng 1 có 10 màn thay vì 7 (I-440): tổng số màn của cả game thành 247.
 - Phe ngoài vườn là đối thủ của vùng 1 thay cho Bầy Cống (I-424). Bầy Cống có còn xuất hiện ở các vùng sau không.
 - Giới hạn số đơn vị mỗi bên trên bản đồ (I-150 đề xuất 6 đến 8).
 - Tên màn, câu chuyện và lời thoại là bản nháp để hình dung, sẽ viết lại khi làm phần hình và tiếng (phase 4).

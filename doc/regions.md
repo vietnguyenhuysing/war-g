@@ -6,12 +6,13 @@
 
 | Vùng | Số màn mỗi vùng | Số vùng | Tổng số màn |
 |---|---|---|---|
-| 1 đến 2 | 7 | 2 | 14 |
+| 1 | 10 (D-046) | 1 | 10 |
+| 2 | 7 | 1 | 7 |
 | 3 đến 6 | 10 | 4 | 40 |
 | 7 đến 11 | 12 | 5 | 60 |
 | 12 đến 16 | 14 | 5 | 70 |
 | 17 đến 20 | 15 | 4 | 60 |
-| **Cộng** | | **20** | **244** |
+| **Cộng** | | **20** | **247** |
 
 ## Nguyên tắc (I-121)
 
@@ -23,7 +24,7 @@ Loài bản địa của từng vùng (5 đến 8 loài, phủ đủ binh chủn
 
 | Vùng | Tên | Số màn | Cảnh | Loài gia nhập | Luật mới |
 |---|---|---|---|---|---|
-| 1 | Bí ẩn trong khu phố | 7 (đề xuất mới: 10, xem [vung-1.md](vung-1.md)) | Trong nhà, mái nhà, sân sau, miệng cống | Chó, mèo, bồ câu, kiến (bầy khởi đầu, I-130) | Luật cơ bản: đi, đánh, chiếm nguồn thức ăn |
+| 1 | Bí ẩn trong khu phố | 10 (D-046, xem [vung-1.md](vung-1.md)) | Trong nhà, hiên sau, góc vườn | Kiến, chó, mèo, vẹt nhỏ, bồ câu (bầy khởi đầu, D-042) | Luật cơ bản: đi, đánh, chiếm nguồn thức ăn |
 | 2 | Công viên và hồ | 7 | Bãi cỏ, cây to, hồ nước | Sóc, vịt | Địa hình: cỏ cao che chắn, nước cản đường |
 | 3 | Chợ và bến xe | 10 | Sạp hàng, đường lớn | Gà, chim sẻ | Đường có xe chạy (I-113) |
 | 4 | Vườn nhà ngoại ô | 10 | Hàng rào, luống rau, chuồng trại | Thạch sùng, ong mật | Hàng rào và hồi máu |
@@ -48,7 +49,7 @@ Vùng 19 và 20 viết theo cốt truyện "Giành lại thành phố" (I-104). 
 
 ## Vùng 1 chi tiết: Bí ẩn trong khu phố
 
-**Bảng bảy màn dưới đây đã cũ:** bản mới 10 màn, đối thủ là phe ngoài vườn, nằm ở [vung-1.md](vung-1.md) (I-440 đến I-444). Giữ lại bảng cũ để đối chiếu.
+**Bảng bảy màn dưới đây đã cũ:** bản mới 10 màn (đã chốt số màn, D-046), đối thủ là phe ngoài vườn, nằm ở [vung-1.md](vung-1.md) (I-440 đến I-444). Giữ lại bảng cũ để đối chiếu.
 
 Ý tưởng (I-129): các con vật phát hiện những hiện tượng lạ trong nhà, nguyên nhân là một phe khác đang âm mưu gì đó. Bảy màn dưới đây là đề xuất (I-136), chưa chốt.
 
@@ -78,7 +79,7 @@ Còn bỏ ngỏ ở vùng 1:
 
 ## Các loại màn (I-122)
 
-Để 244 màn không lặp lại nhau:
+Để 247 màn không lặp lại nhau:
 
 | Loại màn | Mục tiêu |
 |---|---|
@@ -93,4 +94,4 @@ Còn bỏ ngỏ ở vùng 1:
 
 - Con trùm của từng vùng là con gì.
 - Một số loài đã có trong sổ chưa được xếp vào vùng nào: mối, hải ly, thằn lằn, ong (bầy), chuột (chuột hiện thuộc phe Bầy Cống). Đã xếp nháp ở units.md phần 13: mối vùng 9, hải ly vùng 6, thằn lằn vùng 14, ong vùng 4 và 17, chuột cống ở Bầy Cống.
-- Ai dựng 244 màn và bằng công cụ gì (I-127).
+- Ai dựng 247 màn và bằng công cụ gì (I-127).

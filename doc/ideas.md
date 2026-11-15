@@ -185,7 +185,7 @@ Bảng brainstorm: [brainstorm.html](html/brainstorm.html), chủ đề 04.
 | I-116 | 2026-11-12 | Mỗi vùng có một con trùm giữ vùng, đánh thắng trùm mới qua vùng | mới | |
 | I-117 | 2026-11-12 | Ít nhất 20 vùng, mỗi vùng từ 7 đến 15 màn | đang xét | Danh sách nháp: [regions.md](regions.md) |
 | I-118 | 2026-11-12 | Số màn tăng dần: ban đầu 7, sau 2 vùng lên 10, rồi 12, ... | đang xét | Cụ thể hoá ở I-119 |
-| I-119 | 2026-11-12 | Phân bổ số màn: vùng 1–2 có 7 màn, vùng 3–6 có 10, vùng 7–11 có 12, vùng 12–16 có 14, vùng 17–20 có 15; tổng 244 màn | mới | Theo I-118 |
+| I-119 | 2026-11-12 | Phân bổ số màn: vùng 1–2 có 7 màn, vùng 3–6 có 10, vùng 7–11 có 12, vùng 12–16 có 14, vùng 17–20 có 15; tổng 244 màn | mới | Theo I-118. Vùng 1 nay là 10 màn, tổng 247 (D-046) |
 | I-120 | 2026-11-12 | Danh sách 20 vùng: khu phố cũ, công viên và hồ, chợ và bến xe, vườn nhà ngoại ô, đồng lúa, bờ sông, miệt vườn cây trái, đồi chè, rừng tre, rừng già, hang đá, rừng ngập mặn, bờ biển, quần đảo, thảo nguyên, đồi cát, đèo núi, núi tuyết, bãi rác lớn, trung tâm thành phố | mới | Chi tiết từng vùng: [regions.md](regions.md). Mở rộng từ I-110 |
 | I-121 | 2026-11-12 | Mỗi vùng dạy đúng một luật mới và cho một đến hai loài mới gia nhập | mới | Giữ tiêu chí 2 (dễ hiểu, khó giỏi) dù game có 20 vùng |
 | I-122 | 2026-11-12 | Sáu loại màn: thường, giới hạn lượt, phòng thủ, hộ tống, thu thức ăn, trùm | mới | Để 244 màn không lặp lại nhau |
@@ -209,7 +209,7 @@ Bảng brainstorm: [brainstorm.html](html/brainstorm.html), chủ đề 06. Chi 
 | I-133 | 2026-11-12 | Âm mưu là tích trữ thức ăn vì phe kia biết một tai hoạ sắp tới; chúng không hẳn là kẻ xấu | mới | Có cú lật ở cuối game; ghép được với I-071, I-106 |
 | I-134 | 2026-11-12 | Âm mưu là nuôi một thứ gì đó dưới cống; nó là con trùm cuối | mới | |
 | I-135 | 2026-11-12 | Lý do lên đường "Lần theo âm mưu": mỗi vùng để lại một manh mối dẫn sang vùng sau | mới | Lý do thứ năm bên cạnh I-104, I-106, I-107, I-108; hợp với mở đầu trinh thám |
-| I-136 | 2026-11-12 | Bảy màn của vùng 1 đi theo nhịp điều tra: tiếng động trong bếp, đường kiến bị cắt, bóng lạ trên mái, vệt lạ dưới tầng hầm, đêm mất điện, sân sau, miệng cống | mới | Chi tiết: [regions.md](regions.md) |
+| I-136 | 2026-11-12 | Bảy màn của vùng 1 đi theo nhịp điều tra: tiếng động trong bếp, đường kiến bị cắt, bóng lạ trên mái, vệt lạ dưới tầng hầm, đêm mất điện, sân sau, miệng cống | mới | Chi tiết: [regions.md](regions.md). Đã thay bằng 10 màn ở vung-1.md (I-442, D-046) |
 | I-137 | 2026-11-12 | Bản đồ trong nhà: bếp, phòng khách, mái nhà, tầng hầm, sân sau. Địa hình: gầm tủ (ẩn nấp), bàn ghế (chỗ cao), bát thức ăn (nguồn thức ăn), sàn trơn | mới | Hình ảnh ít game chiến thuật có; phục vụ tiêu chí 9 |
 | I-138 | 2026-11-12 | Mỗi bản đồ giấu một manh mối: nhặt được thì mở một mẩu truyện ngắn và được tính một sao | mới | Kể chuyện bằng ván chơi (tiêu chí 10); ghép với I-126 |
 | I-139 | 2026-11-12 | Mỗi con vật một nghề thám tử: chó đánh hơi phát hiện quân ẩn, mèo nhìn được trong đêm, bồ câu do thám từ trên cao, kiến chui qua khe hẹp | mới | Vai trò trên bản đồ trùng với vai trò trong truyện |
@@ -685,7 +685,7 @@ Chi tiết: [vung-1.md](vung-1.md).
 
 | Mã | Ngày | Ý tưởng | Trạng thái | Ghi chú |
 |---|---|---|---|---|
-| I-440 | 2026-11-15 | Vùng 1 có 10 màn thay vì 7: màn 1 đến 4 mỗi màn một binh chủng mới, màn 5 đến 7 luyện kết hợp, màn 8 bồ câu, màn 9 đủ năm loài, màn 10 trùm | mới | Đội hình D-042 tới màn 8 mới có bồ câu nên 7 màn không đủ. Tổng số màn cả game thành 247 (I-119) |
+| I-440 | 2026-11-15 | Vùng 1 có 10 màn thay vì 7: màn 1 đến 4 mỗi màn một binh chủng mới, màn 5 đến 7 luyện kết hợp, màn 8 bồ câu, màn 9 đủ năm loài, màn 10 trùm | đã chốt | D-046. Đội hình D-042 tới màn 8 mới có bồ câu nên 7 màn không đủ. Tổng số màn cả game thành 247 (I-119) |
 | I-441 | 2026-11-15 | Địch có đơn vị mới cùng màn hoặc sau mình: sóc màn 2 (từ lượt 3), gấu mèo màn 3, chim sẻ màn 5, ngỗng màn 9 | mới | Người chơi luôn có lời giải trong tay trước khi gặp mối đe doạ mới; riêng ngỗng ở màn 9 dùng lên mình trước khi màn 10 cho dùng tự do |
 | I-442 | 2026-11-15 | Nội dung 10 màn của vùng 1: Bát cơm trống trơn, Dấu chân trên thảm, Tiếng gầm trong gara, Bóng lạ trên gác, Chim sẻ ngoài cửa sổ (phòng thủ), Tranh bàn ăn, Đêm mất điện (câu đố giới hạn lượt), Bồn tắm chia đôi, Cửa sau bỏ ngỏ, Ổ gấu mèo (trùm) | mới | Thay bảng 7 màn I-136. Mỗi màn dạy đúng một điều (I-121) |
 | I-443 | 2026-11-15 | Trùm vùng 1: gấu mèo đầu đàn, xe tăng 3 x 200 máu, Thủ 30, không bị hạ quá 40% máu trong một đòn, cứ 2 lượt lao ra đánh rồi về ổ | mới | Trả lời câu hỏi "con trùm vùng 1 là con gì" trong regions.md |
