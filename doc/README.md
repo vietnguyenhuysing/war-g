@@ -11,11 +11,11 @@
 | [regions.md](regions.md) | 20 vùng của chuyến đi: số màn, cảnh, loài gia nhập, luật mới của từng vùng (bản nháp, chưa chốt) |
 | [reference/README.md](reference/README.md) | Tham khảo hình ảnh từ game gốc: chỉ có link tới trang ảnh chụp và bảng "nên để ý gì khi xem", không chứa file hình |
 | [units.md](units.md) | Binh chủng chi tiết: danh sách binh chủng, vũ khí, bảng sát thương vũ khí x lớp giáp, thông số từng quân, cách tính sát thương, di chuyển, khắc chế, item vũ khí, đặc tính con vật cho bộ binh, con vật của 20 vùng (bản nháp, chưa chốt) |
-| [units.html](units.html) | Bản xem bằng trình duyệt của units.md: thẻ cho từng binh chủng, bảng sát thương và bảng khắc chế tô màu, phần "Thử một đòn" để tự tính một đòn đánh, thẻ con vật của 20 vùng |
+| [units.html](units.html) | Bản xem bằng trình duyệt của units.md: thẻ cho từng binh chủng, bảng sát thương và bảng khắc chế tô màu, phần "Thử một đòn" để tự tính một đòn đánh, thẻ con vật của 20 vùng. Sinh bằng `node tools/gen-units-html.js`, đừng sửa tay |
 | [animals.html](animals.html) | Bản xem bằng trình duyệt của thư mục animals: mỗi loài một thẻ, tìm tên, lọc theo binh chủng và nhóm, tiến độ hình và tiếng. Sinh tự động từ các file md bằng `node tools/gen-animals-html.js`, đừng sửa tay |
 | [animals/README.md](animals/README.md) | Con vật: mỗi loài một file (116 loài) gồm phần đầu file cho dev, tính cách, hình ảnh, hoạt ảnh, hiệu ứng, âm thanh; README là quy ước và mục lục theo vùng, _mau.md là file mẫu |
 | [roadmap.md](roadmap.md) | Kế hoạch làm game chia mười phase (bản nháp 3, chưa chốt); các bản nháp cũ ở cuối file |
 
 Quy tắc làm việc nằm ở [../CLAUDE.md](../CLAUDE.md).
 
-Script trong thư mục `tools/` ở gốc dự án (chỉ cần Node): `gen-animals-html.js` sinh animals.html từ các file md; `serve-doc.js` mở thư mục doc qua http://localhost:8737 để xem thử.
+Script trong thư mục `tools/` ở gốc dự án (chỉ cần Node): `gen-animals-html.js` sinh animals.html từ các file md; `gen-units-html.js` sinh units.html; `gen-units-fauna-md.js` viết lại phần 13 của units.md từ `units-fauna.js` (dữ liệu con vật theo vùng, `units-fauna-section.js` dùng chung cho units.html); `serve-doc.js` mở thư mục doc qua http://localhost:8737 để xem thử.

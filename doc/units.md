@@ -16,7 +16,7 @@ Những gì đã chốt mà file này dựa vào:
 
 Phần còn lại là đề xuất. Số hiệu ý tưởng (I-xxx) trỏ về [ideas.md](ideas.md).
 
-Bản xem bằng trình duyệt: [units.html](units.html), có thẻ cho từng binh chủng, bảng tô màu và phần "Thử một đòn" để tự tính. File này là nguồn số liệu: sửa số ở đây thì sửa cả units.html.
+Bản xem bằng trình duyệt: [units.html](units.html), có thẻ cho từng binh chủng, bảng tô màu và phần "Thử một đòn" để tự tính. File này là nguồn số liệu: sửa số ở đây thì sửa cả units.html. units.html sinh bằng `node tools/gen-units-html.js`; phần 1 đến 12 của nó viết sẵn trong script đó nên phải sửa cả script, phần 13 lấy từ `tools/units-fauna.js` (chạy `node tools/gen-units-fauna-md.js` để viết lại phần 13 của file này).
 
 ## 1. Một quân gồm những gì
 

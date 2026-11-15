@@ -14,7 +14,7 @@ Nội dung của từng phần thiết kế: [game-design.md](game-design.md).
 
 | Phase | Tên | Làm gì | Chơi thử được gì | Câu hỏi phải trả lời |
 |---|---|---|---|---|
-| 0 | Lõi đánh nhau | Bản đồ dọc ô vuông, 4 quân (kiến, chó, mèo, bồ câu), di chuyển, tấn công, đổi lượt. Hình khối, hai người chơi chung máy | Một trận đánh trên một bản đồ | Đánh nhau có vui không? |
+| 0 | Lõi đánh nhau | Bản đồ dọc ô vuông, 4 binh chủng của prototype (bộ binh súng, bộ binh chống giáp, xe tăng, máy bay; hình gợi ý là kiến, chó, mèo, bồ câu, xem [units.md](units.md) phần 3), di chuyển, tấn công, đổi lượt. Hình khối, hai người chơi chung máy | Một trận đánh trên một bản đồ | Đánh nhau có vui không? |
 | 1 | Một ván trọn vẹn | Bảng khả năng (không, yếu, mạnh), công, thủ, máu, địa hình, nhà chính và nhà thường có thanh máu, lương thực, gọi quân, thắng bằng chiếm cứ điểm | Một ván từ đầu tới lúc phân thắng thua | Ván có nhịp không, có kéo lê không? |
 | 2 | Đấu với máy | Đối thủ máy, bố trí đầu màn, chọn loài mang vào màn | Một người chơi được một mình | Máy có đủ khôn để ván còn thú vị không? |
 | 3 | Vùng 1 | Công cụ dựng màn, 7 màn, phe địch, hướng dẫn trong màn, tự lưu, chấm sao | Cả vùng 1 từ màn 1 tới màn trùm | Người mới có tự học được cách chơi không? |

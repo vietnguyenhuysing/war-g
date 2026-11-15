@@ -408,7 +408,7 @@ Bảng thông số nhà, bản nháp 1 (I-182 và I-197), đã cũ sau D-027; gi
 | Loại | Thắng khi chiếm nhà chính của địch (I-199): không chọn | – |
 | Loại | Kết thúc sớm khi một bên hết quân và hết nhà gọi quân (I-207): không chọn, phải chiếm cho hết (D-018) | – |
 | Đề xuất | Đầu màn: nhà chính và vài quân xếp sẵn theo màn. Người chơi chọn trước một số loài cố định, ví dụ 4, được gọi trong màn đó (I-200) | 2 |
-| ? | Mục 5 trong ghi chú gốc còn một gạch đầu dòng viết dở ("có") | – |
+| Gác lại | Mục 5 trong ghi chú gốc còn một gạch đầu dòng viết dở ("có"): chỉ có một chữ, không đoán được ý; nhớ ra thì ghi thành ý mới | – |
 
 Vòng lặp một lượt và cách điều khiển trên điện thoại: xem [gameplay.md](gameplay.md).
 
