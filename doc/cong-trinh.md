@@ -35,7 +35,7 @@ Số là đề xuất, chưa chốt, trừ dòng xăng mỗi lượt đã chốt
 | Kiến (30 con) chiếm mất | 2 lượt | 2 lượt | 3 lượt | 2 lượt | 3 lượt | 2 lượt |
 | Chuột (15 con) chiếm mất | 3 lượt | 4 lượt | 6 lượt | 3 lượt | 6 lượt | 3 lượt |
 | Lương thực mỗi lượt | 1.000 | 2.000 | 3.000 | 0 | 0 | 0 |
-| Xăng cộng vào kho chung mỗi vòng (từ vùng 1 màn 3, D-058, D-063) | 0 | 0 | 1 | 0 | 0 | 2 |
+| Xăng cộng vào kho chung mỗi vòng (từ vùng 1 màn 3, D-058, D-063, D-072) | 0 | 0 | 10 | 0 | 0 | 20 |
 | Thủ cộng cho đơn vị mặt đất đứng trên | +10 | +20 | +30 | +10 | +40 | +10 |
 | Hồi máu đầu lượt cho đơn vị phe mình đứng trên | 2 phần mười tổng máu | 2 phần mười | 2 phần mười | 4 phần mười | 2 phần mười | 2 phần mười |
 | Gọi quân | Không | Có, mọi binh chủng | Có, mọi binh chủng | Không | Không | Không |
@@ -69,7 +69,7 @@ Người chơi gặp xăng ở vùng 1 màn 3, cùng lúc với xe jeep (D-063).
 4. Gọi quân máy móc vẫn **tốn xăng**, trừ vào kho chung (D-061, giữ D-021). Kho có hai chỗ tiêu giành nhau: gọi xe mới hay đổ cho xe đang có.
 5. Chiếm thêm **nguồn xăng** (mỏ dầu, cây xăng, ...: hình khác nhau, công năng như nhau, D-055) thì kho chung tăng nhanh hơn.
 
-Lượng cộng mỗi vòng theo D-058: mỗi nhà lớn +1, mỗi nguồn xăng +2. Ví dụ đội giữ 1 nhà lớn và 1 nguồn xăng thì kho tăng 3 mỗi vòng.
+Lượng cộng mỗi vòng theo D-058, tính theo hàng chục (D-072): mỗi nhà lớn +10, mỗi nguồn xăng +20. Ví dụ đội giữ 1 nhà lớn và 1 nguồn xăng thì kho tăng 30 mỗi vòng.
 
 Công trình ở D-057 trước gọi là "kho xăng"; nay đổi tên thành **nguồn xăng**, vì "kho xăng" là kho chung của cả đội (I-492).
 
@@ -78,11 +78,11 @@ Công trình ở D-057 trước gọi là "kho xăng"; nay đổi tên thành **
 | Điểm | Đề xuất | Vì sao |
 |---|---|---|
 | Ai có lượng xăng riêng | Chỉ đơn vị máy móc (xe jeep, xe tăng, trực thăng, máy bay vận chuyển). Bộ binh không dùng xăng (I-488) | Bộ binh là quân rẻ, phải luôn dùng được |
-| Tốn xăng lúc nào | Chỉ khi đi: mỗi ô 1 xăng, quân bay cũng vậy. Đứng yên không tốn (I-488) | Một luật cho mọi quân, dễ nhẩm. Game gốc bắt quân bay tốn xăng mỗi ngày cả khi đứng yên: thêm một thứ phải nhớ |
+| Tốn xăng lúc nào | Chỉ khi đi, quân bay cũng vậy; số xăng mỗi ô tính sau cùng với sức chứa của mỗi xe. Đứng yên không tốn (I-488) | Một luật cho mọi quân, dễ nhẩm. Game gốc bắt quân bay tốn xăng mỗi ngày cả khi đứng yên: thêm một thứ phải nhớ |
 | Hết xăng | Đứng yên, vẫn đánh và đánh trả được. Quân bay không rơi (I-488) | Mất trắng một quân vì quên xăng là thua do bị bẫy, không phải thua do đánh kém |
 | "Bất kỳ nhà nào" | Mọi nhà của phe mình, loại nào cũng được; nhà trung lập và nhà địch thì không (I-489) | Giữ được nhà gần tiền tuyến thì có giá trị hơn |
 | Đổ lúc nào | Tự động đầu lượt, cùng lúc hồi máu, không tốn lệnh. Kho không đủ thì đổ phần có, xe ít xăng nhất được đổ trước (I-489) | Không bắt người chơi bấm thêm |
-| Giao diện | Thanh trên hiện "Xăng 12/30 (+3)"; mỗi xe có vạch xăng nhỏ; lúc chọn đường đi, ô nào làm xe không về kịp nhà phe mình thì có viền cảnh báo (I-491) | Người chơi không phải tự đếm |
+| Giao diện | Thanh trên hiện "Xăng 120/300 (+30)"; mỗi xe có vạch xăng nhỏ; lúc chọn đường đi, ô nào làm xe không về kịp nhà phe mình thì có viền cảnh báo (I-491) | Người chơi không phải tự đếm |
 
 Mức tối đa của kho có hai tác dụng: không để dành xăng mãi được, nên người chơi phải tiêu; và khi kho đã đầy thì nguồn xăng tạm mất giá trị, bên kia có cơ hội giành lại.
 

@@ -57,6 +57,7 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Đơn vị có máy móc tốn thêm xăng khi gọi | D-021 |
 | Chỉ hai tài nguyên: lương thực và xăng; không thêm loại thứ ba | D-062 |
 | Lương thực tính theo hàng nghìn như tiền game gốc: kiến 1.000, nhà nhỏ cho 1.000 mỗi lượt; xăng vẫn là số nhỏ | D-071 |
+| Xăng tính theo hàng chục: xe jeep 10, xe tăng 20, nguồn xăng cho 20 mỗi vòng | D-072 |
 
 Đang dùng nhưng chưa chốt số: công thức sát thương "số cá thể còn x Công x Khắc chế % x (100 − Thủ) %" (I-425) và toàn bộ con số ở trang [Chỉ số đơn vị](chi-so-dot-dau.md). Riêng mức tối đa của các chỉ số phần trăm đã chốt (D-050). Mức tối đa cho số con, tổng máu, sức đánh đang là đề xuất (I-457).
 
@@ -76,7 +77,7 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Công trình giống nhau ở mọi vùng, chỉ đổi hình; số từng loại ở trang [Công trình](cong-trinh.md) là đề xuất | D-055 |
 | Một loại công trình ở màn nào cũng một bộ số, kể cả gọi quân; cần nhà khác thì làm loại mới | D-056 (thay D-023) |
 | Có nguồn xăng (trước gọi là kho xăng): công trình riêng cho xăng khi chiếm | D-057 |
-| Chia xăng: nguồn xăng 2 mỗi vòng, nhà lớn 1, nhà to và nhà nhỏ 0 | D-058 |
+| Chia xăng: nguồn xăng 20 mỗi vòng, nhà lớn 10, nhà to và nhà nhỏ 0 (số theo D-072) | D-058 |
 | ~~Xăng và nguồn xăng ra mắt ở vùng 3~~ (đã thay bởi D-063) | D-059 |
 | Xăng có từ vùng 1 màn 3, cùng xe jeep; quân máy móc tốn xăng ở mọi vùng | D-063 |
 | Mỗi đội một kho xăng chung có mức tối đa, cộng dồn mỗi vòng; xe thiếu xăng đứng trên nhà nào cũng được đổ lại; nguồn xăng làm kho tăng nhanh hơn | D-060 |

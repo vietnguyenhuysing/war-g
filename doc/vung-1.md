@@ -83,7 +83,7 @@ Số đơn vị ghi theo đội đủ quân. "Gọi được" là binh chủng m
 | Gọi được | Bộ binh, xe jeep |
 | Địch | 2 đội chuột, 1 xe jeep sóc (xuất hiện từ lượt 3) |
 | Nhà | 5: nhà lớn mỗi bên, nhà nhỏ sát mỗi bên, 1 nhà to ở giữa |
-| Lương thực đầu màn | 4.000 lương thực và 2 xăng: đủ gọi ngay 1 xe jeep (giá 4.000 lương thực, 1 xăng; I-296) |
+| Lương thực đầu màn | 4.000 lương thực và 20 xăng: đủ gọi ngay 1 xe jeep (giá 4.000 lương thực, 10 xăng; I-296) |
 | Thắng | Chiếm hết nhà |
 | Lượt mục tiêu | 10 |
 | Dạy | Xăng (D-063): gọi xe jeep tốn xăng, xe đi thì hao xăng, đứng trên nhà phe mình thì được đổ lại từ kho xăng chung. Xe jeep diệt bộ binh: xe jeep chó đánh chuột ngoài trống mất 65%; bộ binh nấp gầm ghế hoặc nhà thì đỡ hơn |
@@ -115,7 +115,7 @@ Số đơn vị ghi theo đội đủ quân. "Gọi được" là binh chủng m
 | Gọi được | Bộ binh, xe jeep, xe tăng, trực thăng |
 | Địch | 2 đội chuột, 2 xe tăng gấu mèo chắn hành lang. Không có xe jeep, không có trực thăng |
 | Nhà | 5: nhà lớn mỗi bên, 2 nhà nhỏ, 1 nhà to sau lưng hai xe tăng |
-| Lương thực đầu màn | 7.000 lương thực và 2 xăng: đủ gọi ngay thêm 1 trực thăng (giá 7.000 lương thực, 2 xăng) |
+| Lương thực đầu màn | 7.000 lương thực và 20 xăng: đủ gọi ngay thêm 1 trực thăng (giá 7.000 lương thực, 20 xăng) |
 | Thắng | Chiếm hết nhà |
 | Lượt mục tiêu | 12 |
 | Dạy | Trực thăng đánh xe tăng mà xe tăng không bắn lại được (vẹt đánh gấu mèo 44%); quân bay vượt đồ đạc |
@@ -232,7 +232,7 @@ Nếu chỉ dùng vẹt nhỏ (một đòn vẹt gây 101 máu; tối đa 4 đơ
 | 3 | 3 lượt, mất trung bình 0,6 vẹt | 3 lượt, không mất gì |
 | 4 | 2 lượt, không mất gì | 2 lượt, không mất gì |
 
-Không đội hình nào hạ được trùm trong 1 lượt. Gọi thêm 3 vẹt nhỏ tốn 21.000 lương thực và 6 xăng. Đội hình trộn khi trùm có súng máy: mèo + vẹt nhỏ không hạ được và mất cả hai; mèo + 2 vẹt hạ sau khoảng 4 vòng, mất 1 con; 2 mèo + 2 vẹt hạ sau 2 vòng.
+Không đội hình nào hạ được trùm trong 1 lượt. Gọi thêm 3 vẹt nhỏ tốn 21.000 lương thực và 60 xăng. Đội hình trộn khi trùm có súng máy: mèo + vẹt nhỏ không hạ được và mất cả hai; mèo + 2 vẹt hạ sau khoảng 4 vòng, mất 1 con; 2 mèo + 2 vẹt hạ sau 2 vòng.
 
 ## 4. Danh sách đơn vị của vùng 1
 
@@ -251,7 +251,7 @@ Không đội hình nào hạ được trùm trong 1 lượt. Gọi thêm 3 vẹ
 | [Chim sẻ](chi-so-dot-dau.md#loai-chim-se) | Ngoài vườn | Trực thăng | 6 | 10 x 20 | 12 | 0 | 7 | 12% | 80% | 0 | 4.000 | Bầy đông, bay nhanh, né giỏi, rẻ | Mổ nhẹ, thua vẹt nhỏ |
 | [Ngỗng](chi-so-dot-dau.md#loai-ngong) | Ngoài vườn | Máy bay vận chuyển | 9 | 2 x 150 | 0 | 20 | 5 | 0% | – | 0 | 5.000 | To, chắc, khó bắn rơi | Bay chậm, đắt |
 
-Giá tính bằng lương thực, theo hàng nghìn như tiền của game gốc (D-071); từ màn 3, quân máy móc tốn thêm xăng (D-063): xe jeep 1, xe tăng 2, trực thăng 2, máy bay vận chuyển 1 (giá xăng là đề xuất). Bảng khắc chế giữa các binh chủng: [chi-so-dot-dau.md](chi-so-dot-dau.md) phần 5.
+Giá tính bằng lương thực, theo hàng nghìn như tiền của game gốc (D-071); từ màn 3, quân máy móc tốn thêm xăng (D-063), tính theo hàng chục (D-072): xe jeep 10, xe tăng 20, trực thăng 20, máy bay vận chuyển 10 (giá xăng là đề xuất). Bảng khắc chế giữa các binh chủng: [chi-so-dot-dau.md](chi-so-dot-dau.md) phần 5.
 
 ## 5. Còn bỏ ngỏ
 

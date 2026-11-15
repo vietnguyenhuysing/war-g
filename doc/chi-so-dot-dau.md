@@ -58,7 +58,7 @@ Mỗi loài một thẻ, xếp theo cặp cùng binh chủng: bên trái là phe
 | Kiểu đi | Chân | Chân | Bánh | Bánh | Xích | Xích | Bay | Bay | Bay | Bay |
 | Giảm khi né | 50% | 50% | 50% | 50% | 30% | 30% | 50% | 50% | 50% | 50% |
 | Chở | – | – | – | – | – | – | – | – | 1 đơn vị bộ binh | 1 đơn vị bộ binh |
-| Giá: xăng (từ vùng 1 màn 3) | 0 | 0 | 1 | 1 | 2 | 2 | 2 | 2 | 1 | 1 |
+| Giá: xăng (từ vùng 1 màn 3) | 0 | 0 | 10 | 10 | 20 | 20 | 20 | 20 | 10 | 10 |
 | Tầm nhìn (để dành) | 2 ô | 2 ô | 4 ô | 4 ô | 2 ô | 2 ô | 4 ô | 4 ô | 3 ô | 3 ô |
 | Chỗ (để dành) | 1 | 1 | 2 | 2 | 3 | 3 | 3 | 3 | 2 | 2 |
 | Trang con vật | kien | chuot-cong | cho | soc | meo | gau-meo | vet | chim-se | bo-cau | ngong |
@@ -120,7 +120,7 @@ Bảng dưới là bộ số chung của từng binh chủng, trước khi chỉ
 | Né gốc | 2% | 8% | 1% | 4% | 2% |
 | Giảm khi né | 50% | 50% | 30% | 50% | 50% |
 | Giá: lương thực | 1.000 | 3.000 | 5.000 | 6.000 | 3.000 |
-| Giá: xăng (từ vùng 1 màn 3) | 0 | 1 | 2 | 2 | 1 |
+| Giá: xăng (từ vùng 1 màn 3) | 0 | 10 | 20 | 20 | 10 |
 | Chiếm nhà | Có, hệ số 1 | Không | Không | Không | Không |
 | Chở | – | – | – | – | 1 đơn vị bộ binh |
 | Tầm nhìn (để dành) | 2 ô | 4 ô | 2 ô | 4 ô | 3 ô |
@@ -135,7 +135,7 @@ Nghĩa từng chỉ số và vì sao mỗi binh chủng một số:
 - **Xuyên che chắn (I-436):** bỏ qua bao nhiêu Thủ mà mục tiêu có nhờ ô đang đứng. Xe tăng 20: pháo bắn sập chỗ nấp, nên đây là quân moi bộ binh ra khỏi nhà. Xe jeep giỏi diệt bộ binh ngoài trống, xe tăng giỏi diệt bộ binh trong nhà.
 - **Tầm, bước, kiểu đi:** bảng bước tốn theo kiểu đi và ô dùng bảng ở [units.md](units.md) phần 7.
 - **Né gốc, giảm khi né:** theo luật né cộng dồn (D-019). Xe jeep nhanh nên né cao nhất; xe tăng to và chậm nên né thấp nhất và né được cũng chỉ giảm 30%.
-- **Giá:** người chơi gặp xăng từ vùng 1 màn 3, cùng xe jeep (D-063); màn 1 và 2 chỉ có bộ binh nên chưa cần xăng. Lương thực tính theo hàng nghìn như tiền của game gốc (D-071): kiến 1.000, nhà nhỏ cho 1.000 mỗi lượt. Xăng vẫn là số nhỏ.
+- **Giá:** người chơi gặp xăng từ vùng 1 màn 3, cùng xe jeep (D-063); màn 1 và 2 chỉ có bộ binh nên chưa cần xăng. Lương thực tính theo hàng nghìn như tiền của game gốc (D-071): kiến 1.000, nhà nhỏ cho 1.000 mỗi lượt. Xăng tính theo hàng chục (D-072): xe jeep 10, xe tăng 20.
 - **Tầm nhìn, chỗ:** để dành, chỉ dùng khi có sương mù (tầm nhìn) hoặc giới hạn quân theo chỗ (chỗ). Đã điền số để thấy vai trò: quân nhanh và quân bay nhìn xa; xe to chiếm nhiều chỗ.
 
 ### Mỗi cặp một con nặng, một con nhẹ (D-054)
@@ -286,12 +286,12 @@ Bảng trên dùng số gốc của binh chủng; phần này dùng số thật 
 |---|---|---|---|---|
 | Kiến | 1.000 | 333 | 54 | 3 |
 | Chuột | 2.000 | 159 | 49 | 4 |
-| Sóc | 3.000 + 1 xăng | 90 | 37 | 8 |
-| Chó | 4.000 + 1 xăng | 82 | 32 | 5 |
-| Mèo | 5.000 + 2 xăng | 71 | 20 | 4 |
-| Gấu mèo | 6.000 + 2 xăng | 95 | 14 | 3 |
-| Chim sẻ | 4.000 + 2 xăng | 50 | 22 | 7 |
-| Vẹt nhỏ | 7.000 + 2 xăng | 38 | 18 | 4 |
+| Sóc | 3.000 + 10 xăng | 90 | 37 | 8 |
+| Chó | 4.000 + 10 xăng | 82 | 32 | 5 |
+| Mèo | 5.000 + 20 xăng | 71 | 20 | 4 |
+| Gấu mèo | 6.000 + 20 xăng | 95 | 14 | 3 |
+| Chim sẻ | 4.000 + 20 xăng | 50 | 22 | 7 |
+| Vẹt nhỏ | 7.000 + 20 xăng | 38 | 18 | 4 |
 
 Lợi thế của từng binh chủng:
 
@@ -307,7 +307,7 @@ Lợi thế của từng binh chủng:
 
 - **Game gốc thì sao:** cùng phép đo cho Advance Wars 2 ở trang [Tham khảo](reference/README.md) phần 4. Dáng giống nhau (bộ binh hời nhất theo giá, quân nặng kém hời), khác lớn nhất là xe jeep của mình gánh cả việc của xe phòng không (I-521).
 - **Chó mạnh toàn diện** (I-519): đánh trước thắng 4 trên 5 loài địch; bị đánh trước thì chỉ thua gấu mèo. Sóc chỉ hơn chó ở 3 bước đi, mà giả lập này không có bản đồ nên chưa thấy được. Nếu chơi thử thấy chó quá dễ dùng thì xem lại.
-- **Vẹt nhỏ đắt và mỏng nhất theo giá** (I-520), nhưng là lời giải chính cho gấu mèo (đánh không bị trả, 100%). Giá 7.000 lương thực + 2 xăng làm người chơi phải cân nhắc trước khi gọi, giữ như vậy.
+- **Vẹt nhỏ đắt và mỏng nhất theo giá** (I-520), nhưng là lời giải chính cho gấu mèo (đánh không bị trả, 100%). Giá 7.000 lương thực + 20 xăng làm người chơi phải cân nhắc trước khi gọi, giữ như vậy.
 - **Kiến thua cả chim sẻ** khi đánh tay đôi (6%): đúng ý, kiến mạnh nhờ đông và rẻ, không nhờ đánh tay đôi.
 - Vòng khắc chế vẫn đúng: xe tăng thắng xe jeep, xe jeep thắng trực thăng, trực thăng thắng xe tăng; xe jeep là sát thủ của bộ binh.
 
