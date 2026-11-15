@@ -39,6 +39,8 @@ Thay cho bảng 7 màn cũ trong [regions.md](regions.md) (I-136), vì đội h�
 
 Số đơn vị ghi theo đội đủ quân. "Gọi được" là binh chủng mình gọi thêm được ở nhà lớn và nhà to.
 
+**Lương thực đầu màn** không đặt riêng mà làm như game gốc (D-073): đầu mỗi lượt, kể cả lượt 1, mỗi phe nhận lương thực và xăng từ những nhà đang giữ. Nên số ghi ở từng màn chính là thu của lượt đầu, tính từ nhà có sẵn lúc vào màn. Muốn người chơi gọi được quân đắt ngay lượt 1 thì cho họ giữ sẵn thêm nhà, chứ không cho tiền không.
+
 **Giả lập trong trang này chỉ tính đánh nhau thuần:** vài đơn vị đứng sát nhau đánh qua lại tới khi một bên hết, có tính né, đánh trả, Thủ của ô đang đứng. Không tính bản đồ, đường đi, ai tới trước, gọi thêm quân, lương thực và xăng, chiếm nhà qua lại, máy chọn nước đi khôn hay dở. Nên con số chỉ trả lời "đụng nhau thì ai thắng", chưa trả lời "màn này dễ hay khó"; cái sau phải chơi thử mới biết (D-005), hoặc dùng giả lập trọn màn khi đã có code (I-517).
 
 ### Màn 1: Bát cơm trống trơn
@@ -67,7 +69,7 @@ Số đơn vị ghi theo đội đủ quân. "Gọi được" là binh chủng m
 | Gọi được | Chỉ bộ binh: mình gọi kiến, địch gọi chuột (D-064) |
 | Địch | Bắt đầu giống mình: 1 đội chuột, nhà lớn. Máy gọi quân theo lương thực |
 | Nhà | 7: nhà lớn mỗi bên, 1 nhà nhỏ sát mỗi bên, giữa bản đồ dưới gầm bàn có 1 nhà to và 2 nhà nhỏ trung lập (ba vòng nhà, I-297) |
-| Lương thực đầu màn | 2.000 mỗi bên: mình gọi ngay được 2 đội kiến, địch gọi được 1 đội chuột |
+| Lương thực đầu màn | Lượt 1 nhận 3.000 (nhà lớn), địch cũng vậy (D-073) |
 | Thắng | Chiếm hết nhà |
 | Lượt mục tiêu | 12 |
 | Dạy | Gọi quân bằng lương thực: nhà nào cho bao nhiêu lương thực, gọi quân ở nhà lớn và nhà to. Lấy nhanh nhà gần để có thêm lương thực, rồi tranh nhà ở giữa |
@@ -83,7 +85,7 @@ Số đơn vị ghi theo đội đủ quân. "Gọi được" là binh chủng m
 | Gọi được | Bộ binh, xe jeep |
 | Địch | 2 đội chuột, 1 xe jeep sóc (xuất hiện từ lượt 3) |
 | Nhà | 5: nhà lớn mỗi bên, nhà nhỏ sát mỗi bên, 1 nhà to ở giữa |
-| Lương thực đầu màn | 4.000 lương thực và 20 xăng: đủ gọi ngay 1 xe jeep (giá 4.000 lương thực, 10 xăng; I-296) |
+| Lương thực đầu màn | Lượt 1 nhận 3.000 lương thực và 10 xăng (nhà lớn, D-073): chưa đủ gọi xe jeep (4.000 và 10 xăng), phải chiếm thêm nhà nhỏ hoặc để dành một lượt |
 | Thắng | Chiếm hết nhà |
 | Lượt mục tiêu | 10 |
 | Dạy | Xăng (D-063): gọi xe jeep tốn xăng, xe đi thì hao xăng, đứng trên nhà phe mình thì được đổ lại từ kho xăng chung. Xe jeep diệt bộ binh: xe jeep chó đánh chuột ngoài trống mất 65%; bộ binh nấp gầm ghế hoặc nhà thì đỡ hơn |
@@ -99,7 +101,7 @@ Số đơn vị ghi theo đội đủ quân. "Gọi được" là binh chủng m
 | Gọi được | Bộ binh, xe jeep, xe tăng |
 | Địch | 2 đội chuột, 2 xe jeep sóc, 1 xe tăng gấu mèo đủ quân đứng giữ nhà to của địch |
 | Nhà | 6: nhà lớn mỗi bên, 1 nhà nhỏ mỗi bên, 1 nhà to ở góc địch, 1 nguồn xăng (can xăng trong gara) ở giữa (I-501) |
-| Lương thực đầu màn | 5.000 |
+| Lương thực đầu màn | Lượt 1 nhận 3.000 lương thực và 10 xăng (nhà lớn, D-073) |
 | Thắng | Chiếm hết nhà |
 | Lượt mục tiêu | 12 |
 | Dạy | Xe tăng nghiền xe jeep (mèo đánh sóc 87%); xe jeep và bộ binh gần như không làm gì được xe tăng (sóc đánh gấu mèo 4%, chuột 5%); xe tăng xuyên che chắn nên moi được chuột nấp trong nhà; mèo là con nhẹ nên phải hai mèo đánh dồn mới hạ được gấu mèo |
@@ -115,7 +117,7 @@ Số đơn vị ghi theo đội đủ quân. "Gọi được" là binh chủng m
 | Gọi được | Bộ binh, xe jeep, xe tăng, trực thăng |
 | Địch | 2 đội chuột, 2 xe tăng gấu mèo chắn hành lang. Không có xe jeep, không có trực thăng |
 | Nhà | 5: nhà lớn mỗi bên, 2 nhà nhỏ, 1 nhà to sau lưng hai xe tăng |
-| Lương thực đầu màn | 7.000 lương thực và 20 xăng: đủ gọi ngay thêm 1 trực thăng (giá 7.000 lương thực, 20 xăng) |
+| Lương thực đầu màn | Lượt 1 nhận 3.000 lương thực và 10 xăng (nhà lớn, D-073): gọi thêm 1 trực thăng (7.000 và 20 xăng) phải để dành khoảng 3 lượt. Muốn có trực thăng thứ hai sớm hơn thì cho người chơi giữ sẵn thêm nhà |
 | Thắng | Chiếm hết nhà |
 | Lượt mục tiêu | 12 |
 | Dạy | Trực thăng đánh xe tăng mà xe tăng không bắn lại được (vẹt đánh gấu mèo 44%); quân bay vượt đồ đạc |
@@ -131,7 +133,7 @@ Số đơn vị ghi theo đội đủ quân. "Gọi được" là binh chủng m
 | Gọi được | Bộ binh, xe jeep, xe tăng, trực thăng |
 | Địch | Từng đợt: chuột và sóc lượt 1, 2 trực thăng chim sẻ lượt 3, thêm chuột lượt 5 |
 | Nhà | 4: 3 nhà của mình, 1 nhà to của địch ở cửa sổ |
-| Lương thực đầu màn | 4.000 |
+| Lương thực đầu màn | Lượt 1 nhận 5.000 lương thực và 10 xăng (nhà lớn, 2 nhà nhỏ; D-073) |
 | Thắng | Giữ nhà lớn qua 10 lượt, hoặc chiếm nhà to ở cửa sổ |
 | Lượt mục tiêu | 10 |
 | Dạy | Xe jeep bắn trực thăng có lời (chó đánh chim sẻ 72%, chim sẻ đánh chó chỉ 15%); trực thăng của mình lao vào xe jeep địch thì lỗ (vẹt đánh sóc 29%, sóc đánh vẹt 45%) |
@@ -163,7 +165,7 @@ Số đơn vị ghi theo đội đủ quân. "Gọi được" là binh chủng m
 | Gọi được | Bộ binh, xe jeep, xe tăng, trực thăng, máy bay vận chuyển |
 | Địch | 2 đội chuột, 1 xe jeep sóc, giữ 3 nhà ở bờ bên kia |
 | Nhà | 5: nhà lớn của mình và 1 nhà nhỏ ở bờ này; 1 nhà to, 2 nhà nhỏ ở bờ kia |
-| Lương thực đầu màn | 4.000 |
+| Lương thực đầu màn | Lượt 1 nhận 3.000 lương thực và 10 xăng (nhà lớn, D-073) |
 | Thắng | Chiếm hết nhà |
 | Lượt mục tiêu | 12 |
 | Dạy | Lên máy bay, bay qua nước, thả bộ binh xuống cạnh nhà địch. Máy bay bồ câu bị xe jeep sóc bắn mất 75% máu nên phải thả ở chỗ xe jeep sóc chưa với tới |
@@ -179,7 +181,7 @@ Số đơn vị ghi theo đội đủ quân. "Gọi được" là binh chủng m
 | Gọi được | Đủ năm binh chủng |
 | Địch | Đủ bốn binh chủng chiến đấu, và từ lượt 4 một máy bay vận chuyển ngỗng chở chuột thả sau lưng mình |
 | Nhà | 7 |
-| Lương thực đầu màn | 5.000 |
+| Lương thực đầu màn | Lượt 1 nhận 5.000 lương thực và 10 xăng (nhà lớn, nhà to; D-073) |
 | Thắng | Chiếm hết nhà |
 | Lượt mục tiêu | 15 |
 | Dạy | Canh nhà sau lưng; dùng xe jeep hoặc trực thăng bắn hạ máy bay vận chuyển trước khi nó thả quân (bắn hạ là mất luôn đội chuột trên đó) |
@@ -195,7 +197,7 @@ Số đơn vị ghi theo đội đủ quân. "Gọi được" là binh chủng m
 | Gọi được | Đủ năm binh chủng |
 | Địch | Gấu mèo đầu đàn đứng yên trong ổ (D-066), cùng đủ năm loài, gọi thêm quân từ 2 nhà to |
 | Nhà | 8, có ổ trùm là một nhà lớn |
-| Lương thực đầu màn | 6.000 |
+| Lương thực đầu màn | Lượt 1 nhận 3.000 lương thực và 10 xăng (nhà lớn, D-073) |
 | Thắng | Hạ gấu mèo đầu đàn và chiếm ổ |
 | Lượt mục tiêu | 18 |
 | Dạy | Dùng hết những gì đã học |

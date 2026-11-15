@@ -202,6 +202,10 @@ So với game mình: nhà của mình có máu riêng từng loại (D-030), chi
 
 Cùng một công trình, nhiều hình: ở phần 4, mỗi công trình có bốn bản vẽ (thường, đổ nát, tuyết, sa mạc) mà chức năng giữ nguyên. Tổng hành dinh thì mỗi phe một hình. Đây đúng là cách game mình chọn (D-055).
 
+#### Tiền đầu màn (tra ngày 2026-11-15)
+
+Game gốc không có số "tiền đầu màn" riêng. Đầu mỗi ngày, kể cả ngày đầu tiên, mỗi phe nhận 1000 G cho mỗi công trình đang giữ, nên tiền có ngay ở lượt 1 chính là thu của lượt đó. Màn hướng dẫn "Andy's Time" của phần 2 giải thích: có tổng hành dinh, 2 nhà máy, 3 thành phố thì vào màn có 6.000. Màn "Reclamation" của phần 3: 3 nhà máy và tổng hành dinh nên bắt đầu với 4.000. Chỉ các chế độ đặc biệt mới cho số tiền cố định (ví dụ chế độ Survival của phần 3 cho 500.000 G và không có thu). Quân mới gọi đứng trên nhà máy và lượt đó không đi được. Nguồn: [Advance Wars Wiki: Andy's Time](https://advancewars.fandom.com/wiki/Andy%27s_Time), [Reclamation](https://advancewars.fandom.com/wiki/Reclamation), [Survival](https://advancewars.fandom.com/wiki/Survival).
+
 #### Xăng và tài nguyên thứ hai
 
 - **Advance Wars chỉ có một loại tiền.** Mọi công trình cho như nhau (1000 G mỗi lượt), không công trình nào cho xăng. Xăng là bình riêng của từng quân: đi một ô tốn một xăng, quân bay và tàu mất xăng mỗi ngày. Đứng trên công trình phe mình (đúng loại) hoặc cạnh xe tiếp tế thì được đổ đầy xăng và đạn miễn phí. Hết xăng: quân mặt đất đứng yên, quân bay rơi, tàu chìm. Trời bão tuyết (phần 3) tốn xăng gấp đôi.

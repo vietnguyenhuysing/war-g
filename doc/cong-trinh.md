@@ -69,7 +69,7 @@ Người chơi gặp xăng ở vùng 1 màn 3, cùng lúc với xe jeep (D-063).
 4. Gọi quân máy móc vẫn **tốn xăng**, trừ vào kho chung (D-061, giữ D-021). Kho có hai chỗ tiêu giành nhau: gọi xe mới hay đổ cho xe đang có.
 5. Chiếm thêm **nguồn xăng** (mỏ dầu, cây xăng, ...: hình khác nhau, công năng như nhau, D-055) thì kho chung tăng nhanh hơn.
 
-Lượng cộng mỗi vòng theo D-058, tính theo hàng chục (D-072): mỗi nhà lớn +10, mỗi nguồn xăng +20. Ví dụ đội giữ 1 nhà lớn và 1 nguồn xăng thì kho tăng 30 mỗi vòng.
+Đầu màn kho chưa có gì; đầu lượt 1 kho nhận phần của lượt đó như mọi lượt khác (D-073). Lượng cộng mỗi vòng theo D-058, tính theo hàng chục (D-072): mỗi nhà lớn +10, mỗi nguồn xăng +20. Ví dụ đội giữ 1 nhà lớn và 1 nguồn xăng thì kho tăng 30 mỗi vòng.
 
 Công trình ở D-057 trước gọi là "kho xăng"; nay đổi tên thành **nguồn xăng**, vì "kho xăng" là kho chung của cả đội (I-492).
 

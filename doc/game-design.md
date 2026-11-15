@@ -406,7 +406,7 @@ Bảng thông số nhà, bản nháp 1 (I-182 và I-197), đã cũ sau D-027; gi
 | Đã chốt | Thắng bằng cách chiếm hết cứ điểm trên map (I-174, D-017). Màn có thời gian thì tạm bỏ qua | 1 |
 | ? | Đầu màn mỗi phe có gì? (I-175) | 2 |
 | Đề xuất | Mở màn: mỗi phe bắt đầu với 1 nhà chính (nhà lớn); dựa vào tài nguyên tích luỹ để tạo thêm quân, rồi chiếm các nhà trống xung quanh (I-295) | 1 |
-| Đề xuất | Để mở màn không chậm: có sẵn lương thực đủ gọi 1 đến 2 quân ngay lượt đầu; nhà trống gần nhất cách nhà lớn 2 đến 3 ô (I-296) | 1 |
+| Đã thay | Lương thực và xăng đầu màn làm như game gốc: không đặt riêng, lượt 1 nhận thu từ nhà đang giữ như mọi lượt (D-073). Ý cũ: ~~có sẵn lương thực đủ gọi 1 đến 2 quân ngay lượt đầu~~; nhà trống gần nhất cách nhà lớn 2 đến 3 ô (I-296) | 1 |
 | Đề xuất | Nhà trống xếp thành ba vòng: sát nhà mình, giữa bản đồ, sát nhà địch; ván đi qua ba nhịp mở rộng, đụng độ, công nhà (I-297) | 1, 3 |
 | ? | Mang toàn bộ quân hay một số cố định chọn trước? (I-176) | 2 |
 | Loại | Thắng khi chiếm nhà chính của địch (I-199): không chọn | – |
