@@ -95,13 +95,13 @@ Số đơn vị ghi theo đội đủ quân. "Gọi được" là binh chủng m
 | Bản đồ | Gara: sàn rộng, kệ đồ (đồ đạc) chia ba làn đường, vài thùng các-tông (gầm) |
 | Mình có sẵn | 1 đội kiến, 1 xe jeep chó, 1 xe tăng mèo, nhà lớn |
 | Gọi được | Bộ binh, xe jeep, xe tăng |
-| Địch | 2 đội chuột, 2 xe jeep sóc, 1 xe tăng gấu mèo đứng giữ nhà to của địch |
+| Địch | 2 đội chuột, 2 xe jeep sóc, 1 xe tăng gấu mèo đã mất 1 con (3 x 100 = 300 máu) đứng giữ nhà to của địch (I-511) |
 | Nhà | 6: nhà lớn mỗi bên, 1 nhà nhỏ mỗi bên, 1 nhà to ở góc địch, 1 nguồn xăng (can xăng trong gara) ở giữa (I-501) |
 | Lương thực đầu màn | 5 |
 | Thắng | Chiếm hết nhà |
 | Lượt mục tiêu | 12 |
-| Dạy | Xe tăng nghiền xe jeep (mèo đánh sóc 81%); xe jeep và bộ binh gần như không làm gì được xe tăng (sóc đánh gấu mèo 4%, chuột 3%); xe tăng xuyên che chắn nên moi được chuột nấp trong nhà |
-| Ghi chú thiết kế | Địch chỉ có 1 xe tăng và mình có sẵn 1 xe tăng (I-431): người chơi không bao giờ bị kẹt trước xe tăng mà không có gì để đánh. Xe tăng gấu mèo chỉ đứng giữ nhà, không lao lên, để màn này là màn của xe tăng mình |
+| Dạy | Xe tăng nghiền xe jeep (mèo đánh sóc 87%); xe jeep và bộ binh gần như không làm gì được xe tăng (sóc đánh gấu mèo 4%, chuột 5%); xe tăng xuyên che chắn nên moi được chuột nấp trong nhà; xe tăng đánh xe tăng thì bên đánh trước có lợi |
+| Ghi chú thiết kế | Địch chỉ có 1 xe tăng và mình có sẵn 1 xe tăng (I-431): người chơi không bao giờ bị kẹt trước xe tăng mà không có gì để đánh. Xe tăng gấu mèo chỉ đứng giữ nhà, không lao lên, để màn này là màn của xe tăng mình. Gấu mèo đủ quân thì mèo đánh trước cũng chỉ thắng 8% (D-054), người chơi sẽ kẹt; còn 3 con thì mèo đánh trước thắng 100%, để gấu mèo đánh trước thì mèo thua 62% (I-511) |
 
 ### Màn 5: Bóng lạ trên gác
 
@@ -113,11 +113,11 @@ Số đơn vị ghi theo đội đủ quân. "Gọi được" là binh chủng m
 | Gọi được | Bộ binh, xe jeep, xe tăng, trực thăng |
 | Địch | 2 đội chuột, 2 xe tăng gấu mèo chắn hành lang. Không có xe jeep, không có trực thăng |
 | Nhà | 5: nhà lớn mỗi bên, 2 nhà nhỏ, 1 nhà to sau lưng hai xe tăng |
-| Lương thực đầu màn | 6, đủ gọi ngay thêm 1 trực thăng |
+| Lương thực đầu màn | 7 lương thực và 2 xăng: đủ gọi ngay thêm 1 trực thăng (giá 7 lương thực, 2 xăng) |
 | Thắng | Chiếm hết nhà |
 | Lượt mục tiêu | 12 |
-| Dạy | Trực thăng đánh xe tăng mà xe tăng không bắn lại được (vẹt đánh gấu mèo 45%); quân bay vượt đồ đạc |
-| Ghi chú thiết kế | Địch cố ý không có gì bắn được quân bay, để trực thăng là lời giải trọn vẹn cho câu đố "hai xe tăng chắn đường" (I-431) |
+| Dạy | Trực thăng đánh xe tăng mà xe tăng không bắn lại được (vẹt đánh gấu mèo 44%); quân bay vượt đồ đạc |
+| Ghi chú thiết kế | Địch cố ý không có xe jeep và trực thăng, để trực thăng là lời giải cho câu đố "hai xe tăng chắn đường" (I-431). Chuột vẫn bắn được vẹt (bộ binh đánh trực thăng 30%: chuột đánh vẹt 29%), nên vẹt nên tránh chuột hoặc để kiến lo chuột |
 
 ### Màn 6: Chim sẻ ngoài cửa sổ
 
@@ -132,7 +132,7 @@ Số đơn vị ghi theo đội đủ quân. "Gọi được" là binh chủng m
 | Lương thực đầu màn | 4 |
 | Thắng | Giữ nhà lớn qua 10 lượt, hoặc chiếm nhà to ở cửa sổ |
 | Lượt mục tiêu | 10 |
-| Dạy | Xe jeep bắn trực thăng có lời (chó đánh chim sẻ: gây 47%, mất 12%); trực thăng của mình lao vào xe jeep địch thì lỗ (vẹt đánh sóc: gây 25%, mất 26%) |
+| Dạy | Xe jeep bắn trực thăng có lời (chó đánh chim sẻ 72%, chim sẻ đánh chó chỉ 15%); trực thăng của mình lao vào xe jeep địch thì lỗ (vẹt đánh sóc 29%, sóc đánh vẹt 45%) |
 | Ghi chú thiết kế | Đây là màn phòng thủ đầu tiên (I-122). Có thêm đường thắng sớm (chiếm nhà ở cửa sổ) cho người chơi thích tấn công |
 
 ### Màn 7: Đêm mất điện
@@ -149,7 +149,7 @@ Số đơn vị ghi theo đội đủ quân. "Gọi được" là binh chủng m
 | Thắng | Chiếm hết 3 nhà trong 8 lượt; quá 8 lượt là thua |
 | Lượt mục tiêu | 7 |
 | Dạy | Màn câu đố: đúng đơn vị đánh đúng mục tiêu, đúng thứ tự (xe tăng đánh xe jeep, trực thăng đánh xe tăng, xe jeep đánh trực thăng), và để kiến sống sót đi chiếm |
-| Ghi chú thiết kế | Có một lời giải gọn đã tính trước; hoàn tác nước đi (I-043) giúp thử lại không bực |
+| Ghi chú thiết kế | Có một lời giải gọn đã tính trước; hoàn tác nước đi (I-043) giúp thử lại không bực. Lời giải phải tính lại theo số mới: mèo không thắng nổi gấu mèo đủ quân, nên gấu mèo phải do vẹt nhỏ lo (I-515) |
 
 ### Màn 8: Bồn tắm chia đôi
 
@@ -164,7 +164,7 @@ Số đơn vị ghi theo đội đủ quân. "Gọi được" là binh chủng m
 | Lương thực đầu màn | 4 |
 | Thắng | Chiếm hết nhà |
 | Lượt mục tiêu | 12 |
-| Dạy | Lên máy bay, bay qua nước, thả bộ binh xuống cạnh nhà địch. Máy bay bồ câu bị xe jeep sóc bắn mất 80% máu nên phải thả ở chỗ xe jeep sóc chưa với tới |
+| Dạy | Lên máy bay, bay qua nước, thả bộ binh xuống cạnh nhà địch. Máy bay bồ câu bị xe jeep sóc bắn mất 75% máu nên phải thả ở chỗ xe jeep sóc chưa với tới |
 | Ghi chú thiết kế | Bản đồ có nhà ở chỗ đi bộ không tới kịp (I-432). Lội nước vẫn được nhưng mỗi lượt chỉ một ô, để người chơi tự thấy máy bay nhanh hơn hẳn |
 
 ### Màn 9: Cửa sau bỏ ngỏ
@@ -181,7 +181,7 @@ Số đơn vị ghi theo đội đủ quân. "Gọi được" là binh chủng m
 | Thắng | Chiếm hết nhà |
 | Lượt mục tiêu | 15 |
 | Dạy | Canh nhà sau lưng; dùng xe jeep hoặc trực thăng bắn hạ máy bay vận chuyển trước khi nó thả quân (bắn hạ là mất luôn đội chuột trên đó) |
-| Ghi chú thiết kế | Người chơi bị máy bay vận chuyển của địch dùng lên mình trước, rồi mới tới màn cuối dùng tự do |
+| Ghi chú thiết kế | Người chơi bị máy bay vận chuyển của địch dùng lên mình trước, rồi mới tới màn cuối dùng tự do. Bắn rơi ngỗng (300 máu) trong một lượt cần dồn 2 đến 3 đơn vị: chó 48%, vẹt nhỏ 47%, kiến 12%; nên ngỗng báo trước một lượt (I-514) |
 
 ### Màn 10: Ổ gấu mèo (trùm)
 
