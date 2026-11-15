@@ -26,7 +26,7 @@ Loài bản địa của từng vùng (5 đến 8 loài, phủ đủ binh chủn
 |---|---|---|---|---|---|
 | 1 | Bí ẩn trong khu phố | 10 (D-046, xem [vung-1.md](vung-1.md)) | Trong nhà, hiên sau, góc vườn | Kiến, chó, mèo, vẹt nhỏ, bồ câu (bầy khởi đầu, D-042) | Luật cơ bản: đi, đánh, chiếm nguồn thức ăn |
 | 2 | Công viên và hồ | 7 | Bãi cỏ, cây to, hồ nước | Sóc, vịt | Địa hình: cỏ cao che chắn, nước cản đường |
-| 3 | Chợ và bến xe | 10 | Sạp hàng, đường lớn | Gà, chim sẻ | Đường có xe chạy (I-113) |
+| 3 | Chợ và bến xe | 10 | Sạp hàng, đường lớn | Gà, chim sẻ | Đường có xe chạy (I-113); xăng và kho xăng (cây xăng ở bến xe) ra mắt, có màn dạy riêng (D-059) |
 | 4 | Vườn nhà ngoại ô | 10 | Hàng rào, luống rau, chuồng trại | Thạch sùng, ong mật | Hàng rào và hồi máu |
 | 5 | Đồng lúa | 10 | Ruộng nước, bờ ruộng, đống rơm | Trâu, ếch | Ruộng ngập làm chậm quân; ếch nhảy qua |
 | 6 | Bờ sông | 10 | Sông lớn chia đôi bản đồ, cầu, bến đò | Rái cá, cò | Thuỷ quân; cây cầu là điểm nghẽn |

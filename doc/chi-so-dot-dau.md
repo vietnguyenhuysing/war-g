@@ -58,7 +58,7 @@ Mỗi loài một thẻ, xếp theo cặp cùng binh chủng: bên trái là phe
 | Kiểu đi | Chân | Chân | Bánh | Bánh | Xích | Xích | Bay | Bay | Bay | Bay |
 | Giảm khi né | 50% | 50% | 50% | 50% | 30% | 30% | 50% | 50% | 50% | 50% |
 | Chở | – | – | – | – | – | – | – | – | 1 đơn vị bộ binh | 1 đơn vị bộ binh |
-| Giá: xăng (từ phase 5) | 0 | 0 | 1 | 1 | 2 | 2 | 2 | 2 | 1 | 1 |
+| Giá: xăng (từ vùng 3) | 0 | 0 | 1 | 1 | 2 | 2 | 2 | 2 | 1 | 1 |
 | Tầm nhìn (để dành) | 2 ô | 2 ô | 4 ô | 4 ô | 2 ô | 2 ô | 4 ô | 4 ô | 3 ô | 3 ô |
 | Chỗ (để dành) | 1 | 1 | 2 | 2 | 3 | 3 | 3 | 3 | 2 | 2 |
 | Trang con vật | kien | chuot-cong | cho | soc | meo | gau-meo | vet | chim-se | bo-cau | ngong |
@@ -120,7 +120,7 @@ Bảng dưới là bộ số chung của từng binh chủng, trước khi chỉ
 | Né gốc | 2% | 8% | 1% | 4% | 2% |
 | Giảm khi né | 50% | 50% | 30% | 50% | 50% |
 | Giá: lương thực | 1 | 3 | 5 | 6 | 3 |
-| Giá: xăng (từ phase 5) | 0 | 1 | 2 | 2 | 1 |
+| Giá: xăng (từ vùng 3) | 0 | 1 | 2 | 2 | 1 |
 | Chiếm nhà | Có, hệ số 1 | Không | Không | Không | Không |
 | Chở | – | – | – | – | 1 đơn vị bộ binh |
 | Tầm nhìn (để dành) | 2 ô | 4 ô | 2 ô | 4 ô | 3 ô |
@@ -135,7 +135,7 @@ Nghĩa từng chỉ số và vì sao mỗi binh chủng một số:
 - **Xuyên che chắn (I-436):** bỏ qua bao nhiêu Thủ mà mục tiêu có nhờ ô đang đứng. Xe tăng 20: pháo bắn sập chỗ nấp, nên đây là quân moi bộ binh ra khỏi nhà. Xe jeep giỏi diệt bộ binh ngoài trống, xe tăng giỏi diệt bộ binh trong nhà.
 - **Tầm, bước, kiểu đi:** bảng bước tốn theo kiểu đi và ô dùng bảng ở [units.md](units.md) phần 7.
 - **Né gốc, giảm khi né:** theo luật né cộng dồn (D-019). Xe jeep nhanh nên né cao nhất; xe tăng to và chậm nên né thấp nhất và né được cũng chỉ giảm 30%.
-- **Giá:** xăng chỉ có từ phase 5 (I-196); trước đó bỏ qua. Nếu nhân nền kinh tế lên 10 lần (I-281) thì nhân mọi giá lên 10.
+- **Giá:** người chơi gặp xăng từ vùng 3 (D-059); ở vùng 1 và 2 bỏ qua giá xăng. Nếu nhân nền kinh tế lên 10 lần (I-281) thì nhân mọi giá lên 10.
 - **Tầm nhìn, chỗ:** để dành, chỉ dùng khi có sương mù (tầm nhìn) hoặc giới hạn quân theo chỗ (chỗ). Đã điền số để thấy vai trò: quân nhanh và quân bay nhìn xa; xe to chiếm nhiều chỗ.
 
 ### Mỗi cặp một con nặng, một con nhẹ (D-054)
