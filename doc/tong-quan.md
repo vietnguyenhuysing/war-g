@@ -47,6 +47,7 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Đơn vị đầu game chỉ khác nhau ở chỉ số gốc, không có khả năng đặc biệt; số lượt chiếm nhà chỉ theo số con | D-052 |
 | Kiến và chuột khác nhau nhiều: kiến đông, rẻ, chiếm nhà nhanh; chuột ít con mà đánh mạnh, một đội chuột hạ được hai đội kiến | D-053 |
 | Mỗi cặp cùng binh chủng có một con nặng (thắng khi đụng mặt) và một con nhẹ (nhanh, rẻ hoặc đông), khác giá | D-054 |
+| Cặp xe tăng: mèo nhanh, mạnh, bước 4, giá 5; gấu mèo trâu, bước 3, giá 6 | D-070 |
 | Mỗi loài một thẻ chỉ số với số cuối cùng; bảng binh chủng là số gốc | D-048 |
 | Chỉ số phần trăm vẽ thành thanh có mức tối đa; trang Con vật cũng có khối chỉ số | D-049 |
 | Mức tối đa: Thủ 60, né 40% (kể cả cộng dồn), giảm khi né 70%, sức phản đòn 100%; không đơn vị nào vượt qua | D-050 |

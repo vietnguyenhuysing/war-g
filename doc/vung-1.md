@@ -242,12 +242,12 @@ Không đội hình nào hạ được trùm trong 1 lượt. Gọi thêm 3 vẹ
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | [Kiến](chi-so-dot-dau.md#loai-kien) | Trong nhà | Bộ binh | 1 | 30 x 10 | 5 | 10 | 3 | 6% | 100% | 0 | 1 | Đông, rẻ, chiếm nhà nhanh | Đánh yếu, Thủ thấp, chậm |
 | [Chó](chi-so-dot-dau.md#loai-cho) | Trong nhà | Xe jeep | 3 | 4 x 70 | 45 | 15 | 5 | 4% | 70% | 0 | 4 | Lì, cắn đau, thắng sóc khi đụng mặt | Chậm hơn sóc, đắt hơn |
-| [Mèo](chi-so-dot-dau.md#loai-meo) | Trong nhà | Xe tăng | 4 | 3 x 100 | 65 | 15 | 5 | 3% | 100% | 20 | 5 | Nhanh, đánh mạnh, rẻ hơn gấu mèo | Mỏng, thua gấu mèo khi đụng mặt |
+| [Mèo](chi-so-dot-dau.md#loai-meo) | Trong nhà | Xe tăng | 4 | 3 x 100 | 65 | 15 | 4 | 3% | 100% | 20 | 5 | Nhanh, đánh mạnh, rẻ hơn gấu mèo | Mỏng, thua gấu mèo khi đụng mặt |
 | [Vẹt nhỏ](chi-so-dot-dau.md#loai-vet-nho) | Trong nhà | Trực thăng | 5 | 3 x 80 | 65 | 10 | 4 | 3% | 80% | 0 | 7 | Mổ rất đau, thắng chim sẻ | Chậm, đắt |
 | [Bồ câu](chi-so-dot-dau.md#loai-bo-cau) | Trong nhà | Máy bay vận chuyển | 8 | 2 x 100 | 0 | 0 | 8 | 8% | – | 0 | 3 | Bay xa nhất, rẻ | Mỏng |
 | [Chuột](chi-so-dot-dau.md#loai-chuot) | Ngoài vườn | Bộ binh | 1 | 15 x 17 | 17 | 20 | 4 | 4% | 100% | 0 | 2 | Đánh mạnh, Thủ cao, nhanh hơn | Ít con, chiếm nhà chậm, đắt |
 | [Sóc](chi-so-dot-dau.md#loai-soc) | Ngoài vườn | Xe jeep | 3 | 6 x 45 | 25 | 0 | 8 | 15% | 70% | 0 | 3 | Nhanh nhất, né giỏi, rẻ | Thua chó khi đụng mặt |
-| [Gấu mèo](chi-so-dot-dau.md#loai-gau-meo) | Ngoài vườn | Xe tăng | 4 | 4 x 100 | 40 | 30 | 3 | 0% | 100% | 20 | 7 | Lì đòn, thắng mèo khi đụng mặt | Chậm, đắt |
+| [Gấu mèo](chi-so-dot-dau.md#loai-gau-meo) | Ngoài vườn | Xe tăng | 4 | 4 x 100 | 40 | 30 | 3 | 0% | 100% | 20 | 6 | Lì đòn, thắng mèo khi đụng mặt | Chậm, đắt |
 | [Chim sẻ](chi-so-dot-dau.md#loai-chim-se) | Ngoài vườn | Trực thăng | 6 | 10 x 20 | 12 | 0 | 7 | 12% | 80% | 0 | 4 | Bầy đông, bay nhanh, né giỏi, rẻ | Mổ nhẹ, thua vẹt nhỏ |
 | [Ngỗng](chi-so-dot-dau.md#loai-ngong) | Ngoài vườn | Máy bay vận chuyển | 9 | 2 x 150 | 0 | 20 | 5 | 0% | – | 0 | 5 | To, chắc, khó bắn rơi | Bay chậm, đắt |
 

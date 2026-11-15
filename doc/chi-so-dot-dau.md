@@ -45,9 +45,9 @@ Mỗi loài một thẻ, xếp theo cặp cùng binh chủng: bên trái là phe
 | Công mỗi cá thể | ▼ 5 (chuột 17) | ▲ 17 (kiến 5) | ▲ 45 (sóc 25) | ▼ 25 (chó 45) | ▲ 65 (gấu mèo 40) | ▼ 40 (mèo 65) | ▲ 65 (chim sẻ 12) | ▼ 12 (vẹt nhỏ 65) | 0 | 0 |
 | Sức đánh khi đủ quân | ▼ 150 (chuột 255) | ▲ 255 (kiến 150) | ▲ 180 (sóc 150) | ▼ 150 (chó 180) | ▲ 195 (gấu mèo 160) | ▼ 160 (mèo 195) | ▲ 195 (chim sẻ 120) | ▼ 120 (vẹt nhỏ 195) | 0 | 0 |
 | Thủ gốc | ▼ 10 (chuột 20) | ▲ 20 (kiến 10) | ▲ 15 (sóc 0) | ▼ 0 (chó 15) | ▼ 15 (gấu mèo 30) | ▲ 30 (mèo 15) | ▲ 10 (chim sẻ 0) | ▼ 0 (vẹt nhỏ 10) | ▼ 0 (ngỗng 20) | ▲ 20 (bồ câu 0) |
-| Bước đi | ▼ 3 (chuột 4) | ▲ 4 (kiến 3) | ▼ 5 (sóc 8) | ▲ 8 (chó 5) | ▲ 5 (gấu mèo 3) | ▼ 3 (mèo 5) | ▼ 4 (chim sẻ 7) | ▲ 7 (vẹt nhỏ 4) | ▲ 8 (ngỗng 5) | ▼ 5 (bồ câu 8) |
+| Bước đi | ▼ 3 (chuột 4) | ▲ 4 (kiến 3) | ▼ 5 (sóc 8) | ▲ 8 (chó 5) | ▲ 4 (gấu mèo 3) | ▼ 3 (mèo 4) | ▼ 4 (chim sẻ 7) | ▲ 7 (vẹt nhỏ 4) | ▲ 8 (ngỗng 5) | ▼ 5 (bồ câu 8) |
 | Né gốc | ▲ 6% (chuột 4%) | ▼ 4% (kiến 6%) | ▼ 4% (sóc 15%) | ▲ 15% (chó 4%) | ▲ 3% (gấu mèo 0%) | ▼ 0% (mèo 3%) | ▼ 3% (chim sẻ 12%) | ▲ 12% (vẹt nhỏ 3%) | ▲ 8% (ngỗng 0%) | ▼ 0% (bồ câu 8%) |
-| Giá: lương thực | ▲ 1 (chuột 2) | ▼ 2 (kiến 1) | ▼ 4 (sóc 3) | ▲ 3 (chó 4) | ▲ 5 (gấu mèo 7) | ▼ 7 (mèo 5) | ▼ 7 (chim sẻ 4) | ▲ 4 (vẹt nhỏ 7) | ▲ 3 (ngỗng 5) | ▼ 5 (bồ câu 3) |
+| Giá: lương thực | ▲ 1 (chuột 2) | ▼ 2 (kiến 1) | ▼ 4 (sóc 3) | ▲ 3 (chó 4) | ▲ 5 (gấu mèo 6) | ▼ 6 (mèo 5) | ▼ 7 (chim sẻ 4) | ▲ 4 (vẹt nhỏ 7) | ▲ 3 (ngỗng 5) | ▼ 5 (bồ câu 3) |
 | Chiếm nhà | Có: đủ quân trừ 30 máu nhà mỗi lượt | Có: đủ quân trừ 15 máu nhà mỗi lượt | Không | Không | Không | Không | Không | Không | Không | Không |
 | Vũ khí | Súng trường | Súng trường | Súng máy | Súng máy | Pháo xe tăng | Pháo xe tăng | Tên lửa | Tên lửa | Không có | Không có |
 | Lớp giáp | Không giáp | Không giáp | Giáp nhẹ | Giáp nhẹ | Giáp nặng | Giáp nặng | Bay thấp | Bay thấp | Bay | Bay |
@@ -146,7 +146,7 @@ Bảng số gốc ở trên chỉ còn để tham khảo và để đọc bảng
 |---|---|---|
 | Bộ binh | Chuột: 15 con, sức đánh 255, Thủ 20, giá 2 | Kiến: 30 con, 300 máu, rẻ (giá 1), chiếm nhà nhanh gấp đôi |
 | Xe jeep | Chó: 280 máu, sức đánh 180, Thủ 15, giá 4 | Sóc: bước 8, né 15%, giá 3 |
-| Xe tăng | Gấu mèo: 400 máu, Thủ 30, giá 7 | Mèo: bước 5, sức đánh 195, giá 5 |
+| Xe tăng | Gấu mèo: 400 máu, Thủ 30, giá 6 | Mèo: bước 4, sức đánh 195, giá 5 (D-070) |
 | Trực thăng | Vẹt nhỏ: sức đánh 195, giá 7 | Chim sẻ: 10 con, bước 7, né 12%, giá 4 |
 | Máy bay vận chuyển | Ngỗng: 300 máu, Thủ 20, giá 5 | Bồ câu: bước 8, né 8%, giá 3 |
 
