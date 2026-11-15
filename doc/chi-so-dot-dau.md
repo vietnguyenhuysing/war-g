@@ -168,6 +168,8 @@ Thử hai loài cùng binh chủng đánh nhau (cả hai đủ quân, đứng tr
 
 Chênh lệch nhỏ và có bù: chó đánh mạnh hơn nhưng sóc né nhiều hơn (né không tính trong bảng); gấu mèo lì hơn nhưng mèo tới nơi trước một lượt. Vòng khắc chế giữa các binh chủng không đổi: vẹt nhỏ đánh sóc vẫn lỗ (gây 25%, mất 26%).
 
+**Đã cũ (D-052):** đơn vị đầu game không có hệ số chiếm riêng; số lượt chiếm chỉ theo số con. Điểm mạnh, điểm yếu về chiếm nhà của kiến và chuột trong bảng trên và trên thẻ sẽ thay khi chốt bộ số mới của kiến, chuột (I-463). Bảng dưới giữ để đối chiếu.
+
 Chiếm nhà theo số nháp (nhà nhỏ 45 máu, nhà to 60, nhà lớn 90, I-327), khi đội đủ quân:
 
 | Đội | Nhà nhỏ | Nhà to | Nhà lớn |

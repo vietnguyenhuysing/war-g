@@ -117,6 +117,8 @@ Soát đội hình đợt đầu theo tiêu chí này:
 
 Xe tăng là binh chủng gần mạnh toàn diện nhất về con số (máu, Thủ, sức đánh đều cao nhất). Nó trả giá bằng chậm, đắt, và không làm gì được quân bay; khi chỉnh số về sau cần giữ các điểm yếu này. Hai loài cùng binh chủng cũng theo đúng tiêu chí này ở mức nhỏ: mỗi loài một điểm mạnh và một điểm yếu (D-045).
 
+Đơn vị đầu game chỉ được mạnh, yếu bằng các chỉ số gốc (số con, máu, Công, Thủ, bước, né, giá), không có khả năng hay hệ số đặc biệt; ví dụ số lượt chiếm nhà chỉ do số con quyết định (D-052). Khả năng đặc biệt để dành cho đơn vị về sau, để mỗi đơn vị mới tới vẫn có lý do để cần.
+
 ## Ba câu hỏi để kiểm tra prototype
 
 Sau mỗi lần chơi thử, trả lời ba câu này:
