@@ -216,12 +216,12 @@ Gấu mèo đầu đàn (đề xuất, I-443):
 
 | Loài | Phe | Binh chủng | Có từ màn | Cá thể x máu | Công mỗi cá thể | Thủ gốc | Bước | Né gốc | Phản đòn | Xuyên che chắn | Giá | Điểm mạnh | Điểm yếu |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| [Kiến](chi-so-dot-dau.md#loai-kien) | Trong nhà | Bộ binh | 1 | 30 x 10 | 5 | 0 | 3 | 0% | 100% | 0 | 1 | Chiếm nhà x1,2 | Không né |
+| [Kiến](chi-so-dot-dau.md#loai-kien) | Trong nhà | Bộ binh | 1 | 30 x 10 | 5 | 10 | 3 | 6% | 100% | 0 | 1 | Đông, rẻ, chiếm nhà nhanh | Đánh yếu, Thủ thấp, chậm |
 | [Chó](chi-so-dot-dau.md#loai-cho) | Trong nhà | Xe jeep | 2 | 4 x 60 | 44 | 10 | 6 | 5% | 70% | 0 | 3 | Công 44 | Né 5% |
 | [Mèo](chi-so-dot-dau.md#loai-meo) | Trong nhà | Xe tăng | 3 | 3 x 120 | 60 | 15 | 5 | 1% | 100% | 20 | 5 | Bước 5 | Thủ 15 |
 | [Vẹt nhỏ](chi-so-dot-dau.md#loai-vet-nho) | Trong nhà | Trực thăng | 4 | 3 x 90 | 55 | 15 | 4 | 4% | 80% | 0 | 6 | Thủ 15 | Bước 4 |
 | [Bồ câu](chi-so-dot-dau.md#loai-bo-cau) | Trong nhà | Máy bay vận chuyển | 8 | 2 x 90 | 0 | 0 | 7 | 2% | – | 0 | 3 | Bước 7 | Máu 180 |
-| [Chuột](chi-so-dot-dau.md#loai-chuot) | Ngoài vườn | Bộ binh | 1 | 30 x 10 | 5 | 0 | 4 | 2% | 100% | 0 | 1 | Bước 4 | Chiếm nhà x0,8 |
+| [Chuột](chi-so-dot-dau.md#loai-chuot) | Ngoài vườn | Bộ binh | 1 | 15 x 17 | 17 | 20 | 4 | 4% | 100% | 0 | 2 | Đánh mạnh, Thủ cao, nhanh hơn | Ít con, chiếm nhà chậm, đắt |
 | [Sóc](chi-so-dot-dau.md#loai-soc) | Ngoài vườn | Xe jeep | 2 | 4 x 60 | 36 | 10 | 6 | 12% | 70% | 0 | 3 | Né 12% | Công 36 |
 | [Gấu mèo](chi-so-dot-dau.md#loai-gau-meo) | Ngoài vườn | Xe tăng | 3 | 3 x 120 | 60 | 25 | 3 | 1% | 100% | 20 | 5 | Thủ 25 | Bước 3 |
 | [Chim sẻ](chi-so-dot-dau.md#loai-chim-se) | Ngoài vườn | Trực thăng | 5 | 3 x 90 | 50 | 10 | 6 | 4% | 80% | 0 | 6 | Bước 6 | Công 50 |

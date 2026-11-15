@@ -37,8 +37,9 @@ function load() {
 }
 
 const parse = raw => {
-  const m = raw.match(/^([▲▼])\s*(.*?)(?:\s*\(gốc ([^)]*)\))?(?::\s*(.*))?$/);
-  return m ? { mark: m[1] === '▲' ? 'up' : 'down', val: m[2], base: m[3] || '', rest: m[4] || '' } : { mark: '', val: raw, base: '', rest: '' };
+  // Trong ngoặc: "gốc x" (số gốc của binh chủng) hoặc "tên loài x" (số của con cùng cặp, D-053)
+  const m = raw.match(/^([▲▼])\s*(.*?)(?:\s*\(([^)]*?) ([\dx][^)]*)\))?(?::\s*(.*))?$/);
+  return m ? { mark: m[1] === '▲' ? 'up' : 'down', val: m[2], bl: m[3] || '', base: m[4] || '', rest: m[5] || '' } : { mark: '', val: raw, bl: '', base: '', rest: '' };
 };
 const num = s => { const n = parseFloat(String(s).replace(',', '.')); return isNaN(n) ? 0 : n; };
 const arrow = mk => (mk === 'up' ? '▲ ' : mk === 'down' ? '▼ ' : '');
@@ -46,7 +47,7 @@ const mk = c => (c.mark ? ' lc-' + c.mark : '');
 
 const META = ['Biểu tượng', 'Phe', 'Binh chủng', 'Có từ màn', 'Nét riêng', 'Trang con vật'];
 const TILES = [['Tổng máu', 'Máu'], ['Công mỗi cá thể', 'Công'], ['Bước đi', 'Bước'], ['Giá: lương thực', 'Giá']];
-const SHORT = { 'Công mỗi cá thể': 'Công', 'Thủ gốc': 'Thủ', 'Bước đi': 'Bước', 'Né gốc': 'Né', 'Máu mỗi cá thể': 'Máu mỗi con' };
+const SHORT = { 'Tổng máu': 'Máu', 'Số cá thể': 'Số con', 'Giá: lương thực': 'Giá', 'Công mỗi cá thể': 'Công', 'Thủ gốc': 'Thủ', 'Bước đi': 'Bước', 'Né gốc': 'Né', 'Máu mỗi cá thể': 'Máu mỗi con' };
 const short = label => SHORT[label] || label;
 
 function species() {
@@ -66,7 +67,7 @@ function body(sp) {
   const HIDE = new Set([...META, ...TILES.map(t => t[0]), ...barRows.map(x => x.row[0]), 'Số cá thể', 'Máu mỗi cá thể']);
   const up = [], down = [];
   for (const r of d.rows) {
-    if (META.includes(r[0]) || /^(Tổng máu|Sức đánh)/.test(r[0])) continue;
+    if (META.includes(r[0]) || /^(Máu mỗi cá thể|Sức đánh)/.test(r[0])) continue;
     const c = parse(r[sp.col]);
     if (c.mark) (c.mark === 'up' ? up : down).push(`${short(r[0])} ${c.val}`);
   }
@@ -74,21 +75,21 @@ function body(sp) {
     `${!up.length && !down.length ? '<span>Đúng số gốc của binh chủng</span>' : ''}</p>`;
   const tiles = TILES.map(([label, s]) => {
     const c = parse(sp.v(label));
-    let sub = c.base ? 'gốc ' + c.base : '';
-    if (label === 'Tổng máu') sub = `${parse(sp.v('Số cá thể')).val} con × ${parse(sp.v('Máu mỗi cá thể')).val}` + (c.base ? ', gốc ' + c.base : '');
+    let sub = c.base ? c.bl + ' ' + c.base : '';
+    if (label === 'Tổng máu') sub = `${parse(sp.v('Số cá thể')).val} con × ${parse(sp.v('Máu mỗi cá thể')).val}` + (c.base ? ', ' + c.bl + ' ' + c.base : '');
     return `<div class="lc-tile${mk(c)}"><span>${s}</span><b>${arrow(c.mark)}${txt(c.val)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</div>`;
   }).join('');
   const bars = barRows.map(({ m, row }) => {
     const c = parse(row[sp.col]);
     const pct = x => Math.max(0, Math.min(100, (num(x) / m.n) * 100)).toFixed(1);
-    const note = (c.base ? 'gốc ' + c.base + ' · ' : '') + 'tối đa ' + m.label;
+    const note = (c.base ? c.bl + ' ' + c.base + ' · ' : '') + 'tối đa ' + m.label;
     return `<div class="lc-bar${mk(c)}"><span class="lc-bl">${esc(m.key)}</span>` +
       `<span class="lc-track" role="img" aria-label="${esc(m.key)} ${esc(c.val)} trên tối đa ${esc(m.label)}"><i style="width:${pct(c.val)}%"></i>${c.base ? `<em style="left:${pct(c.base)}%"></em>` : ''}</span>` +
       `<b>${arrow(c.mark)}${txt(c.val)}</b><small>${esc(note)}</small></div>`;
   }).join('');
   const kv = d.rows.filter(r => !HIDE.has(r[0]) && r[sp.col] && r[sp.col] !== '–').map(r => {
     const c = parse(r[sp.col]);
-    const note = [c.base ? 'gốc ' + c.base : '', c.rest].filter(Boolean).join('; ');
+    const note = [c.base ? c.bl + ' ' + c.base : '', c.rest].filter(Boolean).join('; ');
     return `<li><span>${txt(r[0])}</span><b class="${c.mark ? 'lc-' + c.mark : ''}">${arrow(c.mark)}${txt(c.val)}</b>${note ? `<small>${txt(note)}</small>` : ''}</li>`;
   }).join('');
   return pm + `<div class="lc-tiles">${tiles}</div>` + (bars ? `<div class="lc-bars">${bars}</div>` : '') + `<ul class="lc-kv">${kv}</ul>`;

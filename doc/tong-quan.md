@@ -43,6 +43,7 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Mọi đơn vị có điểm mạnh đi kèm điểm yếu; không đơn vị nào mạnh toàn diện (tiêu chí 11 trong [Tiêu chí game hay](design-principles.md)) | D-051 |
 | Hai loài cùng binh chủng chênh nhau một chút: một điểm mạnh, một điểm yếu, cùng giá | D-045 |
 | Đơn vị đầu game chỉ khác nhau ở chỉ số gốc, không có khả năng đặc biệt; số lượt chiếm nhà chỉ theo số con | D-052 |
+| Kiến và chuột khác nhau nhiều: kiến đông, rẻ, chiếm nhà nhanh; chuột ít con mà đánh mạnh, một đội chuột hạ được hai đội kiến | D-053 |
 | Mỗi loài một thẻ chỉ số với số cuối cùng; bảng binh chủng là số gốc | D-048 |
 | Chỉ số phần trăm vẽ thành thanh có mức tối đa; trang Con vật cũng có khối chỉ số | D-049 |
 | Mức tối đa: Thủ 60, né 40% (kể cả cộng dồn), giảm khi né 70%, sức phản đòn 100%; không đơn vị nào vượt qua | D-050 |
