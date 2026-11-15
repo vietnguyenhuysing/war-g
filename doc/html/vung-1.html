@@ -9,11 +9,13 @@
 :root{--bg:#f6f3ea;--ink:#23211c;--muted:#6a6558;--line:#d6cfbc;--panel:#fffdf7;--head:#efe9d9;--link:#1c5cab;--hl:#fff3b0;
 --p-new:#dbe9fb;--p-new-i:#1c4f8f;--p-review:#fde7c2;--p-review-i:#8a5300;--p-fixed:#cfeccf;--p-fixed-i:#1f6a1f;--p-done:#a9dba9;--p-done-i:#174f17;
 --p-hold:#e6e2d8;--p-hold-i:#5c574b;--p-drop:#f6d0d0;--p-drop-i:#8c2020;--p-draft:#e4dcf9;--p-draft-i:#4b3290;--p-ask:#ffe27a;--p-ask-i:#5a4600;
---h1:#dbe9fb;--h2:#a9cbf3;--h3:#6fa5e8;--h4:#2a78d6;--h5:#1c5cab;--h0:#f2efe6}
+--h1:#dbe9fb;--h2:#a9cbf3;--h3:#6fa5e8;--h4:#2a78d6;--h5:#1c5cab;--h0:#f2efe6;
+--c-in:#2a78d6;--c-out:#3f8a3a;--up:#1f6a1f;--up-bg:#e3f4e1;--down:#a12d2d;--down-bg:#fbe5e3}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1e22;--ink:#ecebe6;--muted:#a5a39b;--line:#3c3e46;--panel:#26282e;--head:#2e3037;--link:#86b6ef;--hl:#4a4320;
 --p-new:#1d3557;--p-new-i:#b9d4f7;--p-review:#4a3713;--p-review-i:#f5d08a;--p-fixed:#1f3d22;--p-fixed-i:#a8dfa8;--p-done:#2b5a2b;--p-done-i:#d4f2d4;
 --p-hold:#36363a;--p-hold-i:#c4c1b8;--p-drop:#4a2222;--p-drop-i:#f2b3b3;--p-draft:#33295a;--p-draft-i:#d2c6f7;--p-ask:#5a4a10;--p-ask-i:#ffe9a0;
---h1:#1d3557;--h2:#1c4f8f;--h3:#2a78d6;--h4:#5598e7;--h5:#a9cbf3;--h0:#2a2b30}}
+--h1:#1d3557;--h2:#1c4f8f;--h3:#2a78d6;--h4:#5598e7;--h5:#a9cbf3;--h0:#2a2b30;
+--c-in:#5598e7;--c-out:#6dbb66;--up:#9fdc98;--up-bg:#1f3d22;--down:#f2a7a7;--down-bg:#4a2222}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 main{max-width:1100px;margin:0 auto;padding:16px 16px 48px}
@@ -59,6 +61,34 @@ details.toc a{text-decoration:none}
 .filter input,.filter select{font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}
 .filter input{flex:1;min-width:180px}.filter .n{color:var(--muted);font-size:14px}
 .hide{display:none}
+.jump{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.jump a{display:inline-flex;gap:5px;align-items:center;padding:3px 10px;border:1px solid var(--line);border-radius:999px;background:var(--panel);text-decoration:none;font-size:14px;color:var(--ink)}
+.pair{margin:18px 0}.pair-h{font-weight:700;color:var(--muted);font-size:14px;text-transform:uppercase;letter-spacing:.04em;margin:0 0 6px}
+.pair-g{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--side);border-radius:10px;padding:12px 14px;scroll-margin-top:100px;min-width:0}
+.card:target{box-shadow:0 0 0 3px var(--hl)}
+.s-trong-nha{--side:var(--c-in)}.s-ngoai-vuon{--side:var(--c-out)}
+.card header{display:flex;gap:10px;align-items:center}
+.card .ic{font-size:34px;line-height:1}
+.card h4{margin:0;font-size:20px}
+.card .sub{font-size:13px;color:var(--muted)}
+.card .trait{margin:8px 0 4px;font-style:italic}
+.card .pm{margin:4px 0 10px;display:flex;flex-wrap:wrap;gap:6px;font-size:14px}
+.card .pm span{padding:1px 8px;border-radius:999px;font-weight:600}
+.up{color:var(--up)}.down{color:var(--down)}
+.card .pm .up{background:var(--up-bg)}.card .pm .down{background:var(--down-bg)}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
+.tile{border:1px solid var(--line);border-radius:8px;padding:5px 8px;background:var(--bg)}
+.tile span{display:block;font-size:12px;color:var(--muted)}
+.tile b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.tile small{display:block;font-size:12px;color:var(--muted)}
+.tile.up{background:var(--up-bg);border-color:var(--up)}.tile.up b{color:var(--up)}
+.tile.down{background:var(--down-bg);border-color:var(--down)}.tile.down b{color:var(--down)}
+.kv{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;column-gap:16px;font-size:14px}
+.kv li{display:flex;flex-wrap:wrap;gap:0 8px;justify-content:space-between;border-bottom:1px dotted var(--line);padding:3px 0;margin:0}
+.kv li span{color:var(--muted)}.kv li small{flex-basis:100%;color:var(--muted);font-size:12px}
+@media (max-width:760px){.pair-g{grid-template-columns:1fr}}
+@media (max-width:420px){.kv{grid-template-columns:1fr}}
 footer{max-width:1100px;margin:0 auto;padding:0 16px 32px;color:var(--muted);font-size:13px}
 @media (max-width:600px){body{font-size:15px}h1{font-size:24px}h2{font-size:20px}table{font-size:14px}th,td{padding:6px 8px}}
 </style>
@@ -280,18 +310,18 @@ a.dl-code{white-space:nowrap;text-decoration:none;border-bottom:1px dotted curre
 <tr><td>Đặc biệt</td><td>Không bị hạ quá 40% máu trong một đòn; mỗi 2 lượt lao ra đánh rồi về ổ</td></tr>
 </tbody></table></div>
 <h2 id="4-danh-sach-don-vi-cua-vung-1"><a class="anchor" href="#4-danh-sach-don-vi-cua-vung-1">#</a>4. Danh sách đơn vị của vùng 1</h2>
-<p>Đội hình đã chốt (<a class="code" href="decisions.html#D-042">D-042</a>). Số là đề xuất ở <a href="chi-so-dot-dau.html">Chỉ số đơn vị</a>: mỗi binh chủng một bộ số (<a class="code" href="decisions.html#D-044">D-044</a>), mỗi loài chỉnh một điểm mạnh và một điểm yếu nhỏ (<a class="code" href="decisions.html#D-045">D-045</a>).</p>
+<p>Đội hình đã chốt (<a class="code" href="decisions.html#D-042">D-042</a>). Bấm tên loài để mở thẻ chi tiết của nó. Số là đề xuất ở <a href="chi-so-dot-dau.html">Chỉ số đơn vị</a>: mỗi binh chủng một bộ số (<a class="code" href="decisions.html#D-044">D-044</a>), mỗi loài chỉnh một điểm mạnh và một điểm yếu nhỏ (<a class="code" href="decisions.html#D-045">D-045</a>).</p>
 <div class="tw wide"><table><thead><tr><th>Loài</th><th>Phe</th><th>Binh chủng</th><th>Có từ màn</th><th>Cá thể x máu</th><th>Công mỗi cá thể</th><th>Thủ gốc</th><th>Bước</th><th>Né gốc</th><th>Phản đòn</th><th>Xuyên che chắn</th><th>Giá</th><th>Điểm mạnh</th><th>Điểm yếu</th></tr></thead><tbody>
-<tr><td>Kiến</td><td>Trong nhà</td><td>Bộ binh</td><td>1</td><td>30 x 10</td><td>5</td><td>0</td><td>3</td><td>0%</td><td>100%</td><td>0</td><td>1</td><td>Chiếm nhà x1,2</td><td>Không né</td></tr>
-<tr><td>Chó</td><td>Trong nhà</td><td>Xe jeep</td><td>2</td><td>4 x 60</td><td>44</td><td>10</td><td>6</td><td>5%</td><td>70%</td><td>0</td><td>3</td><td>Công 44</td><td>Né 5%</td></tr>
-<tr><td>Mèo</td><td>Trong nhà</td><td>Xe tăng</td><td>3</td><td>3 x 120</td><td>60</td><td>15</td><td>5</td><td>1%</td><td>100%</td><td>20</td><td>5</td><td>Bước 5</td><td>Thủ 15</td></tr>
-<tr><td>Vẹt nhỏ</td><td>Trong nhà</td><td>Trực thăng</td><td>4</td><td>3 x 90</td><td>55</td><td>15</td><td>4</td><td>4%</td><td>80%</td><td>0</td><td>6</td><td>Thủ 15</td><td>Bước 4</td></tr>
-<tr><td>Bồ câu</td><td>Trong nhà</td><td>Máy bay vận chuyển</td><td>8</td><td>2 x 90</td><td>0</td><td>0</td><td>7</td><td>2%</td><td class="c-none">–</td><td>0</td><td>3</td><td>Bước 7</td><td>Máu 180</td></tr>
-<tr><td>Chuột</td><td>Ngoài vườn</td><td>Bộ binh</td><td>1</td><td>30 x 10</td><td>5</td><td>0</td><td>4</td><td>2%</td><td>100%</td><td>0</td><td>1</td><td>Bước 4</td><td>Chiếm nhà x0,8</td></tr>
-<tr><td>Sóc</td><td>Ngoài vườn</td><td>Xe jeep</td><td>2</td><td>4 x 60</td><td>36</td><td>10</td><td>6</td><td>12%</td><td>70%</td><td>0</td><td>3</td><td>Né 12%</td><td>Công 36</td></tr>
-<tr><td>Gấu mèo</td><td>Ngoài vườn</td><td>Xe tăng</td><td>3</td><td>3 x 120</td><td>60</td><td>25</td><td>3</td><td>1%</td><td>100%</td><td>20</td><td>5</td><td>Thủ 25</td><td>Bước 3</td></tr>
-<tr><td>Chim sẻ</td><td>Ngoài vườn</td><td>Trực thăng</td><td>5</td><td>3 x 90</td><td>50</td><td>10</td><td>6</td><td>4%</td><td>80%</td><td>0</td><td>6</td><td>Bước 6</td><td>Công 50</td></tr>
-<tr><td>Ngỗng</td><td>Ngoài vườn</td><td>Máy bay vận chuyển</td><td>9</td><td>2 x 120</td><td>0</td><td>0</td><td>5</td><td>2%</td><td class="c-none">–</td><td>0</td><td>3</td><td>Máu 240</td><td>Bước 5</td></tr>
+<tr><td><a href="chi-so-dot-dau.html#loai-kien">Kiến</a></td><td>Trong nhà</td><td>Bộ binh</td><td>1</td><td>30 x 10</td><td>5</td><td>0</td><td>3</td><td>0%</td><td>100%</td><td>0</td><td>1</td><td>Chiếm nhà x1,2</td><td>Không né</td></tr>
+<tr><td><a href="chi-so-dot-dau.html#loai-cho">Chó</a></td><td>Trong nhà</td><td>Xe jeep</td><td>2</td><td>4 x 60</td><td>44</td><td>10</td><td>6</td><td>5%</td><td>70%</td><td>0</td><td>3</td><td>Công 44</td><td>Né 5%</td></tr>
+<tr><td><a href="chi-so-dot-dau.html#loai-meo">Mèo</a></td><td>Trong nhà</td><td>Xe tăng</td><td>3</td><td>3 x 120</td><td>60</td><td>15</td><td>5</td><td>1%</td><td>100%</td><td>20</td><td>5</td><td>Bước 5</td><td>Thủ 15</td></tr>
+<tr><td><a href="chi-so-dot-dau.html#loai-vet-nho">Vẹt nhỏ</a></td><td>Trong nhà</td><td>Trực thăng</td><td>4</td><td>3 x 90</td><td>55</td><td>15</td><td>4</td><td>4%</td><td>80%</td><td>0</td><td>6</td><td>Thủ 15</td><td>Bước 4</td></tr>
+<tr><td><a href="chi-so-dot-dau.html#loai-bo-cau">Bồ câu</a></td><td>Trong nhà</td><td>Máy bay vận chuyển</td><td>8</td><td>2 x 90</td><td>0</td><td>0</td><td>7</td><td>2%</td><td class="c-none">–</td><td>0</td><td>3</td><td>Bước 7</td><td>Máu 180</td></tr>
+<tr><td><a href="chi-so-dot-dau.html#loai-chuot">Chuột</a></td><td>Ngoài vườn</td><td>Bộ binh</td><td>1</td><td>30 x 10</td><td>5</td><td>0</td><td>4</td><td>2%</td><td>100%</td><td>0</td><td>1</td><td>Bước 4</td><td>Chiếm nhà x0,8</td></tr>
+<tr><td><a href="chi-so-dot-dau.html#loai-soc">Sóc</a></td><td>Ngoài vườn</td><td>Xe jeep</td><td>2</td><td>4 x 60</td><td>36</td><td>10</td><td>6</td><td>12%</td><td>70%</td><td>0</td><td>3</td><td>Né 12%</td><td>Công 36</td></tr>
+<tr><td><a href="chi-so-dot-dau.html#loai-gau-meo">Gấu mèo</a></td><td>Ngoài vườn</td><td>Xe tăng</td><td>3</td><td>3 x 120</td><td>60</td><td>25</td><td>3</td><td>1%</td><td>100%</td><td>20</td><td>5</td><td>Thủ 25</td><td>Bước 3</td></tr>
+<tr><td><a href="chi-so-dot-dau.html#loai-chim-se">Chim sẻ</a></td><td>Ngoài vườn</td><td>Trực thăng</td><td>5</td><td>3 x 90</td><td>50</td><td>10</td><td>6</td><td>4%</td><td>80%</td><td>0</td><td>6</td><td>Bước 6</td><td>Công 50</td></tr>
+<tr><td><a href="chi-so-dot-dau.html#loai-ngong">Ngỗng</a></td><td>Ngoài vườn</td><td>Máy bay vận chuyển</td><td>9</td><td>2 x 120</td><td>0</td><td>0</td><td>5</td><td>2%</td><td class="c-none">–</td><td>0</td><td>3</td><td>Máu 240</td><td>Bước 5</td></tr>
 </tbody></table></div>
 <p>Giá tính bằng lương thực; xăng chỉ có từ phase 5. Bảng khắc chế giữa các binh chủng: <a href="chi-so-dot-dau.html">Chỉ số đơn vị</a> phần 5.</p>
 <h2 id="5-con-bo-ngo"><a class="anchor" href="#5-con-bo-ngo">#</a>5. Còn bỏ ngỏ</h2>

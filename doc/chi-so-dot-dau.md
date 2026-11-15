@@ -28,6 +28,47 @@ Binh chủng cho bộ số chính. Con vật chỉnh nhẹ bộ số đó: mỗi
 
 Mỗi binh chủng có bộ số riêng ở mọi chỉ số (D-044). Không chỉ số nào để mặc định giống nhau cho tất cả; chỗ nào hai binh chủng trùng số là vì cùng vai trò ở chỉ số đó.
 
+### Thẻ từng loài: số dùng trong game (D-048)
+
+Mỗi loài một thẻ, xếp theo cặp cùng binh chủng: bên trái là phe trong nhà, bên phải là phe ngoài vườn. Hai con cùng binh chủng không có bộ số giống hệt nhau: mỗi con có một điểm mạnh (dấu ▲) và một điểm yếu (dấu ▼) so với số gốc của binh chủng (D-045). Số trên thẻ là số cuối cùng mà game dùng.
+
+<!--the-loai-->
+| Chỉ số | Kiến | Chuột | Chó | Sóc | Mèo | Gấu mèo | Vẹt nhỏ | Chim sẻ | Bồ câu | Ngỗng |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Biểu tượng | 🐜 | 🐭 | 🐕 | 🐿️ | 🐈 | 🦝 | 🦜 | 🐦 | 🕊️ | 🪿 |
+| Phe | Trong nhà | Ngoài vườn | Trong nhà | Ngoài vườn | Trong nhà | Ngoài vườn | Trong nhà | Ngoài vườn | Trong nhà | Ngoài vườn |
+| Binh chủng | Bộ binh | Bộ binh | Xe jeep | Xe jeep | Xe tăng | Xe tăng | Trực thăng | Trực thăng | Máy bay vận chuyển | Máy bay vận chuyển |
+| Có từ màn | 1 | 1 | 2 | 2 | 3 | 3 | 4 | 5 | 8 | 9 |
+| Số cá thể | 30 | 30 | 4 | 4 | 3 | 3 | 3 | 3 | 2 | 2 |
+| Máu mỗi cá thể | 10 | 10 | 60 | 60 | 120 | 120 | 90 | 90 | ▼ 90 (gốc 100) | ▲ 120 (gốc 100) |
+| Tổng máu | 300 | 300 | 240 | 240 | 360 | 360 | 270 | 270 | ▼ 180 (gốc 200) | ▲ 240 (gốc 200) |
+| Công mỗi cá thể | 5 | 5 | ▲ 44 (gốc 40) | ▼ 36 (gốc 40) | 60 | 60 | 55 | ▼ 50 (gốc 55) | 0 | 0 |
+| Sức đánh khi đủ quân | 150 | 150 | ▲ 176 (gốc 160) | ▼ 144 (gốc 160) | 180 | 180 | 165 | ▼ 150 (gốc 165) | 0 | 0 |
+| Thủ gốc | 0 | 0 | 10 | 10 | ▼ 15 (gốc 20) | ▲ 25 (gốc 20) | ▲ 15 (gốc 10) | 10 | 0 | 0 |
+| Bước đi | 3 | ▲ 4 (gốc 3) | 6 | 6 | ▲ 5 (gốc 4) | ▼ 3 (gốc 4) | ▼ 4 (gốc 5) | ▲ 6 (gốc 5) | ▲ 7 (gốc 6) | ▼ 5 (gốc 6) |
+| Né gốc | ▼ 0% (gốc 2%) | 2% | ▼ 5% (gốc 8%) | ▲ 12% (gốc 8%) | 1% | 1% | 4% | 4% | 2% | 2% |
+| Giá: lương thực | 1 | 1 | 3 | 3 | 5 | 5 | 6 | 6 | 3 | 3 |
+| Chiếm nhà | ▲ x1,2 (gốc x1): đủ quân trừ 36 máu nhà mỗi lượt | ▼ x0,8 (gốc x1): đủ quân trừ 24 máu nhà mỗi lượt | Không | Không | Không | Không | Không | Không | Không | Không |
+| Vũ khí | Súng trường | Súng trường | Súng máy | Súng máy | Pháo xe tăng | Pháo xe tăng | Tên lửa | Tên lửa | Không có | Không có |
+| Lớp giáp | Không giáp | Không giáp | Giáp nhẹ | Giáp nhẹ | Giáp nặng | Giáp nặng | Bay thấp | Bay thấp | Bay | Bay |
+| Nhận Thủ từ ô | Có | Có | Có | Có | Có | Có | Không (bay) | Không (bay) | Không (bay) | Không (bay) |
+| Sức phản đòn | 100% | 100% | 70% | 70% | 100% | 100% | 80% | 80% | Không phản đòn | Không phản đòn |
+| Xuyên che chắn | 0 | 0 | 0 | 0 | 20 | 20 | 0 | 0 | 0 | 0 |
+| Tầm đánh | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | – | – |
+| Kiểu đi | Chân | Chân | Bánh | Bánh | Xích | Xích | Bay | Bay | Bay | Bay |
+| Giảm khi né | 50% | 50% | 50% | 50% | 30% | 30% | 50% | 50% | 50% | 50% |
+| Chở | – | – | – | – | – | – | – | – | 1 đơn vị bộ binh | 1 đơn vị bộ binh |
+| Giá: xăng (từ phase 5) | 0 | 0 | 1 | 1 | 2 | 2 | 2 | 2 | 1 | 1 |
+| Tầm nhìn (để dành) | 2 ô | 2 ô | 4 ô | 4 ô | 2 ô | 2 ô | 4 ô | 4 ô | 3 ô | 3 ô |
+| Chỗ (để dành) | 1 | 1 | 2 | 2 | 3 | 3 | 3 | 3 | 2 | 2 |
+| Nét riêng | Kiến tha lâu đầy tổ; nhỏ và sát nhau nên không né được | Chạy nhanh, nhưng mải gặm hơn là giữ chỗ | Cắn mạnh; to xác nên khó né | Lanh lẹ nhưng cắn yếu | Nhanh nhẹn, ít lì | To béo, lì đòn, chậm | Bám chắc, ít bị hạ; bay vòng vèo nên chậm | Bay nhanh, mổ nhẹ | Bay đường xa giỏi, thân mảnh | To, chắc, bay chậm |
+
+Dev đọc bảng trên như sau: mỗi cột là một loài; ô có ▲ hoặc ▼ là ô khác số gốc, số gốc ghi trong ngoặc. Đổi số gốc của binh chủng hoặc đặc tính loài thì sửa cả bảng này, bảng số gốc và bảng đặc tính ở dưới.
+
+### Số gốc của binh chủng
+
+Bảng dưới là bộ số chung của từng binh chủng, trước khi chỉnh theo loài.
+
 | Chỉ số | Bộ binh | Xe jeep | Xe tăng | Trực thăng | Máy bay vận chuyển |
 |---|---|---|---|---|---|
 | Hình (trong nhà / ngoài vườn) | Kiến / chuột | Chó / sóc | Mèo / gấu mèo | Vẹt nhỏ / chim sẻ | Bồ câu / ngỗng |
@@ -68,7 +109,7 @@ Nghĩa từng chỉ số và vì sao mỗi binh chủng một số:
 
 ### Đặc tính loài: chênh một chút (D-045)
 
-Bảng trên là số của binh chủng. Mỗi loài lấy đúng bộ số đó rồi chỉnh **một điểm mạnh và một điểm yếu**, mỗi điểm khoảng 10 đến 20% (I-439). Hai loài cùng binh chủng vẫn cùng giá, cùng vũ khí, cùng hàng trong bảng khắc chế, nên người chơi vẫn chỉ cần học một bảng khắc chế.
+Bảng số gốc ở trên là số của binh chủng. Mỗi loài lấy đúng bộ số đó rồi chỉnh **một điểm mạnh và một điểm yếu**, mỗi điểm khoảng 10 đến 20% (I-439). Hai loài cùng binh chủng vẫn cùng giá, cùng vũ khí, cùng hàng trong bảng khắc chế, nên người chơi vẫn chỉ cần học một bảng khắc chế.
 
 | Loài | Phe | Binh chủng | Điểm mạnh | Điểm yếu | Vì sao |
 |---|---|---|---|---|---|

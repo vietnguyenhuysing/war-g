@@ -8,7 +8,8 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 |---|---|
 | Ý tưởng nào cũng có, kể cả ý bỏ | [Ý tưởng](ideas.md) |
 | Đã chốt gì, vì sao, ngày nào | [Quyết định](decisions.md) |
-| Chỉ số của từng đơn vị (Công, Thủ, máu, bước, giá), đặc tính từng loài, công thức sát thương, ai khắc ai | [Chỉ số đơn vị](chi-so-dot-dau.md) |
+| Thẻ chỉ số của từng con (Công, Thủ, máu, bước, giá, điểm mạnh, điểm yếu) | [Chỉ số đơn vị, phần thẻ từng loài](chi-so-dot-dau.md#the-tung-loai-so-dung-trong-game-d-048) |
+| Số gốc của binh chủng, công thức sát thương, ai khắc ai | [Chỉ số đơn vị](chi-so-dot-dau.md) |
 | Các màn của vùng 1, quân hai bên ở từng màn, trùm | [Vùng 1](vung-1.md) |
 | Danh sách 20 vùng, số màn mỗi vùng, luật mới của từng vùng | [20 vùng](regions.md) |
 | Từng con vật: tính cách, hình, tiếng, vùng xuất hiện | [Con vật](animals/README.md) |
@@ -40,6 +41,7 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Đội hình đợt đầu. Trong nhà: kiến bộ binh (màn 1), chó xe jeep (màn 2), mèo xe tăng (màn 3), vẹt nhỏ trực thăng (màn 4), bồ câu máy bay vận chuyển (màn 8). Ngoài vườn: chuột, sóc, gấu mèo, chim sẻ, ngỗng | D-042 |
 | Mỗi binh chủng có số riêng ở mọi chỉ số | D-044 |
 | Hai loài cùng binh chủng chênh nhau một chút: một điểm mạnh, một điểm yếu, cùng giá | D-045 |
+| Mỗi loài một thẻ chỉ số với số cuối cùng; bảng binh chủng là số gốc | D-048 |
 | Máu và số cá thể là hai chỉ số riêng; mất máu thì mất cá thể | D-033 |
 | Sức đánh giảm theo số cá thể còn lại | D-034 |
 | Né là xác suất cộng dồn: mỗi lần không né được thì tỷ lệ né tăng thêm, né được thì về gốc | D-019 (thay D-016) |

@@ -212,20 +212,20 @@ Gấu mèo đầu đàn (đề xuất, I-443):
 
 ## 4. Danh sách đơn vị của vùng 1
 
-Đội hình đã chốt (D-042). Số là đề xuất ở [chi-so-dot-dau.md](chi-so-dot-dau.md): mỗi binh chủng một bộ số (D-044), mỗi loài chỉnh một điểm mạnh và một điểm yếu nhỏ (D-045).
+Đội hình đã chốt (D-042). Bấm tên loài để mở thẻ chi tiết của nó. Số là đề xuất ở [chi-so-dot-dau.md](chi-so-dot-dau.md): mỗi binh chủng một bộ số (D-044), mỗi loài chỉnh một điểm mạnh và một điểm yếu nhỏ (D-045).
 
 | Loài | Phe | Binh chủng | Có từ màn | Cá thể x máu | Công mỗi cá thể | Thủ gốc | Bước | Né gốc | Phản đòn | Xuyên che chắn | Giá | Điểm mạnh | Điểm yếu |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Kiến | Trong nhà | Bộ binh | 1 | 30 x 10 | 5 | 0 | 3 | 0% | 100% | 0 | 1 | Chiếm nhà x1,2 | Không né |
-| Chó | Trong nhà | Xe jeep | 2 | 4 x 60 | 44 | 10 | 6 | 5% | 70% | 0 | 3 | Công 44 | Né 5% |
-| Mèo | Trong nhà | Xe tăng | 3 | 3 x 120 | 60 | 15 | 5 | 1% | 100% | 20 | 5 | Bước 5 | Thủ 15 |
-| Vẹt nhỏ | Trong nhà | Trực thăng | 4 | 3 x 90 | 55 | 15 | 4 | 4% | 80% | 0 | 6 | Thủ 15 | Bước 4 |
-| Bồ câu | Trong nhà | Máy bay vận chuyển | 8 | 2 x 90 | 0 | 0 | 7 | 2% | – | 0 | 3 | Bước 7 | Máu 180 |
-| Chuột | Ngoài vườn | Bộ binh | 1 | 30 x 10 | 5 | 0 | 4 | 2% | 100% | 0 | 1 | Bước 4 | Chiếm nhà x0,8 |
-| Sóc | Ngoài vườn | Xe jeep | 2 | 4 x 60 | 36 | 10 | 6 | 12% | 70% | 0 | 3 | Né 12% | Công 36 |
-| Gấu mèo | Ngoài vườn | Xe tăng | 3 | 3 x 120 | 60 | 25 | 3 | 1% | 100% | 20 | 5 | Thủ 25 | Bước 3 |
-| Chim sẻ | Ngoài vườn | Trực thăng | 5 | 3 x 90 | 50 | 10 | 6 | 4% | 80% | 0 | 6 | Bước 6 | Công 50 |
-| Ngỗng | Ngoài vườn | Máy bay vận chuyển | 9 | 2 x 120 | 0 | 0 | 5 | 2% | – | 0 | 3 | Máu 240 | Bước 5 |
+| [Kiến](chi-so-dot-dau.md#loai-kien) | Trong nhà | Bộ binh | 1 | 30 x 10 | 5 | 0 | 3 | 0% | 100% | 0 | 1 | Chiếm nhà x1,2 | Không né |
+| [Chó](chi-so-dot-dau.md#loai-cho) | Trong nhà | Xe jeep | 2 | 4 x 60 | 44 | 10 | 6 | 5% | 70% | 0 | 3 | Công 44 | Né 5% |
+| [Mèo](chi-so-dot-dau.md#loai-meo) | Trong nhà | Xe tăng | 3 | 3 x 120 | 60 | 15 | 5 | 1% | 100% | 20 | 5 | Bước 5 | Thủ 15 |
+| [Vẹt nhỏ](chi-so-dot-dau.md#loai-vet-nho) | Trong nhà | Trực thăng | 4 | 3 x 90 | 55 | 15 | 4 | 4% | 80% | 0 | 6 | Thủ 15 | Bước 4 |
+| [Bồ câu](chi-so-dot-dau.md#loai-bo-cau) | Trong nhà | Máy bay vận chuyển | 8 | 2 x 90 | 0 | 0 | 7 | 2% | – | 0 | 3 | Bước 7 | Máu 180 |
+| [Chuột](chi-so-dot-dau.md#loai-chuot) | Ngoài vườn | Bộ binh | 1 | 30 x 10 | 5 | 0 | 4 | 2% | 100% | 0 | 1 | Bước 4 | Chiếm nhà x0,8 |
+| [Sóc](chi-so-dot-dau.md#loai-soc) | Ngoài vườn | Xe jeep | 2 | 4 x 60 | 36 | 10 | 6 | 12% | 70% | 0 | 3 | Né 12% | Công 36 |
+| [Gấu mèo](chi-so-dot-dau.md#loai-gau-meo) | Ngoài vườn | Xe tăng | 3 | 3 x 120 | 60 | 25 | 3 | 1% | 100% | 20 | 5 | Thủ 25 | Bước 3 |
+| [Chim sẻ](chi-so-dot-dau.md#loai-chim-se) | Ngoài vườn | Trực thăng | 5 | 3 x 90 | 50 | 10 | 6 | 4% | 80% | 0 | 6 | Bước 6 | Công 50 |
+| [Ngỗng](chi-so-dot-dau.md#loai-ngong) | Ngoài vườn | Máy bay vận chuyển | 9 | 2 x 120 | 0 | 0 | 5 | 2% | – | 0 | 3 | Máu 240 | Bước 5 |
 
 Giá tính bằng lương thực; xăng chỉ có từ phase 5. Bảng khắc chế giữa các binh chủng: [chi-so-dot-dau.md](chi-so-dot-dau.md) phần 5.
 

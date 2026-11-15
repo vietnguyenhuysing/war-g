@@ -122,6 +122,58 @@ function table(lines, ctx) {
   return `<div class="tw${wide}"><table${isMatrix ? ' class="matrix"' : ''}><thead><tr>${th}</tr></thead><tbody>\n${trs}\n</tbody></table></div>`;
 }
 
+// Bảng có dòng <!--the-loai--> ngay trên: mỗi cột (trừ cột đầu) thành một thẻ, xếp theo cặp cùng binh chủng.
+// Ô bắt đầu bằng ▲ hoặc ▼ là điểm mạnh hoặc yếu so với số gốc; "(gốc x)" là số gốc. Liên quan: D-048.
+function cards(lines, ctx) {
+  const head = splitRow(lines[0]);
+  const rows = lines.slice(2).map(splitRow);
+  const cell = (label, col) => { const r = rows.find(x => x[0] === label); return r ? r[col] : ''; };
+  const parse = raw => {
+    const m = raw.match(/^([▲▼])\s*(.*?)(?:\s*\(gốc ([^)]*)\))?(?::\s*(.*))?$/);
+    return m ? { mark: m[1] === '▲' ? 'up' : 'down', val: m[2], base: m[3] || '', rest: m[4] || '' } : { mark: '', val: raw, base: '', rest: '' };
+  };
+  const arrow = mk => (mk === 'up' ? '▲ ' : mk === 'down' ? '▼ ' : '');
+  const META = ['Biểu tượng', 'Phe', 'Binh chủng', 'Có từ màn', 'Nét riêng'];
+  const TILES = [['Tổng máu', 'Máu'], ['Công mỗi cá thể', 'Công'], ['Thủ gốc', 'Thủ'], ['Bước đi', 'Bước'], ['Né gốc', 'Né'], ['Giá: lương thực', 'Giá']];
+  const HIDE = new Set([...META, ...TILES.map(t => t[0]), 'Số cá thể', 'Máu mỗi cá thể']);
+  const SHORT = { 'Công mỗi cá thể': 'Công', 'Thủ gốc': 'Thủ', 'Bước đi': 'Bước', 'Né gốc': 'Né', 'Máu mỗi cá thể': 'Máu mỗi con' };
+  const groups = [];
+  head.slice(1).forEach((name, j) => {
+    const col = j + 1;
+    const kind = cell('Binh chủng', col);
+    let g = groups.find(x => x.kind === kind);
+    if (!g) groups.push(g = { kind, cards: [] });
+    const up = [], down = [];
+    for (const r of rows) {
+      if (META.includes(r[0]) || /^(Tổng máu|Sức đánh)/.test(r[0])) continue;
+      const c = parse(r[col]);
+      if (c.mark) (c.mark === 'up' ? up : down).push(`${SHORT[r[0]] || r[0]} ${c.val}`);
+    }
+    const tiles = TILES.map(([label, short]) => {
+      const c = parse(cell(label, col));
+      let sub = c.base ? 'gốc ' + c.base : '';
+      if (label === 'Tổng máu') sub = `${parse(cell('Số cá thể', col)).val} con × ${parse(cell('Máu mỗi cá thể', col)).val}` + (c.base ? ', gốc ' + c.base : '');
+      return `<div class="tile ${c.mark}"><span>${short}</span><b>${arrow(c.mark)}${inline(c.val, ctx)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</div>`;
+    }).join('');
+    const kv = rows.filter(r => !HIDE.has(r[0]) && r[col] && r[col] !== '–').map(r => {
+      const c = parse(r[col]);
+      const note = [c.base ? 'gốc ' + c.base : '', c.rest].filter(Boolean).join('; ');
+      return `<li><span>${inline(r[0], ctx)}</span><b class="${c.mark}">${arrow(c.mark)}${inline(c.val, ctx)}</b>${note ? `<small>${inline(note, ctx)}</small>` : ''}</li>`;
+    }).join('');
+    const side = slug(cell('Phe', col));
+    g.cards.push({ name, id: 'loai-' + slug(name), icon: cell('Biểu tượng', col), html:
+      `<article class="card s-${side}" id="loai-${slug(name)}">` +
+      `<header><span class="ic">${esc(cell('Biểu tượng', col))}</span><div><h4>${esc(name)}</h4>` +
+      `<span class="sub">${esc(kind)} · ${esc(cell('Phe', col))} · có từ màn ${esc(cell('Có từ màn', col))}</span></div></header>` +
+      `<p class="trait">${inline(cell('Nét riêng', col), ctx)}</p>` +
+      `<p class="pm">${up.map(t => `<span class="up">▲ ${inline(t, ctx)}</span>`).join('')}${down.map(t => `<span class="down">▼ ${inline(t, ctx)}</span>`).join('')}` +
+      `${!up.length && !down.length ? '<span>Đúng số gốc của binh chủng</span>' : ''}</p>` +
+      `<div class="tiles">${tiles}</div><ul class="kv">${kv}</ul></article>` });
+  });
+  const jump = `<nav class="jump">${groups.flatMap(g => g.cards).map(c => `<a href="#${c.id}"><span>${esc(c.icon)}</span>${esc(c.name)}</a>`).join('')}</nav>`;
+  return jump + groups.map(g => `<section class="pair"><div class="pair-h">${esc(g.kind)}</div><div class="pair-g">${g.cards.map(c => c.html).join('')}</div></section>`).join('\n');
+}
+
 function list(lines, ctx) {
   // lines: {indent, ordered, text}
   let html = '', i = 0;
@@ -143,10 +195,11 @@ function render(md, ctx) {
   const L = md.replace(/\r\n/g, '\n').split('\n');
   const out = [], toc = [], used = {};
   let title = '';
-  let i = 0;
+  let i = 0, asCards = false;
   while (i < L.length) {
     const line = L[i];
     if (!line.trim()) { i++; continue; }
+    if (line.trim() === '<!--the-loai-->') { asCards = true; i++; continue; }
     if (line.startsWith('```')) {
       const buf = []; i++;
       while (i < L.length && !L[i].startsWith('```')) buf.push(L[i++]);
@@ -165,7 +218,7 @@ function render(md, ctx) {
     if (line.trim().startsWith('|') && L[i + 1] && /^\s*\|?\s*:?-{2,}/.test(L[i + 1])) {
       const buf = [];
       while (i < L.length && L[i].trim().startsWith('|')) buf.push(L[i++]);
-      out.push(table(buf, ctx)); continue;
+      out.push(asCards ? cards(buf, ctx) : table(buf, ctx)); asCards = false; continue;
     }
     if (/^\s*([-*]|\d+\.)\s+/.test(line)) {
       const buf = [];
@@ -193,11 +246,13 @@ const CSS = `
 :root{--bg:#f6f3ea;--ink:#23211c;--muted:#6a6558;--line:#d6cfbc;--panel:#fffdf7;--head:#efe9d9;--link:#1c5cab;--hl:#fff3b0;
 --p-new:#dbe9fb;--p-new-i:#1c4f8f;--p-review:#fde7c2;--p-review-i:#8a5300;--p-fixed:#cfeccf;--p-fixed-i:#1f6a1f;--p-done:#a9dba9;--p-done-i:#174f17;
 --p-hold:#e6e2d8;--p-hold-i:#5c574b;--p-drop:#f6d0d0;--p-drop-i:#8c2020;--p-draft:#e4dcf9;--p-draft-i:#4b3290;--p-ask:#ffe27a;--p-ask-i:#5a4600;
---h1:#dbe9fb;--h2:#a9cbf3;--h3:#6fa5e8;--h4:#2a78d6;--h5:#1c5cab;--h0:#f2efe6}
+--h1:#dbe9fb;--h2:#a9cbf3;--h3:#6fa5e8;--h4:#2a78d6;--h5:#1c5cab;--h0:#f2efe6;
+--c-in:#2a78d6;--c-out:#3f8a3a;--up:#1f6a1f;--up-bg:#e3f4e1;--down:#a12d2d;--down-bg:#fbe5e3}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1e22;--ink:#ecebe6;--muted:#a5a39b;--line:#3c3e46;--panel:#26282e;--head:#2e3037;--link:#86b6ef;--hl:#4a4320;
 --p-new:#1d3557;--p-new-i:#b9d4f7;--p-review:#4a3713;--p-review-i:#f5d08a;--p-fixed:#1f3d22;--p-fixed-i:#a8dfa8;--p-done:#2b5a2b;--p-done-i:#d4f2d4;
 --p-hold:#36363a;--p-hold-i:#c4c1b8;--p-drop:#4a2222;--p-drop-i:#f2b3b3;--p-draft:#33295a;--p-draft-i:#d2c6f7;--p-ask:#5a4a10;--p-ask-i:#ffe9a0;
---h1:#1d3557;--h2:#1c4f8f;--h3:#2a78d6;--h4:#5598e7;--h5:#a9cbf3;--h0:#2a2b30}}
+--h1:#1d3557;--h2:#1c4f8f;--h3:#2a78d6;--h4:#5598e7;--h5:#a9cbf3;--h0:#2a2b30;
+--c-in:#5598e7;--c-out:#6dbb66;--up:#9fdc98;--up-bg:#1f3d22;--down:#f2a7a7;--down-bg:#4a2222}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 main{max-width:1100px;margin:0 auto;padding:16px 16px 48px}
@@ -243,6 +298,34 @@ details.toc a{text-decoration:none}
 .filter input,.filter select{font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}
 .filter input{flex:1;min-width:180px}.filter .n{color:var(--muted);font-size:14px}
 .hide{display:none}
+.jump{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.jump a{display:inline-flex;gap:5px;align-items:center;padding:3px 10px;border:1px solid var(--line);border-radius:999px;background:var(--panel);text-decoration:none;font-size:14px;color:var(--ink)}
+.pair{margin:18px 0}.pair-h{font-weight:700;color:var(--muted);font-size:14px;text-transform:uppercase;letter-spacing:.04em;margin:0 0 6px}
+.pair-g{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--side);border-radius:10px;padding:12px 14px;scroll-margin-top:100px;min-width:0}
+.card:target{box-shadow:0 0 0 3px var(--hl)}
+.s-trong-nha{--side:var(--c-in)}.s-ngoai-vuon{--side:var(--c-out)}
+.card header{display:flex;gap:10px;align-items:center}
+.card .ic{font-size:34px;line-height:1}
+.card h4{margin:0;font-size:20px}
+.card .sub{font-size:13px;color:var(--muted)}
+.card .trait{margin:8px 0 4px;font-style:italic}
+.card .pm{margin:4px 0 10px;display:flex;flex-wrap:wrap;gap:6px;font-size:14px}
+.card .pm span{padding:1px 8px;border-radius:999px;font-weight:600}
+.up{color:var(--up)}.down{color:var(--down)}
+.card .pm .up{background:var(--up-bg)}.card .pm .down{background:var(--down-bg)}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
+.tile{border:1px solid var(--line);border-radius:8px;padding:5px 8px;background:var(--bg)}
+.tile span{display:block;font-size:12px;color:var(--muted)}
+.tile b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.tile small{display:block;font-size:12px;color:var(--muted)}
+.tile.up{background:var(--up-bg);border-color:var(--up)}.tile.up b{color:var(--up)}
+.tile.down{background:var(--down-bg);border-color:var(--down)}.tile.down b{color:var(--down)}
+.kv{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;column-gap:16px;font-size:14px}
+.kv li{display:flex;flex-wrap:wrap;gap:0 8px;justify-content:space-between;border-bottom:1px dotted var(--line);padding:3px 0;margin:0}
+.kv li span{color:var(--muted)}.kv li small{flex-basis:100%;color:var(--muted);font-size:12px}
+@media (max-width:760px){.pair-g{grid-template-columns:1fr}}
+@media (max-width:420px){.kv{grid-template-columns:1fr}}
 footer{max-width:1100px;margin:0 auto;padding:0 16px 32px;color:var(--muted);font-size:13px}
 @media (max-width:600px){body{font-size:15px}h1{font-size:24px}h2{font-size:20px}table{font-size:14px}th,td{padding:6px 8px}}
 `;
