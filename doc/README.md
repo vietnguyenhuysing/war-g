@@ -48,4 +48,5 @@
 | `stat-cards.js` | Phần dùng chung: thẻ chỉ số từng loài, lấy số từ bảng thẻ và bảng mức tối đa trong chi-so-dot-dau.md; dùng cho trang chỉ số, brainstorm chủ đề 15 và trang con vật |
 | `sim-kien-chuot.js` | Giả lập kiến đấu chuột: một đòn, tay đôi, một chuột gặp nhiều đội kiến, nhiều đội kiến cùng đánh, chiếm nhà. Thử số khác: `node tools/sim-kien-chuot.js chuot.cong=25` (I-463) |
 | `sim-loai.js` | Giả lập đánh nhau giữa 10 loài, lấy số thẳng từ bảng thẻ và bảng khắc chế trong chi-so-dot-dau.md: một đòn đầu của mọi cặp, đấu tay đôi, báo chỗ vượt trần. Thử số khác bằng file JSON (D-054) |
+| `sim-man-1.js` | Giả lập màn 1 vùng 1: 1 đến 3 đội kiến đánh 1 đội chuột (đứng sàn, nấp nhà nhỏ, còn 10 con), bên nào đánh trước; in tỉ lệ thắng và số đội kiến mất (I-499) |
 | `serve-doc.js` | Mở thư mục doc qua http://localhost:8737 để xem thử |

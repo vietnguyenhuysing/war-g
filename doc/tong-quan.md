@@ -40,7 +40,7 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Ba từ: **binh chủng** là loại; **đơn vị** là một ô quân trên bản đồ; **cá thể** là từng con trong đơn vị | D-041 |
 | Binh chủng mô phỏng đời thực (bộ binh, xe, trực thăng, máy bay); khắc chế là giữa các binh chủng | D-035 |
 | Mỗi loài giữ cố định binh chủng của nó ở mọi nơi; không chọn con vật trước trận | D-037 |
-| Đội hình đợt đầu. Trong nhà: kiến bộ binh (màn 1), chó xe jeep (màn 2), mèo xe tăng (màn 3), vẹt nhỏ trực thăng (màn 4), bồ câu máy bay vận chuyển (màn 8). Ngoài vườn: chuột, sóc, gấu mèo, chim sẻ, ngỗng | D-042 |
+| Đội hình đợt đầu. Trong nhà: kiến bộ binh (màn 1), chó xe jeep (màn 3), mèo xe tăng (màn 4), vẹt nhỏ trực thăng (màn 5), bồ câu máy bay vận chuyển (màn 8); màn theo D-064. Ngoài vườn: chuột, sóc, gấu mèo, chim sẻ, ngỗng | D-042 |
 | Mỗi binh chủng có số riêng ở mọi chỉ số | D-044 |
 | Mọi đơn vị có điểm mạnh đi kèm điểm yếu; không đơn vị nào mạnh toàn diện (tiêu chí 11 trong [Tiêu chí game hay](design-principles.md)) | D-051 |
 | ~~Hai loài cùng binh chủng chênh nhau một chút, cùng giá~~ (đã thay bởi D-053, D-054) | D-045 |
@@ -75,7 +75,8 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Một loại công trình ở màn nào cũng một bộ số, kể cả gọi quân; cần nhà khác thì làm loại mới | D-056 (thay D-023) |
 | Có nguồn xăng (trước gọi là kho xăng): công trình riêng cho xăng khi chiếm | D-057 |
 | Chia xăng: nguồn xăng 2 mỗi vòng, nhà lớn 1, nhà to và nhà nhỏ 0 | D-058 |
-| Xăng và nguồn xăng ra mắt ở vùng 3; vùng 1 và 2 chỉ có lương thực | D-059 |
+| ~~Xăng và nguồn xăng ra mắt ở vùng 3~~ (đã thay bởi D-063) | D-059 |
+| Xăng có từ vùng 1 màn 3, cùng xe jeep; quân máy móc tốn xăng ở mọi vùng | D-063 |
 | Mỗi đội một kho xăng chung có mức tối đa, cộng dồn mỗi vòng; xe thiếu xăng đứng trên nhà nào cũng được đổ lại; nguồn xăng làm kho tăng nhanh hơn | D-060 |
 | Gọi quân máy móc vẫn tốn xăng, trừ vào kho chung | D-061 |
 
@@ -84,6 +85,7 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Chốt | Mã |
 |---|---|
 | 20 vùng, tổng 247 màn; vùng 1 có 10 màn | D-046 |
+| Vùng 1: màn 1 đi, đánh, chiếm nhà (chỉ nhà nhỏ, không gọi quân); màn 2 gọi quân bằng lương thực (chỉ kiến, chuột); màn 3 xe jeep và xăng | D-064 |
 | Vùng 1 "Bí ẩn trong khu phố": phe trong nhà đấu phe ngoài vườn | D-042 |
 | Làm theo phase, mỗi phase kết thúc bằng thứ chơi thử được | D-015 |
 

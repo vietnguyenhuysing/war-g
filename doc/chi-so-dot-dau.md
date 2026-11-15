@@ -14,14 +14,14 @@ File này dùng cho các màn đầu: phe trong nhà (phe mình) đấu phe ngo�
 
 Binh chủng cho bộ số chính. Con vật chỉnh nhẹ bộ số đó: mỗi loài một điểm mạnh nhỏ và một điểm yếu nhỏ (D-045, phần 3, mục "Đặc tính loài"). Kiến và chuột đều là bộ binh, khắc chế và giá như nhau, nhưng kiến chiếm nhà giỏi hơn còn chuột chạy nhanh hơn.
 
-## 2. Đội hình hai phe (D-042)
+## 2. Đội hình hai phe (D-042; màn nhận đơn vị theo D-064)
 
 | Binh chủng | Phe trong nhà (mình) | Có từ màn | Phe ngoài vườn (địch) |
 |---|---|---|---|
 | Bộ binh | Kiến cầm súng | 1 | Chuột |
-| Xe jeep | Chó | 2 | Sóc |
-| Xe tăng | Mèo | 3 | Gấu mèo |
-| Trực thăng | Vẹt nhỏ | 4 | Chim sẻ |
+| Xe jeep | Chó | 3 | Sóc |
+| Xe tăng | Mèo | 4 | Gấu mèo |
+| Trực thăng | Vẹt nhỏ | 5 | Chim sẻ |
 | Máy bay vận chuyển | Bồ câu | 8 | Ngỗng |
 
 ## 3. Bảng chỉ số
@@ -38,7 +38,7 @@ Mỗi loài một thẻ, xếp theo cặp cùng binh chủng: bên trái là phe
 | Biểu tượng | 🐜 | 🐭 | 🐕 | 🐿️ | 🐈 | 🦝 | 🦜 | 🐦 | 🕊️ | 🪿 |
 | Phe | Trong nhà | Ngoài vườn | Trong nhà | Ngoài vườn | Trong nhà | Ngoài vườn | Trong nhà | Ngoài vườn | Trong nhà | Ngoài vườn |
 | Binh chủng | Bộ binh | Bộ binh | Xe jeep | Xe jeep | Xe tăng | Xe tăng | Trực thăng | Trực thăng | Máy bay vận chuyển | Máy bay vận chuyển |
-| Có từ màn | 1 | 1 | 2 | 2 | 3 | 3 | 4 | 5 | 8 | 9 |
+| Có từ màn | 1 | 1 | 3 | 3 | 4 | 4 | 5 | 6 | 8 | 9 |
 | Số cá thể | ▲ 30 (chuột 15) | ▼ 15 (kiến 30) | 4 | 6 | 3 | 4 | 3 | 10 | 2 | 2 |
 | Máu mỗi cá thể | 10 | 17 | 70 | 45 | 100 | 100 | 80 | 20 | 100 | 150 |
 | Tổng máu | ▲ 300 (chuột 255) | ▼ 255 (kiến 300) | ▲ 280 (sóc 270) | ▼ 270 (chó 280) | ▼ 300 (gấu mèo 400) | ▲ 400 (mèo 300) | ▲ 240 (chim sẻ 200) | ▼ 200 (vẹt nhỏ 240) | ▼ 200 (ngỗng 300) | ▲ 300 (bồ câu 200) |
@@ -58,7 +58,7 @@ Mỗi loài một thẻ, xếp theo cặp cùng binh chủng: bên trái là phe
 | Kiểu đi | Chân | Chân | Bánh | Bánh | Xích | Xích | Bay | Bay | Bay | Bay |
 | Giảm khi né | 50% | 50% | 50% | 50% | 30% | 30% | 50% | 50% | 50% | 50% |
 | Chở | – | – | – | – | – | – | – | – | 1 đơn vị bộ binh | 1 đơn vị bộ binh |
-| Giá: xăng (từ vùng 3) | 0 | 0 | 1 | 1 | 2 | 2 | 2 | 2 | 1 | 1 |
+| Giá: xăng (từ vùng 1 màn 3) | 0 | 0 | 1 | 1 | 2 | 2 | 2 | 2 | 1 | 1 |
 | Tầm nhìn (để dành) | 2 ô | 2 ô | 4 ô | 4 ô | 2 ô | 2 ô | 4 ô | 4 ô | 3 ô | 3 ô |
 | Chỗ (để dành) | 1 | 1 | 2 | 2 | 3 | 3 | 3 | 3 | 2 | 2 |
 | Trang con vật | kien | chuot-cong | cho | soc | meo | gau-meo | vet | chim-se | bo-cau | ngong |
@@ -120,7 +120,7 @@ Bảng dưới là bộ số chung của từng binh chủng, trước khi chỉ
 | Né gốc | 2% | 8% | 1% | 4% | 2% |
 | Giảm khi né | 50% | 50% | 30% | 50% | 50% |
 | Giá: lương thực | 1 | 3 | 5 | 6 | 3 |
-| Giá: xăng (từ vùng 3) | 0 | 1 | 2 | 2 | 1 |
+| Giá: xăng (từ vùng 1 màn 3) | 0 | 1 | 2 | 2 | 1 |
 | Chiếm nhà | Có, hệ số 1 | Không | Không | Không | Không |
 | Chở | – | – | – | – | 1 đơn vị bộ binh |
 | Tầm nhìn (để dành) | 2 ô | 4 ô | 2 ô | 4 ô | 3 ô |
@@ -135,7 +135,7 @@ Nghĩa từng chỉ số và vì sao mỗi binh chủng một số:
 - **Xuyên che chắn (I-436):** bỏ qua bao nhiêu Thủ mà mục tiêu có nhờ ô đang đứng. Xe tăng 20: pháo bắn sập chỗ nấp, nên đây là quân moi bộ binh ra khỏi nhà. Xe jeep giỏi diệt bộ binh ngoài trống, xe tăng giỏi diệt bộ binh trong nhà.
 - **Tầm, bước, kiểu đi:** bảng bước tốn theo kiểu đi và ô dùng bảng ở [units.md](units.md) phần 7.
 - **Né gốc, giảm khi né:** theo luật né cộng dồn (D-019). Xe jeep nhanh nên né cao nhất; xe tăng to và chậm nên né thấp nhất và né được cũng chỉ giảm 30%.
-- **Giá:** người chơi gặp xăng từ vùng 3 (D-059); ở vùng 1 và 2 bỏ qua giá xăng. Nếu nhân nền kinh tế lên 10 lần (I-281) thì nhân mọi giá lên 10.
+- **Giá:** người chơi gặp xăng từ vùng 1 màn 3, cùng xe jeep (D-063); màn 1 và 2 chỉ có bộ binh nên chưa cần xăng. Nếu nhân nền kinh tế lên 10 lần (I-281) thì nhân mọi giá lên 10.
 - **Tầm nhìn, chỗ:** để dành, chỉ dùng khi có sương mù (tầm nhìn) hoặc giới hạn quân theo chỗ (chỗ). Đã điền số để thấy vai trò: quân nhanh và quân bay nhìn xa; xe to chiếm nhiều chỗ.
 
 ### Mỗi cặp một con nặng, một con nhẹ (D-054)
@@ -267,11 +267,12 @@ Những điều bảng này cho thấy:
 
 ## 9. Góp ý thiết kế theo từng màn
 
-- **Màn 1, chỉ có bộ binh:** hợp để dạy hai thứ, chiếm nhà và nấp nhà (Thủ +20). Bộ binh đánh bộ binh 50% là đủ rõ để thấy đánh trước có lợi.
-- **Màn 2, thêm xe jeep:** dạy "bộ binh sợ xe". Nên để phe địch có sóc ngay màn này, để người chơi bị xe jeep đánh trước rồi mới tự dùng (giống I-389).
-- **Màn 3, thêm xe tăng: cần để ý (I-431).** Trước màn 4 chưa có gì hạ được xe tăng ngoài xe tăng: bộ binh gây 3%, xe jeep 5%. Nếu địch có xe tăng mà mình không đủ lương thực gọi xe tăng thì màn đó vô vọng. Gợi ý: màn 3 chỉ cho địch xe tăng khi mình cũng có, hoặc để màn 3 là bài học "xe tăng của mình nghiền xe jeep địch".
-- **Màn 4, thêm trực thăng:** đóng vòng khắc chế. Nên dựng màn có xe tăng địch rất khó chịu ở màn 3 rồi cho trực thăng ở màn 4 làm lời giải.
-- **Màn 5 đến 7:** chưa có binh chủng mới; hợp để luyện kết hợp đủ bốn binh chủng.
+- **Màn 1, chỉ có bộ binh, không gọi quân:** dạy đi, đánh, chiếm nhà. 3 đội kiến đánh 1 đội chuột nấp nhà nhỏ: đánh trước thì thắng mà không mất đội nào, để chuột đánh trước thì vẫn thắng nhưng mất khoảng 1 đội (tools/sim-man-1.js). Đủ rõ để thấy đánh trước có lợi.
+- **Màn 2, vẫn chỉ có bộ binh:** dạy gọi quân bằng lương thực; hai bên bắt đầu ngang nhau.
+- **Màn 3, thêm xe jeep và xăng:** dạy "bộ binh sợ xe". Nên để phe địch có sóc ngay màn này, để người chơi bị xe jeep đánh trước rồi mới tự dùng (giống I-389).
+- **Màn 4, thêm xe tăng: cần để ý (I-431).** Trước màn 5 chưa có gì hạ được xe tăng ngoài xe tăng: bộ binh gây 3%, xe jeep 5%. Nếu địch có xe tăng mà mình không đủ lương thực gọi xe tăng thì màn đó vô vọng. Gợi ý: màn 3 chỉ cho địch xe tăng khi mình cũng có, hoặc để màn 3 là bài học "xe tăng của mình nghiền xe jeep địch".
+- **Màn 5, thêm trực thăng:** đóng vòng khắc chế. Nên dựng màn có xe tăng địch rất khó chịu ở màn 4 rồi cho trực thăng ở màn 5 làm lời giải.
+- **Màn 6 và 7:** chưa có binh chủng mới; hợp để luyện kết hợp đủ bốn binh chủng.
 - **Màn 8, thêm máy bay vận chuyển (I-432):** bản đồ màn 8 phải có nhà ở chỗ bộ binh đi bộ không tới kịp, nếu không máy bay vận chuyển chẳng có việc gì làm.
 
 ## 10. Chỗ khác với tài liệu cũ

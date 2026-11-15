@@ -26,16 +26,16 @@ Bảng thông tin khi chạm vào nhà: dòng tên là tên theo hình của vù
 
 ## 2. Các loại công trình
 
-Số là đề xuất, chưa chốt, trừ dòng xăng mỗi lượt đã chốt (D-058); chỉnh được sau khi chơi thử (D-032). Vùng 1 chỉ dùng ba loại đầu.
+Số là đề xuất, chưa chốt, trừ dòng xăng mỗi lượt đã chốt (D-058); chỉnh được sau khi chơi thử (D-032). Vùng 1 dùng ba loại đầu và nguồn xăng.
 
 | Chỉ số | Nhà nhỏ | Nhà to | Nhà lớn | Nhà cứu thương | Nhà phòng thủ | Nguồn xăng |
 |---|---|---|---|---|---|---|
-| Có từ | Vùng 1, màn 1 | Vùng 1, màn 2 | Vùng 1, màn 1 | Phase 5 | Phase 5 | Vùng 3, cùng lúc có xăng (D-059) |
+| Có từ | Vùng 1, màn 1 | Vùng 1, màn 2 | Vùng 1, màn 1 | Phase 5 | Phase 5 | Vùng 1, màn 4 (I-501) |
 | Máu (hết thì đổi chủ) | 45 | 60 | 90 | 45 | 90 | 45 |
 | Kiến (30 con) chiếm mất | 2 lượt | 2 lượt | 3 lượt | 2 lượt | 3 lượt | 2 lượt |
 | Chuột (15 con) chiếm mất | 3 lượt | 4 lượt | 6 lượt | 3 lượt | 6 lượt | 3 lượt |
 | Lương thực mỗi lượt | 1 | 2 | 3 | 0 | 0 | 0 |
-| Xăng cộng vào kho chung mỗi vòng (từ vùng 3, D-058, D-059) | 0 | 0 | 1 | 0 | 0 | 2 |
+| Xăng cộng vào kho chung mỗi vòng (từ vùng 1 màn 3, D-058, D-063) | 0 | 0 | 1 | 0 | 0 | 2 |
 | Thủ cộng cho đơn vị mặt đất đứng trên | +10 | +20 | +30 | +10 | +40 | +10 |
 | Hồi máu đầu lượt cho đơn vị phe mình đứng trên | 2 phần mười tổng máu | 2 phần mười | 2 phần mười | 4 phần mười | 2 phần mười | 2 phần mười |
 | Gọi quân | Không | Có, mọi binh chủng | Có, mọi binh chủng | Không | Không | Không |
@@ -59,7 +59,7 @@ So với bảng nháp 2 ở [Thiết kế tổng](game-design.md), phần 5:
 
 ## 3. Xăng: kho chung của mỗi đội (D-060, D-061)
 
-Người chơi gặp xăng từ vùng 3 (D-059). Ở vùng 1 và 2 không có xăng: nhà không cho xăng, quân máy móc chỉ tốn lương thực.
+Người chơi gặp xăng ở vùng 1 màn 3, cùng lúc với xe jeep (D-063). Màn 1 và 2 chỉ có bộ binh nên chưa cần xăng.
 
 **Luật đã chốt:**
 
@@ -98,7 +98,7 @@ Chỉ để hình dung luật ở phần 1: cùng một loại nhà, mỗi vùng
 | 5. Đồng lúa | Bó lúa | Đống rơm | Kho thóc |
 | 13. Bờ biển | Xô cá | Thuyền thúng | Sạp cá ở làng chài |
 
-Nguồn xăng theo vùng (I-478): vùng 3 là cây xăng ở bến xe, vùng 5 là can dầu của máy cày, vùng 13 là thùng dầu của thuyền máy, vùng 16 (đồi cát) là mỏ dầu.
+Nguồn xăng theo vùng (I-478): vùng 1 là can xăng trong gara (I-501), vùng 3 là cây xăng ở bến xe, vùng 5 là can dầu của máy cày, vùng 13 là thùng dầu của thuyền máy, vùng 16 (đồi cát) là mỏ dầu.
 
 ## 5. Loại công trình có thể thêm về sau
 

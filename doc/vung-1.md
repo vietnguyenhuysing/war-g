@@ -1,6 +1,6 @@
 # Vùng 1: Bí ẩn trong khu phố
 
-**Trạng thái:** đã chốt đội hình hai phe, màn nhận từng đơn vị (D-042) và số màn là 10 (D-046). Nội dung từng màn và mọi con số là đề xuất, chưa chốt (I-441 đến I-444); chúng nằm trong file cấu hình của màn khi code và chỉnh được sau khi chơi thử (D-032). Viết ngày 2026-11-15.
+**Trạng thái:** đã chốt đội hình hai phe (D-042), màn nhận từng đơn vị và nội dung màn 1 đến 3 (D-064), xăng có từ màn 3 (D-063), số màn là 10 (D-046). Nội dung từng màn và mọi con số là đề xuất, chưa chốt (I-441 đến I-444); chúng nằm trong file cấu hình của màn khi code và chỉnh được sau khi chơi thử (D-032). Viết ngày 2026-11-15.
 
 Thay cho bảng 7 màn cũ trong [regions.md](regions.md) (I-136), vì đội hình mới tới màn 8 mới có bồ câu.
 
@@ -23,17 +23,17 @@ Thay cho bảng 7 màn cũ trong [regions.md](regions.md) (I-136), vì đội h�
 | Màn | Tên | Cảnh | Đơn vị mới của mình | Đơn vị địch | Loại màn | Dạy điều gì |
 |---|---|---|---|---|---|---|
 | 1 | Bát cơm trống trơn | Bếp | Kiến | Chuột | Thường, gần như không thể thua | Đi, đánh, chiếm nhà |
-| 2 | Dấu chân trên thảm | Phòng khách | Chó | Chuột, sóc | Thường | Gọi quân bằng lương thực; xe jeep diệt bộ binh |
-| 3 | Tiếng gầm trong gara | Gara | Mèo | Chuột, sóc, gấu mèo | Thường | Xe tăng nghiền xe jeep, moi bộ binh khỏi nhà |
-| 4 | Bóng lạ trên gác | Gác mái | Vẹt nhỏ | Chuột, gấu mèo | Thường | Trực thăng hạ xe tăng |
-| 5 | Chim sẻ ngoài cửa sổ | Phòng ngủ | – | Chuột, sóc, chim sẻ | Phòng thủ | Xe jeep bắn trực thăng; giữ nhà |
-| 6 | Tranh bàn ăn | Phòng ăn | – | Đủ bốn loài | Thường | Tranh nhà lớn ở giữa; kinh tế |
+| 2 | Tranh bàn ăn | Phòng ăn | – | Chuột | Thường | Gọi quân bằng lương thực |
+| 3 | Dấu chân trên thảm | Phòng khách | Chó | Chuột, sóc | Thường | Xe jeep diệt bộ binh; xăng |
+| 4 | Tiếng gầm trong gara | Gara | Mèo | Chuột, sóc, gấu mèo | Thường | Xe tăng nghiền xe jeep, moi bộ binh khỏi nhà |
+| 5 | Bóng lạ trên gác | Gác mái | Vẹt nhỏ | Chuột, gấu mèo | Thường | Trực thăng hạ xe tăng |
+| 6 | Chim sẻ ngoài cửa sổ | Phòng ngủ | – | Chuột, sóc, chim sẻ | Phòng thủ | Xe jeep bắn trực thăng; giữ nhà |
 | 7 | Đêm mất điện | Hành lang | – | Đủ bốn loài | Giới hạn lượt, câu đố | Thứ tự đi quân, đánh trước, phản đòn |
 | 8 | Bồn tắm chia đôi | Phòng tắm | Bồ câu | Chuột, sóc | Thường | Chở bộ binh qua nước |
 | 9 | Cửa sau bỏ ngỏ | Hiên sau | – | Đủ năm loài, có ngỗng | Thường | Canh nhà sau lưng; bắn máy bay vận chuyển |
 | 10 | Ổ gấu mèo | Góc vườn | – | Gấu mèo đầu đàn và đủ năm loài | Trùm | Dùng hết những gì đã học |
 
-Đơn vị mới của mình tới đúng màn đã chốt: kiến màn 1, chó màn 2, mèo màn 3, vẹt nhỏ màn 4, bồ câu màn 8 (D-042). Địch có đơn vị mới cùng màn hoặc sau mình một chút, để người chơi luôn có lời giải trong tay (I-441).
+Đơn vị mới của mình: kiến màn 1, chó màn 3, mèo màn 4, vẹt nhỏ màn 5, bồ câu màn 8 (D-064 đổi màn so với D-042). Màn 1 đến 3 đã chốt nội dung (D-064); thứ tự các màn sau là đề xuất (I-502): màn tranh bàn ăn cũ gộp vào màn 2, các màn khác lùi một màn. Từ màn 3, quân máy móc tốn xăng (D-063). Địch có đơn vị mới cùng màn hoặc sau mình một chút, để người chơi luôn có lời giải trong tay (I-441).
 
 ## 3. Chi tiết từng màn
 
@@ -45,17 +45,33 @@ Số đơn vị ghi theo đội đủ quân. "Gọi được" là binh chủng m
 |---|---|
 | Chuyện | Bát cơm của cả nhà sáng nào cũng trống trơn. Đàn kiến lần theo vụn cơm và gặp một đám chuột |
 | Bản đồ | Bếp: sàn, vài ô thảm chùi chân, gầm tủ bếp. Bản đồ nhỏ, hai bên cách nhau 5 hàng |
-| Mình có sẵn | 2 đội kiến, nhà lớn |
-| Gọi được | Không gọi quân ở màn này |
-| Địch | 1 đội chuột đã mất nửa quân (15 cá thể) đứng giữ 1 nhà nhỏ |
-| Nhà | 3: nhà lớn của mình, 1 nhà nhỏ trống ở giữa, 1 nhà nhỏ của địch |
+| Mình có sẵn | 3 đội kiến |
+| Gọi được | Không. Màn này chỉ có nhà nhỏ, nhà nhỏ không gọi được quân, nên không bên nào gọi thêm (D-064) |
+| Địch | 1 đội chuột đủ quân (15 cá thể) nấp trong nhà nhỏ, đứng giữ nhà, không xông ra |
+| Nhà | 3 nhà nhỏ: 1 của địch (chuột đang giữ), 2 nhà trống |
 | Lương thực đầu màn | 0 |
 | Thắng | Chiếm hết nhà |
 | Lượt mục tiêu | 6 |
-| Dạy | Chạm đơn vị, chạm ô để đi, chạm địch để đánh, lệnh chiếm. Hướng dẫn ngay trong màn, mỗi lần một bước (I-162) |
-| Ghi chú thiết kế | Đội chuột yếu sẵn để người chơi thắng trận đầu mà vẫn thấy được phản đòn |
+| Dạy | Chạm đơn vị, chạm ô để đi, chạm địch để đánh, lệnh chiếm. Bu đông: ba đội kiến cùng đánh thì hạ được một đội chuột. Hướng dẫn ngay trong màn, mỗi lần một bước (I-162) |
+| Ghi chú thiết kế | Giả lập bằng tools/sim-man-1.js (I-499). 3 đội kiến áp sát và đánh trước: thắng 100%, không mất đội nào. Nếu người chơi đi lỡ vào tầm để chuột đánh trước: vẫn thắng 100% nhưng mất khoảng 1 đội kiến, tức là bị phạt mà không thua. Chỉ 2 đội kiến thì đánh trước vẫn thắng 100%, nhưng để chuột đánh trước chỉ thắng 70%: quá gắt cho màn đầu |
 
-### Màn 2: Dấu chân trên thảm
+### Màn 2: Tranh bàn ăn
+
+| Mục | Nội dung |
+|---|---|
+| Chuyện | Bàn ăn là kho đồ ăn lớn nhất nhà. Hai phe cùng nhắm vào nó |
+| Bản đồ | Phòng ăn: nhà lớn của mỗi bên ở hai đầu; giữa bản đồ là bàn ăn, ghế (đồ đạc) bao quanh, hai lối vào |
+| Mình có sẵn | 1 đội kiến, nhà lớn |
+| Gọi được | Chỉ bộ binh: mình gọi kiến, địch gọi chuột (D-064) |
+| Địch | Bắt đầu giống mình: 1 đội chuột, nhà lớn. Máy gọi quân theo lương thực |
+| Nhà | 7: nhà lớn mỗi bên, 1 nhà nhỏ sát mỗi bên, giữa bản đồ dưới gầm bàn có 1 nhà to và 2 nhà nhỏ trung lập (ba vòng nhà, I-297) |
+| Lương thực đầu màn | 2 mỗi bên: mình gọi ngay được 2 đội kiến, địch gọi được 1 đội chuột |
+| Thắng | Chiếm hết nhà |
+| Lượt mục tiêu | 12 |
+| Dạy | Gọi quân bằng lương thực: nhà nào cho bao nhiêu lương thực, gọi quân ở nhà lớn và nhà to. Lấy nhanh nhà gần để có thêm lương thực, rồi tranh nhà ở giữa |
+| Ghi chú thiết kế | Màn đầu tiên hai bên bắt đầu ngang nhau, như một ván đấu thật. Kiến rẻ (giá 1) và chiếm nhanh (trừ 30 máu nhà mỗi lượt, chuột 15) nên người chơi lấy nhà giữa trước nếu chịu đi sớm. Chuột đắt hơn nhưng một đội chuột hạ được hai đội kiến, nên vẫn phải bu đông như màn 1. Nhà to ở giữa gọi được quân: ai giữ nó thì gọi quân sát tiền tuyến |
+
+### Màn 3: Dấu chân trên thảm
 
 | Mục | Nội dung |
 |---|---|
@@ -65,13 +81,13 @@ Số đơn vị ghi theo đội đủ quân. "Gọi được" là binh chủng m
 | Gọi được | Bộ binh, xe jeep |
 | Địch | 2 đội chuột, 1 xe jeep sóc (xuất hiện từ lượt 3) |
 | Nhà | 5: nhà lớn mỗi bên, nhà nhỏ sát mỗi bên, 1 nhà to ở giữa |
-| Lương thực đầu màn | 3, đủ gọi ngay 1 xe jeep (I-296) |
+| Lương thực đầu màn | 4 lương thực và 2 xăng: đủ gọi ngay 1 xe jeep (giá 4 lương thực, 1 xăng; I-296) |
 | Thắng | Chiếm hết nhà |
 | Lượt mục tiêu | 10 |
-| Dạy | Gọi quân bằng lương thực; xe jeep chó đánh chuột ngoài trống mất 65%; bộ binh nấp gầm ghế hoặc nhà thì đỡ hơn |
-| Ghi chú thiết kế | Sóc tới lượt 3, sau khi người chơi đã tự dùng chó vài lượt: thấy xe jeep của mình mạnh trước rồi mới phải chống xe jeep của địch |
+| Dạy | Xăng (D-063): gọi xe jeep tốn xăng, xe đi thì hao xăng, đứng trên nhà phe mình thì được đổ lại từ kho xăng chung. Xe jeep diệt bộ binh: xe jeep chó đánh chuột ngoài trống mất 65%; bộ binh nấp gầm ghế hoặc nhà thì đỡ hơn |
+| Ghi chú thiết kế | Sóc tới lượt 3, sau khi người chơi đã tự dùng chó vài lượt: thấy xe jeep của mình mạnh trước rồi mới phải chống xe jeep của địch. Màn này dạy hai thứ (xe jeep và xăng), nên xăng để ở mức dễ: kho đầu màn đủ dùng, bản đồ nhỏ nên xe khó hết xăng. Người chơi chỉ cần thấy xăng có thật và biết về nhà là được đổ |
 
-### Màn 3: Tiếng gầm trong gara
+### Màn 4: Tiếng gầm trong gara
 
 | Mục | Nội dung |
 |---|---|
@@ -80,14 +96,14 @@ Số đơn vị ghi theo đội đủ quân. "Gọi được" là binh chủng m
 | Mình có sẵn | 1 đội kiến, 1 xe jeep chó, 1 xe tăng mèo, nhà lớn |
 | Gọi được | Bộ binh, xe jeep, xe tăng |
 | Địch | 2 đội chuột, 2 xe jeep sóc, 1 xe tăng gấu mèo đứng giữ nhà to của địch |
-| Nhà | 5: nhà lớn mỗi bên, 1 nhà nhỏ mỗi bên, 1 nhà to ở góc địch |
+| Nhà | 6: nhà lớn mỗi bên, 1 nhà nhỏ mỗi bên, 1 nhà to ở góc địch, 1 nguồn xăng (can xăng trong gara) ở giữa (I-501) |
 | Lương thực đầu màn | 5 |
 | Thắng | Chiếm hết nhà |
 | Lượt mục tiêu | 12 |
 | Dạy | Xe tăng nghiền xe jeep (mèo đánh sóc 81%); xe jeep và bộ binh gần như không làm gì được xe tăng (sóc đánh gấu mèo 4%, chuột 3%); xe tăng xuyên che chắn nên moi được chuột nấp trong nhà |
 | Ghi chú thiết kế | Địch chỉ có 1 xe tăng và mình có sẵn 1 xe tăng (I-431): người chơi không bao giờ bị kẹt trước xe tăng mà không có gì để đánh. Xe tăng gấu mèo chỉ đứng giữ nhà, không lao lên, để màn này là màn của xe tăng mình |
 
-### Màn 4: Bóng lạ trên gác
+### Màn 5: Bóng lạ trên gác
 
 | Mục | Nội dung |
 |---|---|
@@ -103,7 +119,7 @@ Số đơn vị ghi theo đội đủ quân. "Gọi được" là binh chủng m
 | Dạy | Trực thăng đánh xe tăng mà xe tăng không bắn lại được (vẹt đánh gấu mèo 45%); quân bay vượt đồ đạc |
 | Ghi chú thiết kế | Địch cố ý không có gì bắn được quân bay, để trực thăng là lời giải trọn vẹn cho câu đố "hai xe tăng chắn đường" (I-431) |
 
-### Màn 5: Chim sẻ ngoài cửa sổ
+### Màn 6: Chim sẻ ngoài cửa sổ
 
 | Mục | Nội dung |
 |---|---|
@@ -118,22 +134,6 @@ Số đơn vị ghi theo đội đủ quân. "Gọi được" là binh chủng m
 | Lượt mục tiêu | 10 |
 | Dạy | Xe jeep bắn trực thăng có lời (chó đánh chim sẻ: gây 47%, mất 12%); trực thăng của mình lao vào xe jeep địch thì lỗ (vẹt đánh sóc: gây 25%, mất 26%) |
 | Ghi chú thiết kế | Đây là màn phòng thủ đầu tiên (I-122). Có thêm đường thắng sớm (chiếm nhà ở cửa sổ) cho người chơi thích tấn công |
-
-### Màn 6: Tranh bàn ăn
-
-| Mục | Nội dung |
-|---|---|
-| Chuyện | Bàn ăn là kho đồ ăn lớn nhất nhà. Hai phe cùng nhắm vào nó |
-| Bản đồ | Phòng ăn: một nhà lớn trung lập dưới gầm bàn ăn ở chính giữa, ghế (đồ đạc) bao quanh, hai lối vào |
-| Mình có sẵn | 2 đội kiến, nhà lớn |
-| Gọi được | Bộ binh, xe jeep, xe tăng, trực thăng |
-| Địch | Bắt đầu giống mình: 2 đội chuột, nhà lớn. Máy gọi quân theo lương thực |
-| Nhà | 7: nhà lớn mỗi bên, nhà lớn trung lập ở giữa (I-208), 2 nhà nhỏ sát mỗi bên (ba vòng nhà, I-297) |
-| Lương thực đầu màn | 3 mỗi bên |
-| Thắng | Chiếm hết nhà |
-| Lượt mục tiêu | 15 |
-| Dạy | Lấy nhanh nhà gần, rồi tranh nhà lớn ở giữa: ai giữ được nó thì có thêm 3 lương thực mỗi lượt |
-| Ghi chú thiết kế | Màn đầu tiên hai bên bắt đầu ngang nhau, như một ván đấu thật. Kiến chiếm nhanh hơn chuột (36 so với 24 mỗi lượt), nên người chơi lấy nhà giữa trước nếu chịu đi sớm |
 
 ### Màn 7: Đêm mất điện
 
@@ -217,17 +217,17 @@ Gấu mèo đầu đàn (đề xuất, I-443):
 | Loài | Phe | Binh chủng | Có từ màn | Cá thể x máu | Công mỗi cá thể | Thủ gốc | Bước | Né gốc | Phản đòn | Xuyên che chắn | Giá | Điểm mạnh | Điểm yếu |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | [Kiến](chi-so-dot-dau.md#loai-kien) | Trong nhà | Bộ binh | 1 | 30 x 10 | 5 | 10 | 3 | 6% | 100% | 0 | 1 | Đông, rẻ, chiếm nhà nhanh | Đánh yếu, Thủ thấp, chậm |
-| [Chó](chi-so-dot-dau.md#loai-cho) | Trong nhà | Xe jeep | 2 | 4 x 70 | 45 | 15 | 5 | 4% | 70% | 0 | 4 | Lì, cắn đau, thắng sóc khi đụng mặt | Chậm hơn sóc, đắt hơn |
-| [Mèo](chi-so-dot-dau.md#loai-meo) | Trong nhà | Xe tăng | 3 | 3 x 100 | 65 | 15 | 5 | 3% | 100% | 20 | 5 | Nhanh, đánh mạnh, rẻ hơn gấu mèo | Mỏng, thua gấu mèo khi đụng mặt |
-| [Vẹt nhỏ](chi-so-dot-dau.md#loai-vet-nho) | Trong nhà | Trực thăng | 4 | 3 x 80 | 65 | 10 | 4 | 3% | 80% | 0 | 7 | Mổ rất đau, thắng chim sẻ | Chậm, đắt |
+| [Chó](chi-so-dot-dau.md#loai-cho) | Trong nhà | Xe jeep | 3 | 4 x 70 | 45 | 15 | 5 | 4% | 70% | 0 | 4 | Lì, cắn đau, thắng sóc khi đụng mặt | Chậm hơn sóc, đắt hơn |
+| [Mèo](chi-so-dot-dau.md#loai-meo) | Trong nhà | Xe tăng | 4 | 3 x 100 | 65 | 15 | 5 | 3% | 100% | 20 | 5 | Nhanh, đánh mạnh, rẻ hơn gấu mèo | Mỏng, thua gấu mèo khi đụng mặt |
+| [Vẹt nhỏ](chi-so-dot-dau.md#loai-vet-nho) | Trong nhà | Trực thăng | 5 | 3 x 80 | 65 | 10 | 4 | 3% | 80% | 0 | 7 | Mổ rất đau, thắng chim sẻ | Chậm, đắt |
 | [Bồ câu](chi-so-dot-dau.md#loai-bo-cau) | Trong nhà | Máy bay vận chuyển | 8 | 2 x 100 | 0 | 0 | 8 | 8% | – | 0 | 3 | Bay xa nhất, rẻ | Mỏng |
 | [Chuột](chi-so-dot-dau.md#loai-chuot) | Ngoài vườn | Bộ binh | 1 | 15 x 17 | 17 | 20 | 4 | 4% | 100% | 0 | 2 | Đánh mạnh, Thủ cao, nhanh hơn | Ít con, chiếm nhà chậm, đắt |
-| [Sóc](chi-so-dot-dau.md#loai-soc) | Ngoài vườn | Xe jeep | 2 | 6 x 45 | 25 | 0 | 8 | 15% | 70% | 0 | 3 | Nhanh nhất, né giỏi, rẻ | Thua chó khi đụng mặt |
-| [Gấu mèo](chi-so-dot-dau.md#loai-gau-meo) | Ngoài vườn | Xe tăng | 3 | 4 x 100 | 40 | 30 | 3 | 0% | 100% | 20 | 7 | Lì đòn, thắng mèo khi đụng mặt | Chậm, đắt |
-| [Chim sẻ](chi-so-dot-dau.md#loai-chim-se) | Ngoài vườn | Trực thăng | 5 | 10 x 20 | 12 | 0 | 7 | 12% | 80% | 0 | 4 | Bầy đông, bay nhanh, né giỏi, rẻ | Mổ nhẹ, thua vẹt nhỏ |
+| [Sóc](chi-so-dot-dau.md#loai-soc) | Ngoài vườn | Xe jeep | 3 | 6 x 45 | 25 | 0 | 8 | 15% | 70% | 0 | 3 | Nhanh nhất, né giỏi, rẻ | Thua chó khi đụng mặt |
+| [Gấu mèo](chi-so-dot-dau.md#loai-gau-meo) | Ngoài vườn | Xe tăng | 4 | 4 x 100 | 40 | 30 | 3 | 0% | 100% | 20 | 7 | Lì đòn, thắng mèo khi đụng mặt | Chậm, đắt |
+| [Chim sẻ](chi-so-dot-dau.md#loai-chim-se) | Ngoài vườn | Trực thăng | 6 | 10 x 20 | 12 | 0 | 7 | 12% | 80% | 0 | 4 | Bầy đông, bay nhanh, né giỏi, rẻ | Mổ nhẹ, thua vẹt nhỏ |
 | [Ngỗng](chi-so-dot-dau.md#loai-ngong) | Ngoài vườn | Máy bay vận chuyển | 9 | 2 x 150 | 0 | 20 | 5 | 0% | – | 0 | 5 | To, chắc, khó bắn rơi | Bay chậm, đắt |
 
-Giá tính bằng lương thực; xăng chỉ có từ phase 5. Bảng khắc chế giữa các binh chủng: [chi-so-dot-dau.md](chi-so-dot-dau.md) phần 5.
+Giá tính bằng lương thực; từ màn 3, quân máy móc tốn thêm xăng (D-063): xe jeep 1, xe tăng 2, trực thăng 2, máy bay vận chuyển 1 (giá xăng là đề xuất). Bảng khắc chế giữa các binh chủng: [chi-so-dot-dau.md](chi-so-dot-dau.md) phần 5.
 
 ## 5. Còn bỏ ngỏ
 
