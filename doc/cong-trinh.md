@@ -30,7 +30,7 @@ Số là đề xuất, chưa chốt, trừ dòng xăng mỗi lượt đã chốt
 
 | Chỉ số | Nhà nhỏ | Nhà to | Nhà lớn | Nhà cứu thương | Nhà phòng thủ | Nguồn xăng |
 |---|---|---|---|---|---|---|
-| Có từ | Vùng 1, màn 1 | Vùng 1, màn 2 | Vùng 1, màn 1 | Phase 5 | Phase 5 | Vùng 1, màn 4 (I-501) |
+| Có từ | Vùng 1, màn 1 | Vùng 1, màn 2 | Vùng 1, màn 1 | Phase 5 | Phase 5 | Vùng 1, màn 3, cùng lúc có xăng (D-074) |
 | Máu (hết thì đổi chủ) | 45 | 60 | 90 | 45 | 90 | 45 |
 | Kiến (30 con) chiếm mất | 2 lượt | 2 lượt | 3 lượt | 2 lượt | 3 lượt | 2 lượt |
 | Chuột (15 con) chiếm mất | 3 lượt | 4 lượt | 6 lượt | 3 lượt | 6 lượt | 3 lượt |
@@ -98,7 +98,7 @@ Chỉ để hình dung luật ở phần 1: cùng một loại nhà, mỗi vùng
 | 5. Đồng lúa | Bó lúa | Đống rơm | Kho thóc |
 | 13. Bờ biển | Xô cá | Thuyền thúng | Sạp cá ở làng chài |
 
-Nguồn xăng theo vùng (I-478): vùng 1 là can xăng trong gara (I-501), vùng 3 là cây xăng ở bến xe, vùng 5 là can dầu của máy cày, vùng 13 là thùng dầu của thuyền máy, vùng 16 (đồi cát) là mỏ dầu.
+Nguồn xăng theo vùng (I-478): vùng 1 là can xăng, vùng 3 là cây xăng ở bến xe, vùng 5 là can dầu của máy cày, vùng 13 là thùng dầu của thuyền máy, vùng 16 (đồi cát) là mỏ dầu.
 
 ## 5. Loại công trình có thể thêm về sau
 

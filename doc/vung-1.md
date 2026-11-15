@@ -24,7 +24,7 @@ Thay cho bảng 7 màn cũ trong [regions.md](regions.md) (I-136), vì đội h�
 |---|---|---|---|---|---|---|
 | 1 | Bát cơm trống trơn | Bếp | Kiến | Chuột | Thường, gần như không thể thua | Đi, đánh, chiếm nhà |
 | 2 | Tranh bàn ăn | Phòng ăn | – | Chuột | Thường | Gọi quân bằng lương thực |
-| 3 | Dấu chân trên thảm | Phòng khách | Chó | Chuột, sóc | Thường | Xe jeep diệt bộ binh; xăng |
+| 3 | Dấu chân trên thảm | Phòng khách | Chó | Chuột, sóc | Thường | Xe jeep diệt bộ binh; xăng và nguồn xăng |
 | 4 | Tiếng gầm trong gara | Gara | Mèo | Chuột, sóc, gấu mèo | Thường | Xe tăng nghiền xe jeep, moi bộ binh khỏi nhà |
 | 5 | Bóng lạ trên gác | Gác mái | Vẹt nhỏ | Chuột, gấu mèo | Thường | Trực thăng hạ xe tăng |
 | 6 | Chim sẻ ngoài cửa sổ | Phòng ngủ | – | Chuột, sóc, chim sẻ | Phòng thủ | Xe jeep bắn trực thăng; giữ nhà |
@@ -84,12 +84,12 @@ Số đơn vị ghi theo đội đủ quân. "Gọi được" là binh chủng m
 | Mình có sẵn | 1 đội kiến, 1 xe jeep chó, nhà lớn |
 | Gọi được | Bộ binh, xe jeep |
 | Địch | 2 đội chuột, 1 xe jeep sóc (xuất hiện từ lượt 3) |
-| Nhà | 5: nhà lớn mỗi bên, nhà nhỏ sát mỗi bên, 1 nhà to ở giữa |
+| Nhà | 6: nhà lớn mỗi bên, nhà nhỏ sát mỗi bên, 1 nhà to ở giữa, 1 nguồn xăng ở giữa có chuột canh (D-074) |
 | Lương thực đầu màn | Lượt 1 nhận 3.000 lương thực và 10 xăng (nhà lớn, D-073): chưa đủ gọi xe jeep (4.000 và 10 xăng), phải chiếm thêm nhà nhỏ hoặc để dành một lượt |
 | Thắng | Chiếm hết nhà |
 | Lượt mục tiêu | 10 |
-| Dạy | Xăng (D-063): gọi xe jeep tốn xăng, xe đi thì hao xăng, đứng trên nhà phe mình thì được đổ lại từ kho xăng chung. Xe jeep diệt bộ binh: xe jeep chó đánh chuột ngoài trống mất 65%; bộ binh nấp gầm ghế hoặc nhà thì đỡ hơn |
-| Ghi chú thiết kế | Sóc tới lượt 3, sau khi người chơi đã tự dùng chó vài lượt: thấy xe jeep của mình mạnh trước rồi mới phải chống xe jeep của địch. Màn này dạy hai thứ (xe jeep và xăng), nên xăng để ở mức dễ: kho đầu màn đủ dùng, bản đồ nhỏ nên xe khó hết xăng. Người chơi chỉ cần thấy xăng có thật và biết về nhà là được đổ |
+| Dạy | Xăng (D-063, D-074): gọi xe jeep tốn xăng, xe đi thì hao xăng, đứng trên nhà phe mình thì được đổ lại từ kho xăng chung, chiếm nguồn xăng thì kho tăng nhanh (từ 10 lên 30 mỗi vòng). Xe jeep diệt bộ binh: xe jeep chó đánh chuột ngoài trống mất 65%; bộ binh nấp gầm ghế hoặc nhà thì đỡ hơn |
+| Ghi chú thiết kế | Sóc tới lượt 3, sau khi người chơi đã tự dùng chó vài lượt: thấy xe jeep của mình mạnh trước rồi mới phải chống xe jeep của địch. Màn này dạy hai thứ (xe jeep và xăng), nên xăng để ở mức dễ: kho đầu màn đủ dùng, bản đồ nhỏ nên xe khó hết xăng. Người chơi chỉ cần thấy xăng có thật và biết về nhà là được đổ. Nguồn xăng ở giữa là mục tiêu chính: chỉ kiến chiếm được, mà chuột đang canh, nên xe jeep chó phải đi hộ tống vì xe jeep diệt bộ binh. Hai bài của màn (xe jeep, xăng) gộp vào một việc. Nguồn xăng giống nhà cho lương thực đã học ở màn 2, chỉ khác thứ nó cho. Không có nguồn xăng thì 10 xăng mỗi vòng chỉ vừa đủ gọi 1 xe jeep, không còn để đổ cho xe đang chạy |
 
 ### Màn 4: Tiếng gầm trong gara
 
@@ -100,7 +100,7 @@ Số đơn vị ghi theo đội đủ quân. "Gọi được" là binh chủng m
 | Mình có sẵn | 1 đội kiến, 1 xe jeep chó, 2 xe tăng mèo, nhà lớn (D-069) |
 | Gọi được | Bộ binh, xe jeep, xe tăng |
 | Địch | 2 đội chuột, 2 xe jeep sóc, 1 xe tăng gấu mèo đủ quân đứng giữ nhà to của địch |
-| Nhà | 6: nhà lớn mỗi bên, 1 nhà nhỏ mỗi bên, 1 nhà to ở góc địch, 1 nguồn xăng (can xăng trong gara) ở giữa (I-501) |
+| Nhà | 6: nhà lớn mỗi bên, 1 nhà nhỏ mỗi bên, 1 nhà to ở góc địch, 1 nguồn xăng ở giữa |
 | Lương thực đầu màn | Lượt 1 nhận 3.000 lương thực và 10 xăng (nhà lớn, D-073) |
 | Thắng | Chiếm hết nhà |
 | Lượt mục tiêu | 12 |

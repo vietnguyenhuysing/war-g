@@ -90,6 +90,7 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 |---|---|
 | 20 vùng, tổng 247 màn; vùng 1 có 10 màn | D-046 |
 | Vùng 1: màn 1 đi, đánh, chiếm nhà (chỉ nhà nhỏ, không gọi quân); màn 2 gọi quân bằng lương thực (chỉ kiến, chuột); màn 3 xe jeep và xăng | D-064 |
+| Vùng 1: nguồn xăng ra mắt ở màn 3, cùng lúc với xăng và xe jeep | D-074 |
 | Vùng 1 màn 1: 3 đội kiến đánh 1 đội chuột đủ quân nấp nhà nhỏ | D-065 |
 | Vùng 1 màn 4: người chơi có sẵn 2 xe tăng mèo để đánh dồn 1 gấu mèo đủ quân | D-069 |
 | Trùm vùng 1 (gấu mèo đầu đàn) đứng yên trong ổ, không rời ổ, đánh đơn vị trong tầm và đánh trả; không có luật chặn sát thương | D-066 |
