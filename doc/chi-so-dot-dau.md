@@ -1,0 +1,170 @@
+# Chỉ số đơn vị, đợt đầu
+
+**Trạng thái:** thuật ngữ và đội hình hai phe đã chốt (D-041, D-042). Mọi con số là đề xuất, chưa chốt; chúng nằm trong file cấu hình khi code và sẽ đổi sau khi chơi thử (D-032). Viết ngày 2026-11-15.
+
+File này dùng cho các màn đầu: phe trong nhà (phe mình) đấu phe ngoài vườn. Nó thay phần số liệu của [units.md](units.md) cho đợt này; units.md vẫn là kho chung cho các binh chủng về sau. Số hiệu I-xxx trỏ về [ideas.md](ideas.md), D-xxx trỏ về [decisions.md](decisions.md).
+
+## 1. Ba từ cần thống nhất (D-041)
+
+| Từ | Nghĩa | Ví dụ |
+|---|---|---|
+| **Binh chủng** | Loại đơn vị. Quyết định mọi chỉ số và luật | Bộ binh, xe jeep, xe tăng |
+| **Đơn vị** | Một ô quân trên bản đồ, thuộc một binh chủng. Người chơi chọn, đi, ra lệnh cho đơn vị | Một đội kiến cầm súng |
+| **Cá thể** | Từng con nhỏ (hoặc từng chiếc xe) trong một đơn vị | 30 con kiến trong đội; 3 chiếc xe tăng |
+
+Mọi đơn vị cùng binh chủng có cùng chỉ số. Đơn vị kiến và đơn vị chuột đều là bộ binh, nên chỉ số giống hệt nhau; con vật chỉ là hình ảnh (D-035). Thứ làm hai đơn vị cùng binh chủng khác nhau trong trận là số cá thể còn lại, ô đang đứng và cường hoá (I-427).
+
+## 2. Đội hình hai phe (D-042)
+
+| Binh chủng | Phe trong nhà (mình) | Có từ màn | Phe ngoài vườn (địch) |
+|---|---|---|---|
+| Bộ binh | Kiến cầm súng | 1 | Chuột |
+| Xe jeep | Chó | 2 | Sóc |
+| Xe tăng | Mèo | 3 | Gấu mèo |
+| Trực thăng | Vẹt nhỏ | 4 | Chim sẻ |
+| Máy bay vận chuyển | Bồ câu | 8 | Ngỗng |
+
+## 3. Bảng chỉ số
+
+| Binh chủng | Cá thể | Máu mỗi cá thể | Tổng máu | Công mỗi cá thể | Thủ gốc | Tầm | Bước | Kiểu đi | Lương thực | Xăng | Chiếm nhà | Né gốc | Giảm khi né |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Bộ binh | 30 | 10 | 300 | 5 | 0 | 1 | 3 | Chân | 1 | 0 | Có | 2% | 50% |
+| Xe jeep | 4 | 60 | 240 | 40 | 10 | 1 | 6 | Bánh | 3 | 1 | Không | 8% | 50% |
+| Xe tăng | 3 | 120 | 360 | 60 | 20 | 1 | 4 | Xích | 5 | 2 | Không | 1% | 30% |
+| Trực thăng | 3 | 90 | 270 | 55 | 10 | 1 | 5 | Bay | 6 | 2 | Không | 4% | 50% |
+| Máy bay vận chuyển | 2 | 100 | 200 | 0 | 0 | – | 6 | Bay | 3 | 1 | Không | 2% | 50% |
+
+Nghĩa từng cột:
+
+- **Cá thể, máu mỗi cá thể, tổng máu:** đơn vị mất máu thì mất cá thể. Số cá thể còn = máu còn chia máu mỗi cá thể, làm tròn lên (D-033, I-325). Còn 165 máu với 10 máu mỗi cá thể là 17 cá thể.
+- **Công mỗi cá thể:** mỗi cá thể đánh ra bao nhiêu. Đơn vị càng ít cá thể thì đánh càng yếu (D-034). Đây là con số cường hoá Công cộng vào.
+- **Thủ gốc:** giảm sát thương nhận vào theo phần trăm. Thủ 20 là chịu 80% đòn. Ô đang đứng và cường hoá cộng thêm vào đây (phần 6).
+- **Tầm, bước, kiểu đi:** bảng bước tốn theo kiểu đi và ô dùng bảng ở [units.md](units.md) phần 7.
+- **Lương thực, xăng:** giá gọi đơn vị. Xăng chỉ có từ phase 5 (I-196); trước đó bỏ qua cột xăng. Nếu nhân nền kinh tế lên 10 lần (I-281) thì nhân mọi giá lên 10.
+- **Né gốc, giảm khi né:** theo luật né cộng dồn (D-019).
+
+Đặc điểm riêng, tối đa hai dòng mỗi binh chủng:
+
+| Binh chủng | Đặc điểm |
+|---|---|
+| Bộ binh | Đơn vị duy nhất chiếm được nhà. Đông cá thể nên chiếm nhanh: nhà nhỏ 45 máu mất 2 lượt (I-327) |
+| Xe jeep | Nhanh nhất mặt đất, né cao nhất. Súng máy bắn được cả quân bay |
+| Xe tăng | Trâu nhất, đánh xe mạnh nhất. Không bắn được quân bay (I-429) |
+| Trực thăng | Bay qua đồ đạc, nước. Khắc xe tăng. Không được che chắn của ô |
+| Máy bay vận chuyển | Không có vũ khí. Chở một đơn vị bộ binh (phần 8) |
+
+## 4. Công thức sát thương (I-425)
+
+**Sát thương = số cá thể còn x Công mỗi cá thể x Khắc chế % x (100 − Thủ) %**
+
+Rồi tới né (D-019), làm tròn, trừ vào tổng máu, tính lại số cá thể. Nếu bên bị đánh còn sống, đứng sát và với tới bên đánh thì nó phản đòn theo đúng công thức này, với số cá thể vừa bị giảm.
+
+Ví dụ 1. Đội kiến đủ 30 cá thể bắn đội chuột đứng trên sàn:
+
+- 30 x 5 x 100% x 100% = **150**. Chuột còn 150 máu, tức 15 cá thể.
+- Chuột phản đòn: 15 x 5 x 100% x 100% = **75**. Kiến còn 225 máu, 23 cá thể.
+
+Ví dụ 2. Cùng đòn đó nhưng chuột nấp trong nhà (Thủ +20): 30 x 5 x 100% x 80% = **120**.
+
+Ví dụ 3. Vẹt trực thăng đủ 3 chiếc đánh xe tăng gấu mèo (Thủ gốc 20): 3 x 55 x 130% x 80% = **172**. Xe tăng mất gần nửa máu và không bắn lại được.
+
+Cách này là cách 3 ở [brainstorm.html](brainstorm.html) chủ đề 15 (I-394), viết lại theo cá thể để mỗi đơn vị có Công và Thủ của riêng nó. So với "Công trừ Thủ" (cách 2): Thủ là phần trăm nên đòn không bao giờ về 0 vì một chút Thủ, và +10% Công luôn là +10% sát thương với mọi mục tiêu.
+
+## 5. Bảng khắc chế (phần trăm)
+
+Hàng là bên đánh, cột là bên bị đánh. Dấu gạch là không với tới.
+
+| Đánh \ Bị đánh | Bộ binh | Xe jeep | Xe tăng | Trực thăng | Máy bay vận chuyển |
+|---|---|---|---|---|---|
+| **Bộ binh** | 100 | 40 | 10 | 30 | 30 |
+| **Xe jeep** | 110 | 100 | 15 | 80 | 100 |
+| **Xe tăng** | 80 | 120 | 100 | – | – |
+| **Trực thăng** | 80 | 60 | 130 | 60 | 90 |
+| **Máy bay vận chuyển** | – | – | – | – | – |
+
+Đọc nhanh (I-428):
+
+- **Ba xe khắc nhau thành vòng:** xe tăng thắng xe jeep, xe jeep thắng trực thăng, trực thăng thắng xe tăng.
+- **Xe jeep là sát thủ của bộ binh**, xe tăng đứng thứ hai. Bộ binh không thắng ai, nhưng rẻ và là đơn vị duy nhất chiếm được nhà, nên ván nào cũng cần.
+- **Máy bay vận chuyển** dễ chết dưới xe jeep và trực thăng: phải có đơn vị đi kèm bảo vệ.
+
+## 6. Thủ lấy từ đâu (I-426)
+
+| Nguồn | Thủ cộng thêm | Ai được |
+|---|---|---|
+| Thủ gốc của binh chủng | Bảng ở phần 3 | Mọi đơn vị |
+| Ô đang đứng | Mỗi điểm che chắn +10: thảm +10, gầm tủ +20, đồ đạc +20, nhà +10 đến +40 (I-396) | Đơn vị mặt đất. Quân bay không được (I-352) |
+| Cường hoá, item | Để sau (phase 5, 6) | |
+
+Tổng Thủ kẹp tối đa 60, tức đòn nào cũng còn ít nhất 40% sức: không đơn vị nào thành bất tử khi nấp nhà.
+
+## 7. Kết quả một lần đánh
+
+Cả hai bên đủ quân, bên bị đánh đứng trên sàn, không ai né. Phần trăm là phần trăm tổng máu của bên bị trúng. Cột cuối ghi máu còn và số cá thể còn.
+
+| Bên đánh | Bên bị đánh | Gây ra | | Phản lại | | Bên đánh còn | Bên bị đánh còn |
+|---|---|---|---|---|---|---|---|
+| Bộ binh | Bộ binh | 150 | 50% | 75 | 25% | 225 (23) | 150 (15) |
+| Bộ binh | Xe jeep | 54 | 23% | 176 | 59% | 124 (13) | 186 (4) |
+| Bộ binh | Xe tăng | 12 | 3% | 144 | 48% | 156 (16) | 348 (3) |
+| Bộ binh | Trực thăng | 41 | 15% | 132 | 44% | 168 (17) | 229 (3) |
+| Bộ binh | Máy bay vận chuyển | 45 | 23% | 0 | 0% | 300 (30) | 155 (2) |
+| Xe jeep | Bộ binh | 176 | 59% | 23 | 10% | 217 (4) | 124 (13) |
+| Xe jeep | Xe jeep | 144 | 60% | 72 | 30% | 168 (3) | 96 (2) |
+| Xe jeep | Xe tăng | 19 | 5% | 194 | 81% | 46 (1) | 341 (3) |
+| Xe jeep | Trực thăng | 115 | 43% | 59 | 25% | 181 (4) | 155 (2) |
+| Xe jeep | Máy bay vận chuyển | 160 | 80% | 0 | 0% | 240 (4) | 40 (1) |
+| Xe tăng | Bộ binh | 144 | 48% | 6 | 2% | 354 (3) | 156 (16) |
+| Xe tăng | Xe jeep | 194 | 81% | 5 | 1% | 355 (3) | 46 (1) |
+| Xe tăng | Xe tăng | 144 | 40% | 96 | 27% | 264 (3) | 216 (2) |
+| Trực thăng | Bộ binh | 132 | 44% | 23 | 9% | 247 (3) | 168 (17) |
+| Trực thăng | Xe jeep | 89 | 37% | 86 | 32% | 184 (3) | 151 (3) |
+| Trực thăng | Xe tăng | 172 | 48% | 0 | 0% | 270 (3) | 188 (2) |
+| Trực thăng | Trực thăng | 89 | 33% | 89 | 33% | 181 (3) | 181 (3) |
+| Trực thăng | Máy bay vận chuyển | 149 | 75% | 0 | 0% | 270 (3) | 51 (1) |
+
+Những điều bảng này cho thấy:
+
+- **Ai đánh trước rất lợi:** hai đội bộ binh đánh nhau, bên đánh trước mất 25%, bên kia mất 50%. Vị trí và thứ tự đi quân là lựa chọn đáng cân nhắc.
+- **Đánh sai mục tiêu thì bị phạt nặng:** xe jeep lao vào xe tăng mất 81% máu, chỉ gây được 5%.
+- **Trực thăng đánh xe jeep là đổi ngang** (37% đổi 32%), không nên; nhưng xe jeep đánh trực thăng thì lời (43% đổi 25%).
+
+## 8. Máy bay vận chuyển (I-430)
+
+- Chở được một đơn vị bộ binh. Bộ binh đi vào ô máy bay để lên. Máy bay chưa đi trong lượt đó thì vẫn bay được, tới nơi thả bộ binh xuống một ô kề; bộ binh vừa xuống thì đứng yên tới hết lượt.
+- Máy bay bị hạ thì đơn vị đang ngồi trên đó mất theo.
+- Không có vũ khí, không phản đòn.
+- Giá trị của nó nằm ở bản đồ: chỉ đáng gọi khi có nhà ở xa hoặc bị chia cắt (nước, đồ đạc chặn đường) mà bộ binh đi bộ 3 bước không tới kịp.
+
+## 9. Góp ý thiết kế theo từng màn
+
+- **Màn 1, chỉ có bộ binh:** hợp để dạy hai thứ, chiếm nhà và nấp nhà (Thủ +20). Bộ binh đánh bộ binh 50% là đủ rõ để thấy đánh trước có lợi.
+- **Màn 2, thêm xe jeep:** dạy "bộ binh sợ xe". Nên để phe địch có sóc ngay màn này, để người chơi bị xe jeep đánh trước rồi mới tự dùng (giống I-389).
+- **Màn 3, thêm xe tăng: cần để ý (I-431).** Trước màn 4 chưa có gì hạ được xe tăng ngoài xe tăng: bộ binh gây 3%, xe jeep 5%. Nếu địch có xe tăng mà mình không đủ lương thực gọi xe tăng thì màn đó vô vọng. Gợi ý: màn 3 chỉ cho địch xe tăng khi mình cũng có, hoặc để màn 3 là bài học "xe tăng của mình nghiền xe jeep địch".
+- **Màn 4, thêm trực thăng:** đóng vòng khắc chế. Nên dựng màn có xe tăng địch rất khó chịu ở màn 3 rồi cho trực thăng ở màn 4 làm lời giải.
+- **Màn 5 đến 7:** chưa có binh chủng mới; hợp để luyện kết hợp đủ bốn binh chủng.
+- **Màn 8, thêm máy bay vận chuyển (I-432):** bản đồ màn 8 phải có nhà ở chỗ bộ binh đi bộ không tới kịp, nếu không máy bay vận chuyển chẳng có việc gì làm.
+
+## 10. Chỗ khác với tài liệu cũ
+
+Đội hình mới đổi vai của một số loài so với bản nháp loài theo vùng ([units.md](units.md) phần 13 và các file trong [animals/](animals/README.md)). Hai chỗ đó chưa sửa theo:
+
+| Loài | Bản nháp cũ | Nay (D-042) |
+|---|---|---|
+| Chó | Bộ binh chống giáp, xe phòng không | Xe jeep |
+| Vẹt | Bộ binh súng máy | Trực thăng |
+| Bồ câu | Máy bay | Máy bay vận chuyển |
+| Chuột | Chuột cống, Bầy Cống | Bộ binh phe ngoài vườn |
+| Sóc | Bản địa vùng 2, súng cối và pháo binh | Xe jeep phe ngoài vườn |
+| Gấu mèo | Bầy Cống, xe tăng và pháo binh | Xe tăng phe ngoài vườn |
+| Chim sẻ | Bản địa vùng 3, bộ binh súng và máy bay | Trực thăng phe ngoài vườn |
+| Ngỗng | Bản địa vùng 2, chống giáp và xe tăng | Máy bay vận chuyển phe ngoài vườn |
+
+Binh chủng cũng đổi: xe jeep thay vai xe trinh sát; trực thăng (trước để dành, I-355) và máy bay vận chuyển được dùng ngay; bộ binh chống giáp và máy bay ném bom chưa có trong đợt này.
+
+## 11. Còn bỏ ngỏ
+
+- Phe ngoài vườn là đối thủ của vùng 1, thay chỗ Bầy Cống trước đây? Bầy Cống còn dùng ở vùng sau không?
+- Sửa units.md phần 13 và các file loài theo đội hình mới.
+- Có giới hạn số đơn vị mỗi bên không.
+- Cường hoá cộng bao nhiêu Công, Thủ mỗi cấp.

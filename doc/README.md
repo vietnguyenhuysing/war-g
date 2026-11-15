@@ -11,6 +11,7 @@
 | [regions.md](regions.md) | 20 vùng của chuyến đi: số màn, cảnh, loài gia nhập, luật mới của từng vùng (bản nháp, chưa chốt) |
 | [reference/README.md](reference/README.md) | Tham khảo hình ảnh từ game gốc: chỉ có link tới trang ảnh chụp và bảng "nên để ý gì khi xem", không chứa file hình |
 | [units.md](units.md) | Binh chủng chi tiết: danh sách binh chủng, vũ khí, bảng sát thương vũ khí x lớp giáp, thông số từng quân, cách tính sát thương, di chuyển, khắc chế, item vũ khí, đặc tính con vật cho bộ binh, con vật của 20 vùng (bản nháp, chưa chốt) |
+| [chi-so-dot-dau.md](chi-so-dot-dau.md) | Chỉ số đơn vị đợt đầu: phe trong nhà đấu phe ngoài vườn, năm binh chủng (bộ binh, xe jeep, xe tăng, trực thăng, máy bay vận chuyển), công thức sát thương, bảng khắc chế, kết quả mọi cặp đánh, góp ý theo màn |
 | [units.html](units.html) | Bản xem bằng trình duyệt của units.md: thẻ cho từng binh chủng, bảng sát thương và bảng khắc chế tô màu, phần "Thử một đòn" để tự tính một đòn đánh, thẻ con vật của 20 vùng. Sinh bằng `node tools/gen-units-html.js`, đừng sửa tay |
 | [animals.html](animals.html) | Bản xem bằng trình duyệt của thư mục animals: mỗi loài một thẻ, tìm tên, lọc theo binh chủng và nhóm, tiến độ hình và tiếng. Sinh tự động từ các file md bằng `node tools/gen-animals-html.js`, đừng sửa tay |
 | [animals/README.md](animals/README.md) | Con vật: mỗi loài một file (116 loài) gồm phần đầu file cho dev, tính cách, hình ảnh, hoạt ảnh, hiệu ứng, âm thanh; README là quy ước và mục lục theo vùng, _mau.md là file mẫu |

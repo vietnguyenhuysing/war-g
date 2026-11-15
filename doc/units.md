@@ -55,6 +55,8 @@ Khắc chế tính theo **vũ khí x lớp giáp** (I-344): mỗi binh chủng m
 
 **Còn chỉ số công và thủ (câu hỏi I-323)?** Với cách tính vũ khí x giáp thì không cần hai con số riêng. "Công" chính là hàng của vũ khí trong bảng sát thương; "thủ" là lớp giáp cộng che chắn của ô đang đứng cộng né. Trang chi tiết binh chủng vẫn có thể vẽ hai thanh công và thủ cho dễ nhìn, nhưng chúng được tính ra từ bảng, không phải con số người làm game điền tay.
 
+**Chỉ số đợt đầu (2026-11-15):** năm binh chủng của phe trong nhà và phe ngoài vườn có bộ chỉ số riêng, gồm Công và Thủ của từng binh chủng, ở [chi-so-dot-dau.md](chi-so-dot-dau.md). Với đợt đầu, file đó thay cho phần 5 đến 8 của file này.
+
 **Loạt gợi ý về chỉ số (I-394 đến I-418).** Bốn cách làm công và thủ, các chỉ số có thể thêm, cách đặt con số và cách hiện cho người chơi nằm ở [brainstorm.html](brainstorm.html), chủ đề 15. Chưa ý nào được chốt, nên bảng thông số ở phần 5 chưa đổi theo các gợi ý đó.
 
 ## 3. Danh sách binh chủng

@@ -641,3 +641,21 @@ Khi xem chủ đề 15, chủ dự án bảo bỏ các ghi chú "Claude" và "ch
 |---|---|---|---|---|
 | I-419 | 2026-11-14 | Bỏ các ghi chú "Claude" và "chủ dự án" trên bảng brainstorm: không cần biết ý tưởng tới từ đâu | đã làm | D-039. Đã gỡ khỏi cả 15 chủ đề của brainstorm.html; thẻ chỉ còn ghi trạng thái của ý (đề xuất, đang xét, đã chốt, để dành) |
 | I-420 | 2026-11-14 | Bỏ luôn phần ghi nguồn ở các tài liệu còn lại: cột "Nguồn" của ideas.md, cột đầu của game-design.md, và các câu như "ý của chủ dự án", "bản nháp của Claude" trong units.md và các file khác | đã làm | D-040. Cột Nguồn của ideas.md đã bỏ; cột đầu của game-design.md nay ghi trạng thái (Đề xuất, Đã chốt, Gác lại, Loại, ?). Giữ lại: nhật ký quyết định (ai quyết là lý do của quyết định) và bảng phân việc trong lịch tuần cũ của roadmap.md |
+
+### Chỉ số đơn vị đợt đầu (ghi ngày 2026-11-15)
+
+Chi tiết: [chi-so-dot-dau.md](chi-so-dot-dau.md).
+
+| Mã | Ngày | Ý tưởng | Trạng thái | Ghi chú |
+|---|---|---|---|---|
+| I-422 | 2026-11-15 | Thuật ngữ: binh chủng là loại; đơn vị là một ô quân trên bản đồ, thuộc một binh chủng; cá thể là từng con nhỏ (hoặc từng chiếc xe) trong đơn vị | đã chốt | D-041. Thay cho "quân" và "con" trong các tài liệu cũ; tài liệu cũ chưa đổi chữ |
+| I-423 | 2026-11-15 | Đội hình phe trong nhà theo màn: màn 1 kiến (bộ binh cầm súng), màn 2 chó (xe jeep), màn 3 mèo (xe tăng), màn 4 vẹt nhỏ (trực thăng), màn 8 bồ câu (máy bay vận chuyển, chở bộ binh) | đã chốt | D-042. Đổi vai của chó, vẹt, bồ câu so với units.md phần 13 |
+| I-424 | 2026-11-15 | Phe ngoài vườn (đối thủ): chuột (bộ binh), sóc (xe jeep), gấu mèo (xe tăng), chim sẻ (trực thăng), ngỗng (máy bay vận chuyển) | đã chốt | D-042. Tên "gấu mèo" đọc từ chữ "đấu mèo", chờ xác nhận. Chưa rõ phe này thay chỗ Bầy Cống (I-105, I-374) ở vùng 1 hay không |
+| I-425 | 2026-11-15 | Sát thương = số cá thể còn x Công mỗi cá thể x Khắc chế % x (100 − Thủ) %; mỗi binh chủng có Công mỗi cá thể và Thủ gốc riêng | mới | Cách 3 (I-394) viết lại theo cá thể, khớp D-034. Thủ là phần trăm nên không ra đòn 0 như "Công trừ Thủ" (I-421) |
+| I-426 | 2026-11-15 | Thủ = Thủ gốc + che chắn của ô (mỗi điểm +10, chỉ đơn vị mặt đất) + cường hoá; tổng kẹp tối đa 60 | mới | Đi kèm I-425, I-396. Kẹp 60 để không đơn vị nào thành bất tử khi nấp nhà, vì phải chiếm hết nhà mới thắng (D-018) |
+| I-427 | 2026-11-15 | Hai phe dùng chung chỉ số theo binh chủng: kiến và chuột cùng là bộ binh nên giống hệt nhau; khác biệt nằm ở màn chơi (số đơn vị, vị trí, lương thực) | mới | Theo D-035. Người chơi học một bảng là đọc được cả quân địch (tiêu chí 3) |
+| I-428 | 2026-11-15 | Vòng khắc chế của ba xe: xe tăng thắng xe jeep, xe jeep thắng trực thăng, trực thăng thắng xe tăng; xe jeep là sát thủ của bộ binh | mới | Số nháp: xe tăng đánh xe jeep 81%, xe jeep đánh trực thăng 43%, trực thăng đánh xe tăng 48% |
+| I-429 | 2026-11-15 | Xe tăng không bắn được quân bay | mới | Giữ vòng khắc chế I-428 rõ ràng: trực thăng là lời giải cho xe tăng |
+| I-430 | 2026-11-15 | Máy bay vận chuyển chở một đơn vị bộ binh, không vũ khí; bị hạ thì đơn vị trên đó mất theo; bộ binh vừa được thả xuống thì đứng yên tới hết lượt | mới | Dễ chết dưới xe jeep (80%) và trực thăng (75%), nên phải có đơn vị đi kèm |
+| I-431 | 2026-11-15 | Màn 3: trước khi có trực thăng thì chỉ xe tăng hạ được xe tăng; màn 3 chỉ cho địch xe tăng khi mình cũng có, hoặc làm màn đó thành bài học "xe tăng nghiền xe jeep" | mới | Bộ binh gây 3%, xe jeep 5% lên xe tăng. Màn 4 có thể dựng xe tăng địch thật khó chịu để trực thăng là lời giải |
+| I-432 | 2026-11-15 | Bản đồ màn 8 phải có nhà ở chỗ bộ binh đi bộ không tới kịp (nước, đồ đạc chặn đường), để máy bay vận chuyển có việc | mới | Bộ binh chỉ đi 3 bước |
