@@ -93,6 +93,30 @@ Câu chuyện nằm trong bản đồ, trong các loại quân và nhân vật, 
 
 **Kết quả (D-011):** không chọn hướng nào trong bảng mà chọn hướng riêng: các con vật được trừu tượng hoá thành binh chủng (I-056). Thần thoại bị loại; các hướng còn lại gác lại. Đối chiếu với tiêu chí: hướng con vật mạnh ở tiêu chí 9 (cá tính riêng), và đạt tiêu chí 8 nếu giữ nguyên tắc mỗi con vật một vai trò lấy từ đặc tính ai cũng biết (I-057).
 
+## Tiêu chí cho đơn vị
+
+### 11. Mạnh ở đâu thì yếu ở đó (D-051)
+
+Đơn vị nào cũng có điểm mạnh và điểm yếu đi kèm nhau; không đơn vị nào mạnh toàn diện. Mạnh mặt này thì phải trả giá ở mặt khác:
+
+- Tấn công rất cao thì Thủ thấp, hoặc đi chậm, hoặc bị giới hạn chỗ đi.
+- Rất cơ động thì Thủ thấp và sức đánh vừa phải.
+- Rất lì đòn thì đánh yếu, và có quân khắc chế rõ ràng (ví dụ một xe chở quân bọc thép: hứng đòn để bảo vệ quân bên trong, đánh yếu, nhưng ăn đòn phá giáp rất đau).
+
+Cách kiểm tra một đơn vị mới: kể được ít nhất một điểm mạnh và một điểm yếu; điểm yếu đó phải là thứ đối thủ khai thác được trên bàn cờ (một loại quân khắc nó, một loại ô nó không vào được, một lượt nó chậm hơn), không chỉ là giá đắt. Không đơn vị nào đứng đầu cùng lúc ở sức đánh, Thủ và bước đi.
+
+Soát đội hình đợt đầu theo tiêu chí này:
+
+| Binh chủng | Mạnh | Yếu |
+|---|---|---|
+| Bộ binh | Rẻ, đông, chiếm được nhà | Chậm, đánh xe gần như không trầy |
+| Xe jeep | Nhanh nhất mặt đất, né cao, bắn được quân bay | Phản đòn chỉ 70%, thua xe tăng |
+| Xe tăng | Trâu nhất, đánh mạnh nhất, moi được bộ binh khỏi nhà | Chậm, đắt, không bắn được quân bay, thua trực thăng |
+| Trực thăng | Bay qua mọi thứ, khắc xe tăng | Không nấp được nhờ ô, đắt nhất, thua xe jeep |
+| Máy bay vận chuyển | Bay, chở bộ binh qua nước và đồ đạc | Không có vũ khí, mỏng |
+
+Xe tăng là binh chủng gần mạnh toàn diện nhất về con số (máu, Thủ, sức đánh đều cao nhất). Nó trả giá bằng chậm, đắt, và không làm gì được quân bay; khi chỉnh số về sau cần giữ các điểm yếu này. Hai loài cùng binh chủng cũng theo đúng tiêu chí này ở mức nhỏ: mỗi loài một điểm mạnh và một điểm yếu (D-045).
+
 ## Ba câu hỏi để kiểm tra prototype
 
 Sau mỗi lần chơi thử, trả lời ba câu này:

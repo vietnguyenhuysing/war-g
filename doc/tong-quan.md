@@ -40,6 +40,7 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Mỗi loài giữ cố định binh chủng của nó ở mọi nơi; không chọn con vật trước trận | D-037 |
 | Đội hình đợt đầu. Trong nhà: kiến bộ binh (màn 1), chó xe jeep (màn 2), mèo xe tăng (màn 3), vẹt nhỏ trực thăng (màn 4), bồ câu máy bay vận chuyển (màn 8). Ngoài vườn: chuột, sóc, gấu mèo, chim sẻ, ngỗng | D-042 |
 | Mỗi binh chủng có số riêng ở mọi chỉ số | D-044 |
+| Mọi đơn vị có điểm mạnh đi kèm điểm yếu; không đơn vị nào mạnh toàn diện (tiêu chí 11 trong [Tiêu chí game hay](design-principles.md)) | D-051 |
 | Hai loài cùng binh chủng chênh nhau một chút: một điểm mạnh, một điểm yếu, cùng giá | D-045 |
 | Mỗi loài một thẻ chỉ số với số cuối cùng; bảng binh chủng là số gốc | D-048 |
 | Chỉ số phần trăm vẽ thành thanh có mức tối đa; trang Con vật cũng có khối chỉ số | D-049 |
