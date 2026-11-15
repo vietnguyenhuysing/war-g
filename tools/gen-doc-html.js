@@ -31,6 +31,7 @@ const PAGES = [
   ['roadmap.md', 'roadmap.html'],
   ['chi-so-dot-dau.md', 'chi-so-dot-dau.html'],
   ['vung-1.md', 'vung-1.html'],
+  ['cong-trinh.md', 'cong-trinh.html'],
   ['reference/README.md', 'reference.html'],
 ];
 

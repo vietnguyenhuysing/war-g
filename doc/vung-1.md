@@ -15,7 +15,7 @@ Thay cho bảng 7 màn cũ trong [regions.md](regions.md) (I-136), vì đội h�
 | Bản đồ | Màn hình dọc 8 cột x 11 hàng, thấy hết không cần cuộn (I-149) |
 | Địa hình dùng ở vùng này | Sàn, thảm, gầm tủ và gầm ghế, đồ đạc, nhà, nước (bước tốn: [units.md](units.md) phần 7) |
 | Cách thắng mặc định | Chiếm hết nhà trên bản đồ (D-017, D-018). Vài màn có mục tiêu khác, ghi ở từng màn |
-| Loại nhà | Nhà lớn (90 máu, 3 lương thực mỗi lượt, gọi được quân), nhà to (60 máu, 2 lương thực, gọi được quân), nhà nhỏ (45 máu, 1 lương thực) (I-327) |
+| Loại nhà | Nhà lớn (90 máu, 3 lương thực mỗi lượt, gọi được quân), nhà to (60 máu, 2 lương thực, gọi được quân), nhà nhỏ (45 máu, 1 lương thực) (I-327). Đủ chỉ số và hình ở trang [Công trình](cong-trinh.md) |
 | Chấm sao | 1 sao khi thắng; 2 sao khi thắng trong số lượt mục tiêu; 3 sao khi thắng trong số lượt mục tiêu mà không mất đơn vị nào (I-126) |
 
 ## 2. Các màn trong nháy mắt

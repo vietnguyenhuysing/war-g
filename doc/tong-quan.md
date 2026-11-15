@@ -14,6 +14,7 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Danh sách 20 vùng, số màn mỗi vùng, luật mới của từng vùng | [20 vùng](regions.md) |
 | Từng con vật: tính cách, hình, tiếng, vùng xuất hiện | [Con vật](animals/README.md) |
 | Các binh chủng dành cho về sau (pháo binh, phòng không, ...), vũ khí, bước đi trên từng loại ô | [Binh chủng (kho)](units.md) |
+| Từng loại công trình: máu, mấy lượt chiếm, lương thực, Thủ, hồi máu, gọi quân, hình ở từng vùng | [Công trình](cong-trinh.md) |
 | Luật nhà, chiếm nhà, tài nguyên, giữ chân người chơi | [Thiết kế tổng](game-design.md), phần 5 đến 8 |
 | Một lượt chơi diễn ra thế nào, điều khiển trên điện thoại | [Gameplay](gameplay.md), hai phần đầu |
 | Làm game theo thứ tự nào | [Lịch phase](roadmap.md) |
@@ -69,6 +70,7 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Đơn vị đứng trên nhà mình được hồi máu, tốn một phần giá đơn vị | D-028, D-029 |
 | Nhà nào cũng mất ít nhất 2 lượt mới chiếm xong | D-030 |
 | Mỗi màn ít nhà | D-031 |
+| Công trình giống nhau ở mọi vùng, chỉ đổi hình; số từng loại ở trang [Công trình](cong-trinh.md) là đề xuất | D-055 |
 
 ## 5. Đã chốt: thế giới và màn chơi
 
@@ -96,7 +98,7 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 |---|---|
 | [Tổng quan](tong-quan.md), [Chỉ số đơn vị](chi-so-dot-dau.md), [Vùng 1](vung-1.md), [Ý tưởng](ideas.md), [Quyết định](decisions.md), [Brainstorm](html/brainstorm.html) | Đang dùng |
 | [20 vùng](regions.md) | Đang dùng; bảng 7 màn của vùng 1 trong đó đã cũ |
-| [Thiết kế tổng](game-design.md) | Bản tổng hợp ngày 2026-11-13; phần nhà và tài nguyên vẫn dùng, phần chỉ số đã có bản mới ở Chỉ số đơn vị |
+| [Thiết kế tổng](game-design.md) | Bản tổng hợp ngày 2026-11-13; luật nhà và tài nguyên vẫn dùng; bảng thông số nhà đã có bản mới ở Công trình, phần chỉ số đã có bản mới ở Chỉ số đơn vị |
 | [Binh chủng (kho)](units.md) | Kho cho các binh chủng về sau; với đợt đầu, phần 5 đến 8 đã thay bởi Chỉ số đơn vị |
 | [Con vật](animals/README.md) | Đang dùng; vai của 8 loài vùng 1 chưa sửa theo đội hình mới (D-042) |
 | [Gameplay](gameplay.md) | Phần lớn đã cũ; chỉ còn dùng vòng lặp một lượt và điều khiển trên điện thoại |

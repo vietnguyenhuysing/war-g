@@ -359,6 +359,8 @@ Bốn điểm này tham khảo game gốc. Cột cuối là đề xuất ban đ�
 
 Lưu ý sau D-033 (tách máu và số con): bảng dưới còn theo thang cũ, đội 10 máu. Theo thang mới thì lượng trừ mỗi lượt là số con; số nháp cho đội kiến 30 con là nhà thường nhỏ 45, nhà thường to 60, nhà lớn 90 (I-327).
 
+Bảng thông số nhà theo thang máu mới đã chuyển sang trang [Công trình](cong-trinh.md) (D-055). Hai bảng dưới giữ để đối chiếu.
+
 Bảng thông số nhà, bản nháp 2 (theo D-028 đến D-030; con số vẫn chỉnh được khi chơi thử):
 
 | Thông số | Nghĩa | Nhà lớn | Nhà thường nhỏ | Nhà thường to | Nhà cứu thương | Nhà phòng thủ |
