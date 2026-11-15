@@ -41,7 +41,8 @@ const parse = raw => {
   const m = raw.match(/^([▲▼])\s*(.*?)(?:\s*\(([^)]*?) ([\dx][^)]*)\))?(?::\s*(.*))?$/);
   return m ? { mark: m[1] === '▲' ? 'up' : 'down', val: m[2], bl: m[3] || '', base: m[4] || '', rest: m[5] || '' } : { mark: '', val: raw, bl: '', base: '', rest: '' };
 };
-const num = s => { const n = parseFloat(String(s).replace(',', '.')); return isNaN(n) ? 0 : n; };
+// Số viết kiểu Việt: dấu chấm ngăn hàng nghìn (1.000), dấu phẩy là phần thập phân (0,5).
+const num = s => { const n = parseFloat(String(s).replace(/(\d)\.(?=\d{3}(?!\d))/g, '$1').replace(',', '.')); return isNaN(n) ? 0 : n; };
 const arrow = mk => (mk === 'up' ? '▲ ' : mk === 'down' ? '▼ ' : '');
 const mk = c => (c.mark ? ' lc-' + c.mark : '');
 

@@ -309,7 +309,7 @@ Hai điều rút ra:
 | Đã chốt | "Tỷ lệ hồi máu" của nhà đổi nghĩa: là số máu nhà hồi mỗi đầu lượt cho quân phe mình đứng trên nó; nhà không tự hồi (I-272, D-028) | 1 |
 | Đã chốt | Quân đứng trên nhà mình: nhà nào cũng hồi, mỗi máu tốn 10% giá quân; luật và tỷ lệ sẽ cập nhật thêm khi làm (I-279, D-029) | 1 |
 | Đề xuất | Số hồi mẫu: nhà nào cũng 2 máu mỗi lượt, nhà cứu thương 4; không đủ tài nguyên thì không hồi (I-282) | 1, 5 |
-| Đề xuất | Nhân nền kinh tế lên 10 lần (kiến giá 10, nhà cho 10 đến 30 mỗi lượt) để 10% giá quân ra số nguyên (I-281). Để dành tới lúc cập nhật tỷ lệ | 1 |
+| Đã thay | ~~Nhân nền kinh tế lên 10 lần (I-281)~~. Đã chốt nhân 1000: lương thực tính theo hàng nghìn như tiền game gốc (D-071) | 1 |
 | Đã chốt | Nhà nào cũng mất ít nhất 2 lượt mới chiếm xong: nhà nhỏ 15 máu (I-275). Kháng chiếm mặc định 0, trừ nhà phòng thủ (I-276). D-030 | 1 |
 | Đã chốt | Số nhà mỗi màn ít, không nhiều như game gốc (I-280, D-031) | 1 |
 | Đề xuất | Con số nháp: bản đồ 8 x 11 có 3 đến 5 nhà ở các màn đầu, về sau 7 đến 9 (I-277). Mỗi bên bắt đầu với 1 nhà lớn và 1 nhà nhỏ, giữa bản đồ 1 đến 3 nhà trung lập (I-278) | 1, 3 |

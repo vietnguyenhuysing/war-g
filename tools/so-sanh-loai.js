@@ -2,7 +2,7 @@
 // So sánh lợi thế giữa các loài vùng 1, lấy số từ doc/chi-so-dot-dau.md (như tools/sim-loai.js).
 //   node tools/so-sanh-loai.js
 // A, B: đấu tay đôi tới chết (đủ quân, đứng sàn, có né), bên ở hàng ra đòn trước; dấu ~ là hay hoà sau 40 đòn.
-// C: theo giá: máu hiệu dụng (máu chia cho phần không bị Thủ chặn) và đòn trung bình lên các loài phe kia, chia cho giá lương thực.
+// C: theo giá: máu hiệu dụng (máu chia cho phần không bị Thủ chặn) và đòn trung bình lên các loài phe kia, chia cho giá lương thực (tính mỗi 1.000 lương thực, D-071).
 'use strict';
 const fs = require('fs');
 const stat = require('./stat-cards.js');
@@ -45,5 +45,5 @@ for (const n of names) {
   const avg = ds.reduce((t, d) => t + d, 0) / foes.length;
   // máu hiệu dụng: máu / (1 - Thủ)
   const ehp = hp / (1 - u.thu / 100);
-  console.log(`  ${pad(n, 8)} ${pad(u.kind, 19)} giá ${u.gia}+${u.xang}x  máu ${pad(hp, 4)} máu hiệu dụng ${pad(Math.round(ehp), 4)} (${pad(Math.round(ehp / u.gia), 4)}/giá)  đòn TB lên địch ${pad(Math.round(avg), 4)} (${pad(Math.round(avg / u.gia), 3)}/giá)  đánh được ${hitable}/5  bước ${u.buoc}`);
+  console.log(`  ${pad(n, 8)} ${pad(u.kind, 19)} giá ${u.gia}+${u.xang}x  máu ${pad(hp, 4)} máu hiệu dụng ${pad(Math.round(ehp), 4)} (${pad(Math.round(ehp / (u.gia / 1000)), 4)}/giá)  đòn TB lên địch ${pad(Math.round(avg), 4)} (${pad(Math.round(avg / (u.gia / 1000)), 3)}/giá)  đánh được ${hitable}/5  bước ${u.buoc}`);
 }

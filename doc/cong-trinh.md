@@ -4,7 +4,7 @@ Trang này gom mọi loại công trình (nhà) của game: mỗi loại làm g�
 
 ## 1. Luật chung: qua vùng khác chỉ đổi hình (D-055)
 
-Mỗi loại công trình có **một bộ chức năng và chỉ số cố định ở mọi vùng**. Sang vùng mới, công trình chỉ đổi hình: nhà lớn ở trong bếp là cái tủ lạnh, ra công viên là thứ khác, nhưng vẫn 90 máu, 3 lương thực mỗi lượt, gọi được quân như nhau.
+Mỗi loại công trình có **một bộ chức năng và chỉ số cố định ở mọi vùng**. Sang vùng mới, công trình chỉ đổi hình: nhà lớn ở trong bếp là cái tủ lạnh, ra công viên là thứ khác, nhưng vẫn 90 máu, 3.000 lương thực mỗi lượt, gọi được quân như nhau.
 
 Vì sao đây là luật tốt:
 
@@ -34,7 +34,7 @@ Số là đề xuất, chưa chốt, trừ dòng xăng mỗi lượt đã chốt
 | Máu (hết thì đổi chủ) | 45 | 60 | 90 | 45 | 90 | 45 |
 | Kiến (30 con) chiếm mất | 2 lượt | 2 lượt | 3 lượt | 2 lượt | 3 lượt | 2 lượt |
 | Chuột (15 con) chiếm mất | 3 lượt | 4 lượt | 6 lượt | 3 lượt | 6 lượt | 3 lượt |
-| Lương thực mỗi lượt | 1 | 2 | 3 | 0 | 0 | 0 |
+| Lương thực mỗi lượt | 1.000 | 2.000 | 3.000 | 0 | 0 | 0 |
 | Xăng cộng vào kho chung mỗi vòng (từ vùng 1 màn 3, D-058, D-063) | 0 | 0 | 1 | 0 | 0 | 2 |
 | Thủ cộng cho đơn vị mặt đất đứng trên | +10 | +20 | +30 | +10 | +40 | +10 |
 | Hồi máu đầu lượt cho đơn vị phe mình đứng trên | 2 phần mười tổng máu | 2 phần mười | 2 phần mười | 4 phần mười | 2 phần mười | 2 phần mười |
@@ -46,7 +46,7 @@ Cách tính ở bảng trên:
 
 - **Chiếm:** mỗi lượt trừ máu nhà đúng bằng số con còn lại của đội (D-027, D-033, D-052). Số lượt ghi ở bảng là khi đội đủ quân; đội đã mất quân thì lâu hơn.
 - **Thủ từ nhà:** mỗi điểm che chắn là Thủ +10 (I-396); quân bay không nhận (I-352); xe tăng xuyên 20 (I-436). Tổng Thủ kẹp 60 (D-050): gấu mèo (Thủ 30) nấp nhà lớn là chạm trần.
-- **Hồi máu:** tính theo phần mười tổng máu của đơn vị (I-360), mỗi phần mười tốn 10% giá đơn vị (D-029). Giá kiến là 1 nên 10% chưa ra số nguyên; cách xử lý ở I-281 (nhân nền kinh tế lên 10 lần), chưa chốt.
+- **Hồi máu:** tính theo phần mười tổng máu của đơn vị (I-360), mỗi phần mười tốn 10% giá đơn vị (D-029). Lương thực tính theo hàng nghìn (D-071) nên luôn ra số nguyên: hồi một phần mười cho kiến tốn 100 lương thực, cho vẹt nhỏ tốn 700.
 - **Gọi quân:** địch đứng trên nhà thì nhà đó không gọi được (D-027).
 - **Xăng (D-057 đến D-060):** xem phần 3.
 

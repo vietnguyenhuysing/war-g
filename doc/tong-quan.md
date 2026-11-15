@@ -47,7 +47,7 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Đơn vị đầu game chỉ khác nhau ở chỉ số gốc, không có khả năng đặc biệt; số lượt chiếm nhà chỉ theo số con | D-052 |
 | Kiến và chuột khác nhau nhiều: kiến đông, rẻ, chiếm nhà nhanh; chuột ít con mà đánh mạnh, một đội chuột hạ được hai đội kiến | D-053 |
 | Mỗi cặp cùng binh chủng có một con nặng (thắng khi đụng mặt) và một con nhẹ (nhanh, rẻ hoặc đông), khác giá | D-054 |
-| Cặp xe tăng: mèo nhanh, mạnh, bước 4, giá 5; gấu mèo trâu, bước 3, giá 6 | D-070 |
+| Cặp xe tăng: mèo nhanh, mạnh, bước 4, giá 5.000; gấu mèo trâu, bước 3, giá 6.000 | D-070 |
 | Mỗi loài một thẻ chỉ số với số cuối cùng; bảng binh chủng là số gốc | D-048 |
 | Chỉ số phần trăm vẽ thành thanh có mức tối đa; trang Con vật cũng có khối chỉ số | D-049 |
 | Mức tối đa: Thủ 60, né 40% (kể cả cộng dồn), giảm khi né 70%, sức phản đòn 100%; không đơn vị nào vượt qua | D-050 |
@@ -56,6 +56,7 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Né là xác suất cộng dồn: mỗi lần không né được thì tỷ lệ né tăng thêm, né được thì về gốc | D-019 (thay D-016) |
 | Đơn vị có máy móc tốn thêm xăng khi gọi | D-021 |
 | Chỉ hai tài nguyên: lương thực và xăng; không thêm loại thứ ba | D-062 |
+| Lương thực tính theo hàng nghìn như tiền game gốc: kiến 1.000, nhà nhỏ cho 1.000 mỗi lượt; xăng vẫn là số nhỏ | D-071 |
 
 Đang dùng nhưng chưa chốt số: công thức sát thương "số cá thể còn x Công x Khắc chế % x (100 − Thủ) %" (I-425) và toàn bộ con số ở trang [Chỉ số đơn vị](chi-so-dot-dau.md). Riêng mức tối đa của các chỉ số phần trăm đã chốt (D-050). Mức tối đa cho số con, tổng máu, sức đánh đang là đề xuất (I-457).
 

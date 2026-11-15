@@ -47,7 +47,7 @@ Mỗi loài một thẻ, xếp theo cặp cùng binh chủng: bên trái là phe
 | Thủ gốc | ▼ 10 (chuột 20) | ▲ 20 (kiến 10) | ▲ 15 (sóc 0) | ▼ 0 (chó 15) | ▼ 15 (gấu mèo 30) | ▲ 30 (mèo 15) | ▲ 10 (chim sẻ 0) | ▼ 0 (vẹt nhỏ 10) | ▼ 0 (ngỗng 20) | ▲ 20 (bồ câu 0) |
 | Bước đi | ▼ 3 (chuột 4) | ▲ 4 (kiến 3) | ▼ 5 (sóc 8) | ▲ 8 (chó 5) | ▲ 4 (gấu mèo 3) | ▼ 3 (mèo 4) | ▼ 4 (chim sẻ 7) | ▲ 7 (vẹt nhỏ 4) | ▲ 8 (ngỗng 5) | ▼ 5 (bồ câu 8) |
 | Né gốc | ▲ 6% (chuột 4%) | ▼ 4% (kiến 6%) | ▼ 4% (sóc 15%) | ▲ 15% (chó 4%) | ▲ 3% (gấu mèo 0%) | ▼ 0% (mèo 3%) | ▼ 3% (chim sẻ 12%) | ▲ 12% (vẹt nhỏ 3%) | ▲ 8% (ngỗng 0%) | ▼ 0% (bồ câu 8%) |
-| Giá: lương thực | ▲ 1 (chuột 2) | ▼ 2 (kiến 1) | ▼ 4 (sóc 3) | ▲ 3 (chó 4) | ▲ 5 (gấu mèo 6) | ▼ 6 (mèo 5) | ▼ 7 (chim sẻ 4) | ▲ 4 (vẹt nhỏ 7) | ▲ 3 (ngỗng 5) | ▼ 5 (bồ câu 3) |
+| Giá: lương thực | ▲ 1.000 (chuột 2.000) | ▼ 2.000 (kiến 1.000) | ▼ 4.000 (sóc 3.000) | ▲ 3.000 (chó 4.000) | ▲ 5.000 (gấu mèo 6.000) | ▼ 6.000 (mèo 5.000) | ▼ 7.000 (chim sẻ 4.000) | ▲ 4.000 (vẹt nhỏ 7.000) | ▲ 3.000 (ngỗng 5.000) | ▼ 5.000 (bồ câu 3.000) |
 | Chiếm nhà | Có: đủ quân trừ 30 máu nhà mỗi lượt | Có: đủ quân trừ 15 máu nhà mỗi lượt | Không | Không | Không | Không | Không | Không | Không | Không |
 | Vũ khí | Súng trường | Súng trường | Súng máy | Súng máy | Pháo xe tăng | Pháo xe tăng | Tên lửa | Tên lửa | Không có | Không có |
 | Lớp giáp | Không giáp | Không giáp | Giáp nhẹ | Giáp nhẹ | Giáp nặng | Giáp nặng | Bay thấp | Bay thấp | Bay | Bay |
@@ -119,7 +119,7 @@ Bảng dưới là bộ số chung của từng binh chủng, trước khi chỉ
 | Kiểu đi | Chân | Bánh | Xích | Bay | Bay |
 | Né gốc | 2% | 8% | 1% | 4% | 2% |
 | Giảm khi né | 50% | 50% | 30% | 50% | 50% |
-| Giá: lương thực | 1 | 3 | 5 | 6 | 3 |
+| Giá: lương thực | 1.000 | 3.000 | 5.000 | 6.000 | 3.000 |
 | Giá: xăng (từ vùng 1 màn 3) | 0 | 1 | 2 | 2 | 1 |
 | Chiếm nhà | Có, hệ số 1 | Không | Không | Không | Không |
 | Chở | – | – | – | – | 1 đơn vị bộ binh |
@@ -135,7 +135,7 @@ Nghĩa từng chỉ số và vì sao mỗi binh chủng một số:
 - **Xuyên che chắn (I-436):** bỏ qua bao nhiêu Thủ mà mục tiêu có nhờ ô đang đứng. Xe tăng 20: pháo bắn sập chỗ nấp, nên đây là quân moi bộ binh ra khỏi nhà. Xe jeep giỏi diệt bộ binh ngoài trống, xe tăng giỏi diệt bộ binh trong nhà.
 - **Tầm, bước, kiểu đi:** bảng bước tốn theo kiểu đi và ô dùng bảng ở [units.md](units.md) phần 7.
 - **Né gốc, giảm khi né:** theo luật né cộng dồn (D-019). Xe jeep nhanh nên né cao nhất; xe tăng to và chậm nên né thấp nhất và né được cũng chỉ giảm 30%.
-- **Giá:** người chơi gặp xăng từ vùng 1 màn 3, cùng xe jeep (D-063); màn 1 và 2 chỉ có bộ binh nên chưa cần xăng. Nếu nhân nền kinh tế lên 10 lần (I-281) thì nhân mọi giá lên 10.
+- **Giá:** người chơi gặp xăng từ vùng 1 màn 3, cùng xe jeep (D-063); màn 1 và 2 chỉ có bộ binh nên chưa cần xăng. Lương thực tính theo hàng nghìn như tiền của game gốc (D-071): kiến 1.000, nhà nhỏ cho 1.000 mỗi lượt. Xăng vẫn là số nhỏ.
 - **Tầm nhìn, chỗ:** để dành, chỉ dùng khi có sương mù (tầm nhìn) hoặc giới hạn quân theo chỗ (chỗ). Đã điền số để thấy vai trò: quân nhanh và quân bay nhìn xa; xe to chiếm nhiều chỗ.
 
 ### Mỗi cặp một con nặng, một con nhẹ (D-054)
@@ -144,11 +144,11 @@ Bảng số gốc ở trên chỉ còn để tham khảo và để đọc bảng
 
 | Cặp | Con nặng | Con nhẹ |
 |---|---|---|
-| Bộ binh | Chuột: 15 con, sức đánh 255, Thủ 20, giá 2 | Kiến: 30 con, 300 máu, rẻ (giá 1), chiếm nhà nhanh gấp đôi |
-| Xe jeep | Chó: 280 máu, sức đánh 180, Thủ 15, giá 4 | Sóc: bước 8, né 15%, giá 3 |
-| Xe tăng | Gấu mèo: 400 máu, Thủ 30, giá 6 | Mèo: bước 4, sức đánh 195, giá 5 (D-070) |
-| Trực thăng | Vẹt nhỏ: sức đánh 195, giá 7 | Chim sẻ: 10 con, bước 7, né 12%, giá 4 |
-| Máy bay vận chuyển | Ngỗng: 300 máu, Thủ 20, giá 5 | Bồ câu: bước 8, né 8%, giá 3 |
+| Bộ binh | Chuột: 15 con, sức đánh 255, Thủ 20, giá 2.000 | Kiến: 30 con, 300 máu, rẻ (giá 1.000), chiếm nhà nhanh gấp đôi |
+| Xe jeep | Chó: 280 máu, sức đánh 180, Thủ 15, giá 4.000 | Sóc: bước 8, né 15%, giá 3.000 |
+| Xe tăng | Gấu mèo: 400 máu, Thủ 30, giá 6.000 | Mèo: bước 4, sức đánh 195, giá 5.000 (D-070) |
+| Trực thăng | Vẹt nhỏ: sức đánh 195, giá 7.000 | Chim sẻ: 10 con, bước 7, né 12%, giá 4.000 |
+| Máy bay vận chuyển | Ngỗng: 300 máu, Thủ 20, giá 5.000 | Bồ câu: bước 8, né 8%, giá 3.000 |
 
 Giả lập bằng tools/sim-loai.js (đủ quân, đứng trên sàn, có né, 4000 lần mỗi trận):
 
@@ -282,16 +282,16 @@ Bảng trên dùng số gốc của binh chủng; phần này dùng số thật 
 
 **Theo giá** (máu hiệu dụng là máu tính cả Thủ; đòn trung bình là một đòn đủ quân lên năm loài phe kia, tính cả loài không đánh được là 0):
 
-| Loài | Giá | Máu hiệu dụng mỗi 1 lương thực | Đòn trung bình mỗi 1 lương thực | Bước |
+| Loài | Giá | Máu hiệu dụng mỗi 1.000 lương thực | Đòn trung bình mỗi 1.000 lương thực | Bước |
 |---|---|---|---|---|
-| Kiến | 1 | 333 | 54 | 3 |
-| Chuột | 2 | 159 | 49 | 4 |
-| Sóc | 3 + 1 xăng | 90 | 37 | 8 |
-| Chó | 4 + 1 xăng | 82 | 32 | 5 |
-| Mèo | 5 + 2 xăng | 71 | 20 | 4 |
-| Gấu mèo | 6 + 2 xăng | 95 | 14 | 3 |
-| Chim sẻ | 4 + 2 xăng | 50 | 22 | 7 |
-| Vẹt nhỏ | 7 + 2 xăng | 38 | 18 | 4 |
+| Kiến | 1.000 | 333 | 54 | 3 |
+| Chuột | 2.000 | 159 | 49 | 4 |
+| Sóc | 3.000 + 1 xăng | 90 | 37 | 8 |
+| Chó | 4.000 + 1 xăng | 82 | 32 | 5 |
+| Mèo | 5.000 + 2 xăng | 71 | 20 | 4 |
+| Gấu mèo | 6.000 + 2 xăng | 95 | 14 | 3 |
+| Chim sẻ | 4.000 + 2 xăng | 50 | 22 | 7 |
+| Vẹt nhỏ | 7.000 + 2 xăng | 38 | 18 | 4 |
 
 Lợi thế của từng binh chủng:
 
@@ -307,7 +307,7 @@ Lợi thế của từng binh chủng:
 
 - **Game gốc thì sao:** cùng phép đo cho Advance Wars 2 ở trang [Tham khảo](reference/README.md) phần 4. Dáng giống nhau (bộ binh hời nhất theo giá, quân nặng kém hời), khác lớn nhất là xe jeep của mình gánh cả việc của xe phòng không (I-521).
 - **Chó mạnh toàn diện** (I-519): đánh trước thắng 4 trên 5 loài địch; bị đánh trước thì chỉ thua gấu mèo. Sóc chỉ hơn chó ở 3 bước đi, mà giả lập này không có bản đồ nên chưa thấy được. Nếu chơi thử thấy chó quá dễ dùng thì xem lại.
-- **Vẹt nhỏ đắt và mỏng nhất theo giá** (I-520), nhưng là lời giải chính cho gấu mèo (đánh không bị trả, 100%). Giá 7 + 2 xăng làm người chơi phải cân nhắc trước khi gọi, giữ như vậy.
+- **Vẹt nhỏ đắt và mỏng nhất theo giá** (I-520), nhưng là lời giải chính cho gấu mèo (đánh không bị trả, 100%). Giá 7.000 lương thực + 2 xăng làm người chơi phải cân nhắc trước khi gọi, giữ như vậy.
 - **Kiến thua cả chim sẻ** khi đánh tay đôi (6%): đúng ý, kiến mạnh nhờ đông và rẻ, không nhờ đánh tay đôi.
 - Vòng khắc chế vẫn đúng: xe tăng thắng xe jeep, xe jeep thắng trực thăng, trực thăng thắng xe tăng; xe jeep là sát thủ của bộ binh.
 
