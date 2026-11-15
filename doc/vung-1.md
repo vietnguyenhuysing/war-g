@@ -199,7 +199,7 @@ Số đơn vị ghi theo đội đủ quân. "Gọi được" là binh chủng m
 | Dạy | Dùng hết những gì đã học |
 | Ghi chú thiết kế | Gấu mèo đầu đàn đứng yên trong ổ chờ người chơi tới, không bao giờ rời ổ (D-066). Ai đứng sát ổ thì bị nó đánh mỗi lượt, đánh nó thì bị đánh trả. Nó là xe tăng nên không bắn được quân bay: trực thăng là lời giải chính, nhưng địch có chim sẻ và sóc canh trời quanh ổ nên phải dọn chúng trước. Trùm đứng trong ổ nên ổ không gọi được quân (I-509); tiếp viện của địch ra từ 2 nhà to, nên người chơi phải cắt tiếp viện trước (đứng lên hoặc chiếm 2 nhà to) rồi mới vây trùm (I-510) |
 
-Gấu mèo đầu đàn (D-066, D-067; Công và Thủ là đề xuất):
+Gấu mèo đầu đàn (D-066, D-067, D-068; Công và Thủ là đề xuất):
 
 | Chỉ số | Số |
 |---|---|
@@ -208,7 +208,7 @@ Gấu mèo đầu đàn (D-066, D-067; Công và Thủ là đề xuất):
 | Công mỗi cá thể | 60 |
 | Thủ gốc | 30 |
 | Bước | 0: đứng yên trong ổ, không rời ổ (D-066) |
-| Đặc biệt | Tới lượt địch thì đánh đơn vị đứng trong tầm (sát ổ); bị đánh thì đánh trả như thường. Không có luật chặn sát thương (bỏ luật 40%, D-066). Không hồi máu trong ổ (D-067) |
+| Đặc biệt | Tới lượt địch thì đánh đơn vị đứng trong tầm (sát ổ); bị đánh thì đánh trả như thường. Có súng máy bắn được quân bay, sát thương bằng một nửa đòn chính, tức khắc chế 50% lên trực thăng (D-068); xe tăng thường thì không bắn được quân bay. Không có luật chặn sát thương (bỏ luật 40%, D-066). Không hồi máu trong ổ (D-067) |
 
 Giả lập trùm 750 máu, không hồi máu, đứng trong ổ (Thủ 30 + ổ 30, tools/sim-trum-1.js). Một đòn của mèo gây 117 máu, vẹt nhỏ 101, kiến 6, chó 11:
 
@@ -221,16 +221,16 @@ Giả lập trùm 750 máu, không hồi máu, đứng trong ổ (Thủ 30 + ổ
 
 Nếu trùm được hồi máu trong ổ như đơn vị thường (2 phần mười mỗi lượt) thì mèo + vẹt nhỏ không bao giờ hạ được, cần ít nhất 3 đơn vị mạnh đánh dồn (I-506, không dùng).
 
-Nếu chỉ dùng vẹt nhỏ (trùm là xe tăng nên hiện không bắn được quân bay; một đòn vẹt gây 101 máu; tối đa 4 đơn vị đứng sát ổ, ổ ở mép thì 3; I-508):
+Nếu chỉ dùng vẹt nhỏ (một đòn vẹt gây 101 máu; tối đa 4 đơn vị đứng sát ổ, ổ ở mép thì 3; I-508). Trùm đủ quân bắn vẹt nhỏ mất khoảng 81 máu, tức một phần ba đội vẹt:
 
-| Số vẹt nhỏ | Trùm không bắn được quân bay (hiện tại) | Trùm có súng máy bắn quân bay, khắc chế 30% (đề xuất I-507) |
+| Số vẹt nhỏ | Trùm có súng máy, một nửa sát thương (D-068) | Để so: trùm không bắn được quân bay |
 |---|---|---|
-| 1 | 8 lượt, không mất gì | không hạ được, mất vẹt |
-| 2 | 4 lượt, không mất gì | 28% hạ được trong 4 lượt, mất trung bình 0,7 vẹt |
-| 3 | 3 lượt, không mất gì | 3 lượt, không mất gì |
+| 1 | không hạ được, mất vẹt | 8 lượt, không mất gì |
+| 2 | không hạ được, mất cả 2 | 4 lượt, không mất gì |
+| 3 | 3 lượt, mất trung bình 0,6 vẹt | 3 lượt, không mất gì |
 | 4 | 2 lượt, không mất gì | 2 lượt, không mất gì |
 
-Không đội hình nào hạ được trùm trong 1 lượt. Gọi thêm 3 vẹt nhỏ tốn 21 lương thực và 6 xăng.
+Không đội hình nào hạ được trùm trong 1 lượt. Gọi thêm 3 vẹt nhỏ tốn 21 lương thực và 6 xăng. Đội hình trộn khi trùm có súng máy: mèo + vẹt nhỏ không hạ được và mất cả hai; mèo + 2 vẹt hạ sau khoảng 4 vòng, mất 1 con; 2 mèo + 2 vẹt hạ sau 2 vòng.
 
 ## 4. Danh sách đơn vị của vùng 1
 

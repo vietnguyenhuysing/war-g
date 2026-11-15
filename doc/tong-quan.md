@@ -89,6 +89,7 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Vùng 1 màn 1: 3 đội kiến đánh 1 đội chuột đủ quân nấp nhà nhỏ | D-065 |
 | Trùm vùng 1 (gấu mèo đầu đàn) đứng yên trong ổ, không rời ổ, đánh đơn vị trong tầm và đánh trả; không có luật chặn sát thương | D-066 |
 | Trùm vùng 1 có 750 máu (vượt trần 600 của đơn vị thường), không hồi máu trong ổ | D-067 |
+| Trùm vùng 1 bắn được quân bay bằng súng máy, sát thương một nửa đòn chính (khắc chế 50%) | D-068 |
 | Vùng 1 "Bí ẩn trong khu phố": phe trong nhà đấu phe ngoài vườn | D-042 |
 | Làm theo phase, mỗi phase kết thúc bằng thứ chơi thử được | D-015 |
 
