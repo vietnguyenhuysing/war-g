@@ -39,6 +39,8 @@ Thay cho bảng 7 màn cũ trong [regions.md](regions.md) (I-136), vì đội h�
 
 Số đơn vị ghi theo đội đủ quân. "Gọi được" là binh chủng mình gọi thêm được ở nhà lớn và nhà to.
 
+**Giả lập trong trang này chỉ tính đánh nhau thuần:** vài đơn vị đứng sát nhau đánh qua lại tới khi một bên hết, có tính né, đánh trả, Thủ của ô đang đứng. Không tính bản đồ, đường đi, ai tới trước, gọi thêm quân, lương thực và xăng, chiếm nhà qua lại, máy chọn nước đi khôn hay dở. Nên con số chỉ trả lời "đụng nhau thì ai thắng", chưa trả lời "màn này dễ hay khó"; cái sau phải chơi thử mới biết (D-005), hoặc dùng giả lập trọn màn khi đã có code (I-517).
+
 ### Màn 1: Bát cơm trống trơn
 
 | Mục | Nội dung |
