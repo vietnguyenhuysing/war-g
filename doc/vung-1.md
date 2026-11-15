@@ -197,7 +197,7 @@ Số đơn vị ghi theo đội đủ quân. "Gọi được" là binh chủng m
 | Thắng | Hạ gấu mèo đầu đàn và chiếm ổ |
 | Lượt mục tiêu | 18 |
 | Dạy | Dùng hết những gì đã học |
-| Ghi chú thiết kế | Gấu mèo đầu đàn đứng yên trong ổ chờ người chơi tới, không bao giờ rời ổ (D-066). Ai đứng sát ổ thì bị nó đánh mỗi lượt, đánh nó thì bị đánh trả. Nó là xe tăng nên không bắn được quân bay: trực thăng là lời giải chính, nhưng địch có chim sẻ và sóc canh trời quanh ổ nên phải dọn chúng trước |
+| Ghi chú thiết kế | Gấu mèo đầu đàn đứng yên trong ổ chờ người chơi tới, không bao giờ rời ổ (D-066). Ai đứng sát ổ thì bị nó đánh mỗi lượt, đánh nó thì bị đánh trả. Nó là xe tăng nên không bắn được quân bay: trực thăng là lời giải chính, nhưng địch có chim sẻ và sóc canh trời quanh ổ nên phải dọn chúng trước. Trùm đứng trong ổ nên ổ không gọi được quân (I-509); tiếp viện của địch ra từ 2 nhà to, nên người chơi phải cắt tiếp viện trước (đứng lên hoặc chiếm 2 nhà to) rồi mới vây trùm (I-510) |
 
 Gấu mèo đầu đàn (D-066, D-067; Công và Thủ là đề xuất):
 
