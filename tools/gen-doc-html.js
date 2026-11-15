@@ -153,25 +153,25 @@ function cards(lines, ctx) {
       const c = parse(cell(label, col));
       let sub = c.base ? 'gốc ' + c.base : '';
       if (label === 'Tổng máu') sub = `${parse(cell('Số cá thể', col)).val} con × ${parse(cell('Máu mỗi cá thể', col)).val}` + (c.base ? ', gốc ' + c.base : '');
-      return `<div class="tile ${c.mark}"><span>${short}</span><b>${arrow(c.mark)}${inline(c.val, ctx)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</div>`;
+      return `<div class="lc-tile${c.mark ? ' lc-' + c.mark : ''}"><span>${short}</span><b>${arrow(c.mark)}${inline(c.val, ctx)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</div>`;
     }).join('');
     const kv = rows.filter(r => !HIDE.has(r[0]) && r[col] && r[col] !== '–').map(r => {
       const c = parse(r[col]);
       const note = [c.base ? 'gốc ' + c.base : '', c.rest].filter(Boolean).join('; ');
-      return `<li><span>${inline(r[0], ctx)}</span><b class="${c.mark}">${arrow(c.mark)}${inline(c.val, ctx)}</b>${note ? `<small>${inline(note, ctx)}</small>` : ''}</li>`;
+      return `<li><span>${inline(r[0], ctx)}</span><b class="${c.mark ? 'lc-' + c.mark : ''}">${arrow(c.mark)}${inline(c.val, ctx)}</b>${note ? `<small>${inline(note, ctx)}</small>` : ''}</li>`;
     }).join('');
     const side = slug(cell('Phe', col));
     g.cards.push({ name, id: 'loai-' + slug(name), icon: cell('Biểu tượng', col), html:
-      `<article class="card s-${side}" id="loai-${slug(name)}">` +
-      `<header><span class="ic">${esc(cell('Biểu tượng', col))}</span><div><h4>${esc(name)}</h4>` +
-      `<span class="sub">${esc(kind)} · ${esc(cell('Phe', col))} · có từ màn ${esc(cell('Có từ màn', col))}</span></div></header>` +
-      `<p class="trait">${inline(cell('Nét riêng', col), ctx)}</p>` +
-      `<p class="pm">${up.map(t => `<span class="up">▲ ${inline(t, ctx)}</span>`).join('')}${down.map(t => `<span class="down">▼ ${inline(t, ctx)}</span>`).join('')}` +
+      `<article class="lc-card lc-${side}" id="loai-${slug(name)}">` +
+      `<header><span class="lc-ic">${esc(cell('Biểu tượng', col))}</span><div><h4>${esc(name)}</h4>` +
+      `<span class="lc-sub">${esc(kind)} · ${esc(cell('Phe', col))} · có từ màn ${esc(cell('Có từ màn', col))}</span></div></header>` +
+      `<p class="lc-trait">${inline(cell('Nét riêng', col), ctx)}</p>` +
+      `<p class="lc-pm">${up.map(t => `<span class="lc-up">▲ ${inline(t, ctx)}</span>`).join('')}${down.map(t => `<span class="lc-down">▼ ${inline(t, ctx)}</span>`).join('')}` +
       `${!up.length && !down.length ? '<span>Đúng số gốc của binh chủng</span>' : ''}</p>` +
-      `<div class="tiles">${tiles}</div><ul class="kv">${kv}</ul></article>` });
+      `<div class="lc-tiles">${tiles}</div><ul class="lc-kv">${kv}</ul></article>` });
   });
-  const jump = `<nav class="jump">${groups.flatMap(g => g.cards).map(c => `<a href="#${c.id}"><span>${esc(c.icon)}</span>${esc(c.name)}</a>`).join('')}</nav>`;
-  return jump + groups.map(g => `<section class="pair"><div class="pair-h">${esc(g.kind)}</div><div class="pair-g">${g.cards.map(c => c.html).join('')}</div></section>`).join('\n');
+  const jump = `<nav class="lc-jump">${groups.flatMap(g => g.cards).map(c => `<a href="#${c.id}"><span>${esc(c.icon)}</span>${esc(c.name)}</a>`).join('')}</nav>`;
+  return '<div class="lc-wrap">' + jump + groups.map(g => `<section class="lc-pair"><div class="lc-pair-h">${esc(g.kind)}</div><div class="lc-pair-g">${g.cards.map(c => c.html).join('')}</div></section>`).join('\n') + '</div>';
 }
 
 function list(lines, ctx) {
@@ -246,13 +246,11 @@ const CSS = `
 :root{--bg:#f6f3ea;--ink:#23211c;--muted:#6a6558;--line:#d6cfbc;--panel:#fffdf7;--head:#efe9d9;--link:#1c5cab;--hl:#fff3b0;
 --p-new:#dbe9fb;--p-new-i:#1c4f8f;--p-review:#fde7c2;--p-review-i:#8a5300;--p-fixed:#cfeccf;--p-fixed-i:#1f6a1f;--p-done:#a9dba9;--p-done-i:#174f17;
 --p-hold:#e6e2d8;--p-hold-i:#5c574b;--p-drop:#f6d0d0;--p-drop-i:#8c2020;--p-draft:#e4dcf9;--p-draft-i:#4b3290;--p-ask:#ffe27a;--p-ask-i:#5a4600;
---h1:#dbe9fb;--h2:#a9cbf3;--h3:#6fa5e8;--h4:#2a78d6;--h5:#1c5cab;--h0:#f2efe6;
---c-in:#2a78d6;--c-out:#3f8a3a;--up:#1f6a1f;--up-bg:#e3f4e1;--down:#a12d2d;--down-bg:#fbe5e3}
+--h1:#dbe9fb;--h2:#a9cbf3;--h3:#6fa5e8;--h4:#2a78d6;--h5:#1c5cab;--h0:#f2efe6}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1e22;--ink:#ecebe6;--muted:#a5a39b;--line:#3c3e46;--panel:#26282e;--head:#2e3037;--link:#86b6ef;--hl:#4a4320;
 --p-new:#1d3557;--p-new-i:#b9d4f7;--p-review:#4a3713;--p-review-i:#f5d08a;--p-fixed:#1f3d22;--p-fixed-i:#a8dfa8;--p-done:#2b5a2b;--p-done-i:#d4f2d4;
 --p-hold:#36363a;--p-hold-i:#c4c1b8;--p-drop:#4a2222;--p-drop-i:#f2b3b3;--p-draft:#33295a;--p-draft-i:#d2c6f7;--p-ask:#5a4a10;--p-ask-i:#ffe9a0;
---h1:#1d3557;--h2:#1c4f8f;--h3:#2a78d6;--h4:#5598e7;--h5:#a9cbf3;--h0:#2a2b30;
---c-in:#5598e7;--c-out:#6dbb66;--up:#9fdc98;--up-bg:#1f3d22;--down:#f2a7a7;--down-bg:#4a2222}}
+--h1:#1d3557;--h2:#1c4f8f;--h3:#2a78d6;--h4:#5598e7;--h5:#a9cbf3;--h0:#2a2b30}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 main{max-width:1100px;margin:0 auto;padding:16px 16px 48px}
@@ -298,36 +296,43 @@ details.toc a{text-decoration:none}
 .filter input,.filter select{font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}
 .filter input{flex:1;min-width:180px}.filter .n{color:var(--muted);font-size:14px}
 .hide{display:none}
-.jump{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
-.jump a{display:inline-flex;gap:5px;align-items:center;padding:3px 10px;border:1px solid var(--line);border-radius:999px;background:var(--panel);text-decoration:none;font-size:14px;color:var(--ink)}
-.pair{margin:18px 0}.pair-h{font-weight:700;color:var(--muted);font-size:14px;text-transform:uppercase;letter-spacing:.04em;margin:0 0 6px}
-.pair-g{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.card{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--side);border-radius:10px;padding:12px 14px;scroll-margin-top:100px;min-width:0}
-.card:target{box-shadow:0 0 0 3px var(--hl)}
-.s-trong-nha{--side:var(--c-in)}.s-ngoai-vuon{--side:var(--c-out)}
-.card header{display:flex;gap:10px;align-items:center}
-.card .ic{font-size:34px;line-height:1}
-.card h4{margin:0;font-size:20px}
-.card .sub{font-size:13px;color:var(--muted)}
-.card .trait{margin:8px 0 4px;font-style:italic}
-.card .pm{margin:4px 0 10px;display:flex;flex-wrap:wrap;gap:6px;font-size:14px}
-.card .pm span{padding:1px 8px;border-radius:999px;font-weight:600}
-.up{color:var(--up)}.down{color:var(--down)}
-.card .pm .up{background:var(--up-bg)}.card .pm .down{background:var(--down-bg)}
-.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
-.tile{border:1px solid var(--line);border-radius:8px;padding:5px 8px;background:var(--bg)}
-.tile span{display:block;font-size:12px;color:var(--muted)}
-.tile b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
-.tile small{display:block;font-size:12px;color:var(--muted)}
-.tile.up{background:var(--up-bg);border-color:var(--up)}.tile.up b{color:var(--up)}
-.tile.down{background:var(--down-bg);border-color:var(--down)}.tile.down b{color:var(--down)}
-.kv{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;column-gap:16px;font-size:14px}
-.kv li{display:flex;flex-wrap:wrap;gap:0 8px;justify-content:space-between;border-bottom:1px dotted var(--line);padding:3px 0;margin:0}
-.kv li span{color:var(--muted)}.kv li small{flex-basis:100%;color:var(--muted);font-size:12px}
-@media (max-width:760px){.pair-g{grid-template-columns:1fr}}
-@media (max-width:420px){.kv{grid-template-columns:1fr}}
 footer{max-width:1100px;margin:0 auto;padding:0 16px 32px;color:var(--muted);font-size:13px}
 @media (max-width:600px){body{font-size:15px}h1{font-size:24px}h2{font-size:20px}table{font-size:14px}th,td{padding:6px 8px}}
+`;
+
+// CSS của thẻ từng loài: dùng chung cho trang sinh từ md và brainstorm.html (chủ đề 15).
+// Chỉ dựa vào các biến --bg, --ink, --muted, --line, --panel mà cả hai trang đều có.
+const CARD_CSS = `
+.lc-wrap{--lc-in:#2a78d6;--lc-out:#3f8a3a;--lc-up:#1f6a1f;--lc-up-bg:#e3f4e1;--lc-down:#a12d2d;--lc-down-bg:#fbe5e3}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .lc-wrap{--lc-in:#5598e7;--lc-out:#6dbb66;--lc-up:#9fdc98;--lc-up-bg:#1f3d22;--lc-down:#f2a7a7;--lc-down-bg:#4a2222}}
+:root[data-theme="dark"] .lc-wrap{--lc-in:#5598e7;--lc-out:#6dbb66;--lc-up:#9fdc98;--lc-up-bg:#1f3d22;--lc-down:#f2a7a7;--lc-down-bg:#4a2222}
+.lc-jump{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.lc-jump a{display:inline-flex;gap:5px;align-items:center;padding:3px 10px;border:1px solid var(--line);border-radius:999px;background:var(--panel);text-decoration:none;font-size:14px;color:var(--ink)}
+.lc-pair{margin:18px 0}.lc-pair-h{font-weight:700;color:var(--muted);font-size:14px;text-transform:uppercase;letter-spacing:.04em;margin:0 0 6px}
+.lc-pair-g{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lc-card{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-top:4px solid var(--lc-side);border-radius:10px;padding:12px 14px;scroll-margin-top:100px;min-width:0;text-align:left}
+.lc-card:target{box-shadow:0 0 0 3px var(--hl,#ffd84d)}
+.lc-trong-nha{--lc-side:var(--lc-in)}.lc-ngoai-vuon{--lc-side:var(--lc-out)}
+.lc-card header{display:flex;gap:10px;align-items:center}
+.lc-ic{font-size:34px;line-height:1}
+.lc-card h4{margin:0;font-size:20px;line-height:1.3}
+.lc-sub{font-size:13px;color:var(--muted)}
+.lc-trait{margin:8px 0 4px;font-style:italic}
+.lc-pm{margin:4px 0 10px;display:flex;flex-wrap:wrap;gap:6px;font-size:14px}
+.lc-pm span{padding:1px 8px;border-radius:999px;font-weight:600}
+.lc-up{color:var(--lc-up)}.lc-down{color:var(--lc-down)}
+.lc-pm .lc-up{background:var(--lc-up-bg)}.lc-pm .lc-down{background:var(--lc-down-bg)}
+.lc-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
+.lc-tile{border:1px solid var(--line);border-radius:8px;padding:5px 8px;background:var(--bg)}
+.lc-tile span{display:block;font-size:12px;color:var(--muted)}
+.lc-tile b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.lc-tile small{display:block;font-size:12px;color:var(--muted)}
+.lc-tile.lc-up{background:var(--lc-up-bg);border-color:var(--lc-up)}.lc-tile.lc-down{background:var(--lc-down-bg);border-color:var(--lc-down)}
+.lc-kv{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;column-gap:16px;font-size:14px}
+.lc-kv li{display:flex;flex-wrap:wrap;gap:0 8px;justify-content:space-between;border-bottom:1px dotted var(--line);padding:3px 0;margin:0}
+.lc-kv li span{color:var(--muted)}.lc-kv li small{flex-basis:100%;color:var(--muted);font-size:12px}
+@media (max-width:760px){.lc-pair-g{grid-template-columns:1fr}}
+@media (max-width:420px){.lc-kv{grid-template-columns:1fr}}
 `;
 
 const JS = `
@@ -377,7 +382,7 @@ function page(src, outName) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <!-- Sinh từ ${srcLabel} bằng: node tools/gen-doc-html.js. Đừng sửa tay. -->
-<style>${CSS}</style>
+<style>${CSS}${CARD_CSS}</style>
 </head>
 <body>
 <main>
@@ -401,7 +406,18 @@ for (const [src, out] of PAGES) {
 // Trang gốc viết tay: chỉ gắn lại thanh liên kết và đổi link md
 const bs = path.join(OUT, 'brainstorm.html');
 if (fs.existsSync(bs)) {
-  fs.writeFileSync(bs, links.finish(fs.readFileSync(bs, 'utf8'), 'brainstorm.html'));
+  let bsHtml = fs.readFileSync(bs, 'utf8');
+  if (bsHtml.includes('<!--lc-cards-->')) {
+    const L = fs.readFileSync(path.join(DOC, 'chi-so-dot-dau.md'), 'utf8').replace(/\r\n/g, '\n').split('\n');
+    let k = L.findIndex(l => l.trim() === '<!--the-loai-->') + 1;
+    while (!L[k].trim()) k++;
+    const buf = [];
+    while (k < L.length && L[k].trim().startsWith('|')) buf.push(L[k++]);
+    const html = cards(buf, { srcDir: '.', outName: 'brainstorm.html' });
+    bsHtml = bsHtml.replace(/<!--lc-cards-->[\s\S]*?<!--\/lc-cards-->/,
+      () => '<!--lc-cards--><!-- Sinh từ bảng thẻ trong doc/chi-so-dot-dau.md bằng tools/gen-doc-html.js. Đừng sửa tay. -->\n<style>' + CARD_CSS + '</style>\n' + html + '\n<!--/lc-cards-->');
+  }
+  fs.writeFileSync(bs, links.finish(bsHtml, 'brainstorm.html'));
   console.log('updated doc/html/brainstorm.html');
 }
 

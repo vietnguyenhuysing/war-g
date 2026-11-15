@@ -158,7 +158,8 @@ document.addEventListener('keydown',function(e){if(e.key==='/'&&document.activeE
 // srcDir: thư mục (tính từ doc/) mà các link tương đối trong trang được viết theo.
 function finish(html, current, srcDir = '.') {
   const path = require('path').posix;
-  html = html.replace(/<!--dl-nav-->[\s\S]*?<!--\/dl-nav-->/g, '').replace(/<!--dl-codes-->[\s\S]*?<!--\/dl-codes-->/g, '');
+  // Bỏ cả dòng xuống mà lần chèn trước thêm vào, để chạy lại nhiều lần không sinh thêm dòng trống
+  html = html.replace(/\n?<!--dl-nav-->[\s\S]*?<!--\/dl-nav-->/g, '').replace(/<!--dl-codes-->[\s\S]*?<!--\/dl-codes-->\n?/g, '');
   html = html.replace(/href="(?:\.\.\/)?html\/([^"]+)"/g, 'href="$1"');
   html = html.replace(/href="([^"#:]+\.md|animals\/?)(?:#([^"]*))?"/g, (m, p, hash) => {
     const rel = path.normalize(path.join(srcDir, p)).replace(/\/$/, '');
