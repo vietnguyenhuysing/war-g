@@ -50,4 +50,5 @@
 | `sim-loai.js` | Giả lập đánh nhau giữa 10 loài, lấy số thẳng từ bảng thẻ và bảng khắc chế trong chi-so-dot-dau.md: một đòn đầu của mọi cặp, đấu tay đôi, báo chỗ vượt trần. Thử số khác bằng file JSON (D-054) |
 | `sim-man-1.js` | Giả lập màn 1 vùng 1: 1 đến 3 đội kiến đánh 1 đội chuột (đứng sàn, nấp nhà nhỏ, còn 10 con), bên nào đánh trước; in tỉ lệ thắng và số đội kiến mất (I-499) |
 | `sim-trum-1.js` | Giả lập trùm vùng 1 đứng yên trong ổ: một đòn của từng loài vào trùm, và các đội hình phe mình cần bao nhiêu vòng để hạ trùm, với máu 600 hoặc 750, có hoặc không hồi máu (I-505, I-506) |
+| `so-sanh-loai.js` | So sánh lợi thế giữa các loài vùng 1: đấu tay đôi mọi cặp hai phe (ai đánh trước), máu hiệu dụng và sát thương tính theo giá |
 | `serve-doc.js` | Mở thư mục doc qua http://localhost:8737 để xem thử |

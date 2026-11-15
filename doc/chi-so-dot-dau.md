@@ -258,6 +258,58 @@ Những điều bảng này cho thấy:
 - **Sức phản đòn tạo hai kiểu quân:** bộ binh đánh xe jeep chỉ mất 41% (xe jeep trả 70% sức), nhưng xe jeep đánh bộ binh vẫn gây 59%. Xe jeep mạnh khi chủ động, yếu khi bị bắt.
 - **Nấp nhà thì sợ xe tăng:** đội chuột trong nhà (Thủ +20) bị xe jeep đánh mất 47%, bị xe tăng đánh vẫn mất 48% như đứng ngoài trống, vì xe tăng xuyên che chắn.
 
+### So sánh lợi thế giữa các loài (số trên thẻ, 2026-11-15)
+
+Bảng trên dùng số gốc của binh chủng; phần này dùng số thật trên thẻ từng loài. Chạy lại bằng tools/so-sanh-loai.js. Chỉ là đánh nhau thuần: đủ quân, đứng sàn, có né, không có bản đồ, đường đi hay tiền (xem ghi chú ở trang Vùng 1).
+
+**Phe mình đánh trước** (hàng đánh cột), phần trăm số lần thắng tới chết:
+
+| Mình \ Địch | Chuột | Sóc | Gấu mèo | Chim sẻ | Ngỗng |
+|---|---|---|---|---|---|
+| Kiến | 3% | 0% | 0% | 6% | 100% |
+| Chó | 100% | 100% | 0% | 100% | 100% |
+| Mèo | 100% | 100% | 9% | không với tới | không với tới |
+| Vẹt nhỏ | 100% | 0% | 100% | 100% | 100% |
+
+**Địch đánh trước**, phần trăm số lần địch thắng:
+
+| Địch \ Mình | Kiến | Chó | Mèo | Vẹt nhỏ | Bồ câu |
+|---|---|---|---|---|---|
+| Chuột | 100% | 0% | 0% | 0% | 100% |
+| Sóc | 100% | 11% | 0% | 98% | 100% |
+| Gấu mèo | 100% | 100% | 97% | không với tới | không với tới |
+| Chim sẻ | 99% | 0% | 100% | 0% | 100% |
+
+**Theo giá** (máu hiệu dụng là máu tính cả Thủ; đòn trung bình là một đòn đủ quân lên năm loài phe kia, tính cả loài không đánh được là 0):
+
+| Loài | Giá | Máu hiệu dụng mỗi 1 lương thực | Đòn trung bình mỗi 1 lương thực | Bước |
+|---|---|---|---|---|
+| Kiến | 1 | 333 | 54 | 3 |
+| Chuột | 2 | 159 | 49 | 4 |
+| Sóc | 3 + 1 xăng | 90 | 37 | 8 |
+| Chó | 4 + 1 xăng | 82 | 32 | 5 |
+| Mèo | 5 + 2 xăng | 71 | 20 | 4 |
+| Gấu mèo | 6 + 2 xăng | 95 | 14 | 3 |
+| Chim sẻ | 4 + 2 xăng | 50 | 22 | 7 |
+| Vẹt nhỏ | 7 + 2 xăng | 38 | 18 | 4 |
+
+Lợi thế của từng binh chủng:
+
+| Binh chủng | Thắng | Thua | Lợi thế thật |
+|---|---|---|---|
+| Bộ binh | Gần như không thắng ai khi đánh tay đôi (chuột thắng kiến) | Mọi đơn vị chiến đấu | Rẻ nhất, bền nhất và gây nhiều sát thương nhất tính theo giá; đơn vị duy nhất chiếm được nhà. Mạnh khi bu đông |
+| Xe jeep | Bộ binh, trực thăng, máy bay vận chuyển; con nặng (chó) thắng con nhẹ (sóc) | Xe tăng | Toàn diện nhất: đánh được cả năm loại, nhanh. Chó thắng 4 trên 5 loài địch khi đánh trước |
+| Xe tăng | Xe jeep, bộ binh; gấu mèo thắng mèo | Trực thăng (không với tới quân bay) | Lì đòn: gấu mèo bền nhất tính theo giá sau bộ binh. Nhưng gây ít sát thương nhất theo giá |
+| Trực thăng | Xe tăng, bộ binh; vẹt nhỏ thắng chim sẻ | Xe jeep | Đánh mạnh, bay qua đồ đạc, nhưng mỏng và đắt nhất tính theo độ bền |
+| Máy bay vận chuyển | Không đánh | Mọi loại đánh được nó | Đi xa nhất (bồ câu 8 bước), chở bộ binh qua chỗ đi bộ không tới |
+
+Điểm cần để ý khi chơi thử:
+
+- **Chó mạnh toàn diện** (I-519): đánh trước thắng 4 trên 5 loài địch; bị đánh trước thì chỉ thua gấu mèo. Sóc chỉ hơn chó ở 3 bước đi, mà giả lập này không có bản đồ nên chưa thấy được. Nếu chơi thử thấy chó quá dễ dùng thì xem lại.
+- **Vẹt nhỏ đắt và mỏng nhất theo giá** (I-520), nhưng là lời giải chính cho gấu mèo (đánh không bị trả, 100%). Giá 7 + 2 xăng làm người chơi phải cân nhắc trước khi gọi, giữ như vậy.
+- **Kiến thua cả chim sẻ** khi đánh tay đôi (6%): đúng ý, kiến mạnh nhờ đông và rẻ, không nhờ đánh tay đôi.
+- Vòng khắc chế vẫn đúng: xe tăng thắng xe jeep, xe jeep thắng trực thăng, trực thăng thắng xe tăng; xe jeep là sát thủ của bộ binh.
+
 ## 8. Máy bay vận chuyển (I-430)
 
 - Chở được một đơn vị bộ binh. Bộ binh đi vào ô máy bay để lên. Máy bay chưa đi trong lượt đó thì vẫn bay được, tới nơi thả bộ binh xuống một ô kề; bộ binh vừa xuống thì đứng yên tới hết lượt.
