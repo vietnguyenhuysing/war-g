@@ -61,9 +61,24 @@ Mỗi loài một thẻ, xếp theo cặp cùng binh chủng: bên trái là phe
 | Giá: xăng (từ phase 5) | 0 | 0 | 1 | 1 | 2 | 2 | 2 | 2 | 1 | 1 |
 | Tầm nhìn (để dành) | 2 ô | 2 ô | 4 ô | 4 ô | 2 ô | 2 ô | 4 ô | 4 ô | 3 ô | 3 ô |
 | Chỗ (để dành) | 1 | 1 | 2 | 2 | 3 | 3 | 3 | 3 | 2 | 2 |
+| Trang con vật | kien | chuot-cong | cho | soc | meo | gau-meo | vet | chim-se | bo-cau | ngong |
 | Nét riêng | Kiến tha lâu đầy tổ; nhỏ và sát nhau nên không né được | Chạy nhanh, nhưng mải gặm hơn là giữ chỗ | Cắn mạnh; to xác nên khó né | Lanh lẹ nhưng cắn yếu | Nhanh nhẹn, ít lì | To béo, lì đòn, chậm | Bám chắc, ít bị hạ; bay vòng vèo nên chậm | Bay nhanh, mổ nhẹ | Bay đường xa giỏi, thân mảnh | To, chắc, bay chậm |
 
-Dev đọc bảng trên như sau: mỗi cột là một loài; ô có ▲ hoặc ▼ là ô khác số gốc, số gốc ghi trong ngoặc. Đổi số gốc của binh chủng hoặc đặc tính loài thì sửa cả bảng này, bảng số gốc và bảng đặc tính ở dưới.
+Dev đọc bảng trên như sau: mỗi cột là một loài; ô có ▲ hoặc ▼ là ô khác số gốc, số gốc ghi trong ngoặc. Dòng "Trang con vật" là tên file trong doc/animals/, để trang Con vật gắn đúng thẻ vào đúng loài. Đổi số gốc của binh chủng hoặc đặc tính loài thì sửa cả bảng này, bảng số gốc và bảng đặc tính ở dưới.
+
+### Mức tối đa của các chỉ số tính bằng phần trăm (I-454)
+
+Bốn chỉ số dưới đây tính bằng phần trăm. Trên thẻ, mỗi chỉ số là một thanh: cả thanh là mức tối đa, phần tô màu là số của loài, vạch đen là số gốc của binh chủng. Mức tối đa cũng là luật: cộng hết mọi thứ (ô đang đứng, cường hoá, đồ vật, né cộng dồn) cũng không đơn vị nào vượt qua.
+
+<!--muc-toi-da-->
+| Chỉ số | Tối đa | Tính vào đâu | Vì sao |
+|---|---|---|---|
+| Thủ | 60 | Thủ gốc + Thủ từ ô + cường hoá, sau khi trừ xuyên che chắn | Đòn nào cũng còn ít nhất 40% sức; không ai thành bất tử khi nấp nhà (đã có ở phần 6) |
+| Né | 40% | Tỷ lệ né lúc bị đánh, kể cả phần cộng dồn (D-019) | Lúc nào bị trúng cũng dễ hơn né được, nên người chơi vẫn tính trước được trận đánh |
+| Giảm khi né | 70% | Phần sát thương bớt đi khi né được | Né được vẫn ăn ít nhất 30% đòn, không có cú né "miễn nhiễm" |
+| Sức phản đòn | 100% | Sức đánh trả so với sức đánh chủ động | Không ai đánh trả mạnh hơn khi tự mình ra đòn, nên đánh trước luôn có lợi |
+
+Hiện chưa loài nào chạm mức tối đa: Thủ cao nhất là 25 (gấu mèo), né gốc cao nhất 12% (sóc). Sóc né cộng dồn 12, 24, 36 rồi dừng ở 40.
 
 ### Số gốc của binh chủng
 

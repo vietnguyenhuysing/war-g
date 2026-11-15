@@ -8,6 +8,7 @@
 'use strict';
 const fs = require('fs');
 const path = require('path');
+const stat = require('./stat-cards.js');
 
 const ROOT = path.resolve(__dirname, '..');
 const DOC = path.join(ROOT, 'doc');
@@ -217,7 +218,9 @@ function card(a) {
           <dt>Gia nhập</dt><dd>${inline(sum['Gia nhập'] || '–')}</dd>
           ${sum['Để dành'] && sum['Để dành'] !== '–' ? `<dt>Để dành</dt><dd>${inline(sum['Để dành'])}</dd>` : ''}
           <dt>Đặc tính</dt><dd>${nw(esc(trait))}</dd>
-        </dl>
+        </dl>${stat.embedHtml(fm.id) ? `
+        <h4>Chỉ số</h4>
+        ${stat.embedHtml(fm.id)}` : ''}
         <h4>Tính cách</h4>
         <div class="md">${blocks(personality)}</div>
         <h4>Hình ảnh</h4>
@@ -414,6 +417,7 @@ const html = `<!doctype html>
   footer { margin-top: 48px; padding-top: 14px; border-top: 2px dashed var(--line); font-size: 14px; color: var(--muted); }
   footer p { margin: 6px 0 0; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+${stat.CARD_CSS}
 </style>
 </head>
 <body>

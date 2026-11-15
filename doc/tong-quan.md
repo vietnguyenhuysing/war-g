@@ -8,7 +8,7 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 |---|---|
 | Ý tưởng nào cũng có, kể cả ý bỏ | [Ý tưởng](ideas.md) |
 | Đã chốt gì, vì sao, ngày nào | [Quyết định](decisions.md) |
-| Thẻ chỉ số của từng con (Công, Thủ, máu, bước, giá, điểm mạnh, điểm yếu) | [Chỉ số đơn vị, phần thẻ từng loài](chi-so-dot-dau.md#the-tung-loai-so-dung-trong-game-d-048) |
+| Thẻ chỉ số của từng con (Công, Thủ, máu, bước, giá, điểm mạnh, điểm yếu, thanh phần trăm) | [Chỉ số đơn vị, phần thẻ từng loài](chi-so-dot-dau.md#the-tung-loai-so-dung-trong-game-d-048); cũng hiện trong thẻ từng loài ở [Con vật](animals/README.md) |
 | Số gốc của binh chủng, công thức sát thương, ai khắc ai | [Chỉ số đơn vị](chi-so-dot-dau.md) |
 | Các màn của vùng 1, quân hai bên ở từng màn, trùm | [Vùng 1](vung-1.md) |
 | Danh sách 20 vùng, số màn mỗi vùng, luật mới của từng vùng | [20 vùng](regions.md) |
@@ -42,12 +42,13 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Mỗi binh chủng có số riêng ở mọi chỉ số | D-044 |
 | Hai loài cùng binh chủng chênh nhau một chút: một điểm mạnh, một điểm yếu, cùng giá | D-045 |
 | Mỗi loài một thẻ chỉ số với số cuối cùng; bảng binh chủng là số gốc | D-048 |
+| Chỉ số phần trăm vẽ thành thanh có mức tối đa; trang Con vật cũng có khối chỉ số | D-049 |
 | Máu và số cá thể là hai chỉ số riêng; mất máu thì mất cá thể | D-033 |
 | Sức đánh giảm theo số cá thể còn lại | D-034 |
 | Né là xác suất cộng dồn: mỗi lần không né được thì tỷ lệ né tăng thêm, né được thì về gốc | D-019 (thay D-016) |
 | Đơn vị có máy móc tốn thêm xăng khi gọi | D-021 |
 
-Đang dùng nhưng chưa chốt số: công thức sát thương "số cá thể còn x Công x Khắc chế % x (100 − Thủ) %" (I-425) và toàn bộ con số ở trang [Chỉ số đơn vị](chi-so-dot-dau.md).
+Đang dùng nhưng chưa chốt số: công thức sát thương "số cá thể còn x Công x Khắc chế % x (100 − Thủ) %" (I-425) và toàn bộ con số ở trang [Chỉ số đơn vị](chi-so-dot-dau.md), kể cả mức tối đa của các chỉ số phần trăm (I-454).
 
 ## 4. Đã chốt: nhà, tài nguyên, thắng thua
 

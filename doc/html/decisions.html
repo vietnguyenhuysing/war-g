@@ -62,9 +62,9 @@ details.toc a{text-decoration:none}
 footer{max-width:1100px;margin:0 auto;padding:0 16px 32px;color:var(--muted);font-size:13px}
 @media (max-width:600px){body{font-size:15px}h1{font-size:24px}h2{font-size:20px}table{font-size:14px}th,td{padding:6px 8px}}
 
-.lc-wrap{--lc-in:#2a78d6;--lc-out:#3f8a3a;--lc-up:#1f6a1f;--lc-up-bg:#e3f4e1;--lc-down:#a12d2d;--lc-down-bg:#fbe5e3}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .lc-wrap{--lc-in:#5598e7;--lc-out:#6dbb66;--lc-up:#9fdc98;--lc-up-bg:#1f3d22;--lc-down:#f2a7a7;--lc-down-bg:#4a2222}}
-:root[data-theme="dark"] .lc-wrap{--lc-in:#5598e7;--lc-out:#6dbb66;--lc-up:#9fdc98;--lc-up-bg:#1f3d22;--lc-down:#f2a7a7;--lc-down-bg:#4a2222}
+.lc-wrap{--lc-in:#2a78d6;--lc-out:#3f8a3a;--lc-up:#1f6a1f;--lc-up-bg:#e3f4e1;--lc-down:#a12d2d;--lc-down-bg:#fbe5e3;--lc-bar:#5b7fae}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .lc-wrap{--lc-in:#5598e7;--lc-out:#6dbb66;--lc-up:#9fdc98;--lc-up-bg:#1f3d22;--lc-down:#f2a7a7;--lc-down-bg:#4a2222;--lc-bar:#7fa3d1}}
+:root[data-theme="dark"] .lc-wrap{--lc-in:#5598e7;--lc-out:#6dbb66;--lc-up:#9fdc98;--lc-up-bg:#1f3d22;--lc-down:#f2a7a7;--lc-down-bg:#4a2222;--lc-bar:#7fa3d1}
 .lc-jump{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
 .lc-jump a{display:inline-flex;gap:5px;align-items:center;padding:3px 10px;border:1px solid var(--line);border-radius:999px;background:var(--panel);text-decoration:none;font-size:14px;color:var(--ink)}
 .lc-pair{margin:18px 0}.lc-pair-h{font-weight:700;color:var(--muted);font-size:14px;text-transform:uppercase;letter-spacing:.04em;margin:0 0 6px}
@@ -81,17 +81,29 @@ footer{max-width:1100px;margin:0 auto;padding:0 16px 32px;color:var(--muted);fon
 .lc-pm span{padding:1px 8px;border-radius:999px;font-weight:600}
 .lc-up{color:var(--lc-up)}.lc-down{color:var(--lc-down)}
 .lc-pm .lc-up{background:var(--lc-up-bg)}.lc-pm .lc-down{background:var(--lc-down-bg)}
-.lc-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
-.lc-tile{border:1px solid var(--line);border-radius:8px;padding:5px 8px;background:var(--bg)}
+.lc-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}
+.lc-tile{border:1px solid var(--line);border-radius:8px;padding:5px 8px;background:var(--bg);min-width:0}
 .lc-tile span{display:block;font-size:12px;color:var(--muted)}
 .lc-tile b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
 .lc-tile small{display:block;font-size:12px;color:var(--muted)}
 .lc-tile.lc-up{background:var(--lc-up-bg);border-color:var(--lc-up)}.lc-tile.lc-down{background:var(--lc-down-bg);border-color:var(--lc-down)}
+.lc-bars{display:grid;gap:7px;margin:0 0 12px}
+.lc-bar{display:grid;grid-template-columns:7.2em 1fr auto;align-items:center;column-gap:8px;font-size:14px}
+.lc-bl{color:var(--muted)}
+.lc-track{position:relative;height:10px;border-radius:999px;background:var(--bg);border:1px solid var(--line);overflow:hidden}
+.lc-track i{position:absolute;left:0;top:0;bottom:0;background:var(--lc-bar);border-radius:999px}
+.lc-track em{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--ink);opacity:.6}
+.lc-bar b{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.lc-bar small{grid-column:2/4;font-size:12px;color:var(--muted);line-height:1.3}
+.lc-bar.lc-up i{background:var(--lc-up)}.lc-bar.lc-down i{background:var(--lc-down)}
+.lc-bar.lc-up b{color:var(--lc-up)}.lc-bar.lc-down b{color:var(--lc-down)}
 .lc-kv{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;column-gap:16px;font-size:14px}
 .lc-kv li{display:flex;flex-wrap:wrap;gap:0 8px;justify-content:space-between;border-bottom:1px dotted var(--line);padding:3px 0;margin:0}
 .lc-kv li span{color:var(--muted)}.lc-kv li small{flex-basis:100%;color:var(--muted);font-size:12px}
+.lc-embed{border:1px solid var(--line);border-left:4px solid var(--lc-side);border-radius:8px;padding:10px 12px;margin:12px 0;background:var(--panel)}
+.lc-embed-h{margin:0 0 6px;font-size:14px}
 @media (max-width:760px){.lc-pair-g{grid-template-columns:1fr}}
-@media (max-width:420px){.lc-kv{grid-template-columns:1fr}}
+@media (max-width:420px){.lc-kv{grid-template-columns:1fr}.lc-tiles{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
@@ -181,6 +193,7 @@ a.dl-code{white-space:nowrap;text-decoration:none;border-bottom:1px dotted curre
 <tr id="D-046"><td class="c-code"><a href="#D-046">D-046</a></td><td class="c-date">2026-11-15</td><td>Vùng 1 có 10 màn (thay 7 màn trong bản nháp số màn theo vùng); tổng số màn cả game thành 247</td><td>Chủ dự án chốt &quot;10 màn&quot; sau khi xem trang Vùng 1</td><td><a class="code" href="ideas.html#I-440">I-440</a>, <a class="code" href="ideas.html#I-119">I-119</a></td><td>Nội dung từng màn (<a class="code" href="ideas.html#I-442">I-442</a>), trùm (<a class="code" href="ideas.html#I-443">I-443</a>), chấm sao (<a class="code" href="ideas.html#I-444">I-444</a>) vẫn là đề xuất. Bảng 7 màn cũ (<a class="code" href="ideas.html#I-136">I-136</a>) giữ trong regions.md để đối chiếu</td></tr>
 <tr id="D-047"><td class="c-code"><a href="#D-047">D-047</a></td><td class="c-date">2026-11-15</td><td>Thêm trang Tổng quan (đã chốt gì, tìm ở đâu), thanh liên kết chia nhóm, nhãn tình trạng ở đầu mỗi trang và ô tìm kiếm chung cho mọi trang. Mỗi lần chốt việc gì thì cập nhật Tổng quan cùng lúc với file này</td><td>Chủ dự án lo vài bữa nữa không biết tìm thông tin ở trang nào</td><td><a class="code" href="ideas.html#I-445">I-445</a> đến <a class="code" href="ideas.html#I-448">I-448</a></td><td>Chưa gộp trang (<a class="code" href="ideas.html#I-449">I-449</a>). Quy tắc thêm vào CLAUDE.md phần 4</td></tr>
 <tr id="D-048"><td class="c-code"><a href="#D-048">D-048</a></td><td class="c-date">2026-11-15</td><td>Chỉ số đơn vị trình bày theo thẻ từng loài: mỗi loài một thẻ với số cuối cùng game dùng, xếp theo cặp cùng binh chủng; bảng binh chủng giữ lại làm số gốc. Danh sách đơn vị ở trang Vùng 1 link tới từng thẻ</td><td>Hai loài cùng binh chủng không có số giống nhau (<a class="code" href="#D-045">D-045</a>), nên đọc theo bảng binh chủng dễ hiểu nhầm</td><td><a class="code" href="ideas.html#I-450">I-450</a>, <a class="code" href="ideas.html#I-451">I-451</a>, <a class="code" href="ideas.html#I-452">I-452</a>, <a class="code" href="ideas.html#I-439">I-439</a></td><td>Chỉ đổi cách trình bày, không đổi con số nào. Chủ đề 15 của brainstorm hiện cùng bộ thẻ, sinh từ cùng bảng nguồn</td></tr>
+<tr id="D-049"><td class="c-code"><a href="#D-049">D-049</a></td><td class="c-date">2026-11-15</td><td>Thẻ chỉ số vẽ các chỉ số phần trăm thành thanh có mức tối đa; trang Con vật cũng hiện khối chỉ số của 10 loài. Ba trang (Chỉ số đơn vị, Brainstorm chủ đề 15, Con vật) sinh thẻ từ cùng một bảng nguồn qua tools/stat-cards.js</td><td>Chủ dự án muốn trang Con vật có thẻ như vậy và các cột phần trăm hiện bằng thanh</td><td><a class="code" href="ideas.html#I-453">I-453</a>, <a class="code" href="ideas.html#I-455">I-455</a>, <a class="code" href="#D-048">D-048</a></td><td>Số mức tối đa vẫn là đề xuất (<a class="code" href="ideas.html#I-454">I-454</a>)</td></tr>
 </tbody></table></div>
 </main>
 <footer>Trang này sinh tự động từ doc/decisions.md. Nội dung chỉ sửa ở file gốc rồi chạy lại <code>node tools/gen-doc-html.js</code>.</footer>

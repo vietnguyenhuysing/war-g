@@ -7,7 +7,7 @@
 - **Trang gốc để đọc là [brainstorm.html](html/brainstorm.html).** Trang nào cũng có thanh liên kết tới mọi trang khác. Mỗi chủ đề brainstorm có link sang trang chi tiết, và mọi mã I-xxx, D-xxx bấm vào là mở đúng dòng trong sổ ý tưởng hay nhật ký quyết định.
 - Sửa md xong thì sinh lại HTML:
   - `node tools/gen-doc-html.js`: các trang từ md, và thanh liên kết của brainstorm.
-  - `node tools/gen-units-html.js`, sau đó `node tools/gen-animals-html.js`: trang binh chủng và trang con vật.
+  - `node tools/gen-units-html.js`, sau đó `node tools/gen-animals-html.js`: trang binh chủng và trang con vật. Sửa doc/chi-so-dot-dau.md thì cũng phải chạy lại gen-animals-html.js, vì thẻ con vật lấy chỉ số từ đó (D-049).
 - Xem thử qua máy chủ nhỏ: `node tools/serve-doc.js`, rồi mở http://localhost:8737 (tự vào brainstorm). Mở file HTML bằng cách bấm đúp cũng được.
 
 ## File md (bản gốc cho dev)
@@ -44,4 +44,5 @@
 | `gen-units-html.js` | Sinh units.html. Phần 1 đến 12 viết sẵn trong script, phần 13 lấy từ `units-fauna.js` |
 | `gen-units-fauna-md.js` | Viết lại phần 13 của units.md từ `units-fauna.js` (`units-fauna-section.js` dùng chung cho units.html) |
 | `gen-animals-html.js` | Sinh animals.html từ các file loài |
+| `stat-cards.js` | Phần dùng chung: thẻ chỉ số từng loài, lấy số từ bảng thẻ và bảng mức tối đa trong chi-so-dot-dau.md; dùng cho trang chỉ số, brainstorm chủ đề 15 và trang con vật |
 | `serve-doc.js` | Mở thư mục doc qua http://localhost:8737 để xem thử |

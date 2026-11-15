@@ -15,6 +15,7 @@ const ROOT = path.resolve(__dirname, '..');
 const DOC = path.join(ROOT, 'doc');
 const OUT = path.join(DOC, 'html');
 const links = require('./doc-links.js');
+const stat = require('./stat-cards.js');
 
 // Nguồn (tính từ doc/) -> trang HTML (trong doc/html/). README.md là mục lục cho dev;
 // trang gốc để đọc là brainstorm.html.
@@ -122,58 +123,6 @@ function table(lines, ctx) {
   return `<div class="tw${wide}"><table${isMatrix ? ' class="matrix"' : ''}><thead><tr>${th}</tr></thead><tbody>\n${trs}\n</tbody></table></div>`;
 }
 
-// Bảng có dòng <!--the-loai--> ngay trên: mỗi cột (trừ cột đầu) thành một thẻ, xếp theo cặp cùng binh chủng.
-// Ô bắt đầu bằng ▲ hoặc ▼ là điểm mạnh hoặc yếu so với số gốc; "(gốc x)" là số gốc. Liên quan: D-048.
-function cards(lines, ctx) {
-  const head = splitRow(lines[0]);
-  const rows = lines.slice(2).map(splitRow);
-  const cell = (label, col) => { const r = rows.find(x => x[0] === label); return r ? r[col] : ''; };
-  const parse = raw => {
-    const m = raw.match(/^([▲▼])\s*(.*?)(?:\s*\(gốc ([^)]*)\))?(?::\s*(.*))?$/);
-    return m ? { mark: m[1] === '▲' ? 'up' : 'down', val: m[2], base: m[3] || '', rest: m[4] || '' } : { mark: '', val: raw, base: '', rest: '' };
-  };
-  const arrow = mk => (mk === 'up' ? '▲ ' : mk === 'down' ? '▼ ' : '');
-  const META = ['Biểu tượng', 'Phe', 'Binh chủng', 'Có từ màn', 'Nét riêng'];
-  const TILES = [['Tổng máu', 'Máu'], ['Công mỗi cá thể', 'Công'], ['Thủ gốc', 'Thủ'], ['Bước đi', 'Bước'], ['Né gốc', 'Né'], ['Giá: lương thực', 'Giá']];
-  const HIDE = new Set([...META, ...TILES.map(t => t[0]), 'Số cá thể', 'Máu mỗi cá thể']);
-  const SHORT = { 'Công mỗi cá thể': 'Công', 'Thủ gốc': 'Thủ', 'Bước đi': 'Bước', 'Né gốc': 'Né', 'Máu mỗi cá thể': 'Máu mỗi con' };
-  const groups = [];
-  head.slice(1).forEach((name, j) => {
-    const col = j + 1;
-    const kind = cell('Binh chủng', col);
-    let g = groups.find(x => x.kind === kind);
-    if (!g) groups.push(g = { kind, cards: [] });
-    const up = [], down = [];
-    for (const r of rows) {
-      if (META.includes(r[0]) || /^(Tổng máu|Sức đánh)/.test(r[0])) continue;
-      const c = parse(r[col]);
-      if (c.mark) (c.mark === 'up' ? up : down).push(`${SHORT[r[0]] || r[0]} ${c.val}`);
-    }
-    const tiles = TILES.map(([label, short]) => {
-      const c = parse(cell(label, col));
-      let sub = c.base ? 'gốc ' + c.base : '';
-      if (label === 'Tổng máu') sub = `${parse(cell('Số cá thể', col)).val} con × ${parse(cell('Máu mỗi cá thể', col)).val}` + (c.base ? ', gốc ' + c.base : '');
-      return `<div class="lc-tile${c.mark ? ' lc-' + c.mark : ''}"><span>${short}</span><b>${arrow(c.mark)}${inline(c.val, ctx)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</div>`;
-    }).join('');
-    const kv = rows.filter(r => !HIDE.has(r[0]) && r[col] && r[col] !== '–').map(r => {
-      const c = parse(r[col]);
-      const note = [c.base ? 'gốc ' + c.base : '', c.rest].filter(Boolean).join('; ');
-      return `<li><span>${inline(r[0], ctx)}</span><b class="${c.mark ? 'lc-' + c.mark : ''}">${arrow(c.mark)}${inline(c.val, ctx)}</b>${note ? `<small>${inline(note, ctx)}</small>` : ''}</li>`;
-    }).join('');
-    const side = slug(cell('Phe', col));
-    g.cards.push({ name, id: 'loai-' + slug(name), icon: cell('Biểu tượng', col), html:
-      `<article class="lc-card lc-${side}" id="loai-${slug(name)}">` +
-      `<header><span class="lc-ic">${esc(cell('Biểu tượng', col))}</span><div><h4>${esc(name)}</h4>` +
-      `<span class="lc-sub">${esc(kind)} · ${esc(cell('Phe', col))} · có từ màn ${esc(cell('Có từ màn', col))}</span></div></header>` +
-      `<p class="lc-trait">${inline(cell('Nét riêng', col), ctx)}</p>` +
-      `<p class="lc-pm">${up.map(t => `<span class="lc-up">▲ ${inline(t, ctx)}</span>`).join('')}${down.map(t => `<span class="lc-down">▼ ${inline(t, ctx)}</span>`).join('')}` +
-      `${!up.length && !down.length ? '<span>Đúng số gốc của binh chủng</span>' : ''}</p>` +
-      `<div class="lc-tiles">${tiles}</div><ul class="lc-kv">${kv}</ul></article>` });
-  });
-  const jump = `<nav class="lc-jump">${groups.flatMap(g => g.cards).map(c => `<a href="#${c.id}"><span>${esc(c.icon)}</span>${esc(c.name)}</a>`).join('')}</nav>`;
-  return '<div class="lc-wrap">' + jump + groups.map(g => `<section class="lc-pair"><div class="lc-pair-h">${esc(g.kind)}</div><div class="lc-pair-g">${g.cards.map(c => c.html).join('')}</div></section>`).join('\n') + '</div>';
-}
-
 function list(lines, ctx) {
   // lines: {indent, ordered, text}
   let html = '', i = 0;
@@ -218,7 +167,7 @@ function render(md, ctx) {
     if (line.trim().startsWith('|') && L[i + 1] && /^\s*\|?\s*:?-{2,}/.test(L[i + 1])) {
       const buf = [];
       while (i < L.length && L[i].trim().startsWith('|')) buf.push(L[i++]);
-      out.push(asCards ? cards(buf, ctx) : table(buf, ctx)); asCards = false; continue;
+      out.push(asCards ? stat.cardsHtml() : table(buf, ctx)); asCards = false; continue;
     }
     if (/^\s*([-*]|\d+\.)\s+/.test(line)) {
       const buf = [];
@@ -300,41 +249,6 @@ footer{max-width:1100px;margin:0 auto;padding:0 16px 32px;color:var(--muted);fon
 @media (max-width:600px){body{font-size:15px}h1{font-size:24px}h2{font-size:20px}table{font-size:14px}th,td{padding:6px 8px}}
 `;
 
-// CSS của thẻ từng loài: dùng chung cho trang sinh từ md và brainstorm.html (chủ đề 15).
-// Chỉ dựa vào các biến --bg, --ink, --muted, --line, --panel mà cả hai trang đều có.
-const CARD_CSS = `
-.lc-wrap{--lc-in:#2a78d6;--lc-out:#3f8a3a;--lc-up:#1f6a1f;--lc-up-bg:#e3f4e1;--lc-down:#a12d2d;--lc-down-bg:#fbe5e3}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .lc-wrap{--lc-in:#5598e7;--lc-out:#6dbb66;--lc-up:#9fdc98;--lc-up-bg:#1f3d22;--lc-down:#f2a7a7;--lc-down-bg:#4a2222}}
-:root[data-theme="dark"] .lc-wrap{--lc-in:#5598e7;--lc-out:#6dbb66;--lc-up:#9fdc98;--lc-up-bg:#1f3d22;--lc-down:#f2a7a7;--lc-down-bg:#4a2222}
-.lc-jump{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
-.lc-jump a{display:inline-flex;gap:5px;align-items:center;padding:3px 10px;border:1px solid var(--line);border-radius:999px;background:var(--panel);text-decoration:none;font-size:14px;color:var(--ink)}
-.lc-pair{margin:18px 0}.lc-pair-h{font-weight:700;color:var(--muted);font-size:14px;text-transform:uppercase;letter-spacing:.04em;margin:0 0 6px}
-.lc-pair-g{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.lc-card{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-top:4px solid var(--lc-side);border-radius:10px;padding:12px 14px;scroll-margin-top:100px;min-width:0;text-align:left}
-.lc-card:target{box-shadow:0 0 0 3px var(--hl,#ffd84d)}
-.lc-trong-nha{--lc-side:var(--lc-in)}.lc-ngoai-vuon{--lc-side:var(--lc-out)}
-.lc-card header{display:flex;gap:10px;align-items:center}
-.lc-ic{font-size:34px;line-height:1}
-.lc-card h4{margin:0;font-size:20px;line-height:1.3}
-.lc-sub{font-size:13px;color:var(--muted)}
-.lc-trait{margin:8px 0 4px;font-style:italic}
-.lc-pm{margin:4px 0 10px;display:flex;flex-wrap:wrap;gap:6px;font-size:14px}
-.lc-pm span{padding:1px 8px;border-radius:999px;font-weight:600}
-.lc-up{color:var(--lc-up)}.lc-down{color:var(--lc-down)}
-.lc-pm .lc-up{background:var(--lc-up-bg)}.lc-pm .lc-down{background:var(--lc-down-bg)}
-.lc-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
-.lc-tile{border:1px solid var(--line);border-radius:8px;padding:5px 8px;background:var(--bg)}
-.lc-tile span{display:block;font-size:12px;color:var(--muted)}
-.lc-tile b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
-.lc-tile small{display:block;font-size:12px;color:var(--muted)}
-.lc-tile.lc-up{background:var(--lc-up-bg);border-color:var(--lc-up)}.lc-tile.lc-down{background:var(--lc-down-bg);border-color:var(--lc-down)}
-.lc-kv{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;column-gap:16px;font-size:14px}
-.lc-kv li{display:flex;flex-wrap:wrap;gap:0 8px;justify-content:space-between;border-bottom:1px dotted var(--line);padding:3px 0;margin:0}
-.lc-kv li span{color:var(--muted)}.lc-kv li small{flex-basis:100%;color:var(--muted);font-size:12px}
-@media (max-width:760px){.lc-pair-g{grid-template-columns:1fr}}
-@media (max-width:420px){.lc-kv{grid-template-columns:1fr}}
-`;
-
 const JS = `
 (function(){
   var box=document.getElementById('q');if(!box)return;
@@ -382,7 +296,7 @@ function page(src, outName) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <!-- Sinh từ ${srcLabel} bằng: node tools/gen-doc-html.js. Đừng sửa tay. -->
-<style>${CSS}${CARD_CSS}</style>
+<style>${CSS}${stat.CARD_CSS}</style>
 </head>
 <body>
 <main>
@@ -408,14 +322,9 @@ const bs = path.join(OUT, 'brainstorm.html');
 if (fs.existsSync(bs)) {
   let bsHtml = fs.readFileSync(bs, 'utf8');
   if (bsHtml.includes('<!--lc-cards-->')) {
-    const L = fs.readFileSync(path.join(DOC, 'chi-so-dot-dau.md'), 'utf8').replace(/\r\n/g, '\n').split('\n');
-    let k = L.findIndex(l => l.trim() === '<!--the-loai-->') + 1;
-    while (!L[k].trim()) k++;
-    const buf = [];
-    while (k < L.length && L[k].trim().startsWith('|')) buf.push(L[k++]);
-    const html = cards(buf, { srcDir: '.', outName: 'brainstorm.html' });
+    const html = stat.cardsHtml();
     bsHtml = bsHtml.replace(/<!--lc-cards-->[\s\S]*?<!--\/lc-cards-->/,
-      () => '<!--lc-cards--><!-- Sinh từ bảng thẻ trong doc/chi-so-dot-dau.md bằng tools/gen-doc-html.js. Đừng sửa tay. -->\n<style>' + CARD_CSS + '</style>\n' + html + '\n<!--/lc-cards-->');
+      () => '<!--lc-cards--><!-- Sinh từ bảng thẻ trong doc/chi-so-dot-dau.md bằng tools/gen-doc-html.js. Đừng sửa tay. -->\n<style>' + stat.CARD_CSS + '</style>\n' + html + '\n<!--/lc-cards-->');
   }
   fs.writeFileSync(bs, links.finish(bsHtml, 'brainstorm.html'));
   console.log('updated doc/html/brainstorm.html');
