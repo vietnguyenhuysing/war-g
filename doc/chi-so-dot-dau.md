@@ -305,6 +305,7 @@ Lợi thế của từng binh chủng:
 
 Điểm cần để ý khi chơi thử:
 
+- **Game gốc thì sao:** cùng phép đo cho Advance Wars 2 ở trang [Tham khảo](reference/README.md) phần 4. Dáng giống nhau (bộ binh hời nhất theo giá, quân nặng kém hời), khác lớn nhất là xe jeep của mình gánh cả việc của xe phòng không (I-521).
 - **Chó mạnh toàn diện** (I-519): đánh trước thắng 4 trên 5 loài địch; bị đánh trước thì chỉ thua gấu mèo. Sóc chỉ hơn chó ở 3 bước đi, mà giả lập này không có bản đồ nên chưa thấy được. Nếu chơi thử thấy chó quá dễ dùng thì xem lại.
 - **Vẹt nhỏ đắt và mỏng nhất theo giá** (I-520), nhưng là lời giải chính cho gấu mèo (đánh không bị trả, 100%). Giá 7 + 2 xăng làm người chơi phải cân nhắc trước khi gọi, giữ như vậy.
 - **Kiến thua cả chim sẻ** khi đánh tay đôi (6%): đúng ý, kiến mạnh nhờ đông và rẻ, không nhờ đánh tay đôi.

@@ -207,6 +207,29 @@ Cùng một công trình, nhiều hình: ở phần 4, mỗi công trình có b�
 - **Advance Wars chỉ có một loại tiền.** Mọi công trình cho như nhau (1000 G mỗi lượt), không công trình nào cho xăng. Xăng là bình riêng của từng quân: đi một ô tốn một xăng, quân bay và tàu mất xăng mỗi ngày. Đứng trên công trình phe mình (đúng loại) hoặc cạnh xe tiếp tế thì được đổ đầy xăng và đạn miễn phí. Hết xăng: quân mặt đất đứng yên, quân bay rơi, tàu chìm. Trời bão tuyết (phần 3) tốn xăng gấp đôi.
 - **Game Boy Wars 3 (cùng dòng game, chỉ phát hành ở Nhật) có tài nguyên thứ hai là "vật liệu".** Gọi quân phải đủ cả tiền lẫn vật liệu; sửa quân cũng tốn vật liệu. Vật liệu chỉ đến từ nhà máy (nơi gọi quân). Quân càng nặng càng tốn vật liệu: bộ binh 10, xe tăng chính 46, trực thăng chiến đấu 52, máy ném bom 100.
 
+#### Hiệu quả theo giá, so với game mình (tính ngày 2026-11-15)
+
+Cùng phép đo như ở trang [Chỉ số đơn vị](../chi-so-dot-dau.md) phần 7: đòn trung bình khi đủ máu lên 13 loại quân trên bộ và trực thăng (loại không đánh được tính 0, mỗi đòn tối đa 100%), chia cho giá; và số đòn trung bình chịu được trước khi chết, chia cho giá. Chạy lại bằng tools/hieu-qua-game-goc.js.
+
+| Quân | Giá (G) | Đòn trung bình | Mỗi 1000 G | Số đòn chịu được mỗi 1000 G |
+|---|---|---|---|---|
+| Bộ binh | 1.000 | 18% | 18,5 | 1,58 |
+| Bộ binh nặng | 3.000 | 55% | 18,3 | 0,56 |
+| Pháo | 6.000 | 61% | 10,1 | 0,32 |
+| Xe tăng | 7.000 | 57% | 8,2 | 0,35 |
+| Xe trinh sát | 4.000 | 31% | 7,7 | 0,46 |
+| Xe phòng không | 8.000 | 58% | 7,3 | 0,29 |
+| Trực thăng chiến đấu | 9.000 | 57% | 6,4 | 0,43 |
+| Xe tăng hạng trung | 16.000 | 80% | 5,0 | 0,27 |
+| Xe tăng mới | 22.000 | 85% | 3,9 | 0,24 |
+
+So với game mình:
+
+- **Giống nhau ở dáng:** bộ binh là quân hời nhất theo giá cả về sát thương lẫn độ bền; quân càng nặng càng kém hời theo giá nhưng đòn dồn vào một chỗ to hơn. Tỉ lệ cũng gần nhau: game gốc bộ binh hơn xe tăng 2,3 lần về sát thương theo giá và 4,5 lần về độ bền theo giá; game mình kiến hơn mèo 2,7 lần và 4,7 lần.
+- **Xe tăng game gốc bắn được trực thăng** bằng súng máy (10%), nên với tới cả 13 loại. Xe tăng game mình không với tới quân bay nên bị kéo điểm xuống.
+- **Khác lớn nhất là xe jeep.** Xe trinh sát game gốc yếu: đòn trung bình chỉ 31%, kém xe tăng theo giá, đánh trực thăng chỉ 10%; việc bắn trực thăng là của xe phòng không (120%). Xe jeep game mình gánh cả hai vai: diệt bộ binh như xe trinh sát và bắn trực thăng như xe phòng không (80%). Vì vậy xe jeep của mình hời hơn hẳn xe tăng theo giá (chó 32, sóc 37 so với mèo 20), và chó thành đơn vị toàn diện (I-519, I-521).
+- **Trực thăng game gốc ít bị đánh hơn** (trung bình bị mất 26% một đòn) vì nhiều quân không với tới nó. Trực thăng game mình bị bộ binh, xe jeep, trực thăng đều đánh được, nên mỏng nhất theo giá (I-520).
+
 ### 5. Điều học được
 
 - Bản nặng của cùng một vai đắt gấp 2 đến 3 lần và chậm hơn 1 ô. Cặp nặng, nhẹ của mình (D-054) theo đúng tinh thần đó.
