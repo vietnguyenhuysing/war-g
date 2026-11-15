@@ -16,7 +16,7 @@
 --h1:#1d3557;--h2:#1c4f8f;--h3:#2a78d6;--h4:#5598e7;--h5:#a9cbf3;--h0:#2a2b30}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-main{max-width:1100px;margin:0 auto;padding:16px 16px 48px}
+main{max-width:90%;margin:0 auto;padding:16px 16px 48px}
 h1{font-size:28px;line-height:1.25;margin:16px 0 8px}
 h2{font-size:22px;margin:36px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--line)}
 h3{font-size:18px;margin:26px 0 8px}h4{font-size:16px;margin:20px 0 6px}
@@ -59,7 +59,8 @@ details.toc a{text-decoration:none}
 .filter input,.filter select{font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}
 .filter input{flex:1;min-width:180px}.filter .n{color:var(--muted);font-size:14px}
 .hide{display:none}
-footer{max-width:1100px;margin:0 auto;padding:0 16px 32px;color:var(--muted);font-size:13px}
+footer{max-width:90%;margin:0 auto;padding:0 16px 32px;color:var(--muted);font-size:13px}
+@media (max-width:700px){main,footer{max-width:none}}
 @media (max-width:600px){body{font-size:15px}h1{font-size:24px}h2{font-size:20px}table{font-size:14px}th,td{padding:6px 8px}}
 
 .lc-wrap{--lc-in:#2a78d6;--lc-out:#3f8a3a;--lc-up:#1f6a1f;--lc-up-bg:#e3f4e1;--lc-down:#a12d2d;--lc-down-bg:#fbe5e3;--lc-bar:#5b7fae}

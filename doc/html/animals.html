@@ -40,7 +40,8 @@
   }
   a { color: inherit; }
   code { font: 13px ui-monospace, Consolas, monospace; padding: 0 4px; border-radius: 4px; background: var(--line-soft); }
-  .page { max-width: 1120px; margin: 0 auto; padding: 20px 16px 64px; }
+  .page { max-width: 90%; margin: 0 auto; padding: 20px 16px 64px; }
+  @media (max-width: 700px) { .page { max-width: none; } }
 
   /* Thanh trên cùng */
   .top { padding-bottom: 14px; border-bottom: 2px dashed var(--line); }

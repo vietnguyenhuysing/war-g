@@ -95,7 +95,8 @@
     font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   }
   a { color: inherit; }
-  .page { max-width: 1120px; margin: 0 auto; padding: 20px 16px 64px; }
+  .page { max-width: 90%; margin: 0 auto; padding: 20px 16px 64px; }
+  @media (max-width: 700px) { .page { max-width: none; } }
 
   /* Thanh trên cùng */
   .top { padding-bottom: 14px; border-bottom: 2px dashed var(--line); }
