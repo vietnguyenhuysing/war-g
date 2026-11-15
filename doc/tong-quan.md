@@ -76,6 +76,7 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Chia xăng: nguồn xăng 2 mỗi vòng, nhà lớn 1, nhà to và nhà nhỏ 0 | D-058 |
 | Xăng và nguồn xăng ra mắt ở vùng 3; vùng 1 và 2 chỉ có lương thực | D-059 |
 | Mỗi đội một kho xăng chung có mức tối đa, cộng dồn mỗi vòng; xe thiếu xăng đứng trên nhà nào cũng được đổ lại; nguồn xăng làm kho tăng nhanh hơn | D-060 |
+| Gọi quân máy móc vẫn tốn xăng, trừ vào kho chung | D-061 |
 
 ## 5. Đã chốt: thế giới và màn chơi
 

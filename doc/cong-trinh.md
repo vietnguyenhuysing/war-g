@@ -57,7 +57,7 @@ So với bảng nháp 2 ở [Thiết kế tổng](game-design.md), phần 5:
 - Hồi máu tính theo phần mười tổng máu thay cho "2 máu" (I-360).
 - **Bỏ kháng chiếm của nhà phòng thủ (I-474).** Kháng chiếm trừ thẳng vào lượng chiếm mỗi lượt sẽ phạt nặng đội ít con: kháng 10 thì kiến còn trừ 20 mỗi lượt (5 lượt), chuột chỉ còn trừ 5 (18 lượt). Nhà phòng thủ khó chiếm nhờ Thủ +40 và việc tự bắn quân đứng kề là đủ.
 
-## 3. Xăng: kho chung của mỗi đội (D-060)
+## 3. Xăng: kho chung của mỗi đội (D-060, D-061)
 
 Người chơi gặp xăng từ vùng 3 (D-059). Ở vùng 1 và 2 không có xăng: nhà không cho xăng, quân máy móc chỉ tốn lương thực.
 
@@ -66,7 +66,8 @@ Người chơi gặp xăng từ vùng 3 (D-059). Ở vùng 1 và 2 không có x�
 1. Mỗi đội có một **kho xăng chung** dùng cho cả màn. Kho có **mức trữ tối đa** (số tính sau).
 2. Qua mỗi vòng, kho được cộng thêm xăng, cộng dồn cho tới mức tối đa.
 3. Đơn vị nào thiếu xăng thì đứng trên **bất kỳ nhà nào** cũng được đổ lại, lấy từ kho chung.
-4. Chiếm thêm **nguồn xăng** (mỏ dầu, cây xăng, ...: hình khác nhau, công năng như nhau, D-055) thì kho chung tăng nhanh hơn.
+4. Gọi quân máy móc vẫn **tốn xăng**, trừ vào kho chung (D-061, giữ D-021). Kho có hai chỗ tiêu giành nhau: gọi xe mới hay đổ cho xe đang có.
+5. Chiếm thêm **nguồn xăng** (mỏ dầu, cây xăng, ...: hình khác nhau, công năng như nhau, D-055) thì kho chung tăng nhanh hơn.
 
 Lượng cộng mỗi vòng theo D-058: mỗi nhà lớn +1, mỗi nguồn xăng +2. Ví dụ đội giữ 1 nhà lớn và 1 nguồn xăng thì kho tăng 3 mỗi vòng.
 
@@ -81,7 +82,6 @@ Công trình ở D-057 trước gọi là "kho xăng"; nay đổi tên thành **
 | Hết xăng | Đứng yên, vẫn đánh và đánh trả được. Quân bay không rơi (I-488) | Mất trắng một quân vì quên xăng là thua do bị bẫy, không phải thua do đánh kém |
 | "Bất kỳ nhà nào" | Mọi nhà của phe mình, loại nào cũng được; nhà trung lập và nhà địch thì không (I-489) | Giữ được nhà gần tiền tuyến thì có giá trị hơn |
 | Đổ lúc nào | Tự động đầu lượt, cùng lúc hồi máu, không tốn lệnh. Kho không đủ thì đổ phần có, xe ít xăng nhất được đổ trước (I-489) | Không bắt người chơi bấm thêm |
-| Gọi quân máy móc | Vẫn tốn xăng từ kho chung như D-021 (I-490) | Hai chỗ tiêu xăng giành nhau: đổ cho xe đang có hay gọi xe mới. Chưa chốt |
 | Giao diện | Thanh trên hiện "Xăng 12/30 (+3)"; mỗi xe có vạch xăng nhỏ; lúc chọn đường đi, ô nào làm xe không về kịp nhà phe mình thì có viền cảnh báo (I-491) | Người chơi không phải tự đếm |
 
 Mức tối đa của kho có hai tác dụng: không để dành xăng mãi được, nên người chơi phải tiêu; và khi kho đã đầy thì nguồn xăng tạm mất giá trị, bên kia có cơ hội giành lại.
