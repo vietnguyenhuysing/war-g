@@ -28,6 +28,7 @@ const PAGES = [
   ['regions.md', 'regions.html'],
   ['roadmap.md', 'roadmap.html'],
   ['chi-so-dot-dau.md', 'chi-so-dot-dau.html'],
+  ['vung-1.md', 'vung-1.html'],
   ['reference/README.md', 'reference.html'],
 ];
 

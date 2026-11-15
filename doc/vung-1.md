@@ -1,0 +1,238 @@
+# Vùng 1: Bí ẩn trong khu phố
+
+**Trạng thái:** đội hình hai phe và màn nhận từng đơn vị đã chốt (D-042). Số màn, nội dung từng màn và mọi con số là đề xuất, chưa chốt (I-440 đến I-444); chúng nằm trong file cấu hình của màn khi code và chỉnh được sau khi chơi thử (D-032). Viết ngày 2026-11-15.
+
+Thay cho bảng 7 màn cũ trong [regions.md](regions.md) (I-136), vì đội hình mới tới màn 8 mới có bồ câu.
+
+## 1. Tóm tắt
+
+| Mục | Nội dung |
+|---|---|
+| Phe mình | Phe trong nhà: kiến, chó, mèo, vẹt nhỏ, bồ câu |
+| Đối thủ | Phe ngoài vườn: chuột, sóc, gấu mèo, chim sẻ, ngỗng |
+| Câu chuyện | Đồ ăn trong nhà biến mất, đồ đạc bị lục tung. Bầy thú trong nhà lần theo dấu vết và phát hiện phe ngoài vườn đang lẻn vào nhà theo lệnh của một con gấu mèo đầu đàn. Ở màn cuối, trong ổ của nó có một tấm bản đồ cả thành phố: chuyện lớn hơn một ngôi nhà, nên bầy thú lên đường sang vùng 2 |
+| Số màn | **10 màn** (I-440). Mỗi màn dạy đúng một điều mới |
+| Bản đồ | Màn hình dọc 8 cột x 11 hàng, thấy hết không cần cuộn (I-149) |
+| Địa hình dùng ở vùng này | Sàn, thảm, gầm tủ và gầm ghế, đồ đạc, nhà, nước (bước tốn: [units.md](units.md) phần 7) |
+| Cách thắng mặc định | Chiếm hết nhà trên bản đồ (D-017, D-018). Vài màn có mục tiêu khác, ghi ở từng màn |
+| Loại nhà | Nhà lớn (90 máu, 3 lương thực mỗi lượt, gọi được quân), nhà to (60 máu, 2 lương thực, gọi được quân), nhà nhỏ (45 máu, 1 lương thực) (I-327) |
+| Chấm sao | 1 sao khi thắng; 2 sao khi thắng trong số lượt mục tiêu; 3 sao khi thắng trong số lượt mục tiêu mà không mất đơn vị nào (I-126) |
+
+## 2. Các màn trong nháy mắt
+
+| Màn | Tên | Cảnh | Đơn vị mới của mình | Đơn vị địch | Loại màn | Dạy điều gì |
+|---|---|---|---|---|---|---|
+| 1 | Bát cơm trống trơn | Bếp | Kiến | Chuột | Thường, gần như không thể thua | Đi, đánh, chiếm nhà |
+| 2 | Dấu chân trên thảm | Phòng khách | Chó | Chuột, sóc | Thường | Gọi quân bằng lương thực; xe jeep diệt bộ binh |
+| 3 | Tiếng gầm trong gara | Gara | Mèo | Chuột, sóc, gấu mèo | Thường | Xe tăng nghiền xe jeep, moi bộ binh khỏi nhà |
+| 4 | Bóng lạ trên gác | Gác mái | Vẹt nhỏ | Chuột, gấu mèo | Thường | Trực thăng hạ xe tăng |
+| 5 | Chim sẻ ngoài cửa sổ | Phòng ngủ | – | Chuột, sóc, chim sẻ | Phòng thủ | Xe jeep bắn trực thăng; giữ nhà |
+| 6 | Tranh bàn ăn | Phòng ăn | – | Đủ bốn loài | Thường | Tranh nhà lớn ở giữa; kinh tế |
+| 7 | Đêm mất điện | Hành lang | – | Đủ bốn loài | Giới hạn lượt, câu đố | Thứ tự đi quân, đánh trước, phản đòn |
+| 8 | Bồn tắm chia đôi | Phòng tắm | Bồ câu | Chuột, sóc | Thường | Chở bộ binh qua nước |
+| 9 | Cửa sau bỏ ngỏ | Hiên sau | – | Đủ năm loài, có ngỗng | Thường | Canh nhà sau lưng; bắn máy bay vận chuyển |
+| 10 | Ổ gấu mèo | Góc vườn | – | Gấu mèo đầu đàn và đủ năm loài | Trùm | Dùng hết những gì đã học |
+
+Đơn vị mới của mình tới đúng màn đã chốt: kiến màn 1, chó màn 2, mèo màn 3, vẹt nhỏ màn 4, bồ câu màn 8 (D-042). Địch có đơn vị mới cùng màn hoặc sau mình một chút, để người chơi luôn có lời giải trong tay (I-441).
+
+## 3. Chi tiết từng màn
+
+Số đơn vị ghi theo đội đủ quân. "Gọi được" là binh chủng mình gọi thêm được ở nhà lớn và nhà to.
+
+### Màn 1: Bát cơm trống trơn
+
+| Mục | Nội dung |
+|---|---|
+| Chuyện | Bát cơm của cả nhà sáng nào cũng trống trơn. Đàn kiến lần theo vụn cơm và gặp một đám chuột |
+| Bản đồ | Bếp: sàn, vài ô thảm chùi chân, gầm tủ bếp. Bản đồ nhỏ, hai bên cách nhau 5 hàng |
+| Mình có sẵn | 2 đội kiến, nhà lớn |
+| Gọi được | Không gọi quân ở màn này |
+| Địch | 1 đội chuột đã mất nửa quân (15 cá thể) đứng giữ 1 nhà nhỏ |
+| Nhà | 3: nhà lớn của mình, 1 nhà nhỏ trống ở giữa, 1 nhà nhỏ của địch |
+| Lương thực đầu màn | 0 |
+| Thắng | Chiếm hết nhà |
+| Lượt mục tiêu | 6 |
+| Dạy | Chạm đơn vị, chạm ô để đi, chạm địch để đánh, lệnh chiếm. Hướng dẫn ngay trong màn, mỗi lần một bước (I-162) |
+| Ghi chú thiết kế | Đội chuột yếu sẵn để người chơi thắng trận đầu mà vẫn thấy được phản đòn |
+
+### Màn 2: Dấu chân trên thảm
+
+| Mục | Nội dung |
+|---|---|
+| Chuyện | Thảm phòng khách đầy dấu chân lạ. Chó canh nhà vào cuộc |
+| Bản đồ | Phòng khách: thảm rộng ở giữa, sàn hai bên, gầm ghế sofa. Xe bánh đi thảm tốn 2 bước nên xe jeep phải chạy vòng theo sàn |
+| Mình có sẵn | 1 đội kiến, 1 xe jeep chó, nhà lớn |
+| Gọi được | Bộ binh, xe jeep |
+| Địch | 2 đội chuột, 1 xe jeep sóc (xuất hiện từ lượt 3) |
+| Nhà | 5: nhà lớn mỗi bên, nhà nhỏ sát mỗi bên, 1 nhà to ở giữa |
+| Lương thực đầu màn | 3, đủ gọi ngay 1 xe jeep (I-296) |
+| Thắng | Chiếm hết nhà |
+| Lượt mục tiêu | 10 |
+| Dạy | Gọi quân bằng lương thực; xe jeep chó đánh chuột ngoài trống mất 65%; bộ binh nấp gầm ghế hoặc nhà thì đỡ hơn |
+| Ghi chú thiết kế | Sóc tới lượt 3, sau khi người chơi đã tự dùng chó vài lượt: thấy xe jeep của mình mạnh trước rồi mới phải chống xe jeep của địch |
+
+### Màn 3: Tiếng gầm trong gara
+
+| Mục | Nội dung |
+|---|---|
+| Chuyện | Gara có tiếng gầm gừ mỗi đêm. Mèo lái chiếc xe tăng đồ chơi đi xem |
+| Bản đồ | Gara: sàn rộng, kệ đồ (đồ đạc) chia ba làn đường, vài thùng các-tông (gầm) |
+| Mình có sẵn | 1 đội kiến, 1 xe jeep chó, 1 xe tăng mèo, nhà lớn |
+| Gọi được | Bộ binh, xe jeep, xe tăng |
+| Địch | 2 đội chuột, 2 xe jeep sóc, 1 xe tăng gấu mèo đứng giữ nhà to của địch |
+| Nhà | 5: nhà lớn mỗi bên, 1 nhà nhỏ mỗi bên, 1 nhà to ở góc địch |
+| Lương thực đầu màn | 5 |
+| Thắng | Chiếm hết nhà |
+| Lượt mục tiêu | 12 |
+| Dạy | Xe tăng nghiền xe jeep (mèo đánh sóc 81%); xe jeep và bộ binh gần như không làm gì được xe tăng (sóc đánh gấu mèo 4%, chuột 3%); xe tăng xuyên che chắn nên moi được chuột nấp trong nhà |
+| Ghi chú thiết kế | Địch chỉ có 1 xe tăng và mình có sẵn 1 xe tăng (I-431): người chơi không bao giờ bị kẹt trước xe tăng mà không có gì để đánh. Xe tăng gấu mèo chỉ đứng giữ nhà, không lao lên, để màn này là màn của xe tăng mình |
+
+### Màn 4: Bóng lạ trên gác
+
+| Mục | Nội dung |
+|---|---|
+| Chuyện | Gác mái bị chiếm làm kho. Hai xe tăng gấu mèo canh cửa, mặt đất không qua nổi. Vẹt nhỏ bay lên |
+| Bản đồ | Gác mái: nhiều thùng và đồ cũ (đồ đạc) chặn lối, chỉ một hành lang cho xe. Quân bay bay qua đồ đạc được |
+| Mình có sẵn | 1 đội kiến, 1 xe tăng mèo, 1 trực thăng vẹt nhỏ, nhà lớn |
+| Gọi được | Bộ binh, xe jeep, xe tăng, trực thăng |
+| Địch | 2 đội chuột, 2 xe tăng gấu mèo chắn hành lang. Không có xe jeep, không có trực thăng |
+| Nhà | 5: nhà lớn mỗi bên, 2 nhà nhỏ, 1 nhà to sau lưng hai xe tăng |
+| Lương thực đầu màn | 6, đủ gọi ngay thêm 1 trực thăng |
+| Thắng | Chiếm hết nhà |
+| Lượt mục tiêu | 12 |
+| Dạy | Trực thăng đánh xe tăng mà xe tăng không bắn lại được (vẹt đánh gấu mèo 45%); quân bay vượt đồ đạc |
+| Ghi chú thiết kế | Địch cố ý không có gì bắn được quân bay, để trực thăng là lời giải trọn vẹn cho câu đố "hai xe tăng chắn đường" (I-431) |
+
+### Màn 5: Chim sẻ ngoài cửa sổ
+
+| Mục | Nội dung |
+|---|---|
+| Chuyện | Chim sẻ bay vào qua cửa sổ phòng ngủ, cùng chuột và sóc tràn vào. Giữ phòng tới khi trời sáng |
+| Bản đồ | Phòng ngủ: giường lớn (đồ đạc) ở giữa, gầm giường, thảm. Địch vào từ cửa sổ phía trên |
+| Mình có sẵn | 2 đội kiến, 1 xe jeep chó, 1 xe tăng mèo, nhà lớn, 2 nhà nhỏ |
+| Gọi được | Bộ binh, xe jeep, xe tăng, trực thăng |
+| Địch | Từng đợt: chuột và sóc lượt 1, 2 trực thăng chim sẻ lượt 3, thêm chuột lượt 5 |
+| Nhà | 4: 3 nhà của mình, 1 nhà to của địch ở cửa sổ |
+| Lương thực đầu màn | 4 |
+| Thắng | Giữ nhà lớn qua 10 lượt, hoặc chiếm nhà to ở cửa sổ |
+| Lượt mục tiêu | 10 |
+| Dạy | Xe jeep bắn trực thăng có lời (chó đánh chim sẻ: gây 47%, mất 12%); trực thăng của mình lao vào xe jeep địch thì lỗ (vẹt đánh sóc: gây 25%, mất 26%) |
+| Ghi chú thiết kế | Đây là màn phòng thủ đầu tiên (I-122). Có thêm đường thắng sớm (chiếm nhà ở cửa sổ) cho người chơi thích tấn công |
+
+### Màn 6: Tranh bàn ăn
+
+| Mục | Nội dung |
+|---|---|
+| Chuyện | Bàn ăn là kho đồ ăn lớn nhất nhà. Hai phe cùng nhắm vào nó |
+| Bản đồ | Phòng ăn: một nhà lớn trung lập dưới gầm bàn ăn ở chính giữa, ghế (đồ đạc) bao quanh, hai lối vào |
+| Mình có sẵn | 2 đội kiến, nhà lớn |
+| Gọi được | Bộ binh, xe jeep, xe tăng, trực thăng |
+| Địch | Bắt đầu giống mình: 2 đội chuột, nhà lớn. Máy gọi quân theo lương thực |
+| Nhà | 7: nhà lớn mỗi bên, nhà lớn trung lập ở giữa (I-208), 2 nhà nhỏ sát mỗi bên (ba vòng nhà, I-297) |
+| Lương thực đầu màn | 3 mỗi bên |
+| Thắng | Chiếm hết nhà |
+| Lượt mục tiêu | 15 |
+| Dạy | Lấy nhanh nhà gần, rồi tranh nhà lớn ở giữa: ai giữ được nó thì có thêm 3 lương thực mỗi lượt |
+| Ghi chú thiết kế | Màn đầu tiên hai bên bắt đầu ngang nhau, như một ván đấu thật. Kiến chiếm nhanh hơn chuột (36 so với 24 mỗi lượt), nên người chơi lấy nhà giữa trước nếu chịu đi sớm |
+
+### Màn 7: Đêm mất điện
+
+| Mục | Nội dung |
+|---|---|
+| Chuyện | Cả nhà mất điện. Địch chặn hành lang để khiêng đồ ra. Phải phá vòng vây trước khi đèn sáng lại |
+| Bản đồ | Hành lang dài, hẹp, hai bên là tủ giày (đồ đạc) và gầm tủ |
+| Mình có sẵn | 1 đội kiến, 1 xe jeep chó, 1 xe tăng mèo, 1 trực thăng vẹt nhỏ. Không có nhà gọi quân |
+| Gọi được | Không gọi quân |
+| Địch | 2 đội chuột trong 2 nhà nhỏ, 1 xe jeep sóc, 1 xe tăng gấu mèo, 1 trực thăng chim sẻ, đứng sẵn |
+| Nhà | 3 nhà nhỏ của địch |
+| Lương thực đầu màn | 0 |
+| Thắng | Chiếm hết 3 nhà trong 8 lượt; quá 8 lượt là thua |
+| Lượt mục tiêu | 7 |
+| Dạy | Màn câu đố: đúng đơn vị đánh đúng mục tiêu, đúng thứ tự (xe tăng đánh xe jeep, trực thăng đánh xe tăng, xe jeep đánh trực thăng), và để kiến sống sót đi chiếm |
+| Ghi chú thiết kế | Có một lời giải gọn đã tính trước; hoàn tác nước đi (I-043) giúp thử lại không bực |
+
+### Màn 8: Bồn tắm chia đôi
+
+| Mục | Nội dung |
+|---|---|
+| Chuyện | Nước bồn tắm tràn ra chia đôi phòng tắm. Đồ ăn bị giấu bên kia vũng nước. Bồ câu tới giúp chở quân |
+| Bản đồ | Phòng tắm: một dải nước ngang giữa bản đồ (bộ binh lội tốn 3 bước, xe không qua được), hai bên là sàn gạch |
+| Mình có sẵn | 2 đội kiến, 1 xe jeep chó, 1 máy bay vận chuyển bồ câu, nhà lớn |
+| Gọi được | Bộ binh, xe jeep, xe tăng, trực thăng, máy bay vận chuyển |
+| Địch | 2 đội chuột, 1 xe jeep sóc, giữ 3 nhà ở bờ bên kia |
+| Nhà | 5: nhà lớn của mình và 1 nhà nhỏ ở bờ này; 1 nhà to, 2 nhà nhỏ ở bờ kia |
+| Lương thực đầu màn | 4 |
+| Thắng | Chiếm hết nhà |
+| Lượt mục tiêu | 12 |
+| Dạy | Lên máy bay, bay qua nước, thả bộ binh xuống cạnh nhà địch. Máy bay bồ câu bị xe jeep sóc bắn mất 80% máu nên phải thả ở chỗ xe jeep sóc chưa với tới |
+| Ghi chú thiết kế | Bản đồ có nhà ở chỗ đi bộ không tới kịp (I-432). Lội nước vẫn được nhưng mỗi lượt chỉ một ô, để người chơi tự thấy máy bay nhanh hơn hẳn |
+
+### Màn 9: Cửa sau bỏ ngỏ
+
+| Mục | Nội dung |
+|---|---|
+| Chuyện | Cửa sau bị mở toang. Phe ngoài vườn kéo vào đủ mặt, có cả ngỗng chở chuột đánh tập hậu |
+| Bản đồ | Hiên sau: bậc thềm, chậu cây (đồ đạc), vài vũng nước mưa. Nhà của mình ở hai đầu bản đồ |
+| Mình có sẵn | 1 đội kiến, 1 xe jeep chó, 1 xe tăng mèo, nhà lớn, 1 nhà to ở đầu kia |
+| Gọi được | Đủ năm binh chủng |
+| Địch | Đủ bốn binh chủng chiến đấu, và từ lượt 4 một máy bay vận chuyển ngỗng chở chuột thả sau lưng mình |
+| Nhà | 7 |
+| Lương thực đầu màn | 5 |
+| Thắng | Chiếm hết nhà |
+| Lượt mục tiêu | 15 |
+| Dạy | Canh nhà sau lưng; dùng xe jeep hoặc trực thăng bắn hạ máy bay vận chuyển trước khi nó thả quân (bắn hạ là mất luôn đội chuột trên đó) |
+| Ghi chú thiết kế | Người chơi bị máy bay vận chuyển của địch dùng lên mình trước, rồi mới tới màn cuối dùng tự do |
+
+### Màn 10: Ổ gấu mèo (trùm)
+
+| Mục | Nội dung |
+|---|---|
+| Chuyện | Lần theo dấu, bầy thú ra tới góc vườn: ổ của gấu mèo đầu đàn. Trong ổ có tấm bản đồ cả thành phố |
+| Bản đồ | Góc vườn: luống đất, chậu cây, vũng nước, ổ trùm ở hàng trên cùng |
+| Mình có sẵn | 1 đội kiến, 1 xe jeep chó, 1 xe tăng mèo, 1 trực thăng vẹt nhỏ, nhà lớn |
+| Gọi được | Đủ năm binh chủng |
+| Địch | Gấu mèo đầu đàn (I-443) đứng giữ ổ, cùng đủ năm loài, gọi thêm quân từ 2 nhà to |
+| Nhà | 8, có ổ trùm là một nhà lớn |
+| Lương thực đầu màn | 6 |
+| Thắng | Hạ gấu mèo đầu đàn và chiếm ổ |
+| Lượt mục tiêu | 18 |
+| Dạy | Dùng hết những gì đã học |
+| Ghi chú thiết kế | Gấu mèo đầu đàn là xe tăng nhưng không đứng yên: cứ 2 lượt nó lao ra đánh đơn vị gần nhất rồi về ổ. Trực thăng là lời giải chính, nhưng địch có chim sẻ và sóc canh trời nên phải dọn chúng trước |
+
+Gấu mèo đầu đàn (đề xuất, I-443):
+
+| Chỉ số | Số |
+|---|---|
+| Binh chủng | Xe tăng |
+| Số cá thể x máu | 3 x 200 = 600 |
+| Công mỗi cá thể | 60 |
+| Thủ gốc | 30 |
+| Bước | 3 |
+| Đặc biệt | Không bị hạ quá 40% máu trong một đòn; mỗi 2 lượt lao ra đánh rồi về ổ |
+
+## 4. Danh sách đơn vị của vùng 1
+
+Đội hình đã chốt (D-042). Số là đề xuất ở [chi-so-dot-dau.md](chi-so-dot-dau.md): mỗi binh chủng một bộ số (D-044), mỗi loài chỉnh một điểm mạnh và một điểm yếu nhỏ (D-045).
+
+| Loài | Phe | Binh chủng | Có từ màn | Cá thể x máu | Công mỗi cá thể | Thủ gốc | Bước | Né gốc | Phản đòn | Xuyên che chắn | Giá | Điểm mạnh | Điểm yếu |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Kiến | Trong nhà | Bộ binh | 1 | 30 x 10 | 5 | 0 | 3 | 0% | 100% | 0 | 1 | Chiếm nhà x1,2 | Không né |
+| Chó | Trong nhà | Xe jeep | 2 | 4 x 60 | 44 | 10 | 6 | 5% | 70% | 0 | 3 | Công 44 | Né 5% |
+| Mèo | Trong nhà | Xe tăng | 3 | 3 x 120 | 60 | 15 | 5 | 1% | 100% | 20 | 5 | Bước 5 | Thủ 15 |
+| Vẹt nhỏ | Trong nhà | Trực thăng | 4 | 3 x 90 | 55 | 15 | 4 | 4% | 80% | 0 | 6 | Thủ 15 | Bước 4 |
+| Bồ câu | Trong nhà | Máy bay vận chuyển | 8 | 2 x 90 | 0 | 0 | 7 | 2% | – | 0 | 3 | Bước 7 | Máu 180 |
+| Chuột | Ngoài vườn | Bộ binh | 1 | 30 x 10 | 5 | 0 | 4 | 2% | 100% | 0 | 1 | Bước 4 | Chiếm nhà x0,8 |
+| Sóc | Ngoài vườn | Xe jeep | 2 | 4 x 60 | 36 | 10 | 6 | 12% | 70% | 0 | 3 | Né 12% | Công 36 |
+| Gấu mèo | Ngoài vườn | Xe tăng | 3 | 3 x 120 | 60 | 25 | 3 | 1% | 100% | 20 | 5 | Thủ 25 | Bước 3 |
+| Chim sẻ | Ngoài vườn | Trực thăng | 5 | 3 x 90 | 50 | 10 | 6 | 4% | 80% | 0 | 6 | Bước 6 | Công 50 |
+| Ngỗng | Ngoài vườn | Máy bay vận chuyển | 9 | 2 x 120 | 0 | 0 | 5 | 2% | – | 0 | 3 | Máu 240 | Bước 5 |
+
+Giá tính bằng lương thực; xăng chỉ có từ phase 5. Bảng khắc chế giữa các binh chủng: [chi-so-dot-dau.md](chi-so-dot-dau.md) phần 5.
+
+## 5. Còn bỏ ngỏ
+
+- Vùng 1 có 10 màn thay vì 7 (I-440): tổng số màn của cả game thành 247.
+- Phe ngoài vườn là đối thủ của vùng 1 thay cho Bầy Cống (I-424). Bầy Cống có còn xuất hiện ở các vùng sau không.
+- Giới hạn số đơn vị mỗi bên trên bản đồ (I-150 đề xuất 6 đến 8).
+- Tên màn, câu chuyện và lời thoại là bản nháp để hình dung, sẽ viết lại khi làm phần hình và tiếng (phase 4).
+- Bố trí ô cụ thể của từng bản đồ: làm khi có công cụ dựng màn (phase 3).

@@ -20,6 +20,7 @@
 | [game-design.md](game-design.md) | [game-design.html](html/game-design.html) | Bản thiết kế tổng: hình ảnh, loài, binh chủng, chỉ số, cứ điểm, tài nguyên, màn chơi, giữ chân; mỗi ý ghi trạng thái và phase |
 | [gameplay.md](gameplay.md) | [gameplay.html](html/gameplay.html) | Gameplay: vòng lặp một lượt, luật giữ lại từ thể loại, điều chỉnh cho mobile (bản nháp; phần số liệu quân đã cũ) |
 | [regions.md](regions.md) | [regions.html](html/regions.html) | 20 vùng của chuyến đi: số màn, cảnh, loài gia nhập, luật mới của từng vùng (bản nháp, chưa chốt) |
+| [vung-1.md](vung-1.md) | [vung-1.html](html/vung-1.html) | Vùng 1 chi tiết: 10 màn (chuyện, bản đồ, quân hai bên, nhà, lương thực, cách thắng, dạy điều gì) và danh sách đơn vị của vùng |
 | [roadmap.md](roadmap.md) | [roadmap.html](html/roadmap.html) | Kế hoạch làm game chia mười phase (bản nháp 3, chưa chốt); các bản nháp cũ ở cuối file |
 | [units.md](units.md) | [units.html](html/units.html) | Binh chủng chi tiết: danh sách binh chủng, vũ khí, bảng sát thương, thông số, cách tính sát thương, di chuyển, khắc chế, item vũ khí, đặc tính con vật cho bộ binh, con vật của 20 vùng (bản nháp). units.html có thêm phần "Thử một đòn" để tự tính |
 | [chi-so-dot-dau.md](chi-so-dot-dau.md) | [chi-so-dot-dau.html](html/chi-so-dot-dau.html) | Chỉ số đơn vị đợt đầu: phe trong nhà đấu phe ngoài vườn, năm binh chủng, công thức sát thương, bảng khắc chế, kết quả mọi cặp đánh, góp ý theo màn |

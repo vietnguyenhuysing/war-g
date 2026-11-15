@@ -23,7 +23,7 @@ Loài bản địa của từng vùng (5 đến 8 loài, phủ đủ binh chủn
 
 | Vùng | Tên | Số màn | Cảnh | Loài gia nhập | Luật mới |
 |---|---|---|---|---|---|
-| 1 | Bí ẩn trong khu phố | 7 | Trong nhà, mái nhà, sân sau, miệng cống | Chó, mèo, bồ câu, kiến (bầy khởi đầu, I-130) | Luật cơ bản: đi, đánh, chiếm nguồn thức ăn |
+| 1 | Bí ẩn trong khu phố | 7 (đề xuất mới: 10, xem [vung-1.md](vung-1.md)) | Trong nhà, mái nhà, sân sau, miệng cống | Chó, mèo, bồ câu, kiến (bầy khởi đầu, I-130) | Luật cơ bản: đi, đánh, chiếm nguồn thức ăn |
 | 2 | Công viên và hồ | 7 | Bãi cỏ, cây to, hồ nước | Sóc, vịt | Địa hình: cỏ cao che chắn, nước cản đường |
 | 3 | Chợ và bến xe | 10 | Sạp hàng, đường lớn | Gà, chim sẻ | Đường có xe chạy (I-113) |
 | 4 | Vườn nhà ngoại ô | 10 | Hàng rào, luống rau, chuồng trại | Thạch sùng, ong mật | Hàng rào và hồi máu |
@@ -47,6 +47,8 @@ Loài bản địa của từng vùng (5 đến 8 loài, phủ đủ binh chủn
 Vùng 19 và 20 viết theo cốt truyện "Giành lại thành phố" (I-104). Nếu chọn cốt truyện khác thì hai vùng cuối phải đổi.
 
 ## Vùng 1 chi tiết: Bí ẩn trong khu phố
+
+**Bảng bảy màn dưới đây đã cũ:** bản mới 10 màn, đối thủ là phe ngoài vườn, nằm ở [vung-1.md](vung-1.md) (I-440 đến I-444). Giữ lại bảng cũ để đối chiếu.
 
 Ý tưởng (I-129): các con vật phát hiện những hiện tượng lạ trong nhà, nguyên nhân là một phe khác đang âm mưu gì đó. Bảy màn dưới đây là đề xuất (I-136), chưa chốt.
 

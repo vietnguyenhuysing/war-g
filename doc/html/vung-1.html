@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vùng 1: Bí ẩn trong khu phố</title>
+<!-- Sinh từ doc/vung-1.md bằng: node tools/gen-doc-html.js. Đừng sửa tay. -->
+<style>
+:root{--bg:#f6f3ea;--ink:#23211c;--muted:#6a6558;--line:#d6cfbc;--panel:#fffdf7;--head:#efe9d9;--link:#1c5cab;--hl:#fff3b0;
+--p-new:#dbe9fb;--p-new-i:#1c4f8f;--p-review:#fde7c2;--p-review-i:#8a5300;--p-fixed:#cfeccf;--p-fixed-i:#1f6a1f;--p-done:#a9dba9;--p-done-i:#174f17;
+--p-hold:#e6e2d8;--p-hold-i:#5c574b;--p-drop:#f6d0d0;--p-drop-i:#8c2020;--p-draft:#e4dcf9;--p-draft-i:#4b3290;--p-ask:#ffe27a;--p-ask-i:#5a4600;
+--h1:#dbe9fb;--h2:#a9cbf3;--h3:#6fa5e8;--h4:#2a78d6;--h5:#1c5cab;--h0:#f2efe6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1e22;--ink:#ecebe6;--muted:#a5a39b;--line:#3c3e46;--panel:#26282e;--head:#2e3037;--link:#86b6ef;--hl:#4a4320;
+--p-new:#1d3557;--p-new-i:#b9d4f7;--p-review:#4a3713;--p-review-i:#f5d08a;--p-fixed:#1f3d22;--p-fixed-i:#a8dfa8;--p-done:#2b5a2b;--p-done-i:#d4f2d4;
+--p-hold:#36363a;--p-hold-i:#c4c1b8;--p-drop:#4a2222;--p-drop-i:#f2b3b3;--p-draft:#33295a;--p-draft-i:#d2c6f7;--p-ask:#5a4a10;--p-ask-i:#ffe9a0;
+--h1:#1d3557;--h2:#1c4f8f;--h3:#2a78d6;--h4:#5598e7;--h5:#a9cbf3;--h0:#2a2b30}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:16px 16px 48px}
+h1{font-size:28px;line-height:1.25;margin:16px 0 8px}
+h2{font-size:22px;margin:36px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+h3{font-size:18px;margin:26px 0 8px}h4{font-size:16px;margin:20px 0 6px}
+h2,h3,h4,tr{scroll-margin-top:100px}
+.anchor{opacity:0;margin-left:-18px;width:18px;display:inline-block;color:var(--muted);text-decoration:none}
+h2:hover .anchor,h3:hover .anchor,h4:hover .anchor{opacity:1}
+a{color:var(--link)}a.code{font-variant-numeric:tabular-nums;white-space:nowrap;text-decoration:none;border-bottom:1px dotted var(--link)}
+code{background:var(--head);padding:1px 5px;border-radius:4px;font-size:.9em}
+pre{background:var(--panel);border:1px solid var(--line);padding:12px;border-radius:8px;overflow-x:auto}
+pre code{background:none;padding:0}
+blockquote{margin:12px 0;padding:4px 14px;border-left:4px solid var(--line);color:var(--muted)}
+hr{border:0;border-top:1px dashed var(--line);margin:32px 0}
+ul,ol{padding-left:24px}li{margin:3px 0}
+.tw{overflow-x:auto;margin:12px 0 18px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:15px}
+th,td{padding:7px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{position:sticky;top:0;background:var(--head);font-weight:700;z-index:1}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:color-mix(in srgb,var(--head) 60%,transparent)}
+tr:target td{background:var(--hl)!important}
+.tw.wide table{min-width:760px}
+td.c-code{white-space:nowrap;font-weight:600}td.c-code a{text-decoration:none}
+td.c-date{white-space:nowrap;font-variant-numeric:tabular-nums}
+td.c-none{color:var(--muted);text-align:center}
+.pill{display:inline-block;padding:1px 9px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+.p-new{background:var(--p-new);color:var(--p-new-i)}.p-review{background:var(--p-review);color:var(--p-review-i)}
+.p-fixed{background:var(--p-fixed);color:var(--p-fixed-i)}.p-done{background:var(--p-done);color:var(--p-done-i)}
+.p-hold{background:var(--p-hold);color:var(--p-hold-i)}.p-drop{background:var(--p-drop);color:var(--p-drop-i)}
+.p-draft{background:var(--p-draft);color:var(--p-draft-i)}.p-ask{background:var(--p-ask);color:var(--p-ask-i)}
+table.matrix td,table.matrix th{text-align:center}table.matrix td:first-child,table.matrix th:first-child{text-align:left}
+td.heat{font-weight:700;font-variant-numeric:tabular-nums}
+.h0{background:var(--h0)}.h1{background:var(--h1)}.h2{background:var(--h2)}.h3{background:var(--h3);color:#fff}.h4{background:var(--h4);color:#fff}.h5{background:var(--h5);color:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .h4,:root:not([data-theme="light"]) .h5{color:#0b0b0b}}
+details.toc{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:12px 0}
+details.toc summary{cursor:pointer;font-weight:700}
+details.toc ul{list-style:none;padding-left:0;margin:8px 0;columns:2 280px}
+details.toc li{break-inside:avoid}details.toc li.l3{padding-left:16px;font-size:14px}
+details.toc a{text-decoration:none}
+.filter{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0;position:sticky;top:50px;z-index:4;background:var(--bg);padding:6px 0}
+.filter input,.filter select{font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}
+.filter input{flex:1;min-width:180px}.filter .n{color:var(--muted);font-size:14px}
+.hide{display:none}
+footer{max-width:1100px;margin:0 auto;padding:0 16px 32px;color:var(--muted);font-size:13px}
+@media (max-width:600px){body{font-size:15px}h1{font-size:24px}h2{font-size:20px}table{font-size:14px}th,td{padding:6px 8px}}
+</style>
+</head>
+<body>
+<!--dl-nav--><style>
+.dl-nav{position:sticky;top:0;z-index:50;display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin;padding:6px 10px;
+  background:var(--panel,#fffdf7);border-bottom:1px solid var(--line,#d6cfbc);font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.dl-nav a{flex:none;padding:4px 10px;border-radius:999px;text-decoration:none;color:var(--ink,#23211c);white-space:nowrap}
+.dl-nav a:hover{background:var(--line-soft,#e4ddca)}
+.dl-nav a.on{background:var(--ink,#23211c);color:var(--panel,#fffdf7);font-weight:700}
+.dl-nav a.home{font-weight:700}
+a.dl-code{white-space:nowrap;text-decoration:none;border-bottom:1px dotted currentColor;color:inherit}
+</style><nav class="dl-nav" aria-label="Các trang tài liệu"><a href="brainstorm.html" class="home">★ Brainstorm</a><a href="ideas.html">Ý tưởng</a><a href="decisions.html">Quyết định</a><a href="design-principles.html">Tiêu chí game hay</a><a href="game-design.html">Thiết kế tổng</a><a href="gameplay.html">Gameplay</a><a href="regions.html">20 vùng</a><a href="vung-1.html" class="on" aria-current="page">Vùng 1</a><a href="roadmap.html">Lịch phase</a><a href="units.html">Binh chủng</a><a href="chi-so-dot-dau.html">Chỉ số đợt đầu</a><a href="animals.html">Con vật</a><a href="reference.html">Tham khảo</a><a href="quy-tac.html">Quy tắc làm việc</a></nav><!--/dl-nav-->
+<main>
+<h1>Vùng 1: Bí ẩn trong khu phố</h1>
+<details class="toc" open><summary>Các phần trong trang</summary><ul><li class="l2"><a href="#1-tom-tat">1. Tóm tắt</a></li><li class="l2"><a href="#2-cac-man-trong-nhay-mat">2. Các màn trong nháy mắt</a></li><li class="l2"><a href="#3-chi-tiet-tung-man">3. Chi tiết từng màn</a></li><li class="l3"><a href="#man-1-bat-com-trong-tron">Màn 1: Bát cơm trống trơn</a></li><li class="l3"><a href="#man-2-dau-chan-tren-tham">Màn 2: Dấu chân trên thảm</a></li><li class="l3"><a href="#man-3-tieng-gam-trong-gara">Màn 3: Tiếng gầm trong gara</a></li><li class="l3"><a href="#man-4-bong-la-tren-gac">Màn 4: Bóng lạ trên gác</a></li><li class="l3"><a href="#man-5-chim-se-ngoai-cua-so">Màn 5: Chim sẻ ngoài cửa sổ</a></li><li class="l3"><a href="#man-6-tranh-ban-an">Màn 6: Tranh bàn ăn</a></li><li class="l3"><a href="#man-7-dem-mat-dien">Màn 7: Đêm mất điện</a></li><li class="l3"><a href="#man-8-bon-tam-chia-doi">Màn 8: Bồn tắm chia đôi</a></li><li class="l3"><a href="#man-9-cua-sau-bo-ngo">Màn 9: Cửa sau bỏ ngỏ</a></li><li class="l3"><a href="#man-10-o-gau-meo-trum">Màn 10: Ổ gấu mèo (trùm)</a></li><li class="l2"><a href="#4-danh-sach-don-vi-cua-vung-1">4. Danh sách đơn vị của vùng 1</a></li><li class="l2"><a href="#5-con-bo-ngo">5. Còn bỏ ngỏ</a></li></ul></details>
+<div class="filter"><input id="q" type="search" placeholder="Tìm trong các bảng (gõ không dấu cũng được)" autocomplete="off"><span class="n" id="n"></span></div>
+<p><strong>Trạng thái:</strong> đội hình hai phe và màn nhận từng đơn vị đã chốt (<a class="code" href="decisions.html#D-042">D-042</a>). Số màn, nội dung từng màn và mọi con số là đề xuất, chưa chốt (<a class="code" href="ideas.html#I-440">I-440</a> đến <a class="code" href="ideas.html#I-444">I-444</a>); chúng nằm trong file cấu hình của màn khi code và chỉnh được sau khi chơi thử (<a class="code" href="decisions.html#D-032">D-032</a>). Viết ngày 2026-11-15.</p>
+<p>Thay cho bảng 7 màn cũ trong <a href="regions.html">20 vùng</a> (<a class="code" href="ideas.html#I-136">I-136</a>), vì đội hình mới tới màn 8 mới có bồ câu.</p>
+<h2 id="1-tom-tat"><a class="anchor" href="#1-tom-tat">#</a>1. Tóm tắt</h2>
+<div class="tw"><table><thead><tr><th>Mục</th><th>Nội dung</th></tr></thead><tbody>
+<tr><td>Phe mình</td><td>Phe trong nhà: kiến, chó, mèo, vẹt nhỏ, bồ câu</td></tr>
+<tr><td>Đối thủ</td><td>Phe ngoài vườn: chuột, sóc, gấu mèo, chim sẻ, ngỗng</td></tr>
+<tr><td>Câu chuyện</td><td>Đồ ăn trong nhà biến mất, đồ đạc bị lục tung. Bầy thú trong nhà lần theo dấu vết và phát hiện phe ngoài vườn đang lẻn vào nhà theo lệnh của một con gấu mèo đầu đàn. Ở màn cuối, trong ổ của nó có một tấm bản đồ cả thành phố: chuyện lớn hơn một ngôi nhà, nên bầy thú lên đường sang vùng 2</td></tr>
+<tr><td>Số màn</td><td><strong>10 màn</strong> (<a class="code" href="ideas.html#I-440">I-440</a>). Mỗi màn dạy đúng một điều mới</td></tr>
+<tr><td>Bản đồ</td><td>Màn hình dọc 8 cột x 11 hàng, thấy hết không cần cuộn (<a class="code" href="ideas.html#I-149">I-149</a>)</td></tr>
+<tr><td>Địa hình dùng ở vùng này</td><td>Sàn, thảm, gầm tủ và gầm ghế, đồ đạc, nhà, nước (bước tốn: <a href="units.html">Binh chủng</a> phần 7)</td></tr>
+<tr><td>Cách thắng mặc định</td><td>Chiếm hết nhà trên bản đồ (<a class="code" href="decisions.html#D-017">D-017</a>, <a class="code" href="decisions.html#D-018">D-018</a>). Vài màn có mục tiêu khác, ghi ở từng màn</td></tr>
+<tr><td>Loại nhà</td><td>Nhà lớn (90 máu, 3 lương thực mỗi lượt, gọi được quân), nhà to (60 máu, 2 lương thực, gọi được quân), nhà nhỏ (45 máu, 1 lương thực) (<a class="code" href="ideas.html#I-327">I-327</a>)</td></tr>
+<tr><td>Chấm sao</td><td>1 sao khi thắng; 2 sao khi thắng trong số lượt mục tiêu; 3 sao khi thắng trong số lượt mục tiêu mà không mất đơn vị nào (<a class="code" href="ideas.html#I-126">I-126</a>)</td></tr>
+</tbody></table></div>
+<h2 id="2-cac-man-trong-nhay-mat"><a class="anchor" href="#2-cac-man-trong-nhay-mat">#</a>2. Các màn trong nháy mắt</h2>
+<div class="tw wide"><table><thead><tr><th>Màn</th><th>Tên</th><th>Cảnh</th><th>Đơn vị mới của mình</th><th>Đơn vị địch</th><th>Loại màn</th><th>Dạy điều gì</th></tr></thead><tbody>
+<tr><td>1</td><td>Bát cơm trống trơn</td><td>Bếp</td><td>Kiến</td><td>Chuột</td><td>Thường, gần như không thể thua</td><td>Đi, đánh, chiếm nhà</td></tr>
+<tr><td>2</td><td>Dấu chân trên thảm</td><td>Phòng khách</td><td>Chó</td><td>Chuột, sóc</td><td>Thường</td><td>Gọi quân bằng lương thực; xe jeep diệt bộ binh</td></tr>
+<tr><td>3</td><td>Tiếng gầm trong gara</td><td>Gara</td><td>Mèo</td><td>Chuột, sóc, gấu mèo</td><td>Thường</td><td>Xe tăng nghiền xe jeep, moi bộ binh khỏi nhà</td></tr>
+<tr><td>4</td><td>Bóng lạ trên gác</td><td>Gác mái</td><td>Vẹt nhỏ</td><td>Chuột, gấu mèo</td><td>Thường</td><td>Trực thăng hạ xe tăng</td></tr>
+<tr><td>5</td><td>Chim sẻ ngoài cửa sổ</td><td>Phòng ngủ</td><td class="c-none">–</td><td>Chuột, sóc, chim sẻ</td><td>Phòng thủ</td><td>Xe jeep bắn trực thăng; giữ nhà</td></tr>
+<tr><td>6</td><td>Tranh bàn ăn</td><td>Phòng ăn</td><td class="c-none">–</td><td>Đủ bốn loài</td><td>Thường</td><td>Tranh nhà lớn ở giữa; kinh tế</td></tr>
+<tr><td>7</td><td>Đêm mất điện</td><td>Hành lang</td><td class="c-none">–</td><td>Đủ bốn loài</td><td>Giới hạn lượt, câu đố</td><td>Thứ tự đi quân, đánh trước, phản đòn</td></tr>
+<tr><td>8</td><td>Bồn tắm chia đôi</td><td>Phòng tắm</td><td>Bồ câu</td><td>Chuột, sóc</td><td>Thường</td><td>Chở bộ binh qua nước</td></tr>
+<tr><td>9</td><td>Cửa sau bỏ ngỏ</td><td>Hiên sau</td><td class="c-none">–</td><td>Đủ năm loài, có ngỗng</td><td>Thường</td><td>Canh nhà sau lưng; bắn máy bay vận chuyển</td></tr>
+<tr><td>10</td><td>Ổ gấu mèo</td><td>Góc vườn</td><td class="c-none">–</td><td>Gấu mèo đầu đàn và đủ năm loài</td><td>Trùm</td><td>Dùng hết những gì đã học</td></tr>
+</tbody></table></div>
+<p>Đơn vị mới của mình tới đúng màn đã chốt: kiến màn 1, chó màn 2, mèo màn 3, vẹt nhỏ màn 4, bồ câu màn 8 (<a class="code" href="decisions.html#D-042">D-042</a>). Địch có đơn vị mới cùng màn hoặc sau mình một chút, để người chơi luôn có lời giải trong tay (<a class="code" href="ideas.html#I-441">I-441</a>).</p>
+<h2 id="3-chi-tiet-tung-man"><a class="anchor" href="#3-chi-tiet-tung-man">#</a>3. Chi tiết từng màn</h2>
+<p>Số đơn vị ghi theo đội đủ quân. &quot;Gọi được&quot; là binh chủng mình gọi thêm được ở nhà lớn và nhà to.</p>
+<h3 id="man-1-bat-com-trong-tron"><a class="anchor" href="#man-1-bat-com-trong-tron">#</a>Màn 1: Bát cơm trống trơn</h3>
+<div class="tw"><table><thead><tr><th>Mục</th><th>Nội dung</th></tr></thead><tbody>
+<tr><td>Chuyện</td><td>Bát cơm của cả nhà sáng nào cũng trống trơn. Đàn kiến lần theo vụn cơm và gặp một đám chuột</td></tr>
+<tr><td>Bản đồ</td><td>Bếp: sàn, vài ô thảm chùi chân, gầm tủ bếp. Bản đồ nhỏ, hai bên cách nhau 5 hàng</td></tr>
+<tr><td>Mình có sẵn</td><td>2 đội kiến, nhà lớn</td></tr>
+<tr><td>Gọi được</td><td>Không gọi quân ở màn này</td></tr>
+<tr><td>Địch</td><td>1 đội chuột đã mất nửa quân (15 cá thể) đứng giữ 1 nhà nhỏ</td></tr>
+<tr><td>Nhà</td><td>3: nhà lớn của mình, 1 nhà nhỏ trống ở giữa, 1 nhà nhỏ của địch</td></tr>
+<tr><td>Lương thực đầu màn</td><td>0</td></tr>
+<tr><td>Thắng</td><td>Chiếm hết nhà</td></tr>
+<tr><td>Lượt mục tiêu</td><td>6</td></tr>
+<tr><td>Dạy</td><td>Chạm đơn vị, chạm ô để đi, chạm địch để đánh, lệnh chiếm. Hướng dẫn ngay trong màn, mỗi lần một bước (<a class="code" href="ideas.html#I-162">I-162</a>)</td></tr>
+<tr><td>Ghi chú thiết kế</td><td>Đội chuột yếu sẵn để người chơi thắng trận đầu mà vẫn thấy được phản đòn</td></tr>
+</tbody></table></div>
+<h3 id="man-2-dau-chan-tren-tham"><a class="anchor" href="#man-2-dau-chan-tren-tham">#</a>Màn 2: Dấu chân trên thảm</h3>
+<div class="tw"><table><thead><tr><th>Mục</th><th>Nội dung</th></tr></thead><tbody>
+<tr><td>Chuyện</td><td>Thảm phòng khách đầy dấu chân lạ. Chó canh nhà vào cuộc</td></tr>
+<tr><td>Bản đồ</td><td>Phòng khách: thảm rộng ở giữa, sàn hai bên, gầm ghế sofa. Xe bánh đi thảm tốn 2 bước nên xe jeep phải chạy vòng theo sàn</td></tr>
+<tr><td>Mình có sẵn</td><td>1 đội kiến, 1 xe jeep chó, nhà lớn</td></tr>
+<tr><td>Gọi được</td><td>Bộ binh, xe jeep</td></tr>
+<tr><td>Địch</td><td>2 đội chuột, 1 xe jeep sóc (xuất hiện từ lượt 3)</td></tr>
+<tr><td>Nhà</td><td>5: nhà lớn mỗi bên, nhà nhỏ sát mỗi bên, 1 nhà to ở giữa</td></tr>
+<tr><td>Lương thực đầu màn</td><td>3, đủ gọi ngay 1 xe jeep (<a class="code" href="ideas.html#I-296">I-296</a>)</td></tr>
+<tr><td>Thắng</td><td>Chiếm hết nhà</td></tr>
+<tr><td>Lượt mục tiêu</td><td>10</td></tr>
+<tr><td>Dạy</td><td>Gọi quân bằng lương thực; xe jeep chó đánh chuột ngoài trống mất 65%; bộ binh nấp gầm ghế hoặc nhà thì đỡ hơn</td></tr>
+<tr><td>Ghi chú thiết kế</td><td>Sóc tới lượt 3, sau khi người chơi đã tự dùng chó vài lượt: thấy xe jeep của mình mạnh trước rồi mới phải chống xe jeep của địch</td></tr>
+</tbody></table></div>
+<h3 id="man-3-tieng-gam-trong-gara"><a class="anchor" href="#man-3-tieng-gam-trong-gara">#</a>Màn 3: Tiếng gầm trong gara</h3>
+<div class="tw"><table><thead><tr><th>Mục</th><th>Nội dung</th></tr></thead><tbody>
+<tr><td>Chuyện</td><td>Gara có tiếng gầm gừ mỗi đêm. Mèo lái chiếc xe tăng đồ chơi đi xem</td></tr>
+<tr><td>Bản đồ</td><td>Gara: sàn rộng, kệ đồ (đồ đạc) chia ba làn đường, vài thùng các-tông (gầm)</td></tr>
+<tr><td>Mình có sẵn</td><td>1 đội kiến, 1 xe jeep chó, 1 xe tăng mèo, nhà lớn</td></tr>
+<tr><td>Gọi được</td><td>Bộ binh, xe jeep, xe tăng</td></tr>
+<tr><td>Địch</td><td>2 đội chuột, 2 xe jeep sóc, 1 xe tăng gấu mèo đứng giữ nhà to của địch</td></tr>
+<tr><td>Nhà</td><td>5: nhà lớn mỗi bên, 1 nhà nhỏ mỗi bên, 1 nhà to ở góc địch</td></tr>
+<tr><td>Lương thực đầu màn</td><td>5</td></tr>
+<tr><td>Thắng</td><td>Chiếm hết nhà</td></tr>
+<tr><td>Lượt mục tiêu</td><td>12</td></tr>
+<tr><td>Dạy</td><td>Xe tăng nghiền xe jeep (mèo đánh sóc 81%); xe jeep và bộ binh gần như không làm gì được xe tăng (sóc đánh gấu mèo 4%, chuột 3%); xe tăng xuyên che chắn nên moi được chuột nấp trong nhà</td></tr>
+<tr><td>Ghi chú thiết kế</td><td>Địch chỉ có 1 xe tăng và mình có sẵn 1 xe tăng (<a class="code" href="ideas.html#I-431">I-431</a>): người chơi không bao giờ bị kẹt trước xe tăng mà không có gì để đánh. Xe tăng gấu mèo chỉ đứng giữ nhà, không lao lên, để màn này là màn của xe tăng mình</td></tr>
+</tbody></table></div>
+<h3 id="man-4-bong-la-tren-gac"><a class="anchor" href="#man-4-bong-la-tren-gac">#</a>Màn 4: Bóng lạ trên gác</h3>
+<div class="tw"><table><thead><tr><th>Mục</th><th>Nội dung</th></tr></thead><tbody>
+<tr><td>Chuyện</td><td>Gác mái bị chiếm làm kho. Hai xe tăng gấu mèo canh cửa, mặt đất không qua nổi. Vẹt nhỏ bay lên</td></tr>
+<tr><td>Bản đồ</td><td>Gác mái: nhiều thùng và đồ cũ (đồ đạc) chặn lối, chỉ một hành lang cho xe. Quân bay bay qua đồ đạc được</td></tr>
+<tr><td>Mình có sẵn</td><td>1 đội kiến, 1 xe tăng mèo, 1 trực thăng vẹt nhỏ, nhà lớn</td></tr>
+<tr><td>Gọi được</td><td>Bộ binh, xe jeep, xe tăng, trực thăng</td></tr>
+<tr><td>Địch</td><td>2 đội chuột, 2 xe tăng gấu mèo chắn hành lang. Không có xe jeep, không có trực thăng</td></tr>
+<tr><td>Nhà</td><td>5: nhà lớn mỗi bên, 2 nhà nhỏ, 1 nhà to sau lưng hai xe tăng</td></tr>
+<tr><td>Lương thực đầu màn</td><td>6, đủ gọi ngay thêm 1 trực thăng</td></tr>
+<tr><td>Thắng</td><td>Chiếm hết nhà</td></tr>
+<tr><td>Lượt mục tiêu</td><td>12</td></tr>
+<tr><td>Dạy</td><td>Trực thăng đánh xe tăng mà xe tăng không bắn lại được (vẹt đánh gấu mèo 45%); quân bay vượt đồ đạc</td></tr>
+<tr><td>Ghi chú thiết kế</td><td>Địch cố ý không có gì bắn được quân bay, để trực thăng là lời giải trọn vẹn cho câu đố &quot;hai xe tăng chắn đường&quot; (<a class="code" href="ideas.html#I-431">I-431</a>)</td></tr>
+</tbody></table></div>
+<h3 id="man-5-chim-se-ngoai-cua-so"><a class="anchor" href="#man-5-chim-se-ngoai-cua-so">#</a>Màn 5: Chim sẻ ngoài cửa sổ</h3>
+<div class="tw"><table><thead><tr><th>Mục</th><th>Nội dung</th></tr></thead><tbody>
+<tr><td>Chuyện</td><td>Chim sẻ bay vào qua cửa sổ phòng ngủ, cùng chuột và sóc tràn vào. Giữ phòng tới khi trời sáng</td></tr>
+<tr><td>Bản đồ</td><td>Phòng ngủ: giường lớn (đồ đạc) ở giữa, gầm giường, thảm. Địch vào từ cửa sổ phía trên</td></tr>
+<tr><td>Mình có sẵn</td><td>2 đội kiến, 1 xe jeep chó, 1 xe tăng mèo, nhà lớn, 2 nhà nhỏ</td></tr>
+<tr><td>Gọi được</td><td>Bộ binh, xe jeep, xe tăng, trực thăng</td></tr>
+<tr><td>Địch</td><td>Từng đợt: chuột và sóc lượt 1, 2 trực thăng chim sẻ lượt 3, thêm chuột lượt 5</td></tr>
+<tr><td>Nhà</td><td>4: 3 nhà của mình, 1 nhà to của địch ở cửa sổ</td></tr>
+<tr><td>Lương thực đầu màn</td><td>4</td></tr>
+<tr><td>Thắng</td><td>Giữ nhà lớn qua 10 lượt, hoặc chiếm nhà to ở cửa sổ</td></tr>
+<tr><td>Lượt mục tiêu</td><td>10</td></tr>
+<tr><td>Dạy</td><td>Xe jeep bắn trực thăng có lời (chó đánh chim sẻ: gây 47%, mất 12%); trực thăng của mình lao vào xe jeep địch thì lỗ (vẹt đánh sóc: gây 25%, mất 26%)</td></tr>
+<tr><td>Ghi chú thiết kế</td><td>Đây là màn phòng thủ đầu tiên (<a class="code" href="ideas.html#I-122">I-122</a>). Có thêm đường thắng sớm (chiếm nhà ở cửa sổ) cho người chơi thích tấn công</td></tr>
+</tbody></table></div>
+<h3 id="man-6-tranh-ban-an"><a class="anchor" href="#man-6-tranh-ban-an">#</a>Màn 6: Tranh bàn ăn</h3>
+<div class="tw"><table><thead><tr><th>Mục</th><th>Nội dung</th></tr></thead><tbody>
+<tr><td>Chuyện</td><td>Bàn ăn là kho đồ ăn lớn nhất nhà. Hai phe cùng nhắm vào nó</td></tr>
+<tr><td>Bản đồ</td><td>Phòng ăn: một nhà lớn trung lập dưới gầm bàn ăn ở chính giữa, ghế (đồ đạc) bao quanh, hai lối vào</td></tr>
+<tr><td>Mình có sẵn</td><td>2 đội kiến, nhà lớn</td></tr>
+<tr><td>Gọi được</td><td>Bộ binh, xe jeep, xe tăng, trực thăng</td></tr>
+<tr><td>Địch</td><td>Bắt đầu giống mình: 2 đội chuột, nhà lớn. Máy gọi quân theo lương thực</td></tr>
+<tr><td>Nhà</td><td>7: nhà lớn mỗi bên, nhà lớn trung lập ở giữa (<a class="code" href="ideas.html#I-208">I-208</a>), 2 nhà nhỏ sát mỗi bên (ba vòng nhà, <a class="code" href="ideas.html#I-297">I-297</a>)</td></tr>
+<tr><td>Lương thực đầu màn</td><td>3 mỗi bên</td></tr>
+<tr><td>Thắng</td><td>Chiếm hết nhà</td></tr>
+<tr><td>Lượt mục tiêu</td><td>15</td></tr>
+<tr><td>Dạy</td><td>Lấy nhanh nhà gần, rồi tranh nhà lớn ở giữa: ai giữ được nó thì có thêm 3 lương thực mỗi lượt</td></tr>
+<tr><td>Ghi chú thiết kế</td><td>Màn đầu tiên hai bên bắt đầu ngang nhau, như một ván đấu thật. Kiến chiếm nhanh hơn chuột (36 so với 24 mỗi lượt), nên người chơi lấy nhà giữa trước nếu chịu đi sớm</td></tr>
+</tbody></table></div>
+<h3 id="man-7-dem-mat-dien"><a class="anchor" href="#man-7-dem-mat-dien">#</a>Màn 7: Đêm mất điện</h3>
+<div class="tw"><table><thead><tr><th>Mục</th><th>Nội dung</th></tr></thead><tbody>
+<tr><td>Chuyện</td><td>Cả nhà mất điện. Địch chặn hành lang để khiêng đồ ra. Phải phá vòng vây trước khi đèn sáng lại</td></tr>
+<tr><td>Bản đồ</td><td>Hành lang dài, hẹp, hai bên là tủ giày (đồ đạc) và gầm tủ</td></tr>
+<tr><td>Mình có sẵn</td><td>1 đội kiến, 1 xe jeep chó, 1 xe tăng mèo, 1 trực thăng vẹt nhỏ. Không có nhà gọi quân</td></tr>
+<tr><td>Gọi được</td><td>Không gọi quân</td></tr>
+<tr><td>Địch</td><td>2 đội chuột trong 2 nhà nhỏ, 1 xe jeep sóc, 1 xe tăng gấu mèo, 1 trực thăng chim sẻ, đứng sẵn</td></tr>
+<tr><td>Nhà</td><td>3 nhà nhỏ của địch</td></tr>
+<tr><td>Lương thực đầu màn</td><td>0</td></tr>
+<tr><td>Thắng</td><td>Chiếm hết 3 nhà trong 8 lượt; quá 8 lượt là thua</td></tr>
+<tr><td>Lượt mục tiêu</td><td>7</td></tr>
+<tr><td>Dạy</td><td>Màn câu đố: đúng đơn vị đánh đúng mục tiêu, đúng thứ tự (xe tăng đánh xe jeep, trực thăng đánh xe tăng, xe jeep đánh trực thăng), và để kiến sống sót đi chiếm</td></tr>
+<tr><td>Ghi chú thiết kế</td><td>Có một lời giải gọn đã tính trước; hoàn tác nước đi (<a class="code" href="ideas.html#I-043">I-043</a>) giúp thử lại không bực</td></tr>
+</tbody></table></div>
+<h3 id="man-8-bon-tam-chia-doi"><a class="anchor" href="#man-8-bon-tam-chia-doi">#</a>Màn 8: Bồn tắm chia đôi</h3>
+<div class="tw"><table><thead><tr><th>Mục</th><th>Nội dung</th></tr></thead><tbody>
+<tr><td>Chuyện</td><td>Nước bồn tắm tràn ra chia đôi phòng tắm. Đồ ăn bị giấu bên kia vũng nước. Bồ câu tới giúp chở quân</td></tr>
+<tr><td>Bản đồ</td><td>Phòng tắm: một dải nước ngang giữa bản đồ (bộ binh lội tốn 3 bước, xe không qua được), hai bên là sàn gạch</td></tr>
+<tr><td>Mình có sẵn</td><td>2 đội kiến, 1 xe jeep chó, 1 máy bay vận chuyển bồ câu, nhà lớn</td></tr>
+<tr><td>Gọi được</td><td>Bộ binh, xe jeep, xe tăng, trực thăng, máy bay vận chuyển</td></tr>
+<tr><td>Địch</td><td>2 đội chuột, 1 xe jeep sóc, giữ 3 nhà ở bờ bên kia</td></tr>
+<tr><td>Nhà</td><td>5: nhà lớn của mình và 1 nhà nhỏ ở bờ này; 1 nhà to, 2 nhà nhỏ ở bờ kia</td></tr>
+<tr><td>Lương thực đầu màn</td><td>4</td></tr>
+<tr><td>Thắng</td><td>Chiếm hết nhà</td></tr>
+<tr><td>Lượt mục tiêu</td><td>12</td></tr>
+<tr><td>Dạy</td><td>Lên máy bay, bay qua nước, thả bộ binh xuống cạnh nhà địch. Máy bay bồ câu bị xe jeep sóc bắn mất 80% máu nên phải thả ở chỗ xe jeep sóc chưa với tới</td></tr>
+<tr><td>Ghi chú thiết kế</td><td>Bản đồ có nhà ở chỗ đi bộ không tới kịp (<a class="code" href="ideas.html#I-432">I-432</a>). Lội nước vẫn được nhưng mỗi lượt chỉ một ô, để người chơi tự thấy máy bay nhanh hơn hẳn</td></tr>
+</tbody></table></div>
+<h3 id="man-9-cua-sau-bo-ngo"><a class="anchor" href="#man-9-cua-sau-bo-ngo">#</a>Màn 9: Cửa sau bỏ ngỏ</h3>
+<div class="tw"><table><thead><tr><th>Mục</th><th>Nội dung</th></tr></thead><tbody>
+<tr><td>Chuyện</td><td>Cửa sau bị mở toang. Phe ngoài vườn kéo vào đủ mặt, có cả ngỗng chở chuột đánh tập hậu</td></tr>
+<tr><td>Bản đồ</td><td>Hiên sau: bậc thềm, chậu cây (đồ đạc), vài vũng nước mưa. Nhà của mình ở hai đầu bản đồ</td></tr>
+<tr><td>Mình có sẵn</td><td>1 đội kiến, 1 xe jeep chó, 1 xe tăng mèo, nhà lớn, 1 nhà to ở đầu kia</td></tr>
+<tr><td>Gọi được</td><td>Đủ năm binh chủng</td></tr>
+<tr><td>Địch</td><td>Đủ bốn binh chủng chiến đấu, và từ lượt 4 một máy bay vận chuyển ngỗng chở chuột thả sau lưng mình</td></tr>
+<tr><td>Nhà</td><td>7</td></tr>
+<tr><td>Lương thực đầu màn</td><td>5</td></tr>
+<tr><td>Thắng</td><td>Chiếm hết nhà</td></tr>
+<tr><td>Lượt mục tiêu</td><td>15</td></tr>
+<tr><td>Dạy</td><td>Canh nhà sau lưng; dùng xe jeep hoặc trực thăng bắn hạ máy bay vận chuyển trước khi nó thả quân (bắn hạ là mất luôn đội chuột trên đó)</td></tr>
+<tr><td>Ghi chú thiết kế</td><td>Người chơi bị máy bay vận chuyển của địch dùng lên mình trước, rồi mới tới màn cuối dùng tự do</td></tr>
+</tbody></table></div>
+<h3 id="man-10-o-gau-meo-trum"><a class="anchor" href="#man-10-o-gau-meo-trum">#</a>Màn 10: Ổ gấu mèo (trùm)</h3>
+<div class="tw"><table><thead><tr><th>Mục</th><th>Nội dung</th></tr></thead><tbody>
+<tr><td>Chuyện</td><td>Lần theo dấu, bầy thú ra tới góc vườn: ổ của gấu mèo đầu đàn. Trong ổ có tấm bản đồ cả thành phố</td></tr>
+<tr><td>Bản đồ</td><td>Góc vườn: luống đất, chậu cây, vũng nước, ổ trùm ở hàng trên cùng</td></tr>
+<tr><td>Mình có sẵn</td><td>1 đội kiến, 1 xe jeep chó, 1 xe tăng mèo, 1 trực thăng vẹt nhỏ, nhà lớn</td></tr>
+<tr><td>Gọi được</td><td>Đủ năm binh chủng</td></tr>
+<tr><td>Địch</td><td>Gấu mèo đầu đàn (<a class="code" href="ideas.html#I-443">I-443</a>) đứng giữ ổ, cùng đủ năm loài, gọi thêm quân từ 2 nhà to</td></tr>
+<tr><td>Nhà</td><td>8, có ổ trùm là một nhà lớn</td></tr>
+<tr><td>Lương thực đầu màn</td><td>6</td></tr>
+<tr><td>Thắng</td><td>Hạ gấu mèo đầu đàn và chiếm ổ</td></tr>
+<tr><td>Lượt mục tiêu</td><td>18</td></tr>
+<tr><td>Dạy</td><td>Dùng hết những gì đã học</td></tr>
+<tr><td>Ghi chú thiết kế</td><td>Gấu mèo đầu đàn là xe tăng nhưng không đứng yên: cứ 2 lượt nó lao ra đánh đơn vị gần nhất rồi về ổ. Trực thăng là lời giải chính, nhưng địch có chim sẻ và sóc canh trời nên phải dọn chúng trước</td></tr>
+</tbody></table></div>
+<p>Gấu mèo đầu đàn (đề xuất, <a class="code" href="ideas.html#I-443">I-443</a>):</p>
+<div class="tw"><table><thead><tr><th>Chỉ số</th><th>Số</th></tr></thead><tbody>
+<tr><td>Binh chủng</td><td>Xe tăng</td></tr>
+<tr><td>Số cá thể x máu</td><td>3 x 200 = 600</td></tr>
+<tr><td>Công mỗi cá thể</td><td>60</td></tr>
+<tr><td>Thủ gốc</td><td>30</td></tr>
+<tr><td>Bước</td><td>3</td></tr>
+<tr><td>Đặc biệt</td><td>Không bị hạ quá 40% máu trong một đòn; mỗi 2 lượt lao ra đánh rồi về ổ</td></tr>
+</tbody></table></div>
+<h2 id="4-danh-sach-don-vi-cua-vung-1"><a class="anchor" href="#4-danh-sach-don-vi-cua-vung-1">#</a>4. Danh sách đơn vị của vùng 1</h2>
+<p>Đội hình đã chốt (<a class="code" href="decisions.html#D-042">D-042</a>). Số là đề xuất ở <a href="chi-so-dot-dau.html">Chỉ số đợt đầu</a>: mỗi binh chủng một bộ số (<a class="code" href="decisions.html#D-044">D-044</a>), mỗi loài chỉnh một điểm mạnh và một điểm yếu nhỏ (<a class="code" href="decisions.html#D-045">D-045</a>).</p>
+<div class="tw wide"><table><thead><tr><th>Loài</th><th>Phe</th><th>Binh chủng</th><th>Có từ màn</th><th>Cá thể x máu</th><th>Công mỗi cá thể</th><th>Thủ gốc</th><th>Bước</th><th>Né gốc</th><th>Phản đòn</th><th>Xuyên che chắn</th><th>Giá</th><th>Điểm mạnh</th><th>Điểm yếu</th></tr></thead><tbody>
+<tr><td>Kiến</td><td>Trong nhà</td><td>Bộ binh</td><td>1</td><td>30 x 10</td><td>5</td><td>0</td><td>3</td><td>0%</td><td>100%</td><td>0</td><td>1</td><td>Chiếm nhà x1,2</td><td>Không né</td></tr>
+<tr><td>Chó</td><td>Trong nhà</td><td>Xe jeep</td><td>2</td><td>4 x 60</td><td>44</td><td>10</td><td>6</td><td>5%</td><td>70%</td><td>0</td><td>3</td><td>Công 44</td><td>Né 5%</td></tr>
+<tr><td>Mèo</td><td>Trong nhà</td><td>Xe tăng</td><td>3</td><td>3 x 120</td><td>60</td><td>15</td><td>5</td><td>1%</td><td>100%</td><td>20</td><td>5</td><td>Bước 5</td><td>Thủ 15</td></tr>
+<tr><td>Vẹt nhỏ</td><td>Trong nhà</td><td>Trực thăng</td><td>4</td><td>3 x 90</td><td>55</td><td>15</td><td>4</td><td>4%</td><td>80%</td><td>0</td><td>6</td><td>Thủ 15</td><td>Bước 4</td></tr>
+<tr><td>Bồ câu</td><td>Trong nhà</td><td>Máy bay vận chuyển</td><td>8</td><td>2 x 90</td><td>0</td><td>0</td><td>7</td><td>2%</td><td class="c-none">–</td><td>0</td><td>3</td><td>Bước 7</td><td>Máu 180</td></tr>
+<tr><td>Chuột</td><td>Ngoài vườn</td><td>Bộ binh</td><td>1</td><td>30 x 10</td><td>5</td><td>0</td><td>4</td><td>2%</td><td>100%</td><td>0</td><td>1</td><td>Bước 4</td><td>Chiếm nhà x0,8</td></tr>
+<tr><td>Sóc</td><td>Ngoài vườn</td><td>Xe jeep</td><td>2</td><td>4 x 60</td><td>36</td><td>10</td><td>6</td><td>12%</td><td>70%</td><td>0</td><td>3</td><td>Né 12%</td><td>Công 36</td></tr>
+<tr><td>Gấu mèo</td><td>Ngoài vườn</td><td>Xe tăng</td><td>3</td><td>3 x 120</td><td>60</td><td>25</td><td>3</td><td>1%</td><td>100%</td><td>20</td><td>5</td><td>Thủ 25</td><td>Bước 3</td></tr>
+<tr><td>Chim sẻ</td><td>Ngoài vườn</td><td>Trực thăng</td><td>5</td><td>3 x 90</td><td>50</td><td>10</td><td>6</td><td>4%</td><td>80%</td><td>0</td><td>6</td><td>Bước 6</td><td>Công 50</td></tr>
+<tr><td>Ngỗng</td><td>Ngoài vườn</td><td>Máy bay vận chuyển</td><td>9</td><td>2 x 120</td><td>0</td><td>0</td><td>5</td><td>2%</td><td class="c-none">–</td><td>0</td><td>3</td><td>Máu 240</td><td>Bước 5</td></tr>
+</tbody></table></div>
+<p>Giá tính bằng lương thực; xăng chỉ có từ phase 5. Bảng khắc chế giữa các binh chủng: <a href="chi-so-dot-dau.html">Chỉ số đợt đầu</a> phần 5.</p>
+<h2 id="5-con-bo-ngo"><a class="anchor" href="#5-con-bo-ngo">#</a>5. Còn bỏ ngỏ</h2>
+<ul><li>Vùng 1 có 10 màn thay vì 7 (<a class="code" href="ideas.html#I-440">I-440</a>): tổng số màn của cả game thành 247.</li><li>Phe ngoài vườn là đối thủ của vùng 1 thay cho Bầy Cống (<a class="code" href="ideas.html#I-424">I-424</a>). Bầy Cống có còn xuất hiện ở các vùng sau không.</li><li>Giới hạn số đơn vị mỗi bên trên bản đồ (<a class="code" href="ideas.html#I-150">I-150</a> đề xuất 6 đến 8).</li><li>Tên màn, câu chuyện và lời thoại là bản nháp để hình dung, sẽ viết lại khi làm phần hình và tiếng (phase 4).</li><li>Bố trí ô cụ thể của từng bản đồ: làm khi có công cụ dựng màn (phase 3).</li></ul>
+</main>
+<footer>Trang này sinh tự động từ doc/vung-1.md. Nội dung chỉ sửa ở file gốc rồi chạy lại <code>node tools/gen-doc-html.js</code>.</footer>
+<script>
+(function(){
+  var box=document.getElementById('q');if(!box)return;
+  var sel=document.getElementById('st'),cnt=document.getElementById('n');
+  var rows=[].slice.call(document.querySelectorAll('main tbody tr'));
+  var norm=function(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase();};
+  var txt=rows.map(function(r){return norm(r.textContent);});
+  function run(){
+    var q=norm(box.value.trim()),s=sel?sel.value:'',n=0;
+    rows.forEach(function(r,i){
+      var ok=(!q||txt[i].indexOf(q)>=0)&&(!s||r.querySelector('.pill.'+s));
+      r.classList.toggle('hide',!ok);if(ok)n++;
+    });
+    document.querySelectorAll('main .tw').forEach(function(t){
+      t.classList.toggle('hide',!t.querySelector('tbody tr:not(.hide)'));
+    });
+    cnt.textContent=(q||s)?n+' dòng khớp':rows.length+' dòng';
+  }
+  box.addEventListener('input',run);if(sel)sel.addEventListener('change',run);run();
+})();
+</script>
+<!--dl-codes--><script>(function(){var cur="vung-1.html";
+var re=/\b([ID])-(\d{3})\b/g,skip={A:1,SCRIPT:1,STYLE:1,TEXTAREA:1,INPUT:1,SELECT:1,OPTION:1};
+var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+for(var p=n.parentNode;p&&p!==document.body;p=p.parentNode){if(skip[p.nodeName])return NodeFilter.FILTER_REJECT;}
+re.lastIndex=0;return re.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP;}});
+var list=[];while(w.nextNode())list.push(w.currentNode);
+list.forEach(function(n){var s=n.nodeValue,f=document.createDocumentFragment(),last=0,m;re.lastIndex=0;
+while((m=re.exec(s))){f.appendChild(document.createTextNode(s.slice(last,m.index)));
+var page=m[1]==='I'?'ideas.html':'decisions.html',a=document.createElement('a');
+a.href=(page===cur?'':page)+'#'+m[0];a.className='dl-code';a.textContent=m[0];f.appendChild(a);last=re.lastIndex;}
+f.appendChild(document.createTextNode(s.slice(last)));n.parentNode.replaceChild(f,n);});
+})();</script><!--/dl-codes-->
+</body>
+</html>
