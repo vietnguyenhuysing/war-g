@@ -31,7 +31,7 @@ const GROUPS = [
     ['roadmap.html', 'Lịch phase', 'nhap', 'Bản nháp 3, chưa chốt.'],
     ['design-principles.html', 'Tiêu chí game hay', 'nhap', 'Bản nháp, vẫn dùng để soát ý tưởng.'],
     ['quy-tac.html', 'Quy tắc làm việc', 'dung', ''],
-    ['reference.html', 'Tham khảo', 'dung', 'Link ảnh chụp của game tham khảo.'],
+    ['reference.html', 'Tham khảo', 'dung', 'Link ảnh chụp và số liệu của game gốc: quân, sát thương, công trình.'],
   ]],
 ];
 const PAGES = GROUPS.flatMap(([, list]) => list.map(([f, t]) => [f, t.replace('★ ', '')]));

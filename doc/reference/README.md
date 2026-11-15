@@ -1,6 +1,6 @@
-# Tham khảo hình ảnh từ game gốc
+# Tham khảo từ game gốc
 
-Thư mục này chỉ chứa **đường link** tới các trang có ảnh chụp màn hình của game tham khảo, không chứa file hình. Hình của game đó thuộc bản quyền của nhà phát hành, nên không chép vào dự án; và theo D-008, hình trong game mình phải tự làm hoàn toàn (hướng hình ảnh: D-013).
+Trang này có hai phần: ảnh chụp màn hình (chỉ để **đường link**) và số liệu của game gốc (ở cuối trang). Thư mục này chỉ chứa **đường link** tới các trang có ảnh chụp màn hình của game tham khảo, không chứa file hình. Hình của game đó thuộc bản quyền của nhà phát hành, nên không chép vào dự án; và theo D-008, hình trong game mình phải tự làm hoàn toàn (hướng hình ảnh: D-013).
 
 Mục đích: xem để học cách **bố cục và truyền đạt thông tin**, không phải để vẽ theo.
 
@@ -37,20 +37,162 @@ Các link trên lấy từ kết quả tìm kiếm ngày 2026-11-13; chưa mở 
 - Nếu bạn có game, tự chụp màn hình để xem riêng là việc của bạn; đừng đưa vào repo hay vào game.
 - Có thể tự vẽ sơ đồ bố cục màn hình dọc của game mình bằng hình khối (I-287) để bàn cho dễ.
 
-## Số liệu của game gốc (để cân tỉ lệ, không chép)
+## Số liệu của game gốc (Advance Wars 2)
 
-| Trang | Có gì |
+Phần này gom số liệu của phần 2 game gốc để học cách cân quân. Chỉ lấy số liệu (giá, bước, sát thương, luật); lời giải thích là tự viết. Không lấy nguyên số vào game mình (D-008): game mình có máu, số con, Thủ riêng từng loài nên khác hẳn. Số liệu lấy ngày 2026-11-15.
+
+Không chép hình quân vào đây (hình thuộc bản quyền nhà phát hành, xem đầu trang). Bấm tên quân ở cột "Xem hình" để mở trang wiki có hình của quân đó.
+
+Nguồn:
+
+| Trang | Lấy gì |
 |---|---|
-| [StrategyWiki: Advance Wars 2, Units](https://strategywiki.org/wiki/Advance_Wars_2:_Black_Hole_Rising/Units) | Bảng giá, bước đi, tầm nhìn, đạn, kiểu đi của mọi loại quân; bảng tốn bước theo địa hình và thời tiết |
-| [StrategyWiki: Advance Wars Days of Ruin, Units](https://strategywiki.org/wiki/Advance_Wars:_Days_of_Ruin/Units) | Giá, bước, tầm nhìn, xăng của phần 4 |
-| [Advance Wars Wiki: Damage Formula](https://advancewars.fandom.com/wiki/Damage_Formula) | Công thức sát thương: sát thương gốc theo cặp quân, nhân theo máu còn của bên đánh, trừ theo phòng thủ địa hình, cộng may rủi |
-| [Advance Wars By Web Wiki: Units](https://awbw.fandom.com/wiki/Units) | Bảng quân của bản chơi trên web |
+| [Advance Wars Wiki](https://advancewars.fandom.com/wiki/Light_Tank_(Advance_Wars_2)) (mỗi quân một trang, nội dung CC BY-SA) | Vũ khí, đạn, tầm, bước, xăng, giá, tầm nhìn |
+| [AWBW: Damage Chart](https://awbw.amarriner.com/damage.php) | Bảng sát thương gốc đầy đủ (bản chơi trên web, dùng số của phần 2) |
+| [Advance Wars Wiki: Damage Formula](https://advancewars.fandom.com/wiki/Damage_Formula) | Công thức tính sát thương |
+| [Advance Wars Wiki: Terrain](https://advancewars.fandom.com/wiki/Terrain), [Capture](https://advancewars.fandom.com/wiki/Capture), [City](https://advancewars.fandom.com/wiki/City), [Repair](https://advancewars.fandom.com/wiki/Repair) | Công trình, che chắn, chiếm, sửa |
+| [StrategyWiki: Advance Wars 2, Units](https://strategywiki.org/wiki/Advance_Wars_2:_Black_Hole_Rising/Units) | Bảng tốn bước theo địa hình và thời tiết |
+| [StrategyWiki: Days of Ruin, Units](https://strategywiki.org/wiki/Advance_Wars:_Days_of_Ruin/Units), [AWBW Wiki: Units](https://awbw.fandom.com/wiki/Units) | Số của phần 4 và bản chơi web, để so |
 
-Các trang fandom chặn công cụ đọc tự động; mở bằng trình duyệt thì xem được. Tìm ngày 2026-11-15.
+Các trang fandom chặn công cụ đọc tự động; mở bằng trình duyệt thì xem được.
 
-Điều học được (chỉ tỉ lệ, không lấy số):
+### 1. Mọi quân của phần 2
 
-- Trong game gốc mọi quân đều 10 máu; khác nhau nằm ở bảng sát thương theo cặp. Game mình khác: máu, số con, Thủ riêng từng loài.
-- Bản nặng của cùng một vai đắt gấp 2 đến 3 lần và chậm hơn 1 ô (bộ binh thường so với bộ binh mang súng chống xe; xe tăng so với xe tăng hạng trung). Cặp nặng, nhẹ của mình (D-054) theo đúng tinh thần đó.
-- Quân rẻ nhất và quân xe tăng cơ bản cách nhau khoảng 7 lần giá; của mình đang là 1 và 5 đến 7.
+Giá tính bằng G (tiền trong game gốc); mỗi thành phố cho 1000 G mỗi lượt, nên bộ binh giá đúng bằng một lượt tiền của một thành phố.
+
+| Mã | Quân | Xem hình | Nhóm | Giá (G) | Bước | Kiểu đi | Xăng | Tầm nhìn | Vũ khí chính (đạn, tầm) | Vũ khí phụ | Lệnh riêng | Gần với bên mình | Vai trò |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Inf | Infantry | [Xem hình](https://advancewars.fandom.com/wiki/Infantry) | Bộ binh | 1.000 | 3 | chân | 99 | 2 (+3 trên núi) | – (tầm 1) | Súng máy | Chiếm, lên xe | Bộ binh (kiến, chuột) | Rẻ nhất, đánh yếu, việc chính là chiếm công trình |
+| Mech | Mech | [Xem hình](https://advancewars.fandom.com/wiki/Mech) | Bộ binh | 3.000 | 2 | bộ binh nặng (qua núi, sông chỉ tốn 1) | 70 | 2 (+3 trên núi) | Bazooka (3 đạn, tầm 1) | Súng máy | Chiếm, lên xe | Bộ binh chống giáp (kho, về sau) | Bộ binh mang bazooka: chậm hơn, đắt gấp 3, bắn xe đau |
+| Recon | Recon | [Xem hình](https://advancewars.fandom.com/wiki/Recon) | Xe | 4.000 | 8 | bánh | 80 | 5 | – (tầm 1) | Súng máy | – | Xe jeep (chó, sóc) | Xe trinh sát nhanh nhất, nhìn xa, giỏi diệt bộ binh, thua mọi xe có pháo |
+| Tank | Light Tank | [Xem hình](https://advancewars.fandom.com/wiki/Light_Tank) | Xe | 7.000 | 6 | xích | 70 | 3 | Pháo (9 đạn, tầm 1) | Súng máy | – | Xe tăng (mèo, gấu mèo) | Xe tăng cơ bản: đủ mạnh, đủ nhanh, mua được nhiều |
+| Md | Medium Tank | [Xem hình](https://advancewars.fandom.com/wiki/Medium_Tank) | Xe | 16.000 | 5 | xích | 50 | 1 | Pháo lớn (8 đạn, tầm 1) | Súng máy | – | Chưa có (xe tăng nặng) | Đắt gấp 2,3 xe tăng, chậm hơn 1 ô, nhìn gần, lì đòn hơn hẳn |
+| Neo | Neotank | [Xem hình](https://advancewars.fandom.com/wiki/Neotank) | Xe | 22.000 | 6 | xích | 99 | 1 | Pháo mới (9 đạn, tầm 1) | Súng máy | – | Chưa có | Mạnh hơn xe tăng hạng trung, đi nhanh bằng xe tăng thường, rất đắt |
+| APC | Armored Personnel Carrier | [Xem hình](https://advancewars.fandom.com/wiki/Armored_Personnel_Carrier) | Xe | 5.000 | 6 | xích | 70 | 1 | – | – | Chở 1 bộ binh, tiếp đạn và xăng | Xe chở quân bọc thép (ý voi, I-461) | Không vũ khí, chở bộ binh, tiếp tế cho quân bên cạnh, chịu đòn khá |
+| Arty | Artillery | [Xem hình](https://advancewars.fandom.com/wiki/Artillery) | Xe bắn xa | 6.000 | 5 | xích | 50 | 1 | Pháo (9 đạn, tầm 2–3) | – | – | Pháo binh (kho, về sau) | Bắn xa 2–3 ô, không được vừa đi vừa bắn, không bị đánh trả |
+| Rkt | Rocket Launcher | [Xem hình](https://advancewars.fandom.com/wiki/Rocket_Launcher) | Xe bắn xa | 15.000 | 5 | bánh | 50 | 1 | Rốc két (6 đạn, tầm 3–5) | – | – | Chưa có | Bắn xa hơn pháo, mạnh hơn, rất đắt, yếu khi bị áp sát |
+| AA | Anti-Air Tank | [Xem hình](https://advancewars.fandom.com/wiki/Anti-Air_Tank) | Xe | 8.000 | 6 | xích | 60 | 2 | Pháo phòng không (9 đạn, tầm 1) | – | – | Xe phòng không (kho, về sau) | Bắn rơi trực thăng và diệt bộ binh rất mạnh, giáp mỏng hơn xe tăng |
+| Msl | Anti-Air Missile Launcher | [Xem hình](https://advancewars.fandom.com/wiki/Anti-Air_Missile_Launcher) | Xe bắn xa | 12.000 | 4 | bánh | 50 | 5 | Tên lửa (6 đạn, tầm 3–5) | – | – | Chưa có | Chỉ bắn quân bay, từ xa |
+| Ftr | Fighter | [Xem hình](https://advancewars.fandom.com/wiki/Fighter) | Máy bay | 20.000 | 9 | bay | 99 (mất 5 mỗi ngày) | 2 | Tên lửa (9 đạn, tầm 1) | – | – | Chưa có | Chỉ đánh quân bay, nhanh nhất game |
+| Bmb | Bomber | [Xem hình](https://advancewars.fandom.com/wiki/Bomber) | Máy bay | 22.000 | 7 | bay | 99 (mất 5 mỗi ngày) | 2 | Bom (9 đạn, tầm 1) | – | – | Chưa có | Ném bom mọi quân mặt đất và tàu, rất đắt |
+| BCop | Battle Helicopter | [Xem hình](https://advancewars.fandom.com/wiki/Battle_Helicopter) | Trực thăng | 9.000 | 6 | bay | 99 (mất 2 mỗi ngày) | 3 | Tên lửa (6 đạn, tầm 1) | Súng máy | – | Trực thăng (vẹt nhỏ, chim sẻ) | Đánh được gần hết mọi thứ trừ máy bay; sợ xe phòng không |
+| TCop | Transport Helicopter | [Xem hình](https://advancewars.fandom.com/wiki/Transport_Helicopter) | Trực thăng | 5.000 | 6 | bay | 99 (mất 2 mỗi ngày) | 2 | – | – | Chở 1 bộ binh | Máy bay vận chuyển (bồ câu, ngỗng) | Không vũ khí, chở 1 bộ binh bay qua địa hình |
+| BShp | Battleship | [Xem hình](https://advancewars.fandom.com/wiki/Battleship) | Tàu | 28.000 | 5 | tàu | 99 (mất 1 mỗi ngày) | 2 | Pháo (9 đạn, tầm 2–6) | – | – | Chưa có | Bắn xa nhất, đắt nhất |
+| Cru | Cruiser | [Xem hình](https://advancewars.fandom.com/wiki/Cruiser) | Tàu | 18.000 | 6 | tàu | 99 (mất 1 mỗi ngày) | 3 | Tên lửa (9 đạn, tầm 1) | Súng phòng không | Chở 2 trực thăng | Chưa có | Diệt tàu ngầm và quân bay trên biển |
+| Lnd | Lander | [Xem hình](https://advancewars.fandom.com/wiki/Lander) | Tàu | 12.000 | 6 | tàu chở | 99 (mất 1 mỗi ngày) | 1 | – | – | Chở 2 quân mặt đất | Chưa có | Tàu đổ bộ, không vũ khí |
+| Sub | Submarine | [Xem hình](https://advancewars.fandom.com/wiki/Submarine) | Tàu | 20.000 | 5 | tàu | 60 (mất 1 mỗi ngày, 5 khi lặn) | 5 | Ngư lôi (6 đạn, tầm 1) | – | Lặn | Chưa có | Chỉ đánh tàu; lặn thì khó bị thấy |
+
+Đọc nhanh:
+
+- **Tỉ lệ giá:** bộ binh 1, bộ binh nặng 3, xe trinh sát 4, xe chở quân 5, xe tăng 7, trực thăng 9, xe tăng hạng trung 16, máy bay 20 đến 22, tàu chiến 28.
+- **Bản nặng của cùng vai đắt gấp 2 đến 3 lần và chậm hơn 1 ô:** bộ binh so với bộ binh nặng (3 ô, 2 ô); xe tăng so với xe tăng hạng trung (6 ô, 5 ô).
+- **Quân nhanh thì nhìn xa:** xe trinh sát 8 ô, nhìn 5; xe tăng hạng trung 5 ô, nhìn 1.
+- **Quân bay và tàu mất xăng mỗi ngày,** hết xăng là rơi hoặc chìm; quân mặt đất chỉ mất xăng khi đi.
+
+### 2. Bảng sát thương gốc
+
+Hàng là bên đánh, cột là bên bị đánh. Số là phần trăm máu bên bị đánh mất khi bên đánh đủ 10 máu, đứng trên ô không che chắn, không có may rủi và không có tướng. Dấu gạch là không đánh được. Trên 100 nghĩa là hạ trọn trong một đòn. Bảng lấy vũ khí tốt nhất mà quân đó dùng được (vũ khí chính nếu còn đạn).
+
+| Đánh \ Bị đánh | Inf | Mech | Recon | Tank | Md | Neo | APC | Arty | Rkt | AA | Msl | Ftr | Bmb | BCop | TCop | BShp | Cru | Lnd | Sub |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| **Inf** | 55 | 45 | 12 | 5 | 1 | 1 | 14 | 15 | 25 | 5 | 25 | – | – | 7 | 30 | – | – | – | – |
+| **Mech** | 65 | 55 | 85 | 55 | 15 | 15 | 75 | 70 | 85 | 65 | 85 | – | – | 9 | 35 | – | – | – | – |
+| **Recon** | 70 | 65 | 35 | 6 | 1 | 1 | 45 | 45 | 55 | 4 | 28 | – | – | 10 | 35 | – | – | – | – |
+| **Tank** | 75 | 70 | 85 | 55 | 15 | 15 | 75 | 70 | 85 | 65 | 85 | – | – | 10 | 40 | 1 | 5 | 10 | 1 |
+| **Md** | 105 | 95 | 105 | 85 | 55 | 45 | 105 | 105 | 105 | 105 | 105 | – | – | 12 | 45 | 10 | 45 | 35 | 10 |
+| **Neo** | 125 | 115 | 125 | 105 | 75 | 55 | 125 | 115 | 125 | 115 | 125 | – | – | 22 | 55 | 15 | 50 | 40 | 15 |
+| **APC** | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – |
+| **Arty** | 90 | 85 | 80 | 70 | 45 | 40 | 70 | 75 | 80 | 75 | 80 | – | – | – | – | 40 | 65 | 55 | 60 |
+| **Rkt** | 95 | 90 | 90 | 80 | 55 | 50 | 80 | 80 | 85 | 85 | 90 | – | – | – | – | 55 | 85 | 60 | 85 |
+| **AA** | 105 | 105 | 60 | 25 | 10 | 5 | 50 | 50 | 55 | 45 | 55 | 65 | 75 | 120 | 120 | – | – | – | – |
+| **Msl** | – | – | – | – | – | – | – | – | – | – | – | 100 | 100 | 120 | 120 | – | – | – | – |
+| **Ftr** | – | – | – | – | – | – | – | – | – | – | – | 55 | 100 | 100 | 100 | – | – | – | – |
+| **Bmb** | 110 | 110 | 105 | 105 | 95 | 90 | 105 | 105 | 105 | 95 | 105 | – | – | – | – | 75 | 85 | 95 | 95 |
+| **BCop** | 75 | 75 | 55 | 55 | 25 | 20 | 60 | 65 | 65 | 25 | 65 | – | – | 65 | 95 | 25 | 55 | 25 | 25 |
+| **TCop** | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – |
+| **BShp** | 95 | 90 | 90 | 80 | 55 | 50 | 80 | 80 | 85 | 85 | 90 | – | – | – | – | 50 | 95 | 95 | 95 |
+| **Cru** | – | – | – | – | – | – | – | – | – | – | – | 55 | 65 | 115 | 115 | – | – | – | 90 |
+| **Lnd** | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – |
+| **Sub** | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | 55 | 25 | 95 | 55 |
+
+Mã quân xem ở bảng 1. Bảng gốc của AWBW còn mấy quân chỉ có ở phần 3 (xe tăng siêu nặng, máy bay tàng hình, tàu sân bay, ...), không đưa vào đây.
+
+Đọc nhanh:
+
+- **Vòng khắc chế:** xe tăng đánh xe trinh sát 85%, xe trinh sát chỉ trả 6%; trực thăng đánh xe tăng 55%; xe phòng không đánh trực thăng 120%.
+- **Bộ binh nặng là thuốc giải xe tăng giá rẻ:** bộ binh nặng (giá 3000) đánh xe tăng (giá 7000) 55%.
+- **Hai bên cùng loại đánh nhau thường 55%:** bộ binh với bộ binh, xe tăng với xe tăng; đánh trước là được lợi.
+- **Quân đắt hơn vẫn có thuốc giải rẻ hơn:** xe tăng hạng trung bị bom 95%, bị pháo 45%.
+
+### 3. Cách tính sát thương
+
+Mọi quân có 10 máu (hiện trên bản đồ là một con số từ 1 đến 10). Mỗi lần đánh:
+
+1. Lấy **sát thương gốc** của cặp quân ở bảng 2 (ví dụ xe tăng đánh bộ binh là 75%).
+2. Cộng phần **tăng công** của tướng (thường 0%, có tướng cộng 10% đến 20%) và **may rủi** ngẫu nhiên từ 0 đến 9%.
+3. Trừ theo **phòng thủ của bên bị đánh**: tăng thủ của tướng, cộng **số sao che chắn của ô x máu còn của bên bị đánh** (mỗi sao bớt 1% cho mỗi máu còn).
+4. Nhân với **máu còn của bên đánh chia 10**: quân còn 5 máu chỉ đánh được nửa sức.
+5. Làm tròn ra số máu mất.
+
+Ví dụ: bộ binh đủ máu đánh bộ binh đủ máu đứng trên đường (0 sao) mất khoảng 55% đến 64%. Cùng trận đó mà bên bị đánh đứng trên núi (4 sao, x 10 máu = 40%) thì chỉ mất khoảng 33%. Nhưng nếu bên bị đánh chỉ còn 5 máu thì núi chỉ che 20%, nên quân yếu hưởng ít che chắn hơn.
+
+**Đánh trả:** nếu bên bị đánh còn sống và là trận đánh tầm gần thì nó đánh trả ngay, cùng công thức, với số máu đã bị giảm. Quân bắn xa (pháo, rốc két, tên lửa) không đánh trả được và cũng không bị đánh trả khi bắn.
+
+**Đạn:** vũ khí chính tốn đạn; hết đạn thì dùng vũ khí phụ (súng máy) không tốn đạn nhưng yếu hơn nhiều với xe.
+
+So với game mình (I-425): sát thương gốc theo cặp giống bảng khắc chế; "máu còn chia 10" giống "số con còn"; sao che chắn giống Thủ từ ô. Khác ở ba chỗ: game gốc không có Thủ riêng của từng quân (mọi khác biệt nằm trong bảng sát thương), che chắn của ô giảm theo máu còn, và có may rủi 0 đến 9%.
+
+### 4. Công trình
+
+| Công trình | Sao che chắn | Cho tiền mỗi lượt | Gọi quân | Sửa và tiếp tế |
+|---|---|---|---|---|
+| Thành phố | 3 | 1000 G | Không | Quân mặt đất: hồi 2 máu, tiếp đạn và xăng |
+| Nhà máy | 3 | 1000 G | Quân mặt đất (nơi duy nhất gọi được bộ binh) | Quân mặt đất |
+| Sân bay | 3 | 1000 G | Quân bay | Quân bay |
+| Cảng | 3 | 1000 G | Tàu | Tàu |
+| Tổng hành dinh | 4 | 1000 G | Không | Quân mặt đất; bị chiếm là thua ngay, rồi thành thành phố thường |
+
+Luật chung:
+
+- **Chiếm:** công trình nào cũng có 20 điểm chiếm. Mỗi lượt bộ binh (hoặc bộ binh nặng) đứng chiếm thì trừ đúng bằng máu còn của nó (1 đến 10). Đủ 10 máu thì 2 lượt là xong; còn 1 máu thì mất 20 lượt. Bộ binh rời đi hoặc bị diệt giữa chừng thì công trình đầy lại 20.
+- **Sửa:** đầu lượt, quân đứng trên công trình phe mình đúng loại được hồi 2 máu, tốn 10% giá quân cho mỗi 1 máu (hồi 2 máu là 20% giá). Đạn và xăng thì tiếp miễn phí.
+- **Che chắn:** công trình nào cũng 3 sao, riêng tổng hành dinh 4 sao. Quân bay không hưởng che chắn của ô.
+- **Đi qua:** công trình không cản đường quân nào (tốn 1 bước với mọi kiểu đi).
+- **Sương mù:** ở 3 phần đầu, công trình chỉ cho nhìn thấy đúng ô của nó.
+
+Sao che chắn của các ô khác:
+
+| Ô | Sao |
+|---|---|
+| Đường, cầu, sông, biển, bãi cạn | 0 |
+| Đồng bằng, rạn san hô | 1 |
+| Rừng | 2 |
+| Thành phố, nhà máy, sân bay, cảng | 3 |
+| Núi, tổng hành dinh | 4 |
+
+Tốn bước khi trời quang (dấu gạch là không đi được):
+
+| Ô | Chân | Bộ binh nặng | Xích | Bánh | Bay | Tàu | Tàu chở |
+|---|---|---|---|---|---|---|---|
+| Đồng bằng | 1 | 1 | 1 | 2 | 1 | – | – |
+| Rừng | 1 | 1 | 2 | 3 | 1 | – | – |
+| Đường, cầu | 1 | 1 | 1 | 1 | 1 | – | – |
+| Núi | 2 | 1 | – | – | 1 | – | – |
+| Sông | 2 | 1 | – | – | 1 | – | – |
+| Bãi cạn | 1 | 1 | 1 | 1 | 1 | – | 1 |
+| Biển | – | – | – | – | 1 | 1 | 1 |
+| Rạn san hô | – | – | – | – | 1 | 2 | 2 |
+| Công trình | 1 | 1 | 1 | 1 | 1 | – | – |
+| Cảng | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
+
+Trời mưa thì xích và bánh tốn thêm 1 ở đồng bằng và rừng; trời tuyết thì gần như mọi kiểu đi đều tốn thêm, quân bay tốn 2 mỗi ô.
+
+So với game mình: nhà của mình có máu riêng từng loại (D-030), chiếm trừ theo số con (D-052), hồi máu tốn một phần giá đơn vị (D-028, D-029), thắng khi chiếm hết nhà chứ không chỉ nhà chính (D-017).
+
+### 5. Điều học được
+
+- Bản nặng của cùng một vai đắt gấp 2 đến 3 lần và chậm hơn 1 ô. Cặp nặng, nhẹ của mình (D-054) theo đúng tinh thần đó.
+- Quân rẻ nhất và xe tăng cơ bản cách nhau 7 lần giá; của mình đang là 1 và 5 đến 7.
+- Quân nào cũng có thuốc giải rẻ hơn nó (bộ binh nặng giải xe tăng, xe phòng không giải trực thăng).
+- Che chắn của ô yếu đi khi quân mất máu: quân sắp chết nấp đâu cũng khó sống. Game mình chưa có luật này (I-467).
 - Xe chở quân không có vũ khí nhưng chịu được nhiều đòn; trực thăng chở quân chỉ chở 1 bộ binh.

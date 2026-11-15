@@ -18,6 +18,7 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Một lượt chơi diễn ra thế nào, điều khiển trên điện thoại | [Gameplay](gameplay.md), hai phần đầu |
 | Làm game theo thứ tự nào | [Lịch phase](roadmap.md) |
 | Thế nào là game hay (bộ tiêu chí để soát mọi ý) | [Tiêu chí game hay](design-principles.md) |
+| Số liệu game gốc: giá, bước, sát thương từng quân, cách tính sát thương, công trình | [Tham khảo](reference/README.md) |
 | Ý tưởng đang bàn, xem theo chủ đề có hình | [Brainstorm](html/brainstorm.html) |
 
 ## 2. Đã chốt: game là gì
