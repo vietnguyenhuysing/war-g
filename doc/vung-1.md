@@ -93,15 +93,15 @@ Số đơn vị ghi theo đội đủ quân. "Gọi được" là binh chủng m
 |---|---|
 | Chuyện | Gara có tiếng gầm gừ mỗi đêm. Mèo lái chiếc xe tăng đồ chơi đi xem |
 | Bản đồ | Gara: sàn rộng, kệ đồ (đồ đạc) chia ba làn đường, vài thùng các-tông (gầm) |
-| Mình có sẵn | 1 đội kiến, 1 xe jeep chó, 1 xe tăng mèo, nhà lớn |
+| Mình có sẵn | 1 đội kiến, 1 xe jeep chó, 2 xe tăng mèo, nhà lớn (D-069) |
 | Gọi được | Bộ binh, xe jeep, xe tăng |
-| Địch | 2 đội chuột, 2 xe jeep sóc, 1 xe tăng gấu mèo đã mất 1 con (3 x 100 = 300 máu) đứng giữ nhà to của địch (I-511) |
+| Địch | 2 đội chuột, 2 xe jeep sóc, 1 xe tăng gấu mèo đủ quân đứng giữ nhà to của địch |
 | Nhà | 6: nhà lớn mỗi bên, 1 nhà nhỏ mỗi bên, 1 nhà to ở góc địch, 1 nguồn xăng (can xăng trong gara) ở giữa (I-501) |
 | Lương thực đầu màn | 5 |
 | Thắng | Chiếm hết nhà |
 | Lượt mục tiêu | 12 |
-| Dạy | Xe tăng nghiền xe jeep (mèo đánh sóc 87%); xe jeep và bộ binh gần như không làm gì được xe tăng (sóc đánh gấu mèo 4%, chuột 5%); xe tăng xuyên che chắn nên moi được chuột nấp trong nhà; xe tăng đánh xe tăng thì bên đánh trước có lợi |
-| Ghi chú thiết kế | Địch chỉ có 1 xe tăng và mình có sẵn 1 xe tăng (I-431): người chơi không bao giờ bị kẹt trước xe tăng mà không có gì để đánh. Xe tăng gấu mèo chỉ đứng giữ nhà, không lao lên, để màn này là màn của xe tăng mình. Gấu mèo đủ quân thì mèo đánh trước cũng chỉ thắng 8% (D-054), người chơi sẽ kẹt; còn 3 con thì mèo đánh trước thắng 100%, để gấu mèo đánh trước thì mèo thua 62% (I-511) |
+| Dạy | Xe tăng nghiền xe jeep (mèo đánh sóc 87%); xe jeep và bộ binh gần như không làm gì được xe tăng (sóc đánh gấu mèo 4%, chuột 5%); xe tăng xuyên che chắn nên moi được chuột nấp trong nhà; mèo là con nhẹ nên phải hai mèo đánh dồn mới hạ được gấu mèo |
+| Ghi chú thiết kế | Địch chỉ có 1 xe tăng và mình có sẵn 2 xe tăng (I-431, D-069): người chơi không bao giờ bị kẹt trước xe tăng mà không có gì để đánh. Xe tăng gấu mèo chỉ đứng giữ nhà, không lao lên, để màn này là màn của xe tăng mình. Một mèo đánh gấu mèo đủ quân chỉ thắng 9% (D-054); hai mèo đánh dồn thì thắng 100% sau 2 vòng, không mất con nào, kể cả khi gấu mèo đánh trước. Cùng bài với màn 1: con nhẹ phải bu đông |
 
 ### Màn 5: Bóng lạ trên gác
 
