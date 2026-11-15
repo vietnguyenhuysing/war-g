@@ -22,10 +22,10 @@ const TYPES = {
 http.createServer((req, res) => {
   let p;
   try { p = decodeURIComponent(new URL(req.url, 'http://localhost').pathname); } catch { res.writeHead(400); return res.end(); }
-  if (p === '/') {
-    const pages = fs.readdirSync(ROOT).filter(f => f.endsWith('.html')).sort();
-    res.writeHead(200, { 'content-type': TYPES['.html'] });
-    return res.end('<!doctype html><meta charset="utf-8"><title>doc</title><ul>' + pages.map(f => `<li><a href="${f}">${f}</a></li>`).join('') + '</ul>');
+  if (p === '/' || p === '/html' || p === '/html/') {
+    // Trang gốc để đọc là brainstorm (D-043)
+    res.writeHead(302, { location: '/html/brainstorm.html' });
+    return res.end();
   }
   const file = path.join(ROOT, p);
   if (!file.startsWith(ROOT + path.sep)) { res.writeHead(403); return res.end(); }

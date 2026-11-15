@@ -14,7 +14,7 @@ Mỗi loài một file (D-036): để sau này dễ dev, và để gắn dần h
 
 ## Bản xem bằng trình duyệt (I-391)
 
-- [animals.html](../animals.html): mỗi loài một thẻ, có ô tìm tên (gõ có dấu hay không dấu đều được), lọc theo binh chủng và nhóm, tiến độ hoạt ảnh và âm thanh của từng loài.
+- [animals.html](../html/animals.html): mỗi loài một thẻ, có ô tìm tên (gõ có dấu hay không dấu đều được), lọc theo binh chủng và nhóm, tiến độ hoạt ảnh và âm thanh của từng loài.
 - Tên loài trong bảng phủ binh chủng bấm vào được: ở units.md thì mở file md của loài, ở units.html thì mở thẻ của loài trong animals.html.
 - **Trang này sinh tự động từ các file md, đừng sửa tay.** Sửa file md xong thì chạy lệnh dưới ở thư mục gốc của dự án:
 

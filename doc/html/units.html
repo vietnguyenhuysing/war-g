@@ -314,6 +314,15 @@
 </style>
 </head>
 <body>
+<!--dl-nav--><style>
+.dl-nav{position:sticky;top:0;z-index:50;display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin;padding:6px 10px;
+  background:var(--panel,#fffdf7);border-bottom:1px solid var(--line,#d6cfbc);font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.dl-nav a{flex:none;padding:4px 10px;border-radius:999px;text-decoration:none;color:var(--ink,#23211c);white-space:nowrap}
+.dl-nav a:hover{background:var(--line-soft,#e4ddca)}
+.dl-nav a.on{background:var(--ink,#23211c);color:var(--panel,#fffdf7);font-weight:700}
+.dl-nav a.home{font-weight:700}
+a.dl-code{white-space:nowrap;text-decoration:none;border-bottom:1px dotted currentColor;color:inherit}
+</style><nav class="dl-nav" aria-label="Các trang tài liệu"><a href="brainstorm.html" class="home">★ Brainstorm</a><a href="ideas.html">Ý tưởng</a><a href="decisions.html">Quyết định</a><a href="design-principles.html">Tiêu chí game hay</a><a href="game-design.html">Thiết kế tổng</a><a href="gameplay.html">Gameplay</a><a href="regions.html">20 vùng</a><a href="roadmap.html">Lịch phase</a><a href="units.html" class="on" aria-current="page">Binh chủng</a><a href="chi-so-dot-dau.html">Chỉ số đợt đầu</a><a href="animals.html">Con vật</a><a href="reference.html">Tham khảo</a><a href="quy-tac.html">Quy tắc làm việc</a></nav><!--/dl-nav-->
 <div class="page">
 
   <header class="top">
@@ -381,7 +390,7 @@
         </tbody>
       </table>
     </div>
-    <p class="muted">Phần còn lại của trang là đề xuất. Số hiệu I-xxx trỏ về <a href="ideas.md">ideas.md</a>, D-xxx trỏ về <a href="decisions.md">decisions.md</a>.</p>
+    <p class="muted">Phần còn lại của trang là đề xuất. Số hiệu I-xxx trỏ về <a href="ideas.html">Ý tưởng</a>, D-xxx trỏ về <a href="decisions.html">Quyết định</a>.</p>
   </section>
 
   <!-- ===================== 2 ===================== -->
@@ -1100,7 +1109,7 @@
       <p class="label">Yêu cầu (I-370)</p>
       <p style="margin-top: 0"><b>Mỗi vùng 5 đến 8 loài, các loài của một vùng phủ được tất cả binh chủng.</b></p>
       <p>Cách làm: mỗi loài đảm nhận 1 đến 2 binh chủng, nên 5 loài × 2 = 10 là vừa đủ phủ mười binh chủng. Tổng cộng 116 loài, 187 cặp loài và binh chủng.</p>
-      <p>Thông tin chi tiết từng loài (tính cách, hình ảnh, hoạt ảnh, hiệu ứng, âm thanh) nằm trong thư mục <a href="animals/README.md">animals/</a>, mỗi loài một file (D-036). <b>Bấm tên một loài</b> trong bảng phủ hoặc trong thẻ vùng để mở thẻ chi tiết của loài đó ở <a href="animals.html">animals.html</a> (I-391).</p>
+      <p>Thông tin chi tiết từng loài (tính cách, hình ảnh, hoạt ảnh, hiệu ứng, âm thanh) nằm trong thư mục <a href="animals.html">animals/</a>, mỗi loài một file (D-036). <b>Bấm tên một loài</b> trong bảng phủ hoặc trong thẻ vùng để mở thẻ chi tiết của loài đó ở <a href="animals.html">animals.html</a> (I-391).</p>
       <p class="muted">Ở mỗi vùng, quân của vùng đó khoác hình các loài này. Nhãn "gia nhập" là loài gia nhập bầy sau khi thắng vùng, lấy theo regions.md; ở vùng 1 là bầy khởi đầu. Vùng 1 là bầy nhà; vùng 19 và 20 là Bầy Cống. Đây là kế hoạch hình ảnh: binh chủng vẫn mở dần theo vùng (I-339).</p>
     </div>
 
@@ -1964,8 +1973,8 @@
   </section>
 
   <footer>
-    <p>Bản xem bằng trình duyệt của <a href="units.md">units.md</a>. Nguồn số liệu là units.md: sửa số thì sửa cả hai file.</p>
-    <p>Liên quan: <a href="brainstorm.html#binh-chung-that">bảng brainstorm, chủ đề 14</a> · <a href="animals.html">thẻ từng con vật</a> · <a href="ideas.md">sổ ý tưởng</a> · <a href="decisions.md">nhật ký quyết định</a> · <a href="game-design.md">bản thiết kế tổng</a></p>
+    <p>Bản xem bằng trình duyệt của <a href="units.html">Binh chủng</a>. Nguồn số liệu là units.md: sửa số thì sửa cả hai file.</p>
+    <p>Liên quan: <a href="brainstorm.html#binh-chung-that">bảng brainstorm, chủ đề 14</a> · <a href="animals.html">thẻ từng con vật</a> · <a href="ideas.html">sổ ý tưởng</a> · <a href="decisions.html">nhật ký quyết định</a> · <a href="game-design.html">bản thiết kế tổng</a></p>
   </footer>
 </div>
 
@@ -2094,5 +2103,17 @@ const UNITS_DATA = {"armors":["Không giáp","Giáp nhẹ","Giáp nặng","Trên
   render();
 })();
 </script>
+<!--dl-codes--><script>(function(){var cur="units.html";
+var re=/\b([ID])-(\d{3})\b/g,skip={A:1,SCRIPT:1,STYLE:1,TEXTAREA:1,INPUT:1,SELECT:1,OPTION:1};
+var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+for(var p=n.parentNode;p&&p!==document.body;p=p.parentNode){if(skip[p.nodeName])return NodeFilter.FILTER_REJECT;}
+re.lastIndex=0;return re.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP;}});
+var list=[];while(w.nextNode())list.push(w.currentNode);
+list.forEach(function(n){var s=n.nodeValue,f=document.createDocumentFragment(),last=0,m;re.lastIndex=0;
+while((m=re.exec(s))){f.appendChild(document.createTextNode(s.slice(last,m.index)));
+var page=m[1]==='I'?'ideas.html':'decisions.html',a=document.createElement('a');
+a.href=(page===cur?'':page)+'#'+m[0];a.className='dl-code';a.textContent=m[0];f.appendChild(a);last=re.lastIndex;}
+f.appendChild(document.createTextNode(s.slice(last)));n.parentNode.replaceChild(f,n);});
+})();</script><!--/dl-codes-->
 </body>
 </html>

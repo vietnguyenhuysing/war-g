@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lịch trình làm game</title>
+<!-- Sinh từ doc/roadmap.md bằng: node tools/gen-doc-html.js. Đừng sửa tay. -->
+<style>
+:root{--bg:#f6f3ea;--ink:#23211c;--muted:#6a6558;--line:#d6cfbc;--panel:#fffdf7;--head:#efe9d9;--link:#1c5cab;--hl:#fff3b0;
+--p-new:#dbe9fb;--p-new-i:#1c4f8f;--p-review:#fde7c2;--p-review-i:#8a5300;--p-fixed:#cfeccf;--p-fixed-i:#1f6a1f;--p-done:#a9dba9;--p-done-i:#174f17;
+--p-hold:#e6e2d8;--p-hold-i:#5c574b;--p-drop:#f6d0d0;--p-drop-i:#8c2020;--p-draft:#e4dcf9;--p-draft-i:#4b3290;--p-ask:#ffe27a;--p-ask-i:#5a4600;
+--h1:#dbe9fb;--h2:#a9cbf3;--h3:#6fa5e8;--h4:#2a78d6;--h5:#1c5cab;--h0:#f2efe6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1e22;--ink:#ecebe6;--muted:#a5a39b;--line:#3c3e46;--panel:#26282e;--head:#2e3037;--link:#86b6ef;--hl:#4a4320;
+--p-new:#1d3557;--p-new-i:#b9d4f7;--p-review:#4a3713;--p-review-i:#f5d08a;--p-fixed:#1f3d22;--p-fixed-i:#a8dfa8;--p-done:#2b5a2b;--p-done-i:#d4f2d4;
+--p-hold:#36363a;--p-hold-i:#c4c1b8;--p-drop:#4a2222;--p-drop-i:#f2b3b3;--p-draft:#33295a;--p-draft-i:#d2c6f7;--p-ask:#5a4a10;--p-ask-i:#ffe9a0;
+--h1:#1d3557;--h2:#1c4f8f;--h3:#2a78d6;--h4:#5598e7;--h5:#a9cbf3;--h0:#2a2b30}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:16px 16px 48px}
+h1{font-size:28px;line-height:1.25;margin:16px 0 8px}
+h2{font-size:22px;margin:36px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+h3{font-size:18px;margin:26px 0 8px}h4{font-size:16px;margin:20px 0 6px}
+h2,h3,h4,tr{scroll-margin-top:100px}
+.anchor{opacity:0;margin-left:-18px;width:18px;display:inline-block;color:var(--muted);text-decoration:none}
+h2:hover .anchor,h3:hover .anchor,h4:hover .anchor{opacity:1}
+a{color:var(--link)}a.code{font-variant-numeric:tabular-nums;white-space:nowrap;text-decoration:none;border-bottom:1px dotted var(--link)}
+code{background:var(--head);padding:1px 5px;border-radius:4px;font-size:.9em}
+pre{background:var(--panel);border:1px solid var(--line);padding:12px;border-radius:8px;overflow-x:auto}
+pre code{background:none;padding:0}
+blockquote{margin:12px 0;padding:4px 14px;border-left:4px solid var(--line);color:var(--muted)}
+hr{border:0;border-top:1px dashed var(--line);margin:32px 0}
+ul,ol{padding-left:24px}li{margin:3px 0}
+.tw{overflow-x:auto;margin:12px 0 18px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:15px}
+th,td{padding:7px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{position:sticky;top:0;background:var(--head);font-weight:700;z-index:1}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:color-mix(in srgb,var(--head) 60%,transparent)}
+tr:target td{background:var(--hl)!important}
+.tw.wide table{min-width:760px}
+td.c-code{white-space:nowrap;font-weight:600}td.c-code a{text-decoration:none}
+td.c-date{white-space:nowrap;font-variant-numeric:tabular-nums}
+td.c-none{color:var(--muted);text-align:center}
+.pill{display:inline-block;padding:1px 9px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+.p-new{background:var(--p-new);color:var(--p-new-i)}.p-review{background:var(--p-review);color:var(--p-review-i)}
+.p-fixed{background:var(--p-fixed);color:var(--p-fixed-i)}.p-done{background:var(--p-done);color:var(--p-done-i)}
+.p-hold{background:var(--p-hold);color:var(--p-hold-i)}.p-drop{background:var(--p-drop);color:var(--p-drop-i)}
+.p-draft{background:var(--p-draft);color:var(--p-draft-i)}.p-ask{background:var(--p-ask);color:var(--p-ask-i)}
+table.matrix td,table.matrix th{text-align:center}table.matrix td:first-child,table.matrix th:first-child{text-align:left}
+td.heat{font-weight:700;font-variant-numeric:tabular-nums}
+.h0{background:var(--h0)}.h1{background:var(--h1)}.h2{background:var(--h2)}.h3{background:var(--h3);color:#fff}.h4{background:var(--h4);color:#fff}.h5{background:var(--h5);color:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .h4,:root:not([data-theme="light"]) .h5{color:#0b0b0b}}
+details.toc{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:12px 0}
+details.toc summary{cursor:pointer;font-weight:700}
+details.toc ul{list-style:none;padding-left:0;margin:8px 0;columns:2 280px}
+details.toc li{break-inside:avoid}details.toc li.l3{padding-left:16px;font-size:14px}
+details.toc a{text-decoration:none}
+.filter{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0;position:sticky;top:50px;z-index:4;background:var(--bg);padding:6px 0}
+.filter input,.filter select{font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}
+.filter input{flex:1;min-width:180px}.filter .n{color:var(--muted);font-size:14px}
+.hide{display:none}
+footer{max-width:1100px;margin:0 auto;padding:0 16px 32px;color:var(--muted);font-size:13px}
+@media (max-width:600px){body{font-size:15px}h1{font-size:24px}h2{font-size:20px}table{font-size:14px}th,td{padding:6px 8px}}
+</style>
+</head>
+<body>
+<!--dl-nav--><style>
+.dl-nav{position:sticky;top:0;z-index:50;display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin;padding:6px 10px;
+  background:var(--panel,#fffdf7);border-bottom:1px solid var(--line,#d6cfbc);font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.dl-nav a{flex:none;padding:4px 10px;border-radius:999px;text-decoration:none;color:var(--ink,#23211c);white-space:nowrap}
+.dl-nav a:hover{background:var(--line-soft,#e4ddca)}
+.dl-nav a.on{background:var(--ink,#23211c);color:var(--panel,#fffdf7);font-weight:700}
+.dl-nav a.home{font-weight:700}
+a.dl-code{white-space:nowrap;text-decoration:none;border-bottom:1px dotted currentColor;color:inherit}
+</style><nav class="dl-nav" aria-label="Các trang tài liệu"><a href="brainstorm.html" class="home">★ Brainstorm</a><a href="ideas.html">Ý tưởng</a><a href="decisions.html">Quyết định</a><a href="design-principles.html">Tiêu chí game hay</a><a href="game-design.html">Thiết kế tổng</a><a href="gameplay.html">Gameplay</a><a href="regions.html">20 vùng</a><a href="roadmap.html" class="on" aria-current="page">Lịch phase</a><a href="units.html">Binh chủng</a><a href="chi-so-dot-dau.html">Chỉ số đợt đầu</a><a href="animals.html">Con vật</a><a href="reference.html">Tham khảo</a><a href="quy-tac.html">Quy tắc làm việc</a></nav><!--/dl-nav-->
+<main>
+<h1>Lịch trình làm game</h1>
+<details class="toc" open><summary>Các phần trong trang</summary><ul><li class="l2"><a href="#nguyen-tac-chia-phase">Nguyên tắc chia phase</a></li><li class="l2"><a href="#muoi-phase">Mười phase</a></li><li class="l2"><a href="#y-tuong-nao-vao-phase-nao">Ý tưởng nào vào phase nào</a></li><li class="l2"><a href="#luu-y">Lưu ý</a></li><li class="l2"><a href="#ban-nhap-2-gac-lai">Bản nháp 2 (gác lại)</a></li><li class="l3"><a href="#luu-y-cua-ban-nhap-2">Lưu ý của bản nháp 2</a></li><li class="l2"><a href="#ban-nhap-1-gac-lai">Bản nháp 1 (gác lại)</a></li></ul></details>
+
+<p><strong>Trạng thái: bản nháp 3, chia theo phase, chưa chốt.</strong> Đề xuất ngày 2026-11-13 (ý tưởng <a class="code" href="ideas.html#I-204">I-204</a> trong <a href="ideas.html">Ý tưởng</a>), theo yêu cầu: làm theo phase, không làm hết một lần (<a class="code" href="decisions.html#D-015">D-015</a>).</p>
+<p>Nội dung của từng phần thiết kế: <a href="game-design.html">Thiết kế tổng</a>.</p>
+<h2 id="nguyen-tac-chia-phase"><a class="anchor" href="#nguyen-tac-chia-phase">#</a>Nguyên tắc chia phase</h2>
+<ul><li>Mỗi phase kết thúc bằng một thứ chơi thử được, và trả lời một câu hỏi.</li><li>Phase sau chỉ bắt đầu khi câu hỏi của phase trước có câu trả lời &quot;được&quot;.</li><li>Thứ gì làm game vui thì làm trước; thứ gì giữ chân và kiếm tiền thì làm sau, vì game chưa vui thì không có gì để giữ.</li></ul>
+<h2 id="muoi-phase"><a class="anchor" href="#muoi-phase">#</a>Mười phase</h2>
+<div class="tw wide"><table><thead><tr><th>Phase</th><th>Tên</th><th>Làm gì</th><th>Chơi thử được gì</th><th>Câu hỏi phải trả lời</th></tr></thead><tbody>
+<tr><td>0</td><td>Lõi đánh nhau</td><td>Bản đồ dọc ô vuông, 4 binh chủng của prototype (bộ binh súng, bộ binh chống giáp, xe tăng, máy bay; hình gợi ý là kiến, chó, mèo, bồ câu, xem <a href="units.html">Binh chủng</a> phần 3), di chuyển, tấn công, đổi lượt. Hình khối, hai người chơi chung máy</td><td>Một trận đánh trên một bản đồ</td><td>Đánh nhau có vui không?</td></tr>
+<tr><td>1</td><td>Một ván trọn vẹn</td><td>Bảng khả năng (không, yếu, mạnh), công, thủ, máu, địa hình, nhà chính và nhà thường có thanh máu, lương thực, gọi quân, thắng bằng chiếm cứ điểm</td><td>Một ván từ đầu tới lúc phân thắng thua</td><td>Ván có nhịp không, có kéo lê không?</td></tr>
+<tr><td>2</td><td>Đấu với máy</td><td>Đối thủ máy, bố trí đầu màn, chọn loài mang vào màn</td><td>Một người chơi được một mình</td><td>Máy có đủ khôn để ván còn thú vị không?</td></tr>
+<tr><td>3</td><td>Vùng 1</td><td>Công cụ dựng màn, 7 màn, phe địch, hướng dẫn trong màn, tự lưu, chấm sao</td><td>Cả vùng 1 từ màn 1 tới màn trùm</td><td>Người mới có tự học được cách chơi không?</td></tr>
+<tr><td>4</td><td>Hình và tiếng</td><td>Hình động vật nhân hoá hơi bựa, hiệu ứng, âm thanh, giao diện</td><td>Vùng 1 với hình và tiếng thật</td><td>Nhìn một ảnh có nhận ra game mình không?</td></tr>
+<tr><td>5</td><td>Mở rộng luật</td><td>Nhà cứu thương, nhà phòng thủ, item phụ trợ, xăng</td><td>Vài màn dùng nhà mới và item</td><td>Luật mới có thêm lựa chọn hay chỉ thêm rối?</td></tr>
+<tr><td>6</td><td>Giữ chân, lớp 1</td><td>Thưởng qua màn, cường hoá, shop bằng tiền thắng trận, nhiệm vụ, chơi lại và skip màn đã thắng</td><td>Vòng lặp chơi, nhận thưởng, mạnh lên, chơi tiếp</td><td>Người chơi có lý do mở game lại không?</td></tr>
+<tr><td>7</td><td>Phát hành thử</td><td>Đóng gói Android, tối ưu, thử trên máy thật, closed test trên Google Play</td><td>Bản cài được trên điện thoại</td><td>Người lạ chơi có hiểu và có thích không?</td></tr>
+<tr><td>8</td><td>Giữ chân, lớp 2</td><td>Quà hằng ngày, quảng cáo tự nguyện nhận thưởng, thể lực nếu vẫn muốn</td><td>Bản có đủ hệ thống kiếm tiền</td><td>Thêm các thứ này có làm người chơi khó chịu không?</td></tr>
+<tr><td>9 trở đi</td><td>Thế giới</td><td>Mỗi vùng mới là một bản cập nhật: loài mới, binh chủng mới (thuỷ binh, ...), luật mới của vùng</td><td>Từng vùng một</td><td class="c-none">–</td></tr>
+</tbody></table></div>
+<h2 id="y-tuong-nao-vao-phase-nao"><a class="anchor" href="#y-tuong-nao-vao-phase-nao">#</a>Ý tưởng nào vào phase nào</h2>
+<div class="tw"><table><thead><tr><th>Nhóm ý tưởng</th><th>Phase</th></tr></thead><tbody>
+<tr><td>Ba mức khả năng của binh chủng (<a class="code" href="ideas.html#I-170">I-170</a>); công, thủ, máu (<a class="code" href="ideas.html#I-172">I-172</a>); nhà chính, nhà thường, thông số nhà (<a class="code" href="ideas.html#I-178">I-178</a>, <a class="code" href="ideas.html#I-179">I-179</a>, <a class="code" href="ideas.html#I-182">I-182</a>); lương thực (<a class="code" href="ideas.html#I-183">I-183</a>); thắng bằng chiếm cứ điểm (<a class="code" href="ideas.html#I-174">I-174</a>)</td><td>1</td></tr>
+<tr><td>Bố trí đầu màn, chọn quân mang vào (<a class="code" href="ideas.html#I-175">I-175</a>, <a class="code" href="ideas.html#I-176">I-176</a>)</td><td>2</td></tr>
+<tr><td>Loài theo vùng (<a class="code" href="ideas.html#I-168">I-168</a>), phần thành phố và dưới đất</td><td>3</td></tr>
+<tr><td>Hình nhân hoá hơi bựa (<a class="code" href="ideas.html#I-165">I-165</a>)</td><td>4</td></tr>
+<tr><td>Item phụ trợ (<a class="code" href="ideas.html#I-171">I-171</a>), nhà cứu thương (<a class="code" href="ideas.html#I-180">I-180</a>), nhà phòng thủ (<a class="code" href="ideas.html#I-181">I-181</a>), xăng (<a class="code" href="ideas.html#I-183">I-183</a>)</td><td>5</td></tr>
+<tr><td>Bắt đầu có gì, qua màn được gì (<a class="code" href="ideas.html#I-184">I-184</a>); cường hoá (<a class="code" href="ideas.html#I-185">I-185</a>); shop (<a class="code" href="ideas.html#I-188">I-188</a>); nhiệm vụ (<a class="code" href="ideas.html#I-189">I-189</a>); chơi lại và skip (<a class="code" href="ideas.html#I-190">I-190</a>)</td><td>6</td></tr>
+<tr><td>Quà hằng ngày (<a class="code" href="ideas.html#I-186">I-186</a>), quảng cáo (<a class="code" href="ideas.html#I-187">I-187</a>), thể lực (<a class="code" href="ideas.html#I-191">I-191</a>)</td><td>8</td></tr>
+<tr><td>Thuỷ binh và các binh chủng khác (<a class="code" href="ideas.html#I-169">I-169</a>), các vùng sau</td><td>9 trở đi</td></tr>
+<tr><td>Màn có giới hạn thời gian (<a class="code" href="ideas.html#I-174">I-174</a>)</td><td>Chưa xếp; tạm bỏ qua</td></tr>
+</tbody></table></div>
+<h2 id="luu-y"><a class="anchor" href="#luu-y">#</a>Lưu ý</h2>
+<ul><li>Chưa ước lượng thời gian cho từng phase. Phase 0 đến 4 gần bằng phần việc của lịch 9 tuần ở bản nháp 2, nhưng luật chơi giờ nhiều hơn nên sẽ dài hơn.</li><li>Theo quy tắc 6, khi bắt đầu một phase thì chia nó thành các tuần và chốt việc của từng tuần ở đây.</li><li>Tài khoản Google Play cần tạo trước phase 7: phí 25 USD một lần; tài khoản cá nhân mới có thể phải chạy closed test trước khi lên production, cần kiểm tra lại quy định lúc đó.</li></ul>
+<hr>
+<h2 id="ban-nhap-2-gac-lai"><a class="anchor" href="#ban-nhap-2-gac-lai">#</a>Bản nháp 2 (gác lại)</h2>
+<p>Lịch 9 tuần (<a class="code" href="ideas.html#I-022">I-022</a>). Gác lại ngày 2026-11-13 vì đổi sang chia theo phase và phạm vi game đã lớn hơn nhiều.</p>
+<p>Mục tiêu: một game chiến thuật theo lượt trên bản đồ ô vuông (<a class="code" href="decisions.html#D-008">D-008</a>), bản MVP phát hành được trên Android trong khoảng 9 tuần.</p>
+<p>Công nghệ đề xuất: Phaser 3 + TypeScript + Vite, đóng gói Android bằng Capacitor (<a class="code" href="ideas.html#I-007">I-007</a>).</p>
+<div class="tw"><table><thead><tr><th>Tuần</th><th>Mục tiêu</th><th>Claude làm</th><th>Chủ dự án làm</th></tr></thead><tbody>
+<tr><td>1</td><td>Prototype lõi</td><td>Bản đồ ô vuông, chọn quân, di chuyển, tấn công, đổi lượt; 2 loại quân, 2 người chơi chung máy, hình khối đơn giản</td><td>Chơi thử, trả lời &quot;đánh nhau có vui không?&quot;</td></tr>
+<tr><td>2</td><td>Luật chơi của MVP</td><td>4 loại quân, địa hình, bảng khắc chế, điều kiện thắng thua</td><td>Góp ý cân bằng, chọn bối cảnh game</td></tr>
+<tr><td>3</td><td>Đối thủ máy</td><td>AI cơ bản biết di chuyển, chọn mục tiêu, chiếm căn cứ</td><td>Đấu với máy, báo chỗ máy đánh ngớ ngẩn</td></tr>
+<tr><td>4</td><td>Kinh tế</td><td>Chiếm công trình, tiền mỗi lượt, mua quân</td><td>Quyết định giữ hay bỏ phần kinh tế</td></tr>
+<tr><td>5</td><td>Nội dung</td><td>3–5 bản đồ, lưu ván đang chơi, cân bằng</td><td>Chơi hết các bản đồ, góp ý độ khó</td></tr>
+<tr><td>6</td><td>Hình ảnh và âm thanh</td><td>Gắn art, hiệu ứng, âm thanh, giao diện cảm ứng</td><td>Chọn phong cách art</td></tr>
+<tr><td>7</td><td>Hoàn thiện</td><td>Menu, hướng dẫn chơi, cài đặt, sửa lỗi</td><td>Đưa bạn bè chơi thử</td></tr>
+<tr><td>8</td><td>Đóng gói Android</td><td>Build bằng Capacitor, tối ưu, sửa lỗi trên máy thật</td><td>Cài Android Studio, thử trên máy thật</td></tr>
+<tr><td>9</td><td>Phát hành</td><td>Icon, ảnh chụp màn hình, mô tả store, bản build ký số</td><td>Tạo tài khoản Google Play, upload game</td></tr>
+</tbody></table></div>
+<h3 id="luu-y-cua-ban-nhap-2"><a class="anchor" href="#luu-y-cua-ban-nhap-2">#</a>Lưu ý của bản nháp 2</h3>
+<ul><li>Tuần 1 quan trọng nhất: phần di chuyển và đánh nhau không vui thì sửa ngay, chưa làm tiếp.</li><li>Tuần 3 (AI) là phần khó đoán thời gian nhất, có thể kéo sang tuần 4.</li><li>Tài khoản Google Play: phí 25 USD một lần; tài khoản cá nhân mới có thể phải chạy closed test trước khi lên production. Cần kiểm tra lại quy định hiện tại trước tuần 7.</li><li>Quảng cáo / mua trong game để sau bản phát hành đầu (<a class="code" href="ideas.html#I-010">I-010</a>).</li><li>Để sau MVP: sương mù, chỉ huy có kỹ năng, chơi online, trình tạo bản đồ, chiến dịch cốt truyện (<a class="code" href="ideas.html#I-026">I-026</a>, <a class="code" href="ideas.html#I-027">I-027</a>, <a class="code" href="ideas.html#I-029">I-029</a>, <a class="code" href="ideas.html#I-030">I-030</a>, <a class="code" href="ideas.html#I-031">I-031</a>).</li></ul>
+<hr>
+<h2 id="ban-nhap-1-gac-lai"><a class="anchor" href="#ban-nhap-1-gac-lai">#</a>Bản nháp 1 (gác lại)</h2>
+<p>Lịch 6 tuần cho một game casual nhỏ (<a class="code" href="ideas.html#I-011">I-011</a>). Gác lại ngày 2026-11-12 vì thể loại đã đổi sang chiến thuật theo lượt.</p>
+<div class="tw"><table><thead><tr><th>Tuần</th><th>Mục tiêu</th><th>Claude làm</th><th>Chủ dự án làm</th></tr></thead><tbody>
+<tr><td>1</td><td>Chốt ý tưởng và prototype</td><td>Dựng project, code cơ chế chơi chính bằng hình khối đơn giản</td><td>Chọn thể loại, chơi thử, trả lời &quot;có vui không?&quot;</td></tr>
+<tr><td>2</td><td>Vòng lặp chơi hoàn chỉnh</td><td>Điểm số, thua/thắng, chơi lại, độ khó tăng dần</td><td>Chơi thử trên điện thoại, góp ý cảm giác điều khiển</td></tr>
+<tr><td>3</td><td>Nội dung</td><td>Màn chơi, chướng ngại vật, vật phẩm, lưu tiến trình</td><td>Quyết định giữ hay bỏ tính năng nào</td></tr>
+<tr><td>4</td><td>Hình ảnh và âm thanh</td><td>Gắn art, hiệu ứng, âm thanh, menu, cài đặt</td><td>Chọn phong cách art (asset miễn phí hoặc tự vẽ)</td></tr>
+<tr><td>5</td><td>Đóng gói Android</td><td>Build bằng Capacitor, tối ưu hiệu năng, sửa lỗi trên máy thật</td><td>Cài Android Studio, thử trên máy thật</td></tr>
+<tr><td>6</td><td>Phát hành</td><td>Icon, ảnh chụp màn hình, mô tả store, bản build ký số</td><td>Tạo tài khoản Google Play, upload game</td></tr>
+</tbody></table></div>
+</main>
+<footer>Trang này sinh tự động từ doc/roadmap.md. Nội dung chỉ sửa ở file gốc rồi chạy lại <code>node tools/gen-doc-html.js</code>.</footer>
+
+<!--dl-codes--><script>(function(){var cur="roadmap.html";
+var re=/\b([ID])-(\d{3})\b/g,skip={A:1,SCRIPT:1,STYLE:1,TEXTAREA:1,INPUT:1,SELECT:1,OPTION:1};
+var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+for(var p=n.parentNode;p&&p!==document.body;p=p.parentNode){if(skip[p.nodeName])return NodeFilter.FILTER_REJECT;}
+re.lastIndex=0;return re.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP;}});
+var list=[];while(w.nextNode())list.push(w.currentNode);
+list.forEach(function(n){var s=n.nodeValue,f=document.createDocumentFragment(),last=0,m;re.lastIndex=0;
+while((m=re.exec(s))){f.appendChild(document.createTextNode(s.slice(last,m.index)));
+var page=m[1]==='I'?'ideas.html':'decisions.html',a=document.createElement('a');
+a.href=(page===cur?'':page)+'#'+m[0];a.className='dl-code';a.textContent=m[0];f.appendChild(a);last=re.lastIndex;}
+f.appendChild(document.createTextNode(s.slice(last)));n.parentNode.replaceChild(f,n);});
+})();</script><!--/dl-codes-->
+</body>
+</html>

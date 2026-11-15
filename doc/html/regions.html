@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>20 vùng của chuyến đi</title>
+<!-- Sinh từ doc/regions.md bằng: node tools/gen-doc-html.js. Đừng sửa tay. -->
+<style>
+:root{--bg:#f6f3ea;--ink:#23211c;--muted:#6a6558;--line:#d6cfbc;--panel:#fffdf7;--head:#efe9d9;--link:#1c5cab;--hl:#fff3b0;
+--p-new:#dbe9fb;--p-new-i:#1c4f8f;--p-review:#fde7c2;--p-review-i:#8a5300;--p-fixed:#cfeccf;--p-fixed-i:#1f6a1f;--p-done:#a9dba9;--p-done-i:#174f17;
+--p-hold:#e6e2d8;--p-hold-i:#5c574b;--p-drop:#f6d0d0;--p-drop-i:#8c2020;--p-draft:#e4dcf9;--p-draft-i:#4b3290;--p-ask:#ffe27a;--p-ask-i:#5a4600;
+--h1:#dbe9fb;--h2:#a9cbf3;--h3:#6fa5e8;--h4:#2a78d6;--h5:#1c5cab;--h0:#f2efe6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1e22;--ink:#ecebe6;--muted:#a5a39b;--line:#3c3e46;--panel:#26282e;--head:#2e3037;--link:#86b6ef;--hl:#4a4320;
+--p-new:#1d3557;--p-new-i:#b9d4f7;--p-review:#4a3713;--p-review-i:#f5d08a;--p-fixed:#1f3d22;--p-fixed-i:#a8dfa8;--p-done:#2b5a2b;--p-done-i:#d4f2d4;
+--p-hold:#36363a;--p-hold-i:#c4c1b8;--p-drop:#4a2222;--p-drop-i:#f2b3b3;--p-draft:#33295a;--p-draft-i:#d2c6f7;--p-ask:#5a4a10;--p-ask-i:#ffe9a0;
+--h1:#1d3557;--h2:#1c4f8f;--h3:#2a78d6;--h4:#5598e7;--h5:#a9cbf3;--h0:#2a2b30}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:16px 16px 48px}
+h1{font-size:28px;line-height:1.25;margin:16px 0 8px}
+h2{font-size:22px;margin:36px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+h3{font-size:18px;margin:26px 0 8px}h4{font-size:16px;margin:20px 0 6px}
+h2,h3,h4,tr{scroll-margin-top:100px}
+.anchor{opacity:0;margin-left:-18px;width:18px;display:inline-block;color:var(--muted);text-decoration:none}
+h2:hover .anchor,h3:hover .anchor,h4:hover .anchor{opacity:1}
+a{color:var(--link)}a.code{font-variant-numeric:tabular-nums;white-space:nowrap;text-decoration:none;border-bottom:1px dotted var(--link)}
+code{background:var(--head);padding:1px 5px;border-radius:4px;font-size:.9em}
+pre{background:var(--panel);border:1px solid var(--line);padding:12px;border-radius:8px;overflow-x:auto}
+pre code{background:none;padding:0}
+blockquote{margin:12px 0;padding:4px 14px;border-left:4px solid var(--line);color:var(--muted)}
+hr{border:0;border-top:1px dashed var(--line);margin:32px 0}
+ul,ol{padding-left:24px}li{margin:3px 0}
+.tw{overflow-x:auto;margin:12px 0 18px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:15px}
+th,td{padding:7px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{position:sticky;top:0;background:var(--head);font-weight:700;z-index:1}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:color-mix(in srgb,var(--head) 60%,transparent)}
+tr:target td{background:var(--hl)!important}
+.tw.wide table{min-width:760px}
+td.c-code{white-space:nowrap;font-weight:600}td.c-code a{text-decoration:none}
+td.c-date{white-space:nowrap;font-variant-numeric:tabular-nums}
+td.c-none{color:var(--muted);text-align:center}
+.pill{display:inline-block;padding:1px 9px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+.p-new{background:var(--p-new);color:var(--p-new-i)}.p-review{background:var(--p-review);color:var(--p-review-i)}
+.p-fixed{background:var(--p-fixed);color:var(--p-fixed-i)}.p-done{background:var(--p-done);color:var(--p-done-i)}
+.p-hold{background:var(--p-hold);color:var(--p-hold-i)}.p-drop{background:var(--p-drop);color:var(--p-drop-i)}
+.p-draft{background:var(--p-draft);color:var(--p-draft-i)}.p-ask{background:var(--p-ask);color:var(--p-ask-i)}
+table.matrix td,table.matrix th{text-align:center}table.matrix td:first-child,table.matrix th:first-child{text-align:left}
+td.heat{font-weight:700;font-variant-numeric:tabular-nums}
+.h0{background:var(--h0)}.h1{background:var(--h1)}.h2{background:var(--h2)}.h3{background:var(--h3);color:#fff}.h4{background:var(--h4);color:#fff}.h5{background:var(--h5);color:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .h4,:root:not([data-theme="light"]) .h5{color:#0b0b0b}}
+details.toc{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:12px 0}
+details.toc summary{cursor:pointer;font-weight:700}
+details.toc ul{list-style:none;padding-left:0;margin:8px 0;columns:2 280px}
+details.toc li{break-inside:avoid}details.toc li.l3{padding-left:16px;font-size:14px}
+details.toc a{text-decoration:none}
+.filter{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0;position:sticky;top:50px;z-index:4;background:var(--bg);padding:6px 0}
+.filter input,.filter select{font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}
+.filter input{flex:1;min-width:180px}.filter .n{color:var(--muted);font-size:14px}
+.hide{display:none}
+footer{max-width:1100px;margin:0 auto;padding:0 16px 32px;color:var(--muted);font-size:13px}
+@media (max-width:600px){body{font-size:15px}h1{font-size:24px}h2{font-size:20px}table{font-size:14px}th,td{padding:6px 8px}}
+</style>
+</head>
+<body>
+<!--dl-nav--><style>
+.dl-nav{position:sticky;top:0;z-index:50;display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin;padding:6px 10px;
+  background:var(--panel,#fffdf7);border-bottom:1px solid var(--line,#d6cfbc);font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.dl-nav a{flex:none;padding:4px 10px;border-radius:999px;text-decoration:none;color:var(--ink,#23211c);white-space:nowrap}
+.dl-nav a:hover{background:var(--line-soft,#e4ddca)}
+.dl-nav a.on{background:var(--ink,#23211c);color:var(--panel,#fffdf7);font-weight:700}
+.dl-nav a.home{font-weight:700}
+a.dl-code{white-space:nowrap;text-decoration:none;border-bottom:1px dotted currentColor;color:inherit}
+</style><nav class="dl-nav" aria-label="Các trang tài liệu"><a href="brainstorm.html" class="home">★ Brainstorm</a><a href="ideas.html">Ý tưởng</a><a href="decisions.html">Quyết định</a><a href="design-principles.html">Tiêu chí game hay</a><a href="game-design.html">Thiết kế tổng</a><a href="gameplay.html">Gameplay</a><a href="regions.html" class="on" aria-current="page">20 vùng</a><a href="roadmap.html">Lịch phase</a><a href="units.html">Binh chủng</a><a href="chi-so-dot-dau.html">Chỉ số đợt đầu</a><a href="animals.html">Con vật</a><a href="reference.html">Tham khảo</a><a href="quy-tac.html">Quy tắc làm việc</a></nav><!--/dl-nav-->
+<main>
+<h1>20 vùng của chuyến đi</h1>
+<details class="toc" open><summary>Các phần trong trang</summary><ul><li class="l2"><a href="#so-man-theo-vung-i-119">Số màn theo vùng (I-119)</a></li><li class="l2"><a href="#nguyen-tac-i-121">Nguyên tắc (I-121)</a></li><li class="l2"><a href="#danh-sach-vung-i-120">Danh sách vùng (I-120)</a></li><li class="l2"><a href="#vung-1-chi-tiet-bi-an-trong-khu-pho">Vùng 1 chi tiết: Bí ẩn trong khu phố</a></li><li class="l2"><a href="#cau-truc-mot-vung-i-123">Cấu trúc một vùng (I-123)</a></li><li class="l2"><a href="#cac-loai-man-i-122">Các loại màn (I-122)</a></li><li class="l2"><a href="#con-bo-ngo">Còn bỏ ngỏ</a></li></ul></details>
+
+<p><strong>Trạng thái: bản nháp brainstorm, chưa chốt.</strong> Viết ngày 2026-11-12 theo yêu cầu (<a class="code" href="ideas.html#I-117">I-117</a>, <a class="code" href="ideas.html#I-118">I-118</a> trong <a href="ideas.html">Ý tưởng</a>): ít nhất 20 vùng, mỗi vùng 7 đến 15 màn, số màn tăng dần.</p>
+<h2 id="so-man-theo-vung-i-119"><a class="anchor" href="#so-man-theo-vung-i-119">#</a>Số màn theo vùng (<a class="code" href="ideas.html#I-119">I-119</a>)</h2>
+<div class="tw"><table><thead><tr><th>Vùng</th><th>Số màn mỗi vùng</th><th>Số vùng</th><th>Tổng số màn</th></tr></thead><tbody>
+<tr><td>1 đến 2</td><td>7</td><td>2</td><td>14</td></tr>
+<tr><td>3 đến 6</td><td>10</td><td>4</td><td>40</td></tr>
+<tr><td>7 đến 11</td><td>12</td><td>5</td><td>60</td></tr>
+<tr><td>12 đến 16</td><td>14</td><td>5</td><td>70</td></tr>
+<tr><td>17 đến 20</td><td>15</td><td>4</td><td>60</td></tr>
+<tr><td><strong>Cộng</strong></td><td></td><td><strong>20</strong></td><td><strong>244</strong></td></tr>
+</tbody></table></div>
+<h2 id="nguyen-tac-i-121"><a class="anchor" href="#nguyen-tac-i-121">#</a>Nguyên tắc (<a class="code" href="ideas.html#I-121">I-121</a>)</h2>
+<p>Mỗi vùng dạy đúng một luật mới và cho một đến hai loài mới gia nhập bầy. Người chơi không bao giờ phải học hai thứ cùng lúc.</p>
+<h2 id="danh-sach-vung-i-120"><a class="anchor" href="#danh-sach-vung-i-120">#</a>Danh sách vùng (<a class="code" href="ideas.html#I-120">I-120</a>)</h2>
+<p>Loài bản địa của từng vùng (5 đến 8 loài, phủ đủ binh chủng) và bộ quân của Bầy Cống: <a href="units.html">Binh chủng</a> phần 13 (<a class="code" href="ideas.html#I-370">I-370</a> đến <a class="code" href="ideas.html#I-377">I-377</a>).</p>
+<div class="tw wide"><table><thead><tr><th>Vùng</th><th>Tên</th><th>Số màn</th><th>Cảnh</th><th>Loài gia nhập</th><th>Luật mới</th></tr></thead><tbody>
+<tr><td>1</td><td>Bí ẩn trong khu phố</td><td>7</td><td>Trong nhà, mái nhà, sân sau, miệng cống</td><td>Chó, mèo, bồ câu, kiến (bầy khởi đầu, <a class="code" href="ideas.html#I-130">I-130</a>)</td><td>Luật cơ bản: đi, đánh, chiếm nguồn thức ăn</td></tr>
+<tr><td>2</td><td>Công viên và hồ</td><td>7</td><td>Bãi cỏ, cây to, hồ nước</td><td>Sóc, vịt</td><td>Địa hình: cỏ cao che chắn, nước cản đường</td></tr>
+<tr><td>3</td><td>Chợ và bến xe</td><td>10</td><td>Sạp hàng, đường lớn</td><td>Gà, chim sẻ</td><td>Đường có xe chạy (<a class="code" href="ideas.html#I-113">I-113</a>)</td></tr>
+<tr><td>4</td><td>Vườn nhà ngoại ô</td><td>10</td><td>Hàng rào, luống rau, chuồng trại</td><td>Thạch sùng, ong mật</td><td>Hàng rào và hồi máu</td></tr>
+<tr><td>5</td><td>Đồng lúa</td><td>10</td><td>Ruộng nước, bờ ruộng, đống rơm</td><td>Trâu, ếch</td><td>Ruộng ngập làm chậm quân; ếch nhảy qua</td></tr>
+<tr><td>6</td><td>Bờ sông</td><td>10</td><td>Sông lớn chia đôi bản đồ, cầu, bến đò</td><td>Rái cá, cò</td><td>Thuỷ quân; cây cầu là điểm nghẽn</td></tr>
+<tr><td>7</td><td>Miệt vườn cây trái</td><td>12</td><td>Kênh rạch, cầu khỉ, vườn cây</td><td>Dơi, nhện</td><td>Ngày và đêm (<a class="code" href="ideas.html#I-078">I-078</a>)</td></tr>
+<tr><td>8</td><td>Đồi chè</td><td>12</td><td>Đồi bậc thang, cao thấp rõ</td><td>Nhím, chồn hôi</td><td>Độ cao: đứng trên cao bắn xa hơn</td></tr>
+<tr><td>9</td><td>Rừng tre</td><td>12</td><td>Tre dày, lối mòn hẹp</td><td>Tắc kè hoa, tê tê</td><td>Tàng hình và tầm nhìn (<a class="code" href="ideas.html#I-026">I-026</a>)</td></tr>
+<tr><td>10</td><td>Rừng già</td><td>12</td><td>Cây cổ thụ, tán lá nhiều tầng</td><td>Khỉ, cú</td><td>Leo cây: quân trên tán chỉ bị quân bay và quân leo đánh tới</td></tr>
+<tr><td>11</td><td>Hang đá</td><td>12</td><td>Hang tối, ngách hẹp, thạch nhũ</td><td>Đom đóm, chuột chũi</td><td>Bóng tối cần soi sáng; đào hầm</td></tr>
+<tr><td>12</td><td>Rừng ngập mặn</td><td>14</td><td>Bùn, rễ cây, lạch nước</td><td>Cá sấu, cua</td><td>Thuỷ triều lên xuống (<a class="code" href="ideas.html#I-054">I-054</a>)</td></tr>
+<tr><td>13</td><td>Bờ biển</td><td>14</td><td>Bãi cát, ghềnh đá, làng chài</td><td>Hải âu, rùa</td><td>Sóng đánh: cứ vài lượt sóng đẩy lùi quân ven bờ</td></tr>
+<tr><td>14</td><td>Quần đảo</td><td>14</td><td>Nhiều đảo nhỏ cách nhau bởi biển</td><td>Bồ nông, cá heo</td><td>Vận tải: chở quân qua biển (<a class="code" href="ideas.html#I-091">I-091</a>)</td></tr>
+<tr><td>15</td><td>Thảo nguyên</td><td>14</td><td>Đồng cỏ trống trải, không chỗ nấp</td><td>Ngựa, voi</td><td>Xung phong: chạy đà càng dài đánh càng mạnh</td></tr>
+<tr><td>16</td><td>Đồi cát</td><td>14</td><td>Cát nóng, ốc đảo hiếm</td><td>Lạc đà, bọ hung</td><td>Tiếp tế: quân ở xa ốc đảo yếu dần</td></tr>
+<tr><td>17</td><td>Đèo núi</td><td>15</td><td>Lối hẹp, vực sâu</td><td>Dê núi, diều hâu</td><td>Lối hẹp và đá lở</td></tr>
+<tr><td>18</td><td>Núi tuyết</td><td>15</td><td>Tuyết dày, mặt băng</td><td>Sói</td><td>Băng trơn; sức mạnh bầy đàn (<a class="code" href="ideas.html#I-077">I-077</a>)</td></tr>
+<tr><td>19</td><td>Bãi rác lớn</td><td>15</td><td>Núi rác, ống cống, băng chuyền</td><td>Quạ đổi phe (<a class="code" href="ideas.html#I-124">I-124</a>)</td><td>Cống ngầm đưa quân đi tắt; băng chuyền đẩy quân</td></tr>
+<tr><td>20</td><td>Trung tâm thành phố</td><td>15</td><td>Nhà cao tầng, quảng trường</td><td>Không có loài mới</td><td>Tổng hợp mọi luật đã học; trận cuối</td></tr>
+</tbody></table></div>
+<p>Vùng 19 và 20 viết theo cốt truyện &quot;Giành lại thành phố&quot; (<a class="code" href="ideas.html#I-104">I-104</a>). Nếu chọn cốt truyện khác thì hai vùng cuối phải đổi.</p>
+<h2 id="vung-1-chi-tiet-bi-an-trong-khu-pho"><a class="anchor" href="#vung-1-chi-tiet-bi-an-trong-khu-pho">#</a>Vùng 1 chi tiết: Bí ẩn trong khu phố</h2>
+<p>Ý tưởng (<a class="code" href="ideas.html#I-129">I-129</a>): các con vật phát hiện những hiện tượng lạ trong nhà, nguyên nhân là một phe khác đang âm mưu gì đó. Bảy màn dưới đây là đề xuất (<a class="code" href="ideas.html#I-136">I-136</a>), chưa chốt.</p>
+<div class="tw wide"><table><thead><tr><th>Màn</th><th>Tên</th><th>Hiện tượng lạ</th><th>Người chơi học gì</th><th>Loại màn</th></tr></thead><tbody>
+<tr><td>1</td><td>Tiếng động trong bếp</td><td>Thức ăn trong bát biến mất</td><td>Mèo: chọn quân, di chuyển, tấn công</td><td>Thường, gần như không thể thua</td></tr>
+<tr><td>2</td><td>Đường kiến bị cắt</td><td>Hũ đường bị khoét, đàn kiến mất lối về</td><td>Kiến: chiếm nguồn thức ăn, gọi thêm quân</td><td>Thu thức ăn</td></tr>
+<tr><td>3</td><td>Bóng lạ trên mái</td><td>Có thứ gì bay qua mái nhà mỗi đêm</td><td>Bồ câu: quân bay, vượt địa hình</td><td>Thường</td></tr>
+<tr><td>4</td><td>Vệt lạ dưới tầng hầm</td><td>Dây điện bị cắn, ống nước rò</td><td>Chó: cận chiến mạnh; lối hẹp</td><td>Giới hạn lượt</td></tr>
+<tr><td>5</td><td>Đêm mất điện</td><td>Cả nhà tối om, gián tràn ra</td><td>Phối hợp cả bốn quân</td><td>Phòng thủ: giữ bếp qua một số lượt</td></tr>
+<tr><td>6</td><td>Sân sau</td><td>Vết bò dẫn ra miệng cống; gặp rắn lần đầu</td><td>Đối phó quân mạnh của địch; ẩn nấp</td><td>Thường</td></tr>
+<tr><td>7</td><td>Miệng cống</td><td>Dưới cống có một bản vẽ cả thành phố</td><td>Dùng hết những gì đã học</td><td>Trùm</td></tr>
+</tbody></table></div>
+<p>Kết vùng 1: âm mưu lớn hơn một ngôi nhà. Bầy thú đi tiếp sang vùng 2 để tìm hiểu.</p>
+<p>Còn bỏ ngỏ ở vùng 1:</p>
+<ul><li>Âm mưu cụ thể là gì (<a class="code" href="ideas.html#I-132">I-132</a>, <a class="code" href="ideas.html#I-133">I-133</a>, <a class="code" href="ideas.html#I-134">I-134</a>).</li><li>Bồ câu thuộc phe nào, hay có ở cả hai phe (<a class="code" href="ideas.html#I-131">I-131</a>, <a class="code" href="ideas.html#I-140">I-140</a>).</li><li>Con trùm ở miệng cống là con gì.</li></ul>
+<h2 id="cau-truc-mot-vung-i-123"><a class="anchor" href="#cau-truc-mot-vung-i-123">#</a>Cấu trúc một vùng (<a class="code" href="ideas.html#I-123">I-123</a>)</h2>
+<ul><li><strong>Màn đầu:</strong> giới thiệu loài mới và luật mới trên một bản đồ nhỏ, gần như không thể thua.</li><li><strong>Các màn giữa:</strong> biến tấu luật mới, ghép với các luật cũ, khó dần.</li><li><strong>Màn cuối:</strong> trận lớn với con trùm giữ vùng (<a class="code" href="ideas.html#I-116">I-116</a>). Thắng thì loài bản địa gia nhập bầy.</li></ul>
+<h2 id="cac-loai-man-i-122"><a class="anchor" href="#cac-loai-man-i-122">#</a>Các loại màn (<a class="code" href="ideas.html#I-122">I-122</a>)</h2>
+<p>Để 244 màn không lặp lại nhau:</p>
+<div class="tw"><table><thead><tr><th>Loại màn</th><th>Mục tiêu</th></tr></thead><tbody>
+<tr><td>Màn thường</td><td>Diệt hết địch hoặc chiếm tổ địch</td></tr>
+<tr><td>Màn giới hạn lượt</td><td>Thắng trong số lượt cho trước, giống một câu đố</td></tr>
+<tr><td>Màn phòng thủ</td><td>Giữ tổ của mình qua một số lượt</td></tr>
+<tr><td>Màn hộ tống</td><td>Đưa một con vật yếu tới đích an toàn</td></tr>
+<tr><td>Màn thu thức ăn</td><td>Trữ đủ thức ăn trước đối thủ</td></tr>
+<tr><td>Màn trùm</td><td>Hạ con trùm giữ vùng</td></tr>
+</tbody></table></div>
+<h2 id="con-bo-ngo"><a class="anchor" href="#con-bo-ngo">#</a>Còn bỏ ngỏ</h2>
+<ul><li>Con trùm của từng vùng là con gì.</li><li>Một số loài đã có trong sổ chưa được xếp vào vùng nào: mối, hải ly, thằn lằn, ong (bầy), chuột (chuột hiện thuộc phe Bầy Cống). Đã xếp nháp ở units.md phần 13: mối vùng 9, hải ly vùng 6, thằn lằn vùng 14, ong vùng 4 và 17, chuột cống ở Bầy Cống.</li><li>Ai dựng 244 màn và bằng công cụ gì (<a class="code" href="ideas.html#I-127">I-127</a>).</li></ul>
+</main>
+<footer>Trang này sinh tự động từ doc/regions.md. Nội dung chỉ sửa ở file gốc rồi chạy lại <code>node tools/gen-doc-html.js</code>.</footer>
+
+<!--dl-codes--><script>(function(){var cur="regions.html";
+var re=/\b([ID])-(\d{3})\b/g,skip={A:1,SCRIPT:1,STYLE:1,TEXTAREA:1,INPUT:1,SELECT:1,OPTION:1};
+var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+for(var p=n.parentNode;p&&p!==document.body;p=p.parentNode){if(skip[p.nodeName])return NodeFilter.FILTER_REJECT;}
+re.lastIndex=0;return re.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP;}});
+var list=[];while(w.nextNode())list.push(w.currentNode);
+list.forEach(function(n){var s=n.nodeValue,f=document.createDocumentFragment(),last=0,m;re.lastIndex=0;
+while((m=re.exec(s))){f.appendChild(document.createTextNode(s.slice(last,m.index)));
+var page=m[1]==='I'?'ideas.html':'decisions.html',a=document.createElement('a');
+a.href=(page===cur?'':page)+'#'+m[0];a.className='dl-code';a.textContent=m[0];f.appendChild(a);last=re.lastIndex;}
+f.appendChild(document.createTextNode(s.slice(last)));n.parentNode.replaceChild(f,n);});
+})();</script><!--/dl-codes-->
+</body>
+</html>

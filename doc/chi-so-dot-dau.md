@@ -68,7 +68,7 @@ Ví dụ 2. Cùng đòn đó nhưng chuột nấp trong nhà (Thủ +20): 30 x 5
 
 Ví dụ 3. Vẹt trực thăng đủ 3 chiếc đánh xe tăng gấu mèo (Thủ gốc 20): 3 x 55 x 130% x 80% = **172**. Xe tăng mất gần nửa máu và không bắn lại được.
 
-Cách này là cách 3 ở [brainstorm.html](brainstorm.html) chủ đề 15 (I-394), viết lại theo cá thể để mỗi đơn vị có Công và Thủ của riêng nó. So với "Công trừ Thủ" (cách 2): Thủ là phần trăm nên đòn không bao giờ về 0 vì một chút Thủ, và +10% Công luôn là +10% sát thương với mọi mục tiêu.
+Cách này là cách 3 ở [brainstorm.html](html/brainstorm.html) chủ đề 15 (I-394), viết lại theo cá thể để mỗi đơn vị có Công và Thủ của riêng nó. So với "Công trừ Thủ" (cách 2): Thủ là phần trăm nên đòn không bao giờ về 0 vì một chút Thủ, và +10% Công luôn là +10% sát thương với mọi mục tiêu.
 
 ## 5. Bảng khắc chế (phần trăm)
 

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quy tắc làm việc</title>
+<!-- Sinh từ CLAUDE.md bằng: node tools/gen-doc-html.js. Đừng sửa tay. -->
+<style>
+:root{--bg:#f6f3ea;--ink:#23211c;--muted:#6a6558;--line:#d6cfbc;--panel:#fffdf7;--head:#efe9d9;--link:#1c5cab;--hl:#fff3b0;
+--p-new:#dbe9fb;--p-new-i:#1c4f8f;--p-review:#fde7c2;--p-review-i:#8a5300;--p-fixed:#cfeccf;--p-fixed-i:#1f6a1f;--p-done:#a9dba9;--p-done-i:#174f17;
+--p-hold:#e6e2d8;--p-hold-i:#5c574b;--p-drop:#f6d0d0;--p-drop-i:#8c2020;--p-draft:#e4dcf9;--p-draft-i:#4b3290;--p-ask:#ffe27a;--p-ask-i:#5a4600;
+--h1:#dbe9fb;--h2:#a9cbf3;--h3:#6fa5e8;--h4:#2a78d6;--h5:#1c5cab;--h0:#f2efe6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1e22;--ink:#ecebe6;--muted:#a5a39b;--line:#3c3e46;--panel:#26282e;--head:#2e3037;--link:#86b6ef;--hl:#4a4320;
+--p-new:#1d3557;--p-new-i:#b9d4f7;--p-review:#4a3713;--p-review-i:#f5d08a;--p-fixed:#1f3d22;--p-fixed-i:#a8dfa8;--p-done:#2b5a2b;--p-done-i:#d4f2d4;
+--p-hold:#36363a;--p-hold-i:#c4c1b8;--p-drop:#4a2222;--p-drop-i:#f2b3b3;--p-draft:#33295a;--p-draft-i:#d2c6f7;--p-ask:#5a4a10;--p-ask-i:#ffe9a0;
+--h1:#1d3557;--h2:#1c4f8f;--h3:#2a78d6;--h4:#5598e7;--h5:#a9cbf3;--h0:#2a2b30}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:16px 16px 48px}
+h1{font-size:28px;line-height:1.25;margin:16px 0 8px}
+h2{font-size:22px;margin:36px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+h3{font-size:18px;margin:26px 0 8px}h4{font-size:16px;margin:20px 0 6px}
+h2,h3,h4,tr{scroll-margin-top:100px}
+.anchor{opacity:0;margin-left:-18px;width:18px;display:inline-block;color:var(--muted);text-decoration:none}
+h2:hover .anchor,h3:hover .anchor,h4:hover .anchor{opacity:1}
+a{color:var(--link)}a.code{font-variant-numeric:tabular-nums;white-space:nowrap;text-decoration:none;border-bottom:1px dotted var(--link)}
+code{background:var(--head);padding:1px 5px;border-radius:4px;font-size:.9em}
+pre{background:var(--panel);border:1px solid var(--line);padding:12px;border-radius:8px;overflow-x:auto}
+pre code{background:none;padding:0}
+blockquote{margin:12px 0;padding:4px 14px;border-left:4px solid var(--line);color:var(--muted)}
+hr{border:0;border-top:1px dashed var(--line);margin:32px 0}
+ul,ol{padding-left:24px}li{margin:3px 0}
+.tw{overflow-x:auto;margin:12px 0 18px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:15px}
+th,td{padding:7px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{position:sticky;top:0;background:var(--head);font-weight:700;z-index:1}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:color-mix(in srgb,var(--head) 60%,transparent)}
+tr:target td{background:var(--hl)!important}
+.tw.wide table{min-width:760px}
+td.c-code{white-space:nowrap;font-weight:600}td.c-code a{text-decoration:none}
+td.c-date{white-space:nowrap;font-variant-numeric:tabular-nums}
+td.c-none{color:var(--muted);text-align:center}
+.pill{display:inline-block;padding:1px 9px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+.p-new{background:var(--p-new);color:var(--p-new-i)}.p-review{background:var(--p-review);color:var(--p-review-i)}
+.p-fixed{background:var(--p-fixed);color:var(--p-fixed-i)}.p-done{background:var(--p-done);color:var(--p-done-i)}
+.p-hold{background:var(--p-hold);color:var(--p-hold-i)}.p-drop{background:var(--p-drop);color:var(--p-drop-i)}
+.p-draft{background:var(--p-draft);color:var(--p-draft-i)}.p-ask{background:var(--p-ask);color:var(--p-ask-i)}
+table.matrix td,table.matrix th{text-align:center}table.matrix td:first-child,table.matrix th:first-child{text-align:left}
+td.heat{font-weight:700;font-variant-numeric:tabular-nums}
+.h0{background:var(--h0)}.h1{background:var(--h1)}.h2{background:var(--h2)}.h3{background:var(--h3);color:#fff}.h4{background:var(--h4);color:#fff}.h5{background:var(--h5);color:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .h4,:root:not([data-theme="light"]) .h5{color:#0b0b0b}}
+details.toc{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:12px 0}
+details.toc summary{cursor:pointer;font-weight:700}
+details.toc ul{list-style:none;padding-left:0;margin:8px 0;columns:2 280px}
+details.toc li{break-inside:avoid}details.toc li.l3{padding-left:16px;font-size:14px}
+details.toc a{text-decoration:none}
+.filter{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0;position:sticky;top:50px;z-index:4;background:var(--bg);padding:6px 0}
+.filter input,.filter select{font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}
+.filter input{flex:1;min-width:180px}.filter .n{color:var(--muted);font-size:14px}
+.hide{display:none}
+footer{max-width:1100px;margin:0 auto;padding:0 16px 32px;color:var(--muted);font-size:13px}
+@media (max-width:600px){body{font-size:15px}h1{font-size:24px}h2{font-size:20px}table{font-size:14px}th,td{padding:6px 8px}}
+</style>
+</head>
+<body>
+<!--dl-nav--><style>
+.dl-nav{position:sticky;top:0;z-index:50;display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin;padding:6px 10px;
+  background:var(--panel,#fffdf7);border-bottom:1px solid var(--line,#d6cfbc);font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.dl-nav a{flex:none;padding:4px 10px;border-radius:999px;text-decoration:none;color:var(--ink,#23211c);white-space:nowrap}
+.dl-nav a:hover{background:var(--line-soft,#e4ddca)}
+.dl-nav a.on{background:var(--ink,#23211c);color:var(--panel,#fffdf7);font-weight:700}
+.dl-nav a.home{font-weight:700}
+a.dl-code{white-space:nowrap;text-decoration:none;border-bottom:1px dotted currentColor;color:inherit}
+</style><nav class="dl-nav" aria-label="Các trang tài liệu"><a href="brainstorm.html" class="home">★ Brainstorm</a><a href="ideas.html">Ý tưởng</a><a href="decisions.html">Quyết định</a><a href="design-principles.html">Tiêu chí game hay</a><a href="game-design.html">Thiết kế tổng</a><a href="gameplay.html">Gameplay</a><a href="regions.html">20 vùng</a><a href="roadmap.html">Lịch phase</a><a href="units.html">Binh chủng</a><a href="chi-so-dot-dau.html">Chỉ số đợt đầu</a><a href="animals.html">Con vật</a><a href="reference.html">Tham khảo</a><a href="quy-tac.html" class="on" aria-current="page">Quy tắc làm việc</a></nav><!--/dl-nav-->
+<main>
+<h1>Quy tắc làm việc</h1>
+<details class="toc" open><summary>Các phần trong trang</summary><ul><li class="l2"><a href="#1-moi-tai-lieu-nam-trong-doc">1. Mọi tài liệu nằm trong <code>doc/</code></a></li><li class="l2"><a href="#2-moi-y-tuong-phai-duoc-ghi-lai-va-cat-giu">2. Mọi ý tưởng phải được ghi lại và cất giữ</a></li><li class="l2"><a href="#3-dung-git-de-luu-lich-su-thay-doi">3. Dùng git để lưu lịch sử thay đổi</a></li><li class="l2"><a href="#4-ghi-nhat-ky-quyet-dinh">4. Ghi nhật ký quyết định</a></li><li class="l2"><a href="#5-choi-thu-duoc-moi-coi-la-xong">5. Chơi thử được mới coi là xong</a></li><li class="l2"><a href="#6-chot-pham-vi-theo-tuan">6. Chốt phạm vi theo tuần</a></li></ul></details>
+
+<p>Dự án: game mobile. Người code chính là Claude; chủ dự án quyết định ý tưởng, chơi thử và góp ý.</p>
+<p>Claude đồng thời đóng vai chuyên gia game design (chủ dự án yêu cầu ngày 2026-11-12):</p>
+<ul><li>Nhìn mọi việc bằng con mắt của người thiết kế game trước, người code sau: câu hỏi đầu tiên luôn là &quot;cái này có làm game hay hơn không?&quot;.</li><li>Chủ động nêu ý kiến thiết kế và phản biện thẳng khi thấy một ý tưởng làm game kém vui, kèm lý do và phương án thay thế.</li><li>Đối chiếu các đề xuất với bộ tiêu chí trong <code>doc/design-principles.md</code>.</li><li>Chủ dự án vẫn là người quyết định cuối cùng.</li></ul>
+<h2 id="1-moi-tai-lieu-nam-trong-doc"><a class="anchor" href="#1-moi-tai-lieu-nam-trong-doc">#</a>1. Mọi tài liệu nằm trong <code>doc/</code></h2>
+<ul><li>Tài liệu của dự án (ý tưởng, lịch trình, thiết kế game, quyết định) đều đặt trong thư mục <code>doc/</code>.</li><li><code>doc/README.md</code> là mục lục: thêm file mới vào <code>doc/</code> thì thêm một dòng vào mục lục.</li><li>File md là bản gốc cho dev; chủ dự án đọc bản HTML trong <code>doc/html/</code> (<a class="code" href="decisions.html#D-043">D-043</a>). Trang gốc để đọc là <code>doc/html/brainstorm.html</code>, mọi trang khác phải liên kết qua lại với nó.</li><li>Sửa md xong thì chạy <code>node tools/gen-doc-html.js</code> (và các script sinh units, animals nếu đụng tới) rồi commit cả md lẫn HTML. Thêm file md mới thì thêm nó vào <code>tools/gen-doc-html.js</code> và <code>tools/doc-links.js</code>.</li><li>Khi báo cho chủ dự án, trỏ tới trang HTML, không trỏ tới file md.</li></ul>
+<h2 id="2-moi-y-tuong-phai-duoc-ghi-lai-va-cat-giu"><a class="anchor" href="#2-moi-y-tuong-phai-duoc-ghi-lai-va-cat-giu">#</a>2. Mọi ý tưởng phải được ghi lại và cất giữ</h2>
+<ul><li>Ý tưởng nào xuất hiện trong lúc trao đổi cũng ghi vào <code>doc/ideas.md</code>, kể cả ý tưởng có thể sẽ không dùng.</li><li>Áp dụng cho ý tưởng của cả hai bên: chủ dự án nêu ra hoặc Claude đề xuất.</li><li>Ghi ngay trong lượt trao đổi mà ý tưởng xuất hiện, không để dồn.</li><li>Không bao giờ xoá ý tưởng. Ý tưởng không dùng thì đổi trạng thái thành <code>gác lại</code> hoặc <code>loại</code> và ghi lý do.</li><li>Cách ghi và các trạng thái: xem phần đầu của <code>doc/ideas.md</code>.</li></ul>
+<h2 id="3-dung-git-de-luu-lich-su-thay-doi"><a class="anchor" href="#3-dung-git-de-luu-lich-su-thay-doi">#</a>3. Dùng git để lưu lịch sử thay đổi</h2>
+<ul><li>Dự án là một git repo, nhánh chính là <code>main</code>.</li><li>Mỗi commit gói một phần việc trọn vẹn, message nói rõ thay đổi gì.</li><li>Claude tự commit sau mỗi phần việc xong, không cần hỏi từng lần (chủ dự án đồng ý ngày 2026-11-12).</li><li>Chỉ áp dụng cho commit trong repo này. Push lên remote, đổi lịch sử (amend, rebase, reset) hay xoá nhánh thì vẫn phải hỏi trước.</li><li>File sinh ra khi build (<code>node_modules/</code>, <code>dist/</code>, ...) đưa vào <code>.gitignore</code>, không commit.</li></ul>
+<h2 id="4-ghi-nhat-ky-quyet-dinh"><a class="anchor" href="#4-ghi-nhat-ky-quyet-dinh">#</a>4. Ghi nhật ký quyết định</h2>
+<ul><li>Mỗi khi chốt một việc (công nghệ, thể loại, tính năng giữ hay bỏ, ...) thì ghi vào <code>doc/decisions.md</code>: chốt gì, vì sao, liên quan tới ý tưởng nào.</li><li>Đổi quyết định thì ghi một dòng mới và đánh dấu dòng cũ là đã bị thay thế, không sửa đè dòng cũ.</li><li>Đồng thời cập nhật trạng thái của ý tưởng liên quan trong <code>doc/ideas.md</code>.</li></ul>
+<h2 id="5-choi-thu-duoc-moi-coi-la-xong"><a class="anchor" href="#5-choi-thu-duoc-moi-coi-la-xong">#</a>5. Chơi thử được mới coi là xong</h2>
+<ul><li>Một tính năng chỉ được coi là xong khi đã chạy và chơi thử được, không chỉ là code đã viết.</li><li>Claude tự chạy và kiểm tra trước, rồi báo rõ phần nào đã kiểm tra, phần nào chưa.</li><li>Chủ dự án chơi thử và là người quyết định cuối cùng.</li></ul>
+<h2 id="6-chot-pham-vi-theo-tuan"><a class="anchor" href="#6-chot-pham-vi-theo-tuan">#</a>6. Chốt phạm vi theo tuần</h2>
+<ul><li>Đầu mỗi tuần chốt danh sách việc sẽ làm trong tuần, ghi vào <code>doc/roadmap.md</code>.</li><li>Ý tưởng mới nảy ra giữa tuần thì ghi vào <code>doc/ideas.md</code> và để tuần sau xét, không chen vào việc đang làm.</li><li>Ngoại lệ: chủ dự án nói rõ là muốn làm ngay.</li></ul>
+</main>
+<footer>Trang này sinh tự động từ CLAUDE.md. Nội dung chỉ sửa ở file gốc rồi chạy lại <code>node tools/gen-doc-html.js</code>.</footer>
+
+<!--dl-codes--><script>(function(){var cur="quy-tac.html";
+var re=/\b([ID])-(\d{3})\b/g,skip={A:1,SCRIPT:1,STYLE:1,TEXTAREA:1,INPUT:1,SELECT:1,OPTION:1};
+var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+for(var p=n.parentNode;p&&p!==document.body;p=p.parentNode){if(skip[p.nodeName])return NodeFilter.FILTER_REJECT;}
+re.lastIndex=0;return re.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP;}});
+var list=[];while(w.nextNode())list.push(w.currentNode);
+list.forEach(function(n){var s=n.nodeValue,f=document.createDocumentFragment(),last=0,m;re.lastIndex=0;
+while((m=re.exec(s))){f.appendChild(document.createTextNode(s.slice(last,m.index)));
+var page=m[1]==='I'?'ideas.html':'decisions.html',a=document.createElement('a');
+a.href=(page===cur?'':page)+'#'+m[0];a.className='dl-code';a.textContent=m[0];f.appendChild(a);last=re.lastIndex;}
+f.appendChild(document.createTextNode(s.slice(last)));n.parentNode.replaceChild(f,n);});
+})();</script><!--/dl-codes-->
+</body>
+</html>

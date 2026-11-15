@@ -1,22 +1,45 @@
 # Tài liệu dự án
 
-| File | Nội dung |
+## Cách sắp xếp (D-043)
+
+- **File md trong `doc/` là bản gốc, dùng cho dev.** Mọi nội dung được viết và sửa ở đây; git theo dõi thay đổi trên các file này.
+- **Trang HTML trong `doc/html/` là bản để đọc.** Chúng được sinh tự động từ file md, không sửa tay (trừ brainstorm).
+- **Trang gốc để đọc là [brainstorm.html](html/brainstorm.html).** Trang nào cũng có thanh liên kết tới mọi trang khác. Mỗi chủ đề brainstorm có link sang trang chi tiết, và mọi mã I-xxx, D-xxx bấm vào là mở đúng dòng trong sổ ý tưởng hay nhật ký quyết định.
+- Sửa md xong thì sinh lại HTML:
+  - `node tools/gen-doc-html.js`: các trang từ md, và thanh liên kết của brainstorm.
+  - `node tools/gen-units-html.js`, sau đó `node tools/gen-animals-html.js`: trang binh chủng và trang con vật.
+- Xem thử qua máy chủ nhỏ: `node tools/serve-doc.js`, rồi mở http://localhost:8737 (tự vào brainstorm). Mở file HTML bằng cách bấm đúp cũng được.
+
+## File md (bản gốc cho dev)
+
+| File md | Trang để đọc | Nội dung |
+|---|---|---|
+| [ideas.md](ideas.md) | [ideas.html](html/ideas.html) | Sổ ý tưởng: mọi ý tưởng, kể cả ý tưởng không dùng |
+| [decisions.md](decisions.md) | [decisions.html](html/decisions.html) | Nhật ký quyết định: chốt gì, vì sao |
+| [design-principles.md](design-principles.md) | [design-principles.html](html/design-principles.html) | Thế nào là một game hay: tiêu chí thiết kế (bản nháp, chưa chốt) |
+| [game-design.md](game-design.md) | [game-design.html](html/game-design.html) | Bản thiết kế tổng: hình ảnh, loài, binh chủng, chỉ số, cứ điểm, tài nguyên, màn chơi, giữ chân; mỗi ý ghi trạng thái và phase |
+| [gameplay.md](gameplay.md) | [gameplay.html](html/gameplay.html) | Gameplay: vòng lặp một lượt, luật giữ lại từ thể loại, điều chỉnh cho mobile (bản nháp; phần số liệu quân đã cũ) |
+| [regions.md](regions.md) | [regions.html](html/regions.html) | 20 vùng của chuyến đi: số màn, cảnh, loài gia nhập, luật mới của từng vùng (bản nháp, chưa chốt) |
+| [roadmap.md](roadmap.md) | [roadmap.html](html/roadmap.html) | Kế hoạch làm game chia mười phase (bản nháp 3, chưa chốt); các bản nháp cũ ở cuối file |
+| [units.md](units.md) | [units.html](html/units.html) | Binh chủng chi tiết: danh sách binh chủng, vũ khí, bảng sát thương, thông số, cách tính sát thương, di chuyển, khắc chế, item vũ khí, đặc tính con vật cho bộ binh, con vật của 20 vùng (bản nháp). units.html có thêm phần "Thử một đòn" để tự tính |
+| [chi-so-dot-dau.md](chi-so-dot-dau.md) | [chi-so-dot-dau.html](html/chi-so-dot-dau.html) | Chỉ số đơn vị đợt đầu: phe trong nhà đấu phe ngoài vườn, năm binh chủng, công thức sát thương, bảng khắc chế, kết quả mọi cặp đánh, góp ý theo màn |
+| [animals/README.md](animals/README.md) | [animals.html](html/animals.html) | Con vật: mỗi loài một file (116 loài) gồm phần đầu file cho dev, tính cách, hình ảnh, hoạt ảnh, hiệu ứng, âm thanh; README là quy ước và mục lục theo vùng, _mau.md là file mẫu |
+| [reference/README.md](reference/README.md) | [reference.html](html/reference.html) | Tham khảo hình ảnh từ game gốc: chỉ có link tới trang ảnh chụp, không chứa file hình |
+| [../CLAUDE.md](../CLAUDE.md) | [quy-tac.html](html/quy-tac.html) | Quy tắc làm việc của dự án |
+
+## Trang HTML không có file md
+
+| Trang | Nội dung |
 |---|---|
-| [ideas.md](ideas.md) | Sổ ý tưởng: mọi ý tưởng, kể cả ý tưởng không dùng |
-| [decisions.md](decisions.md) | Nhật ký quyết định: chốt gì, vì sao |
-| [design-principles.md](design-principles.md) | Thế nào là một game hay: tiêu chí thiết kế (bản nháp, chưa chốt) |
-| [brainstorm.html](brainstorm.html) | Bảng brainstorm (mở bằng trình duyệt): mỗi chủ đề thiết kế một phần, chủ đề 01 "Thế nào là 1 game hay?", chủ đề 02 "Con vật nào làm binh chủng nào?", chủ đề 03 "Thế giới của bầy thú vận hành thế nào?", chủ đề 04 "Vì sao bầy thú lên đường?", chủ đề 05 "20 vùng của chuyến đi", chủ đề 06 "Vùng 1: Bí ẩn trong thành phố", chủ đề 07 "Gameplay cho mobile", chủ đề 08 "Sắp xếp và chia phase", chủ đề 09 "Né tránh tính thế nào?", chủ đề 10 "Cứ điểm và tài nguyên", chủ đề 11 "Bố cục màn hình dọc" (ba sơ đồ hình khối), chủ đề 12 "Màn hình lobby" (bốn sơ đồ hình khối), chủ đề 13 "Danh sách và chi tiết binh chủng" (ba sơ đồ hình khối), chủ đề 14 "Binh chủng theo đời thực", chủ đề 15 "Chỉ số của binh lính" (25 gợi ý và một bảng chỉ số) |
-| [game-design.md](game-design.md) | Bản thiết kế tổng: hình ảnh, loài, binh chủng, chỉ số, cứ điểm, tài nguyên, màn chơi, giữ chân; mỗi phần ghi rõ ý của ai và làm ở phase nào |
-| [gameplay.md](gameplay.md) | Gameplay: vòng lặp một lượt, luật giữ lại từ thể loại, điều chỉnh cho mobile, số liệu bốn quân vùng 1 (bản nháp, chưa chốt; phần số liệu quân đã cũ, bản hiện tại ở units.md) |
-| [regions.md](regions.md) | 20 vùng của chuyến đi: số màn, cảnh, loài gia nhập, luật mới của từng vùng (bản nháp, chưa chốt) |
-| [reference/README.md](reference/README.md) | Tham khảo hình ảnh từ game gốc: chỉ có link tới trang ảnh chụp và bảng "nên để ý gì khi xem", không chứa file hình |
-| [units.md](units.md) | Binh chủng chi tiết: danh sách binh chủng, vũ khí, bảng sát thương vũ khí x lớp giáp, thông số từng quân, cách tính sát thương, di chuyển, khắc chế, item vũ khí, đặc tính con vật cho bộ binh, con vật của 20 vùng (bản nháp, chưa chốt) |
-| [chi-so-dot-dau.md](chi-so-dot-dau.md) | Chỉ số đơn vị đợt đầu: phe trong nhà đấu phe ngoài vườn, năm binh chủng (bộ binh, xe jeep, xe tăng, trực thăng, máy bay vận chuyển), công thức sát thương, bảng khắc chế, kết quả mọi cặp đánh, góp ý theo màn |
-| [units.html](units.html) | Bản xem bằng trình duyệt của units.md: thẻ cho từng binh chủng, bảng sát thương và bảng khắc chế tô màu, phần "Thử một đòn" để tự tính một đòn đánh, thẻ con vật của 20 vùng. Sinh bằng `node tools/gen-units-html.js`, đừng sửa tay |
-| [animals.html](animals.html) | Bản xem bằng trình duyệt của thư mục animals: mỗi loài một thẻ, tìm tên, lọc theo binh chủng và nhóm, tiến độ hình và tiếng. Sinh tự động từ các file md bằng `node tools/gen-animals-html.js`, đừng sửa tay |
-| [animals/README.md](animals/README.md) | Con vật: mỗi loài một file (116 loài) gồm phần đầu file cho dev, tính cách, hình ảnh, hoạt ảnh, hiệu ứng, âm thanh; README là quy ước và mục lục theo vùng, _mau.md là file mẫu |
-| [roadmap.md](roadmap.md) | Kế hoạch làm game chia mười phase (bản nháp 3, chưa chốt); các bản nháp cũ ở cuối file |
+| [brainstorm.html](html/brainstorm.html) | **Trang gốc.** Bảng brainstorm, viết tay: 15 chủ đề thiết kế, từ "Thế nào là 1 game hay?" tới "Chỉ số của binh lính", có sơ đồ hình khối cho các màn hình |
 
-Quy tắc làm việc nằm ở [../CLAUDE.md](../CLAUDE.md).
+## Script trong `tools/` (chỉ cần Node)
 
-Script trong thư mục `tools/` ở gốc dự án (chỉ cần Node): `gen-animals-html.js` sinh animals.html từ các file md; `gen-units-html.js` sinh units.html; `gen-units-fauna-md.js` viết lại phần 13 của units.md từ `units-fauna.js` (dữ liệu con vật theo vùng, `units-fauna-section.js` dùng chung cho units.html); `serve-doc.js` mở thư mục doc qua http://localhost:8737 để xem thử.
+| Script | Làm gì |
+|---|---|
+| `gen-doc-html.js` | Sinh các trang trong `doc/html/` từ file md; gắn thanh liên kết vào brainstorm.html |
+| `doc-links.js` | Phần dùng chung: thanh liên kết, đổi link md thành link HTML, biến mã I-xxx, D-xxx thành link |
+| `gen-units-html.js` | Sinh units.html. Phần 1 đến 12 viết sẵn trong script, phần 13 lấy từ `units-fauna.js` |
+| `gen-units-fauna-md.js` | Viết lại phần 13 của units.md từ `units-fauna.js` (`units-fauna-section.js` dùng chung cho units.html) |
+| `gen-animals-html.js` | Sinh animals.html từ các file loài |
+| `serve-doc.js` | Mở thư mục doc qua http://localhost:8737 để xem thử |

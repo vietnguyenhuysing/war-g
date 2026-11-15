@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Sinh doc/animals.html (bản xem bằng trình duyệt của thư mục doc/animals/) từ các file md.
+// Sinh doc/html/animals.html (bản xem bằng trình duyệt của thư mục doc/animals/) từ các file md.
 // Nguồn là các file md: sửa md rồi chạy lại lệnh dưới. Đừng sửa tay animals.html.
 //
 //   node tools/gen-animals-html.js
@@ -12,7 +12,7 @@ const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const DOC = path.join(ROOT, 'doc');
 const DIR = path.join(DOC, 'animals');
-const OUT = path.join(DOC, 'animals.html');
+const OUT = path.join(DOC, 'html', 'animals.html');
 
 // Mã binh chủng (xem animals/README.md) -> tên ngắn và nhóm màu, khớp units.html phần 13
 const ROLES = {
@@ -66,8 +66,8 @@ const tableRows = md => md.split('\n').filter(l => l.startsWith('|')).slice(2).m
 
 // Mã phần của units.html theo số phần, để link "units.md phần 5" tới đúng chỗ
 const UNITS_IDS = {};
-if (fs.existsSync(path.join(DOC, 'units.html'))) {
-  for (const m of read(path.join(DOC, 'units.html')).matchAll(/id="([a-z0-9-]+)">\s*<div class="topic-head"><span class="topic-num">PHẦN (\d+)/g)) UNITS_IDS[m[2]] = m[1];
+if (fs.existsSync(path.join(DOC, 'html', 'units.html'))) {
+  for (const m of read(path.join(DOC, 'html', 'units.html')).matchAll(/id="([a-z0-9-]+)">\s*<div class="topic-head"><span class="topic-num">PHẦN (\d+)/g)) UNITS_IDS[m[2]] = m[1];
 }
 
 const files = fs.readdirSync(DIR).filter(f => f.endsWith('.md') && f !== 'README.md' && !f.startsWith('_')).sort();
@@ -222,7 +222,7 @@ function card(a) {
         <div class="md">${blocks(personality)}</div>
         <h4>Hình ảnh</h4>
         <div class="md">${blocks(sec.get('Hình ảnh').replace(/^Khi làm từng binh chủng\..*$/m, 'Khi làm từng binh chủng:'))}</div>${fold('Hoạt ảnh cần có', sec.get('Hoạt ảnh cần có'), `${p.animDone}/${p.anim} xong`)}${fold('Hiệu ứng và âm thanh', sec.get('Hiệu ứng và âm thanh'), `${p.fxDone}/${p.fx} xong`)}${fold(traitTitle, sec.get('Đặc tính'))}${fold('Vùng và cốt truyện', sec.get('Vùng và cốt truyện'))}${fold('Hình ảnh và clip đã có', sec.get('Hình ảnh và clip đã có'), `${p.media} file`)}${fold('Ý tưởng liên quan', sec.get('Ý tưởng liên quan'))}
-        <p class="src">Nguồn: <a href="animals/${esc(fm.id)}.md">animals/${esc(fm.id)}.md</a></p>
+        <p class="src">File gốc cho dev: doc/animals/${esc(fm.id)}.md</p>
       </article>`;
 }
 
@@ -505,5 +505,5 @@ ${body}
 </html>
 `;
 
-fs.writeFileSync(OUT, html);
+fs.writeFileSync(OUT, require('./doc-links.js').finish(html, 'animals.html'));
 console.log('Đã ghi ' + path.relative(ROOT, OUT) + ': ' + animals.length + ' loài, ' + GROUPS.length + ' nhóm, ' + html.length + ' ký tự');

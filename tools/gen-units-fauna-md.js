@@ -37,7 +37,7 @@ const md = `
 
 Yêu cầu (I-370): mỗi vùng 5 đến 8 loài, các loài của một vùng phủ được tất cả binh chủng. Danh sách dưới đây là đề xuất, chưa chốt.
 
-Thông tin chi tiết từng loài (tính cách, hình ảnh, hoạt ảnh, hiệu ứng, âm thanh) nằm trong thư mục [animals/](animals/README.md), mỗi loài một file (D-036). Bấm tên một loài trong bảng hoặc danh sách dưới đây để mở file của loài đó. Bản xem bằng trình duyệt, mỗi loài một thẻ: [animals.html](animals.html) (I-391).
+Thông tin chi tiết từng loài (tính cách, hình ảnh, hoạt ảnh, hiệu ứng, âm thanh) nằm trong thư mục [animals/](animals/README.md), mỗi loài một file (D-036). Bấm tên một loài trong bảng hoặc danh sách dưới đây để mở file của loài đó. Bản xem bằng trình duyệt, mỗi loài một thẻ: [animals.html](html/animals.html) (I-391).
 
 Cách đọc:
 

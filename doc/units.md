@@ -16,7 +16,7 @@ Những gì đã chốt mà file này dựa vào:
 
 Phần còn lại là đề xuất. Số hiệu ý tưởng (I-xxx) trỏ về [ideas.md](ideas.md).
 
-Bản xem bằng trình duyệt: [units.html](units.html), có thẻ cho từng binh chủng, bảng tô màu và phần "Thử một đòn" để tự tính. File này là nguồn số liệu: sửa số ở đây thì sửa cả units.html. units.html sinh bằng `node tools/gen-units-html.js`; phần 1 đến 12 của nó viết sẵn trong script đó nên phải sửa cả script, phần 13 lấy từ `tools/units-fauna.js` (chạy `node tools/gen-units-fauna-md.js` để viết lại phần 13 của file này).
+Bản xem bằng trình duyệt: [units.html](html/units.html), có thẻ cho từng binh chủng, bảng tô màu và phần "Thử một đòn" để tự tính. File này là nguồn số liệu: sửa số ở đây thì sửa cả units.html. units.html sinh bằng `node tools/gen-units-html.js`; phần 1 đến 12 của nó viết sẵn trong script đó nên phải sửa cả script, phần 13 lấy từ `tools/units-fauna.js` (chạy `node tools/gen-units-fauna-md.js` để viết lại phần 13 của file này).
 
 ## 1. Một quân gồm những gì
 
@@ -57,7 +57,7 @@ Khắc chế tính theo **vũ khí x lớp giáp** (I-344): mỗi binh chủng m
 
 **Chỉ số đợt đầu (2026-11-15):** năm binh chủng của phe trong nhà và phe ngoài vườn có bộ chỉ số riêng, gồm Công và Thủ của từng binh chủng, ở [chi-so-dot-dau.md](chi-so-dot-dau.md). Với đợt đầu, file đó thay cho phần 5 đến 8 của file này.
 
-**Loạt gợi ý về chỉ số (I-394 đến I-418).** Bốn cách làm công và thủ, các chỉ số có thể thêm, cách đặt con số và cách hiện cho người chơi nằm ở [brainstorm.html](brainstorm.html), chủ đề 15. Chưa ý nào được chốt, nên bảng thông số ở phần 5 chưa đổi theo các gợi ý đó.
+**Loạt gợi ý về chỉ số (I-394 đến I-418).** Bốn cách làm công và thủ, các chỉ số có thể thêm, cách đặt con số và cách hiện cho người chơi nằm ở [brainstorm.html](html/brainstorm.html), chủ đề 15. Chưa ý nào được chốt, nên bảng thông số ở phần 5 chưa đổi theo các gợi ý đó.
 
 ## 3. Danh sách binh chủng
 
@@ -409,7 +409,7 @@ Bầy có nhiều loài cùng làm một binh chủng bộ binh thì loài nào 
 
 Yêu cầu (I-370): mỗi vùng 5 đến 8 loài, các loài của một vùng phủ được tất cả binh chủng. Danh sách dưới đây là đề xuất, chưa chốt.
 
-Thông tin chi tiết từng loài (tính cách, hình ảnh, hoạt ảnh, hiệu ứng, âm thanh) nằm trong thư mục [animals/](animals/README.md), mỗi loài một file (D-036). Bấm tên một loài trong bảng hoặc danh sách dưới đây để mở file của loài đó. Bản xem bằng trình duyệt, mỗi loài một thẻ: [animals.html](animals.html) (I-391).
+Thông tin chi tiết từng loài (tính cách, hình ảnh, hoạt ảnh, hiệu ứng, âm thanh) nằm trong thư mục [animals/](animals/README.md), mỗi loài một file (D-036). Bấm tên một loài trong bảng hoặc danh sách dưới đây để mở file của loài đó. Bản xem bằng trình duyệt, mỗi loài một thẻ: [animals.html](html/animals.html) (I-391).
 
 Cách đọc:
 

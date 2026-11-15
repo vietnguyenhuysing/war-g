@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chỉ số đơn vị, đợt đầu</title>
+<!-- Sinh từ doc/chi-so-dot-dau.md bằng: node tools/gen-doc-html.js. Đừng sửa tay. -->
+<style>
+:root{--bg:#f6f3ea;--ink:#23211c;--muted:#6a6558;--line:#d6cfbc;--panel:#fffdf7;--head:#efe9d9;--link:#1c5cab;--hl:#fff3b0;
+--p-new:#dbe9fb;--p-new-i:#1c4f8f;--p-review:#fde7c2;--p-review-i:#8a5300;--p-fixed:#cfeccf;--p-fixed-i:#1f6a1f;--p-done:#a9dba9;--p-done-i:#174f17;
+--p-hold:#e6e2d8;--p-hold-i:#5c574b;--p-drop:#f6d0d0;--p-drop-i:#8c2020;--p-draft:#e4dcf9;--p-draft-i:#4b3290;--p-ask:#ffe27a;--p-ask-i:#5a4600;
+--h1:#dbe9fb;--h2:#a9cbf3;--h3:#6fa5e8;--h4:#2a78d6;--h5:#1c5cab;--h0:#f2efe6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1e22;--ink:#ecebe6;--muted:#a5a39b;--line:#3c3e46;--panel:#26282e;--head:#2e3037;--link:#86b6ef;--hl:#4a4320;
+--p-new:#1d3557;--p-new-i:#b9d4f7;--p-review:#4a3713;--p-review-i:#f5d08a;--p-fixed:#1f3d22;--p-fixed-i:#a8dfa8;--p-done:#2b5a2b;--p-done-i:#d4f2d4;
+--p-hold:#36363a;--p-hold-i:#c4c1b8;--p-drop:#4a2222;--p-drop-i:#f2b3b3;--p-draft:#33295a;--p-draft-i:#d2c6f7;--p-ask:#5a4a10;--p-ask-i:#ffe9a0;
+--h1:#1d3557;--h2:#1c4f8f;--h3:#2a78d6;--h4:#5598e7;--h5:#a9cbf3;--h0:#2a2b30}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:16px 16px 48px}
+h1{font-size:28px;line-height:1.25;margin:16px 0 8px}
+h2{font-size:22px;margin:36px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+h3{font-size:18px;margin:26px 0 8px}h4{font-size:16px;margin:20px 0 6px}
+h2,h3,h4,tr{scroll-margin-top:100px}
+.anchor{opacity:0;margin-left:-18px;width:18px;display:inline-block;color:var(--muted);text-decoration:none}
+h2:hover .anchor,h3:hover .anchor,h4:hover .anchor{opacity:1}
+a{color:var(--link)}a.code{font-variant-numeric:tabular-nums;white-space:nowrap;text-decoration:none;border-bottom:1px dotted var(--link)}
+code{background:var(--head);padding:1px 5px;border-radius:4px;font-size:.9em}
+pre{background:var(--panel);border:1px solid var(--line);padding:12px;border-radius:8px;overflow-x:auto}
+pre code{background:none;padding:0}
+blockquote{margin:12px 0;padding:4px 14px;border-left:4px solid var(--line);color:var(--muted)}
+hr{border:0;border-top:1px dashed var(--line);margin:32px 0}
+ul,ol{padding-left:24px}li{margin:3px 0}
+.tw{overflow-x:auto;margin:12px 0 18px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:15px}
+th,td{padding:7px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{position:sticky;top:0;background:var(--head);font-weight:700;z-index:1}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:color-mix(in srgb,var(--head) 60%,transparent)}
+tr:target td{background:var(--hl)!important}
+.tw.wide table{min-width:760px}
+td.c-code{white-space:nowrap;font-weight:600}td.c-code a{text-decoration:none}
+td.c-date{white-space:nowrap;font-variant-numeric:tabular-nums}
+td.c-none{color:var(--muted);text-align:center}
+.pill{display:inline-block;padding:1px 9px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+.p-new{background:var(--p-new);color:var(--p-new-i)}.p-review{background:var(--p-review);color:var(--p-review-i)}
+.p-fixed{background:var(--p-fixed);color:var(--p-fixed-i)}.p-done{background:var(--p-done);color:var(--p-done-i)}
+.p-hold{background:var(--p-hold);color:var(--p-hold-i)}.p-drop{background:var(--p-drop);color:var(--p-drop-i)}
+.p-draft{background:var(--p-draft);color:var(--p-draft-i)}.p-ask{background:var(--p-ask);color:var(--p-ask-i)}
+table.matrix td,table.matrix th{text-align:center}table.matrix td:first-child,table.matrix th:first-child{text-align:left}
+td.heat{font-weight:700;font-variant-numeric:tabular-nums}
+.h0{background:var(--h0)}.h1{background:var(--h1)}.h2{background:var(--h2)}.h3{background:var(--h3);color:#fff}.h4{background:var(--h4);color:#fff}.h5{background:var(--h5);color:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .h4,:root:not([data-theme="light"]) .h5{color:#0b0b0b}}
+details.toc{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:12px 0}
+details.toc summary{cursor:pointer;font-weight:700}
+details.toc ul{list-style:none;padding-left:0;margin:8px 0;columns:2 280px}
+details.toc li{break-inside:avoid}details.toc li.l3{padding-left:16px;font-size:14px}
+details.toc a{text-decoration:none}
+.filter{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0;position:sticky;top:50px;z-index:4;background:var(--bg);padding:6px 0}
+.filter input,.filter select{font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}
+.filter input{flex:1;min-width:180px}.filter .n{color:var(--muted);font-size:14px}
+.hide{display:none}
+footer{max-width:1100px;margin:0 auto;padding:0 16px 32px;color:var(--muted);font-size:13px}
+@media (max-width:600px){body{font-size:15px}h1{font-size:24px}h2{font-size:20px}table{font-size:14px}th,td{padding:6px 8px}}
+</style>
+</head>
+<body>
+<!--dl-nav--><style>
+.dl-nav{position:sticky;top:0;z-index:50;display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin;padding:6px 10px;
+  background:var(--panel,#fffdf7);border-bottom:1px solid var(--line,#d6cfbc);font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.dl-nav a{flex:none;padding:4px 10px;border-radius:999px;text-decoration:none;color:var(--ink,#23211c);white-space:nowrap}
+.dl-nav a:hover{background:var(--line-soft,#e4ddca)}
+.dl-nav a.on{background:var(--ink,#23211c);color:var(--panel,#fffdf7);font-weight:700}
+.dl-nav a.home{font-weight:700}
+a.dl-code{white-space:nowrap;text-decoration:none;border-bottom:1px dotted currentColor;color:inherit}
+</style><nav class="dl-nav" aria-label="Các trang tài liệu"><a href="brainstorm.html" class="home">★ Brainstorm</a><a href="ideas.html">Ý tưởng</a><a href="decisions.html">Quyết định</a><a href="design-principles.html">Tiêu chí game hay</a><a href="game-design.html">Thiết kế tổng</a><a href="gameplay.html">Gameplay</a><a href="regions.html">20 vùng</a><a href="roadmap.html">Lịch phase</a><a href="units.html">Binh chủng</a><a href="chi-so-dot-dau.html" class="on" aria-current="page">Chỉ số đợt đầu</a><a href="animals.html">Con vật</a><a href="reference.html">Tham khảo</a><a href="quy-tac.html">Quy tắc làm việc</a></nav><!--/dl-nav-->
+<main>
+<h1>Chỉ số đơn vị, đợt đầu</h1>
+<details class="toc" open><summary>Các phần trong trang</summary><ul><li class="l2"><a href="#1-ba-tu-can-thong-nhat-d-041">1. Ba từ cần thống nhất (D-041)</a></li><li class="l2"><a href="#2-doi-hinh-hai-phe-d-042">2. Đội hình hai phe (D-042)</a></li><li class="l2"><a href="#3-bang-chi-so">3. Bảng chỉ số</a></li><li class="l2"><a href="#4-cong-thuc-sat-thuong-i-425">4. Công thức sát thương (I-425)</a></li><li class="l2"><a href="#5-bang-khac-che-phan-tram">5. Bảng khắc chế (phần trăm)</a></li><li class="l2"><a href="#6-thu-lay-tu-dau-i-426">6. Thủ lấy từ đâu (I-426)</a></li><li class="l2"><a href="#7-ket-qua-mot-lan-danh">7. Kết quả một lần đánh</a></li><li class="l2"><a href="#8-may-bay-van-chuyen-i-430">8. Máy bay vận chuyển (I-430)</a></li><li class="l2"><a href="#9-gop-y-thiet-ke-theo-tung-man">9. Góp ý thiết kế theo từng màn</a></li><li class="l2"><a href="#10-cho-khac-voi-tai-lieu-cu">10. Chỗ khác với tài liệu cũ</a></li><li class="l2"><a href="#11-con-bo-ngo">11. Còn bỏ ngỏ</a></li></ul></details>
+
+<p><strong>Trạng thái:</strong> thuật ngữ và đội hình hai phe đã chốt (<a class="code" href="decisions.html#D-041">D-041</a>, <a class="code" href="decisions.html#D-042">D-042</a>). Mọi con số là đề xuất, chưa chốt; chúng nằm trong file cấu hình khi code và sẽ đổi sau khi chơi thử (<a class="code" href="decisions.html#D-032">D-032</a>). Viết ngày 2026-11-15.</p>
+<p>File này dùng cho các màn đầu: phe trong nhà (phe mình) đấu phe ngoài vườn. Nó thay phần số liệu của <a href="units.html">Binh chủng</a> cho đợt này; units.md vẫn là kho chung cho các binh chủng về sau. Số hiệu I-xxx trỏ về <a href="ideas.html">Ý tưởng</a>, D-xxx trỏ về <a href="decisions.html">Quyết định</a>.</p>
+<h2 id="1-ba-tu-can-thong-nhat-d-041"><a class="anchor" href="#1-ba-tu-can-thong-nhat-d-041">#</a>1. Ba từ cần thống nhất (<a class="code" href="decisions.html#D-041">D-041</a>)</h2>
+<div class="tw"><table><thead><tr><th>Từ</th><th>Nghĩa</th><th>Ví dụ</th></tr></thead><tbody>
+<tr><td><strong>Binh chủng</strong></td><td>Loại đơn vị. Quyết định mọi chỉ số và luật</td><td>Bộ binh, xe jeep, xe tăng</td></tr>
+<tr><td><strong>Đơn vị</strong></td><td>Một ô quân trên bản đồ, thuộc một binh chủng. Người chơi chọn, đi, ra lệnh cho đơn vị</td><td>Một đội kiến cầm súng</td></tr>
+<tr><td><strong>Cá thể</strong></td><td>Từng con nhỏ (hoặc từng chiếc xe) trong một đơn vị</td><td>30 con kiến trong đội; 3 chiếc xe tăng</td></tr>
+</tbody></table></div>
+<p>Mọi đơn vị cùng binh chủng có cùng chỉ số. Đơn vị kiến và đơn vị chuột đều là bộ binh, nên chỉ số giống hệt nhau; con vật chỉ là hình ảnh (<a class="code" href="decisions.html#D-035">D-035</a>). Thứ làm hai đơn vị cùng binh chủng khác nhau trong trận là số cá thể còn lại, ô đang đứng và cường hoá (<a class="code" href="ideas.html#I-427">I-427</a>).</p>
+<h2 id="2-doi-hinh-hai-phe-d-042"><a class="anchor" href="#2-doi-hinh-hai-phe-d-042">#</a>2. Đội hình hai phe (<a class="code" href="decisions.html#D-042">D-042</a>)</h2>
+<div class="tw"><table><thead><tr><th>Binh chủng</th><th>Phe trong nhà (mình)</th><th>Có từ màn</th><th>Phe ngoài vườn (địch)</th></tr></thead><tbody>
+<tr><td>Bộ binh</td><td>Kiến cầm súng</td><td>1</td><td>Chuột</td></tr>
+<tr><td>Xe jeep</td><td>Chó</td><td>2</td><td>Sóc</td></tr>
+<tr><td>Xe tăng</td><td>Mèo</td><td>3</td><td>Gấu mèo</td></tr>
+<tr><td>Trực thăng</td><td>Vẹt nhỏ</td><td>4</td><td>Chim sẻ</td></tr>
+<tr><td>Máy bay vận chuyển</td><td>Bồ câu</td><td>8</td><td>Ngỗng</td></tr>
+</tbody></table></div>
+<h2 id="3-bang-chi-so"><a class="anchor" href="#3-bang-chi-so">#</a>3. Bảng chỉ số</h2>
+<div class="tw wide"><table><thead><tr><th>Binh chủng</th><th>Cá thể</th><th>Máu mỗi cá thể</th><th>Tổng máu</th><th>Công mỗi cá thể</th><th>Thủ gốc</th><th>Tầm</th><th>Bước</th><th>Kiểu đi</th><th>Lương thực</th><th>Xăng</th><th>Chiếm nhà</th><th>Né gốc</th><th>Giảm khi né</th></tr></thead><tbody>
+<tr><td>Bộ binh</td><td>30</td><td>10</td><td>300</td><td>5</td><td>0</td><td>1</td><td>3</td><td>Chân</td><td>1</td><td>0</td><td>Có</td><td>2%</td><td>50%</td></tr>
+<tr><td>Xe jeep</td><td>4</td><td>60</td><td>240</td><td>40</td><td>10</td><td>1</td><td>6</td><td>Bánh</td><td>3</td><td>1</td><td>Không</td><td>8%</td><td>50%</td></tr>
+<tr><td>Xe tăng</td><td>3</td><td>120</td><td>360</td><td>60</td><td>20</td><td>1</td><td>4</td><td>Xích</td><td>5</td><td>2</td><td>Không</td><td>1%</td><td>30%</td></tr>
+<tr><td>Trực thăng</td><td>3</td><td>90</td><td>270</td><td>55</td><td>10</td><td>1</td><td>5</td><td>Bay</td><td>6</td><td>2</td><td>Không</td><td>4%</td><td>50%</td></tr>
+<tr><td>Máy bay vận chuyển</td><td>2</td><td>100</td><td>200</td><td>0</td><td>0</td><td class="c-none">–</td><td>6</td><td>Bay</td><td>3</td><td>1</td><td>Không</td><td>2%</td><td>50%</td></tr>
+</tbody></table></div>
+<p>Nghĩa từng cột:</p>
+<ul><li><strong>Cá thể, máu mỗi cá thể, tổng máu:</strong> đơn vị mất máu thì mất cá thể. Số cá thể còn = máu còn chia máu mỗi cá thể, làm tròn lên (<a class="code" href="decisions.html#D-033">D-033</a>, <a class="code" href="ideas.html#I-325">I-325</a>). Còn 165 máu với 10 máu mỗi cá thể là 17 cá thể.</li><li><strong>Công mỗi cá thể:</strong> mỗi cá thể đánh ra bao nhiêu. Đơn vị càng ít cá thể thì đánh càng yếu (<a class="code" href="decisions.html#D-034">D-034</a>). Đây là con số cường hoá Công cộng vào.</li><li><strong>Thủ gốc:</strong> giảm sát thương nhận vào theo phần trăm. Thủ 20 là chịu 80% đòn. Ô đang đứng và cường hoá cộng thêm vào đây (phần 6).</li><li><strong>Tầm, bước, kiểu đi:</strong> bảng bước tốn theo kiểu đi và ô dùng bảng ở <a href="units.html">Binh chủng</a> phần 7.</li><li><strong>Lương thực, xăng:</strong> giá gọi đơn vị. Xăng chỉ có từ phase 5 (<a class="code" href="ideas.html#I-196">I-196</a>); trước đó bỏ qua cột xăng. Nếu nhân nền kinh tế lên 10 lần (<a class="code" href="ideas.html#I-281">I-281</a>) thì nhân mọi giá lên 10.</li><li><strong>Né gốc, giảm khi né:</strong> theo luật né cộng dồn (<a class="code" href="decisions.html#D-019">D-019</a>).</li></ul>
+<p>Đặc điểm riêng, tối đa hai dòng mỗi binh chủng:</p>
+<div class="tw"><table><thead><tr><th>Binh chủng</th><th>Đặc điểm</th></tr></thead><tbody>
+<tr><td>Bộ binh</td><td>Đơn vị duy nhất chiếm được nhà. Đông cá thể nên chiếm nhanh: nhà nhỏ 45 máu mất 2 lượt (<a class="code" href="ideas.html#I-327">I-327</a>)</td></tr>
+<tr><td>Xe jeep</td><td>Nhanh nhất mặt đất, né cao nhất. Súng máy bắn được cả quân bay</td></tr>
+<tr><td>Xe tăng</td><td>Trâu nhất, đánh xe mạnh nhất. Không bắn được quân bay (<a class="code" href="ideas.html#I-429">I-429</a>)</td></tr>
+<tr><td>Trực thăng</td><td>Bay qua đồ đạc, nước. Khắc xe tăng. Không được che chắn của ô</td></tr>
+<tr><td>Máy bay vận chuyển</td><td>Không có vũ khí. Chở một đơn vị bộ binh (phần 8)</td></tr>
+</tbody></table></div>
+<h2 id="4-cong-thuc-sat-thuong-i-425"><a class="anchor" href="#4-cong-thuc-sat-thuong-i-425">#</a>4. Công thức sát thương (<a class="code" href="ideas.html#I-425">I-425</a>)</h2>
+<p><strong>Sát thương = số cá thể còn x Công mỗi cá thể x Khắc chế % x (100 − Thủ) %</strong></p>
+<p>Rồi tới né (<a class="code" href="decisions.html#D-019">D-019</a>), làm tròn, trừ vào tổng máu, tính lại số cá thể. Nếu bên bị đánh còn sống, đứng sát và với tới bên đánh thì nó phản đòn theo đúng công thức này, với số cá thể vừa bị giảm.</p>
+<p>Ví dụ 1. Đội kiến đủ 30 cá thể bắn đội chuột đứng trên sàn:</p>
+<ul><li>30 x 5 x 100% x 100% = <strong>150</strong>. Chuột còn 150 máu, tức 15 cá thể.</li><li>Chuột phản đòn: 15 x 5 x 100% x 100% = <strong>75</strong>. Kiến còn 225 máu, 23 cá thể.</li></ul>
+<p>Ví dụ 2. Cùng đòn đó nhưng chuột nấp trong nhà (Thủ +20): 30 x 5 x 100% x 80% = <strong>120</strong>.</p>
+<p>Ví dụ 3. Vẹt trực thăng đủ 3 chiếc đánh xe tăng gấu mèo (Thủ gốc 20): 3 x 55 x 130% x 80% = <strong>172</strong>. Xe tăng mất gần nửa máu và không bắn lại được.</p>
+<p>Cách này là cách 3 ở <a href="brainstorm.html">brainstorm.html</a> chủ đề 15 (<a class="code" href="ideas.html#I-394">I-394</a>), viết lại theo cá thể để mỗi đơn vị có Công và Thủ của riêng nó. So với &quot;Công trừ Thủ&quot; (cách 2): Thủ là phần trăm nên đòn không bao giờ về 0 vì một chút Thủ, và +10% Công luôn là +10% sát thương với mọi mục tiêu.</p>
+<h2 id="5-bang-khac-che-phan-tram"><a class="anchor" href="#5-bang-khac-che-phan-tram">#</a>5. Bảng khắc chế (phần trăm)</h2>
+<p>Hàng là bên đánh, cột là bên bị đánh. Dấu gạch là không với tới.</p>
+<div class="tw wide"><table class="matrix"><thead><tr><th>Đánh \ Bị đánh</th><th>Bộ binh</th><th>Xe jeep</th><th>Xe tăng</th><th>Trực thăng</th><th>Máy bay vận chuyển</th></tr></thead><tbody>
+<tr><td><strong>Bộ binh</strong></td><td class="heat h4">100</td><td class="heat h2">40</td><td class="heat h1">10</td><td class="heat h2">30</td><td class="heat h2">30</td></tr>
+<tr><td><strong>Xe jeep</strong></td><td class="heat h5">110</td><td class="heat h4">100</td><td class="heat h1">15</td><td class="heat h4">80</td><td class="heat h4">100</td></tr>
+<tr><td><strong>Xe tăng</strong></td><td class="heat h4">80</td><td class="heat h5">120</td><td class="heat h4">100</td><td class="c-none">–</td><td class="c-none">–</td></tr>
+<tr><td><strong>Trực thăng</strong></td><td class="heat h4">80</td><td class="heat h3">60</td><td class="heat h5">130</td><td class="heat h3">60</td><td class="heat h4">90</td></tr>
+<tr><td><strong>Máy bay vận chuyển</strong></td><td class="c-none">–</td><td class="c-none">–</td><td class="c-none">–</td><td class="c-none">–</td><td class="c-none">–</td></tr>
+</tbody></table></div>
+<p>Đọc nhanh (<a class="code" href="ideas.html#I-428">I-428</a>):</p>
+<ul><li><strong>Ba xe khắc nhau thành vòng:</strong> xe tăng thắng xe jeep, xe jeep thắng trực thăng, trực thăng thắng xe tăng.</li><li><strong>Xe jeep là sát thủ của bộ binh</strong>, xe tăng đứng thứ hai. Bộ binh không thắng ai, nhưng rẻ và là đơn vị duy nhất chiếm được nhà, nên ván nào cũng cần.</li><li><strong>Máy bay vận chuyển</strong> dễ chết dưới xe jeep và trực thăng: phải có đơn vị đi kèm bảo vệ.</li></ul>
+<h2 id="6-thu-lay-tu-dau-i-426"><a class="anchor" href="#6-thu-lay-tu-dau-i-426">#</a>6. Thủ lấy từ đâu (<a class="code" href="ideas.html#I-426">I-426</a>)</h2>
+<div class="tw"><table><thead><tr><th>Nguồn</th><th>Thủ cộng thêm</th><th>Ai được</th></tr></thead><tbody>
+<tr><td>Thủ gốc của binh chủng</td><td>Bảng ở phần 3</td><td>Mọi đơn vị</td></tr>
+<tr><td>Ô đang đứng</td><td>Mỗi điểm che chắn +10: thảm +10, gầm tủ +20, đồ đạc +20, nhà +10 đến +40 (<a class="code" href="ideas.html#I-396">I-396</a>)</td><td>Đơn vị mặt đất. Quân bay không được (<a class="code" href="ideas.html#I-352">I-352</a>)</td></tr>
+<tr><td>Cường hoá, item</td><td>Để sau (phase 5, 6)</td><td></td></tr>
+</tbody></table></div>
+<p>Tổng Thủ kẹp tối đa 60, tức đòn nào cũng còn ít nhất 40% sức: không đơn vị nào thành bất tử khi nấp nhà.</p>
+<h2 id="7-ket-qua-mot-lan-danh"><a class="anchor" href="#7-ket-qua-mot-lan-danh">#</a>7. Kết quả một lần đánh</h2>
+<p>Cả hai bên đủ quân, bên bị đánh đứng trên sàn, không ai né. Phần trăm là phần trăm tổng máu của bên bị trúng. Cột cuối ghi máu còn và số cá thể còn.</p>
+<div class="tw wide"><table><thead><tr><th>Bên đánh</th><th>Bên bị đánh</th><th>Gây ra</th><th></th><th>Phản lại</th><th></th><th>Bên đánh còn</th><th>Bên bị đánh còn</th></tr></thead><tbody>
+<tr><td>Bộ binh</td><td>Bộ binh</td><td>150</td><td>50%</td><td>75</td><td>25%</td><td>225 (23)</td><td>150 (15)</td></tr>
+<tr><td>Bộ binh</td><td>Xe jeep</td><td>54</td><td>23%</td><td>176</td><td>59%</td><td>124 (13)</td><td>186 (4)</td></tr>
+<tr><td>Bộ binh</td><td>Xe tăng</td><td>12</td><td>3%</td><td>144</td><td>48%</td><td>156 (16)</td><td>348 (3)</td></tr>
+<tr><td>Bộ binh</td><td>Trực thăng</td><td>41</td><td>15%</td><td>132</td><td>44%</td><td>168 (17)</td><td>229 (3)</td></tr>
+<tr><td>Bộ binh</td><td>Máy bay vận chuyển</td><td>45</td><td>23%</td><td>0</td><td>0%</td><td>300 (30)</td><td>155 (2)</td></tr>
+<tr><td>Xe jeep</td><td>Bộ binh</td><td>176</td><td>59%</td><td>23</td><td>10%</td><td>217 (4)</td><td>124 (13)</td></tr>
+<tr><td>Xe jeep</td><td>Xe jeep</td><td>144</td><td>60%</td><td>72</td><td>30%</td><td>168 (3)</td><td>96 (2)</td></tr>
+<tr><td>Xe jeep</td><td>Xe tăng</td><td>19</td><td>5%</td><td>194</td><td>81%</td><td>46 (1)</td><td>341 (3)</td></tr>
+<tr><td>Xe jeep</td><td>Trực thăng</td><td>115</td><td>43%</td><td>59</td><td>25%</td><td>181 (4)</td><td>155 (2)</td></tr>
+<tr><td>Xe jeep</td><td>Máy bay vận chuyển</td><td>160</td><td>80%</td><td>0</td><td>0%</td><td>240 (4)</td><td>40 (1)</td></tr>
+<tr><td>Xe tăng</td><td>Bộ binh</td><td>144</td><td>48%</td><td>6</td><td>2%</td><td>354 (3)</td><td>156 (16)</td></tr>
+<tr><td>Xe tăng</td><td>Xe jeep</td><td>194</td><td>81%</td><td>5</td><td>1%</td><td>355 (3)</td><td>46 (1)</td></tr>
+<tr><td>Xe tăng</td><td>Xe tăng</td><td>144</td><td>40%</td><td>96</td><td>27%</td><td>264 (3)</td><td>216 (2)</td></tr>
+<tr><td>Trực thăng</td><td>Bộ binh</td><td>132</td><td>44%</td><td>23</td><td>9%</td><td>247 (3)</td><td>168 (17)</td></tr>
+<tr><td>Trực thăng</td><td>Xe jeep</td><td>89</td><td>37%</td><td>86</td><td>32%</td><td>184 (3)</td><td>151 (3)</td></tr>
+<tr><td>Trực thăng</td><td>Xe tăng</td><td>172</td><td>48%</td><td>0</td><td>0%</td><td>270 (3)</td><td>188 (2)</td></tr>
+<tr><td>Trực thăng</td><td>Trực thăng</td><td>89</td><td>33%</td><td>89</td><td>33%</td><td>181 (3)</td><td>181 (3)</td></tr>
+<tr><td>Trực thăng</td><td>Máy bay vận chuyển</td><td>149</td><td>75%</td><td>0</td><td>0%</td><td>270 (3)</td><td>51 (1)</td></tr>
+</tbody></table></div>
+<p>Những điều bảng này cho thấy:</p>
+<ul><li><strong>Ai đánh trước rất lợi:</strong> hai đội bộ binh đánh nhau, bên đánh trước mất 25%, bên kia mất 50%. Vị trí và thứ tự đi quân là lựa chọn đáng cân nhắc.</li><li><strong>Đánh sai mục tiêu thì bị phạt nặng:</strong> xe jeep lao vào xe tăng mất 81% máu, chỉ gây được 5%.</li><li><strong>Trực thăng đánh xe jeep là đổi ngang</strong> (37% đổi 32%), không nên; nhưng xe jeep đánh trực thăng thì lời (43% đổi 25%).</li></ul>
+<h2 id="8-may-bay-van-chuyen-i-430"><a class="anchor" href="#8-may-bay-van-chuyen-i-430">#</a>8. Máy bay vận chuyển (<a class="code" href="ideas.html#I-430">I-430</a>)</h2>
+<ul><li>Chở được một đơn vị bộ binh. Bộ binh đi vào ô máy bay để lên. Máy bay chưa đi trong lượt đó thì vẫn bay được, tới nơi thả bộ binh xuống một ô kề; bộ binh vừa xuống thì đứng yên tới hết lượt.</li><li>Máy bay bị hạ thì đơn vị đang ngồi trên đó mất theo.</li><li>Không có vũ khí, không phản đòn.</li><li>Giá trị của nó nằm ở bản đồ: chỉ đáng gọi khi có nhà ở xa hoặc bị chia cắt (nước, đồ đạc chặn đường) mà bộ binh đi bộ 3 bước không tới kịp.</li></ul>
+<h2 id="9-gop-y-thiet-ke-theo-tung-man"><a class="anchor" href="#9-gop-y-thiet-ke-theo-tung-man">#</a>9. Góp ý thiết kế theo từng màn</h2>
+<ul><li><strong>Màn 1, chỉ có bộ binh:</strong> hợp để dạy hai thứ, chiếm nhà và nấp nhà (Thủ +20). Bộ binh đánh bộ binh 50% là đủ rõ để thấy đánh trước có lợi.</li><li><strong>Màn 2, thêm xe jeep:</strong> dạy &quot;bộ binh sợ xe&quot;. Nên để phe địch có sóc ngay màn này, để người chơi bị xe jeep đánh trước rồi mới tự dùng (giống <a class="code" href="ideas.html#I-389">I-389</a>).</li><li><strong>Màn 3, thêm xe tăng: cần để ý (<a class="code" href="ideas.html#I-431">I-431</a>).</strong> Trước màn 4 chưa có gì hạ được xe tăng ngoài xe tăng: bộ binh gây 3%, xe jeep 5%. Nếu địch có xe tăng mà mình không đủ lương thực gọi xe tăng thì màn đó vô vọng. Gợi ý: màn 3 chỉ cho địch xe tăng khi mình cũng có, hoặc để màn 3 là bài học &quot;xe tăng của mình nghiền xe jeep địch&quot;.</li><li><strong>Màn 4, thêm trực thăng:</strong> đóng vòng khắc chế. Nên dựng màn có xe tăng địch rất khó chịu ở màn 3 rồi cho trực thăng ở màn 4 làm lời giải.</li><li><strong>Màn 5 đến 7:</strong> chưa có binh chủng mới; hợp để luyện kết hợp đủ bốn binh chủng.</li><li><strong>Màn 8, thêm máy bay vận chuyển (<a class="code" href="ideas.html#I-432">I-432</a>):</strong> bản đồ màn 8 phải có nhà ở chỗ bộ binh đi bộ không tới kịp, nếu không máy bay vận chuyển chẳng có việc gì làm.</li></ul>
+<h2 id="10-cho-khac-voi-tai-lieu-cu"><a class="anchor" href="#10-cho-khac-voi-tai-lieu-cu">#</a>10. Chỗ khác với tài liệu cũ</h2>
+<p>Đội hình mới đổi vai của một số loài so với bản nháp loài theo vùng (<a href="units.html">Binh chủng</a> phần 13 và các file trong <a href="animals.html">animals/</a>). Hai chỗ đó chưa sửa theo:</p>
+<div class="tw"><table><thead><tr><th>Loài</th><th>Bản nháp cũ</th><th>Nay (<a class="code" href="decisions.html#D-042">D-042</a>)</th></tr></thead><tbody>
+<tr><td>Chó</td><td>Bộ binh chống giáp, xe phòng không</td><td>Xe jeep</td></tr>
+<tr><td>Vẹt</td><td>Bộ binh súng máy</td><td>Trực thăng</td></tr>
+<tr><td>Bồ câu</td><td>Máy bay</td><td>Máy bay vận chuyển</td></tr>
+<tr><td>Chuột</td><td>Chuột cống, Bầy Cống</td><td>Bộ binh phe ngoài vườn</td></tr>
+<tr><td>Sóc</td><td>Bản địa vùng 2, súng cối và pháo binh</td><td>Xe jeep phe ngoài vườn</td></tr>
+<tr><td>Gấu mèo</td><td>Bầy Cống, xe tăng và pháo binh</td><td>Xe tăng phe ngoài vườn</td></tr>
+<tr><td>Chim sẻ</td><td>Bản địa vùng 3, bộ binh súng và máy bay</td><td>Trực thăng phe ngoài vườn</td></tr>
+<tr><td>Ngỗng</td><td>Bản địa vùng 2, chống giáp và xe tăng</td><td>Máy bay vận chuyển phe ngoài vườn</td></tr>
+</tbody></table></div>
+<p>Binh chủng cũng đổi: xe jeep thay vai xe trinh sát; trực thăng (trước để dành, <a class="code" href="ideas.html#I-355">I-355</a>) và máy bay vận chuyển được dùng ngay; bộ binh chống giáp và máy bay ném bom chưa có trong đợt này.</p>
+<h2 id="11-con-bo-ngo"><a class="anchor" href="#11-con-bo-ngo">#</a>11. Còn bỏ ngỏ</h2>
+<ul><li>Phe ngoài vườn là đối thủ của vùng 1, thay chỗ Bầy Cống trước đây? Bầy Cống còn dùng ở vùng sau không?</li><li>Sửa units.md phần 13 và các file loài theo đội hình mới.</li><li>Có giới hạn số đơn vị mỗi bên không.</li><li>Cường hoá cộng bao nhiêu Công, Thủ mỗi cấp.</li></ul>
+</main>
+<footer>Trang này sinh tự động từ doc/chi-so-dot-dau.md. Nội dung chỉ sửa ở file gốc rồi chạy lại <code>node tools/gen-doc-html.js</code>.</footer>
+
+<!--dl-codes--><script>(function(){var cur="chi-so-dot-dau.html";
+var re=/\b([ID])-(\d{3})\b/g,skip={A:1,SCRIPT:1,STYLE:1,TEXTAREA:1,INPUT:1,SELECT:1,OPTION:1};
+var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+for(var p=n.parentNode;p&&p!==document.body;p=p.parentNode){if(skip[p.nodeName])return NodeFilter.FILTER_REJECT;}
+re.lastIndex=0;return re.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP;}});
+var list=[];while(w.nextNode())list.push(w.currentNode);
+list.forEach(function(n){var s=n.nodeValue,f=document.createDocumentFragment(),last=0,m;re.lastIndex=0;
+while((m=re.exec(s))){f.appendChild(document.createTextNode(s.slice(last,m.index)));
+var page=m[1]==='I'?'ideas.html':'decisions.html',a=document.createElement('a');
+a.href=(page===cur?'':page)+'#'+m[0];a.className='dl-code';a.textContent=m[0];f.appendChild(a);last=re.lastIndex;}
+f.appendChild(document.createTextNode(s.slice(last)));n.parentNode.replaceChild(f,n);});
+})();</script><!--/dl-codes-->
+</body>
+</html>

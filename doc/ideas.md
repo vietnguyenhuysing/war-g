@@ -28,7 +28,7 @@ Mọi ý tưởng đều được ghi ở đây, kể cả ý tưởng có thể
 | I-017 | 2026-11-12 | Claude tự commit sau mỗi phần việc xong, không cần hỏi từng lần | đã làm | Chủ dự án đồng ý 2026-11-12; ghi trong quy tắc 3 của `CLAUDE.md` (D-007) |
 | I-035 | 2026-11-12 | Claude đóng vai chuyên gia game design, không chỉ là người code | đã làm | Ghi ở đầu `CLAUDE.md` (D-009) |
 | I-036 | 2026-11-12 | Trước khi làm game, phải trả lời câu hỏi "thế nào là một game hay?" | đang xét | Bản nháp câu trả lời: [design-principles.md](design-principles.md); chờ góp ý |
-| I-047 | 2026-11-12 | Có một file HTML trình bày các chủ đề thiết kế theo kiểu brainstorm; chủ đề đầu tiên là "Thế nào là 1 game hay" | đã làm | [brainstorm.html](brainstorm.html); chủ đề sau thêm vào cùng file |
+| I-047 | 2026-11-12 | Có một file HTML trình bày các chủ đề thiết kế theo kiểu brainstorm; chủ đề đầu tiên là "Thế nào là 1 game hay" | đã làm | [brainstorm.html](html/brainstorm.html); chủ đề sau thêm vào cùng file |
 | I-018 | 2026-11-12 | Đưa repo lên GitHub để có bản sao online và có link chia sẻ | mới | Hiện git chỉ ở local, chưa có remote. Cần chọn public hay private; push phải hỏi trước |
 
 ## Công nghệ và phát hành
@@ -103,7 +103,7 @@ Game cần bối cảnh riêng (theo I-020). Chưa chọn.
 
 ## Binh chủng
 
-Theo I-056: mỗi con vật là một loại quân. Bảng brainstorm: [brainstorm.html](brainstorm.html), chủ đề 02.
+Theo I-056: mỗi con vật là một loại quân. Bảng brainstorm: [brainstorm.html](html/brainstorm.html), chủ đề 02.
 
 | Mã | Ngày | Ý tưởng | Trạng thái | Ghi chú |
 |---|---|---|---|---|
@@ -138,7 +138,7 @@ Theo I-056: mỗi con vật là một loại quân. Bảng brainstorm: [brainsto
 
 ## Thế giới của bầy thú
 
-Các luật chơi lấy từ thế giới con vật thay cho luật của game chiến tranh. Bảng brainstorm: [brainstorm.html](brainstorm.html), chủ đề 03.
+Các luật chơi lấy từ thế giới con vật thay cho luật của game chiến tranh. Bảng brainstorm: [brainstorm.html](html/brainstorm.html), chủ đề 03.
 
 | Mã | Ngày | Ý tưởng | Trạng thái | Ghi chú |
 |---|---|---|---|---|
@@ -164,7 +164,7 @@ Các luật chơi lấy từ thế giới con vật thay cho luật của game c
 
 ## Chiến dịch và các vùng
 
-Bảng brainstorm: [brainstorm.html](brainstorm.html), chủ đề 04.
+Bảng brainstorm: [brainstorm.html](html/brainstorm.html), chủ đề 04.
 
 | Mã | Ngày | Ý tưởng | Trạng thái | Ghi chú |
 |---|---|---|---|---|
@@ -198,7 +198,7 @@ Bảng brainstorm: [brainstorm.html](brainstorm.html), chủ đề 04.
 
 ## Vùng 1: Bí ẩn trong thành phố
 
-Bảng brainstorm: [brainstorm.html](brainstorm.html), chủ đề 06. Chi tiết 7 màn: [regions.md](regions.md).
+Bảng brainstorm: [brainstorm.html](html/brainstorm.html), chủ đề 06. Chi tiết 7 màn: [regions.md](regions.md).
 
 | Mã | Ngày | Ý tưởng | Trạng thái | Ghi chú |
 |---|---|---|---|---|
@@ -220,7 +220,7 @@ Bảng brainstorm: [brainstorm.html](brainstorm.html), chủ đề 06. Chi tiế
 
 ## Gameplay cho mobile
 
-Bản nháp đầy đủ: [gameplay.md](gameplay.md). Bảng brainstorm: [brainstorm.html](brainstorm.html), chủ đề 07.
+Bản nháp đầy đủ: [gameplay.md](gameplay.md). Bảng brainstorm: [brainstorm.html](html/brainstorm.html), chủ đề 07.
 
 | Mã | Ngày | Ý tưởng | Trạng thái | Ghi chú |
 |---|---|---|---|---|
@@ -376,7 +376,7 @@ Ngày 2026-11-13 chốt né là xác suất cộng dồn (D-019, thay D-016). C�
 
 ### Cứ điểm và tài nguyên (bàn ngày 2026-11-13)
 
-Bốn câu hỏi, mỗi câu kèm vài phương án, đều đã có câu trả lời. Bảng brainstorm: [brainstorm.html](brainstorm.html), chủ đề 10.
+Bốn câu hỏi, mỗi câu kèm vài phương án, đều đã có câu trả lời. Bảng brainstorm: [brainstorm.html](html/brainstorm.html), chủ đề 10.
 
 | Mã | Ngày | Ý tưởng | Trạng thái | Ghi chú |
 |---|---|---|---|---|
@@ -419,11 +419,11 @@ Bốn câu hỏi, mỗi câu kèm vài phương án, đều đã có câu trả 
 | I-284 | 2026-11-13 | Khi code: luật và con số nằm trong file dữ liệu (cấu hình loài, cấu hình nhà, cấu hình màn), không viết cứng trong code; từng màn ghi đè được giá trị mặc định | mới | Cách hiện thực I-283 về mặt kỹ thuật; mở rộng I-255 từ nhà ra mọi thứ. Áp dụng từ phase 0 |
 | I-285 | 2026-11-13 | Tìm trên mạng và chép các hình ảnh của game gốc về, tạo một thư mục để chứa | gác lại | Không chép hình: hình của game đó có bản quyền, và nội dung game mình phải tự làm (D-008). Phần "có chỗ để tham khảo hình" thì làm theo cách khác: I-286 |
 | I-286 | 2026-11-13 | Thư mục `doc/reference/` chứa danh sách link tới các trang có ảnh chụp game gốc, kèm bảng "nên để ý gì khi xem" | đã làm | Thay cho I-285. File: [reference/README.md](reference/README.md) |
-| I-287 | 2026-11-13 | Tự vẽ sơ đồ bố cục màn hình dọc của game mình bằng hình khối: bản đồ 8 x 11, thanh tài nguyên, bảng thông tin ô, menu gọi quân | đã làm | Ba sơ đồ trong [brainstorm.html](brainstorm.html), chủ đề 11: chọn quân, chiếm nhà, gọi quân. Hình tự làm, dùng để bàn về giao diện mà không cần hình của game khác |
+| I-287 | 2026-11-13 | Tự vẽ sơ đồ bố cục màn hình dọc của game mình bằng hình khối: bản đồ 8 x 11, thanh tài nguyên, bảng thông tin ô, menu gọi quân | đã làm | Ba sơ đồ trong [brainstorm.html](html/brainstorm.html), chủ đề 11: chọn quân, chiếm nhà, gọi quân. Hình tự làm, dùng để bàn về giao diện mà không cần hình của game khác |
 
 ### Bố cục màn hình dọc (vẽ ngày 2026-11-13)
 
-Các ý nảy ra khi vẽ sơ đồ hình khối cho máy rộng 360, cao 780. Bảng brainstorm: [brainstorm.html](brainstorm.html), chủ đề 11.
+Các ý nảy ra khi vẽ sơ đồ hình khối cho máy rộng 360, cao 780. Bảng brainstorm: [brainstorm.html](html/brainstorm.html), chủ đề 11.
 
 | Mã | Ngày | Ý tưởng | Trạng thái | Ghi chú |
 |---|---|---|---|---|
@@ -445,7 +445,7 @@ Các ý nảy ra khi vẽ sơ đồ hình khối cho máy rộng 360, cao 780. B
 
 ### Màn hình lobby (vẽ ngày 2026-11-14)
 
-Tìm gợi ý và vẽ wireframe cho lobby. Ba sơ đồ hình khối nằm trong [brainstorm.html](brainstorm.html), chủ đề 12. Gợi ý tra được: nút chơi phải nổi nhất màn hình; việc chính nằm ở một phần ba dưới, trong tầm ngón cái; việc phụ đẩy ra góc hoặc gom vào menu; chấm báo chỉ đặt trên thứ nhận được ngay; nút ở đâu thì ở yên đó; cho thấy tiến trình.
+Tìm gợi ý và vẽ wireframe cho lobby. Ba sơ đồ hình khối nằm trong [brainstorm.html](html/brainstorm.html), chủ đề 12. Gợi ý tra được: nút chơi phải nổi nhất màn hình; việc chính nằm ở một phần ba dưới, trong tầm ngón cái; việc phụ đẩy ra góc hoặc gom vào menu; chấm báo chỉ đặt trên thứ nhận được ngay; nút ở đâu thì ở yên đó; cho thấy tiến trình.
 
 | Mã | Ngày | Ý tưởng | Trạng thái | Ghi chú |
 |---|---|---|---|---|
@@ -468,7 +468,7 @@ Tìm gợi ý và vẽ wireframe cho lobby. Ba sơ đồ hình khối nằm tron
 
 ### Màn hình danh sách và chi tiết binh chủng (vẽ ngày 2026-11-14)
 
-Thiết kế sơ bộ, cứ thoải mái đề xuất, sẽ sửa khi làm thật. Ba sơ đồ hình khối nằm trong [brainstorm.html](brainstorm.html), chủ đề 13. Số trong sơ đồ lấy từ bảng nháp bốn quân vùng 1 trong gameplay.md.
+Thiết kế sơ bộ, cứ thoải mái đề xuất, sẽ sửa khi làm thật. Ba sơ đồ hình khối nằm trong [brainstorm.html](html/brainstorm.html), chủ đề 13. Số trong sơ đồ lấy từ bảng nháp bốn quân vùng 1 trong gameplay.md.
 
 | Mã | Ngày | Ý tưởng | Trạng thái | Ghi chú |
 |---|---|---|---|---|
@@ -498,7 +498,7 @@ Thiết kế sơ bộ, cứ thoải mái đề xuất, sẽ sửa khi làm thậ
 
 ### Binh chủng theo đời thực (ghi ngày 2026-11-14)
 
-Làm rõ lại chỗ binh chủng. Bảng brainstorm: [brainstorm.html](brainstorm.html), chủ đề 14.
+Làm rõ lại chỗ binh chủng. Bảng brainstorm: [brainstorm.html](html/brainstorm.html), chủ đề 14.
 
 | Mã | Ngày | Ý tưởng | Trạng thái | Ghi chú |
 |---|---|---|---|---|
@@ -557,7 +557,7 @@ Câu hỏi: nếu thêm đặc tính của con vật vào, chỉ cho bộ binh, 
 
 ### Con vật theo vùng (ghi ngày 2026-11-14)
 
-Liệt kê con vật cho từng vùng. Danh sách đầy đủ: [units.md](units.md) phần 13, bản xem: [units.html](units.html#con-vat-vung).
+Liệt kê con vật cho từng vùng. Danh sách đầy đủ: [units.md](units.md) phần 13, bản xem: [units.html](html/units.html#con-vat-vung).
 
 | Mã | Ngày | Ý tưởng | Trạng thái | Ghi chú |
 |---|---|---|---|---|
@@ -602,7 +602,7 @@ Câu trả lời cho I-385: mỗi loài giữ cố định binh chủng của n�
 
 ### Gợi ý về chỉ số của binh lính (ghi ngày 2026-11-14)
 
-Một loạt gợi ý về chỉ số cho binh lính, làm khi chưa con số nào của quân được chốt. Bảng brainstorm: [brainstorm.html](brainstorm.html), chủ đề 15. Trong các ý dưới đây, Công và Thủ viết hoa là hai con số phần trăm của cách lai (I-394). Mọi con số là số nháp để dễ hình dung.
+Một loạt gợi ý về chỉ số cho binh lính, làm khi chưa con số nào của quân được chốt. Bảng brainstorm: [brainstorm.html](html/brainstorm.html), chủ đề 15. Trong các ý dưới đây, Công và Thủ viết hoa là hai con số phần trăm của cách lai (I-394). Mọi con số là số nháp để dễ hình dung.
 
 | Mã | Ngày | Ý tưởng | Trạng thái | Ghi chú |
 |---|---|---|---|---|
@@ -659,3 +659,9 @@ Chi tiết: [chi-so-dot-dau.md](chi-so-dot-dau.md).
 | I-430 | 2026-11-15 | Máy bay vận chuyển chở một đơn vị bộ binh, không vũ khí; bị hạ thì đơn vị trên đó mất theo; bộ binh vừa được thả xuống thì đứng yên tới hết lượt | mới | Dễ chết dưới xe jeep (80%) và trực thăng (75%), nên phải có đơn vị đi kèm |
 | I-431 | 2026-11-15 | Màn 3: trước khi có trực thăng thì chỉ xe tăng hạ được xe tăng; màn 3 chỉ cho địch xe tăng khi mình cũng có, hoặc làm màn đó thành bài học "xe tăng nghiền xe jeep" | mới | Bộ binh gây 3%, xe jeep 5% lên xe tăng. Màn 4 có thể dựng xe tăng địch thật khó chịu để trực thăng là lời giải |
 | I-432 | 2026-11-15 | Bản đồ màn 8 phải có nhà ở chỗ bộ binh đi bộ không tới kịp (nước, đồ đạc chặn đường), để máy bay vận chuyển có việc | mới | Bộ binh chỉ đi 3 bước |
+
+### Cách sắp xếp tài liệu (ghi ngày 2026-11-15)
+
+| Mã | Ngày | Ý tưởng | Trạng thái | Ghi chú |
+|---|---|---|---|---|
+| I-433 | 2026-11-15 | File md để dành cho dev; mọi tài liệu có bản HTML để đọc, gom trong doc/html/. Trang gốc là brainstorm.html; mọi trang có thanh liên kết tới các trang khác, mỗi chủ đề brainstorm có link sang trang chi tiết, mã I-xxx và D-xxx bấm vào là mở đúng dòng | đã làm | D-043. Trang HTML sinh từ md bằng tools/gen-doc-html.js nên md vẫn là bản gốc duy nhất; trang bảng dài có ô tìm kiếm (gõ không dấu được) và lọc theo trạng thái |

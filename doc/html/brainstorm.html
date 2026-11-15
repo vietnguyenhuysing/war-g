@@ -77,6 +77,9 @@
     color: var(--muted); font-size: 13px; font-weight: 600; rotate: -1deg;
   }
 
+  .see { margin: 12px 0 0; font-size: 15px; display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: baseline; }
+  .see a { font-weight: 600; }
+
   /* Câu trả lời ngắn */
   .answer {
     margin-top: 22px; padding: 18px; background: var(--panel);
@@ -317,6 +320,19 @@
 </style>
 </head>
 <body>
+<!--dl-nav--><style>
+.dl-nav{position:sticky;top:0;z-index:50;display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin;padding:6px 10px;
+  background:var(--panel,#fffdf7);border-bottom:1px solid var(--line,#d6cfbc);font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.dl-nav a{flex:none;padding:4px 10px;border-radius:999px;text-decoration:none;color:var(--ink,#23211c);white-space:nowrap}
+.dl-nav a:hover{background:var(--line-soft,#e4ddca)}
+.dl-nav a.on{background:var(--ink,#23211c);color:var(--panel,#fffdf7);font-weight:700}
+.dl-nav a.home{font-weight:700}
+a.dl-code{white-space:nowrap;text-decoration:none;border-bottom:1px dotted currentColor;color:inherit}
+</style><nav class="dl-nav" aria-label="Các trang tài liệu"><a href="brainstorm.html" class="on" aria-current="page">★ Brainstorm</a><a href="ideas.html">Ý tưởng</a><a href="decisions.html">Quyết định</a><a href="design-principles.html">Tiêu chí game hay</a><a href="game-design.html">Thiết kế tổng</a><a href="gameplay.html">Gameplay</a><a href="regions.html">20 vùng</a><a href="roadmap.html">Lịch phase</a><a href="units.html">Binh chủng</a><a href="chi-so-dot-dau.html">Chỉ số đợt đầu</a><a href="animals.html">Con vật</a><a href="reference.html">Tham khảo</a><a href="quy-tac.html">Quy tắc làm việc</a></nav><!--/dl-nav-->
+
+
+
+
 <div class="page">
 
   <header class="top">
@@ -348,6 +364,7 @@
       <h2>Thế nào là 1 game hay?</h2>
     </div>
     <span class="stamp">Bản nháp · 12/11/2026 · chưa chốt</span>
+    <p class="see">Trang chi tiết: <a href="design-principles.html">Tiêu chí game hay</a> · <a href="ideas.html">Sổ ý tưởng</a></p><!--/see-->
 
     <div class="answer">
       <p class="label">Câu trả lời ngắn</p>
@@ -414,7 +431,7 @@
       <li><span class="sw solid"></span> Giấy nhớ màu: ý đã có</li>
       <li><span class="sw dashed"></span> Viền đứt: câu hỏi còn bỏ ngỏ</li>
       <li><span class="sw solid" style="opacity:.5"></span> Mờ, gạch tên: ý đã gác lại hoặc loại</li>
-      <li><span class="tag">I-039</span> Mã ý tưởng trong sổ (ideas.md)</li>
+      <li><span class="tag">I-039</span> Mã ý tưởng trong <a href="ideas.html">sổ ý tưởng</a>; bấm vào mã để mở đúng dòng</li>
     </ul>
 
     <!-- Nhánh 1 -->
@@ -723,6 +740,7 @@
       <h2>Con vật nào làm binh chủng nào?</h2>
     </div>
     <span class="stamp">Đang brainstorm · 12/11/2026 · chưa chốt quân nào</span>
+    <p class="see">Trang chi tiết: <a href="animals.html">Con vật</a> · <a href="units.html">Binh chủng</a> · <a href="game-design.html#2-loai-va-vung-dat">Thiết kế tổng, phần 2</a> · <a href="ideas.html">Sổ ý tưởng</a></p><!--/see-->
 
     <div class="answer">
       <p class="label">Nguyên tắc (I-057)</p>
@@ -1042,6 +1060,7 @@
       <h2>Thế giới của bầy thú vận hành thế nào?</h2>
     </div>
     <span class="stamp">Đang brainstorm · 12/11/2026 · toàn bộ là đề xuất</span>
+    <p class="see">Trang chi tiết: <a href="game-design.html">Thiết kế tổng</a> · <a href="regions.html">20 vùng</a> · <a href="ideas.html">Sổ ý tưởng</a></p><!--/see-->
 
     <div class="answer">
       <p class="label">Tiền đề một câu (I-071)</p>
@@ -1220,6 +1239,7 @@
       <h2>Vì sao bầy thú lên đường?</h2>
     </div>
     <span class="stamp">Đang brainstorm · 12/11/2026 · chưa chốt</span>
+    <p class="see">Trang chi tiết: <a href="regions.html">20 vùng</a> · <a href="ideas.html">Sổ ý tưởng</a></p><!--/see-->
 
     <div class="answer">
       <p class="label">Câu hỏi (I-102, I-103)</p>
@@ -1388,6 +1408,7 @@
       <h2>20 vùng của chuyến đi</h2>
     </div>
     <span class="stamp">Đang brainstorm · 12/11/2026 · chưa chốt vùng nào</span>
+    <p class="see">Trang chi tiết: <a href="regions.html#danh-sach-vung-i-120">20 vùng: danh sách</a> · <a href="animals.html">Con vật theo vùng</a> · <a href="ideas.html">Sổ ý tưởng</a></p><!--/see-->
 
     <div class="answer">
       <p class="label">Yêu cầu (I-117, I-118)</p>
@@ -1658,6 +1679,7 @@
       <h2>Vùng 1: Bí ẩn trong thành phố</h2>
     </div>
     <span class="stamp">Đang brainstorm · 12/11/2026 · chưa chốt</span>
+    <p class="see">Trang chi tiết: <a href="regions.html#vung-1-chi-tiet-bi-an-trong-khu-pho">Vùng 1 chi tiết</a> · <a href="chi-so-dot-dau.html">Chỉ số đợt đầu</a> · <a href="ideas.html">Sổ ý tưởng</a></p><!--/see-->
 
     <div class="answer">
       <p class="label">Ý tưởng (I-129)</p>
@@ -1886,6 +1908,7 @@
       <h2>Gameplay cho mobile</h2>
     </div>
     <span class="stamp">Bản nháp · 12/11/2026 · số liệu là số khởi điểm</span>
+    <p class="see">Trang chi tiết: <a href="gameplay.html">Gameplay</a> · <a href="ideas.html">Sổ ý tưởng</a></p><!--/see-->
 
     <div class="answer">
       <p class="label">Yêu cầu (I-144)</p>
@@ -2087,7 +2110,7 @@
           <p>Bay qua mọi địa hình. Yếu, nhưng chỉ mèo và bồ câu đánh tới.</p>
         </li>
       </ul>
-      <p class="rule">Vòng khắc chế (I-159): chó thắng mèo, mèo thắng bồ câu, bồ câu thắng kiến và quấy được chó. Bảng sát thương đầy đủ nằm trong gameplay.md.</p>
+      <p class="rule">Vòng khắc chế (I-159): chó thắng mèo, mèo thắng bồ câu, bồ câu thắng kiến và quấy được chó. Bảng sát thương đầy đủ nằm trong <a href="gameplay.html">gameplay</a>.</p>
     </section>
 
     <section class="branch-sec" id="chua-quyet" style="--c: var(--line)">
@@ -2123,6 +2146,7 @@
       <h2>Sắp xếp và chia phase</h2>
     </div>
     <span class="stamp">Bản nháp · 13/11/2026 · chưa chốt</span>
+    <p class="see">Trang chi tiết: <a href="roadmap.html">Lịch phase</a> · <a href="ideas.html">Sổ ý tưởng</a></p><!--/see-->
 
     <div class="answer">
       <p class="label">Yêu cầu (I-167, đã chốt D-015)</p>
@@ -2296,6 +2320,7 @@
       <h2>Né tránh tính thế nào?</h2>
     </div>
     <span class="stamp">Đã chốt 13/11/2026: né cộng dồn (D-019) · còn bàn chuyện mồi né</span>
+    <p class="see">Trang chi tiết: <a href="game-design.html#4-tinh-suc-manh">Thiết kế tổng, phần 4</a> · <a href="units.html#tinh-don">Binh chủng: tính sát thương</a> · <a href="ideas.html">Sổ ý tưởng</a></p><!--/see-->
 
     <div class="answer">
       <p class="label">Đã chốt (D-019, thay D-016)</p>
@@ -2533,6 +2558,7 @@
       <h2>Cứ điểm và tài nguyên</h2>
     </div>
     <span class="stamp">Đang bàn · 13/11/2026 · mười điểm đã chốt · luật chiếm theo game gốc</span>
+    <p class="see">Trang chi tiết: <a href="game-design.html#5-cu-diem-toa-nha">Thiết kế tổng: cứ điểm</a> · <a href="game-design.html#6-tai-nguyen">Tài nguyên</a> · <a href="ideas.html">Sổ ý tưởng</a></p><!--/see-->
 
     <div class="answer">
       <p class="label">Vòng quay của một ván</p>
@@ -2658,7 +2684,7 @@
     <section class="branch-sec" id="cu-diem-game-goc" style="--c: var(--c-ux)">
       <div class="branch-head">
         <h3>Game gốc làm khúc này thế nào?</h3>
-        <span class="q">Chỉ tham khảo cơ chế · bảng đủ 11 điểm trong game-design.md</span>
+        <span class="q">Chỉ tham khảo cơ chế · bảng đủ 11 điểm trong thiết kế tổng</span>
       </div>
       <ul class="notes">
         <li class="note">
@@ -2761,7 +2787,7 @@
     <section class="branch-sec" id="cu-diem-bon-diem" style="--c: var(--c-gameplay)">
       <div class="branch-head">
         <h3>Bốn điểm còn lại, tham khảo game gốc</h3>
-        <span class="q">Đã trả lời cả bốn · bảng số trong game-design.md, phần 5</span>
+        <span class="q">Đã trả lời cả bốn · bảng số trong thiết kế tổng, phần 5</span>
         <span class="pill">Đã chốt</span>
       </div>
       <ul class="notes">
@@ -2843,6 +2869,7 @@
       <h2>Bố cục màn hình dọc</h2>
     </div>
     <span class="stamp">Bản nháp · 13/11/2026 · sơ đồ hình khối</span>
+    <p class="see">Trang chi tiết: <a href="gameplay.html#man-hinh">Gameplay: màn hình</a> · <a href="reference.html">Tham khảo</a> · <a href="ideas.html">Sổ ý tưởng</a></p><!--/see-->
 
     <div class="answer">
       <p class="label">Từ trên xuống dưới</p>
@@ -3084,6 +3111,7 @@
       <h2>Màn hình lobby</h2>
     </div>
     <span class="stamp">Bản nháp · 14/11/2026 · sơ đồ hình khối</span>
+    <p class="see">Trang chi tiết: <a href="game-design.html#8-giu-chan">Thiết kế tổng: giữ chân</a> · <a href="ideas.html">Sổ ý tưởng</a></p><!--/see-->
 
     <div class="answer">
       <p class="label">Ý chính (sửa ngày 14/11)</p>
@@ -3419,6 +3447,7 @@
       <h2>Danh sách và chi tiết binh chủng</h2>
     </div>
     <span class="stamp">Thiết kế sơ bộ · 14/11/2026 · sơ đồ hình khối · sửa khi làm thật</span>
+    <p class="see">Trang chi tiết: <a href="units.html">Binh chủng</a> · <a href="chi-so-dot-dau.html">Chỉ số đợt đầu</a> · <a href="ideas.html">Sổ ý tưởng</a></p><!--/see-->
 
     <div class="answer">
       <p class="label">Ý chính (đề xuất)</p>
@@ -3694,6 +3723,7 @@
       <h2>Binh chủng theo đời thực</h2>
     </div>
     <span class="stamp">Đang bàn · 14/11/2026 · một điểm đã chốt · có thêm phần vũ khí lục quân</span>
+    <p class="see">Trang chi tiết: <a href="units.html">Binh chủng</a> · <a href="animals.html">Con vật</a> · <a href="ideas.html">Sổ ý tưởng</a></p><!--/see-->
 
     <div class="answer">
       <p class="label">Đã chốt</p>
@@ -3955,6 +3985,7 @@
       <h2>Chỉ số của binh lính</h2>
     </div>
     <span class="stamp">Đang bàn · 14/11/2026 · loạt gợi ý · chưa có gì chốt</span>
+    <p class="see">Trang chi tiết: <a href="chi-so-dot-dau.html">Chỉ số đợt đầu</a> · <a href="units.html#tinh-don">Binh chủng: tính sát thương</a> · <a href="ideas.html">Sổ ý tưởng</a></p><!--/see-->
 
     <div class="answer">
       <p class="label">Gợi ý chính</p>
@@ -4302,8 +4333,24 @@
   </section>
 
   <footer>
-    Nguồn: <a href="design-principles.md">design-principles.md</a> và <a href="ideas.md">ideas.md</a>. Bản sắp xếp đầy đủ: <a href="game-design.md">game-design.md</a>. Kế hoạch phase: <a href="roadmap.md">roadmap.md</a>. Cập nhật lần cuối: 14/11/2026.
+    Nguồn: <a href="design-principles.html">tiêu chí game hay</a> và <a href="ideas.html">sổ ý tưởng</a>. Bản sắp xếp đầy đủ: <a href="game-design.html">thiết kế tổng</a>. Kế hoạch phase: <a href="roadmap.html">lịch phase</a>. Quyết định: <a href="decisions.html">nhật ký quyết định</a>. Cập nhật lần cuối: 14/11/2026.
   </footer>
 </div>
+
+
+
+
+<!--dl-codes--><script>(function(){var cur="brainstorm.html";
+var re=/\b([ID])-(\d{3})\b/g,skip={A:1,SCRIPT:1,STYLE:1,TEXTAREA:1,INPUT:1,SELECT:1,OPTION:1};
+var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+for(var p=n.parentNode;p&&p!==document.body;p=p.parentNode){if(skip[p.nodeName])return NodeFilter.FILTER_REJECT;}
+re.lastIndex=0;return re.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP;}});
+var list=[];while(w.nextNode())list.push(w.currentNode);
+list.forEach(function(n){var s=n.nodeValue,f=document.createDocumentFragment(),last=0,m;re.lastIndex=0;
+while((m=re.exec(s))){f.appendChild(document.createTextNode(s.slice(last,m.index)));
+var page=m[1]==='I'?'ideas.html':'decisions.html',a=document.createElement('a');
+a.href=(page===cur?'':page)+'#'+m[0];a.className='dl-code';a.textContent=m[0];f.appendChild(a);last=re.lastIndex;}
+f.appendChild(document.createTextNode(s.slice(last)));n.parentNode.replaceChild(f,n);});
+})();</script><!--/dl-codes-->
 </body>
 </html>

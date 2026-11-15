@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tham khảo hình ảnh từ game gốc</title>
+<!-- Sinh từ doc/reference/README.md bằng: node tools/gen-doc-html.js. Đừng sửa tay. -->
+<style>
+:root{--bg:#f6f3ea;--ink:#23211c;--muted:#6a6558;--line:#d6cfbc;--panel:#fffdf7;--head:#efe9d9;--link:#1c5cab;--hl:#fff3b0;
+--p-new:#dbe9fb;--p-new-i:#1c4f8f;--p-review:#fde7c2;--p-review-i:#8a5300;--p-fixed:#cfeccf;--p-fixed-i:#1f6a1f;--p-done:#a9dba9;--p-done-i:#174f17;
+--p-hold:#e6e2d8;--p-hold-i:#5c574b;--p-drop:#f6d0d0;--p-drop-i:#8c2020;--p-draft:#e4dcf9;--p-draft-i:#4b3290;--p-ask:#ffe27a;--p-ask-i:#5a4600;
+--h1:#dbe9fb;--h2:#a9cbf3;--h3:#6fa5e8;--h4:#2a78d6;--h5:#1c5cab;--h0:#f2efe6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1e22;--ink:#ecebe6;--muted:#a5a39b;--line:#3c3e46;--panel:#26282e;--head:#2e3037;--link:#86b6ef;--hl:#4a4320;
+--p-new:#1d3557;--p-new-i:#b9d4f7;--p-review:#4a3713;--p-review-i:#f5d08a;--p-fixed:#1f3d22;--p-fixed-i:#a8dfa8;--p-done:#2b5a2b;--p-done-i:#d4f2d4;
+--p-hold:#36363a;--p-hold-i:#c4c1b8;--p-drop:#4a2222;--p-drop-i:#f2b3b3;--p-draft:#33295a;--p-draft-i:#d2c6f7;--p-ask:#5a4a10;--p-ask-i:#ffe9a0;
+--h1:#1d3557;--h2:#1c4f8f;--h3:#2a78d6;--h4:#5598e7;--h5:#a9cbf3;--h0:#2a2b30}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:16px 16px 48px}
+h1{font-size:28px;line-height:1.25;margin:16px 0 8px}
+h2{font-size:22px;margin:36px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+h3{font-size:18px;margin:26px 0 8px}h4{font-size:16px;margin:20px 0 6px}
+h2,h3,h4,tr{scroll-margin-top:100px}
+.anchor{opacity:0;margin-left:-18px;width:18px;display:inline-block;color:var(--muted);text-decoration:none}
+h2:hover .anchor,h3:hover .anchor,h4:hover .anchor{opacity:1}
+a{color:var(--link)}a.code{font-variant-numeric:tabular-nums;white-space:nowrap;text-decoration:none;border-bottom:1px dotted var(--link)}
+code{background:var(--head);padding:1px 5px;border-radius:4px;font-size:.9em}
+pre{background:var(--panel);border:1px solid var(--line);padding:12px;border-radius:8px;overflow-x:auto}
+pre code{background:none;padding:0}
+blockquote{margin:12px 0;padding:4px 14px;border-left:4px solid var(--line);color:var(--muted)}
+hr{border:0;border-top:1px dashed var(--line);margin:32px 0}
+ul,ol{padding-left:24px}li{margin:3px 0}
+.tw{overflow-x:auto;margin:12px 0 18px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:15px}
+th,td{padding:7px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{position:sticky;top:0;background:var(--head);font-weight:700;z-index:1}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:color-mix(in srgb,var(--head) 60%,transparent)}
+tr:target td{background:var(--hl)!important}
+.tw.wide table{min-width:760px}
+td.c-code{white-space:nowrap;font-weight:600}td.c-code a{text-decoration:none}
+td.c-date{white-space:nowrap;font-variant-numeric:tabular-nums}
+td.c-none{color:var(--muted);text-align:center}
+.pill{display:inline-block;padding:1px 9px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+.p-new{background:var(--p-new);color:var(--p-new-i)}.p-review{background:var(--p-review);color:var(--p-review-i)}
+.p-fixed{background:var(--p-fixed);color:var(--p-fixed-i)}.p-done{background:var(--p-done);color:var(--p-done-i)}
+.p-hold{background:var(--p-hold);color:var(--p-hold-i)}.p-drop{background:var(--p-drop);color:var(--p-drop-i)}
+.p-draft{background:var(--p-draft);color:var(--p-draft-i)}.p-ask{background:var(--p-ask);color:var(--p-ask-i)}
+table.matrix td,table.matrix th{text-align:center}table.matrix td:first-child,table.matrix th:first-child{text-align:left}
+td.heat{font-weight:700;font-variant-numeric:tabular-nums}
+.h0{background:var(--h0)}.h1{background:var(--h1)}.h2{background:var(--h2)}.h3{background:var(--h3);color:#fff}.h4{background:var(--h4);color:#fff}.h5{background:var(--h5);color:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .h4,:root:not([data-theme="light"]) .h5{color:#0b0b0b}}
+details.toc{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:12px 0}
+details.toc summary{cursor:pointer;font-weight:700}
+details.toc ul{list-style:none;padding-left:0;margin:8px 0;columns:2 280px}
+details.toc li{break-inside:avoid}details.toc li.l3{padding-left:16px;font-size:14px}
+details.toc a{text-decoration:none}
+.filter{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0;position:sticky;top:50px;z-index:4;background:var(--bg);padding:6px 0}
+.filter input,.filter select{font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}
+.filter input{flex:1;min-width:180px}.filter .n{color:var(--muted);font-size:14px}
+.hide{display:none}
+footer{max-width:1100px;margin:0 auto;padding:0 16px 32px;color:var(--muted);font-size:13px}
+@media (max-width:600px){body{font-size:15px}h1{font-size:24px}h2{font-size:20px}table{font-size:14px}th,td{padding:6px 8px}}
+</style>
+</head>
+<body>
+<!--dl-nav--><style>
+.dl-nav{position:sticky;top:0;z-index:50;display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin;padding:6px 10px;
+  background:var(--panel,#fffdf7);border-bottom:1px solid var(--line,#d6cfbc);font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.dl-nav a{flex:none;padding:4px 10px;border-radius:999px;text-decoration:none;color:var(--ink,#23211c);white-space:nowrap}
+.dl-nav a:hover{background:var(--line-soft,#e4ddca)}
+.dl-nav a.on{background:var(--ink,#23211c);color:var(--panel,#fffdf7);font-weight:700}
+.dl-nav a.home{font-weight:700}
+a.dl-code{white-space:nowrap;text-decoration:none;border-bottom:1px dotted currentColor;color:inherit}
+</style><nav class="dl-nav" aria-label="Các trang tài liệu"><a href="brainstorm.html" class="home">★ Brainstorm</a><a href="ideas.html">Ý tưởng</a><a href="decisions.html">Quyết định</a><a href="design-principles.html">Tiêu chí game hay</a><a href="game-design.html">Thiết kế tổng</a><a href="gameplay.html">Gameplay</a><a href="regions.html">20 vùng</a><a href="roadmap.html">Lịch phase</a><a href="units.html">Binh chủng</a><a href="chi-so-dot-dau.html">Chỉ số đợt đầu</a><a href="animals.html">Con vật</a><a href="reference.html" class="on" aria-current="page">Tham khảo</a><a href="quy-tac.html">Quy tắc làm việc</a></nav><!--/dl-nav-->
+<main>
+<h1>Tham khảo hình ảnh từ game gốc</h1>
+<details class="toc" open><summary>Các phần trong trang</summary><ul><li class="l2"><a href="#noi-xem-anh-chup-man-hinh">Nơi xem ảnh chụp màn hình</a></li><li class="l2"><a href="#nen-de-y-gi-khi-xem">Nên để ý gì khi xem</a></li><li class="l2"><a href="#thay-cho-viec-chep-hinh">Thay cho việc chép hình</a></li></ul></details>
+
+<p>Thư mục này chỉ chứa <strong>đường link</strong> tới các trang có ảnh chụp màn hình của game tham khảo, không chứa file hình. Hình của game đó thuộc bản quyền của nhà phát hành, nên không chép vào dự án; và theo <a class="code" href="decisions.html#D-008">D-008</a>, hình trong game mình phải tự làm hoàn toàn (hướng hình ảnh: <a class="code" href="decisions.html#D-013">D-013</a>).</p>
+<p>Mục đích: xem để học cách <strong>bố cục và truyền đạt thông tin</strong>, không phải để vẽ theo.</p>
+<h2 id="noi-xem-anh-chup-man-hinh"><a class="anchor" href="#noi-xem-anh-chup-man-hinh">#</a>Nơi xem ảnh chụp màn hình</h2>
+<div class="tw"><table><thead><tr><th>Trang</th><th>Có gì</th></tr></thead><tbody>
+<tr><td><a href="https://www.mobygames.com/game/4990/" target="_blank" rel="noopener">MobyGames: Advance Wars</a></td><td>Vào tab Screenshots: ảnh bản đồ, menu, cảnh đánh</td></tr>
+<tr><td><a href="https://cubed3.com/screens/318/advance-wars-game-boy-advance.html" target="_blank" rel="noopener">Cubed3: Advance Wars</a></td><td>6 ảnh chụp và hình minh hoạ</td></tr>
+<tr><td><a href="https://en.wikipedia.org/wiki/Advance_Wars" target="_blank" rel="noopener">Wikipedia: Advance Wars</a></td><td>Một ảnh bản đồ kèm giải thích luật</td></tr>
+<tr><td><a href="https://en.wikipedia.org/wiki/Advance_Wars_2:_Black_Hole_Rising" target="_blank" rel="noopener">Wikipedia: Advance Wars 2</a></td><td>Ảnh bản đồ phần 2, mô tả các thay đổi</td></tr>
+<tr><td><a href="https://www.nintendolife.com/games/gba/advance_wars_2_black_hole_rising" target="_blank" rel="noopener">Nintendo Life: Advance Wars 2</a></td><td>6 ảnh chụp</td></tr>
+<tr><td><a href="https://www.vgchartz.com/game/12461/advance-wars-2-black-hole-rising/screenshots" target="_blank" rel="noopener">VGChartz: Advance Wars 2</a></td><td>Trang ảnh chụp riêng</td></tr>
+<tr><td><a href="https://strategywiki.org/wiki/Advance_Wars" target="_blank" rel="noopener">StrategyWiki: Advance Wars</a></td><td>Hướng dẫn từng màn, có sơ đồ bản đồ</td></tr>
+</tbody></table></div>
+<p>Các link trên lấy từ kết quả tìm kiếm ngày 2026-11-13; chưa mở từng trang để xem ảnh.</p>
+<h2 id="nen-de-y-gi-khi-xem"><a class="anchor" href="#nen-de-y-gi-khi-xem">#</a>Nên để ý gì khi xem</h2>
+<div class="tw"><table><thead><tr><th>Thứ cần xem</th><th>Câu hỏi cho game mình</th></tr></thead><tbody>
+<tr><td>Bản đồ ô vuông</td><td>Một màn hình ngang hiện 15 x 10 ô. Màn hình dọc của mình hiện 8 x 11 ô thì mỗi ô to cỡ nào, ngón tay chạm có trúng không?</td></tr>
+<tr><td>Nhà trên bản đồ</td><td>Nhìn vào là biết nhà của phe nào nhờ màu. Mình thể hiện chủ nhà, loại nhà và máu nhà bằng cách nào?</td></tr>
+<tr><td>Thanh chiếm</td><td>Lúc quân đang chiếm dở, người chơi thấy còn bao nhiêu điểm ở đâu?</td></tr>
+<tr><td>Số máu trên quân</td><td>Một con số nhỏ ở góc ô. Với đội bầy đàn của mình (máu là số con), hiện số hay hiện số con vật?</td></tr>
+<tr><td>Vùng đi được và tầm đánh</td><td>Tô màu các ô đi tới được. Màn hình nhỏ thì tô thế nào cho khỏi rối?</td></tr>
+<tr><td>Bảng thông tin địa hình</td><td>Chạm vào ô thì hiện che chắn. Mình đặt bảng này ở đâu trên màn hình dọc?</td></tr>
+<tr><td>Menu gọi quân</td><td>Danh sách quân, giá, tiền đang có. Mình thêm cột xăng vào đâu?</td></tr>
+<tr><td>Màn hình đầu lượt</td><td>Báo ngày thứ mấy, tiền nhận được. Mình có cần không, hay bỏ cho nhanh?</td></tr>
+</tbody></table></div>
+<h2 id="thay-cho-viec-chep-hinh"><a class="anchor" href="#thay-cho-viec-chep-hinh">#</a>Thay cho việc chép hình</h2>
+<ul><li>Xem trực tiếp trên các trang ở trên.</li><li>Nếu bạn có game, tự chụp màn hình để xem riêng là việc của bạn; đừng đưa vào repo hay vào game.</li><li>Có thể tự vẽ sơ đồ bố cục màn hình dọc của game mình bằng hình khối (<a class="code" href="ideas.html#I-287">I-287</a>) để bàn cho dễ.</li></ul>
+</main>
+<footer>Trang này sinh tự động từ doc/reference/README.md. Nội dung chỉ sửa ở file gốc rồi chạy lại <code>node tools/gen-doc-html.js</code>.</footer>
+
+<!--dl-codes--><script>(function(){var cur="reference.html";
+var re=/\b([ID])-(\d{3})\b/g,skip={A:1,SCRIPT:1,STYLE:1,TEXTAREA:1,INPUT:1,SELECT:1,OPTION:1};
+var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+for(var p=n.parentNode;p&&p!==document.body;p=p.parentNode){if(skip[p.nodeName])return NodeFilter.FILTER_REJECT;}
+re.lastIndex=0;return re.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP;}});
+var list=[];while(w.nextNode())list.push(w.currentNode);
+list.forEach(function(n){var s=n.nodeValue,f=document.createDocumentFragment(),last=0,m;re.lastIndex=0;
+while((m=re.exec(s))){f.appendChild(document.createTextNode(s.slice(last,m.index)));
+var page=m[1]==='I'?'ideas.html':'decisions.html',a=document.createElement('a');
+a.href=(page===cur?'':page)+'#'+m[0];a.className='dl-code';a.textContent=m[0];f.appendChild(a);last=re.lastIndex;}
+f.appendChild(document.createTextNode(s.slice(last)));n.parentNode.replaceChild(f,n);});
+})();</script><!--/dl-codes-->
+</body>
+</html>

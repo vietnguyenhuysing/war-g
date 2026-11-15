@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gameplay</title>
+<!-- Sinh từ doc/gameplay.md bằng: node tools/gen-doc-html.js. Đừng sửa tay. -->
+<style>
+:root{--bg:#f6f3ea;--ink:#23211c;--muted:#6a6558;--line:#d6cfbc;--panel:#fffdf7;--head:#efe9d9;--link:#1c5cab;--hl:#fff3b0;
+--p-new:#dbe9fb;--p-new-i:#1c4f8f;--p-review:#fde7c2;--p-review-i:#8a5300;--p-fixed:#cfeccf;--p-fixed-i:#1f6a1f;--p-done:#a9dba9;--p-done-i:#174f17;
+--p-hold:#e6e2d8;--p-hold-i:#5c574b;--p-drop:#f6d0d0;--p-drop-i:#8c2020;--p-draft:#e4dcf9;--p-draft-i:#4b3290;--p-ask:#ffe27a;--p-ask-i:#5a4600;
+--h1:#dbe9fb;--h2:#a9cbf3;--h3:#6fa5e8;--h4:#2a78d6;--h5:#1c5cab;--h0:#f2efe6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1e22;--ink:#ecebe6;--muted:#a5a39b;--line:#3c3e46;--panel:#26282e;--head:#2e3037;--link:#86b6ef;--hl:#4a4320;
+--p-new:#1d3557;--p-new-i:#b9d4f7;--p-review:#4a3713;--p-review-i:#f5d08a;--p-fixed:#1f3d22;--p-fixed-i:#a8dfa8;--p-done:#2b5a2b;--p-done-i:#d4f2d4;
+--p-hold:#36363a;--p-hold-i:#c4c1b8;--p-drop:#4a2222;--p-drop-i:#f2b3b3;--p-draft:#33295a;--p-draft-i:#d2c6f7;--p-ask:#5a4a10;--p-ask-i:#ffe9a0;
+--h1:#1d3557;--h2:#1c4f8f;--h3:#2a78d6;--h4:#5598e7;--h5:#a9cbf3;--h0:#2a2b30}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:16px 16px 48px}
+h1{font-size:28px;line-height:1.25;margin:16px 0 8px}
+h2{font-size:22px;margin:36px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+h3{font-size:18px;margin:26px 0 8px}h4{font-size:16px;margin:20px 0 6px}
+h2,h3,h4,tr{scroll-margin-top:100px}
+.anchor{opacity:0;margin-left:-18px;width:18px;display:inline-block;color:var(--muted);text-decoration:none}
+h2:hover .anchor,h3:hover .anchor,h4:hover .anchor{opacity:1}
+a{color:var(--link)}a.code{font-variant-numeric:tabular-nums;white-space:nowrap;text-decoration:none;border-bottom:1px dotted var(--link)}
+code{background:var(--head);padding:1px 5px;border-radius:4px;font-size:.9em}
+pre{background:var(--panel);border:1px solid var(--line);padding:12px;border-radius:8px;overflow-x:auto}
+pre code{background:none;padding:0}
+blockquote{margin:12px 0;padding:4px 14px;border-left:4px solid var(--line);color:var(--muted)}
+hr{border:0;border-top:1px dashed var(--line);margin:32px 0}
+ul,ol{padding-left:24px}li{margin:3px 0}
+.tw{overflow-x:auto;margin:12px 0 18px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:15px}
+th,td{padding:7px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{position:sticky;top:0;background:var(--head);font-weight:700;z-index:1}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:color-mix(in srgb,var(--head) 60%,transparent)}
+tr:target td{background:var(--hl)!important}
+.tw.wide table{min-width:760px}
+td.c-code{white-space:nowrap;font-weight:600}td.c-code a{text-decoration:none}
+td.c-date{white-space:nowrap;font-variant-numeric:tabular-nums}
+td.c-none{color:var(--muted);text-align:center}
+.pill{display:inline-block;padding:1px 9px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+.p-new{background:var(--p-new);color:var(--p-new-i)}.p-review{background:var(--p-review);color:var(--p-review-i)}
+.p-fixed{background:var(--p-fixed);color:var(--p-fixed-i)}.p-done{background:var(--p-done);color:var(--p-done-i)}
+.p-hold{background:var(--p-hold);color:var(--p-hold-i)}.p-drop{background:var(--p-drop);color:var(--p-drop-i)}
+.p-draft{background:var(--p-draft);color:var(--p-draft-i)}.p-ask{background:var(--p-ask);color:var(--p-ask-i)}
+table.matrix td,table.matrix th{text-align:center}table.matrix td:first-child,table.matrix th:first-child{text-align:left}
+td.heat{font-weight:700;font-variant-numeric:tabular-nums}
+.h0{background:var(--h0)}.h1{background:var(--h1)}.h2{background:var(--h2)}.h3{background:var(--h3);color:#fff}.h4{background:var(--h4);color:#fff}.h5{background:var(--h5);color:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .h4,:root:not([data-theme="light"]) .h5{color:#0b0b0b}}
+details.toc{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:12px 0}
+details.toc summary{cursor:pointer;font-weight:700}
+details.toc ul{list-style:none;padding-left:0;margin:8px 0;columns:2 280px}
+details.toc li{break-inside:avoid}details.toc li.l3{padding-left:16px;font-size:14px}
+details.toc a{text-decoration:none}
+.filter{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0;position:sticky;top:50px;z-index:4;background:var(--bg);padding:6px 0}
+.filter input,.filter select{font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}
+.filter input{flex:1;min-width:180px}.filter .n{color:var(--muted);font-size:14px}
+.hide{display:none}
+footer{max-width:1100px;margin:0 auto;padding:0 16px 32px;color:var(--muted);font-size:13px}
+@media (max-width:600px){body{font-size:15px}h1{font-size:24px}h2{font-size:20px}table{font-size:14px}th,td{padding:6px 8px}}
+</style>
+</head>
+<body>
+<!--dl-nav--><style>
+.dl-nav{position:sticky;top:0;z-index:50;display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin;padding:6px 10px;
+  background:var(--panel,#fffdf7);border-bottom:1px solid var(--line,#d6cfbc);font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.dl-nav a{flex:none;padding:4px 10px;border-radius:999px;text-decoration:none;color:var(--ink,#23211c);white-space:nowrap}
+.dl-nav a:hover{background:var(--line-soft,#e4ddca)}
+.dl-nav a.on{background:var(--ink,#23211c);color:var(--panel,#fffdf7);font-weight:700}
+.dl-nav a.home{font-weight:700}
+a.dl-code{white-space:nowrap;text-decoration:none;border-bottom:1px dotted currentColor;color:inherit}
+</style><nav class="dl-nav" aria-label="Các trang tài liệu"><a href="brainstorm.html" class="home">★ Brainstorm</a><a href="ideas.html">Ý tưởng</a><a href="decisions.html">Quyết định</a><a href="design-principles.html">Tiêu chí game hay</a><a href="game-design.html">Thiết kế tổng</a><a href="gameplay.html" class="on" aria-current="page">Gameplay</a><a href="regions.html">20 vùng</a><a href="roadmap.html">Lịch phase</a><a href="units.html">Binh chủng</a><a href="chi-so-dot-dau.html">Chỉ số đợt đầu</a><a href="animals.html">Con vật</a><a href="reference.html">Tham khảo</a><a href="quy-tac.html">Quy tắc làm việc</a></nav><!--/dl-nav-->
+<main>
+<h1>Gameplay</h1>
+<details class="toc" open><summary>Các phần trong trang</summary><ul><li class="l2"><a href="#mot-cau">Một câu</a></li><li class="l2"><a href="#vong-lap-mot-luot-i-145">Vòng lặp một lượt (I-145)</a></li><li class="l2"><a href="#giu-lai-tu-the-loai">Giữ lại từ thể loại</a></li><li class="l2"><a href="#doi-cho-mobile">Đổi cho mobile</a></li><li class="l2"><a href="#bon-quan-cua-vung-1-i-158">Bốn quân của vùng 1 (I-158)</a></li><li class="l3"><a href="#bang-sat-thuong-khi-nguoi-danh-day-mau">Bảng sát thương khi người đánh đầy máu</a></li><li class="l3"><a href="#cach-tinh">Cách tính</a></li><li class="l2"><a href="#dia-hinh-trong-nha-i-160">Địa hình trong nhà (I-160)</a></li><li class="l2"><a href="#chiem-i-156">Chiếm (I-156)</a></li><li class="l2"><a href="#thang-thua">Thắng thua</a></li><li class="l2"><a href="#man-hinh">Màn hình</a></li><li class="l2"><a href="#de-sau-chua-co-trong-vung-1">Để sau, chưa có trong vùng 1</a></li><li class="l2"><a href="#chua-quyet">Chưa quyết</a></li></ul></details>
+
+<p><strong>Trạng thái: bản nháp, chưa chốt.</strong> Viết ngày 2026-11-12 theo yêu cầu (<a class="code" href="ideas.html#I-144">I-144</a> trong <a href="ideas.html">Ý tưởng</a>): gameplay dựa theo game tham khảo, điều chỉnh cho mobile.</p>
+<p>Mọi con số trong file này là số khởi điểm để làm prototype. Chúng sẽ đổi sau khi chơi thử.</p>
+<p><strong>Cập nhật 2026-11-13:</strong> đã có thêm ghi chú về chỉ số, cứ điểm và tài nguyên, được sắp xếp trong <a href="game-design.html">Thiết kế tổng</a>. Ba chỗ trong file này đã cũ so với ghi chú đó: luật chiếm (nay là thanh máu của nhà, <a class="code" href="ideas.html#I-198">I-198</a>), điều kiện thắng (nay là chiếm hết cứ điểm, <a class="code" href="decisions.html#D-017">D-017</a>) và tài nguyên (nay có thêm xăng, <a class="code" href="ideas.html#I-183">I-183</a>). Phần vòng lặp một lượt và điều khiển trên điện thoại vẫn dùng được.</p>
+<p><strong>Cập nhật 2026-11-14:</strong> phần số liệu quân trong file này cũng đã cũ, gồm &quot;mỗi quân có 10 máu&quot; (<a class="code" href="ideas.html#I-146">I-146</a>), bảng &quot;Bốn quân của vùng 1&quot; tính theo loài (<a class="code" href="ideas.html#I-158">I-158</a>), bảng sát thương và cách tính đi kèm. Những gì đã chốt sau đó: máu và số con là hai chỉ số riêng (<a class="code" href="decisions.html#D-033">D-033</a>), sức đánh giảm theo số con chứ không theo máu (<a class="code" href="decisions.html#D-034">D-034</a>), chỉ số và khắc chế gắn với binh chủng chứ không gắn với loài (<a class="code" href="decisions.html#D-035">D-035</a>), quân chiếm được nhà là lính bộ nói chung, không còn riêng kiến (<a class="code" href="decisions.html#D-026">D-026</a>). Bản nháp số liệu quân hiện tại nằm ở <a href="units.html">Binh chủng</a>; con số ở đó cũng chưa chốt.</p>
+<h2 id="mot-cau"><a class="anchor" href="#mot-cau">#</a>Một câu</h2>
+<p>Hai bầy thú lần lượt đi quân trên một bản đồ ô vuông nhỏ; chiếm nguồn thức ăn để gọi thêm quân, dùng địa hình và khắc chế để thắng trong một ván 5 đến 10 phút.</p>
+<h2 id="vong-lap-mot-luot-i-145"><a class="anchor" href="#vong-lap-mot-luot-i-145">#</a>Vòng lặp một lượt (<a class="code" href="ideas.html#I-145">I-145</a>)</h2>
+<ol><li>Đầu lượt: nhận thức ăn từ các nguồn đang giữ.</li><li>Với từng quân, theo thứ tự tuỳ ý: chọn quân, di chuyển, rồi làm một việc (tấn công, chiếm, hoặc đứng yên).</li><li>Gọi quân mới ở ổ nếu đủ thức ăn. Quân mới gọi phải chờ lượt sau mới đi được.</li><li>Kết thúc lượt. Tới lượt bầy kia.</li></ol>
+<h2 id="giu-lai-tu-the-loai"><a class="anchor" href="#giu-lai-tu-the-loai">#</a>Giữ lại từ thể loại</h2>
+<p>Đây là những luật làm nên cái hay của game tham khảo, nên giữ nguyên tinh thần:</p>
+<div class="tw"><table><thead><tr><th>Luật</th><th>Vì sao giữ</th></tr></thead><tbody>
+<tr><td>Bản đồ ô vuông, hai bên lần lượt đi</td><td>Nền của thể loại; dễ hiểu, hợp màn hình cảm ứng</td></tr>
+<tr><td>Mỗi quân có 10 máu; quân bị thương đánh yếu đi theo số máu còn lại (<a class="code" href="ideas.html#I-146">I-146</a>)</td><td>Ai đánh trước thì lợi, nên vị trí và thứ tự đi quân thành lựa chọn đáng cân nhắc (tiêu chí 1)</td></tr>
+<tr><td>Bị đánh gần thì đánh trả; quân bắn xa không bị đánh trả (<a class="code" href="ideas.html#I-147">I-147</a>)</td><td>Tạo khác biệt rõ giữa quân đánh gần và quân bắn xa</td></tr>
+<tr><td>Địa hình tốn số bước khác nhau và cho che chắn</td><td>Bản đồ có ý nghĩa, không chỉ là nền</td></tr>
+<tr><td>Chiếm công trình để có thu nhập và gọi quân</td><td>Cho người chơi mục tiêu ngoài việc đánh nhau</td></tr>
+<tr><td>Bảng khắc chế giữa các loại quân</td><td>Không có quân nào mạnh nhất</td></tr>
+</tbody></table></div>
+<h2 id="doi-cho-mobile"><a class="anchor" href="#doi-cho-mobile">#</a>Đổi cho mobile</h2>
+<div class="tw"><table><thead><tr><th>Ở game tham khảo</th><th>Ở game mình</th><th>Vì sao</th></tr></thead><tbody>
+<tr><td>Màn hình ngang, bản đồ lớn phải cuộn</td><td>Màn hình dọc, bản đồ khoảng 8 cột x 11 hàng, thấy hết không cần cuộn (<a class="code" href="ideas.html#I-149">I-149</a>)</td><td>Chơi một tay; luôn thấy toàn cảnh</td></tr>
+<tr><td>Mỗi bên hàng chục quân</td><td>Mỗi bên tối đa 6 đến 8 quân trên bản đồ (<a class="code" href="ideas.html#I-150">I-150</a>)</td><td>Lượt nhanh; mỗi quân đều quan trọng</td></tr>
+<tr><td>Ván 20 đến 40 phút</td><td>Ván 5 đến 10 phút, khoảng 8 đến 15 lượt (<a class="code" href="ideas.html#I-151">I-151</a>)</td><td>Chơi được trong lúc rảnh ngắn (tiêu chí 6)</td></tr>
+<tr><td>Bấm nút, mở menu nhiều tầng</td><td>Hai chạm: chạm quân, chạm ô đích để xem trước, chạm lần nữa để xác nhận (<a class="code" href="ideas.html#I-152">I-152</a>)</td><td>Ngón tay che màn hình và dễ bấm nhầm</td></tr>
+<tr><td>Menu chọn hành động</td><td>Hành động theo ngữ cảnh: chạm quân địch trong tầm là tấn công, chạm công trình là chiếm (<a class="code" href="ideas.html#I-152">I-152</a>)</td><td>Bớt một bước mỗi lần đi quân</td></tr>
+<tr><td>Xem thông tin bằng nút riêng</td><td>Bấm giữ vào quân hoặc ô để xem thông tin; bấm giữ quân địch để thấy vùng nó đánh tới (<a class="code" href="ideas.html#I-153">I-153</a>)</td><td>Không cần thêm nút trên màn hình</td></tr>
+<tr><td>Mỗi lần đánh có một cảnh riêng</td><td>Hoạt ảnh đánh dưới một giây ngay trên bản đồ; lượt của máy tua nhanh được (<a class="code" href="ideas.html#I-154">I-154</a>)</td><td>Không bắt người chơi chờ</td></tr>
+<tr><td>Sát thương theo phần trăm, có chút may rủi</td><td>Sát thương là số nguyên từ 0 đến 10, tính sẵn và hiện trước khi xác nhận, không may rủi (<a class="code" href="ideas.html#I-146">I-146</a>, <a class="code" href="ideas.html#I-039">I-039</a>, <a class="code" href="ideas.html#I-040">I-040</a>)</td><td>Nhẩm được; thua thì biết vì sao (tiêu chí 3)</td></tr>
+<tr><td>Tiền tính bằng nghìn</td><td>Một tài nguyên là thức ăn; quân giá 1 đến 5; mỗi nguồn cho 1 thức ăn mỗi lượt (<a class="code" href="ideas.html#I-155">I-155</a>)</td><td>Số nhỏ, nhìn là hiểu</td></tr>
+<tr><td>Quân có nhiên liệu và đạn</td><td>Bỏ hẳn nhiên liệu và đạn (<a class="code" href="ideas.html#I-148">I-148</a>)</td><td>Bớt việc quản lý lặt vặt không hợp ván ngắn</td></tr>
+<tr><td>Lưu ở điểm lưu</td><td>Tự lưu sau mỗi hành động; chơi được khi không có mạng (<a class="code" href="ideas.html#I-161">I-161</a>)</td><td>Thoát ra bất cứ lúc nào</td></tr>
+<tr><td>Hướng dẫn bằng lời thoại dài</td><td>Hướng dẫn ngay trong màn chơi, mỗi màn dạy một thứ (<a class="code" href="ideas.html#I-162">I-162</a>)</td><td>Người chơi mobile không đọc</td></tr>
+</tbody></table></div>
+<p>Thêm ba thứ game tham khảo không có mà mobile cần:</p>
+<ul><li>Nút hoàn tác nước đi, dùng được cho tới khi tấn công (<a class="code" href="ideas.html#I-043">I-043</a>).</li><li>Cảnh báo khi bấm kết thúc lượt mà còn quân chưa đi (<a class="code" href="ideas.html#I-157">I-157</a>).</li><li>Chơi lại màn ngay bằng một nút (<a class="code" href="ideas.html#I-163">I-163</a>), và chấm một đến ba sao (<a class="code" href="ideas.html#I-126">I-126</a>).</li></ul>
+<h2 id="bon-quan-cua-vung-1-i-158"><a class="anchor" href="#bon-quan-cua-vung-1-i-158">#</a>Bốn quân của vùng 1 (<a class="code" href="ideas.html#I-158">I-158</a>)</h2>
+<p><strong>Phần này đã cũ</strong> (xem ghi chú ngày 2026-11-14 ở đầu file). Số liệu quân hiện tại: <a href="units.html">Binh chủng</a>, phần 5 và phần 6.</p>
+<p>Theo bầy khởi đầu đã chọn (<a class="code" href="ideas.html#I-130">I-130</a>).</p>
+<div class="tw wide"><table><thead><tr><th>Quân</th><th>Giá</th><th>Bước đi</th><th>Tầm đánh</th><th>Vai trò</th></tr></thead><tbody>
+<tr><td>Kiến</td><td>1</td><td>3</td><td>1</td><td>Quân duy nhất chiếm được nguồn thức ăn và ổ. Yếu, rẻ</td></tr>
+<tr><td>Chó</td><td>3</td><td>3</td><td>1</td><td>Đánh gần mạnh nhất. Không với tới quân đang bay</td></tr>
+<tr><td>Mèo</td><td>3</td><td>5</td><td>1</td><td>Nhanh, trèo qua được đồ đạc, vồ được quân bay</td></tr>
+<tr><td>Bồ câu</td><td>2</td><td>5, bay</td><td>1</td><td>Bay qua mọi địa hình. Yếu, nhưng chỉ mèo và bồ câu đánh tới</td></tr>
+</tbody></table></div>
+<p>Vòng khắc chế (<a class="code" href="ideas.html#I-159">I-159</a>): chó thắng mèo, mèo thắng bồ câu, bồ câu thắng kiến và quấy được chó vì chó không đánh trả được.</p>
+<h3 id="bang-sat-thuong-khi-nguoi-danh-day-mau"><a class="anchor" href="#bang-sat-thuong-khi-nguoi-danh-day-mau">#</a>Bảng sát thương khi người đánh đầy máu</h3>
+<p>Hàng là quân đánh, cột là quân bị đánh. Dấu gạch là không đánh tới.</p>
+<div class="tw wide"><table><thead><tr><th></th><th>Kiến</th><th>Chó</th><th>Mèo</th><th>Bồ câu</th></tr></thead><tbody>
+<tr><td><strong>Kiến</strong></td><td>5</td><td>1</td><td>2</td><td class="c-none">–</td></tr>
+<tr><td><strong>Chó</strong></td><td>8</td><td>5</td><td>7</td><td class="c-none">–</td></tr>
+<tr><td><strong>Mèo</strong></td><td>7</td><td>3</td><td>5</td><td>8</td></tr>
+<tr><td><strong>Bồ câu</strong></td><td>6</td><td>3</td><td>2</td><td>5</td></tr>
+</tbody></table></div>
+<h3 id="cach-tinh"><a class="anchor" href="#cach-tinh">#</a>Cách tính</h3>
+<p>Sát thương = số trong bảng x máu của quân đánh / 10, làm tròn, rồi trừ đi điểm che chắn của ô quân bị đánh đang đứng. Thấp nhất là 0.</p>
+<p>Ví dụ: chó đầy máu đánh mèo đầy máu đứng trên sàn. Mèo mất 7, còn 3 máu. Mèo đánh trả với 3 máu: 3 x 3 / 10 = 0,9, làm tròn thành 1. Chó còn 9 máu. Nếu mèo đánh trước thì kết quả khác hẳn: đó là lý do thứ tự đi quân quan trọng.</p>
+<h2 id="dia-hinh-trong-nha-i-160"><a class="anchor" href="#dia-hinh-trong-nha-i-160">#</a>Địa hình trong nhà (<a class="code" href="ideas.html#I-160">I-160</a>)</h2>
+<div class="tw"><table><thead><tr><th>Ô</th><th>Bước tốn</th><th>Che chắn</th><th>Ghi chú</th></tr></thead><tbody>
+<tr><td>Sàn</td><td>1</td><td>0</td><td></td></tr>
+<tr><td>Thảm</td><td>1</td><td>1</td><td></td></tr>
+<tr><td>Gầm tủ, gầm ghế</td><td>2</td><td>2</td><td>Quân bay không vào được</td></tr>
+<tr><td>Đồ đạc (bàn, tủ)</td><td class="c-none">–</td><td class="c-none">–</td><td>Chỉ mèo và quân bay đi qua được</td></tr>
+<tr><td>Bát thức ăn</td><td>1</td><td>1</td><td>Nguồn thức ăn: giữ thì được 1 thức ăn mỗi lượt</td></tr>
+<tr><td>Ổ</td><td>1</td><td>2</td><td>Nơi gọi quân. Mất ổ chính là thua</td></tr>
+<tr><td>Lỗ tường</td><td>1</td><td>0</td><td>Quân địch có thể chui ra giữa ván (<a class="code" href="ideas.html#I-141">I-141</a>)</td></tr>
+</tbody></table></div>
+<h2 id="chiem-i-156"><a class="anchor" href="#chiem-i-156">#</a>Chiếm (<a class="code" href="ideas.html#I-156">I-156</a>)</h2>
+<p>Chỉ kiến chiếm được. Kiến đứng trên bát thức ăn hoặc ổ và chọn chiếm; mất 2 lượt liên tiếp. Nếu kiến bị hạ hoặc rời ô thì phải chiếm lại từ đầu.</p>
+<h2 id="thang-thua"><a class="anchor" href="#thang-thua">#</a>Thắng thua</h2>
+<ul><li>Thắng khi chiếm được ổ chính của địch hoặc hạ hết quân địch.</li><li>Mỗi màn có một số lượt mục tiêu. Thắng trong số lượt đó được thêm sao.</li><li>Một số màn có mục tiêu riêng: phòng thủ, hộ tống, thu thức ăn (<a class="code" href="ideas.html#I-122">I-122</a>).</li></ul>
+<h2 id="man-hinh"><a class="anchor" href="#man-hinh">#</a>Màn hình</h2>
+<p>Màn hình dọc (đã chốt, <a class="code" href="decisions.html#D-012">D-012</a>). Từ trên xuống: thanh trạng thái (lượt thứ mấy, thức ăn), bản đồ, hàng nút dưới cùng (hoàn tác, thông tin, kết thúc lượt). Nút kết thúc lượt nằm góc dưới bên phải, vừa tầm ngón cái.</p>
+<h2 id="de-sau-chua-co-trong-vung-1"><a class="anchor" href="#de-sau-chua-co-trong-vung-1">#</a>Để sau, chưa có trong vùng 1</h2>
+<ul><li>Quân bắn xa, vận tải, thuỷ quân (đến ở các vùng sau, xem <a href="regions.html">20 vùng</a>).</li><li>Sương mù, ngày đêm, thời tiết.</li><li>Nhập hai quân cùng loài bị thương thành một quân khoẻ (<a class="code" href="ideas.html#I-164">I-164</a>).</li><li>Kỹ năng chủ động của từng loài (<a class="code" href="ideas.html#I-080">I-080</a>).</li></ul>
+<h2 id="chua-quyet"><a class="anchor" href="#chua-quyet">#</a>Chưa quyết</h2>
+<ul><li>Có dùng đồng hồ mùa đông (<a class="code" href="ideas.html#I-074">I-074</a>) làm điều kiện thắng không.</li><li>Giới hạn số quân mỗi bên là bao nhiêu.</li><li>Phe địch ở vùng 1 dùng quân gì và số liệu ra sao (gián, rắn; xem <a class="code" href="ideas.html#I-142">I-142</a>, <a class="code" href="ideas.html#I-143">I-143</a>).</li></ul>
+</main>
+<footer>Trang này sinh tự động từ doc/gameplay.md. Nội dung chỉ sửa ở file gốc rồi chạy lại <code>node tools/gen-doc-html.js</code>.</footer>
+
+<!--dl-codes--><script>(function(){var cur="gameplay.html";
+var re=/\b([ID])-(\d{3})\b/g,skip={A:1,SCRIPT:1,STYLE:1,TEXTAREA:1,INPUT:1,SELECT:1,OPTION:1};
+var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+for(var p=n.parentNode;p&&p!==document.body;p=p.parentNode){if(skip[p.nodeName])return NodeFilter.FILTER_REJECT;}
+re.lastIndex=0;return re.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP;}});
+var list=[];while(w.nextNode())list.push(w.currentNode);
+list.forEach(function(n){var s=n.nodeValue,f=document.createDocumentFragment(),last=0,m;re.lastIndex=0;
+while((m=re.exec(s))){f.appendChild(document.createTextNode(s.slice(last,m.index)));
+var page=m[1]==='I'?'ideas.html':'decisions.html',a=document.createElement('a');
+a.href=(page===cur?'':page)+'#'+m[0];a.className='dl-code';a.textContent=m[0];f.appendChild(a);last=re.lastIndex;}
+f.appendChild(document.createTextNode(s.slice(last)));n.parentNode.replaceChild(f,n);});
+})();</script><!--/dl-codes-->
+</body>
+</html>

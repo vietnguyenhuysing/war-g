@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thế nào là một game hay?</title>
+<!-- Sinh từ doc/design-principles.md bằng: node tools/gen-doc-html.js. Đừng sửa tay. -->
+<style>
+:root{--bg:#f6f3ea;--ink:#23211c;--muted:#6a6558;--line:#d6cfbc;--panel:#fffdf7;--head:#efe9d9;--link:#1c5cab;--hl:#fff3b0;
+--p-new:#dbe9fb;--p-new-i:#1c4f8f;--p-review:#fde7c2;--p-review-i:#8a5300;--p-fixed:#cfeccf;--p-fixed-i:#1f6a1f;--p-done:#a9dba9;--p-done-i:#174f17;
+--p-hold:#e6e2d8;--p-hold-i:#5c574b;--p-drop:#f6d0d0;--p-drop-i:#8c2020;--p-draft:#e4dcf9;--p-draft-i:#4b3290;--p-ask:#ffe27a;--p-ask-i:#5a4600;
+--h1:#dbe9fb;--h2:#a9cbf3;--h3:#6fa5e8;--h4:#2a78d6;--h5:#1c5cab;--h0:#f2efe6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1e22;--ink:#ecebe6;--muted:#a5a39b;--line:#3c3e46;--panel:#26282e;--head:#2e3037;--link:#86b6ef;--hl:#4a4320;
+--p-new:#1d3557;--p-new-i:#b9d4f7;--p-review:#4a3713;--p-review-i:#f5d08a;--p-fixed:#1f3d22;--p-fixed-i:#a8dfa8;--p-done:#2b5a2b;--p-done-i:#d4f2d4;
+--p-hold:#36363a;--p-hold-i:#c4c1b8;--p-drop:#4a2222;--p-drop-i:#f2b3b3;--p-draft:#33295a;--p-draft-i:#d2c6f7;--p-ask:#5a4a10;--p-ask-i:#ffe9a0;
+--h1:#1d3557;--h2:#1c4f8f;--h3:#2a78d6;--h4:#5598e7;--h5:#a9cbf3;--h0:#2a2b30}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:16px 16px 48px}
+h1{font-size:28px;line-height:1.25;margin:16px 0 8px}
+h2{font-size:22px;margin:36px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+h3{font-size:18px;margin:26px 0 8px}h4{font-size:16px;margin:20px 0 6px}
+h2,h3,h4,tr{scroll-margin-top:100px}
+.anchor{opacity:0;margin-left:-18px;width:18px;display:inline-block;color:var(--muted);text-decoration:none}
+h2:hover .anchor,h3:hover .anchor,h4:hover .anchor{opacity:1}
+a{color:var(--link)}a.code{font-variant-numeric:tabular-nums;white-space:nowrap;text-decoration:none;border-bottom:1px dotted var(--link)}
+code{background:var(--head);padding:1px 5px;border-radius:4px;font-size:.9em}
+pre{background:var(--panel);border:1px solid var(--line);padding:12px;border-radius:8px;overflow-x:auto}
+pre code{background:none;padding:0}
+blockquote{margin:12px 0;padding:4px 14px;border-left:4px solid var(--line);color:var(--muted)}
+hr{border:0;border-top:1px dashed var(--line);margin:32px 0}
+ul,ol{padding-left:24px}li{margin:3px 0}
+.tw{overflow-x:auto;margin:12px 0 18px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:15px}
+th,td{padding:7px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{position:sticky;top:0;background:var(--head);font-weight:700;z-index:1}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:color-mix(in srgb,var(--head) 60%,transparent)}
+tr:target td{background:var(--hl)!important}
+.tw.wide table{min-width:760px}
+td.c-code{white-space:nowrap;font-weight:600}td.c-code a{text-decoration:none}
+td.c-date{white-space:nowrap;font-variant-numeric:tabular-nums}
+td.c-none{color:var(--muted);text-align:center}
+.pill{display:inline-block;padding:1px 9px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+.p-new{background:var(--p-new);color:var(--p-new-i)}.p-review{background:var(--p-review);color:var(--p-review-i)}
+.p-fixed{background:var(--p-fixed);color:var(--p-fixed-i)}.p-done{background:var(--p-done);color:var(--p-done-i)}
+.p-hold{background:var(--p-hold);color:var(--p-hold-i)}.p-drop{background:var(--p-drop);color:var(--p-drop-i)}
+.p-draft{background:var(--p-draft);color:var(--p-draft-i)}.p-ask{background:var(--p-ask);color:var(--p-ask-i)}
+table.matrix td,table.matrix th{text-align:center}table.matrix td:first-child,table.matrix th:first-child{text-align:left}
+td.heat{font-weight:700;font-variant-numeric:tabular-nums}
+.h0{background:var(--h0)}.h1{background:var(--h1)}.h2{background:var(--h2)}.h3{background:var(--h3);color:#fff}.h4{background:var(--h4);color:#fff}.h5{background:var(--h5);color:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .h4,:root:not([data-theme="light"]) .h5{color:#0b0b0b}}
+details.toc{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:12px 0}
+details.toc summary{cursor:pointer;font-weight:700}
+details.toc ul{list-style:none;padding-left:0;margin:8px 0;columns:2 280px}
+details.toc li{break-inside:avoid}details.toc li.l3{padding-left:16px;font-size:14px}
+details.toc a{text-decoration:none}
+.filter{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0;position:sticky;top:50px;z-index:4;background:var(--bg);padding:6px 0}
+.filter input,.filter select{font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}
+.filter input{flex:1;min-width:180px}.filter .n{color:var(--muted);font-size:14px}
+.hide{display:none}
+footer{max-width:1100px;margin:0 auto;padding:0 16px 32px;color:var(--muted);font-size:13px}
+@media (max-width:600px){body{font-size:15px}h1{font-size:24px}h2{font-size:20px}table{font-size:14px}th,td{padding:6px 8px}}
+</style>
+</head>
+<body>
+<!--dl-nav--><style>
+.dl-nav{position:sticky;top:0;z-index:50;display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin;padding:6px 10px;
+  background:var(--panel,#fffdf7);border-bottom:1px solid var(--line,#d6cfbc);font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.dl-nav a{flex:none;padding:4px 10px;border-radius:999px;text-decoration:none;color:var(--ink,#23211c);white-space:nowrap}
+.dl-nav a:hover{background:var(--line-soft,#e4ddca)}
+.dl-nav a.on{background:var(--ink,#23211c);color:var(--panel,#fffdf7);font-weight:700}
+.dl-nav a.home{font-weight:700}
+a.dl-code{white-space:nowrap;text-decoration:none;border-bottom:1px dotted currentColor;color:inherit}
+</style><nav class="dl-nav" aria-label="Các trang tài liệu"><a href="brainstorm.html" class="home">★ Brainstorm</a><a href="ideas.html">Ý tưởng</a><a href="decisions.html">Quyết định</a><a href="design-principles.html" class="on" aria-current="page">Tiêu chí game hay</a><a href="game-design.html">Thiết kế tổng</a><a href="gameplay.html">Gameplay</a><a href="regions.html">20 vùng</a><a href="roadmap.html">Lịch phase</a><a href="units.html">Binh chủng</a><a href="chi-so-dot-dau.html">Chỉ số đợt đầu</a><a href="animals.html">Con vật</a><a href="reference.html">Tham khảo</a><a href="quy-tac.html">Quy tắc làm việc</a></nav><!--/dl-nav-->
+<main>
+<h1>Thế nào là một game hay?</h1>
+<details class="toc" open><summary>Các phần trong trang</summary><ul><li class="l2"><a href="#cau-tra-loi-ngan">Câu trả lời ngắn</a></li><li class="l2"><a href="#pham-vi-cua-ban-nhap-nay">Phạm vi của bản nháp này</a></li><li class="l2"><a href="#sau-tieu-chi">Sáu tiêu chí</a></li><li class="l3"><a href="#1-moi-lua-chon-deu-dang-can-nhac">1. Mỗi lựa chọn đều đáng cân nhắc</a></li><li class="l3"><a href="#2-de-hieu-kho-gioi">2. Dễ hiểu, khó giỏi</a></li><li class="l3"><a href="#3-nguoi-choi-hieu-vi-sao-minh-thang-vi-sao-minh-thua">3. Người chơi hiểu vì sao mình thắng, vì sao mình thua</a></li><li class="l3"><a href="#4-loi-game-vui-ngay-ca-khi-chi-co-hinh-khoi">4. Lõi game vui ngay cả khi chỉ có hình khối</a></li><li class="l3"><a href="#5-van-choi-co-nhip-va-co-kich-tinh-den-cuoi">5. Ván chơi có nhịp và có kịch tính đến cuối</a></li><li class="l3"><a href="#6-hop-voi-dien-thoai-ton-trong-thoi-gian-nguoi-choi">6. Hợp với điện thoại, tôn trọng thời gian người chơi</a></li><li class="l2"><a href="#tieu-chi-cho-cot-truyen-va-the-gioi">Tiêu chí cho cốt truyện và thế giới</a></li><li class="l3"><a href="#7-hieu-trong-10-giay">7. Hiểu trong 10 giây</a></li><li class="l3"><a href="#8-nhin-la-biet-quan-nao-lam-gi">8. Nhìn là biết quân nào làm gì</a></li><li class="l3"><a href="#9-co-ca-tinh-rieng">9. Có cá tính riêng</a></li><li class="l3"><a href="#10-ke-bang-van-choi-khong-bang-chu">10. Kể bằng ván chơi, không bằng chữ</a></li><li class="l3"><a href="#so-sanh-cac-huong-boi-canh">So sánh các hướng bối cảnh</a></li><li class="l2"><a href="#ba-cau-hoi-de-kiem-tra-prototype">Ba câu hỏi để kiểm tra prototype</a></li></ul></details>
+
+<p><strong>Trạng thái: bản nháp, chưa chốt.</strong> Viết ngày 2026-11-12 (ý tưởng <a class="code" href="ideas.html#I-037">I-037</a> trong <a href="ideas.html">Ý tưởng</a>). Sửa, thêm, bớt rồi mới thành tiêu chí chính thức.</p>
+<h2 id="cau-tra-loi-ngan"><a class="anchor" href="#cau-tra-loi-ngan">#</a>Câu trả lời ngắn</h2>
+<p>Một game hay là game liên tục đặt người chơi trước những <strong>lựa chọn đáng cân nhắc</strong>, cho họ thấy rõ hậu quả của lựa chọn đó, và khiến họ muốn thử lại để làm tốt hơn.</p>
+<p>Game hay không phải là game có nhiều tính năng, nhiều nội dung hay hình đẹp. Những thứ đó chỉ làm một game vốn đã hay trở nên hay hơn.</p>
+<h2 id="pham-vi-cua-ban-nhap-nay"><a class="anchor" href="#pham-vi-cua-ban-nhap-nay">#</a>Phạm vi của bản nháp này</h2>
+<p>Một game gồm năm thành phần (<a class="code" href="ideas.html#I-045">I-045</a>):</p>
+<div class="tw"><table><thead><tr><th>Thành phần</th><th>Trả lời câu hỏi</th><th>Bản nháp này đã nói tới chưa</th></tr></thead><tbody>
+<tr><td>Gameplay (luật chơi, cơ chế)</td><td>Người chơi làm gì, quyết định gì?</td><td>Có: tiêu chí 1 đến 5</td></tr>
+<tr><td>Cốt truyện và thế giới</td><td>Vì sao đánh nhau, mình là ai, đối thủ là ai?</td><td>Có: tiêu chí 7 đến 10</td></tr>
+<tr><td>Hình ảnh và âm thanh</td><td>Game nhìn và nghe ra sao?</td><td>Chưa</td></tr>
+<tr><td>Cảm giác điều khiển và giao diện</td><td>Bấm có sướng tay không, có dễ thao tác không?</td><td>Một phần: tiêu chí 6</td></tr>
+<tr><td>Tiến trình dài hạn</td><td>Vì sao ngày mai người chơi mở game lại?</td><td>Chưa</td></tr>
+</tbody></table></div>
+<p>Sáu tiêu chí đầu là tiêu chí cho <strong>gameplay</strong> và một phần giao diện. Tiêu chí 7 đến 10 là cho <strong>cốt truyện và thế giới</strong>. Hình ảnh và âm thanh, tiến trình dài hạn chưa có tiêu chí (<a class="code" href="ideas.html#I-044">I-044</a>).</p>
+<h2 id="sau-tieu-chi"><a class="anchor" href="#sau-tieu-chi">#</a>Sáu tiêu chí</h2>
+<h3 id="1-moi-lua-chon-deu-dang-can-nhac"><a class="anchor" href="#1-moi-lua-chon-deu-dang-can-nhac">#</a>1. Mỗi lựa chọn đều đáng cân nhắc</h3>
+<p>Người chơi luôn có vài phương án, mỗi phương án được cái này mất cái kia, và không có phương án nào luôn đúng. Nếu có một nước đi lúc nào cũng tốt nhất thì đó không còn là lựa chọn.</p>
+<p>Với game của mình: mỗi lượt phải có ít nhất hai nước đi khiến người chơi phân vân (tấn công hay giữ vị trí, chiếm công trình hay chặn đường).</p>
+<h3 id="2-de-hieu-kho-gioi"><a class="anchor" href="#2-de-hieu-kho-gioi">#</a>2. Dễ hiểu, khó giỏi</h3>
+<p>Luật ít và rõ, học trong vài phút. Chiều sâu đến từ cách các luật kết hợp với nhau, không đến từ số lượng luật.</p>
+<p>Với game của mình: ít loại quân nhưng mỗi loại có vai trò riêng rõ rệt; con số nhỏ, dễ nhẩm.</p>
+<h3 id="3-nguoi-choi-hieu-vi-sao-minh-thang-vi-sao-minh-thua"><a class="anchor" href="#3-nguoi-choi-hieu-vi-sao-minh-thang-vi-sao-minh-thua">#</a>3. Người chơi hiểu vì sao mình thắng, vì sao mình thua</h3>
+<p>Game cho biết trước điều gì sẽ xảy ra (đánh thì mất bao nhiêu máu, đi tới đâu thì bị bắn) và cho thấy rõ điều đã xảy ra. Thua mà không hiểu vì sao thì người chơi bỏ game; thua mà thấy &quot;lẽ ra mình nên làm khác&quot; thì họ chơi lại.</p>
+<p>Với game của mình: hiện vùng di chuyển, vùng bị tấn công và dự báo sát thương trước khi người chơi xác nhận. Hạn chế yếu tố may rủi.</p>
+<h3 id="4-loi-game-vui-ngay-ca-khi-chi-co-hinh-khoi"><a class="anchor" href="#4-loi-game-vui-ngay-ca-khi-chi-co-hinh-khoi">#</a>4. Lõi game vui ngay cả khi chỉ có hình khối</h3>
+<p>Vòng lặp cốt lõi (chọn quân, di chuyển, đánh, kết thúc lượt) phải vui khi chưa có hình đẹp, âm thanh hay cốt truyện. Nếu lõi không vui thì thêm gì vào cũng không cứu được.</p>
+<p>Với game của mình: đây là lý do tuần 1 chỉ làm prototype bằng hình khối.</p>
+<h3 id="5-van-choi-co-nhip-va-co-kich-tinh-den-cuoi"><a class="anchor" href="#5-van-choi-co-nhip-va-co-kich-tinh-den-cuoi">#</a>5. Ván chơi có nhịp và có kịch tính đến cuối</h3>
+<p>Có lúc căng, có lúc thở. Người đang thua vẫn còn cơ hội lật ngược, và khi kết quả đã rõ thì ván kết thúc nhanh, không kéo lê.</p>
+<p>Với game của mình: đây là điểm yếu thường gặp của thể loại chiến thuật theo lượt (bên dẫn trước ngày càng mạnh, nửa sau ván chỉ là dọn dẹp). Cần chủ động thiết kế điều kiện thắng và kích thước bản đồ để tránh.</p>
+<h3 id="6-hop-voi-dien-thoai-ton-trong-thoi-gian-nguoi-choi"><a class="anchor" href="#6-hop-voi-dien-thoai-ton-trong-thoi-gian-nguoi-choi">#</a>6. Hợp với điện thoại, tôn trọng thời gian người chơi</h3>
+<p>Một ván chơi được trong lúc rảnh ngắn, dừng lúc nào cũng được mà không mất tiến trình, điều khiển thoải mái bằng ngón tay.</p>
+<p>Với game của mình: ván 10–15 phút, tự lưu sau mỗi lượt, ô bấm đủ to, có nút hoàn tác nước đi.</p>
+<h2 id="tieu-chi-cho-cot-truyen-va-the-gioi"><a class="anchor" href="#tieu-chi-cho-cot-truyen-va-the-gioi">#</a>Tiêu chí cho cốt truyện và thế giới</h2>
+<p>Bản nháp ngày 2026-11-12 (<a class="code" href="ideas.html#I-052">I-052</a>), viết sau khi chốt: cốt truyện đơn giản, không phức tạp, vì là game mobile (<a class="code" href="decisions.html#D-010">D-010</a>).</p>
+<h3 id="7-hieu-trong-10-giay"><a class="anchor" href="#7-hieu-trong-10-giay">#</a>7. Hiểu trong 10 giây</h3>
+<p>Kể được trong một câu vì sao hai bên đánh nhau. Người chơi mobile không đọc đoạn mở đầu dài.</p>
+<h3 id="8-nhin-la-biet-quan-nao-lam-gi"><a class="anchor" href="#8-nhin-la-biet-quan-nao-lam-gi">#</a>8. Nhìn là biết quân nào làm gì</h3>
+<p>Bối cảnh phải giải thích luật chơi thay cho lời hướng dẫn: nhìn hình là đoán được quân này đi xa hay gần, đánh gần hay bắn xa, mạnh với ai. Đây là chỗ bối cảnh phục vụ trực tiếp cho tiêu chí 2 (dễ hiểu, khó giỏi).</p>
+<h3 id="9-co-ca-tinh-rieng"><a class="anchor" href="#9-co-ca-tinh-rieng">#</a>9. Có cá tính riêng</h3>
+<p>Nhìn một tấm ảnh chụp màn hình là nhận ra game mình, không lẫn với game khác cùng thể loại.</p>
+<h3 id="10-ke-bang-van-choi-khong-bang-chu"><a class="anchor" href="#10-ke-bang-van-choi-khong-bang-chu">#</a>10. Kể bằng ván chơi, không bằng chữ</h3>
+<p>Câu chuyện nằm trong bản đồ, trong các loại quân và nhân vật, không nằm trong các đoạn hội thoại bắt người chơi đọc.</p>
+<h3 id="so-sanh-cac-huong-boi-canh"><a class="anchor" href="#so-sanh-cac-huong-boi-canh">#</a>So sánh các hướng bối cảnh</h3>
+<p>Đánh giá, chưa chốt.</p>
+<div class="tw wide"><table><thead><tr><th>Bối cảnh</th><th>Hiểu nhanh (7)</th><th>Nhìn biết vai trò (8)</th><th>Cá tính riêng (9)</th><th>Nhận xét</th></tr></thead><tbody>
+<tr><td>Chiến tranh hiện đại (<a class="code" href="ideas.html#I-049">I-049</a>)</td><td>Tốt</td><td>Rất tốt</td><td>Yếu</td><td>Lính, xe tăng, pháo ai cũng hiểu, nhưng giống game tham khảo nhất</td></tr>
+<tr><td>Fantasy (<a class="code" href="ideas.html#I-032">I-032</a>)</td><td>Tốt</td><td>Tốt</td><td>Trung bình</td><td>An toàn, nhưng đã có rất nhiều game chiến thuật fantasy</td></tr>
+<tr><td>Thần thoại (<a class="code" href="ideas.html#I-050">I-050</a>, <a class="code" href="ideas.html#I-053">I-053</a>)</td><td>Tốt nếu chọn chuyện ai cũng biết</td><td>Khá</td><td>Mạnh</td><td>Sơn Tinh đấu Thủy Tinh kể được trong một câu và mở ra cơ chế nước dâng (<a class="code" href="ideas.html#I-054">I-054</a>)</td></tr>
+<tr><td>Thú cưng (<a class="code" href="ideas.html#I-051">I-051</a>, <a class="code" href="ideas.html#I-055">I-055</a>)</td><td>Tốt</td><td>Trung bình</td><td>Mạnh</td><td>Dễ thương, rộng người chơi; phải thiết kế kỹ để biết con nào khắc con nào</td></tr>
+</tbody></table></div>
+<p><strong>Kết quả (<a class="code" href="decisions.html#D-011">D-011</a>):</strong> không chọn hướng nào trong bảng mà chọn hướng riêng: các con vật được trừu tượng hoá thành binh chủng (<a class="code" href="ideas.html#I-056">I-056</a>). Thần thoại bị loại; các hướng còn lại gác lại. Đối chiếu với tiêu chí: hướng con vật mạnh ở tiêu chí 9 (cá tính riêng), và đạt tiêu chí 8 nếu giữ nguyên tắc mỗi con vật một vai trò lấy từ đặc tính ai cũng biết (<a class="code" href="ideas.html#I-057">I-057</a>).</p>
+<h2 id="ba-cau-hoi-de-kiem-tra-prototype"><a class="anchor" href="#ba-cau-hoi-de-kiem-tra-prototype">#</a>Ba câu hỏi để kiểm tra prototype</h2>
+<p>Sau mỗi lần chơi thử, trả lời ba câu này:</p>
+<ol><li>Trong ván vừa rồi, có lượt nào mình phải dừng lại suy nghĩ không?</li><li>Lúc thua (hoặc mất một quân), mình có biết mình sai ở đâu không?</li><li>Chơi xong mình có muốn chơi thêm ván nữa không?</li></ol>
+<p>Cả ba đều &quot;có&quot; thì lõi game ổn và đáng làm tiếp. Có câu nào &quot;không&quot; thì sửa lõi trước, chưa thêm tính năng.</p>
+</main>
+<footer>Trang này sinh tự động từ doc/design-principles.md. Nội dung chỉ sửa ở file gốc rồi chạy lại <code>node tools/gen-doc-html.js</code>.</footer>
+
+<!--dl-codes--><script>(function(){var cur="design-principles.html";
+var re=/\b([ID])-(\d{3})\b/g,skip={A:1,SCRIPT:1,STYLE:1,TEXTAREA:1,INPUT:1,SELECT:1,OPTION:1};
+var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+for(var p=n.parentNode;p&&p!==document.body;p=p.parentNode){if(skip[p.nodeName])return NodeFilter.FILTER_REJECT;}
+re.lastIndex=0;return re.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP;}});
+var list=[];while(w.nextNode())list.push(w.currentNode);
+list.forEach(function(n){var s=n.nodeValue,f=document.createDocumentFragment(),last=0,m;re.lastIndex=0;
+while((m=re.exec(s))){f.appendChild(document.createTextNode(s.slice(last,m.index)));
+var page=m[1]==='I'?'ideas.html':'decisions.html',a=document.createElement('a');
+a.href=(page===cur?'':page)+'#'+m[0];a.className='dl-code';a.textContent=m[0];f.appendChild(a);last=re.lastIndex;}
+f.appendChild(document.createTextNode(s.slice(last)));n.parentNode.replaceChild(f,n);});
+})();</script><!--/dl-codes-->
+</body>
+</html>

@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bản thiết kế tổng</title>
+<!-- Sinh từ doc/game-design.md bằng: node tools/gen-doc-html.js. Đừng sửa tay. -->
+<style>
+:root{--bg:#f6f3ea;--ink:#23211c;--muted:#6a6558;--line:#d6cfbc;--panel:#fffdf7;--head:#efe9d9;--link:#1c5cab;--hl:#fff3b0;
+--p-new:#dbe9fb;--p-new-i:#1c4f8f;--p-review:#fde7c2;--p-review-i:#8a5300;--p-fixed:#cfeccf;--p-fixed-i:#1f6a1f;--p-done:#a9dba9;--p-done-i:#174f17;
+--p-hold:#e6e2d8;--p-hold-i:#5c574b;--p-drop:#f6d0d0;--p-drop-i:#8c2020;--p-draft:#e4dcf9;--p-draft-i:#4b3290;--p-ask:#ffe27a;--p-ask-i:#5a4600;
+--h1:#dbe9fb;--h2:#a9cbf3;--h3:#6fa5e8;--h4:#2a78d6;--h5:#1c5cab;--h0:#f2efe6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1e22;--ink:#ecebe6;--muted:#a5a39b;--line:#3c3e46;--panel:#26282e;--head:#2e3037;--link:#86b6ef;--hl:#4a4320;
+--p-new:#1d3557;--p-new-i:#b9d4f7;--p-review:#4a3713;--p-review-i:#f5d08a;--p-fixed:#1f3d22;--p-fixed-i:#a8dfa8;--p-done:#2b5a2b;--p-done-i:#d4f2d4;
+--p-hold:#36363a;--p-hold-i:#c4c1b8;--p-drop:#4a2222;--p-drop-i:#f2b3b3;--p-draft:#33295a;--p-draft-i:#d2c6f7;--p-ask:#5a4a10;--p-ask-i:#ffe9a0;
+--h1:#1d3557;--h2:#1c4f8f;--h3:#2a78d6;--h4:#5598e7;--h5:#a9cbf3;--h0:#2a2b30}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:16px 16px 48px}
+h1{font-size:28px;line-height:1.25;margin:16px 0 8px}
+h2{font-size:22px;margin:36px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+h3{font-size:18px;margin:26px 0 8px}h4{font-size:16px;margin:20px 0 6px}
+h2,h3,h4,tr{scroll-margin-top:100px}
+.anchor{opacity:0;margin-left:-18px;width:18px;display:inline-block;color:var(--muted);text-decoration:none}
+h2:hover .anchor,h3:hover .anchor,h4:hover .anchor{opacity:1}
+a{color:var(--link)}a.code{font-variant-numeric:tabular-nums;white-space:nowrap;text-decoration:none;border-bottom:1px dotted var(--link)}
+code{background:var(--head);padding:1px 5px;border-radius:4px;font-size:.9em}
+pre{background:var(--panel);border:1px solid var(--line);padding:12px;border-radius:8px;overflow-x:auto}
+pre code{background:none;padding:0}
+blockquote{margin:12px 0;padding:4px 14px;border-left:4px solid var(--line);color:var(--muted)}
+hr{border:0;border-top:1px dashed var(--line);margin:32px 0}
+ul,ol{padding-left:24px}li{margin:3px 0}
+.tw{overflow-x:auto;margin:12px 0 18px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:15px}
+th,td{padding:7px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{position:sticky;top:0;background:var(--head);font-weight:700;z-index:1}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:color-mix(in srgb,var(--head) 60%,transparent)}
+tr:target td{background:var(--hl)!important}
+.tw.wide table{min-width:760px}
+td.c-code{white-space:nowrap;font-weight:600}td.c-code a{text-decoration:none}
+td.c-date{white-space:nowrap;font-variant-numeric:tabular-nums}
+td.c-none{color:var(--muted);text-align:center}
+.pill{display:inline-block;padding:1px 9px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+.p-new{background:var(--p-new);color:var(--p-new-i)}.p-review{background:var(--p-review);color:var(--p-review-i)}
+.p-fixed{background:var(--p-fixed);color:var(--p-fixed-i)}.p-done{background:var(--p-done);color:var(--p-done-i)}
+.p-hold{background:var(--p-hold);color:var(--p-hold-i)}.p-drop{background:var(--p-drop);color:var(--p-drop-i)}
+.p-draft{background:var(--p-draft);color:var(--p-draft-i)}.p-ask{background:var(--p-ask);color:var(--p-ask-i)}
+table.matrix td,table.matrix th{text-align:center}table.matrix td:first-child,table.matrix th:first-child{text-align:left}
+td.heat{font-weight:700;font-variant-numeric:tabular-nums}
+.h0{background:var(--h0)}.h1{background:var(--h1)}.h2{background:var(--h2)}.h3{background:var(--h3);color:#fff}.h4{background:var(--h4);color:#fff}.h5{background:var(--h5);color:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .h4,:root:not([data-theme="light"]) .h5{color:#0b0b0b}}
+details.toc{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:12px 0}
+details.toc summary{cursor:pointer;font-weight:700}
+details.toc ul{list-style:none;padding-left:0;margin:8px 0;columns:2 280px}
+details.toc li{break-inside:avoid}details.toc li.l3{padding-left:16px;font-size:14px}
+details.toc a{text-decoration:none}
+.filter{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0;position:sticky;top:50px;z-index:4;background:var(--bg);padding:6px 0}
+.filter input,.filter select{font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}
+.filter input{flex:1;min-width:180px}.filter .n{color:var(--muted);font-size:14px}
+.hide{display:none}
+footer{max-width:1100px;margin:0 auto;padding:0 16px 32px;color:var(--muted);font-size:13px}
+@media (max-width:600px){body{font-size:15px}h1{font-size:24px}h2{font-size:20px}table{font-size:14px}th,td{padding:6px 8px}}
+</style>
+</head>
+<body>
+<!--dl-nav--><style>
+.dl-nav{position:sticky;top:0;z-index:50;display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin;padding:6px 10px;
+  background:var(--panel,#fffdf7);border-bottom:1px solid var(--line,#d6cfbc);font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.dl-nav a{flex:none;padding:4px 10px;border-radius:999px;text-decoration:none;color:var(--ink,#23211c);white-space:nowrap}
+.dl-nav a:hover{background:var(--line-soft,#e4ddca)}
+.dl-nav a.on{background:var(--ink,#23211c);color:var(--panel,#fffdf7);font-weight:700}
+.dl-nav a.home{font-weight:700}
+a.dl-code{white-space:nowrap;text-decoration:none;border-bottom:1px dotted currentColor;color:inherit}
+</style><nav class="dl-nav" aria-label="Các trang tài liệu"><a href="brainstorm.html" class="home">★ Brainstorm</a><a href="ideas.html">Ý tưởng</a><a href="decisions.html">Quyết định</a><a href="design-principles.html">Tiêu chí game hay</a><a href="game-design.html" class="on" aria-current="page">Thiết kế tổng</a><a href="gameplay.html">Gameplay</a><a href="regions.html">20 vùng</a><a href="roadmap.html">Lịch phase</a><a href="units.html">Binh chủng</a><a href="chi-so-dot-dau.html">Chỉ số đợt đầu</a><a href="animals.html">Con vật</a><a href="reference.html">Tham khảo</a><a href="quy-tac.html">Quy tắc làm việc</a></nav><!--/dl-nav-->
+<main>
+<h1>Bản thiết kế tổng</h1>
+<details class="toc" open><summary>Các phần trong trang</summary><ul><li class="l2"><a href="#da-chot">Đã chốt</a></li><li class="l2"><a href="#1-hinh-anh">1. Hình ảnh</a></li><li class="l2"><a href="#2-loai-va-vung-dat">2. Loài và vùng đất</a></li><li class="l2"><a href="#3-binh-chung-va-kha-nang">3. Binh chủng và khả năng</a></li><li class="l2"><a href="#4-tinh-suc-manh">4. Tính sức mạnh</a></li><li class="l3"><a href="#nam-phuong-an-tinh-ne-tranh">Năm phương án tính né tránh</a></li><li class="l3"><a href="#ne-cua-mot-doi-2026-11-13">Né của một đội (2026-11-13)</a></li><li class="l2"><a href="#5-cu-diem-toa-nha">5. Cứ điểm (toà nhà)</a></li><li class="l3"><a href="#so-voi-game-goc-tra-ngay-2026-11-13">So với game gốc (tra ngày 2026-11-13)</a></li><li class="l3"><a href="#bon-diem-con-bo-ngo-tham-khao-game-goc-tra-ngay-2026-11-13">Bốn điểm còn bỏ ngỏ, tham khảo game gốc (tra ngày 2026-11-13)</a></li><li class="l2"><a href="#6-tai-nguyen">6. Tài nguyên</a></li><li class="l2"><a href="#7-man-choi">7. Màn chơi</a></li><li class="l2"><a href="#8-giu-chan">8. Giữ chân</a></li><li class="l2"><a href="#cho-ghi-chu-moi-khac-voi-cac-ban-nhap-truoc">Chỗ ghi chú mới khác với các bản nháp trước</a></li></ul></details>
+<div class="filter"><input id="q" type="search" placeholder="Tìm trong các bảng (gõ không dấu cũng được)" autocomplete="off"><select id="st"><option value="">Mọi trạng thái</option><option value="p-draft">đề xuất</option><option value="p-fixed">đã chốt</option><option value="p-ask">?</option><option value="p-hold">gác lại</option><option value="p-review">đang xét</option><option value="p-hold">đã thay</option><option value="p-drop">loại</option></select><span class="n" id="n"></span></div>
+<p><strong>Trạng thái: bản sắp xếp ngày 2026-11-13, phần lớn chưa chốt.</strong> Đây là các ghi chú ý tưởng (<a class="code" href="ideas.html#I-165">I-165</a> đến <a class="code" href="ideas.html#I-191">I-191</a> trong <a href="ideas.html">Ý tưởng</a>) được xếp lại theo logic, kèm đề xuất và câu hỏi còn mở. Cột &quot;Phase&quot; cho biết phần đó làm ở phase nào trong <a href="roadmap.html">Lịch phase</a>.</p>
+<p>Cách đọc: cột đầu là trạng thái của ý. <strong>Đề xuất</strong> là chưa chốt; <strong>Đã chốt</strong>, <strong>Gác lại</strong>, <strong>Loại</strong> như tên gọi; <strong>?</strong> là câu hỏi chưa có câu trả lời.</p>
+<h2 id="da-chot"><a class="anchor" href="#da-chot">#</a>Đã chốt</h2>
+<p>Nguyên tắc chung (<a class="code" href="decisions.html#D-032">D-032</a>): mọi thứ đều tách nhánh và cấu hình được. Giai đoạn này chỉ liệt kê ý tưởng; các luật và con số dưới đây là hướng đi và điểm xuất phát, chỉnh được khi làm.</p>
+<div class="tw"><table><thead><tr><th>Việc</th><th>Quyết định</th></tr></thead><tbody>
+<tr><td>Thể loại</td><td>Chiến thuật theo lượt trên bản đồ ô vuông, nội dung tự làm (<a class="code" href="decisions.html#D-008">D-008</a>)</td></tr>
+<tr><td>Bối cảnh</td><td>Thế giới con vật, không thần thoại (<a class="code" href="decisions.html#D-011">D-011</a>); con vật chỉ là hình ảnh, binh chủng theo đời thực (<a class="code" href="decisions.html#D-035">D-035</a>)</td></tr>
+<tr><td>Cốt truyện</td><td>Đơn giản (<a class="code" href="decisions.html#D-010">D-010</a>)</td></tr>
+<tr><td>Màn hình</td><td>Dọc (<a class="code" href="decisions.html#D-012">D-012</a>)</td></tr>
+<tr><td>Hình ảnh</td><td>Động vật nhân hoá, hơi bựa (<a class="code" href="decisions.html#D-013">D-013</a>)</td></tr>
+<tr><td>Bạo kích</td><td>Không có (<a class="code" href="decisions.html#D-014">D-014</a>)</td></tr>
+<tr><td>Né tránh</td><td>Xác suất cộng dồn, mọi quân đều có; hai chỉ số là tỷ lệ né và tỷ lệ giảm sát thương (<a class="code" href="decisions.html#D-019">D-019</a>, thay <a class="code" href="decisions.html#D-016">D-016</a>)</td></tr>
+<tr><td>Điều kiện thắng</td><td>Chiếm hết các cứ điểm trên map; nhà chính chỉ là một loại nhà mạnh (<a class="code" href="decisions.html#D-017">D-017</a>). Không có kết thúc sớm (<a class="code" href="decisions.html#D-018">D-018</a>)</td></tr>
+<tr><td>Cách làm</td><td>Theo phase (<a class="code" href="decisions.html#D-015">D-015</a>)</td></tr>
+<tr><td>Xăng</td><td>Để gọi quân có máy móc và dùng item; quân thường chỉ tốn lương thực (<a class="code" href="decisions.html#D-021">D-021</a>)</td></tr>
+<tr><td>Ai chiếm được nhà</td><td>Chỉ quân lính bộ (<a class="code" href="decisions.html#D-026">D-026</a>, thay <a class="code" href="decisions.html#D-022">D-022</a>)</td></tr>
+<tr><td>Luật chiếm nhà</td><td>Theo game gốc: chiếm là lệnh riêng thay cho đánh, trừ theo máu của quân, bỏ dở thì về đầy ngay, địch đứng trên nhà thì nhà không gọi được quân (<a class="code" href="decisions.html#D-027">D-027</a>)</td></tr>
+<tr><td>Nhà nào gọi được quân</td><td>Tuỳ cấu hình của từng nhà (<a class="code" href="decisions.html#D-023">D-023</a>)</td></tr>
+<tr><td>Nhà đổi chủ</td><td>Đầy máu lại ngay (<a class="code" href="decisions.html#D-024">D-024</a>)</td></tr>
+<tr><td>Nhà đang bị chiếm dở</td><td>Vẫn cho tài nguyên cho chủ hiện tại (<a class="code" href="decisions.html#D-025">D-025</a>)</td></tr>
+<tr><td>Hồi máu của nhà</td><td>Là số máu nhà hồi mỗi đầu lượt cho quân phe mình đứng trên nó; nhà không tự hồi (<a class="code" href="decisions.html#D-028">D-028</a>)</td></tr>
+<tr><td>Quân đứng trên nhà mình</td><td>Nhà nào cũng hồi; mỗi máu tốn 10% giá quân; luật và tỷ lệ sẽ cập nhật thêm khi làm (<a class="code" href="decisions.html#D-029">D-029</a>)</td></tr>
+<tr><td>Số của các loại nhà</td><td>Ít nhất 2 lượt mới chiếm xong; kháng chiếm mặc định 0 trừ nhà phòng thủ (<a class="code" href="decisions.html#D-030">D-030</a>)</td></tr>
+<tr><td>Số nhà mỗi màn</td><td>Ít, không nhiều như game gốc (<a class="code" href="decisions.html#D-031">D-031</a>)</td></tr>
+<tr><td>Máu và số con</td><td>Hai chỉ số riêng: máu hết thì quân bị diệt; số con dùng khi chiếm công trình và giảm theo máu (<a class="code" href="decisions.html#D-033">D-033</a>)</td></tr>
+<tr><td>Sức đánh</td><td>Giảm theo số con còn lại của đội (<a class="code" href="decisions.html#D-034">D-034</a>)</td></tr>
+<tr><td>Binh chủng</td><td>Mô phỏng đời thực (bộ binh, không binh, giáp binh); con vật chỉ là hình ảnh; khắc chế giữa các binh chủng (<a class="code" href="decisions.html#D-035">D-035</a>)</td></tr>
+<tr><td>Loài và binh chủng</td><td>Mỗi loài giữ cố định binh chủng của nó ở mọi nơi; bầy mình không chọn con vật cho bộ binh trước trận (<a class="code" href="decisions.html#D-037">D-037</a>)</td></tr>
+</tbody></table></div>
+<h2 id="1-hinh-anh"><a class="anchor" href="#1-hinh-anh">#</a>1. Hình ảnh</h2>
+<div class="tw"><table><thead><tr><th></th><th>Nội dung</th><th>Phase</th></tr></thead><tbody>
+<tr><td class="c-status"><span class="pill p-draft">Đề xuất</span></td><td>Đại diện là động vật, nhân hoá và hơi bựa: mèo ngồi trên robot hút bụi cầm bazooka, kiến vác ba lô (<a class="code" href="ideas.html#I-165">I-165</a>)</td><td>4</td></tr>
+<tr><td class="c-status"><span class="pill p-draft">Đề xuất</span></td><td>Tạm thời bỏ qua cá (<a class="code" href="ideas.html#I-166">I-166</a>)</td><td class="c-none">–</td></tr>
+<tr><td class="c-status"><span class="pill p-draft">Đề xuất</span></td><td>Trang bị và phương tiện làm từ đồ gia dụng: robot hút bụi là xe, nồi làm mũ, lon nước, bật lửa (<a class="code" href="ideas.html#I-205">I-205</a>)</td><td>4, 5</td></tr>
+<tr><td class="c-status"><span class="pill p-fixed">Đã chốt</span></td><td>Mỗi con vật một file chi tiết trong <a href="animals.html">animals/</a> (<a class="code" href="decisions.html#D-036">D-036</a>). Đề xuất đi kèm: khung xe và vũ khí chung (<a class="code" href="ideas.html#I-378">I-378</a>), hoạt ảnh chuẩn chia phần chung và phần riêng (<a class="code" href="ideas.html#I-382">I-382</a>), bị diệt không chết thảm (<a class="code" href="ideas.html#I-383">I-383</a>)</td><td>4, 5</td></tr>
+<tr><td class="c-status"><span class="pill p-ask">?</span></td><td>Vẽ bằng gì: pixel, vẽ tay, hay hình có sẵn? Ai vẽ?</td><td>4</td></tr>
+</tbody></table></div>
+<h2 id="2-loai-va-vung-dat"><a class="anchor" href="#2-loai-va-vung-dat">#</a>2. Loài và vùng đất</h2>
+<div class="tw"><table><thead><tr><th></th><th>Nội dung</th><th>Phase</th></tr></thead><tbody>
+<tr><td class="c-status"><span class="pill p-draft">Đề xuất</span></td><td>Mỗi loài đặc trưng cho một vùng: chó, mèo ở thành phố; kiến, gián, rết ở dưới đất. Bàn kỹ khi làm map cụ thể (<a class="code" href="ideas.html#I-168">I-168</a>)</td><td>3, 9</td></tr>
+<tr><td class="c-status"><span class="pill p-draft">Đề xuất</span></td><td>Thắng một vùng thì loài ở đó gia nhập bầy (<a class="code" href="ideas.html#I-109">I-109</a>); mỗi vùng dạy một luật mới (<a class="code" href="ideas.html#I-121">I-121</a>). Danh sách nháp 20 vùng: <a href="regions.html">20 vùng</a></td><td>9</td></tr>
+<tr><td class="c-status"><span class="pill p-draft">Đề xuất</span></td><td>Mỗi vùng 5 đến 8 loài, phủ được tất cả binh chủng (<a class="code" href="ideas.html#I-370">I-370</a>). Danh sách nháp cho 20 vùng và bộ quân Bầy Cống: <a href="units.html">Binh chủng</a> phần 13 (<a class="code" href="ideas.html#I-371">I-371</a> đến <a class="code" href="ideas.html#I-377">I-377</a>)</td><td>4, 9</td></tr>
+</tbody></table></div>
+<h2 id="3-binh-chung-va-kha-nang"><a class="anchor" href="#3-binh-chung-va-kha-nang">#</a>3. Binh chủng và khả năng</h2>
+<div class="tw"><table><thead><tr><th></th><th>Nội dung</th><th>Phase</th></tr></thead><tbody>
+<tr><td class="c-status"><span class="pill p-draft">Đề xuất</span></td><td>Bộ binh, không binh, thuỷ binh, ...; kết hợp nhiều ý tưởng để tạo điểm mạnh yếu, không bị khuôn binh chủng giới hạn (<a class="code" href="ideas.html#I-169">I-169</a>)</td><td>1, 9</td></tr>
+<tr><td class="c-status"><span class="pill p-fixed">Đã chốt</span></td><td>Binh chủng mô phỏng theo đời thực: bộ binh, không binh, giáp binh. Con vật chỉ để trừu tượng hoá và sáng tạo hình ảnh: kiến cầm súng, mèo lái moto, mèo lái xe tăng, chó cầm bazooka. Khắc chế là giữa các binh chủng, không giữa các loài (<a class="code" href="ideas.html#I-332">I-332</a>, <a class="code" href="decisions.html#D-035">D-035</a>)</td><td>1</td></tr>
+<tr><td class="c-status"><span class="pill p-draft">Đề xuất</span></td><td>Một quân = binh chủng (chỉ số, khắc chế, chiếm nhà, xăng) + con vật đảm nhận (hình ảnh). Cùng binh chủng khoác được nhiều con vật, kể cả cho phe địch (<a class="code" href="ideas.html#I-333">I-333</a>)</td><td>1</td></tr>
+<tr><td class="c-status"><span class="pill p-draft">Đề xuất</span></td><td>Sáu binh chủng nháp: bộ binh súng, bộ binh chống giáp, xe trinh sát, xe tăng, xe phòng không, máy bay (<a class="code" href="ideas.html#I-334">I-334</a>). Vòng khắc chế nháp ở bảng bên dưới (<a class="code" href="ideas.html#I-335">I-335</a>)</td><td>1, 5</td></tr>
+<tr><td class="c-status"><span class="pill p-draft">Đề xuất</span></td><td>Khắc chế làm bằng bảng sát thương theo cặp binh chủng, không bằng công và thủ cộng hệ số (<a class="code" href="ideas.html#I-336">I-336</a>)</td><td>1</td></tr>
+<tr><td class="c-status"><span class="pill p-draft">Đề xuất</span></td><td>Số con theo binh chủng: bộ binh đông con ít máu; xe và máy bay là số chiếc, ít chiếc nhiều máu (<a class="code" href="ideas.html#I-337">I-337</a>)</td><td>1</td></tr>
+<tr><td class="c-status"><span class="pill p-draft">Đề xuất</span></td><td>Prototype dùng bốn binh chủng: kiến cầm súng, chó vác bazooka, mèo lái xe tăng, bồ câu lái máy bay (<a class="code" href="ideas.html#I-338">I-338</a>)</td><td>0, 1</td></tr>
+<tr><td class="c-status"><span class="pill p-draft">Đề xuất</span></td><td>Mỗi vùng mở thêm một binh chủng hoặc một con vật mới làm hình cho binh chủng có sẵn (<a class="code" href="ideas.html#I-339">I-339</a>)</td><td>9</td></tr>
+<tr><td class="c-status"><span class="pill p-hold">Gác lại</span></td><td>Khắc chế theo quan hệ tự nhiên giữa các loài (<a class="code" href="ideas.html#I-076">I-076</a>, <a class="code" href="ideas.html#I-159">I-159</a>); câu hỏi &quot;loài nào là lính bộ&quot; (<a class="code" href="ideas.html#I-270">I-270</a>)</td><td class="c-none">–</td></tr>
+<tr><td class="c-status"><span class="pill p-draft">Đề xuất</span></td><td>Lục quân dùng được nhiều loại vũ khí để khắc chế các quân khác (<a class="code" href="ideas.html#I-343">I-343</a>)</td><td>1, 5</td></tr>
+<tr><td class="c-status"><span class="pill p-draft">Đề xuất</span></td><td>Khắc chế tính theo vũ khí x lớp giáp (không giáp, giáp nhẹ, giáp nặng, trên không) thay vì từng cặp binh chủng (<a class="code" href="ideas.html#I-344">I-344</a>)</td><td>1</td></tr>
+<tr><td class="c-status"><span class="pill p-draft">Đề xuất</span></td><td>Cùng khung bộ binh mang vũ khí khác nhau thành binh chủng khác nhau: súng trường, súng máy, bazooka, tên lửa vác vai, súng cối (<a class="code" href="ideas.html#I-345">I-345</a>)</td><td>1, 9</td></tr>
+<tr><td class="c-status"><span class="pill p-draft">Đề xuất</span></td><td>Vũ khí bộ binh khắc chế ở mức yếu, quân chuyên dụng ở mức mạnh (<a class="code" href="ideas.html#I-346">I-346</a>). Vũ khí làm item mua trong trận, tốn xăng (<a class="code" href="ideas.html#I-347">I-347</a>)</td><td>5</td></tr>
+<tr><td class="c-status"><span class="pill p-draft">Đề xuất</span></td><td>Vũ khí bằng đồ gia dụng: pháo hoa cầm tay, ống nhựa bắn hạt đậu, bẫy chuột (<a class="code" href="ideas.html#I-348">I-348</a>). Hiệp đồng binh chủng để dành (<a class="code" href="ideas.html#I-349">I-349</a>)</td><td>4, 5</td></tr>
+<tr><td class="c-status"><span class="pill p-draft">Đề xuất</span></td><td>Bản chi tiết mười binh chủng, chín vũ khí, bảng sát thương, thông số, cách tính và khắc chế: <a href="units.html">Binh chủng</a> (<a class="code" href="ideas.html#I-350">I-350</a> đến <a class="code" href="ideas.html#I-360">I-360</a>)</td><td>1, 5</td></tr>
+<tr><td class="c-status"><span class="pill p-review">Đang xét</span></td><td>Thêm đặc tính con vật, chỉ cho bộ binh; ví dụ rùa trên cạn đi 2 ô, dưới nước 4 ô (<a class="code" href="ideas.html#I-361">I-361</a>). Đề xuất: đặc tính chỉ đổi di chuyển, không đụng khắc chế (<a class="code" href="ideas.html#I-362">I-362</a> đến <a class="code" href="ideas.html#I-369">I-369</a>). Chi tiết ở <a href="units.html">Binh chủng</a> phần 12</td><td>1, 9</td></tr>
+<tr><td class="c-status"><span class="pill p-fixed">Đã chốt</span></td><td>Mỗi loài giữ cố định binh chủng của nó ở mọi nơi, kể cả sau khi gia nhập bầy; bầy mình không chọn con vật cho bộ binh trước trận (<a class="code" href="ideas.html#I-372">I-372</a>, <a class="code" href="decisions.html#D-037">D-037</a>). Đề xuất đi kèm: màn chơi quyết định loài nào ra trận khi nhiều loài cùng một binh chủng (<a class="code" href="ideas.html#I-387">I-387</a>), chuyển đặc tính leo trèo của mèo sang các loài vốn biết leo (<a class="code" href="ideas.html#I-388">I-388</a>), gặp đặc tính ở phe địch trước (<a class="code" href="ideas.html#I-389">I-389</a>), đặc tính theo nhóm leo, bơi, chạy, chui (<a class="code" href="ideas.html#I-390">I-390</a>)</td><td>1, 9</td></tr>
+</tbody></table></div>
+<p>Vũ khí lục quân ngoài đời và cách dùng trong game (<a class="code" href="ideas.html#I-343">I-343</a> đến <a class="code" href="ideas.html#I-346">I-346</a>, nháp):</p>
+<div class="tw"><table><thead><tr><th>Vũ khí ngoài đời</th><th>Khắc chế gì</th><th>Gợi ý trong game</th></tr></thead><tbody>
+<tr><td>Súng trường, súng máy</td><td>Bộ binh</td><td>Vũ khí của bộ binh súng; súng máy mạnh hơn với đội đông con</td></tr>
+<tr><td>Súng chống tăng, bazooka, tên lửa chống tăng vác vai</td><td>Xe</td><td>Vũ khí của bộ binh chống giáp</td></tr>
+<tr><td>Tên lửa phòng không vác vai</td><td>Trực thăng, máy bay bay thấp</td><td>Bộ binh phòng không, mức yếu; xe phòng không mức mạnh</td></tr>
+<tr><td>Súng cối</td><td>Bộ binh nấp sau vật cản</td><td>Bộ binh bắn vòng cầu tầm 2, yếu hơn pháo binh</td></tr>
+<tr><td>Mìn</td><td>Xe và bộ binh đi qua</td><td>Bẫy đặt trên ô, của công binh hoặc item</td></tr>
+<tr><td>Lựu đạn</td><td>Công sự</td><td>Có thể cho đánh mạnh hơn vào quân đứng trong nhà</td></tr>
+</tbody></table></div>
+<p>Sáu binh chủng nháp (<a class="code" href="ideas.html#I-334">I-334</a>, <a class="code" href="ideas.html#I-335">I-335</a>). Con vật chỉ là gợi ý hình ảnh:</p>
+<div class="tw wide"><table><thead><tr><th>Binh chủng</th><th>Nhóm</th><th>Con vật gợi ý</th><th>Chiếm nhà</th><th>Xăng</th><th>Mạnh với</th><th>Sợ</th></tr></thead><tbody>
+<tr><td>Bộ binh súng</td><td>Bộ binh</td><td>Kiến cầm súng</td><td>Có</td><td>Không</td><td>Bộ binh chống giáp</td><td>Xe tăng, xe trinh sát</td></tr>
+<tr><td>Bộ binh chống giáp</td><td>Bộ binh</td><td>Chó vác bazooka</td><td>Có</td><td>Không</td><td>Xe tăng, xe trinh sát</td><td>Bộ binh súng đông con, máy bay</td></tr>
+<tr><td>Xe trinh sát</td><td>Giáp binh</td><td>Mèo lái moto</td><td>Không</td><td>Có</td><td>Bộ binh</td><td>Bộ binh chống giáp, xe tăng</td></tr>
+<tr><td>Xe tăng</td><td>Giáp binh</td><td>Mèo lái xe tăng, mèo ngồi robot hút bụi</td><td>Không</td><td>Có</td><td>Bộ binh, xe trinh sát, phòng không</td><td>Bộ binh chống giáp, máy bay</td></tr>
+<tr><td>Xe phòng không</td><td>Giáp binh</td><td>Chưa chọn</td><td>Không</td><td>Có</td><td>Máy bay</td><td>Xe tăng</td></tr>
+<tr><td>Máy bay</td><td>Không binh</td><td>Bồ câu lái máy bay</td><td>Không</td><td>Có</td><td>Xe tăng, bộ binh chống giáp</td><td>Xe phòng không</td></tr>
+</tbody></table></div>
+<p>Các ý còn lại của phần 3:</p>
+<div class="tw"><table><thead><tr><th></th><th>Nội dung</th><th>Phase</th></tr></thead><tbody>
+<tr><td class="c-status"><span class="pill p-draft">Đề xuất</span></td><td>Ba mức khả năng: không làm được, làm được nhưng yếu, mạnh (<a class="code" href="ideas.html#I-170">I-170</a>)</td><td>1</td></tr>
+<tr><td class="c-status"><span class="pill p-draft">Đề xuất</span></td><td>Item phụ trợ cho quân làm được việc vốn không làm được: mèo gắn tên lửa (<a class="code" href="ideas.html#I-171">I-171</a>)</td><td>5</td></tr>
+<tr><td class="c-status"><span class="pill p-draft">Đề xuất</span></td><td>Gom thành một bảng khả năng: năm kiểu di chuyển nhân ba mức (<a class="code" href="ideas.html#I-192">I-192</a>). Xem bảng bên dưới</td><td>1</td></tr>
+<tr><td class="c-status"><span class="pill p-draft">Đề xuất</span></td><td>Mỗi quân một ô gắn item, dùng item tốn xăng (<a class="code" href="ideas.html#I-195">I-195</a>)</td><td>5</td></tr>
+</tbody></table></div>
+<p>Bảng khả năng nháp cho các loài đã nhắc tới (<a class="code" href="ideas.html#I-192">I-192</a>), viết trước <a class="code" href="decisions.html#D-035">D-035</a>; sau <a class="code" href="decisions.html#D-035">D-035</a> bảng này nên gắn với binh chủng thay vì loài. K là không, Y là yếu, M là mạnh:</p>
+<div class="tw wide"><table><thead><tr><th>Loài</th><th>Đi bộ</th><th>Leo trèo</th><th>Bơi</th><th>Bay</th><th>Đào</th></tr></thead><tbody>
+<tr><td>Chó</td><td>M</td><td>K</td><td>Y</td><td>K</td><td>Y</td></tr>
+<tr><td>Mèo</td><td>M</td><td>M</td><td>K</td><td>K</td><td>K</td></tr>
+<tr><td>Kiến</td><td>Y</td><td>M</td><td>K</td><td>K</td><td>M</td></tr>
+<tr><td>Bồ câu</td><td>Y</td><td>K</td><td>K</td><td>M</td><td>K</td></tr>
+<tr><td>Gà</td><td>M</td><td>K</td><td>K</td><td>Y</td><td>K</td></tr>
+<tr><td>Vịt</td><td>Y</td><td>K</td><td>M</td><td>Y</td><td>K</td></tr>
+</tbody></table></div>
+<p>Đọc bảng: &quot;yếu&quot; nghĩa là làm được nhưng tốn nhiều bước hơn hoặc chỉ đi được quãng ngắn. Item phụ trợ là thứ nâng một ô từ K lên Y hoặc M trong một thời gian.</p>
+<h2 id="4-tinh-suc-manh"><a class="anchor" href="#4-tinh-suc-manh">#</a>4. Tính sức mạnh</h2>
+<div class="tw"><table><thead><tr><th></th><th>Nội dung</th><th>Phase</th></tr></thead><tbody>
+<tr><td class="c-status"><span class="pill p-draft">Đề xuất</span></td><td>Các chỉ số: công, thủ, né tránh, máu, ...; tham khảo game gốc (<a class="code" href="ideas.html#I-172">I-172</a>)</td><td>1</td></tr>
+<tr><td class="c-status"><span class="pill p-fixed">Đã chốt</span></td><td>Không làm bạo kích (<a class="code" href="ideas.html#I-173">I-173</a>, <a class="code" href="decisions.html#D-014">D-014</a>)</td><td class="c-none">–</td></tr>
+<tr><td class="c-status"><span class="pill p-draft">Đề xuất</span></td><td>Tận dụng địa hình để tăng sức mạnh (<a class="code" href="ideas.html#I-172">I-172</a>)</td><td>1</td></tr>
+<tr><td class="c-status"><span class="pill p-draft">Đề xuất</span></td><td>Sát thương = công x máu còn lại / 10, trừ thủ, trừ che chắn địa hình; ra số nguyên, hiện trước khi xác nhận (<a class="code" href="ideas.html#I-194">I-194</a>). Phần nhân theo máu còn lại đã thay bằng số con (<a class="code" href="decisions.html#D-034">D-034</a>); thứ tự tính nháp mới nhất ở <a href="units.html">Binh chủng</a> phần 6 (<a class="code" href="ideas.html#I-351">I-351</a>); công và thủ có là con số riêng hay không thì chưa chốt (<a class="code" href="ideas.html#I-323">I-323</a>)</td><td>1</td></tr>
+<tr><td class="c-status"><span class="pill p-fixed">Đã chốt</span></td><td>Máu và số con là hai chỉ số riêng: máu hết thì quân bị diệt; số con dùng khi chiếm công trình và giảm theo máu. Ví dụ kiến 30 con, tổng máu 300, mỗi con 10 máu; mất 100 máu thì còn 200 máu, 20 con (<a class="code" href="ideas.html#I-324">I-324</a>, <a class="code" href="decisions.html#D-033">D-033</a>)</td><td>1</td></tr>
+<tr><td class="c-status"><span class="pill p-draft">Đề xuất</span></td><td>Số con = máu còn lại chia máu mỗi con, làm tròn lên (<a class="code" href="ideas.html#I-325">I-325</a>). Mỗi loài có số con và máu mỗi con riêng; loài đông con chiếm nhà nhanh hơn (<a class="code" href="ideas.html#I-326">I-326</a>)</td><td>1</td></tr>
+<tr><td class="c-status"><span class="pill p-fixed">Đã chốt</span></td><td>Sức đánh của đội giảm theo số con còn lại (<a class="code" href="ideas.html#I-328">I-328</a>, <a class="code" href="decisions.html#D-034">D-034</a>). Công thức nháp: sát thương lúc đủ đội x số con còn lại / số con ban đầu (<a class="code" href="ideas.html#I-330">I-330</a>)</td><td>1</td></tr>
+<tr><td class="c-status"><span class="pill p-draft">Đề xuất</span></td><td>Cần để ý khi cân bằng: đánh trước làm đội kia mất con nên đòn phản yếu đi; đội né được thì giữ nguyên số con nên phản đòn đủ lực (<a class="code" href="ideas.html#I-331">I-331</a>)</td><td>1</td></tr>
+<tr><td class="c-status"><span class="pill p-fixed">Đã chốt</span></td><td>Né là xác suất cộng dồn, mọi quân đều có: bị đánh mà không né được thì tỷ lệ cộng thêm đúng bằng tỷ lệ gốc, né được thì về gốc. Quân né cao thì các chỉ số khác thấp (<a class="code" href="ideas.html#I-231">I-231</a>, <a class="code" href="ideas.html#I-236">I-236</a>, <a class="code" href="ideas.html#I-237">I-237</a>, <a class="code" href="decisions.html#D-019">D-019</a>)</td><td>1</td></tr>
+<tr><td class="c-status"><span class="pill p-hold">Đã thay</span></td><td>Né không dùng xác suất (<a class="code" href="ideas.html#I-193">I-193</a>, <a class="code" href="decisions.html#D-016">D-016</a>): bị thay bởi <a class="code" href="decisions.html#D-019">D-019</a></td><td class="c-none">–</td></tr>
+<tr><td class="c-status"><span class="pill p-hold">Gác lại</span></td><td>Năm phương án không ngẫu nhiên ở bên dưới (<a class="code" href="ideas.html#I-210">I-210</a> đến <a class="code" href="ideas.html#I-214">I-214</a>) và thanh né (<a class="code" href="ideas.html#I-228">I-228</a>)</td><td class="c-none">–</td></tr>
+<tr><td class="c-status"><span class="pill p-fixed">Đã chốt</span></td><td>Mồi né (<a class="code" href="ideas.html#I-238">I-238</a>): để nguyên, không thêm luật chặn; thử trên prototype rồi xét lại (<a class="code" href="decisions.html#D-020">D-020</a>)</td><td>1</td></tr>
+<tr><td class="c-status"><span class="pill p-draft">Đề xuất</span></td><td>Ở vùng 1 chỉ mèo có né (<a class="code" href="ideas.html#I-216">I-216</a>)</td><td>1</td></tr>
+<tr><td class="c-status"><span class="pill p-draft">Đề xuất</span></td><td>Loạt gợi ý về chỉ số: công và thủ theo cách lai (số gốc lấy từ bảng, Công và Thủ là phần trăm cộng thêm, che chắn nhập vào Thủ) hoặc cách mỗi con một đòn (<a class="code" href="ideas.html#I-394">I-394</a> đến <a class="code" href="ideas.html#I-398">I-398</a>); các chỉ số có thể thêm như sức phản đòn, xuyên che chắn, hệ số chiếm, chỗ, tầm nhìn (<a class="code" href="ideas.html#I-399">I-399</a> đến <a class="code" href="ideas.html#I-406">I-406</a>); cách đặt con số (<a class="code" href="ideas.html#I-407">I-407</a> đến <a class="code" href="ideas.html#I-410">I-410</a>); cách hiện cho người chơi (<a class="code" href="ideas.html#I-411">I-411</a> đến <a class="code" href="ideas.html#I-414">I-414</a>); cường hoá và độ khó (<a class="code" href="ideas.html#I-415">I-415</a> đến <a class="code" href="ideas.html#I-417">I-417</a>); các chỉ số khuyên chưa nên thêm (<a class="code" href="ideas.html#I-418">I-418</a>). Chưa ý nào được chốt. Bảng brainstorm: <a href="brainstorm.html">brainstorm.html</a>, chủ đề 15</td><td>1, 5, 9</td></tr>
+</tbody></table></div>
+<p>Lý do của <a class="code" href="ideas.html#I-193">I-193</a>: đã bỏ bạo kích để tránh may rủi thì né theo xác suất cũng là may rủi cùng loại. Một đòn trượt vì xui làm người chơi thấy thua oan, trái với tiêu chí 3 (hiểu vì sao thắng thua).</p>
+<h3 id="nam-phuong-an-tinh-ne-tranh"><a class="anchor" href="#nam-phuong-an-tinh-ne-tranh">#</a>Năm phương án tính né tránh</h3>
+<p>Đề xuất ngày 2026-11-13, chờ chọn. Cả năm đều không dùng xác suất (<a class="code" href="decisions.html#D-016">D-016</a>).</p>
+<div class="tw"><table><thead><tr><th>Phương án</th><th>Luật</th><th>Điểm mạnh</th><th>Điểm yếu</th></tr></thead><tbody>
+<tr><td>A. Trừ thẳng (<a class="code" href="ideas.html#I-210">I-210</a>)</td><td>Mỗi đòn nhận vào bị trừ N sát thương</td><td>Dễ hiểu nhất</td><td>Giống hệt chỉ số thủ, nên thừa một chỉ số. Đòn nhỏ thành 0: quân yếu vô dụng trước quân có né</td></tr>
+<tr><td>B. Phần trăm (<a class="code" href="ideas.html#I-211">I-211</a>)</td><td>Mỗi đòn giảm 20% hoặc 40%, làm tròn</td><td>Công bằng với đòn to lẫn đòn nhỏ</td><td>Khó nhẩm; với thang 0 đến 10 thì làm tròn hay cho kết quả bất ngờ</td></tr>
+<tr><td>C. Lượt né (<a class="code" href="ideas.html#I-212">I-212</a>)</td><td>Mỗi lượt của địch, đòn đầu tiên chỉ gây một nửa (làm tròn lên); các đòn sau gây đủ</td><td>Thứ tự đánh thành lựa chọn; quân rẻ có việc: đánh trước để phá né</td><td>Phải hiện rõ trên quân là còn né hay đã hết</td></tr>
+<tr><td>D. Cần chỗ để né (<a class="code" href="ideas.html#I-213">I-213</a>)</td><td>Trừ 2 sát thương khi còn ít nhất 2 ô trống kề bên; bị vây thì mất né</td><td>Thưởng cho việc bao vây, vị trí quan trọng hơn</td><td>Khó nhìn ra nhất: phải đếm ô trống quanh quân</td></tr>
+<tr><td>E. Trần sát thương (<a class="code" href="ideas.html#I-214">I-214</a>)</td><td>Một đòn không bao giờ gây quá 4 máu</td><td>Khác hẳn thủ: thủ chặn đòn nhỏ, né chặn đòn lớn. Không cần nhớ trạng thái</td><td>Quân mạnh mất tác dụng trước quân có né; phải có nhiều đòn nhỏ mới hạ được</td></tr>
+</tbody></table></div>
+<p>Cùng một tình huống cho cả năm: mèo đầy máu, trong lượt của địch bị chó đánh (7 sát thương) và kiến đánh (2 sát thương).</p>
+<div class="tw wide"><table><thead><tr><th>Phương án</th><th>Chó đánh</th><th>Kiến đánh</th><th>Mèo mất tổng cộng</th><th>Ghi chú</th></tr></thead><tbody>
+<tr><td>Không có né</td><td>7</td><td>2</td><td>9</td><td></td></tr>
+<tr><td>A, né 2</td><td>5</td><td>0</td><td>5</td><td>Kiến không làm gì được</td></tr>
+<tr><td>B, giảm 40%</td><td>4</td><td>1</td><td>5</td><td>7 x 0,6 = 4,2 làm tròn 4; 2 x 0,6 = 1,2 làm tròn 1</td></tr>
+<tr><td>C, chó đánh trước</td><td>4</td><td>2</td><td>6</td><td>Né bị chó &quot;tiêu&quot; mất</td></tr>
+<tr><td>C, kiến đánh trước</td><td>7</td><td>1</td><td>8</td><td>Kiến phá né, chó đánh đủ</td></tr>
+<tr><td>D, mèo còn chỗ né</td><td>5</td><td>0</td><td>5</td><td>Như phương án A</td></tr>
+<tr><td>D, mèo bị vây</td><td>7</td><td>2</td><td>9</td><td>Mất né hoàn toàn</td></tr>
+<tr><td>E, trần 4</td><td>4</td><td>2</td><td>6</td><td></td></tr>
+</tbody></table></div>
+<p>Nhận xét:</p>
+<ul><li><strong>Khuyên chọn C.</strong> Nó là phương án duy nhất mà người chơi đối diện quân có né phải nghĩ thêm một bước (đánh bằng con nào trước), tức là thêm lựa chọn đáng cân nhắc (tiêu chí 1) mà không thêm phép tính. Nó cũng cho quân rẻ như kiến một vai trò trong đánh nhau.</li><li><strong>Lựa chọn thứ hai là E.</strong> Luật một câu, không có trạng thái phải nhớ, và làm thủ với né thành hai chỉ số khác nhau thật sự.</li><li><strong>Không khuyên A:</strong> nếu né chỉ là trừ thẳng thì nên gộp luôn vào thủ, đỡ một chỉ số.</li></ul>
+<h3 id="ne-cua-mot-doi-2026-11-13"><a class="anchor" href="#ne-cua-mot-doi-2026-11-13">#</a>Né của một đội (2026-11-13)</h3>
+<p>Tham khảo game gốc và dòng game Super Robot (<a class="code" href="ideas.html#I-217">I-217</a> đến <a class="code" href="ideas.html#I-220">I-220</a>):</p>
+<ul><li>Mỗi quân là một <strong>đội</strong> nhiều con, ví dụ chuồn chuồn 10 đến 15 con.</li><li>Có hai dạng né: <strong>né một phần</strong> (10 sát thương còn 4, thể hiện bằng một phần số con thoát được) và <strong>né hoàn toàn</strong>.</li><li>Hai dạng nối với nhau bằng một luật: nếu sau khi né một phần mà sát thương còn lại vẫn đủ hạ cả đội thì chuyển thành né hoàn toàn.</li></ul>
+<p>Ví dụ với mức né &quot;10 còn 4&quot; (giảm 60%), đội chuồn chuồn bị bắn một đòn 10 sát thương:</p>
+<div class="tw"><table><thead><tr><th>Đội còn</th><th>Sát thương sau khi né một phần</th><th>Kết quả</th><th>Dạng né</th></tr></thead><tbody>
+<tr><td>10 con</td><td>4</td><td>Còn 6 con</td><td>Một phần</td></tr>
+<tr><td>6 con</td><td>4</td><td>Còn 2 con</td><td>Một phần</td></tr>
+<tr><td>5 con</td><td>4</td><td>Còn 1 con</td><td>Một phần</td></tr>
+<tr><td>4 con</td><td>4, đủ hạ cả đội</td><td>Còn 4 con</td><td>Hoàn toàn</td></tr>
+<tr><td>2 con</td><td>4, đủ hạ cả đội</td><td>Còn 2 con</td><td>Hoàn toàn</td></tr>
+</tbody></table></div>
+<p><strong>Chỗ còn thiếu: khi nào né kích hoạt?</strong> Luật trên chưa nói đòn nào được né. Có ba khả năng:</p>
+<ul><li>Né luôn kích hoạt: theo dòng cuối của bảng, đội có né không bao giờ chết.</li><li>Né kích hoạt theo xác suất: trái với <a class="code" href="decisions.html#D-016">D-016</a> (không dùng xác suất), và ở lúc đội còn ít con nó thành đúng kiểu &quot;hụt hoặc chết&quot; may rủi nhất.</li><li>Né kích hoạt theo một luật cố định mà người chơi nhìn thấy trước. Đây là hướng được đề xuất.</li></ul>
+<p>Ba cách kích hoạt cố định:</p>
+<div class="tw"><table><thead><tr><th>Cách</th><th>Luật</th><th>Nhận xét</th></tr></thead><tbody>
+<tr><td>Lượt né (<a class="code" href="ideas.html#I-221">I-221</a>), phương án gọn nhất</td><td>Mỗi lượt của địch, đòn đầu tiên đánh vào đội được né; các đòn sau gây đủ</td><td>Muốn hạ đội có né phải đánh hai đòn trong một lượt: đòn đầu để phá né, đòn sau để hạ. Người chơi thấy trước toàn bộ</td></tr>
+<tr><td>Số lần né mỗi màn (<a class="code" href="ideas.html#I-222">I-222</a>)</td><td>Mỗi đội có ví dụ 2 lần né, hồi ở nhà cứu thương</td><td>Gần với lệnh né chắc chắn của dòng game robot; thêm một con số phải theo dõi trên mỗi đội</td></tr>
+<tr><td>Chỉ né đòn bắn xa (<a class="code" href="ideas.html#I-223">I-223</a>)</td><td>Đòn bắn xa thì né, đòn đánh gần thì không</td><td>Dễ hiểu, nhưng quân bắn xa gần như vô dụng trước quân có né</td></tr>
+</tbody></table></div>
+<p>Ghép ý này với lượt né, đội chuồn chuồn còn 2 con bị hai quân địch bắn trong cùng một lượt:</p>
+<ol><li>Đòn đầu: 10 sát thương, né một phần còn 4, vẫn đủ hạ cả đội nên né hoàn toàn. Đội còn 2 con.</li><li>Đòn thứ hai: không còn né, nhận đủ. Đội bị hạ.</li></ol>
+<p><strong>Một điểm lạ của luật &quot;chuyển thành né hoàn toàn&quot;:</strong> trong bảng trên, đội còn 5 con kết thúc với 1 con, nhưng đội còn 4 con lại kết thúc với 4 con. Đội yếu hơn ra khỏi cùng một đòn lại khoẻ hơn. Có thể chấp nhận (đội ít con thì dễ lẩn hết), hoặc dùng biến thể <a class="code" href="ideas.html#I-224">I-224</a>: đòn được né không bao giờ hạ cả đội, luôn còn ít nhất 1 con. Với biến thể này đội 5 con và đội 4 con đều còn 1 con.</p>
+<p><strong>Làm rõ thêm (<a class="code" href="ideas.html#I-227">I-227</a>):</strong> né gồm hai chỉ số.</p>
+<ul><li><strong>Tỷ lệ né:</strong> khả năng né được một đòn, không phải 100% (ví dụ 5%).</li><li><strong>Tỷ lệ giảm sát thương:</strong> khi né được thì đòn giảm bao nhiêu.</li></ul>
+<p>Tỷ lệ né hiểu theo nghĩa xác suất thì trái với <a class="code" href="decisions.html#D-016">D-016</a>. Ba đường đi, chờ chọn:</p>
+<div class="tw"><table><thead><tr><th>Đường</th><th>Tỷ lệ né nghĩa là gì</th><th>Hệ quả</th></tr></thead><tbody>
+<tr><td>Xác suất thật</td><td>Mỗi đòn tung ngẫu nhiên</td><td>Phải đảo <a class="code" href="decisions.html#D-016">D-016</a>. Đây sẽ là yếu tố may rủi duy nhất trong đánh nhau. Cần các điều kiện ở <a class="code" href="ideas.html#I-229">I-229</a></td></tr>
+<tr><td>Thanh né (<a class="code" href="ideas.html#I-228">I-228</a>), nên chọn</td><td>Mỗi lần bị đánh thanh né tăng thêm đúng tỷ lệ né; đầy 100 thì đòn kế được né</td><td>Giữ <a class="code" href="decisions.html#D-016">D-016</a> và giữ đủ hai chỉ số. Tỷ lệ 25% là cứ 4 đòn né 1 đòn, ai cũng thấy trước</td></tr>
+<tr><td>Đòn đầu mỗi lượt (<a class="code" href="ideas.html#I-221">I-221</a>)</td><td>Không còn chỉ số tỷ lệ né, chỉ còn tỷ lệ giảm sát thương</td><td>Giữ <a class="code" href="decisions.html#D-016">D-016</a>, luật gọn nhất, nhưng mất một chỉ số</td></tr>
+</tbody></table></div>
+<p>Ví dụ thanh né với tỷ lệ né 50% và tỷ lệ giảm 60%: đòn thứ nhất trúng đủ, thanh lên 50; đòn thứ hai trúng đủ, thanh lên 100; đòn thứ ba được né, 10 sát thương còn 4, thanh về 0.</p>
+<p>Dù chọn đường nào, tỷ lệ né 5% là quá thấp cho một ván 8 đến 15 lượt (<a class="code" href="ideas.html#I-230">I-230</a>).</p>
+<p><strong>Né cộng dồn (<a class="code" href="ideas.html#I-231">I-231</a>, đã chốt ở <a class="code" href="decisions.html#D-019">D-019</a>):</strong> mỗi lần bị đánh mà không né được thì lần sau tỷ lệ né được cộng thêm đúng bằng tỷ lệ gốc; né được thì về lại tỷ lệ gốc. Kiến gốc 2%: 2%, 4%, 6%, ... cho tới khi né được.</p>
+<p>Đây là xác suất; <a class="code" href="decisions.html#D-016">D-016</a> đã bị thay bởi <a class="code" href="decisions.html#D-019">D-019</a>. So với xác suất thường, cách này công bằng hơn: không thể xui mãi, và sau một lần né thì tỷ lệ tụt về gốc nên khó né liên tiếp.</p>
+<p>Số đã tính (<a class="code" href="ideas.html#I-232">I-232</a>):</p>
+<div class="tw wide"><table><thead><tr><th>Tỷ lệ gốc</th><th>Trung bình bao nhiêu đòn thì né được một lần</th><th>Tỷ lệ né thực tế</th><th>Chắc chắn né ở đòn thứ</th><th>Khả năng né ít nhất một lần trong 4 đòn</th></tr></thead><tbody>
+<tr><td>2%</td><td>8,5</td><td>khoảng 12%</td><td>50</td><td>19%</td></tr>
+<tr><td>5%</td><td>5,3</td><td>khoảng 19%</td><td>20</td><td>42%</td></tr>
+<tr><td>10%</td><td>3,7</td><td>khoảng 27%</td><td>10</td><td>70%</td></tr>
+<tr><td>15%</td><td>2,9</td><td>khoảng 34%</td><td>7</td><td>87%</td></tr>
+<tr><td>20%</td><td>2,5</td><td>khoảng 40%</td><td>5</td><td>96%</td></tr>
+</tbody></table></div>
+<p>Bốn vấn đề cần biết:</p>
+<ol><li><strong>Vẫn là may rủi.</strong> Phần xem trước không còn cho một con số chắc chắn, mà phải cho hai kết quả kèm tỷ lệ.</li><li><strong>Con số gốc không phải là tỷ lệ né thật.</strong> Ghi &quot;2%&quot; nhưng thực tế né khoảng 12%. Phải hiện tỷ lệ hiện tại trên quân, không chỉ tỷ lệ gốc (<a class="code" href="ideas.html#I-233">I-233</a>).</li><li><strong>Tỷ lệ gốc thấp thì gần như không ai thấy né.</strong> Một đội thường chỉ bị đánh 3 đến 5 đòn là hết. Với gốc 2%, phần lớn các đội chết mà chưa né được lần nào.</li><li><strong>Ghép với luật &quot;còn ít con thì né hoàn toàn&quot; (<a class="code" href="ideas.html#I-220">I-220</a>) thì đòn kết liễu thành tung xúc xắc</strong> (<a class="code" href="ideas.html#I-235">I-235</a>): né được thì đội sống nguyên, không thì chết.</li></ol>
+<p>Điểm hay của cách này: tỷ lệ tăng dần và ai cũng thấy, nên bên tấn công có một lựa chọn là cho quân rẻ đánh trước vào đội đang có tỷ lệ né cao, để nếu bị né thì chỉ mất đòn rẻ và tỷ lệ tụt về gốc.</p>
+<p><strong>Chuyện mồi né (<a class="code" href="ideas.html#I-238">I-238</a>, đang suy nghĩ):</strong> người chơi cho quân rẻ đánh trước vào đội đang có tỷ lệ né cao, để nếu bị né thì chỉ mất đòn rẻ và tỷ lệ tụt về gốc cho đòn chính.</p>
+<p>Phép tính (<a class="code" href="ideas.html#I-239">I-239</a>). Gọi tỷ lệ né hiện tại của mục tiêu là c, tỷ lệ gốc là p:</p>
+<ul><li>Đánh thẳng đòn chính: bị né với khả năng c.</li><li>Mồi trước rồi mới đánh đòn chính: bị né với khả năng c + p − c x c.</li></ul>
+<p>Vậy mồi chỉ có lợi khi c lớn hơn căn bậc hai của p. Dưới ngưỡng đó, đòn mồi trượt né sẽ cộng thêm tỷ lệ và làm đòn chính dễ bị né hơn.</p>
+<div class="tw"><table><thead><tr><th>Tỷ lệ gốc</th><th>Mồi có lợi khi tỷ lệ hiện tại trên</th><th>Tức là sau bao nhiêu đòn liên tiếp không né được</th></tr></thead><tbody>
+<tr><td>1%</td><td>10%</td><td>10</td></tr>
+<tr><td>2%</td><td>14%</td><td>7</td></tr>
+<tr><td>5%</td><td>22%</td><td>4</td></tr>
+<tr><td>10%</td><td>32%</td><td>3</td></tr>
+<tr><td>20%</td><td>45%</td><td>2</td></tr>
+</tbody></table></div>
+<p>Hai điều rút ra:</p>
+<ul><li>Với tỷ lệ gốc nhỏ như 1% đến 2% đã chọn, mồi né gần như không bao giờ đáng làm, vì một đội hiếm khi sống qua 7 đến 10 đòn.</li><li>Mồi né đã có giá sẵn (<a class="code" href="ideas.html#I-247">I-247</a>, theo ý phản đòn ở <a class="code" href="ideas.html#I-246">I-246</a>): đội né được thì còn nhiều con hơn nên phản đòn mạnh hơn, và quân mồi cận chiến phải ăn đòn phản đó. Quân bắn xa không bị phản đòn nên thành quân chuyên phá né.</li></ul>
+<p>Đã chọn để nguyên và thử trên prototype (<a class="code" href="decisions.html#D-020">D-020</a>). Các cách xử lý dưới đây gác lại, dùng nếu sau khi thử vẫn thấy mồi né là vấn đề:</p>
+<div class="tw"><table><thead><tr><th>Cách</th><th>Luật</th><th>Nhận xét</th></tr></thead><tbody>
+<tr><td>Để nguyên (<a class="code" href="ideas.html#I-241">I-241</a>), nên chọn</td><td>Không thêm luật</td><td>Mồi là lựa chọn có điều kiện và có giá; thử trên prototype rồi mới quyết</td></tr>
+<tr><td>Đòn yếu không tính (<a class="code" href="ideas.html#I-242">I-242</a>)</td><td>Đòn dưới 2 sát thương không kích hoạt né, không cộng dồn</td><td>Chặn việc mồi bằng quân gần như vô hại</td></tr>
+<tr><td>Né xong giảm một nửa (<a class="code" href="ideas.html#I-243">I-243</a>)</td><td>Né được thì tỷ lệ giảm một nửa, không về gốc</td><td>Mồi kém hiệu quả; tỷ lệ né thực tế tăng, phải tính lại</td></tr>
+<tr><td>Cộng dồn trong một lượt (<a class="code" href="ideas.html#I-244">I-244</a>)</td><td>Đầu lượt sau về gốc</td><td>Ít thứ phải nhớ; né hiếm hơn nhiều</td></tr>
+<tr><td>Né xong phản mạnh (<a class="code" href="ideas.html#I-245">I-245</a>)</td><td>Đội vừa né được thì đòn phản mạnh hơn</td><td>Tăng giá của việc đánh hụt</td></tr>
+</tbody></table></div>
+<p><strong>Công cụ cân bằng (<a class="code" href="ideas.html#I-240">I-240</a>):</strong> giá trị của né gần bằng tỷ lệ né thực tế nhân tỷ lệ giảm sát thương. Gốc 10% (thực tế 27%) với mức giảm 60% thì đội đó chịu ít hơn khoảng 16% sát thương; các chỉ số khác của nó nên thấp đi tương ứng.</p>
+<p><strong>Về hình ảnh (<a class="code" href="ideas.html#I-225">I-225</a>, <a class="code" href="ideas.html#I-226">I-226</a>):</strong> nên để mỗi đội đúng 10 con và máu chính là số con, để nhìn là biết máu. Ô trên màn hình dọc quá nhỏ cho 10 con, nên trên bản đồ hiện 1 đến 3 con đại diện kèm con số; cả đội và cảnh một phần số con né đi hiện trong một khung đánh nhau ngắn, bỏ qua được.</p>
+<h2 id="5-cu-diem-toa-nha"><a class="anchor" href="#5-cu-diem-toa-nha">#</a>5. Cứ điểm (toà nhà)</h2>
+<div class="tw"><table><thead><tr><th></th><th>Nội dung</th><th>Phase</th></tr></thead><tbody>
+<tr><td class="c-status"><span class="pill p-draft">Đề xuất</span></td><td>Nhiều loại nhà, mỗi loại một chức năng (<a class="code" href="ideas.html#I-177">I-177</a>)</td><td>1, 5</td></tr>
+<tr><td class="c-status"><span class="pill p-draft">Đề xuất</span></td><td>Nhà chính: mỗi bên một căn lúc đầu màn, cho nhiều tài nguyên (<a class="code" href="ideas.html#I-178">I-178</a>)</td><td>1</td></tr>
+<tr><td class="c-status"><span class="pill p-fixed">Đã chốt</span></td><td>Nhà chính chỉ là một loại nhà có máu và tài nguyên mỗi lượt vượt trội, không có luật riêng. Một số màn có thêm 1 đến 2 nhà loại này trên map để bên chiếm được snowball (<a class="code" href="ideas.html#I-206">I-206</a>, <a class="code" href="decisions.html#D-017">D-017</a>)</td><td>1</td></tr>
+<tr><td class="c-status"><span class="pill p-draft">Đề xuất</span></td><td>Nhà lớn trung lập đặt giữa bản đồ, cách đều hai bên, làm điểm tranh chấp chính (<a class="code" href="ideas.html#I-208">I-208</a>)</td><td>1, 3</td></tr>
+<tr><td class="c-status"><span class="pill p-draft">Đề xuất</span></td><td>Nhà thường: to, vừa, nhỏ; cho tài nguyên cố định tuỳ loại (<a class="code" href="ideas.html#I-179">I-179</a>)</td><td>1</td></tr>
+<tr><td class="c-status"><span class="pill p-draft">Đề xuất</span></td><td>Nhà cứu thương (<a class="code" href="ideas.html#I-180">I-180</a>)</td><td>5</td></tr>
+<tr><td class="c-status"><span class="pill p-draft">Đề xuất</span></td><td>Nhà phòng thủ mạnh (<a class="code" href="ideas.html#I-181">I-181</a>)</td><td>5</td></tr>
+<tr><td class="c-status"><span class="pill p-draft">Đề xuất</span></td><td>Thông số: máu, tỷ lệ hồi máu, kháng chiếm, tỷ lệ cộng từng loại tài nguyên (<a class="code" href="ideas.html#I-182">I-182</a>)</td><td>1</td></tr>
+<tr><td class="c-status"><span class="pill p-draft">Đề xuất</span></td><td>Thông số gợi ý thêm (<a class="code" href="ideas.html#I-197">I-197</a>), xem bảng bên dưới</td><td>1, 5</td></tr>
+<tr><td class="c-status"><span class="pill p-fixed">Đã chốt</span></td><td>Chỉ quân lính bộ chiếm được nhà (<a class="code" href="ideas.html#I-269">I-269</a>, <a class="code" href="decisions.html#D-026">D-026</a>, thay <a class="code" href="decisions.html#D-022">D-022</a>)</td><td>1</td></tr>
+<tr><td class="c-status"><span class="pill p-draft">Đề xuất</span></td><td>Loài nào là lính bộ: &quot;chiếm được nhà&quot; là một cờ theo loài; vùng 1 chỉ kiến chiếm được, chó và mèo thì không (<a class="code" href="ideas.html#I-270">I-270</a>). Để dành: sẽ bàn khi tới phần phân chia binh chủng</td><td>1</td></tr>
+<tr><td class="c-status"><span class="pill p-fixed">Đã chốt</span></td><td>Luật chiếm theo game gốc (<a class="code" href="decisions.html#D-027">D-027</a>): chiếm là một lệnh riêng, lượt đó quân không đánh được (<a class="code" href="ideas.html#I-265">I-265</a>); mỗi lượt trừ máu nhà một lượng bằng máu của quân đang chiếm (<a class="code" href="ideas.html#I-198">I-198</a>); quân chiếm rời ô hoặc bị hạ thì máu nhà về đầy ngay (<a class="code" href="ideas.html#I-266">I-266</a>); quân địch đang đứng trên nhà thì nhà đó không gọi được quân (<a class="code" href="ideas.html#I-264">I-264</a>)</td><td>1</td></tr>
+<tr><td class="c-status"><span class="pill p-fixed">Đã chốt</span></td><td>Nhà bị chiếm xong thì đổi chủ và đầy máu lại ngay (<a class="code" href="ideas.html#I-258">I-258</a>, <a class="code" href="decisions.html#D-024">D-024</a>)</td><td>1</td></tr>
+<tr><td class="c-status"><span class="pill p-fixed">Đã chốt</span></td><td>Nhà nào gọi được quân là tuỳ cấu hình của nhà đó (<a class="code" href="ideas.html#I-254">I-254</a>, <a class="code" href="decisions.html#D-023">D-023</a>)</td><td>1</td></tr>
+<tr><td class="c-status"><span class="pill p-draft">Đề xuất</span></td><td>Mỗi nhà là một bộ cấu hình; các loại nhà trong bảng dưới chỉ là cấu hình mẫu, từng màn chỉnh riêng được (<a class="code" href="ideas.html#I-255">I-255</a>, <a class="code" href="ideas.html#I-256">I-256</a>)</td><td>1, 3</td></tr>
+<tr><td class="c-status"><span class="pill p-fixed">Đã chốt</span></td><td>Nhà đang bị chiếm dở vẫn cho tài nguyên (<a class="code" href="ideas.html#I-260">I-260</a>, <a class="code" href="decisions.html#D-025">D-025</a>)</td><td>1</td></tr>
+<tr><td class="c-status"><span class="pill p-fixed">Đã chốt</span></td><td>&quot;Chiếm dở&quot; nghĩa là: thanh máu nhà đã bị trừ nhưng chưa về 0 nên chưa đổi chủ; tài nguyên vẫn về chủ hiện tại, đủ số; bên đang chiếm chưa nhận gì; nhà trung lập không cho ai (<a class="code" href="ideas.html#I-261">I-261</a>, <a class="code" href="decisions.html#D-027">D-027</a>)</td><td>1</td></tr>
+<tr><td class="c-status"><span class="pill p-fixed">Đã chốt</span></td><td>&quot;Tỷ lệ hồi máu&quot; của nhà đổi nghĩa: là số máu nhà hồi mỗi đầu lượt cho quân phe mình đứng trên nó; nhà không tự hồi (<a class="code" href="ideas.html#I-272">I-272</a>, <a class="code" href="decisions.html#D-028">D-028</a>)</td><td>1</td></tr>
+<tr><td class="c-status"><span class="pill p-fixed">Đã chốt</span></td><td>Quân đứng trên nhà mình: nhà nào cũng hồi, mỗi máu tốn 10% giá quân; luật và tỷ lệ sẽ cập nhật thêm khi làm (<a class="code" href="ideas.html#I-279">I-279</a>, <a class="code" href="decisions.html#D-029">D-029</a>)</td><td>1</td></tr>
+<tr><td class="c-status"><span class="pill p-draft">Đề xuất</span></td><td>Số hồi mẫu: nhà nào cũng 2 máu mỗi lượt, nhà cứu thương 4; không đủ tài nguyên thì không hồi (<a class="code" href="ideas.html#I-282">I-282</a>)</td><td>1, 5</td></tr>
+<tr><td class="c-status"><span class="pill p-draft">Đề xuất</span></td><td>Nhân nền kinh tế lên 10 lần (kiến giá 10, nhà cho 10 đến 30 mỗi lượt) để 10% giá quân ra số nguyên (<a class="code" href="ideas.html#I-281">I-281</a>). Để dành tới lúc cập nhật tỷ lệ</td><td>1</td></tr>
+<tr><td class="c-status"><span class="pill p-fixed">Đã chốt</span></td><td>Nhà nào cũng mất ít nhất 2 lượt mới chiếm xong: nhà nhỏ 15 máu (<a class="code" href="ideas.html#I-275">I-275</a>). Kháng chiếm mặc định 0, trừ nhà phòng thủ (<a class="code" href="ideas.html#I-276">I-276</a>). <a class="code" href="decisions.html#D-030">D-030</a></td><td>1</td></tr>
+<tr><td class="c-status"><span class="pill p-fixed">Đã chốt</span></td><td>Số nhà mỗi màn ít, không nhiều như game gốc (<a class="code" href="ideas.html#I-280">I-280</a>, <a class="code" href="decisions.html#D-031">D-031</a>)</td><td>1</td></tr>
+<tr><td class="c-status"><span class="pill p-draft">Đề xuất</span></td><td>Con số nháp: bản đồ 8 x 11 có 3 đến 5 nhà ở các màn đầu, về sau 7 đến 9 (<a class="code" href="ideas.html#I-277">I-277</a>). Mỗi bên bắt đầu với 1 nhà lớn và 1 nhà nhỏ, giữa bản đồ 1 đến 3 nhà trung lập (<a class="code" href="ideas.html#I-278">I-278</a>)</td><td>1, 3</td></tr>
+<tr><td class="c-status"><span class="pill p-hold">Gác lại</span></td><td>Bỏ hẳn thông số hồi máu (<a class="code" href="ideas.html#I-271">I-271</a>); hồi máu không tốn tài nguyên (<a class="code" href="ideas.html#I-273">I-273</a>); hồi máu tốn một giá cố định (<a class="code" href="ideas.html#I-274">I-274</a>)</td><td class="c-none">–</td></tr>
+<tr><td class="c-status"><span class="pill p-hold">Gác lại</span></td><td>Nhà bị chiếm dở ngừng cho tài nguyên (<a class="code" href="ideas.html#I-262">I-262</a>), hoặc cho ít dần theo máu còn lại (<a class="code" href="ideas.html#I-263">I-263</a>)</td><td class="c-none">–</td></tr>
+<tr><td class="c-status"><span class="pill p-hold">Gác lại</span></td><td>Mọi quân mặt đất chiếm được nhà (<a class="code" href="ideas.html#I-251">I-251</a>, <a class="code" href="decisions.html#D-022">D-022</a> đã bị thay); chỉ số &quot;sức chiếm&quot; theo loài (<a class="code" href="ideas.html#I-268">I-268</a>)</td><td class="c-none">–</td></tr>
+</tbody></table></div>
+<p>Ví dụ một lần chiếm theo số nháp: nhà thường to của bên A có 20 máu, mỗi lượt cho 2 lương thực. Đội kiến 8 con của bên B đứng lên nhà và ra lệnh chiếm mỗi lượt. Nếu giữa chừng đội kiến rời ô hoặc bị hạ thì máu nhà về lại 20 ngay.</p>
+<div class="tw"><table><thead><tr><th>Lượt</th><th>Máu nhà</th><th>Chủ nhà</th><th>Lương thực về ai</th></tr></thead><tbody>
+<tr><td>Trước khi bị chiếm</td><td>20</td><td>A</td><td>A nhận 2</td></tr>
+<tr><td>B chiếm lượt 1</td><td>12</td><td>A (đang bị chiếm dở)</td><td>A vẫn nhận 2</td></tr>
+<tr><td>B chiếm lượt 2</td><td>4</td><td>A (đang bị chiếm dở)</td><td>A vẫn nhận 2</td></tr>
+<tr><td>B chiếm lượt 3</td><td>0, đầy lại 20</td><td>B</td><td>B nhận 2</td></tr>
+</tbody></table></div>
+<h3 id="so-voi-game-goc-tra-ngay-2026-11-13"><a class="anchor" href="#so-voi-game-goc-tra-ngay-2026-11-13">#</a>So với game gốc (tra ngày 2026-11-13)</h3>
+<p>Sau khi xem bảng này, đã chốt làm theo game gốc ở phần luật chiếm nhà (<a class="code" href="decisions.html#D-026">D-026</a>, <a class="code" href="decisions.html#D-027">D-027</a>). Bảng dưới đã cập nhật theo đó; các dòng còn &quot;Khác&quot; là chỗ cố ý khác game gốc và vẫn giữ.</p>
+<p>Chỉ tham khảo cơ chế. Nguồn: <a href="https://strategywiki.org/wiki/Advance_Wars%3A_Dual_Strike/Gameplay" target="_blank" rel="noopener">StrategyWiki</a>, <a href="https://www.gamespot.com/articles/advance-wars-2-black-hole-rising-walkthrough/1100-6072205" target="_blank" rel="noopener">GameSpot</a>, <a href="https://advancewars.fandom.com/wiki/Base_Capture" target="_blank" rel="noopener">Advance Wars Wiki</a>. Dòng 7 là theo trí nhớ về game, các nguồn tra được không nói thẳng.</p>
+<div class="tw wide"><table><thead><tr><th>#</th><th>Điểm</th><th>Game gốc</th><th>Game mình</th><th></th></tr></thead><tbody>
+<tr><td>1</td><td>Ai chiếm được</td><td>Chỉ hai loại lính bộ</td><td>Chỉ quân lính bộ (<a class="code" href="decisions.html#D-026">D-026</a>)</td><td>Giống</td></tr>
+<tr><td>2</td><td>Thanh chiếm</td><td>Mọi nhà đều 20 điểm</td><td>Mỗi nhà một lượng máu riêng, có kháng chiếm (<a class="code" href="ideas.html#I-182">I-182</a>)</td><td>Khác</td></tr>
+<tr><td>3</td><td>Mỗi lượt trừ</td><td>Bằng máu hiện tại của quân, tối đa 10</td><td>Bằng máu của quân, tức số con còn lại của đội (<a class="code" href="decisions.html#D-027">D-027</a>)</td><td>Giống</td></tr>
+<tr><td>4</td><td>Chiếm và đánh</td><td>Chiếm là lệnh riêng, lượt đó không đánh được</td><td>Như game gốc (<a class="code" href="decisions.html#D-027">D-027</a>)</td><td>Giống</td></tr>
+<tr><td>5</td><td>Bỏ dở (rời ô hoặc bị hạ)</td><td>Thanh chiếm về đầy ngay</td><td>Như game gốc (<a class="code" href="decisions.html#D-027">D-027</a>)</td><td>Giống</td></tr>
+<tr><td>6</td><td>Chiếm xong</td><td>Đổi chủ, thanh chiếm đầy lại</td><td>Đổi chủ, đầy máu lại ngay (<a class="code" href="decisions.html#D-024">D-024</a>)</td><td>Giống</td></tr>
+<tr><td>7</td><td>Đang bị chiếm dở</td><td>Vẫn là của chủ cũ, vẫn cho tiền đủ số</td><td>Vẫn cho tài nguyên (<a class="code" href="decisions.html#D-025">D-025</a>)</td><td>Giống</td></tr>
+<tr><td>8</td><td>Địch đứng trên nhà gọi quân</td><td>Nhà đó không gọi được quân</td><td>Như game gốc (<a class="code" href="decisions.html#D-027">D-027</a>)</td><td>Giống</td></tr>
+<tr><td>9</td><td>Quân đứng trên nhà mình</td><td>Đầu lượt hồi 2 máu, tốn tiền theo số máu hồi</td><td>Chưa bàn (<a class="code" href="ideas.html#I-267">I-267</a>)</td><td class="c-status"><span class="pill p-ask">?</span></td></tr>
+<tr><td>10</td><td>Thắng</td><td>Chiếm nhà chính hoặc diệt hết quân</td><td>Chiếm hết cứ điểm, không kết thúc sớm (<a class="code" href="decisions.html#D-017">D-017</a>, <a class="code" href="decisions.html#D-018">D-018</a>)</td><td>Khác</td></tr>
+<tr><td>11</td><td>Tài nguyên</td><td>Một loại, mỗi nhà cho như nhau</td><td>Hai loại, mỗi nhà cho một lượng riêng (<a class="code" href="decisions.html#D-021">D-021</a>, <a class="code" href="ideas.html#I-182">I-182</a>)</td><td>Khác</td></tr>
+</tbody></table></div>
+<h3 id="bon-diem-con-bo-ngo-tham-khao-game-goc-tra-ngay-2026-11-13"><a class="anchor" href="#bon-diem-con-bo-ngo-tham-khao-game-goc-tra-ngay-2026-11-13">#</a>Bốn điểm còn bỏ ngỏ, tham khảo game gốc (tra ngày 2026-11-13)</h3>
+<p>Bốn điểm này tham khảo game gốc. Cột cuối là đề xuất ban đầu. Kết quả: điểm 1 và 3 chốt theo đề xuất (<a class="code" href="decisions.html#D-028">D-028</a>, <a class="code" href="decisions.html#D-030">D-030</a>); điểm 2 chọn theo game gốc, nhà nào cũng hồi và tốn 10% giá quân mỗi máu (<a class="code" href="decisions.html#D-029">D-029</a>); điểm 4 chốt hướng ít nhà (<a class="code" href="decisions.html#D-031">D-031</a>). Nguồn: <a href="https://www.giantbomb.com/games/3030-12719/" target="_blank" rel="noopener">Giant Bomb</a>, <a href="https://strategywiki.org/wiki/Advance_Wars%3A_Dual_Strike/Gameplay" target="_blank" rel="noopener">StrategyWiki</a>, <a href="https://rpghq.org/forums/viewtopic.php?p=49696" target="_blank" rel="noopener">RPGHQ</a>, <a href="https://www.destructoid.com/what-is-the-biggest-map-size-you-can-make-in-advance-wars-12-re-boot-camp/" target="_blank" rel="noopener">Destructoid</a>, <a href="https://www.ludo.guide/guide/advance-wars/design-map-restrictions" target="_blank" rel="noopener">ludo.guide</a>. Chưa tìm được số nhà của từng màn trong chiến dịch của game gốc.</p>
+<div class="tw"><table><thead><tr><th>Điểm</th><th>Game gốc</th><th>Đề xuất cho game mình</th></tr></thead><tbody>
+<tr><td>Nhà tự hồi máu</td><td>Không có. Thanh chiếm chỉ có hai trạng thái: đang bị chiếm, hoặc đầy</td><td>Bỏ nghĩa cũ; giữ thông số nhưng đổi nghĩa thành hồi máu cho quân (<a class="code" href="ideas.html#I-272">I-272</a>)</td></tr>
+<tr><td>Quân đứng trên nhà mình</td><td>Đầu lượt hồi 2 máu; mỗi máu tốn 10% giá quân; nhà nào cũng hồi (nhà thường cho quân mặt đất, sân bay cho quân bay, cảng cho tàu)</td><td>Mỗi nhà một số hồi riêng: nhà lớn 2, nhà to 1, nhà nhỏ 0, cứu thương 4. Không tốn tài nguyên (<a class="code" href="ideas.html#I-272">I-272</a>, <a class="code" href="ideas.html#I-273">I-273</a>)</td></tr>
+<tr><td>Số của các loại nhà</td><td>Nhà nào cũng như nhau: 20 điểm chiếm, cho 1000 tiền mỗi lượt (bằng giá quân rẻ nhất), che chắn 3 sao, nhà chính 4 sao. Khác nhau ở chức năng</td><td>Giữ máu và tài nguyên khác nhau; sửa hai chỗ theo game gốc: tối thiểu 2 lượt mới chiếm xong, kháng chiếm mặc định 0 (<a class="code" href="ideas.html#I-275">I-275</a>, <a class="code" href="ideas.html#I-276">I-276</a>)</td></tr>
+<tr><td>Số nhà mỗi màn</td><td>Trình dựng màn: bản đồ tối đa 30 x 20, tối đa 60 nhà, tức trần 10% số ô</td><td>5% đến 10% số ô: 3 đến 5 nhà ở màn đầu, tới 7 đến 9 về sau (<a class="code" href="ideas.html#I-277">I-277</a>, <a class="code" href="ideas.html#I-278">I-278</a>)</td></tr>
+</tbody></table></div>
+<p>Lưu ý sau <a class="code" href="decisions.html#D-033">D-033</a> (tách máu và số con): bảng dưới còn theo thang cũ, đội 10 máu. Theo thang mới thì lượng trừ mỗi lượt là số con; số nháp cho đội kiến 30 con là nhà thường nhỏ 45, nhà thường to 60, nhà lớn 90 (<a class="code" href="ideas.html#I-327">I-327</a>).</p>
+<p>Bảng thông số nhà, bản nháp 2 (theo <a class="code" href="decisions.html#D-028">D-028</a> đến <a class="code" href="decisions.html#D-030">D-030</a>; con số vẫn chỉnh được khi chơi thử):</p>
+<div class="tw wide"><table><thead><tr><th>Thông số</th><th>Nghĩa</th><th>Nhà lớn</th><th>Nhà thường nhỏ</th><th>Nhà thường to</th><th>Nhà cứu thương</th><th>Nhà phòng thủ</th></tr></thead><tbody>
+<tr><td>Máu</td><td>Hết thì đổi chủ</td><td>30</td><td>15</td><td>20</td><td>15</td><td>30</td></tr>
+<tr><td>Kháng chiếm</td><td>Giảm lượng máu bị trừ mỗi lượt</td><td>0</td><td>0</td><td>0</td><td>0</td><td>3</td></tr>
+<tr><td>Số lượt chiếm</td><td>Với đội đầy 10 máu</td><td>3</td><td>2</td><td>2</td><td>2</td><td>5</td></tr>
+<tr><td>Hồi máu cho quân</td><td>Mỗi đầu lượt, cho quân phe mình đứng trên nhà; nhà nào cũng hồi (<a class="code" href="decisions.html#D-029">D-029</a>). Số mẫu: <a class="code" href="ideas.html#I-282">I-282</a></td><td>2</td><td>2</td><td>2</td><td>4</td><td>2</td></tr>
+<tr><td>Giá hồi máu</td><td>10% giá quân cho mỗi máu (<a class="code" href="decisions.html#D-029">D-029</a>); tỷ lệ sẽ cập nhật khi làm</td><td>như nhau</td><td>như nhau</td><td>như nhau</td><td>như nhau</td><td>như nhau</td></tr>
+<tr><td>Lương thực mỗi lượt</td><td>Quân rẻ nhất giá 1</td><td>3</td><td>1</td><td>2</td><td>0</td><td>0</td></tr>
+<tr><td>Xăng mỗi lượt</td><td>Từ phase 5</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+<tr><td>Che chắn</td><td>Giảm sát thương cho quân đứng trong</td><td>3</td><td>1</td><td>2</td><td>1</td><td>4</td></tr>
+<tr><td>Gọi quân</td><td>Mặc định của cấu hình mẫu; từng nhà chỉnh được (<a class="code" href="decisions.html#D-023">D-023</a>)</td><td>Có</td><td>Không</td><td>Có</td><td>Không</td><td>Không</td></tr>
+<tr><td>Chức năng riêng</td><td></td><td>Không có (<a class="code" href="decisions.html#D-017">D-017</a>)</td><td class="c-none">–</td><td class="c-none">–</td><td>Hồi máu nhiều nhất</td><td>Bắn quân địch đứng kề</td></tr>
+</tbody></table></div>
+<p>Bảng thông số nhà, bản nháp 1 (<a class="code" href="ideas.html#I-182">I-182</a> và <a class="code" href="ideas.html#I-197">I-197</a>), đã cũ sau <a class="code" href="decisions.html#D-027">D-027</a>; giữ lại để đối chiếu:</p>
+<div class="tw wide"><table><thead><tr><th>Thông số</th><th>Nghĩa</th><th>Nhà chính</th><th>Nhà thường nhỏ</th><th>Nhà thường to</th><th>Nhà cứu thương</th><th>Nhà phòng thủ</th></tr></thead><tbody>
+<tr><td>Máu</td><td>Hết thì đổi chủ</td><td>30</td><td>10</td><td>20</td><td>15</td><td>30</td></tr>
+<tr><td>Hồi máu</td><td>Mỗi lượt không bị chiếm thì hồi. Không còn tác dụng sau <a class="code" href="decisions.html#D-027">D-027</a>, chờ quyết (<a class="code" href="ideas.html#I-271">I-271</a>)</td><td>5</td><td>5</td><td>5</td><td>5</td><td>10</td></tr>
+<tr><td>Kháng chiếm</td><td>Giảm lượng máu bị trừ mỗi lượt</td><td>2</td><td>0</td><td>0</td><td>0</td><td>3</td></tr>
+<tr><td>Lương thực mỗi lượt</td><td></td><td>3</td><td>1</td><td>2</td><td>0</td><td>0</td></tr>
+<tr><td>Xăng mỗi lượt</td><td>Từ phase 5</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+<tr><td>Che chắn</td><td>Giảm sát thương cho quân đứng trong</td><td>3</td><td>1</td><td>2</td><td>1</td><td>4</td></tr>
+<tr><td>Gọi quân</td><td>Mặc định của cấu hình mẫu; từng nhà chỉnh được (<a class="code" href="decisions.html#D-023">D-023</a>)</td><td>Có</td><td>Không</td><td>Có</td><td>Không</td><td>Không</td></tr>
+<tr><td>Chức năng riêng</td><td></td><td>Không có (<a class="code" href="decisions.html#D-017">D-017</a>)</td><td class="c-none">–</td><td class="c-none">–</td><td>Hồi 2 máu mỗi lượt cho quân đứng trong</td><td>Bắn quân địch đứng kề</td></tr>
+</tbody></table></div>
+<h2 id="6-tai-nguyen"><a class="anchor" href="#6-tai-nguyen">#</a>6. Tài nguyên</h2>
+<div class="tw"><table><thead><tr><th></th><th>Nội dung</th><th>Phase</th></tr></thead><tbody>
+<tr><td class="c-status"><span class="pill p-draft">Đề xuất</span></td><td>Hai loại: lương thực và xăng (<a class="code" href="ideas.html#I-183">I-183</a>)</td><td>1, 5</td></tr>
+<tr><td class="c-status"><span class="pill p-draft">Đề xuất</span></td><td>Mỗi loại một việc: lương thực để gọi quân, xăng để chạy item và máy móc. Các phase đầu chỉ có lương thực (<a class="code" href="ideas.html#I-196">I-196</a>)</td><td>1, 5</td></tr>
+<tr><td class="c-status"><span class="pill p-fixed">Đã chốt</span></td><td>Xăng để gọi quân có máy móc: quân thường chỉ tốn lương thực, quân cưỡi máy tốn thêm xăng; item cũng tốn xăng (<a class="code" href="ideas.html#I-248">I-248</a>, <a class="code" href="decisions.html#D-021">D-021</a>)</td><td>5</td></tr>
+</tbody></table></div>
+<h2 id="7-man-choi"><a class="anchor" href="#7-man-choi">#</a>7. Màn chơi</h2>
+<div class="tw"><table><thead><tr><th></th><th>Nội dung</th><th>Phase</th></tr></thead><tbody>
+<tr><td class="c-status"><span class="pill p-fixed">Đã chốt</span></td><td>Thắng bằng cách chiếm hết cứ điểm trên map (<a class="code" href="ideas.html#I-174">I-174</a>, <a class="code" href="decisions.html#D-017">D-017</a>). Màn có thời gian thì tạm bỏ qua</td><td>1</td></tr>
+<tr><td class="c-status"><span class="pill p-ask">?</span></td><td>Đầu màn mỗi phe có gì? (<a class="code" href="ideas.html#I-175">I-175</a>)</td><td>2</td></tr>
+<tr><td class="c-status"><span class="pill p-draft">Đề xuất</span></td><td>Mở màn: mỗi phe bắt đầu với 1 nhà chính (nhà lớn); dựa vào tài nguyên tích luỹ để tạo thêm quân, rồi chiếm các nhà trống xung quanh (<a class="code" href="ideas.html#I-295">I-295</a>)</td><td>1</td></tr>
+<tr><td class="c-status"><span class="pill p-draft">Đề xuất</span></td><td>Để mở màn không chậm: có sẵn lương thực đủ gọi 1 đến 2 quân ngay lượt đầu; nhà trống gần nhất cách nhà lớn 2 đến 3 ô (<a class="code" href="ideas.html#I-296">I-296</a>)</td><td>1</td></tr>
+<tr><td class="c-status"><span class="pill p-draft">Đề xuất</span></td><td>Nhà trống xếp thành ba vòng: sát nhà mình, giữa bản đồ, sát nhà địch; ván đi qua ba nhịp mở rộng, đụng độ, công nhà (<a class="code" href="ideas.html#I-297">I-297</a>)</td><td>1, 3</td></tr>
+<tr><td class="c-status"><span class="pill p-ask">?</span></td><td>Mang toàn bộ quân hay một số cố định chọn trước? (<a class="code" href="ideas.html#I-176">I-176</a>)</td><td>2</td></tr>
+<tr><td class="c-status"><span class="pill p-drop">Loại</span></td><td>Thắng khi chiếm nhà chính của địch (<a class="code" href="ideas.html#I-199">I-199</a>): không chọn</td><td class="c-none">–</td></tr>
+<tr><td class="c-status"><span class="pill p-drop">Loại</span></td><td>Kết thúc sớm khi một bên hết quân và hết nhà gọi quân (<a class="code" href="ideas.html#I-207">I-207</a>): không chọn, phải chiếm cho hết (<a class="code" href="decisions.html#D-018">D-018</a>)</td><td class="c-none">–</td></tr>
+<tr><td class="c-status"><span class="pill p-draft">Đề xuất</span></td><td>Đầu màn: nhà chính và vài quân xếp sẵn theo màn. Người chơi chọn trước một số loài cố định, ví dụ 4, được gọi trong màn đó (<a class="code" href="ideas.html#I-200">I-200</a>)</td><td>2</td></tr>
+<tr><td class="c-status"><span class="pill p-hold">Gác lại</span></td><td>Mục 5 trong ghi chú gốc còn một gạch đầu dòng viết dở (&quot;có&quot;): chỉ có một chữ, không đoán được ý; nhớ ra thì ghi thành ý mới</td><td class="c-none">–</td></tr>
+</tbody></table></div>
+<p>Vòng lặp một lượt và cách điều khiển trên điện thoại: xem <a href="gameplay.html">Gameplay</a>.</p>
+<h2 id="8-giu-chan"><a class="anchor" href="#8-giu-chan">#</a>8. Giữ chân</h2>
+<div class="tw"><table><thead><tr><th></th><th>Nội dung</th><th>Phase</th></tr></thead><tbody>
+<tr><td class="c-status"><span class="pill p-ask">?</span></td><td>Bắt đầu game có gì, qua mỗi màn nhận được gì? (<a class="code" href="ideas.html#I-184">I-184</a>)</td><td>6</td></tr>
+<tr><td class="c-status"><span class="pill p-draft">Đề xuất</span></td><td>Cường hoá từng binh chủng hoặc cường hoá chung (<a class="code" href="ideas.html#I-185">I-185</a>)</td><td>6</td></tr>
+<tr><td class="c-status"><span class="pill p-draft">Đề xuất</span></td><td>Mua thêm binh chủng trong shop bằng tiền thắng trận (<a class="code" href="ideas.html#I-188">I-188</a>)</td><td>6</td></tr>
+<tr><td class="c-status"><span class="pill p-draft">Đề xuất</span></td><td>Nhiệm vụ (<a class="code" href="ideas.html#I-189">I-189</a>)</td><td>6</td></tr>
+<tr><td class="c-status"><span class="pill p-draft">Đề xuất</span></td><td>Chơi lại màn đã qua để nhận tài nguyên; màn đã thắng cho skip (<a class="code" href="ideas.html#I-190">I-190</a>)</td><td>6</td></tr>
+<tr><td class="c-status"><span class="pill p-draft">Đề xuất</span></td><td>Quà hằng ngày (<a class="code" href="ideas.html#I-186">I-186</a>)</td><td>8</td></tr>
+<tr><td class="c-status"><span class="pill p-draft">Đề xuất</span></td><td>Xem quảng cáo nhận thêm thưởng (<a class="code" href="ideas.html#I-187">I-187</a>)</td><td>8</td></tr>
+<tr><td class="c-status"><span class="pill p-draft">Đề xuất</span></td><td>Thể lực: mỗi màn tốn bao nhiêu, hồi nhanh chậm thế nào (<a class="code" href="ideas.html#I-191">I-191</a>)</td><td>8</td></tr>
+<tr><td class="c-status"><span class="pill p-draft">Đề xuất</span></td><td>Cường hoá theo chiều ngang (mở kỹ năng, biến thể), hoặc cộng chỉ số có trần theo vùng (<a class="code" href="ideas.html#I-201">I-201</a>)</td><td>6</td></tr>
+<tr><td class="c-status"><span class="pill p-draft">Đề xuất</span></td><td>Loài mới mở qua cốt truyện; shop bán item và trang bị (<a class="code" href="ideas.html#I-202">I-202</a>)</td><td>6</td></tr>
+<tr><td class="c-status"><span class="pill p-draft">Đề xuất</span></td><td>Bản đầu không có thể lực hoặc rất rộng rãi; quảng cáo chỉ là loại tự nguyện (<a class="code" href="ideas.html#I-203">I-203</a>)</td><td>8</td></tr>
+<tr><td class="c-status"><span class="pill p-draft">Đề xuất</span></td><td>Một đến ba sao mỗi màn (<a class="code" href="ideas.html#I-126">I-126</a>), bản đồ thế giới (<a class="code" href="ideas.html#I-125">I-125</a>)</td><td>3, 6</td></tr>
+</tbody></table></div>
+<p>Hai điểm cần cẩn thận ở phần này:</p>
+<ul><li><strong>Cường hoá và cân bằng.</strong> Game chiến thuật hay ở chỗ thắng bằng nước đi. Nếu cộng chỉ số không giới hạn thì màn nào cũng thắng được bằng cách cày, và việc dựng màn cho vừa sức trở nên bất khả thi vì không biết người chơi mạnh cỡ nào.</li><li><strong>Thể lực.</strong> Thể lực giới hạn số màn chơi mỗi ngày. Với game mới ra, ít nội dung, nó thường đuổi người chơi đi trước khi họ kịp thích game.</li></ul>
+<h2 id="cho-ghi-chu-moi-khac-voi-cac-ban-nhap-truoc"><a class="anchor" href="#cho-ghi-chu-moi-khac-voi-cac-ban-nhap-truoc">#</a>Chỗ ghi chú mới khác với các bản nháp trước</h2>
+<div class="tw"><table><thead><tr><th>Bản nháp trước</th><th>Ghi chú ngày 2026-11-13</th><th>Xử lý</th></tr></thead><tbody>
+<tr><td>Một tài nguyên (<a class="code" href="ideas.html#I-155">I-155</a>)</td><td>Lương thực và xăng (<a class="code" href="ideas.html#I-183">I-183</a>)</td><td>Đã đổi; xăng vào từ phase 5 (<a class="code" href="ideas.html#I-196">I-196</a>)</td></tr>
+<tr><td>Chỉ kiến chiếm được, mất 2 lượt (<a class="code" href="ideas.html#I-156">I-156</a>)</td><td>Nhà có thanh máu (<a class="code" href="ideas.html#I-182">I-182</a>)</td><td>Đã đổi (<a class="code" href="ideas.html#I-198">I-198</a>); <a class="code" href="ideas.html#I-156">I-156</a> gác lại</td></tr>
+<tr><td>Thắng khi chiếm ổ chính hoặc diệt hết (<a href="gameplay.html">Gameplay</a>)</td><td>Chủ yếu là chiếm hết cứ điểm (<a class="code" href="ideas.html#I-174">I-174</a>)</td><td>Phải chiếm hết (<a class="code" href="decisions.html#D-017">D-017</a>); <a class="code" href="ideas.html#I-199">I-199</a> loại</td></tr>
+<tr><td>Huy hiệu hình bóng con vật (<a class="code" href="ideas.html#I-100">I-100</a>)</td><td>Nhân hoá, hơi bựa (<a class="code" href="ideas.html#I-165">I-165</a>)</td><td>Đã đổi; <a class="code" href="ideas.html#I-100">I-100</a> gác lại</td></tr>
+<tr><td>Không may rủi (<a class="code" href="ideas.html#I-040">I-040</a>)</td><td>Có chỉ số né tránh (<a class="code" href="ideas.html#I-172">I-172</a>)</td><td>Đã chọn né cộng dồn có xác suất (<a class="code" href="decisions.html#D-019">D-019</a>, thay <a class="code" href="decisions.html#D-016">D-016</a>). Bạo kích vẫn không có</td></tr>
+</tbody></table></div>
+</main>
+<footer>Trang này sinh tự động từ doc/game-design.md. Nội dung chỉ sửa ở file gốc rồi chạy lại <code>node tools/gen-doc-html.js</code>.</footer>
+<script>
+(function(){
+  var box=document.getElementById('q');if(!box)return;
+  var sel=document.getElementById('st'),cnt=document.getElementById('n');
+  var rows=[].slice.call(document.querySelectorAll('main tbody tr'));
+  var norm=function(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase();};
+  var txt=rows.map(function(r){return norm(r.textContent);});
+  function run(){
+    var q=norm(box.value.trim()),s=sel?sel.value:'',n=0;
+    rows.forEach(function(r,i){
+      var ok=(!q||txt[i].indexOf(q)>=0)&&(!s||r.querySelector('.pill.'+s));
+      r.classList.toggle('hide',!ok);if(ok)n++;
+    });
+    document.querySelectorAll('main .tw').forEach(function(t){
+      t.classList.toggle('hide',!t.querySelector('tbody tr:not(.hide)'));
+    });
+    cnt.textContent=(q||s)?n+' dòng khớp':rows.length+' dòng';
+  }
+  box.addEventListener('input',run);if(sel)sel.addEventListener('change',run);run();
+})();
+</script>
+<!--dl-codes--><script>(function(){var cur="game-design.html";
+var re=/\b([ID])-(\d{3})\b/g,skip={A:1,SCRIPT:1,STYLE:1,TEXTAREA:1,INPUT:1,SELECT:1,OPTION:1};
+var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+for(var p=n.parentNode;p&&p!==document.body;p=p.parentNode){if(skip[p.nodeName])return NodeFilter.FILTER_REJECT;}
+re.lastIndex=0;return re.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP;}});
+var list=[];while(w.nextNode())list.push(w.currentNode);
+list.forEach(function(n){var s=n.nodeValue,f=document.createDocumentFragment(),last=0,m;re.lastIndex=0;
+while((m=re.exec(s))){f.appendChild(document.createTextNode(s.slice(last,m.index)));
+var page=m[1]==='I'?'ideas.html':'decisions.html',a=document.createElement('a');
+a.href=(page===cur?'':page)+'#'+m[0];a.className='dl-code';a.textContent=m[0];f.appendChild(a);last=re.lastIndex;}
+f.appendChild(document.createTextNode(s.slice(last)));n.parentNode.replaceChild(f,n);});
+})();</script><!--/dl-codes-->
+</body>
+</html>

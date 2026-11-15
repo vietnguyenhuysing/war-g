@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Sinh doc/units.html (bản xem bằng trình duyệt của doc/units.md).
+// Sinh doc/html/units.html (bản xem bằng trình duyệt của doc/units.md).
 //
 //   node tools/gen-units-html.js
 //
@@ -9,7 +9,7 @@
 // Đừng sửa tay units.html. Chỉ cần Node. Liên quan: I-392.
 const fs = require('fs');
 const path = require('path');
-const OUT = path.join(__dirname, '..', 'doc', 'units.html');
+const OUT = path.join(__dirname, '..', 'doc', 'html', 'units.html');
 const faunaSection = require('./units-fauna-section.js');
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -1199,5 +1199,5 @@ const UNITS_DATA = ${JSON.stringify(calcData, null, 0)};
 </html>
 `;
 
-fs.writeFileSync(OUT, html);
+fs.writeFileSync(OUT, require('./doc-links.js').finish(html, 'units.html'));
 console.log('wrote', OUT, html.length, 'chars');
