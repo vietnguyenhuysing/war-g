@@ -221,6 +221,17 @@ Giả lập trùm 750 máu, không hồi máu, đứng trong ổ (Thủ 30 + ổ
 
 Nếu trùm được hồi máu trong ổ như đơn vị thường (2 phần mười mỗi lượt) thì mèo + vẹt nhỏ không bao giờ hạ được, cần ít nhất 3 đơn vị mạnh đánh dồn (I-506, không dùng).
 
+Nếu chỉ dùng vẹt nhỏ (trùm là xe tăng nên hiện không bắn được quân bay; một đòn vẹt gây 101 máu; tối đa 4 đơn vị đứng sát ổ, ổ ở mép thì 3; I-508):
+
+| Số vẹt nhỏ | Trùm không bắn được quân bay (hiện tại) | Trùm có súng máy bắn quân bay, khắc chế 30% (đề xuất I-507) |
+|---|---|---|
+| 1 | 8 lượt, không mất gì | không hạ được, mất vẹt |
+| 2 | 4 lượt, không mất gì | 28% hạ được trong 4 lượt, mất trung bình 0,7 vẹt |
+| 3 | 3 lượt, không mất gì | 3 lượt, không mất gì |
+| 4 | 2 lượt, không mất gì | 2 lượt, không mất gì |
+
+Không đội hình nào hạ được trùm trong 1 lượt. Gọi thêm 3 vẹt nhỏ tốn 21 lương thực và 6 xăng.
+
 ## 4. Danh sách đơn vị của vùng 1
 
 Đội hình đã chốt (D-042). Bấm tên loài để mở thẻ chi tiết của nó. Số là đề xuất ở [chi-so-dot-dau.md](chi-so-dot-dau.md): mỗi cặp cùng binh chủng có một con nặng và một con nhẹ, khác nhau nhiều và khác giá (D-053, D-054).

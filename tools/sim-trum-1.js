@@ -6,6 +6,7 @@
 // rồi tới lượt địch: trùm hồi máu (nếu bật), đánh đơn vị mặt đất đứng sát mà nó gây đau nhất, đơn vị đó đánh trả.
 // Trùm là xe tăng nên không bắn được quân bay (I-429). Ổ là nhà lớn: Thủ +30 cho trùm, xe tăng xuyên 20 (I-436).
 // Né cộng dồn (D-019), tối đa 40% (D-050). Phe mình không rút lui, không hồi máu.
+// Phần 2: chỉ dùng vẹt nhỏ, trùm có hoặc không có súng máy bắn quân bay (I-507). Phần 3: đội hình trộn khi trùm có súng máy.
 'use strict';
 const fs = require('fs');
 const stat = require('./stat-cards.js');
@@ -34,7 +35,8 @@ const bossOf = mau => ({ ...U['Gấu mèo'], name: 'Đầu đàn', con: 3, mau, 
 const fresh = (u, o = 0) => ({ u, hp: u.con * u.mau, max: u.con * u.mau, ne: u.ne, o });
 const alive = s => s.hp > 0;
 const conCon = s => Math.ceil(s.hp / s.u.mau);
-const kc = (a, d) => KC[a.u.kind] && KC[a.u.kind][d.u.kind];
+let AA = null; // khắc chế súng máy của trùm lên trực thăng, dùng ở phần 3
+const kc = (a, d) => (a.u.name === "Đầu đàn" && d.u.kind === "Trực thăng" ? AA : KC[a.u.kind] && KC[a.u.kind][d.u.kind]);
 function hit(att, def, mult) {
   const k = kc(att, def);
   if (!k || !att.u.cong) return 0;
@@ -73,8 +75,49 @@ for (const n of ['Kiến', 'Chó', 'Mèo', 'Vẹt nhỏ']) {
   const a = fresh(U[n]), b = fresh(bossOf(200), 30);
   console.log(`  ${n.padEnd(8)} gây ${hit(a, b, 1)} máu`);
 }
+// ---------- Phần 2: chỉ dùng vẹt nhỏ, trùm có hoặc không có súng máy bắn quân bay ----------
+// aa: khắc chế của súng máy trùm lên trực thăng (null là không bắn được quân bay).
+// adj: số ô sát ổ đứng được (ổ ở giữa bản đồ: 4; ổ sát mép trên: 3), tức số đơn vị đánh trùm được mỗi lượt.
+function runVet(nVet, aa, adj, mau = 250) {
+  const n = Math.min(nVet, adj);
+  const killBy = Array(9).fill(0); let lost = 0;
+  for (let i = 0; i < N; i++) {
+    const boss = fresh(bossOf(mau), 30);
+    const kcBoss = d => (d.u.kind === 'Trực thăng' ? aa : KC[boss.u.kind][d.u.kind]);
+    const vets = Array.from({ length: n }, () => fresh(U['Vẹt nhỏ']));
+    const bossHit = (def, mult) => {
+      const k = kcBoss(def); if (!k) return;
+      let d = conCon(boss) * boss.u.cong * k / 100 * (100 - Math.min(60, def.u.thu)) / 100 * mult;
+      if (Math.random() * 100 < def.ne) { d *= (100 - def.u.giam) / 100; def.ne = def.u.ne; } else def.ne = Math.min(40, def.ne + def.u.ne);
+      def.hp = Math.max(0, def.hp - Math.round(d));
+    };
+    let r = 0;
+    while (alive(boss) && vets.some(alive) && r < 8) {
+      r++;
+      for (const v of vets) if (alive(v) && alive(boss)) { hit(v, boss, 1); if (alive(boss)) bossHit(v, boss.u.phan / 100); }
+      if (!alive(boss)) { killBy[r]++; break; }
+      const t = vets.filter(alive).sort((a, b) => a.hp - b.hp)[0];
+      if (t && aa) { bossHit(t, 1); if (alive(t)) hit(t, boss, t.u.phan / 100); if (!alive(boss)) { killBy[r]++; break; } }
+    }
+    lost += vets.filter(v => !alive(v)).length;
+  }
+  let acc = 0; const by = [];
+  for (let t = 1; t <= 4; t++) { acc += killBy[t]; by.push(`${t} lượt ${String(Math.round(acc / N * 100)).padStart(3)}%`); }
+  return by.join(', ') + `; mất trung bình ${(lost / N).toFixed(1)} vẹt`;
+}
+console.log('\nChỉ dùng vẹt nhỏ đánh trùm 750 máu trong ổ (cột: hạ được trùm trong vòng mấy lượt, cộng dồn):');
+for (const [lab, aa] of [['Trùm không bắn được quân bay (như hiện tại)', null], ['Súng máy bắn quân bay, khắc chế 30% (như bộ binh)', 30], ['Súng máy, khắc chế 50%', 50], ['Súng máy, khắc chế 80% (như xe jeep)', 80]]) {
+  console.log('  ' + lab + ':');
+  for (const n of [1, 2, 3, 4]) console.log(`    ${n} vẹt nhỏ: ${runVet(n, aa, 4)}`);
+}
+
 const teams = [['Mèo', 'Vẹt nhỏ'], ['Mèo', 'Vẹt nhỏ', 'Vẹt nhỏ'], ['Mèo', 'Mèo', 'Vẹt nhỏ', 'Vẹt nhỏ'], ['Kiến', 'Chó', 'Mèo', 'Vẹt nhỏ']];
 for (const [mau, heal] of [[200, 0], [200, 2], [250, 0], [250, 2]]) {
   console.log(`\nTrùm 3 x ${mau} = ${3 * mau} máu, ${heal ? 'hồi ' + heal + ' phần mười máu mỗi lượt trong ổ' : 'không hồi máu'}:`);
   for (const t of teams) console.log(`  ${t.join(' + ').padEnd(32)} ${run(t, mau, heal)}`);
 }
+
+console.log('\nTrùm 750 máu, không hồi máu, có súng máy bắn quân bay khắc chế 50%:');
+AA = 50;
+for (const t of teams) console.log(`  ${t.join(' + ').padEnd(32)} ${run(t, 250, 0)}`);
+AA = null;
