@@ -45,9 +45,9 @@ Số đơn vị ghi theo đội đủ quân. "Gọi được" là binh chủng m
 |---|---|
 | Chuyện | Bát cơm của cả nhà sáng nào cũng trống trơn. Đàn kiến lần theo vụn cơm và gặp một đám chuột |
 | Bản đồ | Bếp: sàn, vài ô thảm chùi chân, gầm tủ bếp. Bản đồ nhỏ, hai bên cách nhau 5 hàng |
-| Mình có sẵn | 3 đội kiến |
+| Mình có sẵn | 3 đội kiến (D-065) |
 | Gọi được | Không. Màn này chỉ có nhà nhỏ, nhà nhỏ không gọi được quân, nên không bên nào gọi thêm (D-064) |
-| Địch | 1 đội chuột đủ quân (15 cá thể) nấp trong nhà nhỏ, đứng giữ nhà, không xông ra |
+| Địch | 1 đội chuột đủ quân (15 cá thể) nấp trong nhà nhỏ, đứng giữ nhà, không xông ra (D-065) |
 | Nhà | 3 nhà nhỏ: 1 của địch (chuột đang giữ), 2 nhà trống |
 | Lương thực đầu màn | 0 |
 | Thắng | Chiếm hết nhà |

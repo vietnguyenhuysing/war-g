@@ -86,6 +86,7 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 |---|---|
 | 20 vùng, tổng 247 màn; vùng 1 có 10 màn | D-046 |
 | Vùng 1: màn 1 đi, đánh, chiếm nhà (chỉ nhà nhỏ, không gọi quân); màn 2 gọi quân bằng lương thực (chỉ kiến, chuột); màn 3 xe jeep và xăng | D-064 |
+| Vùng 1 màn 1: 3 đội kiến đánh 1 đội chuột đủ quân nấp nhà nhỏ | D-065 |
 | Vùng 1 "Bí ẩn trong khu phố": phe trong nhà đấu phe ngoài vườn | D-042 |
 | Làm theo phase, mỗi phase kết thúc bằng thứ chơi thử được | D-015 |
 
