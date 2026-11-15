@@ -142,7 +142,7 @@ a.dl-code{white-space:nowrap;text-decoration:none;border-bottom:1px dotted curre
 </style><div class="dl-bar"><nav class="dl-nav" aria-label="Các trang tài liệu"><span class="g">Bắt đầu</span><a href="brainstorm.html" class="home st-dung">★ Brainstorm</a><a href="tong-quan.html" class="st-dung">Tổng quan</a><span class="g">Thiết kế</span><a href="chi-so-dot-dau.html" class="st-dung">Chỉ số đơn vị</a><a href="vung-1.html" class="st-dung">Vùng 1</a><a href="cong-trinh.html" class="st-dung">Công trình</a><a href="nang-cap.html" class="on st-nhap" aria-current="page">Nâng cấp</a><a href="regions.html" class="st-mot-phan">20 vùng</a><a href="animals.html" class="st-mot-phan">Con vật</a><a href="game-design.html" class="st-mot-phan">Thiết kế tổng</a><a href="units.html" class="st-mot-phan">Binh chủng (kho)</a><a href="gameplay.html" class="st-cu">Gameplay</a><span class="g">Sổ sách</span><a href="ideas.html" class="st-dung">Ý tưởng</a><a href="decisions.html" class="st-dung">Quyết định</a><span class="g">Cách làm</span><a href="roadmap.html" class="st-nhap">Lịch phase</a><a href="design-principles.html" class="st-nhap">Tiêu chí game hay</a><a href="quy-tac.html" class="st-dung">Quy tắc làm việc</a><a href="reference.html" class="st-dung">Tham khảo</a></nav><div class="dl-find"><input id="dl-q" type="search" placeholder="Tìm mọi trang…" autocomplete="off" aria-label="Tìm trong mọi trang"><div class="dl-res" id="dl-res" role="listbox"></div></div></div><div class="dl-st st-nhap"><b>Bản nháp</b><span>Hướng có cày đã chốt (D-076); cách làm và mọi con số là đề xuất. Đã chốt gì và tìm ở đâu: <a href="tong-quan.html">Tổng quan</a>.</span></div><!--/dl-nav-->
 <main>
 <h1>Nâng cấp</h1>
-<details class="toc" open><summary>Các phần trong trang</summary><ul><li class="l2"><a href="#1-tom-tat-trong-mot-phut">1. Tóm tắt trong một phút</a></li><li class="l2"><a href="#2-vong-choi">2. Vòng chơi</a></li><li class="l2"><a href="#3-phan-thuong-moi-man">3. Phần thưởng mỗi màn</a></li><li class="l2"><a href="#4-cap-cua-binh-chung-nang-cap-don-vi">4. Cấp của binh chủng (nâng cấp đơn vị)</a></li><li class="l2"><a href="#5-dich-co-cap-man-sau-kho-dan">5. Địch có cấp, màn sau khó dần</a></li><li class="l2"><a href="#6-ky-nang-mang-theo-o-khuon-game-goc">6. Kỹ năng mang theo ô (khuôn game gốc)</a></li><li class="l2"><a href="#7-vi-du">7. Ví dụ</a></li><li class="l2"><a href="#8-giu-cho-cay-van-vui">8. Giữ cho cày vẫn vui</a></li><li class="l2"><a href="#9-con-de-quyet">9. Còn để quyết</a></li></ul></details>
+<details class="toc" open><summary>Các phần trong trang</summary><ul><li class="l2"><a href="#1-tom-tat-trong-mot-phut">1. Tóm tắt trong một phút</a></li><li class="l2"><a href="#2-vong-choi">2. Vòng chơi</a></li><li class="l2"><a href="#3-phan-thuong-moi-man">3. Phần thưởng mỗi màn</a></li><li class="l2"><a href="#4-cap-cua-binh-chung-nang-cap-don-vi">4. Cấp của binh chủng (nâng cấp đơn vị)</a></li><li class="l2"><a href="#5-dich-co-cap-man-sau-kho-dan">5. Địch có cấp, màn sau khó dần</a></li><li class="l3"><a href="#bao-gio-thi-max-cap-tinh-bang-tools-tinh-cap-js">Bao giờ thì max cấp (tính bằng tools/tinh-cap.js)</a></li><li class="l2"><a href="#6-ky-nang-mang-theo-o-khuon-game-goc">6. Kỹ năng mang theo ô (khuôn game gốc)</a></li><li class="l2"><a href="#7-vi-du">7. Ví dụ</a></li><li class="l2"><a href="#8-giu-cho-cay-van-vui">8. Giữ cho cày vẫn vui</a></li><li class="l2"><a href="#9-con-de-quyet">9. Còn để quyết</a></li></ul></details>
 
 <p><strong>Trạng thái:</strong> bản nháp để xem thử. Đã chốt hướng: game có vòng chơi lại, cày màn cũ lấy thứ để nâng cấp, màn sau khó dần nên cày thì chơi dễ thở hơn (<a class="code" href="decisions.html#D-076">D-076</a>). Mọi con số và cách làm cụ thể dưới đây là đề xuất, nằm trong file cấu hình và chỉnh được (<a class="code" href="decisions.html#D-032">D-032</a>). Viết ngày 2026-11-15, viết lại cùng ngày theo <a class="code" href="decisions.html#D-076">D-076</a>.</p>
 <p>Đây là chỗ game mình <strong>cố ý khác game gốc</strong>: game gốc không có cày, màn nào cũng chỉ so tài chiến thuật. Game mình là game điện thoại nên cần lý do để người chơi quay lại chơi tiếp mỗi ngày (<a class="code" href="decisions.html#D-076">D-076</a>). Phần nào vẫn bám được game gốc thì bám (<a class="code" href="decisions.html#D-075">D-075</a>): kỹ năng mang theo ô lấy khuôn từ kỹ năng của tướng ở phần 3 game gốc (<a href="reference.html">Tham khảo</a>, phần 4).</p>
@@ -160,20 +160,35 @@ a.dl-code{white-space:nowrap;text-decoration:none;border-bottom:1px dotted curre
 <h2 id="4-cap-cua-binh-chung-nang-cap-don-vi"><a class="anchor" href="#4-cap-cua-binh-chung-nang-cap-don-vi">#</a>4. Cấp của binh chủng (nâng cấp đơn vị)</h2>
 <p>Mỗi binh chủng phe mình có cấp riêng, áp cho mọi đơn vị của binh chủng đó. Mỗi cấp trên 1: <strong>Công mỗi cá thể +3%, máu mỗi cá thể +3%.</strong> Chỉ cộng hai thứ này: không cộng bước đi, né, khắc chế, để luật đọc được vẫn y nguyên (<a class="code" href="ideas.html#I-415">I-415</a>).</p>
 <div class="tw wide"><table><thead><tr><th>Lên cấp</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr></thead><tbody>
-<tr><td>Nguyên liệu cần</td><td>5</td><td>10</td><td>15</td><td>25</td><td>35</td><td>50</td><td>70</td><td>95</td><td>125</td></tr>
+<tr><td>Nguyên liệu cần</td><td>40</td><td>25</td><td>30</td><td>30</td><td>30</td><td>35</td><td>35</td><td>35</td><td>35</td></tr>
 <tr><td>Công và máu cộng dồn</td><td>+3%</td><td>+6%</td><td>+9%</td><td>+12%</td><td>+15%</td><td>+18%</td><td>+21%</td><td>+24%</td><td>+27%</td></tr>
 </tbody></table></div>
-<p><strong>Trần cấp theo vùng</strong> (<a class="code" href="ideas.html#I-201">I-201</a>): vùng 2 tối đa cấp 2, vùng 3 cấp 3, ... vùng 10 trở đi cấp 10. Không cày quá tay ở đầu game để mọi màn sau thành vô nghĩa.</p>
+<p><strong>Trần cấp theo vùng</strong> (<a class="code" href="ideas.html#I-201">I-201</a>): cao hơn cấp địch của vùng đó 1 cấp, tức vùng 1 và 2 tối đa cấp 2, vùng 3 và 4 cấp 3, ... vùng 17 trở đi cấp 10. Không cày quá tay ở đầu game để mọi màn sau thành vô nghĩa.</p>
 <h2 id="5-dich-co-cap-man-sau-kho-dan"><a class="anchor" href="#5-dich-co-cap-man-sau-kho-dan">#</a>5. Địch có cấp, màn sau khó dần</h2>
-<p>Mỗi màn ghi <strong>cấp địch</strong>, cũng là <strong>cấp gợi ý</strong> cho mình.</p>
+<p>Mỗi màn ghi <strong>cấp địch</strong>, cũng là <strong>cấp gợi ý</strong> cho mình. Cấp địch lên 1 mỗi 2 vùng, tới cấp 10 ở hai vùng cuối, để cả 20 vùng lúc nào cũng còn cấp để lên (<a class="code" href="ideas.html#I-538">I-538</a>).</p>
 <ul><li><strong>Cùng cấp thì mọi thứ đã cân vẫn đúng.</strong> Hai bên cùng cộng 3% mỗi cấp nên tỉ lệ thắng thua, vòng khắc chế, các bảng giả lập ở trang <a href="chi-so-dot-dau.html">Chỉ số đơn vị</a> giữ nguyên. Ví dụ mèo đánh sóc cùng cấp 5: 263 máu trên 302, vẫn 87% như ở cấp 1.</li><li><strong>Lệch một cấp</strong> thì chênh khoảng 6% mỗi đòn (bên này đánh mạnh hơn 3%, bên kia dày hơn 3%). Ví dụ mèo cấp 5 đánh sóc cấp 3: 92% thay vì 87%.</li><li>Màn khó lên chủ yếu nhờ <strong>cấp địch và đội hình</strong>, không đổi luật khắc chế (<a class="code" href="ideas.html#I-417">I-417</a>).</li></ul>
 <div class="tw"><table><thead><tr><th>Vùng</th><th>Cấp địch</th><th>Ghi chú</th></tr></thead><tbody>
-<tr><td>1</td><td>1</td><td>Không cần cày; chưa mở nâng cấp (<a class="code" href="ideas.html#I-531">I-531</a>)</td></tr>
-<tr><td>2</td><td>1 đến 2</td><td>Màn cuối vùng cấp 2: lần đầu gặp &quot;phải lên cấp&quot;</td></tr>
-<tr><td>3 đến 9</td><td>Tăng dần, mỗi vùng thêm khoảng 1 cấp ở màn cuối</td><td>Người chơi thường cần chơi lại 1 đến 2 màn cũ cho mỗi màn mới</td></tr>
-<tr><td>10 trở đi</td><td>Tới cấp 10</td><td>Từ đây khó lên nhờ đội hình, luật vùng, kỹ năng, không lên cấp nữa</td></tr>
+<tr><td>1 và 2</td><td>1</td><td>Không cần cày; vùng 1 chưa mở nâng cấp (<a class="code" href="ideas.html#I-531">I-531</a>)</td></tr>
+<tr><td>3 và 4</td><td>2</td><td>Vùng 3 là lần đầu gặp &quot;phải lên cấp&quot;</td></tr>
+<tr><td>5 đến 18</td><td>Cứ 2 vùng thêm 1 cấp (vùng lẻ lên cấp)</td><td>Vùng lẻ phải cày thêm, vùng chẵn bắt kịp</td></tr>
+<tr><td>19 và 20</td><td>10</td><td>Cấp tối đa; đây là hai vùng cuối</td></tr>
 </tbody></table></div>
 <p>Trước khi vào màn, màn hình chuẩn bị hiện &quot;Địch cấp 4, bầy của bạn: bộ binh 4, xe jeep 3, ...&quot; và tô đỏ binh chủng đang thấp hơn, để người chơi biết nên cày gì.</p>
+<h3 id="bao-gio-thi-max-cap-tinh-bang-tools-tinh-cap-js"><a class="anchor" href="#bao-gio-thi-max-cap-tinh-bang-tools-tinh-cap-js">#</a>Bao giờ thì max cấp (tính bằng tools/tinh-cap.js)</h3>
+<p>Mỗi màn thắng lần đầu đủ 3 sao được 5 nguyên liệu; cả 20 vùng (247 màn) là 1.235. Chơi lại mỗi màn một lần thêm 247. Để cả 5 binh chủng lên cấp 10 cần tổng 1.475 (295 mỗi binh chủng).</p>
+<div class="tw wide"><table><thead><tr><th>Vùng</th><th>Cấp địch</th><th>Nguyên liệu có (thắng lần đầu đủ sao, chơi lại mỗi màn 1 lần)</th><th>Cần để cả 5 binh chủng bằng cấp địch</th><th>Phải chơi lại thêm</th></tr></thead><tbody>
+<tr><td>2</td><td>1</td><td>102</td><td>0</td><td>không</td></tr>
+<tr><td>3</td><td>2</td><td>162</td><td>200</td><td>khoảng 40 lần</td></tr>
+<tr><td>4</td><td>2</td><td>222</td><td>200</td><td>không</td></tr>
+<tr><td>5</td><td>3</td><td>282</td><td>325</td><td>khoảng 45 lần</td></tr>
+<tr><td>9</td><td>5</td><td>558</td><td>625</td><td>khoảng 70 lần</td></tr>
+<tr><td>13</td><td>7</td><td>870</td><td>950</td><td>khoảng 80 lần</td></tr>
+<tr><td>17</td><td>9</td><td>1.212</td><td>1.300</td><td>khoảng 90 lần</td></tr>
+<tr><td>19</td><td>10</td><td>1.392</td><td>1.475</td><td>khoảng 85 lần</td></tr>
+<tr><td>20</td><td>10</td><td>1.482</td><td>1.475</td><td>không: max cấp đúng lúc hết game</td></tr>
+</tbody></table></div>
+<p>Nghĩa là: vùng lẻ (lúc địch lên cấp) phải cày thêm khoảng 40 đến 90 lần, tức khoảng 4 đến 7 lần chơi lại cho mỗi màn của vùng đó (có quét nhanh thì mỗi lần vài giây); vùng chẵn thì nguyên liệu tự bắt kịp. Ai chỉ lo vài binh chủng mình hay dùng thì đỡ cày hơn nhiều.</p>
+<p>Bản nháp đầu (giá tăng dốc 5, 10, ... 125, địch lên 1 cấp mỗi vùng, tới cấp 10 ở vùng 10) có hai lỗi nên đã bỏ: từ vùng 6 phải cày rất nặng (vùng 10 thiếu khoảng 1.500 lần chơi lại), và từ vùng 10 tới vùng 20, nửa game, không còn cấp nào để lên.</p>
 <h2 id="6-ky-nang-mang-theo-o-khuon-game-goc"><a class="anchor" href="#6-ky-nang-mang-theo-o-khuon-game-goc">#</a>6. Kỹ năng mang theo ô (khuôn game gốc)</h2>
 <p>Mở bằng huy hiệu, mở một lần là có mãi. Trước mỗi màn chọn mang tối đa 4 kỹ năng; số ô mở dần: vùng 2 có 1 ô, vùng 3 có 2, vùng 5 có 3, vùng 8 có 4. Mỗi kỹ năng có bậc 1 và bậc 2 (bậc 2 thay bậc 1).</p>
 <div class="tw wide"><table><thead><tr><th>Nhóm</th><th>Kỹ năng</th><th>Bậc 1 / bậc 2</th><th>Giá mở (huy hiệu)</th><th>Giống game gốc</th></tr></thead><tbody>
@@ -190,7 +205,7 @@ a.dl-code{white-space:nowrap;text-decoration:none;border-bottom:1px dotted curre
 <p><strong>Nâng cấp nhà</strong> nằm ở nhóm &quot;nhà, kinh tế&quot;: là khoản cộng của phe mình lên mọi nhà đang giữ, không đổi bộ số của loại nhà (<a class="code" href="decisions.html#D-056">D-056</a>). Bảng thông tin của nhà hiện phần cộng thêm màu xanh, ví dụ &quot;1.000 +100&quot; (<a class="code" href="ideas.html#I-530">I-530</a>).</p>
 <p>Huy hiệu cũng cày được (20 mỗi lần chơi lại), nên kỹ năng là thứ mở dần theo thời gian chơi, không chỉ theo số màn đã qua.</p>
 <h2 id="7-vi-du"><a class="anchor" href="#7-vi-du">#</a>7. Ví dụ</h2>
-<p><strong>Vùng 3, màn có địch cấp 3.</strong> Bầy của người chơi: xe tăng cấp 3, xe jeep cấp 2. Mang 2 kỹ năng: &quot;Kho đầy&quot; và &quot;Răng sắc&quot;.</p>
+<p><strong>Vùng 5, màn có địch cấp 3.</strong> Bầy của người chơi: xe tăng cấp 3, xe jeep cấp 2. Mang 2 kỹ năng: &quot;Kho đầy&quot; và &quot;Răng sắc&quot;.</p>
 <div class="tw"><table><thead><tr><th></th><th>Không cày, không kỹ năng (cấp 1)</th><th>Như trên</th></tr></thead><tbody>
 <tr><td>Mèo đánh sóc cấp 3</td><td>235 máu trên 286 (82%)</td><td>235 x 1,06 x 1,05 = 262 máu (92%)</td></tr>
 <tr><td>Lương thực mỗi lượt khi giữ 4 nhà</td><td>7.000</td><td>7.400</td></tr>

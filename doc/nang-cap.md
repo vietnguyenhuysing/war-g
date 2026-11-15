@@ -36,14 +36,14 @@ Mỗi binh chủng phe mình có cấp riêng, áp cho mọi đơn vị của bi
 
 | Lên cấp | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 |---|---|---|---|---|---|---|---|---|---|
-| Nguyên liệu cần | 5 | 10 | 15 | 25 | 35 | 50 | 70 | 95 | 125 |
+| Nguyên liệu cần | 40 | 25 | 30 | 30 | 30 | 35 | 35 | 35 | 35 |
 | Công và máu cộng dồn | +3% | +6% | +9% | +12% | +15% | +18% | +21% | +24% | +27% |
 
-**Trần cấp theo vùng** (I-201): vùng 2 tối đa cấp 2, vùng 3 cấp 3, ... vùng 10 trở đi cấp 10. Không cày quá tay ở đầu game để mọi màn sau thành vô nghĩa.
+**Trần cấp theo vùng** (I-201): cao hơn cấp địch của vùng đó 1 cấp, tức vùng 1 và 2 tối đa cấp 2, vùng 3 và 4 cấp 3, ... vùng 17 trở đi cấp 10. Không cày quá tay ở đầu game để mọi màn sau thành vô nghĩa.
 
 ## 5. Địch có cấp, màn sau khó dần
 
-Mỗi màn ghi **cấp địch**, cũng là **cấp gợi ý** cho mình.
+Mỗi màn ghi **cấp địch**, cũng là **cấp gợi ý** cho mình. Cấp địch lên 1 mỗi 2 vùng, tới cấp 10 ở hai vùng cuối, để cả 20 vùng lúc nào cũng còn cấp để lên (I-538).
 
 - **Cùng cấp thì mọi thứ đã cân vẫn đúng.** Hai bên cùng cộng 3% mỗi cấp nên tỉ lệ thắng thua, vòng khắc chế, các bảng giả lập ở trang [Chỉ số đơn vị](chi-so-dot-dau.md) giữ nguyên. Ví dụ mèo đánh sóc cùng cấp 5: 263 máu trên 302, vẫn 87% như ở cấp 1.
 - **Lệch một cấp** thì chênh khoảng 6% mỗi đòn (bên này đánh mạnh hơn 3%, bên kia dày hơn 3%). Ví dụ mèo cấp 5 đánh sóc cấp 3: 92% thay vì 87%.
@@ -51,12 +51,32 @@ Mỗi màn ghi **cấp địch**, cũng là **cấp gợi ý** cho mình.
 
 | Vùng | Cấp địch | Ghi chú |
 |---|---|---|
-| 1 | 1 | Không cần cày; chưa mở nâng cấp (I-531) |
-| 2 | 1 đến 2 | Màn cuối vùng cấp 2: lần đầu gặp "phải lên cấp" |
-| 3 đến 9 | Tăng dần, mỗi vùng thêm khoảng 1 cấp ở màn cuối | Người chơi thường cần chơi lại 1 đến 2 màn cũ cho mỗi màn mới |
-| 10 trở đi | Tới cấp 10 | Từ đây khó lên nhờ đội hình, luật vùng, kỹ năng, không lên cấp nữa |
+| 1 và 2 | 1 | Không cần cày; vùng 1 chưa mở nâng cấp (I-531) |
+| 3 và 4 | 2 | Vùng 3 là lần đầu gặp "phải lên cấp" |
+| 5 đến 18 | Cứ 2 vùng thêm 1 cấp (vùng lẻ lên cấp) | Vùng lẻ phải cày thêm, vùng chẵn bắt kịp |
+| 19 và 20 | 10 | Cấp tối đa; đây là hai vùng cuối |
 
 Trước khi vào màn, màn hình chuẩn bị hiện "Địch cấp 4, bầy của bạn: bộ binh 4, xe jeep 3, ..." và tô đỏ binh chủng đang thấp hơn, để người chơi biết nên cày gì.
+
+### Bao giờ thì max cấp (tính bằng tools/tinh-cap.js)
+
+Mỗi màn thắng lần đầu đủ 3 sao được 5 nguyên liệu; cả 20 vùng (247 màn) là 1.235. Chơi lại mỗi màn một lần thêm 247. Để cả 5 binh chủng lên cấp 10 cần tổng 1.475 (295 mỗi binh chủng).
+
+| Vùng | Cấp địch | Nguyên liệu có (thắng lần đầu đủ sao, chơi lại mỗi màn 1 lần) | Cần để cả 5 binh chủng bằng cấp địch | Phải chơi lại thêm |
+|---|---|---|---|---|
+| 2 | 1 | 102 | 0 | không |
+| 3 | 2 | 162 | 200 | khoảng 40 lần |
+| 4 | 2 | 222 | 200 | không |
+| 5 | 3 | 282 | 325 | khoảng 45 lần |
+| 9 | 5 | 558 | 625 | khoảng 70 lần |
+| 13 | 7 | 870 | 950 | khoảng 80 lần |
+| 17 | 9 | 1.212 | 1.300 | khoảng 90 lần |
+| 19 | 10 | 1.392 | 1.475 | khoảng 85 lần |
+| 20 | 10 | 1.482 | 1.475 | không: max cấp đúng lúc hết game |
+
+Nghĩa là: vùng lẻ (lúc địch lên cấp) phải cày thêm khoảng 40 đến 90 lần, tức khoảng 4 đến 7 lần chơi lại cho mỗi màn của vùng đó (có quét nhanh thì mỗi lần vài giây); vùng chẵn thì nguyên liệu tự bắt kịp. Ai chỉ lo vài binh chủng mình hay dùng thì đỡ cày hơn nhiều.
+
+Bản nháp đầu (giá tăng dốc 5, 10, ... 125, địch lên 1 cấp mỗi vùng, tới cấp 10 ở vùng 10) có hai lỗi nên đã bỏ: từ vùng 6 phải cày rất nặng (vùng 10 thiếu khoảng 1.500 lần chơi lại), và từ vùng 10 tới vùng 20, nửa game, không còn cấp nào để lên.
 
 ## 6. Kỹ năng mang theo ô (khuôn game gốc)
 
@@ -80,7 +100,7 @@ Huy hiệu cũng cày được (20 mỗi lần chơi lại), nên kỹ năng là
 
 ## 7. Ví dụ
 
-**Vùng 3, màn có địch cấp 3.** Bầy của người chơi: xe tăng cấp 3, xe jeep cấp 2. Mang 2 kỹ năng: "Kho đầy" và "Răng sắc".
+**Vùng 5, màn có địch cấp 3.** Bầy của người chơi: xe tăng cấp 3, xe jeep cấp 2. Mang 2 kỹ năng: "Kho đầy" và "Răng sắc".
 
 | | Không cày, không kỹ năng (cấp 1) | Như trên |
 |---|---|---|

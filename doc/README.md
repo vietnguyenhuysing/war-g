@@ -53,4 +53,5 @@
 | `sim-trum-1.js` | Giả lập trùm vùng 1 đứng yên trong ổ: một đòn của từng loài vào trùm, và các đội hình phe mình cần bao nhiêu vòng để hạ trùm, với máu 600 hoặc 750, có hoặc không hồi máu (I-505, I-506) |
 | `so-sanh-loai.js` | So sánh lợi thế giữa các loài vùng 1: đấu tay đôi mọi cặp hai phe (ai đánh trước), máu hiệu dụng và sát thương tính theo giá |
 | `hieu-qua-game-goc.js` | Cùng phép đo hiệu quả theo giá cho quân game gốc (Advance Wars 2), lấy bảng sát thương ở reference/README.md, để so với game mình |
+| `tinh-cap.js` | Tính đường cấp của trang Nâng cấp: nguyên liệu kiếm được qua từng vùng so với nguyên liệu cần để năm binh chủng bằng cấp địch; so bản nháp đầu với bản rải đều 20 vùng (I-538) |
 | `serve-doc.js` | Mở thư mục doc qua http://localhost:8737 để xem thử |
