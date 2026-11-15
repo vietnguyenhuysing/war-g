@@ -73,6 +73,7 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Công trình giống nhau ở mọi vùng, chỉ đổi hình; số từng loại ở trang [Công trình](cong-trinh.md) là đề xuất | D-055 |
 | Một loại công trình ở màn nào cũng một bộ số, kể cả gọi quân; cần nhà khác thì làm loại mới | D-056 (thay D-023) |
 | Có kho xăng: công trình riêng cho xăng khi chiếm (từ phase 5) | D-057 |
+| Chia xăng: kho xăng 2 mỗi lượt, nhà lớn 1, nhà to và nhà nhỏ 0 | D-058 |
 
 ## 5. Đã chốt: thế giới và màn chơi
 

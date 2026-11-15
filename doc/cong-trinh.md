@@ -26,7 +26,7 @@ Bảng thông tin khi chạm vào nhà: dòng tên là tên theo hình của vù
 
 ## 2. Các loại công trình
 
-Số là đề xuất, chưa chốt; chỉnh được sau khi chơi thử (D-032). Vùng 1 chỉ dùng ba loại đầu.
+Số là đề xuất, chưa chốt, trừ dòng xăng mỗi lượt đã chốt (D-058); chỉnh được sau khi chơi thử (D-032). Vùng 1 chỉ dùng ba loại đầu.
 
 | Chỉ số | Nhà nhỏ | Nhà to | Nhà lớn | Nhà cứu thương | Nhà phòng thủ | Kho xăng |
 |---|---|---|---|---|---|---|
@@ -35,7 +35,7 @@ Số là đề xuất, chưa chốt; chỉnh được sau khi chơi thử (D-032
 | Kiến (30 con) chiếm mất | 2 lượt | 2 lượt | 3 lượt | 2 lượt | 3 lượt | 2 lượt |
 | Chuột (15 con) chiếm mất | 3 lượt | 4 lượt | 6 lượt | 3 lượt | 6 lượt | 3 lượt |
 | Lương thực mỗi lượt | 1 | 2 | 3 | 0 | 0 | 0 |
-| Xăng mỗi lượt (từ phase 5) | 0 | 0 | 1 | 0 | 0 | 2 |
+| Xăng mỗi lượt (từ phase 5, D-058) | 0 | 0 | 1 | 0 | 0 | 2 |
 | Thủ cộng cho đơn vị mặt đất đứng trên | +10 | +20 | +30 | +10 | +40 | +10 |
 | Hồi máu đầu lượt cho đơn vị phe mình đứng trên | 2 phần mười tổng máu | 2 phần mười | 2 phần mười | 4 phần mười | 2 phần mười | 2 phần mười |
 | Gọi quân | Không | Có, mọi binh chủng | Có, mọi binh chủng | Không | Không | Không |
@@ -48,7 +48,7 @@ Cách tính ở bảng trên:
 - **Thủ từ nhà:** mỗi điểm che chắn là Thủ +10 (I-396); quân bay không nhận (I-352); xe tăng xuyên 20 (I-436). Tổng Thủ kẹp 60 (D-050): gấu mèo (Thủ 30) nấp nhà lớn là chạm trần.
 - **Hồi máu:** tính theo phần mười tổng máu của đơn vị (I-360), mỗi phần mười tốn 10% giá đơn vị (D-029). Giá kiến là 1 nên 10% chưa ra số nguyên; cách xử lý ở I-281 (nhân nền kinh tế lên 10 lần), chưa chốt.
 - **Gọi quân:** địch đứng trên nhà thì nhà đó không gọi được (D-027).
-- **Xăng (D-057, I-477):** kho xăng là nguồn xăng chính, cho 2 xăng mỗi lượt và không cho lương thực. Nhà lớn vẫn cho 1 xăng để phe nào cũng gọi được ít xe, không bị khoá hẳn khi mất kho xăng; nhà to thôi cho xăng. Người chơi phải chọn: tranh nhà cho lương thực để gọi nhiều quân, hay tranh kho xăng để gọi được xe và máy bay.
+- **Xăng (D-057, đã chốt cách chia ở D-058):** kho xăng là nguồn xăng chính, cho 2 xăng mỗi lượt và không cho lương thực. Nhà lớn vẫn cho 1 xăng để phe nào cũng gọi được ít xe, không bị khoá hẳn khi mất kho xăng; nhà to thôi cho xăng. Người chơi phải chọn: tranh nhà cho lương thực để gọi nhiều quân, hay tranh kho xăng để gọi được xe và máy bay.
 
 So với bảng nháp 2 ở [Thiết kế tổng](game-design.md), phần 5:
 
