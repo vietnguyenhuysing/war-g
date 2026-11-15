@@ -28,19 +28,19 @@ Bảng thông tin khi chạm vào nhà: dòng tên là tên theo hình của vù
 
 Số là đề xuất, chưa chốt; chỉnh được sau khi chơi thử (D-032). Vùng 1 chỉ dùng ba loại đầu.
 
-| Chỉ số | Nhà nhỏ | Nhà to | Nhà lớn | Nhà cứu thương | Nhà phòng thủ |
-|---|---|---|---|---|---|
-| Có từ | Vùng 1, màn 1 | Vùng 1, màn 2 | Vùng 1, màn 1 | Phase 5 | Phase 5 |
-| Máu (hết thì đổi chủ) | 45 | 60 | 90 | 45 | 90 |
-| Kiến (30 con) chiếm mất | 2 lượt | 2 lượt | 3 lượt | 2 lượt | 3 lượt |
-| Chuột (15 con) chiếm mất | 3 lượt | 4 lượt | 6 lượt | 3 lượt | 6 lượt |
-| Lương thực mỗi lượt | 1 | 2 | 3 | 0 | 0 |
-| Xăng mỗi lượt (từ phase 5) | 0 | 1 | 1 | 0 | 0 |
-| Thủ cộng cho đơn vị mặt đất đứng trên | +10 | +20 | +30 | +10 | +40 |
-| Hồi máu đầu lượt cho đơn vị phe mình đứng trên | 2 phần mười tổng máu | 2 phần mười | 2 phần mười | 4 phần mười | 2 phần mười |
-| Gọi quân | Không | Có, mọi binh chủng | Có, mọi binh chủng | Không | Không |
-| Chức năng riêng | – | – | Không có luật riêng (D-017) | Hồi máu gấp đôi | Đầu lượt chủ nhà, bắn mọi đơn vị địch đứng kề (số chưa có) |
-| Vai trong màn | Nhà lấy chắc ở vòng ngoài, nhà tranh chấp rẻ | Nhà gọi quân thứ hai, đáng tranh | Nhà xuất phát của mỗi phe; nhà lớn trung lập ở giữa là điểm tranh chính (I-208) | Trạm nghỉ giữa đường | Chốt chặn trên lối đi hẹp |
+| Chỉ số | Nhà nhỏ | Nhà to | Nhà lớn | Nhà cứu thương | Nhà phòng thủ | Kho xăng |
+|---|---|---|---|---|---|---|
+| Có từ | Vùng 1, màn 1 | Vùng 1, màn 2 | Vùng 1, màn 1 | Phase 5 | Phase 5 | Phase 5, cùng lúc có xăng (D-021) |
+| Máu (hết thì đổi chủ) | 45 | 60 | 90 | 45 | 90 | 45 |
+| Kiến (30 con) chiếm mất | 2 lượt | 2 lượt | 3 lượt | 2 lượt | 3 lượt | 2 lượt |
+| Chuột (15 con) chiếm mất | 3 lượt | 4 lượt | 6 lượt | 3 lượt | 6 lượt | 3 lượt |
+| Lương thực mỗi lượt | 1 | 2 | 3 | 0 | 0 | 0 |
+| Xăng mỗi lượt (từ phase 5) | 0 | 0 | 1 | 0 | 0 | 2 |
+| Thủ cộng cho đơn vị mặt đất đứng trên | +10 | +20 | +30 | +10 | +40 | +10 |
+| Hồi máu đầu lượt cho đơn vị phe mình đứng trên | 2 phần mười tổng máu | 2 phần mười | 2 phần mười | 4 phần mười | 2 phần mười | 2 phần mười |
+| Gọi quân | Không | Có, mọi binh chủng | Có, mọi binh chủng | Không | Không | Không |
+| Chức năng riêng | – | – | Không có luật riêng (D-017) | Hồi máu gấp đôi | Đầu lượt chủ nhà, bắn mọi đơn vị địch đứng kề (số chưa có) | Nguồn xăng chính (D-057) |
+| Vai trong màn | Nhà lấy chắc ở vòng ngoài, nhà tranh chấp rẻ | Nhà gọi quân thứ hai, đáng tranh | Nhà xuất phát của mỗi phe; nhà lớn trung lập ở giữa là điểm tranh chính (I-208) | Trạm nghỉ giữa đường | Chốt chặn trên lối đi hẹp | Phe nào muốn gọi xe, máy bay thì phải giữ được nó |
 
 Cách tính ở bảng trên:
 
@@ -48,6 +48,7 @@ Cách tính ở bảng trên:
 - **Thủ từ nhà:** mỗi điểm che chắn là Thủ +10 (I-396); quân bay không nhận (I-352); xe tăng xuyên 20 (I-436). Tổng Thủ kẹp 60 (D-050): gấu mèo (Thủ 30) nấp nhà lớn là chạm trần.
 - **Hồi máu:** tính theo phần mười tổng máu của đơn vị (I-360), mỗi phần mười tốn 10% giá đơn vị (D-029). Giá kiến là 1 nên 10% chưa ra số nguyên; cách xử lý ở I-281 (nhân nền kinh tế lên 10 lần), chưa chốt.
 - **Gọi quân:** địch đứng trên nhà thì nhà đó không gọi được (D-027).
+- **Xăng (D-057, I-477):** kho xăng là nguồn xăng chính, cho 2 xăng mỗi lượt và không cho lương thực. Nhà lớn vẫn cho 1 xăng để phe nào cũng gọi được ít xe, không bị khoá hẳn khi mất kho xăng; nhà to thôi cho xăng. Người chơi phải chọn: tranh nhà cho lương thực để gọi nhiều quân, hay tranh kho xăng để gọi được xe và máy bay.
 
 So với bảng nháp 2 ở [Thiết kế tổng](game-design.md), phần 5:
 
@@ -68,18 +69,33 @@ Chỉ để hình dung luật ở phần 1: cùng một loại nhà, mỗi vùng
 | 5. Đồng lúa | Bó lúa | Đống rơm | Kho thóc |
 | 13. Bờ biển | Xô cá | Thuyền thúng | Sạp cá ở làng chài |
 
+Kho xăng theo vùng (I-478): vùng 1 là bình ga dưới bếp, vùng 3 là cây xăng ở bến xe, vùng 5 là can dầu của máy cày, vùng 13 là thùng dầu của thuyền máy.
+
 ## 4. Loại công trình có thể thêm về sau
 
-Chưa đưa vào bảng. Mỗi loại gắn với luật mới của một vùng, đúng tinh thần "mỗi vùng dạy một điều mới". Theo D-055, loại nào đã có thì chức năng giống nhau ở mọi vùng.
+Chưa đưa vào bảng (kho xăng đã vào bảng ở phần 2, D-057). Mỗi loại gắn với luật mới của một vùng, đúng tinh thần "mỗi vùng dạy một điều mới". Theo D-055, loại nào đã có thì chức năng giống nhau ở mọi vùng.
 
 | Loại | Làm gì | Hợp với | Ghi chú |
 |---|---|---|---|
-| Kho xăng | Chỉ cho xăng (ví dụ 2 mỗi lượt), không cho lương thực, không gọi quân | Phase 5, khi có xăng (D-021) | Tạo lựa chọn: tranh nhà cho lương thực hay nhà cho xăng (I-475) |
 | Bãi đáp | Chỉ gọi quân bay | Vùng có nhiều quân bay | Nhà to đang gọi được mọi binh chủng; tách riêng thì bản đồ nhỏ dễ bị cứng (D-031: mỗi màn ít nhà). Chỉ nên thêm khi màn đủ rộng (I-476) |
 | Bến | Gọi quân dưới nước, đặt sát nước | Vùng 6, bờ sông (thuỷ quân) | I-476 |
 | Tháp canh | Mở rộng tầm nhìn cho phe giữ nó | Vùng 9, rừng tre (tầm nhìn, I-026) | I-476 |
 
-## 5. Câu hỏi còn mở
+## 5. So với game gốc
+
+Số liệu đầy đủ ở trang [Tham khảo](reference/README.md), phần 4.
+
+| Điểm | Game gốc | Game mình |
+|---|---|---|
+| Đổi hình theo nơi | Phần 4: mỗi công trình bốn bản vẽ (thường, đổ nát, tuyết, sa mạc), chức năng giữ nguyên | Như vậy: đổi hình theo vùng (D-055) |
+| Công trình khác nhau ở đâu | Mọi công trình cho tiền như nhau; khác nhau ở gọi quân gì, sửa quân gì | Khác nhau cả ở máu, tài nguyên, Thủ, gọi quân |
+| Xăng | Không công trình nào cho xăng; mỗi quân có bình riêng, đứng trên nhà mình thì đổ đầy miễn phí | Xăng là tài nguyên chung để gọi quân có máy móc; kho xăng cho xăng (D-021, D-057). Không có bình riêng (I-469 gác lại) |
+| Tài nguyên thứ hai | Chỉ Game Boy Wars 3 có (vật liệu), lấy từ nhà máy; quân càng nặng càng tốn | Xăng lấy từ kho xăng riêng; đề xuất quân càng nặng càng tốn xăng (I-479) |
+| Công trình cho sức mạnh | Tháp liên lạc: mỗi tháp +10% sức đánh cho cả phe | Chưa có; để dành cho vùng sau (I-480), vì đơn vị đầu game chỉ dùng chỉ số gốc (D-052) |
+| Công trình dùng một lần | Kho tên lửa: bộ binh phóng một lần, trừ 3 máu trong vòng 2 ô, không giết | Chưa có (I-481) |
+| Công trình phải phá | Pháo đen, pha lê đen của phe trùm: 99 máu, không chiếm được | Chưa có; hợp với màn trùm (I-482) |
+
+## 6. Câu hỏi còn mở
 
 - Số sát thương của nhà phòng thủ.
 - Có cần nhà cho cả lương thực lẫn xăng ngay từ vùng 1 không (hiện xăng từ phase 5).

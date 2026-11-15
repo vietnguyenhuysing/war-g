@@ -19,7 +19,7 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Một lượt chơi diễn ra thế nào, điều khiển trên điện thoại | [Gameplay](gameplay.md), hai phần đầu |
 | Làm game theo thứ tự nào | [Lịch phase](roadmap.md) |
 | Thế nào là game hay (bộ tiêu chí để soát mọi ý) | [Tiêu chí game hay](design-principles.md) |
-| Số liệu game gốc: giá, bước, sát thương từng quân, cách tính sát thương, công trình | [Tham khảo](reference/README.md) |
+| Số liệu game gốc: giá, bước, sát thương từng quân, cách tính sát thương, công trình, xăng | [Tham khảo](reference/README.md) |
 | Ý tưởng đang bàn, xem theo chủ đề có hình | [Brainstorm](html/brainstorm.html) |
 
 ## 2. Đã chốt: game là gì
@@ -72,6 +72,7 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Mỗi màn ít nhà | D-031 |
 | Công trình giống nhau ở mọi vùng, chỉ đổi hình; số từng loại ở trang [Công trình](cong-trinh.md) là đề xuất | D-055 |
 | Một loại công trình ở màn nào cũng một bộ số, kể cả gọi quân; cần nhà khác thì làm loại mới | D-056 (thay D-023) |
+| Có kho xăng: công trình riêng cho xăng khi chiếm (từ phase 5) | D-057 |
 
 ## 5. Đã chốt: thế giới và màn chơi
 

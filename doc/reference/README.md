@@ -53,6 +53,7 @@ Nguồn:
 | [Advance Wars Wiki: Terrain](https://advancewars.fandom.com/wiki/Terrain), [Capture](https://advancewars.fandom.com/wiki/Capture), [City](https://advancewars.fandom.com/wiki/City), [Repair](https://advancewars.fandom.com/wiki/Repair) | Công trình, che chắn, chiếm, sửa |
 | [StrategyWiki: Advance Wars 2, Units](https://strategywiki.org/wiki/Advance_Wars_2:_Black_Hole_Rising/Units) | Bảng tốn bước theo địa hình và thời tiết |
 | [StrategyWiki: Days of Ruin, Units](https://strategywiki.org/wiki/Advance_Wars:_Days_of_Ruin/Units), [AWBW Wiki: Units](https://awbw.fandom.com/wiki/Units) | Số của phần 4 và bản chơi web, để so |
+| [Advance Wars Wiki: Fuel](https://advancewars.fandom.com/wiki/Fuel), [Supply](https://advancewars.fandom.com/wiki/Supply), [War Funds](https://advancewars.fandom.com/wiki/War_Funds), [Com Tower](https://advancewars.fandom.com/wiki/Communication_Tower), [Missile Silo](https://advancewars.fandom.com/wiki/Missile_Silo), [Temporary Airport](https://advancewars.fandom.com/wiki/Temporary_Airport), [Black Cannon](https://advancewars.fandom.com/wiki/Black_Cannon), [Black Crystal](https://advancewars.fandom.com/wiki/Black_Crystal), [Pipe Seam](https://advancewars.fandom.com/wiki/Pipe_Seam), [Headquarters](https://advancewars.fandom.com/wiki/Headquarters), [Materials (Game Boy Wars 3)](https://advancewars.fandom.com/wiki/Materials_(Currency)) | Xăng, tiếp tế, tiền, công trình của các phần sau, tài nguyên thứ hai (tra ngày 2026-11-15) |
 
 Các trang fandom chặn công cụ đọc tự động; mở bằng trình duyệt thì xem được.
 
@@ -189,6 +190,23 @@ Trời mưa thì xích và bánh tốn thêm 1 ở đồng bằng và rừng; tr
 
 So với game mình: nhà của mình có máu riêng từng loại (D-030), chiếm trừ theo số con (D-052), hồi máu tốn một phần giá đơn vị (D-028, D-029), thắng khi chiếm hết nhà chứ không chỉ nhà chính (D-017).
 
+#### Công trình ở các phần khác (tra ngày 2026-11-15)
+
+| Công trình | Có ở | Làm gì |
+|---|---|---|
+| Tháp liên lạc | Phần 3 và 4 | Không hồi máu, không tiếp tế. Mỗi tháp phe mình giữ thì mọi quân của phe đó đánh mạnh hơn 10% (phần 3), hoặc đánh và thủ mạnh hơn mỗi thứ 5% (phần 4). Phần 4 vẫn cho tiền như thành phố |
+| Kho tên lửa | Phần 2, 3, 4 | Bộ binh đứng lên thì phóng được một quả tên lửa tới bất kỳ đâu trên bản đồ: trừ 3 máu mọi quân trong vòng 2 ô, cả phe mình, nhưng không giết được ai (còn ít nhất 1 máu). Mỗi kho một quả, dùng xong vẫn còn che chắn 3 sao |
+| Sân bay tạm, cảng tạm | Phần 4 | Xe tiếp tế dựng lên ngay trên bản đồ (mỗi xe một lần). Hồi máu, tiếp đạn, tiếp xăng cho quân bay hoặc tàu, nhưng không gọi quân |
+| Công trình của phe trùm | Chiến dịch phần 2, 3 | Không chiếm được, phải đánh sập (99 máu). Pháo đen bắn 5 máu mỗi lượt vào một quân trong tầm, không giết được ai; pha lê đen hồi 2 máu và tiếp tế cho quân trùm trong vòng 2 ô, phá hết pha lê là thắng màn; đoạn ống yếu (99 máu) phá xong thành đất bằng |
+| Tổng hành dinh | Mọi phần | Chức năng như nhau, nhưng mỗi phe một hình riêng theo một công trình nổi tiếng |
+
+Cùng một công trình, nhiều hình: ở phần 4, mỗi công trình có bốn bản vẽ (thường, đổ nát, tuyết, sa mạc) mà chức năng giữ nguyên. Tổng hành dinh thì mỗi phe một hình. Đây đúng là cách game mình chọn (D-055).
+
+#### Xăng và tài nguyên thứ hai
+
+- **Advance Wars chỉ có một loại tiền.** Mọi công trình cho như nhau (1000 G mỗi lượt), không công trình nào cho xăng. Xăng là bình riêng của từng quân: đi một ô tốn một xăng, quân bay và tàu mất xăng mỗi ngày. Đứng trên công trình phe mình (đúng loại) hoặc cạnh xe tiếp tế thì được đổ đầy xăng và đạn miễn phí. Hết xăng: quân mặt đất đứng yên, quân bay rơi, tàu chìm. Trời bão tuyết (phần 3) tốn xăng gấp đôi.
+- **Game Boy Wars 3 (cùng dòng game, chỉ phát hành ở Nhật) có tài nguyên thứ hai là "vật liệu".** Gọi quân phải đủ cả tiền lẫn vật liệu; sửa quân cũng tốn vật liệu. Vật liệu chỉ đến từ nhà máy (nơi gọi quân). Quân càng nặng càng tốn vật liệu: bộ binh 10, xe tăng chính 46, trực thăng chiến đấu 52, máy ném bom 100.
+
 ### 5. Điều học được
 
 - Bản nặng của cùng một vai đắt gấp 2 đến 3 lần và chậm hơn 1 ô. Cặp nặng, nhẹ của mình (D-054) theo đúng tinh thần đó.
@@ -196,3 +214,6 @@ So với game mình: nhà của mình có máu riêng từng loại (D-030), chi
 - Quân nào cũng có thuốc giải rẻ hơn nó (bộ binh nặng giải xe tăng, xe phòng không giải trực thăng).
 - Che chắn của ô yếu đi khi quân mất máu: quân sắp chết nấp đâu cũng khó sống. Game mình chưa có luật này (I-467).
 - Xe chở quân không có vũ khí nhưng chịu được nhiều đòn; trực thăng chở quân chỉ chở 1 bộ binh.
+- Muốn có tài nguyên thứ hai thì phải có chỗ riêng sinh ra nó. Game Boy Wars 3 để vật liệu ra từ nhà máy, nên nhà máy vừa gọi quân vừa cho vật liệu. Game mình tách riêng thành kho xăng (D-057), nên người chơi phải chọn tranh nhà nào.
+- Quân càng nặng càng tốn tài nguyên thứ hai (Game Boy Wars 3). Hợp với xăng của mình: xe jeep tốn ít xăng, xe tăng tốn nhiều hơn.
+- Công trình cho sức mạnh (tháp liên lạc) và công trình dùng một lần (kho tên lửa) làm bản đồ có thêm mục tiêu ngoài tiền. Cả hai đều không giết được quân: chỉ đẩy thế trận, không quyết định thay người chơi.
