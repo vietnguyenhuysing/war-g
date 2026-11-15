@@ -45,4 +45,5 @@
 | `gen-units-fauna-md.js` | Viết lại phần 13 của units.md từ `units-fauna.js` (`units-fauna-section.js` dùng chung cho units.html) |
 | `gen-animals-html.js` | Sinh animals.html từ các file loài |
 | `stat-cards.js` | Phần dùng chung: thẻ chỉ số từng loài, lấy số từ bảng thẻ và bảng mức tối đa trong chi-so-dot-dau.md; dùng cho trang chỉ số, brainstorm chủ đề 15 và trang con vật |
+| `sim-kien-chuot.js` | Giả lập kiến đấu chuột: một đòn, tay đôi, một chuột gặp nhiều đội kiến, nhiều đội kiến cùng đánh, chiếm nhà. Thử số khác: `node tools/sim-kien-chuot.js chuot.cong=25` (I-463) |
 | `serve-doc.js` | Mở thư mục doc qua http://localhost:8737 để xem thử |
