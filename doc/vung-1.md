@@ -208,7 +208,7 @@ Gấu mèo đầu đàn (đề xuất, I-443):
 | Công mỗi cá thể | 60 |
 | Thủ gốc | 30 |
 | Bước | 3 |
-| Đặc biệt | Không bị hạ quá 40% máu trong một đòn; mỗi 2 lượt lao ra đánh rồi về ổ |
+| Đặc biệt | Không bị hạ quá 40% máu trong một đòn (đề xuất bỏ vì không bao giờ xảy ra: đòn đau nhất chỉ 30%, I-503); mỗi 2 lượt lao ra đánh rồi về ổ, báo trước một lượt (I-504) |
 
 ## 4. Danh sách đơn vị của vùng 1
 
