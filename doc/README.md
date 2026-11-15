@@ -23,7 +23,7 @@
 | [regions.md](regions.md) | [regions.html](html/regions.html) | 20 vùng của chuyến đi: số màn, cảnh, loài gia nhập, luật mới của từng vùng (bản nháp, chưa chốt) |
 | [vung-1.md](vung-1.md) | [vung-1.html](html/vung-1.html) | Vùng 1 chi tiết: 10 màn (chuyện, bản đồ, quân hai bên, nhà, lương thực, cách thắng, dạy điều gì) và danh sách đơn vị của vùng |
 | [cong-trinh.md](cong-trinh.md) | [cong-trinh.html](html/cong-trinh.html) | Công trình: luật chung (qua vùng chỉ đổi hình, D-055), bảng chỉ số từng loại nhà theo thang máu mới, hình theo vùng, loại có thể thêm về sau |
-| [nang-cap.md](nang-cap.md) | [nang-cap.html](html/nang-cap.html) | Nâng cấp (bản nháp): huy hiệu thắng màn, ô mang kỹ năng, danh sách kỹ năng đánh, thủ, nhà, di chuyển, ví dụ, cách giữ cân bằng; khuôn theo kỹ năng của tướng ở phần 3 game gốc |
+| [nang-cap.md](nang-cap.md) | [nang-cap.html](html/nang-cap.html) | Nâng cấp (bản nháp): vòng chơi lại và cày (D-076), huy hiệu và nguyên liệu, cấp binh chủng, địch có cấp theo màn, kỹ năng mang theo ô (khuôn game gốc), ví dụ, cách giữ cày vẫn vui |
 | [roadmap.md](roadmap.md) | [roadmap.html](html/roadmap.html) | Kế hoạch làm game chia mười phase (bản nháp 3, chưa chốt); các bản nháp cũ ở cuối file |
 | [units.md](units.md) | [units.html](html/units.html) | Binh chủng chi tiết: danh sách binh chủng, vũ khí, bảng sát thương, thông số, cách tính sát thương, di chuyển, khắc chế, item vũ khí, đặc tính con vật cho bộ binh, con vật của 20 vùng (bản nháp). units.html có thêm phần "Thử một đòn" để tự tính |
 | [chi-so-dot-dau.md](chi-so-dot-dau.md) | [chi-so-dot-dau.html](html/chi-so-dot-dau.html) | Chỉ số đơn vị đợt đầu: phe trong nhà đấu phe ngoài vườn, năm binh chủng, công thức sát thương, bảng khắc chế, kết quả mọi cặp đánh, góp ý theo màn |

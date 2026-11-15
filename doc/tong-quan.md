@@ -61,6 +61,7 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Xăng tính theo hàng chục: xe jeep 10, xe tăng 20, nguồn xăng cho 20 mỗi vòng | D-072 |
 | Không có lương thực, xăng đầu màn riêng: lượt 1 nhận thu từ nhà đang giữ, như game gốc | D-073 |
 | Bám theo game gốc để dễ cân bằng: luật, số mới tra game gốc trước, khác thì ghi lý do | D-075 |
+| Có vòng chơi lại và cày màn cũ để nâng cấp; màn sau khó dần (cố ý khác game gốc vì là game điện thoại) | D-076 |
 
 Đang dùng nhưng chưa chốt số: công thức sát thương "số cá thể còn x Công x Khắc chế % x (100 − Thủ) %" (I-425) và toàn bộ con số ở trang [Chỉ số đơn vị](chi-so-dot-dau.md). Riêng mức tối đa của các chỉ số phần trăm đã chốt (D-050). Mức tối đa cho số con, tổng máu, sức đánh đang là đề xuất (I-457).
 
