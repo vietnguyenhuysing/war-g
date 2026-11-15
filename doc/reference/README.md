@@ -214,6 +214,6 @@ Cùng một công trình, nhiều hình: ở phần 4, mỗi công trình có b�
 - Quân nào cũng có thuốc giải rẻ hơn nó (bộ binh nặng giải xe tăng, xe phòng không giải trực thăng).
 - Che chắn của ô yếu đi khi quân mất máu: quân sắp chết nấp đâu cũng khó sống. Game mình chưa có luật này (I-467).
 - Xe chở quân không có vũ khí nhưng chịu được nhiều đòn; trực thăng chở quân chỉ chở 1 bộ binh.
-- Muốn có tài nguyên thứ hai thì phải có chỗ riêng sinh ra nó. Game Boy Wars 3 để vật liệu ra từ nhà máy, nên nhà máy vừa gọi quân vừa cho vật liệu. Game mình tách riêng thành kho xăng (D-057), nên người chơi phải chọn tranh nhà nào.
+- Muốn có tài nguyên thứ hai thì phải có chỗ riêng sinh ra nó. Game Boy Wars 3 để vật liệu ra từ nhà máy, nên nhà máy vừa gọi quân vừa cho vật liệu. Game mình tách riêng thành nguồn xăng (D-057), nên người chơi phải chọn tranh nhà nào.
 - Quân càng nặng càng tốn tài nguyên thứ hai (Game Boy Wars 3). Hợp với xăng của mình: xe jeep tốn ít xăng, xe tăng tốn nhiều hơn.
 - Công trình cho sức mạnh (tháp liên lạc) và công trình dùng một lần (kho tên lửa) làm bản đồ có thêm mục tiêu ngoài tiền. Cả hai đều không giết được quân: chỉ đẩy thế trận, không quyết định thay người chơi.

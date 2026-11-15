@@ -143,7 +143,7 @@ a.dl-code{white-space:nowrap;text-decoration:none;border-bottom:1px dotted curre
 <main>
 <h1>Nhật ký quyết định</h1>
 
-
+<div class="filter"><input id="q" type="search" placeholder="Tìm trong các bảng (gõ không dấu cũng được)" autocomplete="off"><span class="n" id="n"></span></div>
 <p>Mỗi quyết định một dòng, mã số tăng dần (<code>D-001</code>, <code>D-002</code>, ...). Không sửa đè quyết định cũ: khi đổi ý, ghi một dòng mới và ghi <code>thay bởi D-xxx</code> vào cột Ghi chú của dòng cũ.</p>
 <div class="tw wide"><table><thead><tr><th>Mã</th><th>Ngày</th><th>Quyết định</th><th>Vì sao</th><th>Ý tưởng liên quan</th><th>Ghi chú</th></tr></thead><tbody>
 <tr id="D-001"><td class="c-code"><a href="#D-001">D-001</a></td><td class="c-date">2026-11-12</td><td>Mọi tài liệu đặt trong thư mục <code>doc/</code></td><td>Chủ dự án yêu cầu</td><td><a class="code" href="ideas.html#I-001">I-001</a></td><td></td></tr>
@@ -205,10 +205,31 @@ a.dl-code{white-space:nowrap;text-decoration:none;border-bottom:1px dotted curre
 <tr id="D-057"><td class="c-code"><a href="#D-057">D-057</a></td><td class="c-date">2026-11-15</td><td>Có một loại công trình riêng cho xăng: kho xăng, chiếm được thì mỗi lượt cho xăng. Có từ khi game có xăng (phase 5)</td><td>Chủ dự án quyết định: có tài nguyên xăng thì cần loại nhà riêng cho xăng</td><td><a class="code" href="ideas.html#I-475">I-475</a></td><td>Số đề xuất ở trang Công trình: 45 máu, 2 xăng, 0 lương thực, không gọi quân. Nhà to thôi cho xăng, nhà lớn giữ 1 xăng (đề xuất <a class="code" href="ideas.html#I-477">I-477</a>)</td></tr>
 <tr id="D-058"><td class="c-code"><a href="#D-058">D-058</a></td><td class="c-date">2026-11-15</td><td>Chia xăng giữa các công trình: kho xăng 2 xăng mỗi lượt, nhà lớn 1, nhà to và nhà nhỏ 0</td><td>Chủ dự án chốt đề xuất. Kho xăng là nguồn chính nên đáng tranh; nhà lớn giữ 1 để phe mất kho xăng vẫn gọi được ít xe, không bị khoá hẳn</td><td><a class="code" href="ideas.html#I-477">I-477</a></td><td>Các số khác của kho xăng (45 máu, Thủ +10) vẫn là đề xuất</td></tr>
 <tr id="D-059"><td class="c-code"><a href="#D-059">D-059</a></td><td class="c-date">2026-11-15</td><td>Xăng và kho xăng ra mắt ở vùng 3 &quot;Chợ và bến xe&quot;, có một màn dạy riêng. Ở vùng 1 và 2, quân máy móc chỉ tốn lương thực, nhà không cho xăng</td><td>Chủ dự án chọn. Người chơi mới chỉ phải lo một tài nguyên; mỗi vùng dạy một điều mới</td><td><a class="code" href="ideas.html#I-483">I-483</a></td><td>Phase 5 (<a class="code" href="#D-021">D-021</a>) vẫn là lúc làm xăng trong code; vùng 3 là lúc người chơi gặp xăng. Kho xăng ở vùng 3 là cây xăng ở bến xe (<a class="code" href="ideas.html#I-478">I-478</a>)</td></tr>
+<tr id="D-060"><td class="c-code"><a href="#D-060">D-060</a></td><td class="c-date">2026-11-15</td><td>Xăng chạy như sau: mỗi đội có một kho xăng chung cho cả màn, có mức trữ tối đa (số tính sau); qua mỗi vòng kho được cộng thêm, cộng dồn; đơn vị nào thiếu xăng thì đứng trên bất kỳ nhà nào cũng được đổ lại; chiếm thêm công trình liên quan tới xăng (mỏ dầu, cây xăng, ...: hình khác, công năng như nhau) thì kho tăng nhanh hơn</td><td>Chủ dự án quyết định</td><td><a class="code" href="ideas.html#I-487">I-487</a>, <a class="code" href="ideas.html#I-469">I-469</a></td><td>Đơn vị máy móc có lượng xăng riêng (làm một phần <a class="code" href="ideas.html#I-469">I-469</a>, gác lại trước đó). Công trình của <a class="code" href="#D-057">D-057</a> đổi tên thành &quot;nguồn xăng&quot; (<a class="code" href="ideas.html#I-492">I-492</a>). Lượng cộng mỗi vòng theo <a class="code" href="#D-058">D-058</a>. Còn đề xuất, chưa chốt: tốn xăng lúc nào, hết xăng thì sao, nhà trung lập có đổ không (<a class="code" href="ideas.html#I-488">I-488</a>, <a class="code" href="ideas.html#I-489">I-489</a>), gọi quân máy móc còn tốn xăng không (<a class="code" href="ideas.html#I-490">I-490</a>, <a class="code" href="#D-021">D-021</a>)</td></tr>
 </tbody></table></div>
 </main>
 <footer>Trang này sinh tự động từ doc/decisions.md. Nội dung chỉ sửa ở file gốc rồi chạy lại <code>node tools/gen-doc-html.js</code>.</footer>
-
+<script>
+(function(){
+  var box=document.getElementById('q');if(!box)return;
+  var sel=document.getElementById('st'),cnt=document.getElementById('n');
+  var rows=[].slice.call(document.querySelectorAll('main tbody tr'));
+  var norm=function(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase();};
+  var txt=rows.map(function(r){return norm(r.textContent);});
+  function run(){
+    var q=norm(box.value.trim()),s=sel?sel.value:'',n=0;
+    rows.forEach(function(r,i){
+      var ok=(!q||txt[i].indexOf(q)>=0)&&(!s||r.querySelector('.pill.'+s));
+      r.classList.toggle('hide',!ok);if(ok)n++;
+    });
+    document.querySelectorAll('main .tw').forEach(function(t){
+      t.classList.toggle('hide',!t.querySelector('tbody tr:not(.hide)'));
+    });
+    cnt.textContent=(q||s)?n+' dòng khớp':rows.length+' dòng';
+  }
+  box.addEventListener('input',run);if(sel)sel.addEventListener('change',run);run();
+})();
+</script>
 <!--dl-codes--><script>(function(){var cur="decisions.html";
 var re=/\b([ID])-(\d{3})\b/g,skip={A:1,SCRIPT:1,STYLE:1,TEXTAREA:1,INPUT:1,SELECT:1,OPTION:1};
 var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){

@@ -396,7 +396,8 @@ Bảng thông số nhà, bản nháp 1 (I-182 và I-197), đã cũ sau D-027; gi
 | Đề xuất | Hai loại: lương thực và xăng (I-183) | 1, 5 |
 | Đề xuất | Mỗi loại một việc: lương thực để gọi quân, xăng để chạy item và máy móc. Các phase đầu chỉ có lương thực (I-196) | 1, 5 |
 | Đã chốt | Xăng để gọi quân có máy móc: quân thường chỉ tốn lương thực, quân cưỡi máy tốn thêm xăng; item cũng tốn xăng (I-248, D-021) | 5 |
-| Đã chốt | Có kho xăng: loại công trình riêng, chiếm được thì cho xăng mỗi lượt; số ở trang [Công trình](cong-trinh.md) (I-475, D-057) | 5 |
+| Đã chốt | Có nguồn xăng (trước gọi là kho xăng): loại công trình riêng, chiếm được thì cho xăng mỗi vòng; số ở trang [Công trình](cong-trinh.md) (I-475, D-057) | 5 |
+| Đã chốt | Mỗi đội một kho xăng chung có mức tối đa, cộng dồn mỗi vòng; xe thiếu xăng đứng trên nhà nào cũng được đổ lại; nguồn xăng làm kho tăng nhanh hơn. Chi tiết ở trang [Công trình](cong-trinh.md), phần 3 (I-487, D-060) | 5 |
 
 ## 7. Màn chơi
 
