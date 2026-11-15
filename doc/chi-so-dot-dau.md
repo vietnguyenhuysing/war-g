@@ -68,7 +68,7 @@ Dev đọc bảng trên như sau: mỗi cột là một loài; ô có ▲ hoặc
 
 ### Mức tối đa của các chỉ số tính bằng phần trăm (I-454)
 
-Bốn chỉ số dưới đây tính bằng phần trăm. Trên thẻ, mỗi chỉ số là một thanh: cả thanh là mức tối đa, phần tô màu là số của loài, vạch đen là số gốc của binh chủng. Mức tối đa cũng là luật: cộng hết mọi thứ (ô đang đứng, cường hoá, đồ vật, né cộng dồn) cũng không đơn vị nào vượt qua.
+Bốn chỉ số dưới đây tính bằng phần trăm. Trên thẻ, mỗi chỉ số là một thanh: cả thanh là mức tối đa, phần tô màu là số của loài, vạch đen là số gốc của binh chủng. Bốn mức dưới đây đã chốt (D-050). Mức tối đa cũng là luật: cộng hết mọi thứ (ô đang đứng, cường hoá, đồ vật, né cộng dồn) cũng không đơn vị nào vượt qua.
 
 <!--muc-toi-da-->
 | Chỉ số | Tối đa | Tính vào đâu | Vì sao |

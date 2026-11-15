@@ -43,12 +43,13 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Hai loài cùng binh chủng chênh nhau một chút: một điểm mạnh, một điểm yếu, cùng giá | D-045 |
 | Mỗi loài một thẻ chỉ số với số cuối cùng; bảng binh chủng là số gốc | D-048 |
 | Chỉ số phần trăm vẽ thành thanh có mức tối đa; trang Con vật cũng có khối chỉ số | D-049 |
+| Mức tối đa: Thủ 60, né 40% (kể cả cộng dồn), giảm khi né 70%, sức phản đòn 100%; không đơn vị nào vượt qua | D-050 |
 | Máu và số cá thể là hai chỉ số riêng; mất máu thì mất cá thể | D-033 |
 | Sức đánh giảm theo số cá thể còn lại | D-034 |
 | Né là xác suất cộng dồn: mỗi lần không né được thì tỷ lệ né tăng thêm, né được thì về gốc | D-019 (thay D-016) |
 | Đơn vị có máy móc tốn thêm xăng khi gọi | D-021 |
 
-Đang dùng nhưng chưa chốt số: công thức sát thương "số cá thể còn x Công x Khắc chế % x (100 − Thủ) %" (I-425) và toàn bộ con số ở trang [Chỉ số đơn vị](chi-so-dot-dau.md), kể cả mức tối đa của các chỉ số phần trăm (I-454).
+Đang dùng nhưng chưa chốt số: công thức sát thương "số cá thể còn x Công x Khắc chế % x (100 − Thủ) %" (I-425) và toàn bộ con số ở trang [Chỉ số đơn vị](chi-so-dot-dau.md). Riêng mức tối đa của các chỉ số phần trăm đã chốt (D-050).
 
 ## 4. Đã chốt: nhà, tài nguyên, thắng thua
 
