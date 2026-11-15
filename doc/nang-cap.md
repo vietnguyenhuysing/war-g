@@ -7,7 +7,7 @@
 ## 1. Tóm tắt trong một phút
 
 1. Thắng màn được **huy hiệu** và **nguyên liệu** (tên tạm). Chơi lại màn đã qua vẫn được, ít hơn lần đầu.
-2. **Nguyên liệu** dùng nâng **cấp của binh chủng**, từ cấp 1 tới cấp 10. Mỗi cấp cộng một chút Công và máu.
+2. **Nguyên liệu** dùng nâng **cấp của binh chủng**, từ cấp 1 tới cấp 10. Mỗi cấp cộng một chút Công và máu. Tới cấp 4 và cấp 7 thì **thăng hạng**, chọn một trong hai nhánh, đổi nhánh được trước mỗi màn (D-077).
 3. **Huy hiệu** dùng mở **kỹ năng** (đánh, thủ, kinh tế nhà, di chuyển) và mang tối đa 4 cái mỗi màn.
 4. **Địch cũng có cấp**, ghi ở mỗi màn. Màn sau địch cấp cao hơn. Mình bằng cấp địch thì đánh như các bảng giả lập đã tính; thấp hơn thì khó hơn, phải chơi khéo hoặc quay lại cày; cao hơn thì dễ thở.
 5. **Vùng 1 không cần cày:** địch cấp 1, chưa mở nâng cấp.
@@ -40,6 +40,22 @@ Mỗi binh chủng phe mình có cấp riêng, áp cho mọi đơn vị của bi
 | Công và máu cộng dồn | +3% | +6% | +9% | +12% | +15% | +18% | +21% | +24% | +27% |
 
 **Trần cấp theo vùng** (I-201): cao hơn cấp địch của vùng đó 1 cấp, tức vùng 1 và 2 tối đa cấp 2, vùng 3 và 4 cấp 3, ... vùng 17 trở đi cấp 10. Không cày quá tay ở đầu game để mọi màn sau thành vô nghĩa.
+
+### Thăng hạng ở cấp 4 và cấp 7 (D-077)
+
+Binh chủng lên tới cấp 4 thì chọn một trong hai **nhánh**; tới cấp 7 thì nhánh đó lên bậc 2. Thăng hạng cần thêm một ít nguyên liệu hiếm (nguồn: đang bàn, I-540). **Đổi nhánh miễn phí trước mỗi màn**, nên chọn nhánh là một quyết định chiến thuật theo màn, không phải chọn một lần rồi thôi. Kiểu chuyển lớp theo nhánh của Langrisser Mobile và trần cấp theo thăng hạng của Arknights ([Game mobile](tham-khao-mobile.md)).
+
+Nhánh mẫu (đề xuất). Mỗi nhánh có một điểm cộng và một điểm trừ nhỏ (D-051), không nhánh nào cộng bước đi (I-415). Bậc 2 nhân đôi phần cộng, giữ nguyên phần trừ.
+
+| Binh chủng | Nhánh A | Nhánh B |
+|---|---|---|
+| Bộ binh | **Đông:** +3 con mỗi đội (chiếm nhà nhanh hơn), Thủ −3 | **Lì:** Thủ +5, Công −5% |
+| Xe jeep | **Săn bộ binh:** Công lên bộ binh +10%, Công lên quân bay −10% | **Săn chim:** Công lên quân bay +10%, Công lên bộ binh −10% |
+| Xe tăng | **Giáp dày:** Thủ +5, Công −5% | **Pháo to:** Công +8%, Thủ −3 |
+| Trực thăng | **Mổ đau:** Công +8%, máu −5% | **Bền:** máu +10%, Công −5% |
+| Máy bay vận chuyển | **Thân chắc:** máu +15% | **Lanh:** né +4% |
+
+Soát nhanh với số trên thẻ (cùng cấp, đủ quân, đứng sàn, không né): xe tăng "Pháo to" bậc 2 (+16%) làm mèo đánh sóc 235 x 1,16 = 273 máu, **hạ trọn sóc (270 máu) trong một đòn**. Nên hạ bậc 2 của nhánh này xuống +12% (263 máu, 97%). Các nhánh khác chưa thấy đòn nào hạ trọn: xe jeep "Săn chim" bậc 2 làm chó đánh chim sẻ 173 trên 200 máu (86%); trực thăng "Mổ đau" bậc 2 làm vẹt nhỏ đánh gấu mèo 205 trên 400 (51%).
 
 ## 5. Địch có cấp, màn sau khó dần
 
