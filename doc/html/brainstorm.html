@@ -333,6 +333,7 @@ a.dl-code{white-space:nowrap;text-decoration:none;border-bottom:1px dotted curre
 
 
 
+
 <div class="page">
 
   <header class="top">
@@ -3994,51 +3995,54 @@ a.dl-code{white-space:nowrap;text-decoration:none;border-bottom:1px dotted curre
         <li><span>Công và Thủ là phần trăm cộng thêm</span></li>
         <li><span>Che chắn nhập vào Thủ</span></li>
       </ul>
-      <p>Giữ bảng vũ khí x lớp giáp để nhìn là đoán được ai khắc ai. Thêm hai con số Công và Thủ, mặc định bằng 0, để địa hình, nhà, item và cường hoá có chung một chỗ cộng vào. Khi Công và Thủ bằng 0 thì kết quả giống hệt bản nháp đang có, nên không phải đổi số nào trong <a href="units.html"><b>units.html</b></a>.</p>
+      <p>Mỗi binh chủng có Công mỗi cá thể và Thủ gốc của riêng nó, cộng với bảng khắc chế giữa các binh chủng. Sát thương = số cá thể còn x Công x Khắc chế % x (100 − Thủ) %. Địa hình, nhà, item và cường hoá cộng vào Công và Thủ. Số chi tiết: <a href="chi-so-dot-dau.html"><b>chỉ số đợt đầu</b></a>.</p>
       <p class="not">Chưa con số nào của quân được chốt; số ở đây là số nháp để dễ hình dung.</p>
     </div>
 
     <figure class="s-fig">
-      <div class="s-wrap" tabindex="0" role="region" aria-label="Bảng chỉ số gợi ý cho một quân">
+      <div class="s-wrap" tabindex="0" role="region" aria-label="Bảng chỉ số của năm binh chủng đợt đầu">
         <table class="s-table">
           <thead>
-            <tr><th scope="col">Chỉ số</th><th scope="col">Bộ binh súng</th><th scope="col">Xe tăng</th><th scope="col">Hiện ở đâu</th><th scope="col">Tình trạng</th></tr>
+            <tr><th scope="col">Chỉ số</th><th scope="col">Bộ binh</th><th scope="col">Xe jeep</th><th scope="col">Xe tăng</th><th scope="col">Trực thăng</th><th scope="col">Máy bay vận chuyển</th><th scope="col">Hiện ở đâu</th><th scope="col">Tình trạng</th></tr>
           </thead>
           <tbody>
-            <tr><th scope="row">Số con</th><td>30</td><td>3</td><td>Trên quân</td><td><span class="s-st s-fix">Luật đã chốt</span></td></tr>
-            <tr><th scope="row">Máu mỗi con</th><td>10</td><td>120</td><td>Trang chi tiết</td><td><span class="s-st s-fix">Luật đã chốt</span></td></tr>
-            <tr><th scope="row">Tổng máu</th><td>300</td><td>360</td><td>Thanh máu trên quân</td><td><span class="s-st s-fix">Luật đã chốt</span></td></tr>
-            <tr><th scope="row">Vũ khí</th><td>Súng trường</td><td>Pháo xe tăng</td><td>Bảng thông tin</td><td><span class="s-st s-draft">Bản nháp</span></td></tr>
-            <tr><th scope="row">Lớp giáp</th><td>Không giáp</td><td>Giáp nặng</td><td>Bảng thông tin</td><td><span class="s-st s-draft">Bản nháp</span></td></tr>
-            <tr><th scope="row">Công</th><td>0</td><td>0</td><td>Bảng thông tin</td><td><span class="s-st s-new">Gợi ý mới</span></td></tr>
-            <tr><th scope="row">Thủ</th><td>0, cộng ô đang đứng</td><td>0, cộng ô đang đứng</td><td>Bảng thông tin</td><td><span class="s-st s-new">Gợi ý mới</span></td></tr>
-            <tr><th scope="row">Bước đi</th><td>3, đi chân</td><td>4, bánh xích</td><td>Bảng thông tin</td><td><span class="s-st s-draft">Bản nháp</span></td></tr>
-            <tr><th scope="row">Tầm đánh</th><td>1</td><td>1</td><td>Bảng thông tin</td><td><span class="s-st s-draft">Bản nháp</span></td></tr>
-            <tr><th scope="row">Né</th><td>Gốc 2%, giảm 50%</td><td>Gốc 1%, giảm 30%</td><td>Bảng thông tin</td><td><span class="s-st s-fix">Luật đã chốt</span></td></tr>
-            <tr><th scope="row">Giá</th><td>1 lương thực</td><td>5 lương thực, 2 xăng</td><td>Menu gọi quân</td><td><span class="s-st s-fix">Luật đã chốt</span></td></tr>
-            <tr><th scope="row">Chiếm nhà</th><td>Có</td><td>Không</td><td>Trang chi tiết</td><td><span class="s-st s-fix">Luật đã chốt</span></td></tr>
-            <tr><th scope="row">Hệ số chiếm</th><td>1</td><td>Không có</td><td>Trang chi tiết</td><td><span class="s-st s-new">Gợi ý mới</span></td></tr>
-            <tr><th scope="row">Sức phản đòn</th><td>100%</td><td>100%</td><td>Trang chi tiết</td><td><span class="s-st s-new">Gợi ý mới</span></td></tr>
-            <tr><th scope="row">Xuyên che chắn</th><td>0</td><td>0</td><td>Trang chi tiết</td><td><span class="s-st s-new">Gợi ý mới</span></td></tr>
-            <tr><th scope="row">Tầm nhìn</th><td>2 ô</td><td>3 ô</td><td>Trang chi tiết, từ vùng 9</td><td><span class="s-st s-later">Để dành</span></td></tr>
-            <tr><th scope="row">Chỗ</th><td>1</td><td>2</td><td>Menu gọi quân</td><td><span class="s-st s-later">Để dành</span></td></tr>
+            <tr><th scope="row">Hình</th><td>Kiến / chuột</td><td>Chó / sóc</td><td>Mèo / gấu mèo</td><td>Vẹt nhỏ / chim sẻ</td><td>Bồ câu / ngỗng</td><td>Trên bản đồ</td><td><span class="s-st s-fix">Luật đã chốt</span></td></tr>
+            <tr><th scope="row">Số cá thể</th><td>30</td><td>4</td><td>3</td><td>3</td><td>2</td><td>Trên đơn vị</td><td><span class="s-st s-fix">Luật đã chốt</span></td></tr>
+            <tr><th scope="row">Máu mỗi cá thể</th><td>10</td><td>60</td><td>120</td><td>90</td><td>100</td><td>Trang chi tiết</td><td><span class="s-st s-fix">Luật đã chốt</span></td></tr>
+            <tr><th scope="row">Tổng máu</th><td>300</td><td>240</td><td>360</td><td>270</td><td>200</td><td>Thanh máu trên đơn vị</td><td><span class="s-st s-fix">Luật đã chốt</span></td></tr>
+            <tr><th scope="row">Vũ khí</th><td>Súng trường</td><td>Súng máy</td><td>Pháo xe tăng</td><td>Tên lửa</td><td>Không có</td><td>Bảng thông tin</td><td><span class="s-st s-draft">Bản nháp</span></td></tr>
+            <tr><th scope="row">Lớp giáp</th><td>Không giáp</td><td>Giáp nhẹ</td><td>Giáp nặng</td><td>Bay thấp</td><td>Bay</td><td>Bảng thông tin</td><td><span class="s-st s-draft">Bản nháp</span></td></tr>
+            <tr><th scope="row">Công mỗi cá thể</th><td>5</td><td>40</td><td>60</td><td>55</td><td>0</td><td>Bảng thông tin</td><td><span class="s-st s-new">Gợi ý mới</span></td></tr>
+            <tr><th scope="row">Sức đánh khi đủ quân</th><td>150</td><td>160</td><td>180</td><td>165</td><td>0</td><td>Trang chi tiết</td><td><span class="s-st s-new">Gợi ý mới</span></td></tr>
+            <tr><th scope="row">Thủ gốc</th><td>0</td><td>10</td><td>20</td><td>10</td><td>0</td><td>Bảng thông tin</td><td><span class="s-st s-new">Gợi ý mới</span></td></tr>
+            <tr><th scope="row">Nhận Thủ từ ô</th><td>Có</td><td>Có</td><td>Có</td><td>Không</td><td>Không</td><td>Bảng thông tin</td><td><span class="s-st s-new">Gợi ý mới</span></td></tr>
+            <tr><th scope="row">Sức phản đòn</th><td>100%</td><td>70%</td><td>100%</td><td>80%</td><td>Không phản đòn</td><td>Trang chi tiết</td><td><span class="s-st s-new">Gợi ý mới</span></td></tr>
+            <tr><th scope="row">Xuyên che chắn</th><td>0</td><td>0</td><td>20</td><td>0</td><td>0</td><td>Trang chi tiết</td><td><span class="s-st s-new">Gợi ý mới</span></td></tr>
+            <tr><th scope="row">Tầm đánh</th><td>1</td><td>1</td><td>1</td><td>1</td><td>–</td><td>Bảng thông tin</td><td><span class="s-st s-draft">Bản nháp</span></td></tr>
+            <tr><th scope="row">Bước đi</th><td>3, chân</td><td>6, bánh</td><td>4, xích</td><td>5, bay</td><td>6, bay</td><td>Bảng thông tin</td><td><span class="s-st s-draft">Bản nháp</span></td></tr>
+            <tr><th scope="row">Né</th><td>Gốc 2%, giảm 50%</td><td>Gốc 8%, giảm 50%</td><td>Gốc 1%, giảm 30%</td><td>Gốc 4%, giảm 50%</td><td>Gốc 2%, giảm 50%</td><td>Bảng thông tin</td><td><span class="s-st s-fix">Luật đã chốt</span></td></tr>
+            <tr><th scope="row">Giá</th><td>1 lương thực</td><td>3 lương thực, 1 xăng</td><td>5 lương thực, 2 xăng</td><td>6 lương thực, 2 xăng</td><td>3 lương thực, 1 xăng</td><td>Menu gọi quân</td><td><span class="s-st s-fix">Luật đã chốt</span></td></tr>
+            <tr><th scope="row">Chiếm nhà</th><td>Có, hệ số 1</td><td>Không</td><td>Không</td><td>Không</td><td>Không</td><td>Trang chi tiết</td><td><span class="s-st s-fix">Luật đã chốt</span></td></tr>
+            <tr><th scope="row">Chở</th><td>–</td><td>–</td><td>–</td><td>–</td><td>1 đơn vị bộ binh</td><td>Trang chi tiết</td><td><span class="s-st s-new">Gợi ý mới</span></td></tr>
+            <tr><th scope="row">Tầm nhìn</th><td>2 ô</td><td>4 ô</td><td>2 ô</td><td>4 ô</td><td>3 ô</td><td>Trang chi tiết, từ vùng 9</td><td><span class="s-st s-later">Để dành</span></td></tr>
+            <tr><th scope="row">Chỗ</th><td>1</td><td>2</td><td>3</td><td>3</td><td>2</td><td>Menu gọi quân</td><td><span class="s-st s-later">Để dành</span></td></tr>
           </tbody>
         </table>
       </div>
       <ul class="legend">
         <li><span class="s-st s-fix">Luật đã chốt</span> luật thì đã chốt, con số vẫn là nháp</li>
-        <li><span class="s-st s-draft">Bản nháp</span> đã có trong units.html</li>
+        <li><span class="s-st s-draft">Bản nháp</span> đã có từ trước trong units.html</li>
         <li><span class="s-st s-new">Gợi ý mới</span> ý của chủ đề này</li>
         <li><span class="s-st s-later">Để dành</span> chỉ thêm khi có luật đi kèm</li>
       </ul>
-      <figcaption>Một quân sẽ có những chỉ số nào nếu theo các gợi ý bên dưới. Hai cột ví dụ lấy số từ bản nháp trong units.html. "Bảng thông tin" là bảng hiện dưới bản đồ khi chọn một quân (chủ đề 11).</figcaption>
+      <figcaption>Mỗi binh chủng có bộ số riêng ở mọi chỉ số (D-044); số lấy từ <a href="chi-so-dot-dau.html">chỉ số đợt đầu</a>, nơi có công thức, bảng khắc chế và kết quả mọi cặp đánh. Hai phe dùng chung số theo binh chủng: kiến và chuột cùng là bộ binh. "Bảng thông tin" là bảng hiện dưới bản đồ khi chọn một đơn vị (chủ đề 11).</figcaption>
     </figure>
 
     <section class="branch-sec" id="chi-so-cong-thu" style="--c: var(--c-gameplay)">
       <div class="branch-head">
         <h3>Công và thủ: bốn cách làm</h3>
-        <span class="q">Bản nháp đang không có công và thủ</span>
-        <span class="pill">Gợi ý chính: cách 3</span>
+        <span class="q">Chỉ số đợt đầu đang dùng cách 3, viết theo cá thể</span>
+        <span class="pill">Đang dùng: cách 3</span>
       </div>
       <ul class="notes">
         <li class="note">
@@ -4056,11 +4060,12 @@ a.dl-code{white-space:nowrap;text-decoration:none;border-bottom:1px dotted curre
           <div class="tags"><span class="tag">I-172</span><span class="tag">I-194</span></div>
         </li>
         <li class="note">
-          <span class="k">Cách 3 · gợi ý chính</span>
+          <span class="k">Cách 3 · đang dùng</span>
           <h4>Bảng cho số gốc, Công và Thủ cộng phần trăm</h4>
           <p>Sát thương = số gốc x số con còn / số con đủ x (100 + Công − Thủ)%.</p>
           <p>Kiến bắn bộ binh đang nấp trong nhà có Thủ 20: 110 x 80% = 88. Kẹp trong khoảng 30% đến 200% để không quân nào thành bất tử.</p>
-          <div class="tags"><span class="tag">I-394</span></div>
+          <p>Bản đang dùng viết theo cá thể: số cá thể còn x Công mỗi cá thể x Khắc chế % x (100 − Thủ) %. Xem <a href="chi-so-dot-dau.html">chỉ số đợt đầu</a>.</p>
+          <div class="tags"><span class="tag">I-394</span><span class="tag">I-425</span></div>
         </li>
         <li class="note">
           <span class="k">Cách 4 · đáng thử trên giấy</span>
@@ -4093,9 +4098,10 @@ a.dl-code{white-space:nowrap;text-decoration:none;border-bottom:1px dotted curre
           <p>Đồ đạc đang có che chắn 2; thêm cả Công thì thành pháo đài, nên bớt còn 1.</p>
           <div class="tags"><span class="tag">I-397</span><span class="tag">I-172</span><span class="tag">I-388</span></div>
         </li>
-        <li class="note">
-          <span class="k">Số gốc</span>
+        <li class="note hold">
+          <span class="k">Số gốc · đã thay bằng D-044</span>
           <h4>Công gốc và Thủ gốc mặc định bằng 0</h4>
+          <p><b>Không dùng nữa:</b> mỗi binh chủng có số riêng ở mọi chỉ số, xem bảng ở đầu chủ đề.</p>
           <p>Chỉ đặt khác 0 khi cần tách hai binh chủng dùng chung vũ khí hoặc chung lớp giáp. Ví dụ xe trinh sát Công −20 để bắn yếu hơn bộ binh súng máy dù cùng cầm súng máy.</p>
           <p>Càng ít số khác 0 càng tốt: mỗi số là một ngoại lệ phải nhớ.</p>
           <div class="tags"><span class="tag">I-398</span><span class="tag">I-356</span></div>
@@ -4336,6 +4342,7 @@ a.dl-code{white-space:nowrap;text-decoration:none;border-bottom:1px dotted curre
     Nguồn: <a href="design-principles.html">tiêu chí game hay</a> và <a href="ideas.html">sổ ý tưởng</a>. Bản sắp xếp đầy đủ: <a href="game-design.html">thiết kế tổng</a>. Kế hoạch phase: <a href="roadmap.html">lịch phase</a>. Quyết định: <a href="decisions.html">nhật ký quyết định</a>. Cập nhật lần cuối: 14/11/2026.
   </footer>
 </div>
+
 
 
 

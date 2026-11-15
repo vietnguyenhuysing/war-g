@@ -26,22 +26,45 @@ Mọi đơn vị cùng binh chủng có cùng chỉ số. Đơn vị kiến và 
 
 ## 3. Bảng chỉ số
 
-| Binh chủng | Cá thể | Máu mỗi cá thể | Tổng máu | Công mỗi cá thể | Thủ gốc | Tầm | Bước | Kiểu đi | Lương thực | Xăng | Chiếm nhà | Né gốc | Giảm khi né |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Bộ binh | 30 | 10 | 300 | 5 | 0 | 1 | 3 | Chân | 1 | 0 | Có | 2% | 50% |
-| Xe jeep | 4 | 60 | 240 | 40 | 10 | 1 | 6 | Bánh | 3 | 1 | Không | 8% | 50% |
-| Xe tăng | 3 | 120 | 360 | 60 | 20 | 1 | 4 | Xích | 5 | 2 | Không | 1% | 30% |
-| Trực thăng | 3 | 90 | 270 | 55 | 10 | 1 | 5 | Bay | 6 | 2 | Không | 4% | 50% |
-| Máy bay vận chuyển | 2 | 100 | 200 | 0 | 0 | – | 6 | Bay | 3 | 1 | Không | 2% | 50% |
+Mỗi binh chủng có bộ số riêng ở mọi chỉ số (D-044). Không chỉ số nào để mặc định giống nhau cho tất cả; chỗ nào hai binh chủng trùng số là vì cùng vai trò ở chỉ số đó.
 
-Nghĩa từng cột:
+| Chỉ số | Bộ binh | Xe jeep | Xe tăng | Trực thăng | Máy bay vận chuyển |
+|---|---|---|---|---|---|
+| Hình (trong nhà / ngoài vườn) | Kiến / chuột | Chó / sóc | Mèo / gấu mèo | Vẹt nhỏ / chim sẻ | Bồ câu / ngỗng |
+| Số cá thể | 30 | 4 | 3 | 3 | 2 |
+| Máu mỗi cá thể | 10 | 60 | 120 | 90 | 100 |
+| Tổng máu | 300 | 240 | 360 | 270 | 200 |
+| Vũ khí | Súng trường | Súng máy | Pháo xe tăng | Tên lửa | Không có |
+| Lớp giáp | Không giáp | Giáp nhẹ | Giáp nặng | Bay thấp | Bay |
+| Công mỗi cá thể | 5 | 40 | 60 | 55 | 0 |
+| Sức đánh khi đủ quân | 150 | 160 | 180 | 165 | 0 |
+| Thủ gốc | 0 | 10 | 20 | 10 | 0 |
+| Nhận Thủ từ ô | Có | Có | Có | Không (bay) | Không (bay) |
+| Sức phản đòn | 100% | 70% | 100% | 80% | Không phản đòn |
+| Xuyên che chắn | 0 | 0 | 20 | 0 | 0 |
+| Tầm đánh | 1 | 1 | 1 | 1 | – |
+| Bước đi | 3 | 6 | 4 | 5 | 6 |
+| Kiểu đi | Chân | Bánh | Xích | Bay | Bay |
+| Né gốc | 2% | 8% | 1% | 4% | 2% |
+| Giảm khi né | 50% | 50% | 30% | 50% | 50% |
+| Giá: lương thực | 1 | 3 | 5 | 6 | 3 |
+| Giá: xăng (từ phase 5) | 0 | 1 | 2 | 2 | 1 |
+| Chiếm nhà | Có, hệ số 1 | Không | Không | Không | Không |
+| Chở | – | – | – | – | 1 đơn vị bộ binh |
+| Tầm nhìn (để dành) | 2 ô | 4 ô | 2 ô | 4 ô | 3 ô |
+| Chỗ (để dành) | 1 | 2 | 3 | 3 | 2 |
 
-- **Cá thể, máu mỗi cá thể, tổng máu:** đơn vị mất máu thì mất cá thể. Số cá thể còn = máu còn chia máu mỗi cá thể, làm tròn lên (D-033, I-325). Còn 165 máu với 10 máu mỗi cá thể là 17 cá thể.
-- **Công mỗi cá thể:** mỗi cá thể đánh ra bao nhiêu. Đơn vị càng ít cá thể thì đánh càng yếu (D-034). Đây là con số cường hoá Công cộng vào.
-- **Thủ gốc:** giảm sát thương nhận vào theo phần trăm. Thủ 20 là chịu 80% đòn. Ô đang đứng và cường hoá cộng thêm vào đây (phần 6).
+Nghĩa từng chỉ số và vì sao mỗi binh chủng một số:
+
+- **Số cá thể, máu mỗi cá thể, tổng máu:** đơn vị mất máu thì mất cá thể. Số cá thể còn = máu còn chia máu mỗi cá thể, làm tròn lên (D-033, I-325). Còn 165 máu với 10 máu mỗi cá thể là 17 cá thể. Bộ binh đông mà mỏng, xe ít mà dày.
+- **Công mỗi cá thể:** mỗi cá thể đánh ra bao nhiêu. Đơn vị càng ít cá thể thì đánh càng yếu (D-034). Cường hoá Công cộng vào con số này. "Sức đánh khi đủ quân" là số cá thể x Công, để so nhanh giữa các binh chủng.
+- **Thủ gốc:** giảm sát thương nhận vào theo phần trăm. Thủ 20 là chịu 80% đòn. Xe tăng dày nhất; bộ binh và máy bay vận chuyển mỏng nhất. Ô đang đứng và cường hoá cộng thêm vào đây (phần 6).
+- **Sức phản đòn (I-435):** bị đánh thì đánh lại bằng bao nhiêu phần trăm sức. Xe jeep 70% vì nó là quân đánh nhanh rồi chạy, không phải quân giữ chỗ; trực thăng 80% vì đang lơ lửng khó ngắm trả. Bộ binh và xe tăng là quân giữ chỗ nên trả đủ 100%.
+- **Xuyên che chắn (I-436):** bỏ qua bao nhiêu Thủ mà mục tiêu có nhờ ô đang đứng. Xe tăng 20: pháo bắn sập chỗ nấp, nên đây là quân moi bộ binh ra khỏi nhà. Xe jeep giỏi diệt bộ binh ngoài trống, xe tăng giỏi diệt bộ binh trong nhà.
 - **Tầm, bước, kiểu đi:** bảng bước tốn theo kiểu đi và ô dùng bảng ở [units.md](units.md) phần 7.
-- **Lương thực, xăng:** giá gọi đơn vị. Xăng chỉ có từ phase 5 (I-196); trước đó bỏ qua cột xăng. Nếu nhân nền kinh tế lên 10 lần (I-281) thì nhân mọi giá lên 10.
-- **Né gốc, giảm khi né:** theo luật né cộng dồn (D-019).
+- **Né gốc, giảm khi né:** theo luật né cộng dồn (D-019). Xe jeep nhanh nên né cao nhất; xe tăng to và chậm nên né thấp nhất và né được cũng chỉ giảm 30%.
+- **Giá:** xăng chỉ có từ phase 5 (I-196); trước đó bỏ qua. Nếu nhân nền kinh tế lên 10 lần (I-281) thì nhân mọi giá lên 10.
+- **Tầm nhìn, chỗ:** để dành, chỉ dùng khi có sương mù (tầm nhìn) hoặc giới hạn quân theo chỗ (chỗ). Đã điền số để thấy vai trò: quân nhanh và quân bay nhìn xa; xe to chiếm nhiều chỗ.
 
 Đặc điểm riêng, tối đa hai dòng mỗi binh chủng:
 
@@ -49,7 +72,7 @@ Nghĩa từng cột:
 |---|---|
 | Bộ binh | Đơn vị duy nhất chiếm được nhà. Đông cá thể nên chiếm nhanh: nhà nhỏ 45 máu mất 2 lượt (I-327) |
 | Xe jeep | Nhanh nhất mặt đất, né cao nhất. Súng máy bắn được cả quân bay |
-| Xe tăng | Trâu nhất, đánh xe mạnh nhất. Không bắn được quân bay (I-429) |
+| Xe tăng | Trâu nhất, đánh xe mạnh nhất, xuyên che chắn nên moi được bộ binh trong nhà. Không bắn được quân bay (I-429) |
 | Trực thăng | Bay qua đồ đạc, nước. Khắc xe tăng. Không được che chắn của ô |
 | Máy bay vận chuyển | Không có vũ khí. Chở một đơn vị bộ binh (phần 8) |
 
@@ -57,7 +80,9 @@ Nghĩa từng cột:
 
 **Sát thương = số cá thể còn x Công mỗi cá thể x Khắc chế % x (100 − Thủ) %**
 
-Rồi tới né (D-019), làm tròn, trừ vào tổng máu, tính lại số cá thể. Nếu bên bị đánh còn sống, đứng sát và với tới bên đánh thì nó phản đòn theo đúng công thức này, với số cá thể vừa bị giảm.
+Rồi tới né (D-019), làm tròn, trừ vào tổng máu, tính lại số cá thể. Nếu bên bị đánh còn sống, đứng sát và với tới bên đánh thì nó phản đòn theo đúng công thức này, với số cá thể vừa bị giảm, rồi nhân thêm sức phản đòn của nó.
+
+Thủ của bên bị đánh = Thủ gốc + Thủ từ ô đang đứng (đã trừ xuyên che chắn của bên đánh, không xuống dưới 0), kẹp tối đa 60.
 
 Ví dụ 1. Đội kiến đủ 30 cá thể bắn đội chuột đứng trên sàn:
 
@@ -65,6 +90,8 @@ Ví dụ 1. Đội kiến đủ 30 cá thể bắn đội chuột đứng trên 
 - Chuột phản đòn: 15 x 5 x 100% x 100% = **75**. Kiến còn 225 máu, 23 cá thể.
 
 Ví dụ 2. Cùng đòn đó nhưng chuột nấp trong nhà (Thủ +20): 30 x 5 x 100% x 80% = **120**.
+
+Ví dụ 2b. Xe tăng mèo bắn chuột nấp trong nhà: xe tăng xuyên 20 nên Thủ +20 của nhà mất hết. 3 x 60 x 80% x 100% = **144**, y như chuột đứng ngoài trống.
 
 Ví dụ 3. Vẹt trực thăng đủ 3 chiếc đánh xe tăng gấu mèo (Thủ gốc 20): 3 x 55 x 130% x 80% = **172**. Xe tăng mất gần nửa máu và không bắn lại được.
 
@@ -79,7 +106,7 @@ Hàng là bên đánh, cột là bên bị đánh. Dấu gạch là không với
 | **Bộ binh** | 100 | 40 | 10 | 30 | 30 |
 | **Xe jeep** | 110 | 100 | 15 | 80 | 100 |
 | **Xe tăng** | 80 | 120 | 100 | – | – |
-| **Trực thăng** | 80 | 60 | 130 | 60 | 90 |
+| **Trực thăng** | 80 | 40 | 130 | 60 | 90 |
 | **Máy bay vận chuyển** | – | – | – | – | – |
 
 Đọc nhanh (I-428):
@@ -93,7 +120,7 @@ Hàng là bên đánh, cột là bên bị đánh. Dấu gạch là không với
 | Nguồn | Thủ cộng thêm | Ai được |
 |---|---|---|
 | Thủ gốc của binh chủng | Bảng ở phần 3 | Mọi đơn vị |
-| Ô đang đứng | Mỗi điểm che chắn +10: thảm +10, gầm tủ +20, đồ đạc +20, nhà +10 đến +40 (I-396) | Đơn vị mặt đất. Quân bay không được (I-352) |
+| Ô đang đứng | Mỗi điểm che chắn +10: thảm +10, gầm tủ +20, đồ đạc +20, nhà +10 đến +40 (I-396). Bên đánh có xuyên che chắn thì trừ bớt phần này | Đơn vị mặt đất. Quân bay không được (I-352) |
 | Cường hoá, item | Để sau (phase 5, 6) | |
 
 Tổng Thủ kẹp tối đa 60, tức đòn nào cũng còn ít nhất 40% sức: không đơn vị nào thành bất tử khi nấp nhà.
@@ -105,29 +132,31 @@ Cả hai bên đủ quân, bên bị đánh đứng trên sàn, không ai né. P
 | Bên đánh | Bên bị đánh | Gây ra | | Phản lại | | Bên đánh còn | Bên bị đánh còn |
 |---|---|---|---|---|---|---|---|
 | Bộ binh | Bộ binh | 150 | 50% | 75 | 25% | 225 (23) | 150 (15) |
-| Bộ binh | Xe jeep | 54 | 23% | 176 | 59% | 124 (13) | 186 (4) |
+| Bộ binh | Xe jeep | 54 | 23% | 123 | 41% | 177 (18) | 186 (4) |
 | Bộ binh | Xe tăng | 12 | 3% | 144 | 48% | 156 (16) | 348 (3) |
-| Bộ binh | Trực thăng | 41 | 15% | 132 | 44% | 168 (17) | 229 (3) |
+| Bộ binh | Trực thăng | 41 | 15% | 106 | 35% | 194 (20) | 229 (3) |
 | Bộ binh | Máy bay vận chuyển | 45 | 23% | 0 | 0% | 300 (30) | 155 (2) |
 | Xe jeep | Bộ binh | 176 | 59% | 23 | 10% | 217 (4) | 124 (13) |
-| Xe jeep | Xe jeep | 144 | 60% | 72 | 30% | 168 (3) | 96 (2) |
+| Xe jeep | Xe jeep | 144 | 60% | 50 | 21% | 190 (4) | 96 (2) |
 | Xe jeep | Xe tăng | 19 | 5% | 194 | 81% | 46 (1) | 341 (3) |
-| Xe jeep | Trực thăng | 115 | 43% | 59 | 25% | 181 (4) | 155 (2) |
+| Xe jeep | Trực thăng | 115 | 43% | 32 | 13% | 208 (4) | 155 (2) |
 | Xe jeep | Máy bay vận chuyển | 160 | 80% | 0 | 0% | 240 (4) | 40 (1) |
 | Xe tăng | Bộ binh | 144 | 48% | 6 | 2% | 354 (3) | 156 (16) |
-| Xe tăng | Xe jeep | 194 | 81% | 5 | 1% | 355 (3) | 46 (1) |
+| Xe tăng | Xe jeep | 194 | 81% | 3 | 1% | 357 (3) | 46 (1) |
 | Xe tăng | Xe tăng | 144 | 40% | 96 | 27% | 264 (3) | 216 (2) |
 | Trực thăng | Bộ binh | 132 | 44% | 23 | 9% | 247 (3) | 168 (17) |
-| Trực thăng | Xe jeep | 89 | 37% | 86 | 32% | 184 (3) | 151 (3) |
+| Trực thăng | Xe jeep | 59 | 25% | 81 | 30% | 189 (3) | 181 (4) |
 | Trực thăng | Xe tăng | 172 | 48% | 0 | 0% | 270 (3) | 188 (2) |
-| Trực thăng | Trực thăng | 89 | 33% | 89 | 33% | 181 (3) | 181 (3) |
+| Trực thăng | Trực thăng | 89 | 33% | 71 | 26% | 199 (3) | 181 (3) |
 | Trực thăng | Máy bay vận chuyển | 149 | 75% | 0 | 0% | 270 (3) | 51 (1) |
 
 Những điều bảng này cho thấy:
 
 - **Ai đánh trước rất lợi:** hai đội bộ binh đánh nhau, bên đánh trước mất 25%, bên kia mất 50%. Vị trí và thứ tự đi quân là lựa chọn đáng cân nhắc.
 - **Đánh sai mục tiêu thì bị phạt nặng:** xe jeep lao vào xe tăng mất 81% máu, chỉ gây được 5%.
-- **Trực thăng đánh xe jeep là đổi ngang** (37% đổi 32%), không nên; nhưng xe jeep đánh trực thăng thì lời (43% đổi 25%).
+- **Trực thăng đánh xe jeep là lỗ** (gây 25%, mất 30%); ngược lại xe jeep đánh trực thăng thì lời (gây 43%, chỉ mất 13%).
+- **Sức phản đòn tạo hai kiểu quân:** bộ binh đánh xe jeep chỉ mất 41% (xe jeep trả 70% sức), nhưng xe jeep đánh bộ binh vẫn gây 59%. Xe jeep mạnh khi chủ động, yếu khi bị bắt.
+- **Nấp nhà thì sợ xe tăng:** đội chuột trong nhà (Thủ +20) bị xe jeep đánh mất 47%, bị xe tăng đánh vẫn mất 48% như đứng ngoài trống, vì xe tăng xuyên che chắn.
 
 ## 8. Máy bay vận chuyển (I-430)
 
