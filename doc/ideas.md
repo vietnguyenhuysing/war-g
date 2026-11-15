@@ -277,7 +277,7 @@ Một danh sách ý tưởng về hình ảnh, gameplay và giữ chân, kèm y�
 | I-180 | 2026-11-13 | Nhà cứu thương | mới | |
 | I-181 | 2026-11-13 | Nhà phòng thủ mạnh | mới | |
 | I-182 | 2026-11-13 | Thông số của nhà: máu (hết thanh máu thì bị bên kia chiếm), tỷ lệ hồi máu, kháng chiếm (tốc độ giảm máu khi bị chiếm), tỷ lệ cộng của từng loại tài nguyên | mới | Gợi ý thêm: I-197 |
-| I-183 | 2026-11-13 | Hai tài nguyên: lương thực và xăng | mới | Khác I-155 (một tài nguyên); xem I-196 |
+| I-183 | 2026-11-13 | Hai tài nguyên: lương thực và xăng | đã chốt | Khác I-155 (một tài nguyên); xem I-196. D-062: chỉ hai tài nguyên này, không thêm loại thứ ba |
 
 ### Giữ chân
 
@@ -745,3 +745,4 @@ Tài liệu nhiều lên, sắp không biết thông tin nằm ở trang nào.
 | I-490 | 2026-11-15 | Gọi quân máy móc vẫn tốn xăng từ kho chung (D-021), nên kho có hai chỗ tiêu giành nhau: đổ cho xe đang có hay gọi xe mới | đã chốt | D-061. Câu hỏi mở sau D-060 |
 | I-491 | 2026-11-15 | Giao diện xăng theo D-060: thanh trên hiện "Xăng 12/30 (+3)"; mỗi xe có vạch xăng nhỏ; lúc chọn đường đi, ô nào làm xe không về kịp nhà phe mình thì có viền cảnh báo | mới | Mở rộng I-486 |
 | I-492 | 2026-11-15 | Đổi tên công trình cho xăng (D-057) từ "kho xăng" thành "nguồn xăng", vì "kho xăng" giờ là kho chung của cả đội (D-060). Hình theo vùng: cây xăng, mỏ dầu, can dầu, thùng dầu thuyền máy | đã làm | Trang Công trình, 20 vùng, Tổng quan, Thiết kế tổng, Tham khảo đã đổi theo. Các dòng D-057 đến D-059 giữ nguyên chữ cũ |
+| I-493 | 2026-11-15 | Xăng của game mình thay cho "vật liệu" của Game Boy Wars 3: là tài nguyên thứ hai để gọi quân nặng, và cũng là xăng để đổ cho xe. Không thêm tài nguyên vật liệu riêng vì quá phức tạp cho người chơi | đã chốt | D-062. Một tài nguyên làm hai việc; quân càng nặng càng tốn xăng (I-479) là cách học đúng điều hay của vật liệu |

@@ -119,7 +119,7 @@ Số liệu đầy đủ ở trang [Tham khảo](reference/README.md), phần 4.
 | Đổi hình theo nơi | Phần 4: mỗi công trình bốn bản vẽ (thường, đổ nát, tuyết, sa mạc), chức năng giữ nguyên | Như vậy: đổi hình theo vùng (D-055) |
 | Công trình khác nhau ở đâu | Mọi công trình cho tiền như nhau; khác nhau ở gọi quân gì, sửa quân gì | Khác nhau cả ở máu, tài nguyên, Thủ, gọi quân |
 | Xăng | Không công trình nào cho xăng; mỗi quân có bình riêng, đứng trên nhà mình thì đổ đầy miễn phí | Gần giống: xe có lượng xăng riêng, đứng trên nhà phe mình thì được đổ lại. Khác: đổ ở nhà loại nào cũng được, nhưng lấy từ kho xăng chung của đội; kho có mức tối đa, nguồn xăng làm kho tăng nhanh hơn (D-060) |
-| Tài nguyên thứ hai | Chỉ Game Boy Wars 3 có (vật liệu), lấy từ nhà máy; quân càng nặng càng tốn | Xăng lấy từ nguồn xăng riêng; đề xuất quân càng nặng càng tốn xăng (I-479) |
+| Tài nguyên thứ hai | Chỉ Game Boy Wars 3 có (vật liệu), lấy từ nhà máy; quân càng nặng càng tốn | Xăng giữ đúng vai đó: gọi quân máy móc tốn xăng, và xăng còn dùng để đổ cho xe. Chỉ có hai tài nguyên, không thêm loại thứ ba (D-062). Đề xuất quân càng nặng càng tốn xăng (I-479) |
 | Công trình cho sức mạnh | Tháp liên lạc: mỗi tháp +10% sức đánh cho cả phe | Chưa có; để dành cho vùng sau (I-480), vì đơn vị đầu game chỉ dùng chỉ số gốc (D-052) |
 | Công trình dùng một lần | Kho tên lửa: bộ binh phóng một lần, trừ 3 máu trong vòng 2 ô, không giết | Chưa có (I-481) |
 | Công trình phải phá | Pháo đen, pha lê đen của phe trùm: 99 máu, không chiếm được | Chưa có; hợp với màn trùm (I-482) |
