@@ -191,24 +191,35 @@ Số đơn vị ghi theo đội đủ quân. "Gọi được" là binh chủng m
 | Bản đồ | Góc vườn: luống đất, chậu cây, vũng nước, ổ trùm ở hàng trên cùng |
 | Mình có sẵn | 1 đội kiến, 1 xe jeep chó, 1 xe tăng mèo, 1 trực thăng vẹt nhỏ, nhà lớn |
 | Gọi được | Đủ năm binh chủng |
-| Địch | Gấu mèo đầu đàn (I-443) đứng giữ ổ, cùng đủ năm loài, gọi thêm quân từ 2 nhà to |
+| Địch | Gấu mèo đầu đàn đứng yên trong ổ (D-066), cùng đủ năm loài, gọi thêm quân từ 2 nhà to |
 | Nhà | 8, có ổ trùm là một nhà lớn |
 | Lương thực đầu màn | 6 |
 | Thắng | Hạ gấu mèo đầu đàn và chiếm ổ |
 | Lượt mục tiêu | 18 |
 | Dạy | Dùng hết những gì đã học |
-| Ghi chú thiết kế | Gấu mèo đầu đàn là xe tăng nhưng không đứng yên: cứ 2 lượt nó lao ra đánh đơn vị gần nhất rồi về ổ. Trực thăng là lời giải chính, nhưng địch có chim sẻ và sóc canh trời nên phải dọn chúng trước |
+| Ghi chú thiết kế | Gấu mèo đầu đàn đứng yên trong ổ chờ người chơi tới, không bao giờ rời ổ (D-066). Ai đứng sát ổ thì bị nó đánh mỗi lượt, đánh nó thì bị đánh trả. Nó là xe tăng nên không bắn được quân bay: trực thăng là lời giải chính, nhưng địch có chim sẻ và sóc canh trời quanh ổ nên phải dọn chúng trước |
 
-Gấu mèo đầu đàn (đề xuất, I-443):
+Gấu mèo đầu đàn (D-066; số là đề xuất):
 
 | Chỉ số | Số |
 |---|---|
 | Binh chủng | Xe tăng |
-| Số cá thể x máu | 3 x 200 = 600 |
+| Số cá thể x máu | 3 x 250 = 750 (đề xuất, I-505); vượt trần 600 của đơn vị thường |
 | Công mỗi cá thể | 60 |
 | Thủ gốc | 30 |
-| Bước | 3 |
-| Đặc biệt | Không bị hạ quá 40% máu trong một đòn (đề xuất bỏ vì không bao giờ xảy ra: đòn đau nhất chỉ 30%, I-503); mỗi 2 lượt lao ra đánh rồi về ổ, báo trước một lượt (I-504) |
+| Bước | 0: đứng yên trong ổ, không rời ổ (D-066) |
+| Đặc biệt | Tới lượt địch thì đánh đơn vị đứng trong tầm (sát ổ); bị đánh thì đánh trả như thường. Không có luật chặn sát thương (bỏ luật 40%, D-066). Đề xuất không hồi máu trong ổ (I-505) |
+
+Giả lập trùm 750 máu, không hồi máu, đứng trong ổ (Thủ 30 + ổ 30, tools/sim-trum-1.js). Một đòn của mèo gây 117 máu, vẹt nhỏ 101, kiến 6, chó 11:
+
+| Phe mình đánh sát ổ | Hạ trùm sau | Mất |
+|---|---|---|
+| Mèo + vẹt nhỏ | khoảng 7 vòng | mèo |
+| Mèo + 2 vẹt nhỏ | 3 vòng | mèo |
+| 2 mèo + 2 vẹt nhỏ | 2 vòng | gần như không mất |
+| Kiến + chó + mèo + vẹt nhỏ | 6 vòng | cả ba đơn vị mặt đất |
+
+Nếu trùm được hồi máu trong ổ như đơn vị thường (2 phần mười mỗi lượt) thì mèo + vẹt nhỏ không bao giờ hạ được, cần ít nhất 3 đơn vị mạnh đánh dồn (I-506).
 
 ## 4. Danh sách đơn vị của vùng 1
 
