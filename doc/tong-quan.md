@@ -59,6 +59,7 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Lương thực tính theo hàng nghìn như tiền game gốc: kiến 1.000, nhà nhỏ cho 1.000 mỗi lượt; xăng vẫn là số nhỏ | D-071 |
 | Xăng tính theo hàng chục: xe jeep 10, xe tăng 20, nguồn xăng cho 20 mỗi vòng | D-072 |
 | Không có lương thực, xăng đầu màn riêng: lượt 1 nhận thu từ nhà đang giữ, như game gốc | D-073 |
+| Bám theo game gốc để dễ cân bằng: luật, số mới tra game gốc trước, khác thì ghi lý do | D-075 |
 
 Đang dùng nhưng chưa chốt số: công thức sát thương "số cá thể còn x Công x Khắc chế % x (100 − Thủ) %" (I-425) và toàn bộ con số ở trang [Chỉ số đơn vị](chi-so-dot-dau.md). Riêng mức tối đa của các chỉ số phần trăm đã chốt (D-050). Mức tối đa cho số con, tổng máu, sức đánh đang là đề xuất (I-457).
 

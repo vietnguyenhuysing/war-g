@@ -234,6 +234,21 @@ So với game mình:
 - **Khác lớn nhất là xe jeep.** Xe trinh sát game gốc yếu: đòn trung bình chỉ 31%, kém xe tăng theo giá, đánh trực thăng chỉ 10%; việc bắn trực thăng là của xe phòng không (120%). Xe jeep game mình gánh cả hai vai: diệt bộ binh như xe trinh sát và bắn trực thăng như xe phòng không (80%). Vì vậy xe jeep của mình hời hơn hẳn xe tăng theo giá (chó 32, sóc 37 so với mèo 20), và chó thành đơn vị toàn diện (I-519, I-521).
 - **Trực thăng game gốc ít bị đánh hơn** (trung bình bị mất 26% một đòn) vì nhiều quân không với tới nó. Trực thăng game mình bị bộ binh, xe jeep, trực thăng đều đánh được, nên mỏng nhất theo giá (I-520).
 
+#### Nâng cấp giữa các màn (tra ngày 2026-11-15)
+
+- **Tiền trong màn không mang sang màn sau.** Màn nào cũng bắt đầu lại từ thu của ngày đầu. Đánh xong màn, người chơi được điểm theo hạng (S, A, B, C); điểm dùng mua bản đồ, mua tướng ở cửa hàng, không mua sức mạnh cho quân.
+- **Phần 3 có kỹ năng của tướng** ([Skill](https://advancewars.fandom.com/wiki/Skill)): tướng lên hạng nhờ thắng trận thì mở thêm kỹ năng; mang tối đa 4 kỹ năng một lúc, cộng dồn được, đổi trước mỗi trận. Mỗi kỹ năng là một khoản cộng nhỏ, áp cho cả phe:
+
+| Nhóm | Ví dụ kỹ năng | Mức |
+|---|---|---|
+| Đánh, thủ | Đánh gần, đánh xa; thủ trước đòn gần, đòn xa | Đánh +5% (bậc thấp) đến +8% (bậc cao); thủ +8% đến +12% |
+| Theo địa hình, thời tiết | Đánh khi đứng trên đường, trong rừng, trong thành phố, trên núi; đánh khi mưa, tuyết, bão cát | +10% đến +20% |
+| Kinh tế, công trình | Mỗi công trình cho thêm tiền; gọi quân rẻ hơn; sửa quân trên nhà nhiều hơn; chiếm nhanh hơn | +100 G mỗi công trình (+10%); giá gọi quân −5% đến −8%; sửa +1 máu; chiếm +1 |
+| Di chuyển, tầm nhìn | Đi đồng bằng, rừng tốn ít bước hơn; xe chở quân đi xa hơn; nhìn xa hơn | +1 |
+| Khác | Thanh sức mạnh tướng đầy nhanh hơn; đánh trúng địch thì được tiền | +2% đến +10% |
+
+Điều học được: game gốc không cho cộng chỉ số lớn và vĩnh viễn. Khoản cộng nhỏ (5% đến 12%), có trần (4 ô), và người chơi phải chọn mang cái gì, nên vẫn cân bằng được và không phải "cày".
+
 ### 5. Điều học được
 
 - Bản nặng của cùng một vai đắt gấp 2 đến 3 lần và chậm hơn 1 ô. Cặp nặng, nhẹ của mình (D-054) theo đúng tinh thần đó.
