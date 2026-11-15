@@ -19,6 +19,7 @@ const links = require('./doc-links.js');
 // Nguồn (tính từ doc/) -> trang HTML (trong doc/html/). README.md là mục lục cho dev;
 // trang gốc để đọc là brainstorm.html.
 const PAGES = [
+  ['tong-quan.md', 'tong-quan.html'],
   ['../CLAUDE.md', 'quy-tac.html'],
   ['ideas.md', 'ideas.html'],
   ['decisions.md', 'decisions.html'],
@@ -320,3 +321,39 @@ if (fs.existsSync(bs)) {
   fs.writeFileSync(bs, links.finish(fs.readFileSync(bs, 'utf8'), 'brainstorm.html'));
   console.log('updated doc/html/brainstorm.html');
 }
+
+// ---------- Dữ liệu cho ô tìm kiếm chung (search-index.js) ----------
+// Cắt mỗi trang thành các đoạn (tiêu đề, đoạn văn, mục danh sách, dòng bảng), mỗi đoạn nhớ id gần nhất để nhảy tới.
+const ENT = { '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&#39;': "'", '&nbsp;': ' ' };
+const text = h => h.replace(/<[^>]+>/g, ' ').replace(/&(amp|lt|gt|quot|#39|nbsp);/g, m => ENT[m]).replace(/\s+/g, ' ').trim();
+function chunks(file, html) {
+  html = html.replace(/<!--dl-nav-->[\s\S]*?<!--\/dl-nav-->/g, '').replace(/<!--dl-codes-->[\s\S]*?<!--\/dl-codes-->/g, '')
+    .replace(/<script[\s\S]*?<\/script>/g, '').replace(/<style[\s\S]*?<\/style>/g, '').replace(/<svg[\s\S]*?<\/svg>/g, '')
+    .replace(/<details class="toc"[\s\S]*?<\/details>/g, '').replace(/<footer[\s\S]*?<\/footer>/g, '').replace(/<(select|form)[\s\S]*?<\/\1>/g, '');
+  const body = (html.match(/<body[^>]*>([\s\S]*)<\/body>/) || [, html])[1];
+  const re = /<(h[1-4]|p|li|tr|figcaption|section|article)\b([^>]*)>/g;
+  const marks = [];
+  let m;
+  while ((m = re.exec(body))) marks.push({ tag: m[1], attrs: m[2], start: m.index, end: re.lastIndex });
+  const out = [];
+  let anchor = '', head = '';
+  marks.forEach((mk, i) => {
+    const id = (mk.attrs.match(/\bid="([^"]+)"/) || [])[1];
+    if (id) anchor = id;
+    if (mk.tag === 'section' || mk.tag === 'article') return;
+    const raw = body.slice(mk.end, i + 1 < marks.length ? marks[i + 1].start : body.length);
+    let t = text(raw);
+    if (/^h[2-4]$/.test(mk.tag)) { head = t.replace(/^#\s*/, '').slice(0, 80); }
+    if (t.length < 3) return;
+    if (t.length > 400) t = t.slice(0, 400) + '…';
+    out.push([file, links.INFO[file] ? links.INFO[file].t : file, mk.tag === 'h1' ? '' : head, anchor, t]);
+  });
+  return out;
+}
+const index = [];
+for (const f of fs.readdirSync(OUT).filter(f => f.endsWith('.html')).sort((a, b) => (a === 'tong-quan.html' ? -1 : b === 'tong-quan.html' ? 1 : 0))) {
+  index.push(...chunks(f, fs.readFileSync(path.join(OUT, f), 'utf8')));
+}
+const js = '// Sinh bằng tools/gen-doc-html.js. Dữ liệu cho ô tìm kiếm chung: [trang, tên trang, mục, id, đoạn chữ].\nwindow.DOC_INDEX=' + JSON.stringify(index) + ';\n';
+fs.writeFileSync(path.join(OUT, 'search-index.js'), js);
+console.log('wrote doc/html/search-index.js: ' + index.length + ' đoạn, ' + Math.round(js.length / 1024) + ' KB');

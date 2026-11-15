@@ -14,6 +14,7 @@
 
 | File md | Trang để đọc | Nội dung |
 |---|---|---|
+| [tong-quan.md](tong-quan.md) | [tong-quan.html](html/tong-quan.html) | Tổng quan: đã chốt những gì, muốn tìm gì thì mở trang nào, trang nào đã cũ. Cập nhật mỗi lần chốt |
 | [ideas.md](ideas.md) | [ideas.html](html/ideas.html) | Sổ ý tưởng: mọi ý tưởng, kể cả ý tưởng không dùng |
 | [decisions.md](decisions.md) | [decisions.html](html/decisions.html) | Nhật ký quyết định: chốt gì, vì sao |
 | [design-principles.md](design-principles.md) | [design-principles.html](html/design-principles.html) | Thế nào là một game hay: tiêu chí thiết kế (bản nháp, chưa chốt) |
@@ -38,8 +39,8 @@
 
 | Script | Làm gì |
 |---|---|
-| `gen-doc-html.js` | Sinh các trang trong `doc/html/` từ file md; gắn thanh liên kết vào brainstorm.html |
-| `doc-links.js` | Phần dùng chung: thanh liên kết, đổi link md thành link HTML, biến mã I-xxx, D-xxx thành link |
+| `gen-doc-html.js` | Sinh các trang trong `doc/html/` từ file md; gắn thanh liên kết vào brainstorm.html; sinh dữ liệu tìm kiếm `search-index.js` từ mọi trang (nên chạy sau cùng) |
+| `doc-links.js` | Phần dùng chung: thanh liên kết chia nhóm, nhãn tình trạng từng trang (sửa ở đây khi một trang cũ đi), ô tìm kiếm chung, đổi link md thành link HTML, biến mã I-xxx, D-xxx thành link |
 | `gen-units-html.js` | Sinh units.html. Phần 1 đến 12 viết sẵn trong script, phần 13 lấy từ `units-fauna.js` |
 | `gen-units-fauna-md.js` | Viết lại phần 13 của units.md từ `units-fauna.js` (`units-fauna-section.js` dùng chung cho units.html) |
 | `gen-animals-html.js` | Sinh animals.html từ các file loài |

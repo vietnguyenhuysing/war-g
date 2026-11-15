@@ -38,6 +38,7 @@ Claude đồng thời đóng vai chuyên gia game design (chủ dự án yêu c�
 - Mỗi khi chốt một việc (công nghệ, thể loại, tính năng giữ hay bỏ, ...) thì ghi vào `doc/decisions.md`: chốt gì, vì sao, liên quan tới ý tưởng nào.
 - Đổi quyết định thì ghi một dòng mới và đánh dấu dòng cũ là đã bị thay thế, không sửa đè dòng cũ.
 - Đồng thời cập nhật trạng thái của ý tưởng liên quan trong `doc/ideas.md`.
+- Đồng thời cập nhật `doc/tong-quan.md` (đã chốt gì, tìm ở đâu). Khi một trang có phần đã cũ thì sửa nhãn tình trạng của trang đó trong `tools/doc-links.js` (D-047).
 
 ## 5. Chơi thử được mới coi là xong
 

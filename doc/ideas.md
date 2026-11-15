@@ -690,3 +690,15 @@ Chi tiết: [vung-1.md](vung-1.md).
 | I-442 | 2026-11-15 | Nội dung 10 màn của vùng 1: Bát cơm trống trơn, Dấu chân trên thảm, Tiếng gầm trong gara, Bóng lạ trên gác, Chim sẻ ngoài cửa sổ (phòng thủ), Tranh bàn ăn, Đêm mất điện (câu đố giới hạn lượt), Bồn tắm chia đôi, Cửa sau bỏ ngỏ, Ổ gấu mèo (trùm) | mới | Thay bảng 7 màn I-136. Mỗi màn dạy đúng một điều (I-121) |
 | I-443 | 2026-11-15 | Trùm vùng 1: gấu mèo đầu đàn, xe tăng 3 x 200 máu, Thủ 30, không bị hạ quá 40% máu trong một đòn, cứ 2 lượt lao ra đánh rồi về ổ | mới | Trả lời câu hỏi "con trùm vùng 1 là con gì" trong regions.md |
 | I-444 | 2026-11-15 | Chấm sao: 1 sao khi thắng, 2 sao khi thắng trong số lượt mục tiêu, 3 sao khi thêm điều kiện không mất đơn vị nào | mới | Cụ thể hoá I-126 |
+
+### Bố cục lại tài liệu (ghi ngày 2026-11-15)
+
+Tài liệu nhiều lên, sắp không biết thông tin nằm ở trang nào.
+
+| Mã | Ngày | Ý tưởng | Trạng thái | Ghi chú |
+|---|---|---|---|---|
+| I-445 | 2026-11-15 | Trang Tổng quan: đã chốt những gì (theo chủ đề, mỗi dòng kèm mã D-xxx) và bảng "muốn tìm gì thì mở trang nào"; cập nhật mỗi lần chốt | đã làm | D-047. tong-quan.md |
+| I-446 | 2026-11-15 | Thanh liên kết chia bốn nhóm: Bắt đầu, Thiết kế, Sổ sách, Cách làm | đã làm | D-047 |
+| I-447 | 2026-11-15 | Nhãn tình trạng ở đầu mỗi trang: đang dùng, một phần đã cũ, phần lớn đã cũ, bản nháp; kèm một câu nói phần nào đã cũ và bản mới ở đâu | đã làm | D-047. Khai báo trong tools/doc-links.js |
+| I-448 | 2026-11-15 | Ô tìm kiếm chung trên mọi trang: tìm trong mọi trang cùng lúc, gõ không dấu được, bấm kết quả là nhảy tới đúng mục; phím / để nhảy tới ô tìm | đã làm | D-047. Dữ liệu sinh ra ở doc/html/search-index.js |
+| I-449 | 2026-11-15 | Gộp hẳn các trang chồng nhau: chuyển phần còn dùng của gameplay.md và game-design.md vào các trang theo chủ đề (Luật chơi, Đơn vị, Nhà và tài nguyên, Thế giới), phần cũ chuyển sang một trang Lưu trữ | mới | Bước sau nếu nhãn tình trạng và ô tìm kiếm vẫn chưa đủ. Tốn công hơn và đổi chỗ nhiều nội dung, nên để chủ dự án quyết |

@@ -1,32 +1,48 @@
 // Phần dùng chung cho mọi trang HTML trong doc/html/:
-//   - thanh liên kết tới mọi trang (brainstorm là trang gốc),
+//   - thanh liên kết chia nhóm tới mọi trang (brainstorm là trang gốc),
+//   - nhãn tình trạng ở đầu mỗi trang (đang dùng, một phần đã cũ, ...),
+//   - ô tìm kiếm chung, tìm trong mọi trang (dữ liệu ở search-index.js, gen-doc-html.js sinh),
 //   - đổi link tới file md thành link tới trang HTML tương ứng,
 //   - biến mã I-xxx, D-xxx trong chữ thành link tới sổ ý tưởng và nhật ký quyết định.
-// Được gen-doc-html.js, gen-units-html.js, gen-animals-html.js gọi. Liên quan: D-043, I-433.
+// Được gen-doc-html.js, gen-units-html.js, gen-animals-html.js gọi. Liên quan: D-043, D-047.
 'use strict';
 
-// Thứ tự hiện trên thanh liên kết
-const PAGES = [
-  ['brainstorm.html', 'Brainstorm'],
-  ['ideas.html', 'Ý tưởng'],
-  ['decisions.html', 'Quyết định'],
-  ['design-principles.html', 'Tiêu chí game hay'],
-  ['game-design.html', 'Thiết kế tổng'],
-  ['gameplay.html', 'Gameplay'],
-  ['regions.html', '20 vùng'],
-  ['vung-1.html', 'Vùng 1'],
-  ['roadmap.html', 'Lịch phase'],
-  ['units.html', 'Binh chủng'],
-  ['chi-so-dot-dau.html', 'Chỉ số đợt đầu'],
-  ['animals.html', 'Con vật'],
-  ['reference.html', 'Tham khảo'],
-  ['quy-tac.html', 'Quy tắc làm việc'],
+// Nhóm trên thanh liên kết. Mỗi trang: [file, tên ngắn, tình trạng, ghi chú tình trạng]
+// Tình trạng: 'dung' đang dùng, 'mot-phan' một phần đã cũ, 'cu' phần lớn đã cũ, 'nhap' bản nháp
+const GROUPS = [
+  ['Bắt đầu', [
+    ['brainstorm.html', '★ Brainstorm', 'dung', 'Trang gốc: ý tưởng đang bàn, theo chủ đề.'],
+    ['tong-quan.html', 'Tổng quan', 'dung', 'Đã chốt những gì, muốn tìm gì thì mở trang nào.'],
+  ]],
+  ['Thiết kế', [
+    ['chi-so-dot-dau.html', 'Chỉ số đơn vị', 'dung', 'Số đang dùng cho năm binh chủng của đợt đầu; số là đề xuất, chưa chốt.'],
+    ['vung-1.html', 'Vùng 1', 'dung', 'Số màn đã chốt; nội dung từng màn là đề xuất.'],
+    ['regions.html', '20 vùng', 'mot-phan', 'Bảng 7 màn của vùng 1 trong trang này đã cũ; bản mới ở trang Vùng 1.'],
+    ['animals.html', 'Con vật', 'mot-phan', 'Vai của 8 loài vùng 1 chưa sửa theo đội hình mới (D-042); xem Chỉ số đơn vị.'],
+    ['game-design.html', 'Thiết kế tổng', 'mot-phan', 'Bản tổng hợp ngày 2026-11-13. Phần nhà và tài nguyên vẫn dùng; phần chỉ số đã có bản mới ở Chỉ số đơn vị.'],
+    ['units.html', 'Binh chủng (kho)', 'mot-phan', 'Kho cho các binh chủng về sau. Với đợt đầu, thông số, sát thương và khắc chế đã thay bởi Chỉ số đơn vị.'],
+    ['gameplay.html', 'Gameplay', 'cu', 'Phần lớn đã cũ; chỉ còn dùng vòng lặp một lượt và điều khiển trên điện thoại.'],
+  ]],
+  ['Sổ sách', [
+    ['ideas.html', 'Ý tưởng', 'dung', 'Mọi ý tưởng, kể cả ý bỏ.'],
+    ['decisions.html', 'Quyết định', 'dung', 'Đã chốt gì, vì sao. Dòng ghi "thay bởi" là đã có quyết định mới hơn.'],
+  ]],
+  ['Cách làm', [
+    ['roadmap.html', 'Lịch phase', 'nhap', 'Bản nháp 3, chưa chốt.'],
+    ['design-principles.html', 'Tiêu chí game hay', 'nhap', 'Bản nháp, vẫn dùng để soát ý tưởng.'],
+    ['quy-tac.html', 'Quy tắc làm việc', 'dung', ''],
+    ['reference.html', 'Tham khảo', 'dung', 'Link ảnh chụp của game tham khảo.'],
+  ]],
 ];
+const PAGES = GROUPS.flatMap(([, list]) => list.map(([f, t]) => [f, t.replace('★ ', '')]));
+const INFO = Object.fromEntries(GROUPS.flatMap(([g, list]) => list.map(([f, t, st, note]) => [f, { g, t: t.replace('★ ', ''), st, note }])));
+const ST_LABEL = { dung: 'Đang dùng', 'mot-phan': 'Một phần đã cũ', cu: 'Phần lớn đã cũ', nhap: 'Bản nháp' };
 
 // File md (tính từ doc/) -> trang HTML (trong doc/html/)
 const MD = {
   'README.md': 'brainstorm.html',
   '../CLAUDE.md': 'quy-tac.html',
+  'tong-quan.md': 'tong-quan.html',
   'ideas.md': 'ideas.html',
   'decisions.md': 'decisions.html',
   'design-principles.md': 'design-principles.html',
@@ -49,32 +65,58 @@ function mapRel(rel, hash) {
   const a = rel.match(/^animals\/([a-z0-9-]+)\.md$/);
   if (a && !a[1].startsWith('_')) return 'animals.html#' + a[1];
   if (rel.startsWith('html/')) return rel.slice(5) + h;
-  if (/\.html$/.test(rel) && !rel.includes('/')) return rel + h; // trang cùng thư mục
-  return '../' + rel + h; // file khác trong doc/ (ít gặp)
+  if (/\.html$/.test(rel) && !rel.includes('/')) return rel + h;
+  return '../' + rel + h;
 }
 
-const NAV_CSS = `
-.dl-nav{position:sticky;top:0;z-index:50;display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin;padding:6px 10px;
-  background:var(--panel,#fffdf7);border-bottom:1px solid var(--line,#d6cfbc);font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.dl-nav a{flex:none;padding:4px 10px;border-radius:999px;text-decoration:none;color:var(--ink,#23211c);white-space:nowrap}
+const CSS = `
+.dl-bar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:6px;padding:6px 10px;
+  background:var(--panel,#fffdf7);border-bottom:1px solid var(--line,#d6cfbc);font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink,#23211c)}
+.dl-nav{display:flex;gap:2px;align-items:center;overflow-x:auto;scrollbar-width:thin;flex:1;min-width:0}
+.dl-nav .g{flex:none;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted,#6a6558);margin:0 2px 0 10px}
+.dl-nav .g:first-child{margin-left:0}
+.dl-nav a{flex:none;padding:4px 9px;border-radius:999px;text-decoration:none;color:var(--ink,#23211c);white-space:nowrap}
 .dl-nav a:hover{background:var(--line-soft,#e4ddca)}
 .dl-nav a.on{background:var(--ink,#23211c);color:var(--panel,#fffdf7);font-weight:700}
 .dl-nav a.home{font-weight:700}
+.dl-nav a.st-cu,.dl-nav a.st-mot-phan{opacity:.8}
+.dl-find{position:relative;flex:none}
+.dl-find input{font:inherit;width:190px;padding:5px 10px;border:1px solid var(--line,#d6cfbc);border-radius:999px;background:var(--bg,#f6f3ea);color:var(--ink,#23211c)}
+.dl-res{position:absolute;right:0;top:calc(100% + 6px);width:min(560px,calc(100vw - 20px));max-height:70vh;overflow:auto;background:var(--panel,#fffdf7);
+  border:1px solid var(--line,#d6cfbc);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.18);padding:6px;display:none}
+.dl-res.open{display:block}
+.dl-res a{display:block;padding:7px 9px;border-radius:8px;text-decoration:none;color:var(--ink,#23211c)}
+.dl-res a:hover,.dl-res a.sel{background:var(--line-soft,#e4ddca)}
+.dl-res .p{font-size:12px;font-weight:700;color:var(--muted,#6a6558)}
+.dl-res .x{font-size:14px}
+.dl-res mark{background:#ffe27a;color:#23211c;border-radius:3px}
+.dl-res .none{padding:8px;color:var(--muted,#6a6558)}
+.dl-st{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;padding:6px 14px;font:13px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;border-bottom:1px solid var(--line,#d6cfbc)}
+.dl-st b{padding:1px 8px;border-radius:999px;font-size:12px;white-space:nowrap}
+.dl-st.st-dung{background:#e3f3e3;color:#1f4d1f}.dl-st.st-dung b{background:#a9dba9}
+.dl-st.st-mot-phan{background:#fdf0d5;color:#5c3c00}.dl-st.st-mot-phan b{background:#f5d08a}
+.dl-st.st-cu{background:#f8dddd;color:#6b1a1a}.dl-st.st-cu b{background:#f0a9a9}
+.dl-st.st-nhap{background:#ece6fb;color:#3a2a75}.dl-st.st-nhap b{background:#d2c6f7}
+.dl-st a{color:inherit}
 a.dl-code{white-space:nowrap;text-decoration:none;border-bottom:1px dotted currentColor;color:inherit}
+@media (max-width:640px){.dl-find input{width:110px}.dl-find input:focus{width:170px}}
 `;
 
-function navHtml(current) {
-  const links = PAGES.map(([f, t], i) =>
-    `<a href="${f}"${f === current ? ' class="on" aria-current="page"' : i === 0 ? ' class="home"' : ''}>${i === 0 ? '★ ' : ''}${t}</a>`).join('');
-  return `<!--dl-nav--><style>${NAV_CSS}</style><nav class="dl-nav" aria-label="Các trang tài liệu">${links}</nav><!--/dl-nav-->`;
+function barHtml(current) {
+  const nav = GROUPS.map(([g, list]) => `<span class="g">${g}</span>` + list.map(([f, t, st]) =>
+    `<a href="${f}" class="${[f === current ? 'on' : '', f === 'brainstorm.html' ? 'home' : '', 'st-' + st].filter(Boolean).join(' ')}"${f === current ? ' aria-current="page"' : ''}>${t}</a>`).join('')).join('');
+  const info = INFO[current];
+  const st = info ? `<div class="dl-st st-${info.st}"><b>${ST_LABEL[info.st]}</b><span>${info.note}${current !== 'tong-quan.html' ? ' Đã chốt gì và tìm ở đâu: <a href="tong-quan.html">Tổng quan</a>.' : ''}</span></div>` : '';
+  return `<!--dl-nav--><style>${CSS}</style><div class="dl-bar"><nav class="dl-nav" aria-label="Các trang tài liệu">${nav}</nav>` +
+    `<div class="dl-find"><input id="dl-q" type="search" placeholder="Tìm mọi trang…" autocomplete="off" aria-label="Tìm trong mọi trang"><div class="dl-res" id="dl-res" role="listbox"></div></div></div>${st}<!--/dl-nav-->`;
 }
 
-// Biến I-xxx, D-xxx trong chữ (không nằm trong link sẵn có) thành link
-function codeScript(current) {
+// Biến I-xxx, D-xxx thành link; ô tìm kiếm chung (nạp search-index.js khi cần)
+function scripts(current) {
   return `<!--dl-codes--><script>(function(){var cur=${JSON.stringify(current)};
 var re=/\\b([ID])-(\\d{3})\\b/g,skip={A:1,SCRIPT:1,STYLE:1,TEXTAREA:1,INPUT:1,SELECT:1,OPTION:1};
 var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
-for(var p=n.parentNode;p&&p!==document.body;p=p.parentNode){if(skip[p.nodeName])return NodeFilter.FILTER_REJECT;}
+for(var p=n.parentNode;p&&p!==document.body;p=p.parentNode){if(skip[p.nodeName]||(p.classList&&p.classList.contains('dl-bar')))return NodeFilter.FILTER_REJECT;}
 re.lastIndex=0;return re.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP;}});
 var list=[];while(w.nextNode())list.push(w.currentNode);
 list.forEach(function(n){var s=n.nodeValue,f=document.createDocumentFragment(),last=0,m;re.lastIndex=0;
@@ -82,17 +124,44 @@ while((m=re.exec(s))){f.appendChild(document.createTextNode(s.slice(last,m.index
 var page=m[1]==='I'?'ideas.html':'decisions.html',a=document.createElement('a');
 a.href=(page===cur?'':page)+'#'+m[0];a.className='dl-code';a.textContent=m[0];f.appendChild(a);last=re.lastIndex;}
 f.appendChild(document.createTextNode(s.slice(last)));n.parentNode.replaceChild(f,n);});
+// Tìm mọi trang
+var q=document.getElementById('dl-q'),box=document.getElementById('dl-res');if(!q)return;
+var norm=function(s){return s.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase();};
+var esc=function(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+var idx=null,loading=false,sel=-1,waiting=[];
+function load(cb){if(idx)return cb();waiting.push(cb);if(loading)return;loading=true;var sc=document.createElement('script');sc.src='search-index.js';
+sc.onload=function(){idx=(window.DOC_INDEX||[]).map(function(r){return{p:r[0],t:r[1],h:r[2],a:r[3],x:r[4],n:norm(r[1]+' '+r[2]+' '+r[4])};});var w=waiting;waiting=[];w.forEach(function(f){f();});};
+sc.onerror=function(){box.innerHTML='<div class="none">Chưa có dữ liệu tìm kiếm. Chạy node tools/gen-doc-html.js.</div>';box.classList.add('open');};document.head.appendChild(sc);}
+// norm từng ký tự để vị trí trong chữ không dấu khớp với chữ gốc
+function normEach(text){var out='';for(var i=0;i<text.length;i++){var c=norm(text[i]);out+=c.length===1?c:(c[0]||' ');}return out;}
+function mark(text,words){var nt=normEach(text),on=new Array(text.length).fill(false);
+words.forEach(function(w){var i=nt.indexOf(w);while(i>=0){for(var k=i;k<i+w.length;k++)on[k]=true;i=nt.indexOf(w,i+w.length);}});
+var out='',open=false;for(var i=0;i<text.length;i++){if(on[i]&&!open){out+='<mark>';open=true;}if(!on[i]&&open){out+='</mark>';open=false;}out+=esc(text[i]);}
+return out+(open?'</mark>':'');}
+function snip(x,w){var i=normEach(x).indexOf(w[0]);var a=Math.max(0,i-60);return(a>0?'…':'')+x.slice(a,a+200)+(x.length>a+200?'…':'');}
+function run(){var v=norm(q.value.trim());if(v.length<2){box.classList.remove('open');return;}
+load(function(){var words=v.split(/\\s+/).filter(Boolean);var res=[];
+for(var i=0;i<idx.length&&res.length<40;i++){var r=idx[i],ok=true;for(var j=0;j<words.length;j++){if(r.n.indexOf(words[j])<0){ok=false;break;}}if(ok)res.push(r);}
+sel=-1;box.innerHTML=res.length?res.map(function(r){var s=snip(r.x,words);
+return '<a href="'+r.p+(r.a?'#'+r.a:'')+'"><div class="p">'+esc(r.t)+(r.h?' · '+esc(r.h):'')+'</div><div class="x">'+mark(s,words)+'</div></a>';}).join('')
+:'<div class="none">Không thấy. Thử gõ ít chữ hơn.</div>';box.classList.add('open');});}
+q.addEventListener('input',run);q.addEventListener('focus',function(){load(function(){});if(q.value)run();});
+q.addEventListener('keydown',function(e){var items=box.querySelectorAll('a');if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();
+sel=Math.max(0,Math.min(items.length-1,sel+(e.key==='ArrowDown'?1:-1)));items.forEach(function(a,i){a.classList.toggle('sel',i===sel);});if(items[sel])items[sel].scrollIntoView({block:'nearest'});}
+else if(e.key==='Enter'&&items.length){(items[sel>=0?sel:0]).click();}else if(e.key==='Escape'){box.classList.remove('open');q.blur();}});
+document.addEventListener('click',function(e){if(!e.target.closest('.dl-find'))box.classList.remove('open');});
+document.addEventListener('keydown',function(e){if(e.key==='/'&&document.activeElement.tagName!=='INPUT'&&document.activeElement.tagName!=='TEXTAREA'){e.preventDefault();q.focus();}});
 })();</script><!--/dl-codes-->`;
 }
 
-// Hoàn thiện một trang: đổi link md, gắn thanh liên kết và script mã I-, D-.
+// Hoàn thiện một trang: đổi link md, gắn thanh liên kết, nhãn tình trạng, tìm kiếm, link mã I-, D-.
 // srcDir: thư mục (tính từ doc/) mà các link tương đối trong trang được viết theo.
 function finish(html, current, srcDir = '.') {
   const path = require('path').posix;
   html = html.replace(/<!--dl-nav-->[\s\S]*?<!--\/dl-nav-->/g, '').replace(/<!--dl-codes-->[\s\S]*?<!--\/dl-codes-->/g, '');
   html = html.replace(/href="(?:\.\.\/)?html\/([^"]+)"/g, 'href="$1"');
   html = html.replace(/href="([^"#:]+\.md|animals\/?)(?:#([^"]*))?"/g, (m, p, hash) => {
-    let rel = path.normalize(path.join(srcDir, p)).replace(/\/$/, '');
+    const rel = path.normalize(path.join(srcDir, p)).replace(/\/$/, '');
     return `href="${mapRel(rel, hash)}"`;
   });
   // Chữ của link là tên file md (ví dụ "units.md") thì đổi thành tên trang
@@ -101,9 +170,9 @@ function finish(html, current, srcDir = '.') {
     const file = href.split('#')[0] || current;
     return TITLE[file] ? open + TITLE[file] + close : m;
   });
-  html = html.replace(/<body([^>]*)>/, (m) => m + '\n' + navHtml(current));
-  html = html.replace(/<\/body>/, codeScript(current) + '\n</body>');
+  html = html.replace(/<body([^>]*)>/, (m) => m + '\n' + barHtml(current));
+  html = html.replace(/<\/body>/, scripts(current) + '\n</body>');
   return html;
 }
 
-module.exports = { PAGES, MD, mapRel, finish, navHtml };
+module.exports = { GROUPS, PAGES, INFO, MD, mapRel, finish };

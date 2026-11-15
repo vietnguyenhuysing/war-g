@@ -65,14 +65,37 @@ footer{max-width:1100px;margin:0 auto;padding:0 16px 32px;color:var(--muted);fon
 </head>
 <body>
 <!--dl-nav--><style>
-.dl-nav{position:sticky;top:0;z-index:50;display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin;padding:6px 10px;
-  background:var(--panel,#fffdf7);border-bottom:1px solid var(--line,#d6cfbc);font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.dl-nav a{flex:none;padding:4px 10px;border-radius:999px;text-decoration:none;color:var(--ink,#23211c);white-space:nowrap}
+.dl-bar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:6px;padding:6px 10px;
+  background:var(--panel,#fffdf7);border-bottom:1px solid var(--line,#d6cfbc);font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink,#23211c)}
+.dl-nav{display:flex;gap:2px;align-items:center;overflow-x:auto;scrollbar-width:thin;flex:1;min-width:0}
+.dl-nav .g{flex:none;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted,#6a6558);margin:0 2px 0 10px}
+.dl-nav .g:first-child{margin-left:0}
+.dl-nav a{flex:none;padding:4px 9px;border-radius:999px;text-decoration:none;color:var(--ink,#23211c);white-space:nowrap}
 .dl-nav a:hover{background:var(--line-soft,#e4ddca)}
 .dl-nav a.on{background:var(--ink,#23211c);color:var(--panel,#fffdf7);font-weight:700}
 .dl-nav a.home{font-weight:700}
+.dl-nav a.st-cu,.dl-nav a.st-mot-phan{opacity:.8}
+.dl-find{position:relative;flex:none}
+.dl-find input{font:inherit;width:190px;padding:5px 10px;border:1px solid var(--line,#d6cfbc);border-radius:999px;background:var(--bg,#f6f3ea);color:var(--ink,#23211c)}
+.dl-res{position:absolute;right:0;top:calc(100% + 6px);width:min(560px,calc(100vw - 20px));max-height:70vh;overflow:auto;background:var(--panel,#fffdf7);
+  border:1px solid var(--line,#d6cfbc);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.18);padding:6px;display:none}
+.dl-res.open{display:block}
+.dl-res a{display:block;padding:7px 9px;border-radius:8px;text-decoration:none;color:var(--ink,#23211c)}
+.dl-res a:hover,.dl-res a.sel{background:var(--line-soft,#e4ddca)}
+.dl-res .p{font-size:12px;font-weight:700;color:var(--muted,#6a6558)}
+.dl-res .x{font-size:14px}
+.dl-res mark{background:#ffe27a;color:#23211c;border-radius:3px}
+.dl-res .none{padding:8px;color:var(--muted,#6a6558)}
+.dl-st{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;padding:6px 14px;font:13px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;border-bottom:1px solid var(--line,#d6cfbc)}
+.dl-st b{padding:1px 8px;border-radius:999px;font-size:12px;white-space:nowrap}
+.dl-st.st-dung{background:#e3f3e3;color:#1f4d1f}.dl-st.st-dung b{background:#a9dba9}
+.dl-st.st-mot-phan{background:#fdf0d5;color:#5c3c00}.dl-st.st-mot-phan b{background:#f5d08a}
+.dl-st.st-cu{background:#f8dddd;color:#6b1a1a}.dl-st.st-cu b{background:#f0a9a9}
+.dl-st.st-nhap{background:#ece6fb;color:#3a2a75}.dl-st.st-nhap b{background:#d2c6f7}
+.dl-st a{color:inherit}
 a.dl-code{white-space:nowrap;text-decoration:none;border-bottom:1px dotted currentColor;color:inherit}
-</style><nav class="dl-nav" aria-label="Các trang tài liệu"><a href="brainstorm.html" class="home">★ Brainstorm</a><a href="ideas.html">Ý tưởng</a><a href="decisions.html">Quyết định</a><a href="design-principles.html">Tiêu chí game hay</a><a href="game-design.html">Thiết kế tổng</a><a href="gameplay.html">Gameplay</a><a href="regions.html">20 vùng</a><a href="vung-1.html">Vùng 1</a><a href="roadmap.html">Lịch phase</a><a href="units.html">Binh chủng</a><a href="chi-so-dot-dau.html">Chỉ số đợt đầu</a><a href="animals.html">Con vật</a><a href="reference.html">Tham khảo</a><a href="quy-tac.html" class="on" aria-current="page">Quy tắc làm việc</a></nav><!--/dl-nav-->
+@media (max-width:640px){.dl-find input{width:110px}.dl-find input:focus{width:170px}}
+</style><div class="dl-bar"><nav class="dl-nav" aria-label="Các trang tài liệu"><span class="g">Bắt đầu</span><a href="brainstorm.html" class="home st-dung">★ Brainstorm</a><a href="tong-quan.html" class="st-dung">Tổng quan</a><span class="g">Thiết kế</span><a href="chi-so-dot-dau.html" class="st-dung">Chỉ số đơn vị</a><a href="vung-1.html" class="st-dung">Vùng 1</a><a href="regions.html" class="st-mot-phan">20 vùng</a><a href="animals.html" class="st-mot-phan">Con vật</a><a href="game-design.html" class="st-mot-phan">Thiết kế tổng</a><a href="units.html" class="st-mot-phan">Binh chủng (kho)</a><a href="gameplay.html" class="st-cu">Gameplay</a><span class="g">Sổ sách</span><a href="ideas.html" class="st-dung">Ý tưởng</a><a href="decisions.html" class="st-dung">Quyết định</a><span class="g">Cách làm</span><a href="roadmap.html" class="st-nhap">Lịch phase</a><a href="design-principles.html" class="st-nhap">Tiêu chí game hay</a><a href="quy-tac.html" class="on st-dung" aria-current="page">Quy tắc làm việc</a><a href="reference.html" class="st-dung">Tham khảo</a></nav><div class="dl-find"><input id="dl-q" type="search" placeholder="Tìm mọi trang…" autocomplete="off" aria-label="Tìm trong mọi trang"><div class="dl-res" id="dl-res" role="listbox"></div></div></div><div class="dl-st st-dung"><b>Đang dùng</b><span> Đã chốt gì và tìm ở đâu: <a href="tong-quan.html">Tổng quan</a>.</span></div><!--/dl-nav-->
 <main>
 <h1>Quy tắc làm việc</h1>
 <details class="toc" open><summary>Các phần trong trang</summary><ul><li class="l2"><a href="#1-moi-tai-lieu-nam-trong-doc">1. Mọi tài liệu nằm trong <code>doc/</code></a></li><li class="l2"><a href="#2-moi-y-tuong-phai-duoc-ghi-lai-va-cat-giu">2. Mọi ý tưởng phải được ghi lại và cất giữ</a></li><li class="l2"><a href="#3-dung-git-de-luu-lich-su-thay-doi">3. Dùng git để lưu lịch sử thay đổi</a></li><li class="l2"><a href="#4-ghi-nhat-ky-quyet-dinh">4. Ghi nhật ký quyết định</a></li><li class="l2"><a href="#5-choi-thu-duoc-moi-coi-la-xong">5. Chơi thử được mới coi là xong</a></li><li class="l2"><a href="#6-chot-pham-vi-theo-tuan">6. Chốt phạm vi theo tuần</a></li></ul></details>
@@ -87,7 +110,7 @@ a.dl-code{white-space:nowrap;text-decoration:none;border-bottom:1px dotted curre
 <h2 id="3-dung-git-de-luu-lich-su-thay-doi"><a class="anchor" href="#3-dung-git-de-luu-lich-su-thay-doi">#</a>3. Dùng git để lưu lịch sử thay đổi</h2>
 <ul><li>Dự án là một git repo, nhánh chính là <code>main</code>.</li><li>Mỗi commit gói một phần việc trọn vẹn, message nói rõ thay đổi gì.</li><li>Claude tự commit sau mỗi phần việc xong, không cần hỏi từng lần (chủ dự án đồng ý ngày 2026-11-12).</li><li>Chỉ áp dụng cho commit trong repo này. Push lên remote, đổi lịch sử (amend, rebase, reset) hay xoá nhánh thì vẫn phải hỏi trước.</li><li>File sinh ra khi build (<code>node_modules/</code>, <code>dist/</code>, ...) đưa vào <code>.gitignore</code>, không commit.</li></ul>
 <h2 id="4-ghi-nhat-ky-quyet-dinh"><a class="anchor" href="#4-ghi-nhat-ky-quyet-dinh">#</a>4. Ghi nhật ký quyết định</h2>
-<ul><li>Mỗi khi chốt một việc (công nghệ, thể loại, tính năng giữ hay bỏ, ...) thì ghi vào <code>doc/decisions.md</code>: chốt gì, vì sao, liên quan tới ý tưởng nào.</li><li>Đổi quyết định thì ghi một dòng mới và đánh dấu dòng cũ là đã bị thay thế, không sửa đè dòng cũ.</li><li>Đồng thời cập nhật trạng thái của ý tưởng liên quan trong <code>doc/ideas.md</code>.</li></ul>
+<ul><li>Mỗi khi chốt một việc (công nghệ, thể loại, tính năng giữ hay bỏ, ...) thì ghi vào <code>doc/decisions.md</code>: chốt gì, vì sao, liên quan tới ý tưởng nào.</li><li>Đổi quyết định thì ghi một dòng mới và đánh dấu dòng cũ là đã bị thay thế, không sửa đè dòng cũ.</li><li>Đồng thời cập nhật trạng thái của ý tưởng liên quan trong <code>doc/ideas.md</code>.</li><li>Đồng thời cập nhật <code>doc/tong-quan.md</code> (đã chốt gì, tìm ở đâu). Khi một trang có phần đã cũ thì sửa nhãn tình trạng của trang đó trong <code>tools/doc-links.js</code> (<a class="code" href="decisions.html#D-047">D-047</a>).</li></ul>
 <h2 id="5-choi-thu-duoc-moi-coi-la-xong"><a class="anchor" href="#5-choi-thu-duoc-moi-coi-la-xong">#</a>5. Chơi thử được mới coi là xong</h2>
 <ul><li>Một tính năng chỉ được coi là xong khi đã chạy và chơi thử được, không chỉ là code đã viết.</li><li>Claude tự chạy và kiểm tra trước, rồi báo rõ phần nào đã kiểm tra, phần nào chưa.</li><li>Chủ dự án chơi thử và là người quyết định cuối cùng.</li></ul>
 <h2 id="6-chot-pham-vi-theo-tuan"><a class="anchor" href="#6-chot-pham-vi-theo-tuan">#</a>6. Chốt phạm vi theo tuần</h2>
@@ -98,7 +121,7 @@ a.dl-code{white-space:nowrap;text-decoration:none;border-bottom:1px dotted curre
 <!--dl-codes--><script>(function(){var cur="quy-tac.html";
 var re=/\b([ID])-(\d{3})\b/g,skip={A:1,SCRIPT:1,STYLE:1,TEXTAREA:1,INPUT:1,SELECT:1,OPTION:1};
 var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
-for(var p=n.parentNode;p&&p!==document.body;p=p.parentNode){if(skip[p.nodeName])return NodeFilter.FILTER_REJECT;}
+for(var p=n.parentNode;p&&p!==document.body;p=p.parentNode){if(skip[p.nodeName]||(p.classList&&p.classList.contains('dl-bar')))return NodeFilter.FILTER_REJECT;}
 re.lastIndex=0;return re.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP;}});
 var list=[];while(w.nextNode())list.push(w.currentNode);
 list.forEach(function(n){var s=n.nodeValue,f=document.createDocumentFragment(),last=0,m;re.lastIndex=0;
@@ -106,6 +129,33 @@ while((m=re.exec(s))){f.appendChild(document.createTextNode(s.slice(last,m.index
 var page=m[1]==='I'?'ideas.html':'decisions.html',a=document.createElement('a');
 a.href=(page===cur?'':page)+'#'+m[0];a.className='dl-code';a.textContent=m[0];f.appendChild(a);last=re.lastIndex;}
 f.appendChild(document.createTextNode(s.slice(last)));n.parentNode.replaceChild(f,n);});
+// Tìm mọi trang
+var q=document.getElementById('dl-q'),box=document.getElementById('dl-res');if(!q)return;
+var norm=function(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase();};
+var esc=function(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+var idx=null,loading=false,sel=-1,waiting=[];
+function load(cb){if(idx)return cb();waiting.push(cb);if(loading)return;loading=true;var sc=document.createElement('script');sc.src='search-index.js';
+sc.onload=function(){idx=(window.DOC_INDEX||[]).map(function(r){return{p:r[0],t:r[1],h:r[2],a:r[3],x:r[4],n:norm(r[1]+' '+r[2]+' '+r[4])};});var w=waiting;waiting=[];w.forEach(function(f){f();});};
+sc.onerror=function(){box.innerHTML='<div class="none">Chưa có dữ liệu tìm kiếm. Chạy node tools/gen-doc-html.js.</div>';box.classList.add('open');};document.head.appendChild(sc);}
+// norm từng ký tự để vị trí trong chữ không dấu khớp với chữ gốc
+function normEach(text){var out='';for(var i=0;i<text.length;i++){var c=norm(text[i]);out+=c.length===1?c:(c[0]||' ');}return out;}
+function mark(text,words){var nt=normEach(text),on=new Array(text.length).fill(false);
+words.forEach(function(w){var i=nt.indexOf(w);while(i>=0){for(var k=i;k<i+w.length;k++)on[k]=true;i=nt.indexOf(w,i+w.length);}});
+var out='',open=false;for(var i=0;i<text.length;i++){if(on[i]&&!open){out+='<mark>';open=true;}if(!on[i]&&open){out+='</mark>';open=false;}out+=esc(text[i]);}
+return out+(open?'</mark>':'');}
+function snip(x,w){var i=normEach(x).indexOf(w[0]);var a=Math.max(0,i-60);return(a>0?'…':'')+x.slice(a,a+200)+(x.length>a+200?'…':'');}
+function run(){var v=norm(q.value.trim());if(v.length<2){box.classList.remove('open');return;}
+load(function(){var words=v.split(/\s+/).filter(Boolean);var res=[];
+for(var i=0;i<idx.length&&res.length<40;i++){var r=idx[i],ok=true;for(var j=0;j<words.length;j++){if(r.n.indexOf(words[j])<0){ok=false;break;}}if(ok)res.push(r);}
+sel=-1;box.innerHTML=res.length?res.map(function(r){var s=snip(r.x,words);
+return '<a href="'+r.p+(r.a?'#'+r.a:'')+'"><div class="p">'+esc(r.t)+(r.h?' · '+esc(r.h):'')+'</div><div class="x">'+mark(s,words)+'</div></a>';}).join('')
+:'<div class="none">Không thấy. Thử gõ ít chữ hơn.</div>';box.classList.add('open');});}
+q.addEventListener('input',run);q.addEventListener('focus',function(){load(function(){});if(q.value)run();});
+q.addEventListener('keydown',function(e){var items=box.querySelectorAll('a');if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();
+sel=Math.max(0,Math.min(items.length-1,sel+(e.key==='ArrowDown'?1:-1)));items.forEach(function(a,i){a.classList.toggle('sel',i===sel);});if(items[sel])items[sel].scrollIntoView({block:'nearest'});}
+else if(e.key==='Enter'&&items.length){(items[sel>=0?sel:0]).click();}else if(e.key==='Escape'){box.classList.remove('open');q.blur();}});
+document.addEventListener('click',function(e){if(!e.target.closest('.dl-find'))box.classList.remove('open');});
+document.addEventListener('keydown',function(e){if(e.key==='/'&&document.activeElement.tagName!=='INPUT'&&document.activeElement.tagName!=='TEXTAREA'){e.preventDefault();q.focus();}});
 })();</script><!--/dl-codes-->
 </body>
 </html>

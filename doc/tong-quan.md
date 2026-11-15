@@ -1,0 +1,94 @@
+# Tổng quan: game hiện tại là gì
+
+Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm gì thì mở trang nào**. Mỗi lần chốt một việc thì cập nhật trang này cùng lúc với nhật ký quyết định (D-047). Ô tìm kiếm ở góc trên tìm được trong mọi trang.
+
+## 1. Muốn tìm gì thì mở trang nào
+
+| Muốn tìm | Mở trang |
+|---|---|
+| Ý tưởng nào cũng có, kể cả ý bỏ | [Ý tưởng](ideas.md) |
+| Đã chốt gì, vì sao, ngày nào | [Quyết định](decisions.md) |
+| Chỉ số của từng đơn vị (Công, Thủ, máu, bước, giá), đặc tính từng loài, công thức sát thương, ai khắc ai | [Chỉ số đơn vị](chi-so-dot-dau.md) |
+| Các màn của vùng 1, quân hai bên ở từng màn, trùm | [Vùng 1](vung-1.md) |
+| Danh sách 20 vùng, số màn mỗi vùng, luật mới của từng vùng | [20 vùng](regions.md) |
+| Từng con vật: tính cách, hình, tiếng, vùng xuất hiện | [Con vật](animals/README.md) |
+| Các binh chủng dành cho về sau (pháo binh, phòng không, ...), vũ khí, bước đi trên từng loại ô | [Binh chủng (kho)](units.md) |
+| Luật nhà, chiếm nhà, tài nguyên, giữ chân người chơi | [Thiết kế tổng](game-design.md), phần 5 đến 8 |
+| Một lượt chơi diễn ra thế nào, điều khiển trên điện thoại | [Gameplay](gameplay.md), hai phần đầu |
+| Làm game theo thứ tự nào | [Lịch phase](roadmap.md) |
+| Thế nào là game hay (bộ tiêu chí để soát mọi ý) | [Tiêu chí game hay](design-principles.md) |
+| Ý tưởng đang bàn, xem theo chủ đề có hình | [Brainstorm](html/brainstorm.html) |
+
+## 2. Đã chốt: game là gì
+
+| Chốt | Mã |
+|---|---|
+| Chiến thuật theo lượt trên bản đồ ô vuông, mượn cơ chế của Advance Wars; tên, bối cảnh, quân, hình, nhạc, bản đồ đều tự làm | D-008 |
+| Chơi màn hình dọc | D-012 |
+| Nhân vật là động vật, nhân hoá và hơi bựa (mèo ngồi robot hút bụi cầm bazooka) | D-013, D-011 |
+| Cốt truyện đơn giản | D-010 |
+| Không có bạo kích | D-014 |
+| Mọi thứ tách nhánh và cấu hình được; số nào cũng chỉnh được sau khi chơi thử | D-032 |
+
+## 3. Đã chốt: đơn vị và đánh nhau
+
+| Chốt | Mã |
+|---|---|
+| Ba từ: **binh chủng** là loại; **đơn vị** là một ô quân trên bản đồ; **cá thể** là từng con trong đơn vị | D-041 |
+| Binh chủng mô phỏng đời thực (bộ binh, xe, trực thăng, máy bay); khắc chế là giữa các binh chủng | D-035 |
+| Mỗi loài giữ cố định binh chủng của nó ở mọi nơi; không chọn con vật trước trận | D-037 |
+| Đội hình đợt đầu. Trong nhà: kiến bộ binh (màn 1), chó xe jeep (màn 2), mèo xe tăng (màn 3), vẹt nhỏ trực thăng (màn 4), bồ câu máy bay vận chuyển (màn 8). Ngoài vườn: chuột, sóc, gấu mèo, chim sẻ, ngỗng | D-042 |
+| Mỗi binh chủng có số riêng ở mọi chỉ số | D-044 |
+| Hai loài cùng binh chủng chênh nhau một chút: một điểm mạnh, một điểm yếu, cùng giá | D-045 |
+| Máu và số cá thể là hai chỉ số riêng; mất máu thì mất cá thể | D-033 |
+| Sức đánh giảm theo số cá thể còn lại | D-034 |
+| Né là xác suất cộng dồn: mỗi lần không né được thì tỷ lệ né tăng thêm, né được thì về gốc | D-019 (thay D-016) |
+| Đơn vị có máy móc tốn thêm xăng khi gọi | D-021 |
+
+Đang dùng nhưng chưa chốt số: công thức sát thương "số cá thể còn x Công x Khắc chế % x (100 − Thủ) %" (I-425) và toàn bộ con số ở trang [Chỉ số đơn vị](chi-so-dot-dau.md).
+
+## 4. Đã chốt: nhà, tài nguyên, thắng thua
+
+| Chốt | Mã |
+|---|---|
+| Thắng khi chiếm hết nhà trên bản đồ; nhà chính chỉ là loại nhà mạnh, không phải điều kiện thắng riêng | D-017 |
+| Không kết thúc sớm: phải chiếm hết mới thắng | D-018 |
+| Chỉ bộ binh chiếm được nhà | D-026 (thay D-022) |
+| Chiếm theo game gốc: chiếm là lệnh riêng, mỗi lượt trừ máu nhà bằng số cá thể, rời đi thì nhà đầy lại | D-027 |
+| Nhà chiếm xong thì đổi chủ và đầy máu lại ngay; nhà đang bị chiếm dở vẫn cho tài nguyên | D-024, D-025 |
+| Nhà nào gọi được quân là tuỳ cấu hình của nhà đó | D-023 |
+| Đơn vị đứng trên nhà mình được hồi máu, tốn một phần giá đơn vị | D-028, D-029 |
+| Nhà nào cũng mất ít nhất 2 lượt mới chiếm xong | D-030 |
+| Mỗi màn ít nhà | D-031 |
+
+## 5. Đã chốt: thế giới và màn chơi
+
+| Chốt | Mã |
+|---|---|
+| 20 vùng, tổng 247 màn; vùng 1 có 10 màn | D-046 |
+| Vùng 1 "Bí ẩn trong khu phố": phe trong nhà đấu phe ngoài vườn | D-042 |
+| Làm theo phase, mỗi phase kết thúc bằng thứ chơi thử được | D-015 |
+
+Đang là đề xuất: nội dung 10 màn vùng 1, trùm gấu mèo đầu đàn, cách chấm sao ([Vùng 1](vung-1.md)); 19 vùng còn lại ([20 vùng](regions.md)); mười phase ([Lịch phase](roadmap.md)).
+
+## 6. Đã chốt: cách làm việc
+
+| Chốt | Mã |
+|---|---|
+| File md là bản gốc cho dev; đọc bằng trang HTML; brainstorm là trang gốc | D-043 |
+| Có trang Tổng quan này và ô tìm kiếm chung; mỗi trang có nhãn tình trạng | D-047 |
+| Mọi ý tưởng ghi vào sổ ý tưởng, không xoá | D-002 |
+| Tài liệu không ghi ý tưởng đến từ ai | D-039, D-040 |
+| Chơi thử được mới coi là xong | D-005 |
+
+## 7. Trang nào còn dùng, trang nào đã cũ
+
+| Trang | Tình trạng |
+|---|---|
+| [Tổng quan](tong-quan.md), [Chỉ số đơn vị](chi-so-dot-dau.md), [Vùng 1](vung-1.md), [Ý tưởng](ideas.md), [Quyết định](decisions.md), [Brainstorm](html/brainstorm.html) | Đang dùng |
+| [20 vùng](regions.md) | Đang dùng; bảng 7 màn của vùng 1 trong đó đã cũ |
+| [Thiết kế tổng](game-design.md) | Bản tổng hợp ngày 2026-11-13; phần nhà và tài nguyên vẫn dùng, phần chỉ số đã có bản mới ở Chỉ số đơn vị |
+| [Binh chủng (kho)](units.md) | Kho cho các binh chủng về sau; với đợt đầu, phần 5 đến 8 đã thay bởi Chỉ số đơn vị |
+| [Con vật](animals/README.md) | Đang dùng; vai của 8 loài vùng 1 chưa sửa theo đội hình mới (D-042) |
+| [Gameplay](gameplay.md) | Phần lớn đã cũ; chỉ còn dùng vòng lặp một lượt và điều khiển trên điện thoại |
+| [Lịch phase](roadmap.md), [Tiêu chí game hay](design-principles.md) | Bản nháp, vẫn dùng |
