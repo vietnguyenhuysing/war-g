@@ -22,6 +22,8 @@ Vì sao đây là luật tốt:
 
 Bảng thông tin khi chạm vào nhà: dòng tên là tên theo hình của vùng (ví dụ "Tủ lạnh"), dòng nhỏ bên dưới là tên loại ("Nhà lớn"), rồi tới khối chỉ số giống hệt ở mọi vùng.
 
+**Màn nào cũng vậy (D-056).** Một loại nhà ở màn nào cũng một bộ số, kể cả việc gọi được quân hay không. Màn nào cần một nhà khác số thì làm một loại mới, có hình và tên riêng. Như vậy những gì người chơi đã học về một loại nhà luôn đúng. Điều này thay luật cũ "nhà nào gọi quân là tuỳ cấu hình của nhà đó" (D-023).
+
 ## 2. Các loại công trình
 
 Số là đề xuất, chưa chốt; chỉnh được sau khi chơi thử (D-032). Vùng 1 chỉ dùng ba loại đầu.
@@ -79,6 +81,5 @@ Chưa đưa vào bảng. Mỗi loại gắn với luật mới của một vùng
 
 ## 5. Câu hỏi còn mở
 
-- **Một loại nhà có được chỉnh số riêng ở một màn không?** Trước đây mỗi nhà là một bộ cấu hình, từng màn chỉnh riêng được (I-255) và nhà nào gọi quân là tuỳ cấu hình của nhà đó (D-023). Đề xuất (I-472): một loại nhà ở đâu cũng một bộ số, kể cả giữa các màn; màn nào cần nhà khác số thì làm một loại mới có hình và tên riêng. Lý do: nếu nhà nhỏ ở màn này 45 máu, màn kia 60 máu mà trông y hệt thì người chơi không còn tin vào những gì đã học. Mọi số vẫn nằm trong file cấu hình theo loại (D-032).
 - Số sát thương của nhà phòng thủ.
 - Có cần nhà cho cả lương thực lẫn xăng ngay từ vùng 1 không (hiện xăng từ phase 5).

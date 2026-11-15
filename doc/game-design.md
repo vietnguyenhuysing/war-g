@@ -22,7 +22,7 @@ Nguyên tắc chung (D-032): mọi thứ đều tách nhánh và cấu hình đ�
 | Xăng | Để gọi quân có máy móc và dùng item; quân thường chỉ tốn lương thực (D-021) |
 | Ai chiếm được nhà | Chỉ quân lính bộ (D-026, thay D-022) |
 | Luật chiếm nhà | Theo game gốc: chiếm là lệnh riêng thay cho đánh, trừ theo máu của quân, bỏ dở thì về đầy ngay, địch đứng trên nhà thì nhà không gọi được quân (D-027) |
-| Nhà nào gọi được quân | Tuỳ cấu hình của từng nhà (D-023) |
+| Nhà nào gọi được quân | Theo loại nhà, màn nào cũng vậy (D-056, thay D-023) |
 | Nhà đổi chủ | Đầy máu lại ngay (D-024) |
 | Nhà đang bị chiếm dở | Vẫn cho tài nguyên cho chủ hiện tại (D-025) |
 | Hồi máu của nhà | Là số máu nhà hồi mỗi đầu lượt cho quân phe mình đứng trên nó; nhà không tự hồi (D-028) |
@@ -302,7 +302,7 @@ Hai điều rút ra:
 | Đề xuất | Loài nào là lính bộ: "chiếm được nhà" là một cờ theo loài; vùng 1 chỉ kiến chiếm được, chó và mèo thì không (I-270). Để dành: sẽ bàn khi tới phần phân chia binh chủng | 1 |
 | Đã chốt | Luật chiếm theo game gốc (D-027): chiếm là một lệnh riêng, lượt đó quân không đánh được (I-265); mỗi lượt trừ máu nhà một lượng bằng máu của quân đang chiếm (I-198); quân chiếm rời ô hoặc bị hạ thì máu nhà về đầy ngay (I-266); quân địch đang đứng trên nhà thì nhà đó không gọi được quân (I-264) | 1 |
 | Đã chốt | Nhà bị chiếm xong thì đổi chủ và đầy máu lại ngay (I-258, D-024) | 1 |
-| Đã chốt | Nhà nào gọi được quân là tuỳ cấu hình của nhà đó (I-254, D-023) | 1 |
+| Đã thay | ~~Nhà nào gọi được quân là tuỳ cấu hình của nhà đó (I-254, D-023)~~. Nay gọi quân thuộc loại nhà, màn nào cũng vậy (D-056) | 1 |
 | Đề xuất | Mỗi nhà là một bộ cấu hình; các loại nhà trong bảng dưới chỉ là cấu hình mẫu, từng màn chỉnh riêng được (I-255, I-256) | 1, 3 |
 | Đã chốt | Nhà đang bị chiếm dở vẫn cho tài nguyên (I-260, D-025) | 1 |
 | Đã chốt | "Chiếm dở" nghĩa là: thanh máu nhà đã bị trừ nhưng chưa về 0 nên chưa đổi chủ; tài nguyên vẫn về chủ hiện tại, đủ số; bên đang chiếm chưa nhận gì; nhà trung lập không cho ai (I-261, D-027) | 1 |

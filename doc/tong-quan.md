@@ -66,11 +66,12 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Chỉ bộ binh chiếm được nhà | D-026 (thay D-022) |
 | Chiếm theo game gốc: chiếm là lệnh riêng, mỗi lượt trừ máu nhà bằng số cá thể, rời đi thì nhà đầy lại | D-027 |
 | Nhà chiếm xong thì đổi chủ và đầy máu lại ngay; nhà đang bị chiếm dở vẫn cho tài nguyên | D-024, D-025 |
-| Nhà nào gọi được quân là tuỳ cấu hình của nhà đó | D-023 |
+| ~~Nhà nào gọi được quân là tuỳ cấu hình của nhà đó~~ (đã thay bởi D-056) | D-023 |
 | Đơn vị đứng trên nhà mình được hồi máu, tốn một phần giá đơn vị | D-028, D-029 |
 | Nhà nào cũng mất ít nhất 2 lượt mới chiếm xong | D-030 |
 | Mỗi màn ít nhà | D-031 |
 | Công trình giống nhau ở mọi vùng, chỉ đổi hình; số từng loại ở trang [Công trình](cong-trinh.md) là đề xuất | D-055 |
+| Một loại công trình ở màn nào cũng một bộ số, kể cả gọi quân; cần nhà khác thì làm loại mới | D-056 (thay D-023) |
 
 ## 5. Đã chốt: thế giới và màn chơi
 
