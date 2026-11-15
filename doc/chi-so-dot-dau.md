@@ -80,6 +80,22 @@ Bốn chỉ số dưới đây tính bằng phần trăm. Trên thẻ, mỗi ch�
 
 Hiện chưa loài nào chạm mức tối đa: Thủ cao nhất là 25 (gấu mèo), né gốc cao nhất 12% (sóc). Sóc né cộng dồn 12, 24, 36 rồi dừng ở 40.
 
+### Đề xuất mức tối đa cho máu, sức đánh, số con (I-457, chưa chốt)
+
+Ba chỉ số này không tính bằng phần trăm. Mức tối đa đặt cho **cả đơn vị**, không đặt cho từng cá thể: một kiến có 5 Công còn một mèo có 60, nên một mức chung cho từng cá thể sẽ không có nghĩa gì với bộ binh.
+
+| Chỉ số | Tối đa | Cao nhất hiện nay | Vì sao chọn số này |
+|---|---|---|---|
+| Số con | 30 | 30 (kiến, chuột) | Chiếm nhà mỗi lượt = số con x hệ số chiếm. Với 30 con, hệ số chiếm lên tới 1,4 vẫn chỉ trừ 42 máu nhà mỗi lượt, nên nhà nhỏ 45 máu vẫn mất 2 lượt (D-030). 30 hình nhỏ cũng là mức còn nhìn rõ trên một ô màn hình điện thoại |
+| Tổng máu | 600 | 360 (mèo, gấu mèo); trùm gấu mèo đầu đàn 600 | Trùm vùng 1 chạm đúng trần: nhìn thanh máu đầy là biết trùm. Các vùng sau khó lên nhờ đông quân, luật mới và địa hình, không nhờ phình máu, để bảng khắc chế lúc nào cũng còn đúng |
+| Sức đánh khi đủ quân (số con x Công) | 220 | 180 (mèo, gấu mèo, trùm) | Mức cao nhất mà chưa đòn nào hạ trọn một đơn vị chiến đấu đầy máu đứng trên sàn. Cặp sát nhất là xe tăng đánh xe jeep (khắc chế 120%): sức đánh 222 là xe jeep mất trọn 240 máu trong một đòn. Để dư 22% so với xe tăng cho cường hoá |
+
+Hệ quả cho từng cá thể: máu mỗi cá thể tối đa = 600 chia số con (bộ binh 30 con thì tối đa 20 máu mỗi con); Công mỗi cá thể tối đa = 220 chia số con (bộ binh tối đa 7, xe tăng 3 con tối đa 73).
+
+Ngoại lệ có chủ ý: máy bay vận chuyển mỏng, cần có quân đi kèm. Xe jeep đánh bồ câu đã gây 98% máu; xe jeep được cường hoá lên quá 180 sức đánh là hạ bồ câu trong một đòn.
+
+Bước đi chưa đề xuất mức tối đa; để tới lúc thiết kế cường hoá (I-456).
+
 ### Số gốc của binh chủng
 
 Bảng dưới là bộ số chung của từng binh chủng, trước khi chỉnh theo loài.
