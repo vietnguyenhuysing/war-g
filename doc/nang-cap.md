@@ -59,7 +59,7 @@ Soát nhanh với số trên thẻ (cùng cấp, đủ quân, đứng sàn, khô
 
 ## 5. Địch có cấp, màn sau khó dần
 
-Mỗi màn ghi **cấp địch**, cũng là **cấp gợi ý** cho mình. Cấp địch lên 1 mỗi 2 vùng, tới cấp 10 ở hai vùng cuối, để cả 20 vùng lúc nào cũng còn cấp để lên (I-538).
+Mỗi màn ghi **cấp địch**, cũng là **cấp gợi ý** cho mình. Đường cấp 20 vùng dưới đây là bản thử: đang xét cho địch cao hơn 3 đến 4 cấp vì mình có thêm kỹ năng và nhánh bù lại (I-547); làm xong hệ thống nâng cấp và vùng 1 rồi mới tính lại (D-078). Cấp địch lên 1 mỗi 2 vùng, tới cấp 10 ở hai vùng cuối, để cả 20 vùng lúc nào cũng còn cấp để lên (I-538).
 
 - **Cùng cấp thì mọi thứ đã cân vẫn đúng.** Hai bên cùng cộng 3% mỗi cấp nên tỉ lệ thắng thua, vòng khắc chế, các bảng giả lập ở trang [Chỉ số đơn vị](chi-so-dot-dau.md) giữ nguyên. Ví dụ mèo đánh sóc cùng cấp 5: 263 máu trên 302, vẫn 87% như ở cấp 1.
 - **Lệch một cấp** thì chênh khoảng 6% mỗi đòn (bên này đánh mạnh hơn 3%, bên kia dày hơn 3%). Ví dụ mèo cấp 5 đánh sóc cấp 3: 92% thay vì 87%.

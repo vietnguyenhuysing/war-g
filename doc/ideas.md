@@ -1,4 +1,6 @@
-# Sổ ý tưởng
+#.. 2026-11-16: thay hướng bằng I-547 (địch cao hơn 3 đến 4 cấp, kỹ năng và nhánh bù lại); chờ làm xong hệ thống nâng cấp (D-078) |
+2026-11-16: thay hướng bằng I-547 (địch cao hơn 3 đến 4 cấp, kỹ năng và nhánh bù lại); chờ làm xong hệ thống nâng cấp (D-078) |
+Sổ ý tưởng
 
 Mọi ý tưởng đều được ghi ở đây, kể cả ý tưởng có thể sẽ không dùng. Không xoá dòng nào, chỉ đổi trạng thái.
 
@@ -799,3 +801,4 @@ Tài liệu nhiều lên, sắp không biết thông tin nằm ở trang nào.
 | I-544 | 2026-11-15 | Không dùng màn tài nguyên mở theo ngày trong tuần (Arknights) và thưởng treo máy (AFK Arena): thêm hệ thống mà game theo lượt không cần, người chơi điện thoại dễ ngợp | đề xuất | tham-khao-mobile.md phần 4 |
 | I-545 | 2026-11-16 | Địch đi trước 1 cấp so với đường I-538, từ vùng 3: vùng 3 và 4 cấp 3, vùng 5 và 6 cấp 4, ..., vùng 17 và 18 cấp 10, vùng 19 và 20 cấp 11 (thêm cấp 11 để hai vùng cuối vẫn còn cấp để lên). Tính lại: không cày thì thấp hơn địch 2 đến 3 cấp, chơi lại mỗi màn 1 lần thì thấp hơn 1 đến 2, chơi lại 2 lần thì thấp hơn khoảng 1, chơi lại 4 lần thì bằng hoặc hơn 1. Đường hiện tại chỉ lệch 1 đến 2 và 0 đến 1. Mục đích: người không cày hoặc cày ít phải thấy khó rõ | đề xuất | Chủ dự án muốn tăng cấp địch để không cày thì khó |
 | I-546 | 2026-11-16 | Tăng phần cộng mỗi cấp từ 3% lên 5% Công và máu, để mỗi cấp chênh lệch thấy rõ hơn: lệch 2 cấp thì tỉ lệ sức mạnh 1,21 thay vì 1,12, lệch 3 cấp là 1,32 thay vì 1,19 | đề xuất | Cách khác hoặc đi kèm I-545 |
+| I-547 | 2026-11-16 | Mặc định địch cao hơn quân mình 3 đến 4 cấp, vì địch chỉ mạnh lên nhờ cấp, còn mình có thêm kỹ năng mang theo và nhánh thăng hạng bù lại. Tính bằng tools/tinh-lech-cap.js: kỹ năng và nhánh dùng đủ thì cộng khoảng 30 đến 45% sức mạnh, ngang 5 đến 6 cấp; mà huy hiệu để mở kỹ năng ai thắng lần đầu cũng có, nên nếu không chặn thì người không cày vẫn ngang địch (tỉ lệ khoảng 1,0). Muốn người không cày thấy khó thì nhánh phải cần nguyên liệu hiếm của bản Khó (I-540) và kỹ năng bậc 2 phải đủ đắt để cần chơi lại: khi đó người không cày còn khoảng 0,9 lần sức địch, chơi lại mỗi màn 1 lần khoảng 1,1, cày nhiều khoảng 1,2 đến 1,3. Đường thử: lệch 1 ở vùng 2 và 3, lệch 2 ở vùng 4 và 5, lệch 3 ở vùng 6 tới 13, lệch 4 từ vùng 14, địch tới cấp 14 ở vùng 20 | đề xuất | Chủ dự án nêu: địch chỉ có một đường tăng sức mạnh. Thay hướng I-545, I-546. Chủ dự án muốn làm xong hệ thống nâng cấp và vùng 1 trước, các vùng sau tính sau |
