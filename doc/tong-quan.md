@@ -75,6 +75,7 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Xu mỗi lần thắng Dễ 100, Thường 150, Khó 200; cấp binh chủng 2 tới 10 tốn tổng 18.500 xu, đã gồm thăng hạng; trần cấp binh chủng theo vùng, cấp 10 từ vùng 16 | D-086 |
 | Danh sách 23 ô của bảng sao, mỗi ô hai tầng, nâng đầy 385 sao; các ô không làm | D-087 |
 | Ô giảm lương thực gọi quân theo từng binh chủng (tối đa −10%), thay ô chung; bảng sao thành 27 ô, nâng đầy 399 sao | D-088 |
+| Có thể lực, mỗi lần chơi đều tốn | D-089 |
 
 Đang dùng nhưng chưa chốt số: công thức sát thương "số cá thể còn x Công x Khắc chế % x (100 − Thủ) %" (I-425) và toàn bộ con số ở trang [Chỉ số đơn vị](chi-so-dot-dau.md). Riêng mức tối đa của các chỉ số phần trăm đã chốt (D-050). Mức tối đa cho số con, tổng máu, sức đánh đang là đề xuất (I-457).
 

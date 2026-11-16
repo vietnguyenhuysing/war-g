@@ -231,8 +231,19 @@ Trước khi vào màn, màn hình chuẩn bị hiện "Địch cấp 4, bầy c
 ## 8. Quét nhanh và thể lực
 
 - **Quét nhanh** chỉ khi màn đã đủ 3 sao, tức đã thắng bản Khó (I-550): nhận phần thưởng chơi lại mà không cần đánh. Bản Khó nên cho nhiều xu nhất để quét nhanh đáng giá.
-- **Thể lực:** đề xuất rộng rãi, đủ chơi thoải mái 30 đến 45 phút một lần; bản Khó tốn gấp đôi; quét nhanh tốn như đánh thật (I-542). Chưa bàn.
-- **Bản Khó tối đa 3 lần mỗi ngày** (I-543): chưa bàn lại sau khi đổi sang ba độ khó.
+- **Thể lực** (D-089): mỗi lần chơi đều tốn, cả đánh thật lẫn quét nhanh. Số đề xuất (I-577), học từ các game ở trang [Game mobile](tham-khao-mobile.md) phần 6:
+
+| | Đề xuất |
+|---|---|
+| Hồi | 1 điểm mỗi 6 phút (240 mỗi ngày) |
+| Tối đa | 100, cộng 1 mỗi cấp bảng sao (170 ở cấp 70) |
+| Lên cấp bảng sao | hồi đầy |
+| Mỗi trận | Dễ 6, Thường 8, Khó 10; quét nhanh 10 |
+| Thua hoặc bỏ giữa trận | trả lại hết, trừ 1 điểm |
+| Màn 1 và 2 vùng 1 | không tốn |
+
+Mỗi ngày hồi đủ khoảng 30 trận Thường, trong khi một trận thật mất 5 đến 15 phút, nên đánh thật gần như không bị chặn; cái bị chặn chủ yếu là quét nhanh. Người thắng Dễ và Thường cả game đánh khoảng 800 trận, tốn khoảng 6.000 điểm, tức khoảng 25 ngày hồi.
+- **Bản Khó tối đa 3 lần mỗi ngày** (I-543): bỏ, vì bản Khó không còn nguyên liệu hiếm và thể lực đã giữ nhịp.
 - **Cứu trợ khi kẹt** (I-541): thua cùng một màn 3 lần thì gợi ý nên nâng gì, cày màn nào. Chưa bàn.
 
 ## 9. Giữ cho cày vẫn vui
@@ -249,5 +260,5 @@ Trước khi vào màn, màn hình chuẩn bị hiện "Địch cấp 4, bầy c
 - Tên của xu.
 - Kỹ năng mang theo mở từ bảng sao (I-563) và số ô mang.
 - Đường cấp địch qua 20 vùng (D-078, I-547).
-- Thể lực, giới hạn lần chơi bản Khó, cứu trợ khi kẹt.
+- Số thể lực (đề xuất ở phần 8), cứu trợ khi kẹt.
 - Có kỹ năng chiếm nhà nhanh hơn không (đụng D-052).

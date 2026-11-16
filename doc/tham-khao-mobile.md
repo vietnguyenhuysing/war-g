@@ -95,7 +95,30 @@ Rút ra:
 4. **Cho trả lại sao để chọn lại** (Kingdom Rush, Iron Marines): không sợ mua sai.
 5. Game mình lớn hơn nhiều: 247 màn x 3 sao = 741 sao, gấp khoảng 6 lần Kingdom Rush. Nếu đều 2 sao một cấp thì ra khoảng 370 cấp, cần rất nhiều thứ để mua. Đề xuất ở I-551.
 
-## 6. Nguồn
+## 6. Thể lực các game tính thế nào
+
+Tra ngày 2026-11-16 khi chốt "mỗi lần chơi đều tốn thể lực" (D-089).
+
+| Game | Hồi | Tối đa | Mỗi trận tốn | Điểm đáng học |
+|---|---|---|---|---|
+| Arknights | 1 điểm mỗi 6 phút (240 mỗi ngày) | 135, về sau 180; tăng theo cấp người chơi | màn thường khoảng 6 tới 36 | Lên cấp người chơi thì hồi thể lực (bằng mức tối đa mới trừ 45) |
+| Honkai: Star Rail | 1 điểm mỗi 6 phút (240 mỗi ngày) | 300 (trước là 180, rồi 240) | | Phần hồi vượt mức tối đa vào một kho dự trữ riêng, hồi chậm hơn (1 điểm mỗi 18 phút, tối đa 2.400) |
+| Blue Archive | 1 điểm mỗi 6 phút, không tăng tốc được | tăng theo cấp người chơi | | Lên cấp thì hồi đầy; mỗi ngày có gói tặng thêm |
+| Genshin Impact | 1 điểm mỗi 8 phút (180 mỗi ngày) | 200 (trước là 160); từ 0 tới đầy khoảng 27 giờ | | Mức tối đa đủ cho khoảng một ngày, ai vào game mỗi ngày một lần không bị phí |
+| Fire Emblem Heroes | (thường được nói là 1 điểm mỗi 5 phút, chưa kiểm được nguồn) | 99 (trước là 50) | Thường 2 tới 5, Khó ở giữa, Rất khó 10 | Độ khó càng cao càng tốn; phần dư khi uống thuốc được giữ, vượt mức tối đa tạm thời |
+| Epic Seven | | | | Thua hoặc bỏ giữa chừng thì phần lớn nội dung được trả lại thể lực |
+| Candy Crush | 1 mạng mỗi 30 phút | 5 mạng (đầy sau 2 giờ 30 phút) | 1 mạng, chỉ mất khi thua | Thắng không tốn gì, chỉ thua mới tốn |
+
+Rút ra:
+
+1. **Tốc độ hồi gần như chuẩn chung: 1 điểm mỗi 6 phút**, 240 điểm mỗi ngày. Genshin chậm hơn (8 phút).
+2. **Mức tối đa đủ cho khoảng 13 tới 30 giờ hồi**, để người vào game một hai lần mỗi ngày không bị phí. Nhiều game tăng mức tối đa theo cấp người chơi.
+3. **Lên cấp thì hồi thể lực** (Arknights, Blue Archive): lên cấp vừa vui vừa được chơi tiếp.
+4. **Khó hơn thì tốn hơn** (Fire Emblem Heroes: thường 2 tới 5, rất khó 10).
+5. **Thua thì được trả lại** (Epic Seven, Arknights; Candy Crush chỉ trừ khi thua): không phạt người chơi hai lần.
+6. **Phần hồi dư không mất hẳn** (Honkai: Star Rail có kho dự trữ, Fire Emblem Heroes cho vượt mức tạm thời).
+
+## 7. Nguồn
 
 - Fire Emblem Heroes: [Game8, cấp và thể lực từng chương](https://game8.co/games/fire-emblem-heroes/archives/267936), [Fire Emblem Heroes Wiki, lịch sử bản cập nhật](https://feheroes.fandom.com/wiki/Version_updates), [bài cơ bản](https://breezewiki.discard.no/feheroes/wiki/Basics)
 - Langrisser Mobile: [PocketGamer, mẹo đội hình](https://www.pocketgamer.com/langrisser-mobile/langrisser-mobile-cheats-and-tips-how-to-get-the-most-powerful-party/), [Level Winner, huấn luyện lính](https://www.levelwinner.com/?p=21655)
@@ -105,4 +128,5 @@ Rút ra:
 - Epic Seven: [lặp trận tự động](https://www.pocketgamer.com/epic-seven/epic-seven-gets-pet-improvements-and-hero-balances-in-its-latest-update)
 - Sao đổi nâng cấp: [Kingdom Rush, cây nâng cấp](https://wikily.gg/kingdom-rush/upgrades), [Kingdom Rush, sao mỗi màn](https://wikily.gg/kingdom-rush/game-modes), [Kingdom Rush Wiki, điểm nâng cấp của Vengeance](https://kingdomrushtd.fandom.com/wiki/Upgrades), [Kingdom Rush 6 Genesis, sao và mốc](https://wikily.gg/kingdom-rush-6-genesis/stars-and-gems), [Kingdom Rush 6 Genesis, nâng cấp tháp](https://wikily.gg/kingdom-rush-6-genesis/tower-upgrades), [Cut the Rope, hộp Fabric](https://cuttherope.fandom.com/wiki/Fabric_Box), [Cut the Rope, hộp Foil](https://cuttherope.fandom.com/wiki/Foil_Box), [Angry Birds Star Wars, màn thưởng](https://www.angrybirdsnest.com/?p=23190), [Gardenscapes, sao và việc](https://www.supercheats.com/gardenscapes/walkthrough/gameplay), [Royal Match, sao](https://twinfinite.net/guides/how-to-get-use-stars-in-royal-match/), [Iron Marines, nâng cấp bị động](https://www.supercheats.com/iron-marines/walkthrough/passive-upgrades)
 - Blue Archive: [Game8 (tiếng Nhật), màn Khó 3 lần mỗi ngày](https://game8.jp/blue-archive/635474)
+- Thể lực: [Arknights Terra Wiki, Sanity](https://arknights.wiki.gg/wiki/Sanity), [Honkai: Star Rail Wiki, Trailblaze Power](https://honkai-star-rail.fandom.com/wiki/Trailblaze_Power), [Icy Veins, Trailblaze Power 300](https://www.icy-veins.com/honkai-star-rail/trailblaze-and-equilibrium-level), [Blue Archive, hồi AP](https://www.appgamer.com/blue-archive/replenishing-ap), [Genshin Impact, Resin 4.7](https://www.escapistmagazine.com/genshin-impact-increases-maximum-resin-cap-for-the-first-time-in-years/), [Fire Emblem Heroes, mức tối đa 99](https://ibtimes.com/fire-emblem-heroes-update-will-raise-stamina-cap-2515853), [Fire Emblem Heroes Wiki, thể lực từng màn](https://feheroes.fandom.com/wiki/Loss), [Epic Seven, trả lại thể lực](https://www.tvtropes.org/pmwiki/pmwiki.php/VideoGame/EpicSeven), [Candy Crush Wiki, mạng](https://candycrush.fandom.com/wiki/Lives)
 - Năng lượng nói chung: [Crystal of Atlan](https://itemlevel.net/crystal-of-atlan-how-energy-and-stamina-works/), [Sipher Odyssey](https://atlas-atherlabs.super.site/sipher/wiki/game-feature/energy), [Neverness to Everness](https://thegameswiki.com/nte/wiki/stamina-system)
