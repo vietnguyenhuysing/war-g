@@ -16,7 +16,7 @@ Hai bầy thú lần lượt đi quân trên một bản đồ ô vuông nhỏ; 
 
 1. Đầu lượt: nhận thức ăn từ các nguồn đang giữ.
 2. Với từng quân, theo thứ tự tuỳ ý: chọn quân, di chuyển, rồi làm một việc (tấn công, chiếm, hoặc đứng yên).
-3. Gọi quân mới ở ổ nếu đủ thức ăn. Quân mới gọi phải chờ lượt sau mới đi được.
+3. Gọi quân mới ở ổ nếu đủ thức ăn. Quân mới gọi phải chờ lượt sau mới đi được (đã chốt, D-092).
 4. Kết thúc lượt. Tới lượt bầy kia.
 
 ## Giữ lại từ thể loại

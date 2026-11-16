@@ -1,6 +1,6 @@
 # Nâng cấp
 
-**Trạng thái:** viết lại ngày 2026-11-16 theo hai nhánh sao và xu. Đã chốt: có cày (D-076), thăng hạng (D-077), sao đổi ra cấp với giá giãn dần (D-079), vùng 1 mở nâng cấp từ màn 3 (D-080), sao theo ba độ khó (D-081 đến D-083), bảng nâng cấp bằng sao và trần cộng thêm (D-084), giá cấp tới cấp 70 (D-085), số xu và trần cấp binh chủng theo vùng (D-086), danh sách ô (D-087, D-088), thể lực (D-089, D-090). Thứ tự mở ô, kỹ năng mang theo và đường cấp địch qua 20 vùng còn là đề xuất. Mọi con số nằm trong file cấu hình và chỉnh được (D-032).
+**Trạng thái:** viết lại ngày 2026-11-16 theo hai nhánh sao và xu. Đã chốt: có cày (D-076), thăng hạng (D-077), sao đổi ra cấp với giá giãn dần (D-079), vùng 1 mở nâng cấp từ màn 3 (D-080), sao theo ba độ khó (D-081 đến D-083), bảng nâng cấp bằng sao và trần cộng thêm (D-084), giá cấp tới cấp 70 (D-085), số xu và trần cấp binh chủng theo vùng (D-086), danh sách ô (D-087, D-088), thể lực (D-089, D-090), kỹ năng mang theo (D-091). Thứ tự mở ô ở vùng 1 và đường cấp địch qua 20 vùng còn là đề xuất. Mọi con số nằm trong file cấu hình và chỉnh được (D-032).
 
 Đây là chỗ game mình **cố ý khác game gốc**: game gốc không có cày, màn nào cũng chỉ so tài chiến thuật. Game mình là game điện thoại nên cần lý do để người chơi quay lại chơi tiếp mỗi ngày (D-076). Phần nào vẫn bám được game gốc thì bám (D-075). Các game mobile đã tra nằm ở trang [Game mobile](tham-khao-mobile.md).
 
@@ -118,7 +118,7 @@ Cả game có 741 sao nên người lấy hết sao đạt đúng cấp 70 ở c
 
 Chỉ thắng Dễ cả vùng 1 thì được 10 sao, cấp 5: mở 5 ô về bộ binh và kinh tế, thứ dùng nhiều nhất. Thắng thêm Thường được cấp 10, thắng cả Khó được cấp 15.
 
-### Kỹ năng mang theo ô (đề xuất, I-563, I-578, I-579)
+### Kỹ năng mang theo ô (D-091)
 
 Kỹ năng chỉ cộng số trước đây (Răng sắc, Da dày, Kho đầy, Chợ quen, Bình to) đã thành ô nâng thường trực ở bảng trên. Kỹ năng mang theo chỉ còn **loại đổi cách chơi**: mở một lần là có mãi, không có bậc, chọn mang trước mỗi màn. Địch không có kỹ năng, trừ khi bản Khó lấy "địch mang 1 kỹ năng" làm điều kiện (I-553).
 
@@ -127,7 +127,7 @@ Hai loại:
 - **Bị động:** luôn có tác dụng trong trận. Người chơi quyết định ở bước chọn mang.
 - **Chủ động:** một lần mỗi trận, người chơi tự bấm đúng lúc. Thêm một quyết định ngay trong trận, giống sức mạnh của tướng ở game gốc nhưng nhỏ hơn.
 
-**Mốc mở** (I-578): mỗi 5 cấp bảng sao mở 1 kỹ năng (14 kỹ năng ở cấp 5 tới 70). Ô mang mở ở cấp 5, 15, 30, 50.
+**Mốc mở:** mỗi 5 cấp bảng sao mở 1 kỹ năng (14 kỹ năng ở cấp 5 tới 70). Ô mang mở ở cấp 5, 15, 30, 50.
 
 | Kiểu người chơi | Hết game | Ô mang 1 | Ô 2 | Ô 3 | Ô 4 |
 |---|---|---|---|---|---|
@@ -135,11 +135,11 @@ Hai loại:
 | Thắng Dễ và Thường | cấp 57, 11 kỹ năng, 4 ô | vùng 1 | vùng 2 | vùng 7 | vùng 17 |
 | Thắng cả ba | cấp 70, 14 kỹ năng, 4 ô | vùng 1 | vùng 1 | vùng 5 | vùng 12 |
 
-**Danh sách mẫu** (I-579), thứ tự mở đi theo thứ người chơi vừa học:
+**Danh sách**, thứ tự mở đi theo thứ người chơi vừa học:
 
 | Cấp | Kỹ năng | Loại | Tác dụng |
 |---|---|---|---|
-| 5 | Hành quân gấp | Chủ động | Một đội vừa gọi được đi và đánh ngay trong lượt đó (bình thường quân mới gọi phải chờ lượt sau) |
+| 5 | Hành quân gấp | Chủ động | Một đội vừa gọi được đi và đánh ngay trong lượt đó (bình thường quân mới gọi phải chờ lượt sau, D-092) |
 | 10 | Bác sĩ thú y | Bị động | Đứng trên nhà phe mình hồi thêm 1 phần mười máu |
 | 15 | Thổ địa | Bị động | Đánh khi đứng trên ô đặc trưng của vùng (vùng 1 là thảm) +10% |
 | 20 | Chân quen đường | Bị động | Một loại ô của vùng chỉ tốn 1 bước |
@@ -283,7 +283,5 @@ Mỗi ngày hồi đủ khoảng 30 trận Thường, trong khi một trận th�
 ## 10. Còn để quyết
 
 - Tên của xu.
-- Kỹ năng mang theo mở từ bảng sao (I-563) và số ô mang.
 - Đường cấp địch qua 20 vùng (D-078, I-547).
 - Cứu trợ khi kẹt.
-- Có kỹ năng chiếm nhà nhanh hơn không (đụng D-052).
