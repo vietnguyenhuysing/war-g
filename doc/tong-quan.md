@@ -80,6 +80,7 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Kỹ năng mang theo: 14 kỹ năng đổi cách chơi (bị động và chủ động), mỗi 5 cấp bảng sao mở 1, ô mang mở ở cấp 5, 15, 30, 50 | D-091 |
 | Quân mới gọi phải chờ lượt sau mới đi, đánh được | D-092 |
 | Cứu trợ khi kẹt: thua 3 lần thì gợi ý miễn phí; bản Dễ có trợ lực, bật bằng quảng cáo tự nguyện hoặc 1 lần miễn phí mỗi ngày | D-093 |
+| Mục tiêu cân bằng: bản Dễ qua được khi không cày, bản Thường khi nâng cấp bình thường, bản Khó phải cày nhiều | D-094 |
 
 Đang dùng nhưng chưa chốt số: công thức sát thương "số cá thể còn x Công x Khắc chế % x (100 − Thủ) %" (I-425) và toàn bộ con số ở trang [Chỉ số đơn vị](chi-so-dot-dau.md). Riêng mức tối đa của các chỉ số phần trăm đã chốt (D-050). Mức tối đa cho số con, tổng máu, sức đánh đang là đề xuất (I-457).
 

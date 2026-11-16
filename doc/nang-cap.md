@@ -249,7 +249,17 @@ Thông số từng loài, ghi máu cả đội / sức đánh (số con x Công)
 - **Lệch 1 cấp** thì chênh khoảng 6% mỗi đòn (bên này đánh mạnh hơn 3%, bên kia dày hơn 3%).
 - Màn khó lên chủ yếu nhờ cấp địch, đội hình, luật vùng và điều kiện của bản Khó, không đổi luật khắc chế (I-417).
 
-**Đường cấp địch qua 20 vùng: tính sau** (D-078), khi số xu và giá ô đã chốt. Hướng đang xét (I-547): địch bản Dễ cao hơn quân của người chơi bình thường 3 đến 4 cấp, vì người chơi còn có bảng sao, nhánh, kỹ năng bù lại; công cụ ước lượng là `tools/tinh-lech-cap.js`. Đường cấp và bảng "bao giờ max cấp" trong bản trước của trang (tính bằng `tools/tinh-cap.js`) dựa trên nguyên liệu cũ nên không còn dùng.
+**Mục tiêu cân bằng của ba độ khó** (D-094):
+
+| Độ khó | Ai qua được | Cấp địch |
+|---|---|---|
+| Dễ | Người không cày | cấp của màn |
+| Thường | Người nâng cấp ở mức bình thường, chơi lại ít | Dễ + 2 (khoảng +12%) |
+| Khó | Người cày nhiều: binh chủng gần chạm trần của vùng, bảng sao đã nâng nhiều | Dễ + 4 (khoảng +25%), cộng điều kiện riêng |
+
+Con số khớp nhau: người cày đầy hơn người không cày khoảng 25 tới 37% máu và Công (phần 6), gần bằng khoảng cách +25% của bản Khó. Quảng cáo nhân đôi xu (I-586) chỉ làm cày nhanh hơn; số xu (D-086) tính khi không xem quảng cáo.
+
+**Đường cấp địch qua 20 vùng: tính sau** (D-078), theo mục tiêu trên, khi xong vùng 1. Hướng thử trước đây (I-547, địch bản Dễ cao hơn người chơi bình thường 3 tới 4 cấp) đã bỏ.
 
 Trước khi vào màn, màn hình chuẩn bị hiện "Địch cấp 4, bầy của bạn: bộ binh 4, xe jeep 3, ..." và tô đỏ binh chủng đang thấp hơn, để người chơi biết nên cày gì.
 
