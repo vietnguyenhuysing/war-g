@@ -68,6 +68,7 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Sao đổi ra cấp chỉ huy, giá giãn dần; tạm thời vùng 1 là 2 sao một cấp | D-079 |
 | Vùng 1 mở nâng cấp từ màn 3; màn 1 và 2 chỉ dạy luật | D-080 |
 | Sao theo độ khó: mỗi màn ba độ khó, thắng Dễ 1 sao, Thường 2, Khó 3; bỏ sao theo thành tích | D-081 |
+| Ba độ khó chênh cấp địch: Thường +2, Khó +4 so với Dễ | D-082 |
 
 Đang dùng nhưng chưa chốt số: công thức sát thương "số cá thể còn x Công x Khắc chế % x (100 − Thủ) %" (I-425) và toàn bộ con số ở trang [Chỉ số đơn vị](chi-so-dot-dau.md). Riêng mức tối đa của các chỉ số phần trăm đã chốt (D-050). Mức tối đa cho số con, tổng máu, sức đánh đang là đề xuất (I-457).
 
