@@ -79,6 +79,7 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Số thể lực: hồi 1 điểm mỗi 6 phút, tối đa 100 cộng 1 mỗi cấp bảng sao, mỗi trận Dễ 6, Thường 8, Khó 10, thua được trả lại trừ 1 | D-090 |
 | Kỹ năng mang theo: 14 kỹ năng đổi cách chơi (bị động và chủ động), mỗi 5 cấp bảng sao mở 1, ô mang mở ở cấp 5, 15, 30, 50 | D-091 |
 | Quân mới gọi phải chờ lượt sau mới đi, đánh được | D-092 |
+| Cứu trợ khi kẹt: thua 3 lần thì gợi ý miễn phí; bản Dễ có trợ lực, bật bằng quảng cáo tự nguyện hoặc 1 lần miễn phí mỗi ngày | D-093 |
 
 Đang dùng nhưng chưa chốt số: công thức sát thương "số cá thể còn x Công x Khắc chế % x (100 − Thủ) %" (I-425) và toàn bộ con số ở trang [Chỉ số đơn vị](chi-so-dot-dau.md). Riêng mức tối đa của các chỉ số phần trăm đã chốt (D-050). Mức tối đa cho số con, tổng máu, sức đánh đang là đề xuất (I-457).
 
