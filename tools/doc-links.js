@@ -18,7 +18,7 @@ const GROUPS = [
     ['chi-so-dot-dau.html', 'Chỉ số đơn vị', 'dung', 'Số đang dùng cho năm binh chủng của đợt đầu; số là đề xuất, chưa chốt.'],
     ['vung-1.html', 'Vùng 1', 'dung', 'Số màn đã chốt; nội dung từng màn là đề xuất.'],
     ['cong-trinh.html', 'Công trình', 'dung', 'Luật chung đã chốt (D-055); số từng loại nhà là đề xuất.'],
-    ['nang-cap.html', 'Nâng cấp', 'nhap', 'Hướng có cày đã chốt (D-076); cách làm và mọi con số là đề xuất.'],
+    ['nang-cap.html', 'Nâng cấp', 'nhap', 'Hướng có cày đã chốt (D-076). Đang chuyển sang hai nhánh sao và xu (D-079), phần lớn trang sẽ viết lại.'],
     ['regions.html', '20 vùng', 'mot-phan', 'Bảng 7 màn của vùng 1 trong trang này đã cũ; bản mới ở trang Vùng 1.'],
     ['animals.html', 'Con vật', 'mot-phan', 'Vai của 8 loài vùng 1 chưa sửa theo đội hình mới (D-042); xem Chỉ số đơn vị.'],
     ['game-design.html', 'Thiết kế tổng', 'mot-phan', 'Bản tổng hợp ngày 2026-11-13. Luật nhà và tài nguyên vẫn dùng; bảng thông số nhà đã có bản mới ở Công trình; phần chỉ số đã có bản mới ở Chỉ số đơn vị.'],

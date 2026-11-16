@@ -1,6 +1,6 @@
 # Nâng cấp
 
-**Trạng thái:** bản nháp để xem thử. Đã chốt hướng: game có vòng chơi lại, cày màn cũ lấy thứ để nâng cấp, màn sau khó dần nên cày thì chơi dễ thở hơn (D-076). Mọi con số và cách làm cụ thể dưới đây là đề xuất, nằm trong file cấu hình và chỉnh được (D-032). Viết ngày 2026-11-15, viết lại cùng ngày theo D-076.
+**Trạng thái:** bản nháp để xem thử. **Đang chuyển sang hai nhánh: sao đổi ra cấp chỉ huy (giá giãn dần, vùng 1 là 2 sao một cấp, D-079) và xu để nâng binh chủng (I-548 đến I-551); trang sẽ viết lại khi chốt xong.** Đã chốt hướng: game có vòng chơi lại, cày màn cũ lấy thứ để nâng cấp, màn sau khó dần nên cày thì chơi dễ thở hơn (D-076). Mọi con số và cách làm cụ thể dưới đây là đề xuất, nằm trong file cấu hình và chỉnh được (D-032). Viết ngày 2026-11-15, viết lại cùng ngày theo D-076.
 
 Đây là chỗ game mình **cố ý khác game gốc**: game gốc không có cày, màn nào cũng chỉ so tài chiến thuật. Game mình là game điện thoại nên cần lý do để người chơi quay lại chơi tiếp mỗi ngày (D-076). Phần nào vẫn bám được game gốc thì bám (D-075): kỹ năng mang theo ô lấy khuôn từ kỹ năng của tướng ở phần 3 game gốc ([Tham khảo](reference/README.md), phần 4).
 
