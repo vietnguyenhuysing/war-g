@@ -1,6 +1,6 @@
 # Nâng cấp
 
-**Trạng thái:** viết lại ngày 2026-11-16 theo hai nhánh sao và xu. Đã chốt: có cày (D-076), thăng hạng (D-077), sao đổi ra cấp với giá giãn dần (D-079), vùng 1 mở nâng cấp từ màn 3 (D-080), sao theo ba độ khó (D-081 đến D-083), bảng nâng cấp bằng sao và trần cộng thêm (D-084), giá cấp tới cấp 70 (D-085), số xu và trần cấp binh chủng theo vùng (D-086), danh sách ô (D-087). Thứ tự mở ô, kỹ năng mang theo và đường cấp địch qua 20 vùng còn là đề xuất. Mọi con số nằm trong file cấu hình và chỉnh được (D-032).
+**Trạng thái:** viết lại ngày 2026-11-16 theo hai nhánh sao và xu. Đã chốt: có cày (D-076), thăng hạng (D-077), sao đổi ra cấp với giá giãn dần (D-079), vùng 1 mở nâng cấp từ màn 3 (D-080), sao theo ba độ khó (D-081 đến D-083), bảng nâng cấp bằng sao và trần cộng thêm (D-084), giá cấp tới cấp 70 (D-085), số xu và trần cấp binh chủng theo vùng (D-086), danh sách ô (D-087, D-088). Thứ tự mở ô, kỹ năng mang theo và đường cấp địch qua 20 vùng còn là đề xuất. Mọi con số nằm trong file cấu hình và chỉnh được (D-032).
 
 Đây là chỗ game mình **cố ý khác game gốc**: game gốc không có cày, màn nào cũng chỉ so tài chiến thuật. Game mình là game điện thoại nên cần lý do để người chơi quay lại chơi tiếp mỗi ngày (D-076). Phần nào vẫn bám được game gốc thì bám (D-075). Các game mobile đã tra nằm ở trang [Game mobile](tham-khao-mobile.md).
 
@@ -43,17 +43,19 @@ Kiểu bảng "nghiên cứu" của nhiều game mobile.
 - **Sao trong túi dùng để nâng ô đã mở.** Mỗi lần nâng chỉ cộng nhẹ, mỗi ô có trần.
 - Vùng 1 mở nâng cấp từ màn 3 (D-080); sao của màn 1 và 2 vẫn tính.
 
-### Danh sách ô (D-087)
+### Danh sách ô (D-087, D-088)
 
-Bản đã soát lại ngày 2026-11-16 (I-565 đến I-569).
+Bản đã soát lại ngày 2026-11-16 (I-565 đến I-569), thêm ô giảm lương thực gọi quân theo binh chủng (D-088).
 
 | Nhóm | Ô | Mỗi lần nâng | Tối đa | Số ô |
 |---|---|---|---|---|
 | Binh chủng: bộ binh, xe jeep, xe tăng, trực thăng | Máu | +1% | +10% (10 lần) | 4 |
 | | Công | +1% | +10% (10 lần) | 4 |
 | | Thủ | +1 | +5 (5 lần) | 4 |
+| | Lương thực để gọi quân (D-088) | −2% | −10% (5 lần) | 4 |
 | Binh chủng: máy bay vận chuyển (không đánh nên không có ô Công, I-565) | Máu | +1% | +10% | 1 |
 | | Thủ | +1 | +5 | 1 |
+| | Lương thực để gọi quân (D-088) | −2% | −10% (5 lần) | 1 |
 | Kinh tế | Lương thực đầu trận | +100 | +1.000 | 1 |
 | | Xăng đầu trận (I-567) | +2 | +10 (5 lần) | 1 |
 | | Nhà nhỏ cho thêm mỗi lượt | +10 | +100 | 1 |
@@ -61,14 +63,13 @@ Bản đã soát lại ngày 2026-11-16 (I-565 đến I-569).
 | | Nhà lớn cho thêm mỗi lượt | +30 | +300 | 1 |
 | | Nguồn xăng cho thêm mỗi vòng | +1 | +5 (5 lần) | 1 |
 | | Mức tối đa kho xăng | +5% | +50% | 1 |
-| Gọi quân, hồi máu | Giá gọi quân | −1% | −10% | 1 |
-| | Giá hồi máu trên nhà (I-568) | −5% | −50% | 1 |
+| Hồi máu | Giá hồi máu trên nhà (I-568) | −5% | −50% | 1 |
 
-Tổng 23 ô. **Mỗi ô chia hai tầng** (I-566): tầng 1 (lần nâng 1 tới 5) mở khi ô mở; tầng 2 (lần 6 tới 10) mở ở một cấp sau, thường ở vùng sau. Như vậy có khoảng 46 mốc mở ô, cộng 10 đến 20 kỹ năng và 3 ô mang thêm, đủ để cấp nào cũng có quà; tổng khoảng 60 đến 70 cấp cho cả game, là mốc để tính giá cấp các vùng sau (D-079).
+Tổng 27 ô. Ví dụ ô lương thực gọi quân nâng đầy: kiến 1.000 còn 900, mèo 5.000 còn 4.500; xăng để gọi quân không giảm. **Mỗi ô chia hai tầng** (I-566): tầng 1 (lần nâng 1 tới 5) mở khi ô mở; tầng 2 (lần 6 tới 10) mở ở một cấp sau, thường ở vùng sau; ô chỉ 5 lần nâng thì chỉ có tầng 1. Như vậy có 42 mốc mở ô (27 tầng 1, 15 tầng 2), cộng 10 đến 20 kỹ năng và 3 ô mang thêm, đủ để cấp nào cũng có quà; tổng khoảng 60 đến 70 cấp cho cả game, là mốc để tính giá cấp các vùng sau (D-079).
 
 **Ô không làm** (I-569): tốc độ chiếm nhà (chiếm nhà chỉ theo số con, D-052); bước đi, tầm đánh (I-415); né (giữ mức đã chốt dễ đọc, D-050); máu nhà phe mình (đổi số lượt địch chiếm nhà, cùng lý do D-052). Mỗi vùng có cơ chế mới thì có thể thêm ô gắn với cơ chế đó, như kỹ năng (I-556). Phần cộng của nhà là khoản cộng của phe mình lên mọi nhà đang giữ, không đổi bộ số của loại nhà (D-056); bảng thông tin của nhà hiện phần cộng màu xanh, ví dụ "1.000 +100" (I-530).
 
-**Giá nâng ô** (D-087): lần 1 tới 3 mỗi lần 1 sao, lần 4 tới 6 mỗi lần 2 sao, lần 7 tới 10 mỗi lần 3 sao, tức 21 sao để nâng đầy một ô 10 lần. Ô chỉ 5 lần nâng tốn 7 sao. Cả 23 ô cần 385 sao (tầng 1 của mọi ô 161 sao, tầng 2 224 sao), hơn nửa số sao cả game: người không lấy hết sao vẫn nâng gần đủ, như Kingdom Rush (I-551).
+**Giá nâng ô** (D-087): lần 1 tới 3 mỗi lần 1 sao, lần 4 tới 6 mỗi lần 2 sao, lần 7 tới 10 mỗi lần 3 sao, tức 21 sao để nâng đầy một ô 10 lần. Ô chỉ 5 lần nâng tốn 7 sao. Cả 27 ô cần 399 sao (tầng 1 của mọi ô 189 sao, tầng 2 210 sao), hơn nửa số sao cả game: người không lấy hết sao vẫn nâng gần đủ, như Kingdom Rush (I-551).
 
 ### Bao giờ thì nâng đầy bảng (D-085, tính bằng tools/tinh-sao.js)
 
@@ -79,21 +80,22 @@ Cấp tối đa là **70** (chủ dự án yêu cầu ngày 2026-11-16). Giá m�
 | Sao mỗi cấp | 2 | 6 | 9 | 12 | 15 | 19 |
 | Tổng sao để đạt cấp cuối của dải | 30 | 90 | 180 | 300 | 450 | 735 |
 
-Cả game có 741 sao nên người lấy hết sao đạt đúng cấp 70 ở cuối game. Thứ tự mở: cấp 1 tới 23 mở tầng 1 của 23 ô (15 ô ở vùng 1, 8 ô ở vùng 2 tới 4); cấp 24 tới 50 mở tầng 2; cấp 51 tới 70 mở kỹ năng, ô mang và ô theo cơ chế vùng. Nâng đầy bảng cần đủ hai điều: **đạt cấp 50** (375 sao, mở hết tầng 2) và **có 385 sao để tiêu**.
+Cả game có 741 sao nên người lấy hết sao đạt đúng cấp 70 ở cuối game. Thứ tự mở: cấp 1 tới 27 mở tầng 1 của 27 ô (15 ô ở vùng 1, 12 ô ở vùng 2 tới khoảng vùng 5); cấp 28 tới 50 mở tầng 2 của 15 ô; cấp 51 tới 70 mở kỹ năng, ô mang và ô theo cơ chế vùng. Nâng đầy bảng cần đủ hai điều: **đạt cấp 50** (375 sao, mở hết tầng 2) và **có 399 sao để tiêu** (D-088).
 
 | Vùng | Chỉ thắng Dễ: sao, cấp | Thắng Dễ và Thường: sao, cấp | Thắng cả ba: sao, cấp |
 |---|---|---|---|
 | 1 | 10, cấp 5 | 20, cấp 10 | 30, cấp 15 |
 | 4 | 37, cấp 16 | 74, cấp 22 | 111, cấp 27 |
 | 8 | 81, cấp 23 | 162, cấp 33 | 243, cấp 40 |
-| 12 | 131, cấp 29 | 262, cấp 41 | 393, cấp 51: **nâng đầy bảng** |
+| 12 | 131, cấp 29 | 262, cấp 41 | 393, cấp 51 |
+| 13 | 145, cấp 31 | 290, cấp 44 | 435, cấp 54: **nâng đầy bảng** |
 | 16 | 187, cấp 35 | 374, cấp 49 | 561, cấp 60 |
 | 17 | 202, cấp 36 | 404, cấp 51: **nâng đầy bảng** | 606, cấp 63 |
-| 20 | 247, cấp 40: nâng được khoảng 64% bảng | 494, cấp 57 | 741, cấp 70 |
+| 20 | 247, cấp 40: nâng được khoảng 62% bảng | 494, cấp 57 | 741, cấp 70 |
 
-- **Thắng cả ba độ khó:** đầy bảng ở **vùng 12**. Tám vùng cuối còn nhận kỹ năng, ô mang, ô theo vùng (cấp 51 tới 70).
+- **Thắng cả ba độ khó:** đầy bảng ở **vùng 13**. Bảy vùng cuối còn nhận kỹ năng, ô mang, ô theo vùng (cấp 51 tới 70).
 - **Thắng Dễ và Thường:** đầy bảng ở **vùng 17**.
-- **Chỉ thắng Dễ:** không bao giờ đầy, hết game nâng được khoảng 64% bảng (247 trên 385 sao), đạt cấp 40.
+- **Chỉ thắng Dễ:** không bao giờ đầy, hết game nâng được khoảng 62% bảng (247 trên 399 sao), đạt cấp 40.
 
 Đây chỉ là bảng sao. Cấp binh chủng bằng xu (tối đa cấp 10) tính riêng khi bàn số xu.
 
@@ -111,7 +113,7 @@ Cả game có 741 sao nên người lấy hết sao đạt đúng cấp 70 ở c
 | 9, 10 | Máu, Công xe tăng | Mốc 10: kỹ năng thứ hai |
 | 11 | Nhà to cho thêm | |
 | 12, 13 | Máu, Công trực thăng | Quân bay có từ màn 5, 6 |
-| 14 | Giá gọi quân | |
+| 14 | Lương thực gọi bộ binh | |
 | 15 | Mức tối đa kho xăng | Mốc 15: kỹ năng thứ ba |
 
 Chỉ thắng Dễ cả vùng 1 thì được 10 sao, cấp 5: mở 5 ô về bộ binh và kinh tế, thứ dùng nhiều nhất. Thắng thêm Thường được cấp 10, thắng cả Khó được cấp 15.

@@ -10,8 +10,8 @@ const MAN = [10, 7, 10, 10, 10, 10, 12, 12, 12, 12, 12, 14, 14, 14, 14, 14, 15, 
 const GIA_CAP = [[15, 2], [25, 6], [35, 9], [45, 12], [55, 15], [70, 19]];
 const giaCap = n => GIA_CAP.find(([den]) => n <= den)[1];
 const CAP_TOI_DA = GIA_CAP[GIA_CAP.length - 1][0];
-// Bảng ô: 16 ô nâng 10 lần, 7 ô nâng 5 lần; giá mỗi lần nâng 1, 1, 1, 2, 2 | 2, 3, 3, 3, 3
-const O_10 = 16, O_5 = 7, TANG_1 = 7, TANG_2 = 14;
+// Bảng ô (D-087, D-088): 15 ô nâng 10 lần, 12 ô nâng 5 lần; giá mỗi lần nâng 1, 1, 1, 2, 2 | 2, 3, 3, 3, 3
+const O_10 = 15, O_5 = 12, TANG_1 = 7, TANG_2 = 14;
 const SAO_DAY_BANG = (O_10 + O_5) * TANG_1 + O_10 * TANG_2;
 const CAP_MO_HET = 50; // cấp mở tầng 2 cuối cùng
 
