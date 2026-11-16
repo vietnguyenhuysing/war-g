@@ -143,7 +143,7 @@ a.dl-code{white-space:nowrap;text-decoration:none;border-bottom:1px dotted curre
 <main>
 <h1>Nâng cấp</h1>
 <details class="toc" open><summary>Các phần trong trang</summary><ul><li class="l2"><a href="#1-tom-tat-trong-mot-phut">1. Tóm tắt trong một phút</a></li><li class="l2"><a href="#2-vong-choi">2. Vòng chơi</a></li><li class="l2"><a href="#3-sao-va-ba-do-kho-d-081-d-082-d-083">3. Sao và ba độ khó (D-081, D-082, D-083)</a></li><li class="l2"><a href="#4-nhanh-sao-bang-nang-cap-d-079-d-080-d-084">4. Nhánh sao: bảng nâng cấp (D-079, D-080, D-084)</a></li><li class="l3"><a href="#o-mau-de-xuat-i-560">Ô mẫu (đề xuất, I-560)</a></li><li class="l3"><a href="#thu-tu-mo-o-o-vung-1-de-xuat">Thứ tự mở ô ở vùng 1 (đề xuất)</a></li><li class="l3"><a href="#ky-nang-mang-theo-o-i-563-de-xuat">Kỹ năng mang theo ô (I-563, đề xuất)</a></li><li class="l2"><a href="#5-nhanh-xu-cap-binh-chung-va-thang-hang">5. Nhánh xu: cấp binh chủng và thăng hạng</a></li><li class="l3"><a href="#thang-hang-o-cap-4-va-cap-7-d-077">Thăng hạng ở cấp 4 và cấp 7 (D-077)</a></li><li class="l2"><a href="#6-tran-cong-them-d-084">6. Trần cộng thêm (D-084)</a></li><li class="l2"><a href="#7-dich-co-cap">7. Địch có cấp</a></li><li class="l2"><a href="#8-quet-nhanh-va-the-luc">8. Quét nhanh và thể lực</a></li><li class="l2"><a href="#9-giu-cho-cay-van-vui">9. Giữ cho cày vẫn vui</a></li><li class="l2"><a href="#10-con-de-quyet">10. Còn để quyết</a></li></ul></details>
-
+<div class="filter"><input id="q" type="search" placeholder="Tìm trong các bảng (gõ không dấu cũng được)" autocomplete="off"><span class="n" id="n"></span></div>
 <p><strong>Trạng thái:</strong> viết lại ngày 2026-11-16 theo hai nhánh sao và xu. Đã chốt: có cày (<a class="code" href="decisions.html#D-076">D-076</a>), thăng hạng (<a class="code" href="decisions.html#D-077">D-077</a>), sao đổi ra cấp với giá giãn dần (<a class="code" href="decisions.html#D-079">D-079</a>), vùng 1 mở nâng cấp từ màn 3 (<a class="code" href="decisions.html#D-080">D-080</a>), sao theo ba độ khó (<a class="code" href="decisions.html#D-081">D-081</a> đến <a class="code" href="decisions.html#D-083">D-083</a>), bảng nâng cấp bằng sao và trần cộng thêm (<a class="code" href="decisions.html#D-084">D-084</a>). Danh sách ô, giá nâng ô, số xu, kỹ năng mang theo và đường cấp địch qua 20 vùng còn là đề xuất. Mọi con số nằm trong file cấu hình và chỉnh được (<a class="code" href="decisions.html#D-032">D-032</a>).</p>
 <p>Đây là chỗ game mình <strong>cố ý khác game gốc</strong>: game gốc không có cày, màn nào cũng chỉ so tài chiến thuật. Game mình là game điện thoại nên cần lý do để người chơi quay lại chơi tiếp mỗi ngày (<a class="code" href="decisions.html#D-076">D-076</a>). Phần nào vẫn bám được game gốc thì bám (<a class="code" href="decisions.html#D-075">D-075</a>). Các game mobile đã tra nằm ở trang <a href="tham-khao-mobile.html">Game mobile</a>.</p>
 <h2 id="1-tom-tat-trong-mot-phut"><a class="anchor" href="#1-tom-tat-trong-mot-phut">#</a>1. Tóm tắt trong một phút</h2>
@@ -165,21 +165,26 @@ a.dl-code{white-space:nowrap;text-decoration:none;border-bottom:1px dotted curre
 <p>Kiểu bảng &quot;nghiên cứu&quot; của nhiều game mobile.</p>
 <ul><li><strong>Cấp</strong> tính theo tổng sao đã kiếm, tiêu sao không làm tụt cấp. Giá giãn dần: vùng 1 là 2 sao một cấp (vùng 1 tối đa 15 cấp), các vùng sau đắt dần, tính sau.</li><li><strong>Mỗi cấp mới mở khoá 1 ô nâng</strong>, theo thứ tự người chơi vừa học.</li><li><strong>Sao trong túi dùng để nâng ô đã mở.</strong> Mỗi lần nâng chỉ cộng nhẹ, mỗi ô có trần.</li><li>Vùng 1 mở nâng cấp từ màn 3 (<a class="code" href="decisions.html#D-080">D-080</a>); sao của màn 1 và 2 vẫn tính.</li></ul>
 <h3 id="o-mau-de-xuat-i-560"><a class="anchor" href="#o-mau-de-xuat-i-560">#</a>Ô mẫu (đề xuất, <a class="code" href="ideas.html#I-560">I-560</a>)</h3>
-<div class="tw"><table><thead><tr><th>Nhóm</th><th>Ô</th><th>Mỗi lần nâng</th><th>Tối đa (10 lần)</th></tr></thead><tbody>
-<tr><td>Binh chủng (mỗi binh chủng 3 ô)</td><td>Máu</td><td>+1%</td><td>+10%</td></tr>
-<tr><td></td><td>Công</td><td>+1%</td><td>+10%</td></tr>
-<tr><td></td><td>Thủ</td><td>+1</td><td>+5 (5 lần)</td></tr>
-<tr><td>Kinh tế</td><td>Lương thực đầu trận</td><td>+100</td><td>+1.000</td></tr>
-<tr><td></td><td>Nhà nhỏ cho thêm mỗi lượt</td><td>+10</td><td>+100</td></tr>
-<tr><td></td><td>Nhà to cho thêm mỗi lượt</td><td>+20</td><td>+200</td></tr>
-<tr><td></td><td>Nhà lớn cho thêm mỗi lượt</td><td>+30</td><td>+300</td></tr>
-<tr><td></td><td>Nguồn xăng cho thêm mỗi vòng</td><td>+1</td><td>+5 (5 lần)</td></tr>
-<tr><td></td><td>Mức tối đa kho xăng</td><td>+5%</td><td>+50%</td></tr>
-<tr><td>Gọi quân, nhà</td><td>Giá gọi quân</td><td>−1%</td><td>−10%</td></tr>
-<tr><td></td><td>Nhà hồi thêm máu</td><td>nhỏ, tính sau</td><td></td></tr>
+<p>Bản đã soát lại ngày 2026-11-16 (<a class="code" href="ideas.html#I-565">I-565</a> đến <a class="code" href="ideas.html#I-569">I-569</a>).</p>
+<div class="tw wide"><table><thead><tr><th>Nhóm</th><th>Ô</th><th>Mỗi lần nâng</th><th>Tối đa</th><th>Số ô</th></tr></thead><tbody>
+<tr><td>Binh chủng: bộ binh, xe jeep, xe tăng, trực thăng</td><td>Máu</td><td>+1%</td><td>+10% (10 lần)</td><td>4</td></tr>
+<tr><td></td><td>Công</td><td>+1%</td><td>+10% (10 lần)</td><td>4</td></tr>
+<tr><td></td><td>Thủ</td><td>+1</td><td>+5 (5 lần)</td><td>4</td></tr>
+<tr><td>Binh chủng: máy bay vận chuyển (không đánh nên không có ô Công, <a class="code" href="ideas.html#I-565">I-565</a>)</td><td>Máu</td><td>+1%</td><td>+10%</td><td>1</td></tr>
+<tr><td></td><td>Thủ</td><td>+1</td><td>+5</td><td>1</td></tr>
+<tr><td>Kinh tế</td><td>Lương thực đầu trận</td><td>+100</td><td>+1.000</td><td>1</td></tr>
+<tr><td></td><td>Xăng đầu trận (<a class="code" href="ideas.html#I-567">I-567</a>)</td><td>+2</td><td>+10 (5 lần)</td><td>1</td></tr>
+<tr><td></td><td>Nhà nhỏ cho thêm mỗi lượt</td><td>+10</td><td>+100</td><td>1</td></tr>
+<tr><td></td><td>Nhà to cho thêm mỗi lượt</td><td>+20</td><td>+200</td><td>1</td></tr>
+<tr><td></td><td>Nhà lớn cho thêm mỗi lượt</td><td>+30</td><td>+300</td><td>1</td></tr>
+<tr><td></td><td>Nguồn xăng cho thêm mỗi vòng</td><td>+1</td><td>+5 (5 lần)</td><td>1</td></tr>
+<tr><td></td><td>Mức tối đa kho xăng</td><td>+5%</td><td>+50%</td><td>1</td></tr>
+<tr><td>Gọi quân, hồi máu</td><td>Giá gọi quân</td><td>−1%</td><td>−10%</td><td>1</td></tr>
+<tr><td></td><td>Giá hồi máu trên nhà (<a class="code" href="ideas.html#I-568">I-568</a>)</td><td>−5%</td><td>−50%</td><td>1</td></tr>
 </tbody></table></div>
-<p>Khoảng 23 ô. Phần cộng của nhà là khoản cộng của phe mình lên mọi nhà đang giữ, không đổi bộ số của loại nhà (<a class="code" href="decisions.html#D-056">D-056</a>); bảng thông tin của nhà hiện phần cộng màu xanh, ví dụ &quot;1.000 +100&quot; (<a class="code" href="ideas.html#I-530">I-530</a>).</p>
-<p><strong>Giá nâng ô</strong> (đề xuất): lần 1 tới 3 mỗi lần 1 sao, lần 4 tới 6 mỗi lần 2 sao, lần 7 tới 10 mỗi lần 3 sao, tức 21 sao để nâng đầy một ô 10 lần. Ô Thủ và ô nguồn xăng chỉ 5 lần (7 sao). Cả 23 ô cần khoảng 400 sao, hơn nửa số sao cả game: người không lấy hết sao vẫn nâng gần đủ, như Kingdom Rush (<a class="code" href="ideas.html#I-551">I-551</a>).</p>
+<p>Tổng 24 ô. <strong>Mỗi ô chia hai tầng</strong> (<a class="code" href="ideas.html#I-566">I-566</a>): tầng 1 (lần nâng 1 tới 5) mở khi ô mở; tầng 2 (lần 6 tới 10) mở ở một cấp sau, thường ở vùng sau. Như vậy có khoảng 48 mốc mở ô, cộng 10 đến 20 kỹ năng và 3 ô mang thêm, đủ để cấp nào cũng có quà; tổng khoảng 60 đến 70 cấp cho cả game, là mốc để tính giá cấp các vùng sau (<a class="code" href="decisions.html#D-079">D-079</a>).</p>
+<p><strong>Ô không làm</strong> (<a class="code" href="ideas.html#I-569">I-569</a>): tốc độ chiếm nhà (chiếm nhà chỉ theo số con, <a class="code" href="decisions.html#D-052">D-052</a>); bước đi, tầm đánh (<a class="code" href="ideas.html#I-415">I-415</a>); né (giữ mức đã chốt dễ đọc, <a class="code" href="decisions.html#D-050">D-050</a>); máu nhà phe mình (đổi số lượt địch chiếm nhà, cùng lý do <a class="code" href="decisions.html#D-052">D-052</a>). Mỗi vùng có cơ chế mới thì có thể thêm ô gắn với cơ chế đó, như kỹ năng (<a class="code" href="ideas.html#I-556">I-556</a>). Phần cộng của nhà là khoản cộng của phe mình lên mọi nhà đang giữ, không đổi bộ số của loại nhà (<a class="code" href="decisions.html#D-056">D-056</a>); bảng thông tin của nhà hiện phần cộng màu xanh, ví dụ &quot;1.000 +100&quot; (<a class="code" href="ideas.html#I-530">I-530</a>).</p>
+<p><strong>Giá nâng ô</strong> (đề xuất): lần 1 tới 3 mỗi lần 1 sao, lần 4 tới 6 mỗi lần 2 sao, lần 7 tới 10 mỗi lần 3 sao, tức 21 sao để nâng đầy một ô 10 lần. Ô chỉ 5 lần nâng tốn 7 sao. Cả 24 ô cần khoảng 380 sao, hơn nửa số sao cả game: người không lấy hết sao vẫn nâng gần đủ, như Kingdom Rush (<a class="code" href="ideas.html#I-551">I-551</a>).</p>
 <h3 id="thu-tu-mo-o-o-vung-1-de-xuat"><a class="anchor" href="#thu-tu-mo-o-o-vung-1-de-xuat">#</a>Thứ tự mở ô ở vùng 1 (đề xuất)</h3>
 <div class="tw"><table><thead><tr><th>Cấp</th><th>Ô mở</th><th>Ghi chú</th></tr></thead><tbody>
 <tr><td>1</td><td>Máu bộ binh</td><td>Màn 3, lần đầu vào bảng</td></tr>
@@ -259,7 +264,27 @@ a.dl-code{white-space:nowrap;text-decoration:none;border-bottom:1px dotted curre
 <ul><li>Tên của xu.</li><li>Giá cấp ở các vùng sau vùng 1 (<a class="code" href="decisions.html#D-079">D-079</a>).</li><li>Danh sách ô và giá nâng ô (đề xuất ở phần 4).</li><li>Số xu mỗi trận, giá mỗi cấp binh chủng, giá thăng hạng.</li><li>Trần cấp binh chủng đi theo cấp bảng sao (<a class="code" href="ideas.html#I-555">I-555</a>) và cách chống kẹt (<a class="code" href="ideas.html#I-559">I-559</a>).</li><li>Kỹ năng mang theo mở từ bảng sao (<a class="code" href="ideas.html#I-563">I-563</a>) và số ô mang.</li><li>Đường cấp địch qua 20 vùng (<a class="code" href="decisions.html#D-078">D-078</a>, <a class="code" href="ideas.html#I-547">I-547</a>).</li><li>Thể lực, giới hạn lần chơi bản Khó, cứu trợ khi kẹt.</li><li>Có kỹ năng chiếm nhà nhanh hơn không (đụng <a class="code" href="decisions.html#D-052">D-052</a>).</li></ul>
 </main>
 <footer>Trang này sinh tự động từ doc/nang-cap.md. Nội dung chỉ sửa ở file gốc rồi chạy lại <code>node tools/gen-doc-html.js</code>.</footer>
-
+<script>
+(function(){
+  var box=document.getElementById('q');if(!box)return;
+  var sel=document.getElementById('st'),cnt=document.getElementById('n');
+  var rows=[].slice.call(document.querySelectorAll('main tbody tr'));
+  var norm=function(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase();};
+  var txt=rows.map(function(r){return norm(r.textContent);});
+  function run(){
+    var q=norm(box.value.trim()),s=sel?sel.value:'',n=0;
+    rows.forEach(function(r,i){
+      var ok=(!q||txt[i].indexOf(q)>=0)&&(!s||r.querySelector('.pill.'+s));
+      r.classList.toggle('hide',!ok);if(ok)n++;
+    });
+    document.querySelectorAll('main .tw').forEach(function(t){
+      t.classList.toggle('hide',!t.querySelector('tbody tr:not(.hide)'));
+    });
+    cnt.textContent=(q||s)?n+' dòng khớp':rows.length+' dòng';
+  }
+  box.addEventListener('input',run);if(sel)sel.addEventListener('change',run);run();
+})();
+</script>
 <!--dl-codes--><script>(function(){var cur="nang-cap.html";
 var re=/\b([ID])-(\d{3})\b/g,skip={A:1,SCRIPT:1,STYLE:1,TEXTAREA:1,INPUT:1,SELECT:1,OPTION:1};
 var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){

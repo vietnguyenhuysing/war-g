@@ -45,23 +45,30 @@ Kiểu bảng "nghiên cứu" của nhiều game mobile.
 
 ### Ô mẫu (đề xuất, I-560)
 
-| Nhóm | Ô | Mỗi lần nâng | Tối đa (10 lần) |
-|---|---|---|---|
-| Binh chủng (mỗi binh chủng 3 ô) | Máu | +1% | +10% |
-| | Công | +1% | +10% |
-| | Thủ | +1 | +5 (5 lần) |
-| Kinh tế | Lương thực đầu trận | +100 | +1.000 |
-| | Nhà nhỏ cho thêm mỗi lượt | +10 | +100 |
-| | Nhà to cho thêm mỗi lượt | +20 | +200 |
-| | Nhà lớn cho thêm mỗi lượt | +30 | +300 |
-| | Nguồn xăng cho thêm mỗi vòng | +1 | +5 (5 lần) |
-| | Mức tối đa kho xăng | +5% | +50% |
-| Gọi quân, nhà | Giá gọi quân | −1% | −10% |
-| | Nhà hồi thêm máu | nhỏ, tính sau | |
+Bản đã soát lại ngày 2026-11-16 (I-565 đến I-569).
 
-Khoảng 23 ô. Phần cộng của nhà là khoản cộng của phe mình lên mọi nhà đang giữ, không đổi bộ số của loại nhà (D-056); bảng thông tin của nhà hiện phần cộng màu xanh, ví dụ "1.000 +100" (I-530).
+| Nhóm | Ô | Mỗi lần nâng | Tối đa | Số ô |
+|---|---|---|---|---|
+| Binh chủng: bộ binh, xe jeep, xe tăng, trực thăng | Máu | +1% | +10% (10 lần) | 4 |
+| | Công | +1% | +10% (10 lần) | 4 |
+| | Thủ | +1 | +5 (5 lần) | 4 |
+| Binh chủng: máy bay vận chuyển (không đánh nên không có ô Công, I-565) | Máu | +1% | +10% | 1 |
+| | Thủ | +1 | +5 | 1 |
+| Kinh tế | Lương thực đầu trận | +100 | +1.000 | 1 |
+| | Xăng đầu trận (I-567) | +2 | +10 (5 lần) | 1 |
+| | Nhà nhỏ cho thêm mỗi lượt | +10 | +100 | 1 |
+| | Nhà to cho thêm mỗi lượt | +20 | +200 | 1 |
+| | Nhà lớn cho thêm mỗi lượt | +30 | +300 | 1 |
+| | Nguồn xăng cho thêm mỗi vòng | +1 | +5 (5 lần) | 1 |
+| | Mức tối đa kho xăng | +5% | +50% | 1 |
+| Gọi quân, hồi máu | Giá gọi quân | −1% | −10% | 1 |
+| | Giá hồi máu trên nhà (I-568) | −5% | −50% | 1 |
 
-**Giá nâng ô** (đề xuất): lần 1 tới 3 mỗi lần 1 sao, lần 4 tới 6 mỗi lần 2 sao, lần 7 tới 10 mỗi lần 3 sao, tức 21 sao để nâng đầy một ô 10 lần. Ô Thủ và ô nguồn xăng chỉ 5 lần (7 sao). Cả 23 ô cần khoảng 400 sao, hơn nửa số sao cả game: người không lấy hết sao vẫn nâng gần đủ, như Kingdom Rush (I-551).
+Tổng 24 ô. **Mỗi ô chia hai tầng** (I-566): tầng 1 (lần nâng 1 tới 5) mở khi ô mở; tầng 2 (lần 6 tới 10) mở ở một cấp sau, thường ở vùng sau. Như vậy có khoảng 48 mốc mở ô, cộng 10 đến 20 kỹ năng và 3 ô mang thêm, đủ để cấp nào cũng có quà; tổng khoảng 60 đến 70 cấp cho cả game, là mốc để tính giá cấp các vùng sau (D-079).
+
+**Ô không làm** (I-569): tốc độ chiếm nhà (chiếm nhà chỉ theo số con, D-052); bước đi, tầm đánh (I-415); né (giữ mức đã chốt dễ đọc, D-050); máu nhà phe mình (đổi số lượt địch chiếm nhà, cùng lý do D-052). Mỗi vùng có cơ chế mới thì có thể thêm ô gắn với cơ chế đó, như kỹ năng (I-556). Phần cộng của nhà là khoản cộng của phe mình lên mọi nhà đang giữ, không đổi bộ số của loại nhà (D-056); bảng thông tin của nhà hiện phần cộng màu xanh, ví dụ "1.000 +100" (I-530).
+
+**Giá nâng ô** (đề xuất): lần 1 tới 3 mỗi lần 1 sao, lần 4 tới 6 mỗi lần 2 sao, lần 7 tới 10 mỗi lần 3 sao, tức 21 sao để nâng đầy một ô 10 lần. Ô chỉ 5 lần nâng tốn 7 sao. Cả 24 ô cần khoảng 380 sao, hơn nửa số sao cả game: người không lấy hết sao vẫn nâng gần đủ, như Kingdom Rush (I-551).
 
 ### Thứ tự mở ô ở vùng 1 (đề xuất)
 
