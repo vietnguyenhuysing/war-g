@@ -7,7 +7,7 @@
 // Số màn của 20 vùng (regions.md, D-046)
 const MAN = [10, 7, 10, 10, 10, 10, 12, 12, 12, 12, 12, 14, 14, 14, 14, 14, 15, 15, 15, 15];
 // Giá mỗi cấp (sao), theo số thứ tự của cấp: vùng 1 là 2 sao một cấp (D-079), sau đó giãn dần
-const GIA_CAP = [[15, 2], [25, 6], [35, 10], [45, 14], [55, 18], [65, 22]];
+const GIA_CAP = [[15, 2], [25, 6], [35, 9], [45, 12], [55, 15], [70, 19]];
 const giaCap = n => GIA_CAP.find(([den]) => n <= den)[1];
 const CAP_TOI_DA = GIA_CAP[GIA_CAP.length - 1][0];
 // Bảng ô: 16 ô nâng 10 lần, 7 ô nâng 5 lần; giá mỗi lần nâng 1, 1, 1, 2, 2 | 2, 3, 3, 3, 3
@@ -20,7 +20,7 @@ for (let n = 1; n <= CAP_TOI_DA; n++) T[n] = T[n - 1] + giaCap(n);
 const capTu = s => { let n = 0; while (n < CAP_TOI_DA && T[n + 1] <= s) n++; return n; };
 
 console.log(`Bảng ô: ${O_10 + O_5} ô, nâng đầy tốn ${SAO_DAY_BANG} sao; tầng 2 cuối cùng mở ở cấp ${CAP_MO_HET}`);
-console.log(`Tổng sao để đạt cấp 15, 25, 35, 45, 50, 55, 65: ${[15, 25, 35, 45, 50, 55, 65].map(n => T[n]).join(', ')}`);
+console.log(`Tổng sao để đạt cấp 15, 25, 35, 45, 50, 55, 70: ${[15, 25, 35, 45, 50, 55, 70].map(n => T[n]).join(', ')}`);
 console.log('\nVùng | sao (Dễ / Dễ+Thường / cả ba) | cấp (Dễ / Dễ+Thường / cả ba)');
 let man = 0;
 const dayLuc = [null, null, null];

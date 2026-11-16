@@ -186,23 +186,22 @@ a.dl-code{white-space:nowrap;text-decoration:none;border-bottom:1px dotted curre
 <p><strong>Ô không làm</strong> (<a class="code" href="ideas.html#I-569">I-569</a>): tốc độ chiếm nhà (chiếm nhà chỉ theo số con, <a class="code" href="decisions.html#D-052">D-052</a>); bước đi, tầm đánh (<a class="code" href="ideas.html#I-415">I-415</a>); né (giữ mức đã chốt dễ đọc, <a class="code" href="decisions.html#D-050">D-050</a>); máu nhà phe mình (đổi số lượt địch chiếm nhà, cùng lý do <a class="code" href="decisions.html#D-052">D-052</a>). Mỗi vùng có cơ chế mới thì có thể thêm ô gắn với cơ chế đó, như kỹ năng (<a class="code" href="ideas.html#I-556">I-556</a>). Phần cộng của nhà là khoản cộng của phe mình lên mọi nhà đang giữ, không đổi bộ số của loại nhà (<a class="code" href="decisions.html#D-056">D-056</a>); bảng thông tin của nhà hiện phần cộng màu xanh, ví dụ &quot;1.000 +100&quot; (<a class="code" href="ideas.html#I-530">I-530</a>).</p>
 <p><strong>Giá nâng ô</strong> (đề xuất): lần 1 tới 3 mỗi lần 1 sao, lần 4 tới 6 mỗi lần 2 sao, lần 7 tới 10 mỗi lần 3 sao, tức 21 sao để nâng đầy một ô 10 lần. Ô chỉ 5 lần nâng tốn 7 sao. Cả 23 ô cần 385 sao (tầng 1 của mọi ô 161 sao, tầng 2 224 sao), hơn nửa số sao cả game: người không lấy hết sao vẫn nâng gần đủ, như Kingdom Rush (<a class="code" href="ideas.html#I-551">I-551</a>).</p>
 <h3 id="bao-gio-thi-nang-day-bang-de-xuat-i-570-tinh-bang-tools-tinh-sao-js"><a class="anchor" href="#bao-gio-thi-nang-day-bang-de-xuat-i-570-tinh-bang-tools-tinh-sao-js">#</a>Bao giờ thì nâng đầy bảng (đề xuất, <a class="code" href="ideas.html#I-570">I-570</a>, tính bằng tools/tinh-sao.js)</h3>
-<p>Giá mỗi cấp tăng theo số thứ tự của cấp:</p>
-<div class="tw wide"><table><thead><tr><th>Cấp</th><th>1 tới 15</th><th>16 tới 25</th><th>26 tới 35</th><th>36 tới 45</th><th>46 tới 55</th><th>56 tới 65</th></tr></thead><tbody>
-<tr><td>Sao mỗi cấp</td><td>2</td><td>6</td><td>10</td><td>14</td><td>18</td><td>22</td></tr>
-<tr><td>Tổng sao để đạt cấp cuối của dải</td><td>30</td><td>90</td><td>190</td><td>330</td><td>510</td><td>730</td></tr>
+<p>Cấp tối đa là <strong>70</strong> (chủ dự án yêu cầu ngày 2026-11-16). Giá mỗi cấp tăng theo số thứ tự của cấp:</p>
+<div class="tw wide"><table><thead><tr><th>Cấp</th><th>1 tới 15</th><th>16 tới 25</th><th>26 tới 35</th><th>36 tới 45</th><th>46 tới 55</th><th>56 tới 70</th></tr></thead><tbody>
+<tr><td>Sao mỗi cấp</td><td>2</td><td>6</td><td>9</td><td>12</td><td>15</td><td>19</td></tr>
+<tr><td>Tổng sao để đạt cấp cuối của dải</td><td>30</td><td>90</td><td>180</td><td>300</td><td>450</td><td>735</td></tr>
 </tbody></table></div>
-<p>Cả game có 741 sao nên cấp tối đa là 65. Thứ tự mở: cấp 1 tới 23 mở tầng 1 của 23 ô (15 ô ở vùng 1, 8 ô ở vùng 2 tới 4); cấp 24 tới 50 mở tầng 2; cấp 51 tới 65 mở kỹ năng, ô mang và ô theo cơ chế vùng. Nâng đầy bảng cần đủ hai điều: <strong>đạt cấp 50</strong> (mở hết tầng 2) và <strong>có 385 sao để tiêu</strong>.</p>
+<p>Cả game có 741 sao nên người lấy hết sao đạt đúng cấp 70 ở cuối game. Thứ tự mở: cấp 1 tới 23 mở tầng 1 của 23 ô (15 ô ở vùng 1, 8 ô ở vùng 2 tới 4); cấp 24 tới 50 mở tầng 2; cấp 51 tới 70 mở kỹ năng, ô mang và ô theo cơ chế vùng. Nâng đầy bảng cần đủ hai điều: <strong>đạt cấp 50</strong> (375 sao, mở hết tầng 2) và <strong>có 385 sao để tiêu</strong>.</p>
 <div class="tw"><table><thead><tr><th>Vùng</th><th>Chỉ thắng Dễ: sao, cấp</th><th>Thắng Dễ và Thường: sao, cấp</th><th>Thắng cả ba: sao, cấp</th></tr></thead><tbody>
 <tr><td>1</td><td>10, cấp 5</td><td>20, cấp 10</td><td>30, cấp 15</td></tr>
 <tr><td>4</td><td>37, cấp 16</td><td>74, cấp 22</td><td>111, cấp 27</td></tr>
-<tr><td>8</td><td>81, cấp 23</td><td>162, cấp 32</td><td>243, cấp 38</td></tr>
-<tr><td>12</td><td>131, cấp 29</td><td>262, cấp 40</td><td>393, cấp 48</td></tr>
-<tr><td>13</td><td>145, cấp 30</td><td>290, cấp 42</td><td>435, cấp 50: <strong>nâng đầy bảng</strong></td></tr>
-<tr><td>16</td><td>187, cấp 34</td><td>374, cấp 47</td><td>561, cấp 57</td></tr>
-<tr><td>18</td><td>217, cấp 36</td><td>434, cấp 50: <strong>nâng đầy bảng</strong></td><td>651, cấp 61</td></tr>
-<tr><td>20</td><td>247, cấp 39: nâng được khoảng 64% bảng</td><td>494, cấp 54</td><td>741, cấp 65</td></tr>
+<tr><td>8</td><td>81, cấp 23</td><td>162, cấp 33</td><td>243, cấp 40</td></tr>
+<tr><td>12</td><td>131, cấp 29</td><td>262, cấp 41</td><td>393, cấp 51: <strong>nâng đầy bảng</strong></td></tr>
+<tr><td>16</td><td>187, cấp 35</td><td>374, cấp 49</td><td>561, cấp 60</td></tr>
+<tr><td>17</td><td>202, cấp 36</td><td>404, cấp 51: <strong>nâng đầy bảng</strong></td><td>606, cấp 63</td></tr>
+<tr><td>20</td><td>247, cấp 40: nâng được khoảng 64% bảng</td><td>494, cấp 57</td><td>741, cấp 70</td></tr>
 </tbody></table></div>
-<ul><li><strong>Thắng cả ba độ khó:</strong> đầy bảng ở khoảng <strong>cấp 50, vùng 13</strong>. Bảy vùng cuối còn nhận kỹ năng, ô mang, ô theo vùng.</li><li><strong>Thắng Dễ và Thường:</strong> đầy bảng ở <strong>cấp 50, vùng 18</strong>.</li><li><strong>Chỉ thắng Dễ:</strong> không bao giờ đầy, hết game nâng được khoảng 64% bảng (247 trên 385 sao).</li></ul>
+<ul><li><strong>Thắng cả ba độ khó:</strong> đầy bảng ở <strong>vùng 12</strong>. Tám vùng cuối còn nhận kỹ năng, ô mang, ô theo vùng (cấp 51 tới 70).</li><li><strong>Thắng Dễ và Thường:</strong> đầy bảng ở <strong>vùng 17</strong>.</li><li><strong>Chỉ thắng Dễ:</strong> không bao giờ đầy, hết game nâng được khoảng 64% bảng (247 trên 385 sao), đạt cấp 40.</li></ul>
 <p>Đây chỉ là bảng sao. Cấp binh chủng bằng xu (tối đa cấp 10) tính riêng khi bàn số xu.</p>
 <h3 id="thu-tu-mo-o-o-vung-1-de-xuat"><a class="anchor" href="#thu-tu-mo-o-o-vung-1-de-xuat">#</a>Thứ tự mở ô ở vùng 1 (đề xuất)</h3>
 <div class="tw"><table><thead><tr><th>Cấp</th><th>Ô mở</th><th>Ghi chú</th></tr></thead><tbody>

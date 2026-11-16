@@ -72,29 +72,28 @@ Tổng 23 ô. **Mỗi ô chia hai tầng** (I-566): tầng 1 (lần nâng 1 tớ
 
 ### Bao giờ thì nâng đầy bảng (đề xuất, I-570, tính bằng tools/tinh-sao.js)
 
-Giá mỗi cấp tăng theo số thứ tự của cấp:
+Cấp tối đa là **70** (chủ dự án yêu cầu ngày 2026-11-16). Giá mỗi cấp tăng theo số thứ tự của cấp:
 
-| Cấp | 1 tới 15 | 16 tới 25 | 26 tới 35 | 36 tới 45 | 46 tới 55 | 56 tới 65 |
+| Cấp | 1 tới 15 | 16 tới 25 | 26 tới 35 | 36 tới 45 | 46 tới 55 | 56 tới 70 |
 |---|---|---|---|---|---|---|
-| Sao mỗi cấp | 2 | 6 | 10 | 14 | 18 | 22 |
-| Tổng sao để đạt cấp cuối của dải | 30 | 90 | 190 | 330 | 510 | 730 |
+| Sao mỗi cấp | 2 | 6 | 9 | 12 | 15 | 19 |
+| Tổng sao để đạt cấp cuối của dải | 30 | 90 | 180 | 300 | 450 | 735 |
 
-Cả game có 741 sao nên cấp tối đa là 65. Thứ tự mở: cấp 1 tới 23 mở tầng 1 của 23 ô (15 ô ở vùng 1, 8 ô ở vùng 2 tới 4); cấp 24 tới 50 mở tầng 2; cấp 51 tới 65 mở kỹ năng, ô mang và ô theo cơ chế vùng. Nâng đầy bảng cần đủ hai điều: **đạt cấp 50** (mở hết tầng 2) và **có 385 sao để tiêu**.
+Cả game có 741 sao nên người lấy hết sao đạt đúng cấp 70 ở cuối game. Thứ tự mở: cấp 1 tới 23 mở tầng 1 của 23 ô (15 ô ở vùng 1, 8 ô ở vùng 2 tới 4); cấp 24 tới 50 mở tầng 2; cấp 51 tới 70 mở kỹ năng, ô mang và ô theo cơ chế vùng. Nâng đầy bảng cần đủ hai điều: **đạt cấp 50** (375 sao, mở hết tầng 2) và **có 385 sao để tiêu**.
 
 | Vùng | Chỉ thắng Dễ: sao, cấp | Thắng Dễ và Thường: sao, cấp | Thắng cả ba: sao, cấp |
 |---|---|---|---|
 | 1 | 10, cấp 5 | 20, cấp 10 | 30, cấp 15 |
 | 4 | 37, cấp 16 | 74, cấp 22 | 111, cấp 27 |
-| 8 | 81, cấp 23 | 162, cấp 32 | 243, cấp 38 |
-| 12 | 131, cấp 29 | 262, cấp 40 | 393, cấp 48 |
-| 13 | 145, cấp 30 | 290, cấp 42 | 435, cấp 50: **nâng đầy bảng** |
-| 16 | 187, cấp 34 | 374, cấp 47 | 561, cấp 57 |
-| 18 | 217, cấp 36 | 434, cấp 50: **nâng đầy bảng** | 651, cấp 61 |
-| 20 | 247, cấp 39: nâng được khoảng 64% bảng | 494, cấp 54 | 741, cấp 65 |
+| 8 | 81, cấp 23 | 162, cấp 33 | 243, cấp 40 |
+| 12 | 131, cấp 29 | 262, cấp 41 | 393, cấp 51: **nâng đầy bảng** |
+| 16 | 187, cấp 35 | 374, cấp 49 | 561, cấp 60 |
+| 17 | 202, cấp 36 | 404, cấp 51: **nâng đầy bảng** | 606, cấp 63 |
+| 20 | 247, cấp 40: nâng được khoảng 64% bảng | 494, cấp 57 | 741, cấp 70 |
 
-- **Thắng cả ba độ khó:** đầy bảng ở khoảng **cấp 50, vùng 13**. Bảy vùng cuối còn nhận kỹ năng, ô mang, ô theo vùng.
-- **Thắng Dễ và Thường:** đầy bảng ở **cấp 50, vùng 18**.
-- **Chỉ thắng Dễ:** không bao giờ đầy, hết game nâng được khoảng 64% bảng (247 trên 385 sao).
+- **Thắng cả ba độ khó:** đầy bảng ở **vùng 12**. Tám vùng cuối còn nhận kỹ năng, ô mang, ô theo vùng (cấp 51 tới 70).
+- **Thắng Dễ và Thường:** đầy bảng ở **vùng 17**.
+- **Chỉ thắng Dễ:** không bao giờ đầy, hết game nâng được khoảng 64% bảng (247 trên 385 sao), đạt cấp 40.
 
 Đây chỉ là bảng sao. Cấp binh chủng bằng xu (tối đa cấp 10) tính riêng khi bàn số xu.
 
