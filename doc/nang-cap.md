@@ -118,18 +118,43 @@ Cả game có 741 sao nên người lấy hết sao đạt đúng cấp 70 ở c
 
 Chỉ thắng Dễ cả vùng 1 thì được 10 sao, cấp 5: mở 5 ô về bộ binh và kinh tế, thứ dùng nhiều nhất. Thắng thêm Thường được cấp 10, thắng cả Khó được cấp 15.
 
-### Kỹ năng mang theo ô (I-563, đề xuất)
+### Kỹ năng mang theo ô (đề xuất, I-563, I-578, I-579)
 
-Mở từ bảng sao, cứ 5 đến 10 cấp một cái; mốc đó có thể mở thêm ô mang (tối đa 4 ô). Kỹ năng chỉ cộng số trước đây (Răng sắc, Da dày, Kho đầy, Chợ quen, Bình to) đã thành ô nâng thường trực ở bảng trên. Kỹ năng mang theo chỉ còn **loại đổi cách chơi**, chọn trước mỗi màn:
+Kỹ năng chỉ cộng số trước đây (Răng sắc, Da dày, Kho đầy, Chợ quen, Bình to) đã thành ô nâng thường trực ở bảng trên. Kỹ năng mang theo chỉ còn **loại đổi cách chơi**: mở một lần là có mãi, không có bậc, chọn mang trước mỗi màn. Địch không có kỹ năng, trừ khi bản Khó lấy "địch mang 1 kỹ năng" làm điều kiện (I-553).
 
-| Kỹ năng | Tác dụng | Giống game gốc |
-|---|---|---|
-| Chân quen đường | Một loại ô của vùng chỉ tốn 1 bước | Đi đồng bằng, rừng tốn 1 bước |
-| Thổ địa | Đánh khi đứng trên một loại ô của vùng +10% | Đánh trên đường, rừng +10% |
-| Chở khéo | Máy bay vận chuyển +1 bước | Xe chở quân +1 bước |
-| Bác sĩ thú y | Hồi thêm 1 phần mười máu trên nhà phe mình | Sửa thêm 1 máu |
+Hai loại:
 
-Mỗi vùng có cơ chế mới thì thêm 1 kỹ năng gắn với cơ chế đó (I-556); cả game khoảng 10 đến 20 kỹ năng.
+- **Bị động:** luôn có tác dụng trong trận. Người chơi quyết định ở bước chọn mang.
+- **Chủ động:** một lần mỗi trận, người chơi tự bấm đúng lúc. Thêm một quyết định ngay trong trận, giống sức mạnh của tướng ở game gốc nhưng nhỏ hơn.
+
+**Mốc mở** (I-578): mỗi 5 cấp bảng sao mở 1 kỹ năng (14 kỹ năng ở cấp 5 tới 70). Ô mang mở ở cấp 5, 15, 30, 50.
+
+| Kiểu người chơi | Hết game | Ô mang 1 | Ô 2 | Ô 3 | Ô 4 |
+|---|---|---|---|---|---|
+| Chỉ thắng Dễ | cấp 40, 8 kỹ năng, 3 ô | cuối vùng 1 | vùng 4 | vùng 13 | không |
+| Thắng Dễ và Thường | cấp 57, 11 kỹ năng, 4 ô | vùng 1 | vùng 2 | vùng 7 | vùng 17 |
+| Thắng cả ba | cấp 70, 14 kỹ năng, 4 ô | vùng 1 | vùng 1 | vùng 5 | vùng 12 |
+
+**Danh sách mẫu** (I-579), thứ tự mở đi theo thứ người chơi vừa học:
+
+| Cấp | Kỹ năng | Loại | Tác dụng |
+|---|---|---|---|
+| 5 | Hành quân gấp | Chủ động | Một đội vừa gọi được đi và đánh ngay trong lượt đó (bình thường quân mới gọi phải chờ lượt sau) |
+| 10 | Bác sĩ thú y | Bị động | Đứng trên nhà phe mình hồi thêm 1 phần mười máu |
+| 15 | Thổ địa | Bị động | Đánh khi đứng trên ô đặc trưng của vùng (vùng 1 là thảm) +10% |
+| 20 | Chân quen đường | Bị động | Một loại ô của vùng chỉ tốn 1 bước |
+| 25 | Đánh rồi lùi | Bị động | Xe jeep đánh xong được đi tiếp, tối đa 2 ô, trong số bước còn lại |
+| 30 | Kho dự trữ | Chủ động | Nhận ngay lương thực bằng thu nhập của 1 lượt |
+| 35 | Chở khéo | Bị động | Máy bay vận chuyển +1 bước |
+| 40 | Cắn trả | Bị động | Đánh trả +20% (vẫn theo mức tối đa 100% của D-050) |
+| 45 | Đổi chỗ | Chủ động | Hai đội phe mình đứng cạnh nhau đổi chỗ cho nhau, không tính là đi |
+| 50 | Trạm tiền tiêu | Chủ động | Gọi một đội ở nhà nhỏ (bình thường nhà nhỏ không gọi được) |
+| 55 | Băng bó | Bị động | Đội đứng yên cả lượt (không đi, không đánh) hồi 1 phần mười máu dù không đứng trên nhà |
+| 60 | Phục kích | Bị động | Đội đứng yên từ lượt trước, lần đầu bị đánh trong lượt địch thì ra đòn trước |
+| 65 | Mắt cú | Bị động | Tầm nhìn +1 ở vùng có sương mù hoặc bóng tối (I-403) |
+| 70 | Tiếp tế xăng | Chủ động | Kho xăng nhận ngay lượng xăng của 1 vòng |
+
+Mỗi vùng có cơ chế mới thì có thể thêm hoặc thay 1 kỹ năng gắn với cơ chế đó (I-556). Không có kỹ năng chiếm nhà nhanh (D-052).
 
 ## 5. Nhánh xu: cấp binh chủng và thăng hạng
 
