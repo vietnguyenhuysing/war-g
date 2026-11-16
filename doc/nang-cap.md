@@ -64,11 +64,39 @@ Bản đã soát lại ngày 2026-11-16 (I-565 đến I-569).
 | Gọi quân, hồi máu | Giá gọi quân | −1% | −10% | 1 |
 | | Giá hồi máu trên nhà (I-568) | −5% | −50% | 1 |
 
-Tổng 24 ô. **Mỗi ô chia hai tầng** (I-566): tầng 1 (lần nâng 1 tới 5) mở khi ô mở; tầng 2 (lần 6 tới 10) mở ở một cấp sau, thường ở vùng sau. Như vậy có khoảng 48 mốc mở ô, cộng 10 đến 20 kỹ năng và 3 ô mang thêm, đủ để cấp nào cũng có quà; tổng khoảng 60 đến 70 cấp cho cả game, là mốc để tính giá cấp các vùng sau (D-079).
+Tổng 23 ô. **Mỗi ô chia hai tầng** (I-566): tầng 1 (lần nâng 1 tới 5) mở khi ô mở; tầng 2 (lần 6 tới 10) mở ở một cấp sau, thường ở vùng sau. Như vậy có khoảng 46 mốc mở ô, cộng 10 đến 20 kỹ năng và 3 ô mang thêm, đủ để cấp nào cũng có quà; tổng khoảng 60 đến 70 cấp cho cả game, là mốc để tính giá cấp các vùng sau (D-079).
 
 **Ô không làm** (I-569): tốc độ chiếm nhà (chiếm nhà chỉ theo số con, D-052); bước đi, tầm đánh (I-415); né (giữ mức đã chốt dễ đọc, D-050); máu nhà phe mình (đổi số lượt địch chiếm nhà, cùng lý do D-052). Mỗi vùng có cơ chế mới thì có thể thêm ô gắn với cơ chế đó, như kỹ năng (I-556). Phần cộng của nhà là khoản cộng của phe mình lên mọi nhà đang giữ, không đổi bộ số của loại nhà (D-056); bảng thông tin của nhà hiện phần cộng màu xanh, ví dụ "1.000 +100" (I-530).
 
-**Giá nâng ô** (đề xuất): lần 1 tới 3 mỗi lần 1 sao, lần 4 tới 6 mỗi lần 2 sao, lần 7 tới 10 mỗi lần 3 sao, tức 21 sao để nâng đầy một ô 10 lần. Ô chỉ 5 lần nâng tốn 7 sao. Cả 24 ô cần khoảng 380 sao, hơn nửa số sao cả game: người không lấy hết sao vẫn nâng gần đủ, như Kingdom Rush (I-551).
+**Giá nâng ô** (đề xuất): lần 1 tới 3 mỗi lần 1 sao, lần 4 tới 6 mỗi lần 2 sao, lần 7 tới 10 mỗi lần 3 sao, tức 21 sao để nâng đầy một ô 10 lần. Ô chỉ 5 lần nâng tốn 7 sao. Cả 23 ô cần 385 sao (tầng 1 của mọi ô 161 sao, tầng 2 224 sao), hơn nửa số sao cả game: người không lấy hết sao vẫn nâng gần đủ, như Kingdom Rush (I-551).
+
+### Bao giờ thì nâng đầy bảng (đề xuất, I-570, tính bằng tools/tinh-sao.js)
+
+Giá mỗi cấp tăng theo số thứ tự của cấp:
+
+| Cấp | 1 tới 15 | 16 tới 25 | 26 tới 35 | 36 tới 45 | 46 tới 55 | 56 tới 65 |
+|---|---|---|---|---|---|---|
+| Sao mỗi cấp | 2 | 6 | 10 | 14 | 18 | 22 |
+| Tổng sao để đạt cấp cuối của dải | 30 | 90 | 190 | 330 | 510 | 730 |
+
+Cả game có 741 sao nên cấp tối đa là 65. Thứ tự mở: cấp 1 tới 23 mở tầng 1 của 23 ô (15 ô ở vùng 1, 8 ô ở vùng 2 tới 4); cấp 24 tới 50 mở tầng 2; cấp 51 tới 65 mở kỹ năng, ô mang và ô theo cơ chế vùng. Nâng đầy bảng cần đủ hai điều: **đạt cấp 50** (mở hết tầng 2) và **có 385 sao để tiêu**.
+
+| Vùng | Chỉ thắng Dễ: sao, cấp | Thắng Dễ và Thường: sao, cấp | Thắng cả ba: sao, cấp |
+|---|---|---|---|
+| 1 | 10, cấp 5 | 20, cấp 10 | 30, cấp 15 |
+| 4 | 37, cấp 16 | 74, cấp 22 | 111, cấp 27 |
+| 8 | 81, cấp 23 | 162, cấp 32 | 243, cấp 38 |
+| 12 | 131, cấp 29 | 262, cấp 40 | 393, cấp 48 |
+| 13 | 145, cấp 30 | 290, cấp 42 | 435, cấp 50: **nâng đầy bảng** |
+| 16 | 187, cấp 34 | 374, cấp 47 | 561, cấp 57 |
+| 18 | 217, cấp 36 | 434, cấp 50: **nâng đầy bảng** | 651, cấp 61 |
+| 20 | 247, cấp 39: nâng được khoảng 64% bảng | 494, cấp 54 | 741, cấp 65 |
+
+- **Thắng cả ba độ khó:** đầy bảng ở khoảng **cấp 50, vùng 13**. Bảy vùng cuối còn nhận kỹ năng, ô mang, ô theo vùng.
+- **Thắng Dễ và Thường:** đầy bảng ở **cấp 50, vùng 18**.
+- **Chỉ thắng Dễ:** không bao giờ đầy, hết game nâng được khoảng 64% bảng (247 trên 385 sao).
+
+Đây chỉ là bảng sao. Cấp binh chủng bằng xu (tối đa cấp 10) tính riêng khi bàn số xu.
 
 ### Thứ tự mở ô ở vùng 1 (đề xuất)
 
