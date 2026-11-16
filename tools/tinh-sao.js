@@ -13,7 +13,8 @@ const CAP_TOI_DA = GIA_CAP[GIA_CAP.length - 1][0];
 // Bảng ô (D-087, D-088): 15 ô nâng 10 lần, 12 ô nâng 5 lần; giá mỗi lần nâng 1, 1, 1, 2, 2 | 2, 3, 3, 3, 3
 const O_10 = 15, O_5 = 12, TANG_1 = 7, TANG_2 = 14;
 const SAO_DAY_BANG = (O_10 + O_5) * TANG_1 + O_10 * TANG_2;
-const CAP_MO_HET = 50; // cấp mở tầng 2 cuối cùng
+const CAP_MO_HET = 50;
+const LAM_QUEN = 3; // số màn làm quen ở đầu vùng 1 (D-095) // cấp mở tầng 2 cuối cùng
 
 const T = [0];
 for (let n = 1; n <= CAP_TOI_DA; n++) T[n] = T[n - 1] + giaCap(n);
@@ -26,7 +27,8 @@ let man = 0;
 const dayLuc = [null, null, null];
 MAN.forEach((m, i) => {
   man += m;
-  const sao = [1, 2, 3].map(k => man * k), cap = sao.map(capTu);
+  // Màn 1 tới 3 vùng 1 là màn làm quen: thắng một lần là 3 sao với mọi kiểu người chơi (D-095)
+  const sao = [1, 2, 3].map(k => man * k + LAM_QUEN * (3 - k)), cap = sao.map(capTu);
   sao.forEach((s, j) => { if (dayLuc[j] === null && s >= SAO_DAY_BANG && cap[j] >= CAP_MO_HET) dayLuc[j] = i + 1; });
   console.log(`${String(i + 1).padStart(4)} | ${sao.join(' / ').padEnd(18)} | ${cap.join(' / ')}`);
 });

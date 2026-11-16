@@ -16,7 +16,7 @@ Thay cho bảng 7 màn cũ trong [regions.md](regions.md) (I-136), vì đội h�
 | Địa hình dùng ở vùng này | Sàn, thảm, gầm tủ và gầm ghế, đồ đạc, nhà, nước (bước tốn: [units.md](units.md) phần 7) |
 | Cách thắng mặc định | Chiếm hết nhà trên bản đồ (D-017, D-018). Vài màn có mục tiêu khác, ghi ở từng màn |
 | Loại nhà | Nhà lớn (90 máu, 3.000 lương thực mỗi lượt, gọi được quân), nhà to (60 máu, 2.000 lương thực, gọi được quân), nhà nhỏ (45 máu, 1.000 lương thực) (I-327, D-071). Đủ chỉ số và hình ở trang [Công trình](cong-trinh.md) |
-| Chấm sao | Theo độ khó (D-081): mỗi màn có Dễ, Thường, Khó trên cùng bản đồ; thắng Dễ được 1 sao, Thường 2 sao, Khó 3 sao. Thường địch cao hơn Dễ 2 cấp, Khó cao hơn 4 cấp (D-082): ở vùng 1 là cấp 1, 3, 5. Thắng Dễ mở màn sau và bản Thường, thắng Thường mở bản Khó; bản Khó có thêm một điều kiện riêng (D-083, I-553) |
+| Chấm sao | Màn 1, 2, 3 là màn làm quen: chỉ một độ khó, thắng một lần được luôn 3 sao, không quét nhanh (D-095). Từ màn 4 theo độ khó (D-081): mỗi màn có Dễ, Thường, Khó trên cùng bản đồ; thắng Dễ được 1 sao, Thường 2 sao, Khó 3 sao. Thường địch cao hơn Dễ 2 cấp, Khó cao hơn 4 cấp (D-082): ở vùng 1 là cấp 1, 3, 5. Thắng Dễ mở màn sau và bản Thường, thắng Thường mở bản Khó; bản Khó có thêm một điều kiện riêng (D-083, I-553) |
 | Nâng cấp | Mở từ màn 3 (D-080): sao của màn 1 và 2 vẫn tính, 2 sao một cấp của bảng sao (D-079, D-085). Trần cấp binh chủng ở vùng 1 là 2 (D-086). Thứ tự mở ô ở vùng 1: trang [Nâng cấp](nang-cap.md) phần 4 |
 
 ## 2. Các màn trong nháy mắt
@@ -38,7 +38,7 @@ Thay cho bảng 7 màn cũ trong [regions.md](regions.md) (I-136), vì đội h�
 
 ## 2b. Độ khó theo màn (đề xuất, I-587 đến I-589)
 
-Mục tiêu (D-094): bản Dễ qua được khi không cày, bản Thường khi nâng cấp bình thường, bản Khó phải cày nhiều. Ở vùng 1: Dễ địch cấp 1, Thường cấp 3 (+6% máu và Công), Khó cấp 5 (+12%) cộng một điều kiện riêng (D-082, D-083). Người chơi ở vùng 1 mạnh nhất là +8% (binh chủng cấp 2 là +3%, ô sao tầng 1 là +5%).
+Mục tiêu (D-094): bản Dễ qua được khi không cày, bản Thường khi nâng cấp bình thường, bản Khó phải cày nhiều. Màn 1 tới 3 là màn làm quen, chỉ một độ khó (D-095); từ màn 4: Dễ địch cấp 1, Thường cấp 3 (+6% máu và Công), Khó cấp 5 (+12%) cộng một điều kiện riêng (D-082, D-083). Người chơi ở vùng 1 mạnh nhất là +8% (binh chủng cấp 2 là +3%, ô sao tầng 1 là +5%).
 
 **Giả lập** (tools/sim-vung-1.js, chỉ tính đánh nhau thuần): ô ghi tỉ lệ thắng khi không cày / nâng cấp bình thường (+5%) / cày đầy (+8%).
 
@@ -61,9 +61,7 @@ Mục tiêu (D-094): bản Dễ qua được khi không cày, bản Thường kh
 
 | Màn | Dễ và Thường | Điều kiện riêng của bản Khó (I-587) | Vì sao |
 |---|---|---|---|
-| 1 | Như thiết kế: 3 đội kiến | **Chỉ có 2 đội kiến** | Giả lập: kiến áp sát đánh trước thì thắng 96 đến 100%, để chuột đánh trước thì chỉ thắng 6 đến 17% dù cày đầy. Bản Khó dạy "phải ra đòn trước", cày không thay được |
-| 2 | Như thiết kế | **Địch đi trước** | Máy giành nhà giữa trước, mình phải giành lại |
-| 3 | Sóc tới lượt 3 | **Sóc có mặt từ lượt 1** | Phải chống xe jeep địch ngay khi chưa quen xe jeep mình |
+| 1, 2, 3 | Màn làm quen: một độ khó, thắng là 3 sao (D-095) | Không có bản Khó | Chơi lại bài làm quen không dạy thêm gì |
 | 4 | Gọi được xe tăng | **Không gọi được xe tăng**, chỉ có 2 mèo sẵn | Phải giữ cả hai mèo sống; mất một mèo là không hạ nổi gấu mèo |
 | 5 | Như thiết kế | **Thắng trong 10 lượt** | Không thể chậm rãi chờ đủ tiền gọi nhiều trực thăng |
 | 6 | Giữ nhà lớn qua 10 lượt, hoặc chiếm nhà ở cửa sổ | **Mất nhà nào của mình cũng là thua** | Phòng thủ cả ba nhà chứ không chỉ nhà lớn |

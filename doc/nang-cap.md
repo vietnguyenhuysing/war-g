@@ -28,7 +28,7 @@ Người không cày vẫn đi hết cốt truyện bằng bản Dễ, chỉ v�
 | Mở khi | thắng Dễ màn trước | thắng Dễ màn này | thắng Thường màn này |
 | Thêm | | | một điều kiện riêng của màn (I-553) |
 
-Ở vùng 1: Dễ địch cấp 1, Thường cấp 3, Khó cấp 5.
+Ở vùng 1: Dễ địch cấp 1, Thường cấp 3, Khó cấp 5. **Ngoại lệ:** màn 1, 2, 3 vùng 1 là màn làm quen, chỉ một độ khó, thắng một lần được luôn 3 sao, không quét nhanh (D-095).
 
 **Điều kiện thêm của bản Khó** (I-553, đề xuất): mỗi màn chọn 1, nhiều nhất 2, hợp với bài học của màn, báo rõ trước trận. Nên ưu tiên loại buộc đổi cách đánh (cấm gọi một loài, thắng trong N lượt, hộ tống, giữ nhà tới lượt N) hơn loại chỉ làm mình yếu đi (bớt lương thực), vì cấp +4 đã lo phần sức mạnh.
 
@@ -80,22 +80,22 @@ Cấp tối đa là **70** (chủ dự án yêu cầu ngày 2026-11-16). Giá m�
 | Sao mỗi cấp | 2 | 6 | 9 | 12 | 15 | 19 |
 | Tổng sao để đạt cấp cuối của dải | 30 | 90 | 180 | 300 | 450 | 735 |
 
-Cả game có 741 sao nên người lấy hết sao đạt đúng cấp 70 ở cuối game. Thứ tự mở: cấp 1 tới 27 mở tầng 1 của 27 ô (15 ô ở vùng 1, 12 ô ở vùng 2 tới khoảng vùng 5); cấp 28 tới 50 mở tầng 2 của 15 ô; cấp 51 tới 70 mở kỹ năng, ô mang và ô theo cơ chế vùng. Nâng đầy bảng cần đủ hai điều: **đạt cấp 50** (375 sao, mở hết tầng 2) và **có 399 sao để tiêu** (D-088).
+Cả game có 741 sao nên người lấy hết sao đạt đúng cấp 70 ở cuối game. Bảng dưới đã tính ba màn làm quen cho 3 sao với mọi người chơi (D-095). Thứ tự mở: cấp 1 tới 27 mở tầng 1 của 27 ô (15 ô ở vùng 1, 12 ô ở vùng 2 tới khoảng vùng 5); cấp 28 tới 50 mở tầng 2 của 15 ô; cấp 51 tới 70 mở kỹ năng, ô mang và ô theo cơ chế vùng. Nâng đầy bảng cần đủ hai điều: **đạt cấp 50** (375 sao, mở hết tầng 2) và **có 399 sao để tiêu** (D-088).
 
 | Vùng | Chỉ thắng Dễ: sao, cấp | Thắng Dễ và Thường: sao, cấp | Thắng cả ba: sao, cấp |
 |---|---|---|---|
-| 1 | 10, cấp 5 | 20, cấp 10 | 30, cấp 15 |
-| 4 | 37, cấp 16 | 74, cấp 22 | 111, cấp 27 |
-| 8 | 81, cấp 23 | 162, cấp 33 | 243, cấp 40 |
-| 12 | 131, cấp 29 | 262, cấp 41 | 393, cấp 51 |
-| 13 | 145, cấp 31 | 290, cấp 44 | 435, cấp 54: **nâng đầy bảng** |
-| 16 | 187, cấp 35 | 374, cấp 49 | 561, cấp 60 |
-| 17 | 202, cấp 36 | 404, cấp 51: **nâng đầy bảng** | 606, cấp 63 |
-| 20 | 247, cấp 40: nâng được khoảng 62% bảng | 494, cấp 57 | 741, cấp 70 |
+| 1 | 16, cấp 8 | 23, cấp 11 | 30, cấp 15 |
+| 4 | 43, cấp 17 | 77, cấp 22 | 111, cấp 27 |
+| 8 | 87, cấp 24 | 165, cấp 33 | 243, cấp 40 |
+| 12 | 137, cấp 30 | 265, cấp 42 | 393, cấp 51 |
+| 13 | 151, cấp 31 | 293, cấp 44 | 435, cấp 54: **nâng đầy bảng** |
+| 16 | 193, cấp 36 | 377, cấp 50 | 561, cấp 60 |
+| 17 | 208, cấp 37 | 407, cấp 52: **nâng đầy bảng** | 606, cấp 63 |
+| 20 | 253, cấp 41: nâng được khoảng 63% bảng | 497, cấp 57 | 741, cấp 70 |
 
 - **Thắng cả ba độ khó:** đầy bảng ở **vùng 13**. Bảy vùng cuối còn nhận kỹ năng, ô mang, ô theo vùng (cấp 51 tới 70).
 - **Thắng Dễ và Thường:** đầy bảng ở **vùng 17**.
-- **Chỉ thắng Dễ:** không bao giờ đầy, hết game nâng được khoảng 62% bảng (247 trên 399 sao), đạt cấp 40.
+- **Chỉ thắng Dễ:** không bao giờ đầy, hết game nâng được khoảng 63% bảng (253 trên 399 sao), đạt cấp 41.
 
 Đây chỉ là bảng sao. Cấp binh chủng bằng xu (tối đa cấp 10) tính riêng khi bàn số xu.
 
@@ -103,7 +103,7 @@ Cả game có 741 sao nên người lấy hết sao đạt đúng cấp 70 ở c
 
 | Cấp | Ô mở | Ghi chú |
 |---|---|---|
-| 1 | Máu bộ binh | Màn 3, lần đầu vào bảng |
+| 1 | Máu bộ binh | Lần đầu vào bảng ở màn 3 đã có cấp 3 (6 sao của màn 1, 2; D-095) |
 | 2 | Công bộ binh | |
 | 3 | Lương thực đầu trận | Màn 2 đã dạy gọi quân |
 | 4 | Nhà nhỏ cho thêm | |
@@ -116,7 +116,7 @@ Cả game có 741 sao nên người lấy hết sao đạt đúng cấp 70 ở c
 | 14 | Lương thực gọi bộ binh | |
 | 15 | Mức tối đa kho xăng | Mốc 15: kỹ năng thứ ba |
 
-Chỉ thắng Dễ cả vùng 1 thì được 10 sao, cấp 5: mở 5 ô về bộ binh và kinh tế, thứ dùng nhiều nhất. Thắng thêm Thường được cấp 10, thắng cả Khó được cấp 15.
+Chỉ thắng Dễ cả vùng 1 thì được 16 sao (9 sao của ba màn làm quen), cấp 8: mở 8 ô về bộ binh, xe jeep và kinh tế, thứ dùng nhiều nhất. Thắng thêm Thường được cấp 11, thắng cả Khó được cấp 15.
 
 ### Kỹ năng mang theo ô (D-091)
 
@@ -131,8 +131,8 @@ Hai loại:
 
 | Kiểu người chơi | Hết game | Ô mang 1 | Ô 2 | Ô 3 | Ô 4 |
 |---|---|---|---|---|---|
-| Chỉ thắng Dễ | cấp 40, 8 kỹ năng, 3 ô | cuối vùng 1 | vùng 4 | vùng 13 | không |
-| Thắng Dễ và Thường | cấp 57, 11 kỹ năng, 4 ô | vùng 1 | vùng 2 | vùng 7 | vùng 17 |
+| Chỉ thắng Dễ | cấp 41, 8 kỹ năng, 3 ô | vùng 1 | vùng 3 | vùng 12 | không |
+| Thắng Dễ và Thường | cấp 57, 11 kỹ năng, 4 ô | vùng 1 | vùng 2 | vùng 7 | vùng 16 |
 | Thắng cả ba | cấp 70, 14 kỹ năng, 4 ô | vùng 1 | vùng 1 | vùng 5 | vùng 12 |
 
 **Danh sách**, thứ tự mở đi theo thứ người chơi vừa học:
