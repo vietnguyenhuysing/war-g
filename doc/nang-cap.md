@@ -1,6 +1,6 @@
 # Nâng cấp
 
-**Trạng thái:** viết lại ngày 2026-11-16 theo hai nhánh sao và xu. Đã chốt: có cày (D-076), thăng hạng (D-077), sao đổi ra cấp với giá giãn dần (D-079), vùng 1 mở nâng cấp từ màn 3 (D-080), sao theo ba độ khó (D-081 đến D-083), bảng nâng cấp bằng sao và trần cộng thêm (D-084), giá cấp tới cấp 70 (D-085), số xu và trần cấp binh chủng theo vùng (D-086), danh sách ô (D-087, D-088). Thứ tự mở ô, kỹ năng mang theo và đường cấp địch qua 20 vùng còn là đề xuất. Mọi con số nằm trong file cấu hình và chỉnh được (D-032).
+**Trạng thái:** viết lại ngày 2026-11-16 theo hai nhánh sao và xu. Đã chốt: có cày (D-076), thăng hạng (D-077), sao đổi ra cấp với giá giãn dần (D-079), vùng 1 mở nâng cấp từ màn 3 (D-080), sao theo ba độ khó (D-081 đến D-083), bảng nâng cấp bằng sao và trần cộng thêm (D-084), giá cấp tới cấp 70 (D-085), số xu và trần cấp binh chủng theo vùng (D-086), danh sách ô (D-087, D-088), thể lực (D-089, D-090). Thứ tự mở ô, kỹ năng mang theo và đường cấp địch qua 20 vùng còn là đề xuất. Mọi con số nằm trong file cấu hình và chỉnh được (D-032).
 
 Đây là chỗ game mình **cố ý khác game gốc**: game gốc không có cày, màn nào cũng chỉ so tài chiến thuật. Game mình là game điện thoại nên cần lý do để người chơi quay lại chơi tiếp mỗi ngày (D-076). Phần nào vẫn bám được game gốc thì bám (D-075). Các game mobile đã tra nằm ở trang [Game mobile](tham-khao-mobile.md).
 
@@ -231,9 +231,9 @@ Trước khi vào màn, màn hình chuẩn bị hiện "Địch cấp 4, bầy c
 ## 8. Quét nhanh và thể lực
 
 - **Quét nhanh** chỉ khi màn đã đủ 3 sao, tức đã thắng bản Khó (I-550): nhận phần thưởng chơi lại mà không cần đánh. Bản Khó nên cho nhiều xu nhất để quét nhanh đáng giá.
-- **Thể lực** (D-089): mỗi lần chơi đều tốn, cả đánh thật lẫn quét nhanh. Số đề xuất (I-577), học từ các game ở trang [Game mobile](tham-khao-mobile.md) phần 6:
+- **Thể lực** (D-089): mỗi lần chơi đều tốn, cả đánh thật lẫn quét nhanh. Số đã chốt (D-090), học từ các game ở trang [Game mobile](tham-khao-mobile.md) phần 6:
 
-| | Đề xuất |
+| | Số |
 |---|---|
 | Hồi | 1 điểm mỗi 6 phút (240 mỗi ngày) |
 | Tối đa | 100, cộng 1 mỗi cấp bảng sao (170 ở cấp 70) |
@@ -260,5 +260,5 @@ Mỗi ngày hồi đủ khoảng 30 trận Thường, trong khi một trận th�
 - Tên của xu.
 - Kỹ năng mang theo mở từ bảng sao (I-563) và số ô mang.
 - Đường cấp địch qua 20 vùng (D-078, I-547).
-- Số thể lực (đề xuất ở phần 8), cứu trợ khi kẹt.
+- Cứu trợ khi kẹt.
 - Có kỹ năng chiếm nhà nhanh hơn không (đụng D-052).
