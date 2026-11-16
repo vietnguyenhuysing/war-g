@@ -58,4 +58,5 @@
 | `tinh-lech-cap.js` | Ước lượng sức mạnh quân mình so với địch khi địch cao hơn vài cấp, có tính kỹ năng mang theo và nhánh thăng hạng (I-547) |
 | `tinh-sao.js` | Tính bảng sao của trang Nâng cấp: mỗi vùng ba kiểu người chơi có bao nhiêu sao, cấp mấy, bao giờ nâng đầy bảng ô (I-570) |
 | `tinh-xu.js` | Tính nhánh xu của trang Nâng cấp: xu kiếm được qua từng vùng so với xu cần để năm binh chủng chạm trần, và phải chơi lại bao nhiêu lần, cho ba kiểu người chơi (I-571) |
+| `sim-vung-1.js` | Giả lập các trận đụng độ chính của vùng 1 ở ba độ khó và ba mức nâng cấp của người chơi, kèm điều kiện thử cho bản Khó (I-587) |
 | `serve-doc.js` | Mở thư mục doc qua http://localhost:8737 để xem thử |

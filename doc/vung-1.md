@@ -17,7 +17,7 @@ Thay cho bảng 7 màn cũ trong [regions.md](regions.md) (I-136), vì đội h�
 | Cách thắng mặc định | Chiếm hết nhà trên bản đồ (D-017, D-018). Vài màn có mục tiêu khác, ghi ở từng màn |
 | Loại nhà | Nhà lớn (90 máu, 3.000 lương thực mỗi lượt, gọi được quân), nhà to (60 máu, 2.000 lương thực, gọi được quân), nhà nhỏ (45 máu, 1.000 lương thực) (I-327, D-071). Đủ chỉ số và hình ở trang [Công trình](cong-trinh.md) |
 | Chấm sao | Theo độ khó (D-081): mỗi màn có Dễ, Thường, Khó trên cùng bản đồ; thắng Dễ được 1 sao, Thường 2 sao, Khó 3 sao. Thường địch cao hơn Dễ 2 cấp, Khó cao hơn 4 cấp (D-082): ở vùng 1 là cấp 1, 3, 5. Thắng Dễ mở màn sau và bản Thường, thắng Thường mở bản Khó; bản Khó có thêm một điều kiện riêng (D-083, I-553) |
-| Nâng cấp | Mở từ màn 3 (D-080): sao của màn 1 và 2 vẫn tính, tạm thời 2 sao một cấp chỉ huy (D-079). Mỗi cấp ở vùng này chỉ cho thứ nhỏ. |
+| Nâng cấp | Mở từ màn 3 (D-080): sao của màn 1 và 2 vẫn tính, 2 sao một cấp của bảng sao (D-079, D-085). Trần cấp binh chủng ở vùng 1 là 2 (D-086). Thứ tự mở ô ở vùng 1: trang [Nâng cấp](nang-cap.md) phần 4 |
 
 ## 2. Các màn trong nháy mắt
 
@@ -35,6 +35,50 @@ Thay cho bảng 7 màn cũ trong [regions.md](regions.md) (I-136), vì đội h�
 | 10 | Ổ gấu mèo | Góc vườn | – | Gấu mèo đầu đàn và đủ năm loài | Trùm | Dùng hết những gì đã học |
 
 Đơn vị mới của mình: kiến màn 1, chó màn 3, mèo màn 4, vẹt nhỏ màn 5, bồ câu màn 8 (D-064 đổi màn so với D-042). Màn 1 đến 3 đã chốt nội dung (D-064); thứ tự các màn sau là đề xuất (I-502): màn tranh bàn ăn cũ gộp vào màn 2, các màn khác lùi một màn. Từ màn 3, quân máy móc tốn xăng (D-063). Địch có đơn vị mới cùng màn hoặc sau mình một chút, để người chơi luôn có lời giải trong tay (I-441).
+
+## 2b. Độ khó theo màn (đề xuất, I-587 đến I-589)
+
+Mục tiêu (D-094): bản Dễ qua được khi không cày, bản Thường khi nâng cấp bình thường, bản Khó phải cày nhiều. Ở vùng 1: Dễ địch cấp 1, Thường cấp 3 (+6% máu và Công), Khó cấp 5 (+12%) cộng một điều kiện riêng (D-082, D-083). Người chơi ở vùng 1 mạnh nhất là +8% (binh chủng cấp 2 là +3%, ô sao tầng 1 là +5%).
+
+**Giả lập** (tools/sim-vung-1.js, chỉ tính đánh nhau thuần): ô ghi tỉ lệ thắng khi không cày / nâng cấp bình thường (+5%) / cày đầy (+8%).
+
+| Trận | Dễ | Thường | Khó |
+|---|---|---|---|
+| Màn 1: 3 kiến đánh chuột nấp nhà nhỏ, chuột đánh trước | 100 / 100 / 100 | 100 / 100 / 100 | 100 / 100 / 100 |
+| Màn 2: 2 kiến đánh chuột ngoài sàn, chuột đánh trước | 90 / 99 / 99 | 68 / 90 / 91 | 14 / 62 / 87 |
+| Màn 3: chó đụng sóc, sóc đánh trước | 89 / 97 / 98 | 70 / 88 / 92 | 4 / 64 / 72 |
+| Màn 4: 2 mèo đánh gấu mèo giữ nhà to | 100 / 100 / 100 | 100 / 100 / 100 | 100 / 100 / 100 |
+| Màn 5: 2 vẹt nhỏ đánh gấu mèo | 100 / 100 / 100 | 100 / 100 / 100 | 100 / 100 / 100 |
+| Màn 10: mèo và 2 vẹt nhỏ đánh trùm trong ổ | 100 / 100 / 100 | 100 / 100 / 100 | 76 / 100 / 100 |
+
+Đọc bảng:
+
+- **Đúng đơn vị đánh đúng mục tiêu thì thắng ở mọi độ khó**: khắc chế mạnh hơn chênh cấp. Luật khắc chế vẫn quyết định trận (I-417).
+- **Cấp chỉ có tác dụng ở trận ngang ngửa** (bộ binh đụng bộ binh, xe jeep đụng xe jeep): bản Khó không cày gần như thua (14%, 4%), cày đầy thì thắng khoảng 3 phần 4.
+- Vì vậy **cái khó thật của bản Khó vùng 1 nằm ở điều kiện riêng**, không ở cấp. Đúng ý bản Khó buộc đổi cách đánh (D-083).
+
+**Bảng độ khó từng màn:**
+
+| Màn | Dễ và Thường | Điều kiện riêng của bản Khó (I-587) | Vì sao |
+|---|---|---|---|
+| 1 | Như thiết kế: 3 đội kiến | **Chỉ có 2 đội kiến** | Giả lập: kiến áp sát đánh trước thì thắng 96 đến 100%, để chuột đánh trước thì chỉ thắng 6 đến 17% dù cày đầy. Bản Khó dạy "phải ra đòn trước", cày không thay được |
+| 2 | Như thiết kế | **Địch đi trước** | Máy giành nhà giữa trước, mình phải giành lại |
+| 3 | Sóc tới lượt 3 | **Sóc có mặt từ lượt 1** | Phải chống xe jeep địch ngay khi chưa quen xe jeep mình |
+| 4 | Gọi được xe tăng | **Không gọi được xe tăng**, chỉ có 2 mèo sẵn | Phải giữ cả hai mèo sống; mất một mèo là không hạ nổi gấu mèo |
+| 5 | Như thiết kế | **Thắng trong 10 lượt** | Không thể chậm rãi chờ đủ tiền gọi nhiều trực thăng |
+| 6 | Giữ nhà lớn qua 10 lượt, hoặc chiếm nhà ở cửa sổ | **Mất nhà nào của mình cũng là thua** | Phòng thủ cả ba nhà chứ không chỉ nhà lớn |
+| 7 | Chiếm hết 3 nhà trong 8 lượt | **Trong 6 lượt** | Câu đố chặt hơn, gần như phải tìm đúng lời giải |
+| 8 | Như thiết kế | **Không được mất bồ câu, không gọi thêm bồ câu** | Hộ tống: thả quân ở chỗ an toàn |
+| 9 | Ngỗng tới từ lượt 4 | **Ngỗng tới từ lượt 2** | Phải canh sau lưng ngay từ đầu |
+| 10 | Trùm 750 máu | **Trùm 3 x 300 = 900 máu** | Giả lập: 2 mèo và 2 vẹt nhỏ vẫn hạ được (mất khoảng 2 đơn vị); mèo và 2 vẹt nhỏ chỉ hạ được 26% khi cày đầy. Phải dồn quân lớn hơn |
+
+Trùm cũng theo độ khó như quân thường: Thường +6%, Khó +12% máu và Công, cộng điều kiện riêng.
+
+Các điều kiện màn 2 đến 9 chưa giả lập được (cần bản đồ và máy chọn nước đi), phải chơi thử.
+
+**Trợ lực khi kẹt ở bản Dễ** (D-093, I-588): vì bản Dễ vùng 1 địch đã ở cấp thấp nhất, trợ lực là **cả bầy của mình +10% máu và Công trong trận đó** (khoảng bằng cày đầy vùng 1 thêm một chút). Dùng được cho mọi vùng, không phụ thuộc cấp địch.
+
+**Dòng "Lượt mục tiêu" ở từng màn** dưới đây là của cách chấm sao cũ (D-081 đã bỏ). Đề xuất bỏ dòng này; số lượt chỉ còn ở màn có điều kiện thời gian (I-589).
 
 ## 3. Chi tiết từng màn
 
