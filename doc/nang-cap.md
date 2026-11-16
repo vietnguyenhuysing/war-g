@@ -1,6 +1,6 @@
 # Nâng cấp
 
-**Trạng thái:** viết lại ngày 2026-11-16 theo hai nhánh sao và xu. Đã chốt: có cày (D-076), thăng hạng (D-077), sao đổi ra cấp với giá giãn dần (D-079), vùng 1 mở nâng cấp từ màn 3 (D-080), sao theo ba độ khó (D-081 đến D-083), bảng nâng cấp bằng sao và trần cộng thêm (D-084), giá cấp tới cấp 70 (D-085). Danh sách ô, giá nâng ô, số xu, kỹ năng mang theo và đường cấp địch qua 20 vùng còn là đề xuất. Mọi con số nằm trong file cấu hình và chỉnh được (D-032).
+**Trạng thái:** viết lại ngày 2026-11-16 theo hai nhánh sao và xu. Đã chốt: có cày (D-076), thăng hạng (D-077), sao đổi ra cấp với giá giãn dần (D-079), vùng 1 mở nâng cấp từ màn 3 (D-080), sao theo ba độ khó (D-081 đến D-083), bảng nâng cấp bằng sao và trần cộng thêm (D-084), giá cấp tới cấp 70 (D-085), số xu và trần cấp binh chủng theo vùng (D-086). Danh sách ô, giá nâng ô, kỹ năng mang theo và đường cấp địch qua 20 vùng còn là đề xuất. Mọi con số nằm trong file cấu hình và chỉnh được (D-032).
 
 Đây là chỗ game mình **cố ý khác game gốc**: game gốc không có cày, màn nào cũng chỉ so tài chiến thuật. Game mình là game điện thoại nên cần lý do để người chơi quay lại chơi tiếp mỗi ngày (D-076). Phần nào vẫn bám được game gốc thì bám (D-075). Các game mobile đã tra nằm ở trang [Game mobile](tham-khao-mobile.md).
 
@@ -138,7 +138,7 @@ Mỗi binh chủng phe mình (bộ binh, xe jeep, xe tăng, trực thăng, máy 
 | Máu và Công cộng dồn | +3% | +6% | +9% | +12% | +15% | +18% | +21% | +24% | +27% |
 | Thăng hạng | | | nhánh bậc 1 | | | nhánh bậc 2 | | | |
 
-### Số xu (đề xuất, I-571, tính bằng tools/tinh-xu.js)
+### Số xu (D-086, tính bằng tools/tinh-xu.js)
 
 **Xu mỗi lần thắng**, lần đầu hay chơi lại như nhau: Dễ 100, Thường 150, Khó 200; quét nhanh nhận như thắng Khó. Thưởng riêng cho lần thắng đầu là sao, còn xu là thưởng cho mỗi lần chơi.
 
@@ -150,7 +150,7 @@ Mỗi binh chủng phe mình (bộ binh, xe jeep, xe tăng, trực thăng, máy 
 
 Cả năm binh chủng lên cấp 10: 92.500 xu.
 
-**Trần cấp binh chủng theo vùng** (I-572): cày bao nhiêu cũng không vượt trần, để đầu game không cày quá tay.
+**Trần cấp binh chủng theo vùng** (D-086): cày bao nhiêu cũng không vượt trần, để đầu game không cày quá tay.
 
 | Vùng | 1 | 2, 3 | 4, 5 | 6, 7 | 8, 9 | 10, 11 | 12, 13 | 14, 15 | 16 tới 20 |
 |---|---|---|---|---|---|---|---|---|---|
@@ -168,7 +168,7 @@ Cả năm binh chủng lên cấp 10: 92.500 xu.
 
 ### Thăng hạng ở cấp 4 và cấp 7 (D-077)
 
-Binh chủng lên tới cấp 4 thì chọn một trong hai **nhánh**; tới cấp 7 thì nhánh đó lên bậc 2. **Đổi nhánh miễn phí trước mỗi màn**, nên chọn nhánh là quyết định chiến thuật theo màn. Giá thăng hạng đã gồm trong giá lên cấp 4 và cấp 7 (đề xuất, I-571).
+Binh chủng lên tới cấp 4 thì chọn một trong hai **nhánh**; tới cấp 7 thì nhánh đó lên bậc 2. **Đổi nhánh miễn phí trước mỗi màn**, nên chọn nhánh là quyết định chiến thuật theo màn. Giá thăng hạng đã gồm trong giá lên cấp 4 và cấp 7 (D-086).
 
 Nhánh mẫu (đề xuất). Mỗi nhánh có một điểm cộng và một điểm trừ nhỏ (D-051), không nhánh nào cộng bước đi (I-415). Bậc 2 nhân đôi phần cộng, giữ nguyên phần trừ.
 
@@ -246,7 +246,6 @@ Trước khi vào màn, màn hình chuẩn bị hiện "Địch cấp 4, bầy c
 
 - Tên của xu.
 - Danh sách ô và giá nâng ô (đề xuất ở phần 4).
-- Số xu, giá cấp binh chủng, trần cấp theo vùng (đề xuất ở phần 5).
 - Kỹ năng mang theo mở từ bảng sao (I-563) và số ô mang.
 - Đường cấp địch qua 20 vùng (D-078, I-547).
 - Thể lực, giới hạn lần chơi bản Khó, cứu trợ khi kẹt.
