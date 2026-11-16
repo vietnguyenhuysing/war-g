@@ -10,7 +10,7 @@
 2. **Nguyên liệu** dùng nâng **cấp của binh chủng**, từ cấp 1 tới cấp 10. Mỗi cấp cộng một chút Công và máu. Tới cấp 4 và cấp 7 thì **thăng hạng**, chọn một trong hai nhánh, đổi nhánh được trước mỗi màn (D-077).
 3. **Huy hiệu** dùng mở **kỹ năng** (đánh, thủ, kinh tế nhà, di chuyển) và mang tối đa 4 cái mỗi màn.
 4. **Địch cũng có cấp**, ghi ở mỗi màn. Màn sau địch cấp cao hơn. Mình bằng cấp địch thì đánh như các bảng giả lập đã tính; thấp hơn thì khó hơn, phải chơi khéo hoặc quay lại cày; cao hơn thì dễ thở.
-5. **Vùng 1 không cần cày:** địch cấp 1, chưa mở nâng cấp.
+5. **Vùng 1 không cần cày:** địch cấp 1. Nâng cấp mở từ màn 3 vùng 1 (D-080).
 
 ## 2. Vòng chơi
 
@@ -67,7 +67,7 @@ Mỗi màn ghi **cấp địch**, cũng là **cấp gợi ý** cho mình. Đư�
 
 | Vùng | Cấp địch | Ghi chú |
 |---|---|---|
-| 1 và 2 | 1 | Không cần cày; vùng 1 chưa mở nâng cấp (I-531) |
+| 1 và 2 | 1 | Không cần cày; vùng 1 mở nâng cấp từ màn 3 (D-080) |
 | 3 và 4 | 2 | Vùng 3 là lần đầu gặp "phải lên cấp" |
 | 5 đến 18 | Cứ 2 vùng thêm 1 cấp (vùng lẻ lên cấp) | Vùng lẻ phải cày thêm, vùng chẵn bắt kịp |
 | 19 và 20 | 10 | Cấp tối đa; đây là hai vùng cuối |

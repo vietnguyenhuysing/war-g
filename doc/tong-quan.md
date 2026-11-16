@@ -66,6 +66,7 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Thăng hạng binh chủng ở cấp 4 và 7: chọn một trong hai nhánh, đổi nhánh trước mỗi màn | D-077 |
 | Thứ tự bàn: hệ thống nâng cấp, rồi độ khó vùng 1, các vùng sau tính sau | D-078 |
 | Sao đổi ra cấp chỉ huy, giá giãn dần; tạm thời vùng 1 là 2 sao một cấp | D-079 |
+| Vùng 1 mở nâng cấp từ màn 3; màn 1 và 2 chỉ dạy luật | D-080 |
 
 Đang dùng nhưng chưa chốt số: công thức sát thương "số cá thể còn x Công x Khắc chế % x (100 − Thủ) %" (I-425) và toàn bộ con số ở trang [Chỉ số đơn vị](chi-so-dot-dau.md). Riêng mức tối đa của các chỉ số phần trăm đã chốt (D-050). Mức tối đa cho số con, tổng máu, sức đánh đang là đề xuất (I-457).
 

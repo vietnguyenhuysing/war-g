@@ -17,6 +17,7 @@ Thay cho bảng 7 màn cũ trong [regions.md](regions.md) (I-136), vì đội h�
 | Cách thắng mặc định | Chiếm hết nhà trên bản đồ (D-017, D-018). Vài màn có mục tiêu khác, ghi ở từng màn |
 | Loại nhà | Nhà lớn (90 máu, 3.000 lương thực mỗi lượt, gọi được quân), nhà to (60 máu, 2.000 lương thực, gọi được quân), nhà nhỏ (45 máu, 1.000 lương thực) (I-327, D-071). Đủ chỉ số và hình ở trang [Công trình](cong-trinh.md) |
 | Chấm sao | 1 sao khi thắng; 2 sao khi thắng trong số lượt mục tiêu; 3 sao khi thắng trong số lượt mục tiêu mà không mất đơn vị nào (I-126) |
+| Nâng cấp | Mở từ màn 3 (D-080): sao của màn 1 và 2 vẫn tính, tạm thời 2 sao một cấp chỉ huy (D-079). Mỗi cấp ở vùng này chỉ cho thứ nhỏ. Cách chấm sao đang xét đổi sang theo độ khó (I-549) |
 
 ## 2. Các màn trong nháy mắt
 
