@@ -1,49 +1,116 @@
 # Nâng cấp
 
-**Trạng thái:** bản nháp để xem thử. **Đang chuyển sang hai nhánh: sao đổi ra cấp chỉ huy (giá giãn dần, vùng 1 là 2 sao một cấp, D-079) và xu để nâng binh chủng (I-548 đến I-551); trang sẽ viết lại khi chốt xong.** Đã chốt hướng: game có vòng chơi lại, cày màn cũ lấy thứ để nâng cấp, màn sau khó dần nên cày thì chơi dễ thở hơn (D-076). Mọi con số và cách làm cụ thể dưới đây là đề xuất, nằm trong file cấu hình và chỉnh được (D-032). Viết ngày 2026-11-15, viết lại cùng ngày theo D-076.
+**Trạng thái:** viết lại ngày 2026-11-16 theo hai nhánh sao và xu. Đã chốt: có cày (D-076), thăng hạng (D-077), sao đổi ra cấp với giá giãn dần (D-079), vùng 1 mở nâng cấp từ màn 3 (D-080), sao theo ba độ khó (D-081 đến D-083), bảng nâng cấp bằng sao và trần cộng thêm (D-084). Danh sách ô, giá nâng ô, số xu, kỹ năng mang theo và đường cấp địch qua 20 vùng còn là đề xuất. Mọi con số nằm trong file cấu hình và chỉnh được (D-032).
 
-Đây là chỗ game mình **cố ý khác game gốc**: game gốc không có cày, màn nào cũng chỉ so tài chiến thuật. Game mình là game điện thoại nên cần lý do để người chơi quay lại chơi tiếp mỗi ngày (D-076). Phần nào vẫn bám được game gốc thì bám (D-075): kỹ năng mang theo ô lấy khuôn từ kỹ năng của tướng ở phần 3 game gốc ([Tham khảo](reference/README.md), phần 4).
+Đây là chỗ game mình **cố ý khác game gốc**: game gốc không có cày, màn nào cũng chỉ so tài chiến thuật. Game mình là game điện thoại nên cần lý do để người chơi quay lại chơi tiếp mỗi ngày (D-076). Phần nào vẫn bám được game gốc thì bám (D-075). Các game mobile đã tra nằm ở trang [Game mobile](tham-khao-mobile.md).
 
 ## 1. Tóm tắt trong một phút
 
-1. Thắng màn được **huy hiệu** và **nguyên liệu** (tên tạm). Chơi lại màn đã qua vẫn được, ít hơn lần đầu.
-2. **Nguyên liệu** dùng nâng **cấp của binh chủng**, từ cấp 1 tới cấp 10. Mỗi cấp cộng một chút Công và máu. Tới cấp 4 và cấp 7 thì **thăng hạng**, chọn một trong hai nhánh, đổi nhánh được trước mỗi màn (D-077).
-3. **Huy hiệu** dùng mở **kỹ năng** (đánh, thủ, kinh tế nhà, di chuyển) và mang tối đa 4 cái mỗi màn.
-4. **Địch cũng có cấp**, ghi ở mỗi màn. Màn sau địch cấp cao hơn. Mình bằng cấp địch thì đánh như các bảng giả lập đã tính; thấp hơn thì khó hơn, phải chơi khéo hoặc quay lại cày; cao hơn thì dễ thở.
-5. **Vùng 1 không cần cày:** địch cấp 1. Nâng cấp mở từ màn 3 vùng 1 (D-080).
+1. Mỗi màn có **ba độ khó** trên cùng bản đồ: Dễ, Thường, Khó. Thắng Dễ được 1 sao, Thường 2 sao, Khó 3 sao.
+2. **Sao** (không cày được, tổng có hạn): tổng sao đã kiếm cho **cấp**; mỗi cấp mở thêm một **ô nâng**; sao trong túi dùng để nâng ô. Mỗi lần nâng cộng nhẹ một thứ cụ thể, ví dụ +1% máu bộ binh, +20 lương thực mỗi lượt cho nhà to.
+3. **Xu** (cày được): thắng trận nào cũng có, chơi lại vẫn có; dùng nâng **cấp binh chủng** 1 tới 10. Tới cấp 4 và 7 thì **thăng hạng**, chọn nhánh.
+4. Hai nhánh nuôi nhau: cày xu cho quân mạnh lên, đủ mạnh thì thắng bản Thường, bản Khó để lấy sao.
+5. **Trần cộng thêm** là tổng các trần nhỏ: tối đa +37% máu và Công, +5 Thủ (chưa tính nhánh).
+6. **Địch chỉ mạnh lên nhờ cấp**, ghi ở mỗi màn và mỗi độ khó.
 
 ## 2. Vòng chơi
 
-Chơi màn mới → thấy khó (địch cấp cao hơn mình) → quay lại màn cũ cày nguyên liệu hoặc làm thử thách → nâng cấp → qua màn mới dễ thở hơn.
+Thắng Dễ để đi tiếp → thấy bản Thường, bản Khó khó hơn → cày xu nâng binh chủng (chơi lại hoặc quét nhanh) → thắng bản khó hơn, lấy sao → nâng ô trong bảng sao → màn mới dễ thở hơn.
 
-Người chơi giỏi vẫn qua được màn mới khi thiếu một cấp, chỉ khó hơn. Cày là để dễ thở, không phải bức tường bắt buộc.
+Người không cày vẫn đi hết cốt truyện bằng bản Dễ, chỉ vất vả hơn. Cày là để dễ thở và để lấy hết sao, không phải bức tường bắt buộc.
 
-## 3. Phần thưởng mỗi màn
+## 3. Sao và ba độ khó (D-081, D-082, D-083)
 
-| | Thắng lần đầu | Mỗi sao mới đạt (sao 2, sao 3) | Chơi lại và thắng |
+| | Dễ | Thường | Khó |
 |---|---|---|---|
-| Huy hiệu | 100 | thêm 100 | 20 |
-| Nguyên liệu | 3 | thêm 1 | 1 |
+| Sao khi thắng | 1 | 2 | 3 |
+| Cấp địch | cấp của màn | cao hơn Dễ 2 cấp (khoảng +12% sức mạnh) | cao hơn Dễ 4 cấp (khoảng +25%) |
+| Mở khi | thắng Dễ màn trước | thắng Dễ màn này | thắng Thường màn này |
+| Thêm | | | một điều kiện riêng của màn (I-553) |
 
-- **Nguyên liệu theo binh chủng.** Mỗi màn rơi nguyên liệu của một hai binh chủng chính trong màn, ghi sẵn ở màn đó. Ví dụ màn 4 vùng 1 (xe tăng) rơi nguyên liệu xe tăng. Muốn nâng xe tăng thì biết phải cày màn nào.
-- **Quét nhanh** (I-190): màn đã đủ 3 sao thì nhận phần thưởng "chơi lại" mà không cần đánh lại. Cày đỡ nhàm.
-- **Thử thách màn:** màn đã 3 sao mở thêm một thử thách, ví dụ "thắng trong 8 lượt" hay "không dùng trực thăng". Thắng thử thách lần đầu được thưởng gấp 3. Ai thích chơi lại có việc để làm, ai không thích thì quét nhanh.
-- Thể lực (I-191) có hay không, bao nhiêu: bàn riêng. Bản đầu nên không có hoặc rất rộng rãi (I-203).
+Ở vùng 1: Dễ địch cấp 1, Thường cấp 3, Khó cấp 5.
 
-## 4. Cấp của binh chủng (nâng cấp đơn vị)
+**Điều kiện thêm của bản Khó** (I-553, đề xuất): mỗi màn chọn 1, nhiều nhất 2, hợp với bài học của màn, báo rõ trước trận. Nên ưu tiên loại buộc đổi cách đánh (cấm gọi một loài, thắng trong N lượt, hộ tống, giữ nhà tới lượt N) hơn loại chỉ làm mình yếu đi (bớt lương thực), vì cấp +4 đã lo phần sức mạnh.
 
-Mỗi binh chủng phe mình có cấp riêng, áp cho mọi đơn vị của binh chủng đó. Mỗi cấp trên 1: **Công mỗi cá thể +3%, máu mỗi cá thể +3%.** Chỉ cộng hai thứ này: không cộng bước đi, né, khắc chế, để luật đọc được vẫn y nguyên (I-415).
+Cả game có 247 màn x 3 sao = **741 sao**.
 
-| Lên cấp | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+## 4. Nhánh sao: bảng nâng cấp (D-079, D-080, D-084)
+
+Kiểu bảng "nghiên cứu" của nhiều game mobile.
+
+- **Cấp** tính theo tổng sao đã kiếm, tiêu sao không làm tụt cấp. Giá giãn dần: vùng 1 là 2 sao một cấp (vùng 1 tối đa 15 cấp), các vùng sau đắt dần, tính sau.
+- **Mỗi cấp mới mở khoá 1 ô nâng**, theo thứ tự người chơi vừa học.
+- **Sao trong túi dùng để nâng ô đã mở.** Mỗi lần nâng chỉ cộng nhẹ, mỗi ô có trần.
+- Vùng 1 mở nâng cấp từ màn 3 (D-080); sao của màn 1 và 2 vẫn tính.
+
+### Ô mẫu (đề xuất, I-560)
+
+| Nhóm | Ô | Mỗi lần nâng | Tối đa (10 lần) |
+|---|---|---|---|
+| Binh chủng (mỗi binh chủng 3 ô) | Máu | +1% | +10% |
+| | Công | +1% | +10% |
+| | Thủ | +1 | +5 (5 lần) |
+| Kinh tế | Lương thực đầu trận | +100 | +1.000 |
+| | Nhà nhỏ cho thêm mỗi lượt | +10 | +100 |
+| | Nhà to cho thêm mỗi lượt | +20 | +200 |
+| | Nhà lớn cho thêm mỗi lượt | +30 | +300 |
+| | Nguồn xăng cho thêm mỗi vòng | +1 | +5 (5 lần) |
+| | Mức tối đa kho xăng | +5% | +50% |
+| Gọi quân, nhà | Giá gọi quân | −1% | −10% |
+| | Nhà hồi thêm máu | nhỏ, tính sau | |
+
+Khoảng 23 ô. Phần cộng của nhà là khoản cộng của phe mình lên mọi nhà đang giữ, không đổi bộ số của loại nhà (D-056); bảng thông tin của nhà hiện phần cộng màu xanh, ví dụ "1.000 +100" (I-530).
+
+**Giá nâng ô** (đề xuất): lần 1 tới 3 mỗi lần 1 sao, lần 4 tới 6 mỗi lần 2 sao, lần 7 tới 10 mỗi lần 3 sao, tức 21 sao để nâng đầy một ô 10 lần. Ô Thủ và ô nguồn xăng chỉ 5 lần (7 sao). Cả 23 ô cần khoảng 400 sao, hơn nửa số sao cả game: người không lấy hết sao vẫn nâng gần đủ, như Kingdom Rush (I-551).
+
+### Thứ tự mở ô ở vùng 1 (đề xuất)
+
+| Cấp | Ô mở | Ghi chú |
+|---|---|---|
+| 1 | Máu bộ binh | Màn 3, lần đầu vào bảng |
+| 2 | Công bộ binh | |
+| 3 | Lương thực đầu trận | Màn 2 đã dạy gọi quân |
+| 4 | Nhà nhỏ cho thêm | |
+| 5 | Thủ bộ binh | Mốc 5: kỹ năng mang theo đầu tiên (I-563) |
+| 6, 7 | Máu, Công xe jeep | Xe jeep có từ màn 3 |
+| 8 | Nguồn xăng cho thêm | |
+| 9, 10 | Máu, Công xe tăng | Mốc 10: kỹ năng thứ hai |
+| 11 | Nhà to cho thêm | |
+| 12, 13 | Máu, Công trực thăng | Quân bay có từ màn 5, 6 |
+| 14 | Giá gọi quân | |
+| 15 | Mức tối đa kho xăng | Mốc 15: kỹ năng thứ ba |
+
+Chỉ thắng Dễ cả vùng 1 thì được 10 sao, cấp 5: mở 5 ô về bộ binh và kinh tế, thứ dùng nhiều nhất. Thắng thêm Thường được cấp 10, thắng cả Khó được cấp 15.
+
+### Kỹ năng mang theo ô (I-563, đề xuất)
+
+Mở từ bảng sao, cứ 5 đến 10 cấp một cái; mốc đó có thể mở thêm ô mang (tối đa 4 ô). Kỹ năng chỉ cộng số trước đây (Răng sắc, Da dày, Kho đầy, Chợ quen, Bình to) đã thành ô nâng thường trực ở bảng trên. Kỹ năng mang theo chỉ còn **loại đổi cách chơi**, chọn trước mỗi màn:
+
+| Kỹ năng | Tác dụng | Giống game gốc |
+|---|---|---|
+| Chân quen đường | Một loại ô của vùng chỉ tốn 1 bước | Đi đồng bằng, rừng tốn 1 bước |
+| Thổ địa | Đánh khi đứng trên một loại ô của vùng +10% | Đánh trên đường, rừng +10% |
+| Chở khéo | Máy bay vận chuyển +1 bước | Xe chở quân +1 bước |
+| Bác sĩ thú y | Hồi thêm 1 phần mười máu trên nhà phe mình | Sửa thêm 1 máu |
+
+Mỗi vùng có cơ chế mới thì thêm 1 kỹ năng gắn với cơ chế đó (I-556); cả game khoảng 10 đến 20 kỹ năng.
+
+## 5. Nhánh xu: cấp binh chủng và thăng hạng
+
+Mỗi binh chủng phe mình (bộ binh, xe jeep, xe tăng, trực thăng, máy bay vận chuyển) có cấp riêng 1 tới 10, áp cho mọi đơn vị của binh chủng đó. Mỗi cấp trên 1: **máu mỗi cá thể +3%, Công mỗi cá thể +3%.** Không cộng bước đi, né, khắc chế, để luật đọc được vẫn y nguyên (I-415).
+
+| Cấp | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 |---|---|---|---|---|---|---|---|---|---|
-| Nguyên liệu cần | 40 | 25 | 30 | 30 | 30 | 35 | 35 | 35 | 35 |
-| Công và máu cộng dồn | +3% | +6% | +9% | +12% | +15% | +18% | +21% | +24% | +27% |
+| Máu và Công cộng dồn | +3% | +6% | +9% | +12% | +15% | +18% | +21% | +24% | +27% |
+| Thăng hạng | | | nhánh bậc 1 | | | nhánh bậc 2 | | | |
 
-**Trần cấp theo vùng** (I-201): cao hơn cấp địch của vùng đó 1 cấp, tức vùng 1 và 2 tối đa cấp 2, vùng 3 và 4 cấp 3, ... vùng 17 trở đi cấp 10. Không cày quá tay ở đầu game để mọi màn sau thành vô nghĩa.
+**Xu** (đề xuất, chưa bàn số): thắng trận nào cũng được, bản khó hơn được nhiều hơn (ví dụ Dễ 1 phần, Thường 1,5, Khó 2); giá mỗi cấp tính sau, cùng lúc với đường cấp địch.
+
+**Trần cấp binh chủng** (I-555, đề xuất): đi theo cấp của bảng sao, để cày xu không vượt quá xa phần sao đã lấy; sao bản Dễ phải đủ nâng trần lên mức cần để thắng bản Dễ của vùng sau, để không ai bị kẹt (I-559).
 
 ### Thăng hạng ở cấp 4 và cấp 7 (D-077)
 
-Binh chủng lên tới cấp 4 thì chọn một trong hai **nhánh**; tới cấp 7 thì nhánh đó lên bậc 2. Thăng hạng cần thêm một ít nguyên liệu hiếm (nguồn: đang bàn, I-540). **Đổi nhánh miễn phí trước mỗi màn**, nên chọn nhánh là một quyết định chiến thuật theo màn, không phải chọn một lần rồi thôi. Kiểu chuyển lớp theo nhánh của Langrisser Mobile và trần cấp theo thăng hạng của Arknights ([Game mobile](tham-khao-mobile.md)).
+Binh chủng lên tới cấp 4 thì chọn một trong hai **nhánh**; tới cấp 7 thì nhánh đó lên bậc 2. **Đổi nhánh miễn phí trước mỗi màn**, nên chọn nhánh là quyết định chiến thuật theo màn. Giá thăng hạng: trước đây cần nguyên liệu hiếm, nay chỉ còn sao và xu nên đề xuất tốn xu, có thể thêm điều kiện đủ số sao.
 
 Nhánh mẫu (đề xuất). Mỗi nhánh có một điểm cộng và một điểm trừ nhỏ (D-051), không nhánh nào cộng bước đi (I-415). Bậc 2 nhân đôi phần cộng, giữ nguyên phần trừ.
 
@@ -55,90 +122,76 @@ Nhánh mẫu (đề xuất). Mỗi nhánh có một điểm cộng và một đi
 | Trực thăng | **Mổ đau:** Công +8%, máu −5% | **Bền:** máu +10%, Công −5% |
 | Máy bay vận chuyển | **Thân chắc:** máu +15% | **Lanh:** né +4% |
 
-Soát nhanh với số trên thẻ (cùng cấp, đủ quân, đứng sàn, không né): xe tăng "Pháo to" bậc 2 (+16%) làm mèo đánh sóc 235 x 1,16 = 273 máu, **hạ trọn sóc (270 máu) trong một đòn**. Nên hạ bậc 2 của nhánh này xuống +12% (263 máu, 97%). Các nhánh khác chưa thấy đòn nào hạ trọn: xe jeep "Săn chim" bậc 2 làm chó đánh chim sẻ 173 trên 200 máu (86%); trực thăng "Mổ đau" bậc 2 làm vẹt nhỏ đánh gấu mèo 205 trên 400 (51%).
+Soát nhanh: xe tăng "Pháo to" bậc 2 (+16%) làm mèo đánh sóc 235 x 1,16 = 273 máu, **hạ trọn sóc (270 máu) trong một đòn**. Nên hạ bậc 2 của nhánh này xuống +12% (263 máu, 97%). Các nhánh khác chưa thấy đòn nào hạ trọn.
 
-## 5. Địch có cấp, màn sau khó dần
+## 6. Trần cộng thêm (D-084)
 
-Mỗi màn ghi **cấp địch**, cũng là **cấp gợi ý** cho mình. Đường cấp 20 vùng dưới đây là bản thử: đang xét cho địch cao hơn 3 đến 4 cấp vì mình có thêm kỹ năng và nhánh bù lại (I-547); làm xong hệ thống nâng cấp và vùng 1 rồi mới tính lại (D-078). Cấp địch lên 1 mỗi 2 vùng, tới cấp 10 ở hai vùng cuối, để cả 20 vùng lúc nào cũng còn cấp để lên (I-538).
+Không có trần chung ẩn: mỗi nguồn có trần riêng, trần tổng là tổng các trần nhỏ, cộng theo phép cộng (27% + 10% = 37%, không nhân).
 
-- **Cùng cấp thì mọi thứ đã cân vẫn đúng.** Hai bên cùng cộng 3% mỗi cấp nên tỉ lệ thắng thua, vòng khắc chế, các bảng giả lập ở trang [Chỉ số đơn vị](chi-so-dot-dau.md) giữ nguyên. Ví dụ mèo đánh sóc cùng cấp 5: 263 máu trên 302, vẫn 87% như ở cấp 1.
-- **Lệch một cấp** thì chênh khoảng 6% mỗi đòn (bên này đánh mạnh hơn 3%, bên kia dày hơn 3%). Ví dụ mèo cấp 5 đánh sóc cấp 3: 92% thay vì 87%.
-- Màn khó lên chủ yếu nhờ **cấp địch và đội hình**, không đổi luật khắc chế (I-417).
+| Nguồn | Máu | Công | Thủ |
+|---|---|---|---|
+| Cấp binh chủng (xu), cấp 1 tới 10 | tối đa +27% | tối đa +27% | |
+| Ô binh chủng trong bảng sao | tối đa +10% | tối đa +10% | tối đa +5 |
+| **Tổng tối đa** (chưa tính nhánh) | **+37%** | **+37%** | **+5** |
+| Nhánh thăng hạng | theo nhánh | theo nhánh | theo nhánh |
+| *So sánh: địch cấp 14* | *+39%* | *+39%* | |
 
-| Vùng | Cấp địch | Ghi chú |
-|---|---|---|
-| 1 và 2 | 1 | Không cần cày; vùng 1 mở nâng cấp từ màn 3 (D-080) |
-| 3 và 4 | 2 | Vùng 3 là lần đầu gặp "phải lên cấp" |
-| 5 đến 18 | Cứ 2 vùng thêm 1 cấp (vùng lẻ lên cấp) | Vùng lẻ phải cày thêm, vùng chẵn bắt kịp |
-| 19 và 20 | 10 | Cấp tối đa; đây là hai vùng cuối |
+Thông số từng loài, ghi máu cả đội / sức đánh (số con x Công) / Thủ:
+
+| Loài | Gốc (cấp 1) | Giữa game (+17%, Thủ +2) | Tối đa (+37%, Thủ +5) | Địch cấp 14 |
+|---|---|---|---|---|
+| Kiến | 300 / 150 / 10 | 351 / 176 / 12 | 411 / 206 / 15 | 417 / 208 / 10 |
+| Chuột | 255 / 255 / 20 | 298 / 298 / 22 | 349 / 349 / 25 | 354 / 354 / 20 |
+| Chó | 280 / 180 / 15 | 328 / 211 / 17 | 384 / 247 / 20 | 389 / 250 / 15 |
+| Sóc | 270 / 150 / 0 | 316 / 176 / 2 | 370 / 206 / 5 | 375 / 208 / 0 |
+| Mèo | 300 / 195 / 15 | 351 / 228 / 17 | 411 / 267 / 20 | 417 / 271 / 15 |
+| Gấu mèo | 400 / 160 / 30 | 468 / 187 / 32 | 548 / 219 / 35 | 556 / 222 / 30 |
+| Vẹt nhỏ | 240 / 195 / 10 | 281 / 228 / 12 | 329 / 267 / 15 | 334 / 271 / 10 |
+| Chim sẻ | 200 / 120 / 0 | 234 / 140 / 2 | 274 / 164 / 5 | 278 / 167 / 0 |
+
+"Giữa game" là ví dụ: binh chủng cấp 5 (+12%), sao nâng +5%, Thủ +2.
+
+- Người cày đầy ngang địch mạnh nhất về máu và Công, hơn nhờ Thủ, nhánh và kỹ năng (I-547).
+- Từ gốc lên tối đa chỉ hơn khoảng 1/3, nên luật khắc chế vẫn quyết định trận.
+- Chuột tối đa có sức đánh 349, vượt mức 300 đề xuất ở I-457: trần của I-457 áp cho số gốc, phần nâng cấp cộng thêm sau.
+- Thủ vẫn theo trần tổng 60 đã có.
+
+## 7. Địch có cấp
+
+Địch chỉ mạnh lên nhờ cấp: mỗi cấp trên 1 cộng 3% máu và 3% Công mỗi cá thể; không có ô nâng, nhánh, kỹ năng. Trùm có bộ số riêng đặt tay.
+
+- **Cùng mức cộng thì mọi thứ đã cân vẫn đúng:** hai bên cùng +x% thì tỉ lệ thắng thua và các bảng giả lập ở trang [Chỉ số đơn vị](chi-so-dot-dau.md) giữ nguyên.
+- **Lệch 1 cấp** thì chênh khoảng 6% mỗi đòn (bên này đánh mạnh hơn 3%, bên kia dày hơn 3%).
+- Màn khó lên chủ yếu nhờ cấp địch, đội hình, luật vùng và điều kiện của bản Khó, không đổi luật khắc chế (I-417).
+
+**Đường cấp địch qua 20 vùng: tính sau** (D-078), khi số xu và giá ô đã chốt. Hướng đang xét (I-547): địch bản Dễ cao hơn quân của người chơi bình thường 3 đến 4 cấp, vì người chơi còn có bảng sao, nhánh, kỹ năng bù lại; công cụ ước lượng là `tools/tinh-lech-cap.js`. Đường cấp và bảng "bao giờ max cấp" trong bản trước của trang (tính bằng `tools/tinh-cap.js`) dựa trên nguyên liệu cũ nên không còn dùng.
 
 Trước khi vào màn, màn hình chuẩn bị hiện "Địch cấp 4, bầy của bạn: bộ binh 4, xe jeep 3, ..." và tô đỏ binh chủng đang thấp hơn, để người chơi biết nên cày gì.
 
-### Bao giờ thì max cấp (tính bằng tools/tinh-cap.js)
+## 8. Quét nhanh và thể lực
 
-Mỗi màn thắng lần đầu đủ 3 sao được 5 nguyên liệu; cả 20 vùng (247 màn) là 1.235. Chơi lại mỗi màn một lần thêm 247. Để cả 5 binh chủng lên cấp 10 cần tổng 1.475 (295 mỗi binh chủng).
+- **Quét nhanh** chỉ khi màn đã đủ 3 sao, tức đã thắng bản Khó (I-550): nhận phần thưởng chơi lại mà không cần đánh. Bản Khó nên cho nhiều xu nhất để quét nhanh đáng giá.
+- **Thể lực:** đề xuất rộng rãi, đủ chơi thoải mái 30 đến 45 phút một lần; bản Khó tốn gấp đôi; quét nhanh tốn như đánh thật (I-542). Chưa bàn.
+- **Bản Khó tối đa 3 lần mỗi ngày** (I-543): chưa bàn lại sau khi đổi sang ba độ khó.
+- **Cứu trợ khi kẹt** (I-541): thua cùng một màn 3 lần thì gợi ý nên nâng gì, cày màn nào. Chưa bàn.
 
-| Vùng | Cấp địch | Nguyên liệu có (thắng lần đầu đủ sao, chơi lại mỗi màn 1 lần) | Cần để cả 5 binh chủng bằng cấp địch | Phải chơi lại thêm |
-|---|---|---|---|---|
-| 2 | 1 | 102 | 0 | không |
-| 3 | 2 | 162 | 200 | khoảng 40 lần |
-| 4 | 2 | 222 | 200 | không |
-| 5 | 3 | 282 | 325 | khoảng 45 lần |
-| 9 | 5 | 558 | 625 | khoảng 70 lần |
-| 13 | 7 | 870 | 950 | khoảng 80 lần |
-| 17 | 9 | 1.212 | 1.300 | khoảng 90 lần |
-| 19 | 10 | 1.392 | 1.475 | khoảng 85 lần |
-| 20 | 10 | 1.482 | 1.475 | không: max cấp đúng lúc hết game |
+## 9. Giữ cho cày vẫn vui
 
-Nghĩa là: vùng lẻ (lúc địch lên cấp) phải cày thêm khoảng 40 đến 90 lần, tức khoảng 4 đến 7 lần chơi lại cho mỗi màn của vùng đó (có quét nhanh thì mỗi lần vài giây); vùng chẵn thì nguyên liệu tự bắt kịp. Ai chỉ lo vài binh chủng mình hay dùng thì đỡ cày hơn nhiều.
+- **Cùng mức cộng là cân bằng gốc:** cày không phá luật khắc chế, nên thắng vẫn nhờ nước đi đúng.
+- **Sao không cày được:** phần thưởng cho chơi giỏi luôn có giá trị, tổng có hạn.
+- **Mỗi lần nâng chỉ cộng nhẹ, mỗi ô có trần:** cày ở đầu game không làm các màn sau thành vô nghĩa.
+- **Mức tối đa đã chốt vẫn giữ** (D-050).
+- **Người không cày vẫn đi hết cốt truyện** bằng bản Dễ.
+- Chuyện kiếm tiền thật (quảng cáo, bán gói) bàn riêng; nếu có thì không bán thẳng sức mạnh (I-203).
 
-Bản nháp đầu (giá tăng dốc 5, 10, ... 125, địch lên 1 cấp mỗi vùng, tới cấp 10 ở vùng 10) có hai lỗi nên đã bỏ: từ vùng 6 phải cày rất nặng (vùng 10 thiếu khoảng 1.500 lần chơi lại), và từ vùng 10 tới vùng 20, nửa game, không còn cấp nào để lên.
+## 10. Còn để quyết
 
-## 6. Kỹ năng mang theo ô (khuôn game gốc)
-
-Mở bằng huy hiệu, mở một lần là có mãi. Trước mỗi màn chọn mang tối đa 4 kỹ năng; số ô mở dần: vùng 2 có 1 ô, vùng 3 có 2, vùng 5 có 3, vùng 8 có 4. Mỗi kỹ năng có bậc 1 và bậc 2 (bậc 2 thay bậc 1).
-
-| Nhóm | Kỹ năng | Bậc 1 / bậc 2 | Giá mở (huy hiệu) | Giống game gốc |
-|---|---|---|---|---|
-| Đánh, thủ | Răng sắc | Công mọi đơn vị +5% / +8% | 500 / 1.500 | Đánh gần +5% / +8% |
-| Đánh, thủ | Da dày | Thủ mọi đơn vị +5 / +8 | 500 / 1.500 | Thủ +8% / +12% |
-| Đánh, thủ | Thổ địa | Đánh khi đứng trên một loại ô của vùng +10% / +15% | 300 / 900 | Đánh trên đường, rừng +10% |
-| Nhà, kinh tế | Kho đầy | Mỗi nhà phe mình cho thêm 100 / 200 lương thực mỗi lượt | 600 / 1.800 | Mỗi công trình +100 G |
-| Nhà, kinh tế | Chợ quen | Gọi quân rẻ hơn 5% / 8% | 500 / 1.500 | Giá gọi quân −5% / −8% |
-| Nhà, kinh tế | Bác sĩ thú y | Hồi thêm 1 / 2 phần mười máu trên nhà phe mình | 400 / 1.200 | Sửa thêm 1 máu |
-| Nhà, kinh tế | Bình to | Mức tối đa kho xăng chung +50% / +100% | 300 / 900 | (game gốc không có kho chung) |
-| Di chuyển | Chân quen đường | Một loại ô của vùng chỉ tốn 1 bước | 500 | Đi đồng bằng, rừng tốn 1 bước |
-| Di chuyển | Chở khéo | Máy bay vận chuyển +1 bước | 400 | Xe chở quân +1 bước |
-
-**Nâng cấp nhà** nằm ở nhóm "nhà, kinh tế": là khoản cộng của phe mình lên mọi nhà đang giữ, không đổi bộ số của loại nhà (D-056). Bảng thông tin của nhà hiện phần cộng thêm màu xanh, ví dụ "1.000 +100" (I-530).
-
-Huy hiệu cũng cày được (20 mỗi lần chơi lại), nên kỹ năng là thứ mở dần theo thời gian chơi, không chỉ theo số màn đã qua.
-
-## 7. Ví dụ
-
-**Vùng 5, màn có địch cấp 3.** Bầy của người chơi: xe tăng cấp 3, xe jeep cấp 2. Mang 2 kỹ năng: "Kho đầy" và "Răng sắc".
-
-| | Không cày, không kỹ năng (cấp 1) | Như trên |
-|---|---|---|
-| Mèo đánh sóc cấp 3 | 235 máu trên 286 (82%) | 235 x 1,06 x 1,05 = 262 máu (92%) |
-| Lương thực mỗi lượt khi giữ 4 nhà | 7.000 | 7.400 |
-
-Không cày thì vẫn đánh được nhưng mỗi đòn kém đi; cày đúng cấp thì trở lại như bảng cân bằng gốc, mang thêm kỹ năng thì dễ thở hơn.
-
-## 8. Giữ cho cày vẫn vui
-
-- **Cùng cấp là cân bằng gốc:** cày không phá luật khắc chế, nên thắng vẫn nhờ nước đi đúng.
-- **Trần cấp theo vùng:** cày ở đầu game không làm các màn sau thành vô nghĩa.
-- **Mức tối đa đã chốt vẫn giữ** (D-050). Riêng mức tối đa cho máu và sức đánh (I-457, chưa chốt) phải tính lại: chuột cấp 10 có sức đánh 255 x 1,27 = 324, vượt đề xuất 300. Cách gỡ: trần áp cho số ở cấp 1, cấp chỉ nhân thêm.
-- **Quét nhanh và thử thách:** cày không nhàm, ai thích thử thách có thưởng riêng.
-- **Cày giúp dễ thở, không bắt buộc:** người giỏi qua màn khi thiếu một cấp.
-- Chuyện kiếm tiền thật (bán nguyên liệu, quảng cáo) bàn riêng; nếu có thì không bán thẳng cấp (I-203).
-
-## 9. Còn để quyết
-
-- Tên của huy hiệu và nguyên liệu.
-- Mỗi cấp cộng 3% Công và 3% máu, hay chỉ cộng một thứ.
-- Cấp tính theo binh chủng (5 cấp riêng) hay theo từng loài.
-- Cấp địch có đổi theo độ khó người chơi chọn không.
-- Có thể lực không, và bao nhiêu.
+- Tên của xu.
+- Giá cấp ở các vùng sau vùng 1 (D-079).
+- Danh sách ô và giá nâng ô (đề xuất ở phần 4).
+- Số xu mỗi trận, giá mỗi cấp binh chủng, giá thăng hạng.
+- Trần cấp binh chủng đi theo cấp bảng sao (I-555) và cách chống kẹt (I-559).
+- Kỹ năng mang theo mở từ bảng sao (I-563) và số ô mang.
+- Đường cấp địch qua 20 vùng (D-078, I-547).
+- Thể lực, giới hạn lần chơi bản Khó, cứu trợ khi kẹt.
 - Có kỹ năng chiếm nhà nhanh hơn không (đụng D-052).

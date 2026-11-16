@@ -70,6 +70,7 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Sao theo độ khó: mỗi màn ba độ khó, thắng Dễ 1 sao, Thường 2, Khó 3; bỏ sao theo thành tích | D-081 |
 | Ba độ khó chênh cấp địch: Thường +2, Khó +4 so với Dễ | D-082 |
 | Thứ tự mở độ khó: thắng Dễ mở màn sau và bản Thường, thắng Thường mở bản Khó; bản Khó thêm điều kiện khác ngoài cấp | D-083 |
+| Bảng nâng cấp bằng sao (cấp mở ô, sao nâng ô); máu, Công, Thủ nâng bằng cả sao và xu, trần là tổng các trần nhỏ (+37% máu và Công, +5 Thủ) | D-084 |
 
 Đang dùng nhưng chưa chốt số: công thức sát thương "số cá thể còn x Công x Khắc chế % x (100 − Thủ) %" (I-425) và toàn bộ con số ở trang [Chỉ số đơn vị](chi-so-dot-dau.md). Riêng mức tối đa của các chỉ số phần trăm đã chốt (D-050). Mức tối đa cho số con, tổng máu, sức đánh đang là đề xuất (I-457).
 
