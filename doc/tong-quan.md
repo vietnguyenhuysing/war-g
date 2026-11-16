@@ -73,6 +73,7 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Bảng nâng cấp bằng sao (cấp mở ô, sao nâng ô); máu, Công, Thủ nâng bằng cả sao và xu, trần là tổng các trần nhỏ (+37% máu và Công, +5 Thủ) | D-084 |
 | Cấp bảng sao tối đa 70, giá mỗi cấp 2, 6, 9, 12, 15, 19 theo dải; đầy bảng ở cấp 50 | D-085 |
 | Xu mỗi lần thắng Dễ 100, Thường 150, Khó 200; cấp binh chủng 2 tới 10 tốn tổng 18.500 xu, đã gồm thăng hạng; trần cấp binh chủng theo vùng, cấp 10 từ vùng 16 | D-086 |
+| Danh sách 23 ô của bảng sao, mỗi ô hai tầng, nâng đầy 385 sao; các ô không làm | D-087 |
 
 Đang dùng nhưng chưa chốt số: công thức sát thương "số cá thể còn x Công x Khắc chế % x (100 − Thủ) %" (I-425) và toàn bộ con số ở trang [Chỉ số đơn vị](chi-so-dot-dau.md). Riêng mức tối đa của các chỉ số phần trăm đã chốt (D-050). Mức tối đa cho số con, tổng máu, sức đánh đang là đề xuất (I-457).
 
