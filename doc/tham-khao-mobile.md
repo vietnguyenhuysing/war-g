@@ -73,7 +73,29 @@ Ghi chú: thể lực hồi theo thời gian (ví dụ Arknights khoảng 1 đi�
 - **Trần cấp theo vùng** (I-535) và tổng thưởng có trần, như Kingdom Rush.
 - Không dùng màn mở theo ngày trong tuần, không dùng thưởng treo máy: thêm hệ thống mà game theo lượt không cần (I-544).
 
-## 5. Nguồn
+## 5. Bao nhiêu sao thì nâng được một cấp
+
+Tra ngày 2026-11-16 cho ý nâng cấp bằng sao (I-548, I-549). Có hai kiểu: **sao là tiền** (tiêu đi để mua từng nâng cấp) và **sao là mốc** (đủ tổng sao thì mở thứ mới, không mất sao).
+
+| Game | Kiểu | Một màn cho bao nhiêu sao | Một nâng cấp tốn bao nhiêu | Tổng |
+|---|---|---|---|---|
+| Kingdom Rush (2011), Kingdom Rush Frontiers | Sao là tiền | Tối đa 5: 3 sao chiến dịch (theo số mạng còn), 1 sao thử thách Anh hùng, 1 sao thử thách Sắt | 1 đến 4 sao; trong một cây, nâng cấp đầu 1 sao, cuối 3 đến 4 sao. **Trung bình khoảng 2 sao một nâng cấp** | 30 nâng cấp, mua hết tốn 65 sao; cả game có 130 sao (26 màn), nên **chỉ cần khoảng nửa số sao** là mua hết. Có nút trả lại toàn bộ sao để chọn lại |
+| Kingdom Rush Vengeance, Alliance | Không dùng sao | Điểm nâng cấp cố định theo màn, thường 3 điểm, không phụ thuộc số sao | | Sao chỉ để khoe tiến độ |
+| Kingdom Rush 6 Genesis | Sao là mốc; nâng cấp tháp dùng điểm riêng | 3 sao chiến dịch, thêm 1 sao mỗi chế độ thử thách | Điểm: 1, 2, 3, 3, 3, 3, 5 cho 7 nâng cấp mỗi cây; một cây chỉ giữ một nhánh | 56 điểm sau 18 màn, cả bộ cần 80 nên phải chọn. Sao đủ mốc (1 tới 64 sao) thì mở anh hùng, tháp, phép |
+| Cut the Rope | Sao là mốc | Tối đa 3 | Hộp màn thứ 2 cần 30 sao (bản di động), hộp 3 cần 80, các hộp sau khoảng 190, 250 | Mốc giãn dần |
+| Angry Birds Star Wars | Sao là mốc | Tối đa 3 | Màn thưởng mở ở 10, 70, 130, ... 640, 800 sao | Mốc giãn dần |
+| Gardenscapes, Royal Match | Sao là tiền | 1 sao mỗi màn thắng | Mỗi việc trang trí 1 đến 5 sao (Royal Match có người kể 5 đến 8), **càng về sau càng đắt** | |
+| Iron Marines (cùng hãng Kingdom Rush) | Điểm công nghệ sau mỗi màn | | Theo một trang quảng bá bản mod (chưa kiểm được): mỗi bậc gần gấp đôi bậc trước | Trả lại được |
+
+Rút ra:
+
+1. **"2 sao một cấp" khớp đúng mức trung bình của Kingdom Rush** (65 sao cho 30 nâng cấp). Nhưng Kingdom Rush không tính đều: nâng cấp nhỏ 1 sao, nâng cấp mạnh 3 đến 4 sao.
+2. **Mua hết cây chỉ cần khoảng nửa số sao** (Kingdom Rush), nên người không lấy được mọi sao vẫn mua gần đủ; sao thừa là phần thưởng cho người giỏi.
+3. **Giá hoặc mốc giãn dần về sau** (Cut the Rope, Gardenscapes, Iron Marines): đầu game nâng cấp nhanh để người chơi thấy tiến bộ, về sau chậm lại.
+4. **Cho trả lại sao để chọn lại** (Kingdom Rush, Iron Marines): không sợ mua sai.
+5. Game mình lớn hơn nhiều: 247 màn x 3 sao = 741 sao, gấp khoảng 6 lần Kingdom Rush. Nếu đều 2 sao một cấp thì ra khoảng 370 cấp, cần rất nhiều thứ để mua. Đề xuất ở I-551.
+
+## 6. Nguồn
 
 - Fire Emblem Heroes: [Game8, cấp và thể lực từng chương](https://game8.co/games/fire-emblem-heroes/archives/267936), [Fire Emblem Heroes Wiki, lịch sử bản cập nhật](https://feheroes.fandom.com/wiki/Version_updates), [bài cơ bản](https://breezewiki.discard.no/feheroes/wiki/Basics)
 - Langrisser Mobile: [PocketGamer, mẹo đội hình](https://www.pocketgamer.com/langrisser-mobile/langrisser-mobile-cheats-and-tips-how-to-get-the-most-powerful-party/), [Level Winner, huấn luyện lính](https://www.levelwinner.com/?p=21655)
@@ -81,5 +103,6 @@ Ghi chú: thể lực hồi theo thời gian (ví dụ Arknights khoảng 1 đi�
 - Kingdom Rush: [nâng cấp](https://kingdomrushtd.fandom.com/wiki/Upgrades), [chế độ chơi](https://wikily.gg/kingdom-rush/game-modes), [Iron Challenge](https://kingdomrushtd.fandom.com/wiki/Iron_Challenge), [độ khó](https://wikily.gg/kingdom-rush-6-genesis/difficulty), [giáp và kháng phép](https://wikily.gg/kingdom-rush-6-genesis/damage-and-armor)
 - AFK Arena, AFK Journey: [chế độ chơi](https://www.prydwen.gg/afk-journey/guides/game-modes), [hướng dẫn người mới](https://afk.guide/afk-arena-beginner-guide/), [Chasmic Altar](https://afk.guide/chasmic-altar)
 - Epic Seven: [lặp trận tự động](https://www.pocketgamer.com/epic-seven/epic-seven-gets-pet-improvements-and-hero-balances-in-its-latest-update)
+- Sao đổi nâng cấp: [Kingdom Rush, cây nâng cấp](https://wikily.gg/kingdom-rush/upgrades), [Kingdom Rush, sao mỗi màn](https://wikily.gg/kingdom-rush/game-modes), [Kingdom Rush Wiki, điểm nâng cấp của Vengeance](https://kingdomrushtd.fandom.com/wiki/Upgrades), [Kingdom Rush 6 Genesis, sao và mốc](https://wikily.gg/kingdom-rush-6-genesis/stars-and-gems), [Kingdom Rush 6 Genesis, nâng cấp tháp](https://wikily.gg/kingdom-rush-6-genesis/tower-upgrades), [Cut the Rope, hộp Fabric](https://cuttherope.fandom.com/wiki/Fabric_Box), [Cut the Rope, hộp Foil](https://cuttherope.fandom.com/wiki/Foil_Box), [Angry Birds Star Wars, màn thưởng](https://www.angrybirdsnest.com/?p=23190), [Gardenscapes, sao và việc](https://www.supercheats.com/gardenscapes/walkthrough/gameplay), [Royal Match, sao](https://twinfinite.net/guides/how-to-get-use-stars-in-royal-match/), [Iron Marines, nâng cấp bị động](https://www.supercheats.com/iron-marines/walkthrough/passive-upgrades)
 - Blue Archive: [Game8 (tiếng Nhật), màn Khó 3 lần mỗi ngày](https://game8.jp/blue-archive/635474)
 - Năng lượng nói chung: [Crystal of Atlan](https://itemlevel.net/crystal-of-atlan-how-energy-and-stamina-works/), [Sipher Odyssey](https://atlas-atherlabs.super.site/sipher/wiki/game-feature/energy), [Neverness to Everness](https://thegameswiki.com/nte/wiki/stamina-system)
