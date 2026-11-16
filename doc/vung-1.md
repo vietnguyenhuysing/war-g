@@ -16,7 +16,7 @@ Thay cho bảng 7 màn cũ trong [regions.md](regions.md) (I-136), vì đội h�
 | Địa hình dùng ở vùng này | Sàn, thảm, gầm tủ và gầm ghế, đồ đạc, nhà, nước (bước tốn: [units.md](units.md) phần 7) |
 | Cách thắng mặc định | Chiếm hết nhà trên bản đồ (D-017, D-018). Vài màn có mục tiêu khác, ghi ở từng màn |
 | Loại nhà | Nhà lớn (90 máu, 3.000 lương thực mỗi lượt, gọi được quân), nhà to (60 máu, 2.000 lương thực, gọi được quân), nhà nhỏ (45 máu, 1.000 lương thực) (I-327, D-071). Đủ chỉ số và hình ở trang [Công trình](cong-trinh.md) |
-| Chấm sao | Theo độ khó (D-081): mỗi màn có Dễ, Thường, Khó trên cùng bản đồ; thắng Dễ được 1 sao, Thường 2 sao, Khó 3 sao. Thường địch cao hơn Dễ 2 cấp, Khó cao hơn 4 cấp (D-082): ở vùng 1 là cấp 1, 3, 5 |
+| Chấm sao | Theo độ khó (D-081): mỗi màn có Dễ, Thường, Khó trên cùng bản đồ; thắng Dễ được 1 sao, Thường 2 sao, Khó 3 sao. Thường địch cao hơn Dễ 2 cấp, Khó cao hơn 4 cấp (D-082): ở vùng 1 là cấp 1, 3, 5. Thắng Dễ mở màn sau và bản Thường, thắng Thường mở bản Khó; bản Khó có thêm một điều kiện riêng (D-083, I-553) |
 | Nâng cấp | Mở từ màn 3 (D-080): sao của màn 1 và 2 vẫn tính, tạm thời 2 sao một cấp chỉ huy (D-079). Mỗi cấp ở vùng này chỉ cho thứ nhỏ. |
 
 ## 2. Các màn trong nháy mắt
