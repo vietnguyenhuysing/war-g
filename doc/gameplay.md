@@ -53,7 +53,7 @@ Thêm ba thứ game tham khảo không có mà mobile cần:
 
 - Nút hoàn tác nước đi, dùng được cho tới khi tấn công (I-043).
 - Cảnh báo khi bấm kết thúc lượt mà còn quân chưa đi (I-157).
-- Chơi lại màn ngay bằng một nút (I-163), và chấm một đến ba sao (I-126).
+- Chơi lại màn ngay bằng một nút (I-163), và chấm một đến ba sao theo độ khó đã thắng (I-126, D-081).
 
 ## Bốn quân của vùng 1 (I-158)
 

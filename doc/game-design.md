@@ -431,7 +431,7 @@ Vòng lặp một lượt và cách điều khiển trên điện thoại: xem [
 | Đề xuất | Cường hoá theo chiều ngang (mở kỹ năng, biến thể), hoặc cộng chỉ số có trần theo vùng (I-201) | 6 |
 | Đề xuất | Loài mới mở qua cốt truyện; shop bán item và trang bị (I-202) | 6 |
 | Đề xuất | Bản đầu không có thể lực hoặc rất rộng rãi; quảng cáo chỉ là loại tự nguyện (I-203) | 8 |
-| Đề xuất | Một đến ba sao mỗi màn (I-126), bản đồ thế giới (I-125) | 3, 6 |
+| Đề xuất | Bản đồ thế giới (I-125). Đã chốt: một đến ba sao mỗi màn theo độ khó đã thắng (D-081) | 3, 6 |
 | Đã chốt | Có vòng chơi lại và cày; màn sau khó dần, cày thì dễ thở hơn (D-076). Chi tiết đề xuất ở trang [Nâng cấp](nang-cap.md) | 6 |
 | Đang xét | Nâng cấp nhà và đơn vị bằng điểm thắng màn (I-527); theo kiểu kỹ năng của phần 3 game gốc: tối đa 4 ô, mỗi cái cộng nhỏ 5% đến 12% (I-528); tiền trong màn không mang sang (I-529); nâng cấp nhà là khoản cộng của phe, không đổi số loại nhà (I-530); mở từ vùng 2 (I-531) | 6 |
 
