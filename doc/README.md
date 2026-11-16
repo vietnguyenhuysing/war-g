@@ -57,4 +57,5 @@
 | `tinh-cap.js` | Tính đường cấp của trang Nâng cấp: nguyên liệu kiếm được qua từng vùng so với nguyên liệu cần để năm binh chủng bằng cấp địch; so bản nháp đầu với bản rải đều 20 vùng (I-538) |
 | `tinh-lech-cap.js` | Ước lượng sức mạnh quân mình so với địch khi địch cao hơn vài cấp, có tính kỹ năng mang theo và nhánh thăng hạng (I-547) |
 | `tinh-sao.js` | Tính bảng sao của trang Nâng cấp: mỗi vùng ba kiểu người chơi có bao nhiêu sao, cấp mấy, bao giờ nâng đầy bảng ô (I-570) |
+| `tinh-xu.js` | Tính nhánh xu của trang Nâng cấp: xu kiếm được qua từng vùng so với xu cần để năm binh chủng chạm trần, và phải chơi lại bao nhiêu lần, cho ba kiểu người chơi (I-571) |
 | `serve-doc.js` | Mở thư mục doc qua http://localhost:8737 để xem thử |

@@ -138,13 +138,37 @@ Mỗi binh chủng phe mình (bộ binh, xe jeep, xe tăng, trực thăng, máy 
 | Máu và Công cộng dồn | +3% | +6% | +9% | +12% | +15% | +18% | +21% | +24% | +27% |
 | Thăng hạng | | | nhánh bậc 1 | | | nhánh bậc 2 | | | |
 
-**Xu** (đề xuất, chưa bàn số): thắng trận nào cũng được, bản khó hơn được nhiều hơn (ví dụ Dễ 1 phần, Thường 1,5, Khó 2); giá mỗi cấp tính sau, cùng lúc với đường cấp địch.
+### Số xu (đề xuất, I-571, tính bằng tools/tinh-xu.js)
 
-**Trần cấp binh chủng** (I-555, đề xuất): đi theo cấp của bảng sao, để cày xu không vượt quá xa phần sao đã lấy; sao bản Dễ phải đủ nâng trần lên mức cần để thắng bản Dễ của vùng sau, để không ai bị kẹt (I-559).
+**Xu mỗi lần thắng**, lần đầu hay chơi lại như nhau: Dễ 100, Thường 150, Khó 200; quét nhanh nhận như thắng Khó. Thưởng riêng cho lần thắng đầu là sao, còn xu là thưởng cho mỗi lần chơi.
+
+**Giá lên cấp** của một binh chủng (giá cấp 4 và cấp 7 đã gồm thăng hạng, không tốn thêm thứ gì):
+
+| Lên cấp | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | Tổng |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Xu | 900 | 1.400 | 1.800 | 2.000 | 2.200 | 2.400 | 2.500 | 2.600 | 2.700 | 18.500 |
+
+Cả năm binh chủng lên cấp 10: 92.500 xu.
+
+**Trần cấp binh chủng theo vùng** (I-572): cày bao nhiêu cũng không vượt trần, để đầu game không cày quá tay.
+
+| Vùng | 1 | 2, 3 | 4, 5 | 6, 7 | 8, 9 | 10, 11 | 12, 13 | 14, 15 | 16 tới 20 |
+|---|---|---|---|---|---|---|---|---|---|
+| Trần | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+
+**Muốn cả năm binh chủng chạm trần thì phải chơi lại bao nhiêu** (chỉ ở vùng trần vừa tăng; vùng còn lại thắng màn mới là đủ):
+
+| Kiểu người chơi | Mỗi màn của vùng trần tăng | Tổng cả game | Max cả năm binh chủng |
+|---|---|---|---|
+| Thắng cả ba, quét nhanh | khoảng 0 tới 0,5 lần (vùng 2 khoảng 3) | khoảng 40 lần | vùng 16 |
+| Thắng Dễ và Thường, cày ở Thường | khoảng 3 lần | khoảng 300 lần | vùng 16 |
+| Chỉ thắng Dễ, cày ở Dễ | khoảng 7 tới 9 lần | khoảng 740 lần | vùng 16 nếu chịu cày |
+
+Đọc bảng: người chơi vừa phải chơi lại khoảng 3 lần mỗi màn ở các vùng chẵn, vùng lẻ không cần; người giỏi gần như không phải cày vì quét nhanh bản Khó; người chỉ chơi Dễ phải cày nhiều, đúng ý "không cày thì khó" (D-076). Ai chỉ lo vài binh chủng mình hay dùng thì cày ít hơn nhiều. Trần là mức tối đa, không phải mức bắt buộc: không chạm trần vẫn chơi được, chỉ vất vả hơn.
 
 ### Thăng hạng ở cấp 4 và cấp 7 (D-077)
 
-Binh chủng lên tới cấp 4 thì chọn một trong hai **nhánh**; tới cấp 7 thì nhánh đó lên bậc 2. **Đổi nhánh miễn phí trước mỗi màn**, nên chọn nhánh là quyết định chiến thuật theo màn. Giá thăng hạng: trước đây cần nguyên liệu hiếm, nay chỉ còn sao và xu nên đề xuất tốn xu, có thể thêm điều kiện đủ số sao.
+Binh chủng lên tới cấp 4 thì chọn một trong hai **nhánh**; tới cấp 7 thì nhánh đó lên bậc 2. **Đổi nhánh miễn phí trước mỗi màn**, nên chọn nhánh là quyết định chiến thuật theo màn. Giá thăng hạng đã gồm trong giá lên cấp 4 và cấp 7 (đề xuất, I-571).
 
 Nhánh mẫu (đề xuất). Mỗi nhánh có một điểm cộng và một điểm trừ nhỏ (D-051), không nhánh nào cộng bước đi (I-415). Bậc 2 nhân đôi phần cộng, giữ nguyên phần trừ.
 
@@ -222,8 +246,7 @@ Trước khi vào màn, màn hình chuẩn bị hiện "Địch cấp 4, bầy c
 
 - Tên của xu.
 - Danh sách ô và giá nâng ô (đề xuất ở phần 4).
-- Số xu mỗi trận, giá mỗi cấp binh chủng, giá thăng hạng.
-- Trần cấp binh chủng đi theo cấp bảng sao (I-555) và cách chống kẹt (I-559).
+- Số xu, giá cấp binh chủng, trần cấp theo vùng (đề xuất ở phần 5).
 - Kỹ năng mang theo mở từ bảng sao (I-563) và số ô mang.
 - Đường cấp địch qua 20 vùng (D-078, I-547).
 - Thể lực, giới hạn lần chơi bản Khó, cứu trợ khi kẹt.
