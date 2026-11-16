@@ -1,6 +1,6 @@
 # Nâng cấp
 
-**Trạng thái:** viết lại ngày 2026-11-16 theo hai nhánh sao và xu. Đã chốt: có cày (D-076), thăng hạng (D-077), sao đổi ra cấp với giá giãn dần (D-079), vùng 1 mở nâng cấp từ màn 3 (D-080), sao theo ba độ khó (D-081 đến D-083), bảng nâng cấp bằng sao và trần cộng thêm (D-084). Danh sách ô, giá nâng ô, số xu, kỹ năng mang theo và đường cấp địch qua 20 vùng còn là đề xuất. Mọi con số nằm trong file cấu hình và chỉnh được (D-032).
+**Trạng thái:** viết lại ngày 2026-11-16 theo hai nhánh sao và xu. Đã chốt: có cày (D-076), thăng hạng (D-077), sao đổi ra cấp với giá giãn dần (D-079), vùng 1 mở nâng cấp từ màn 3 (D-080), sao theo ba độ khó (D-081 đến D-083), bảng nâng cấp bằng sao và trần cộng thêm (D-084), giá cấp tới cấp 70 (D-085). Danh sách ô, giá nâng ô, số xu, kỹ năng mang theo và đường cấp địch qua 20 vùng còn là đề xuất. Mọi con số nằm trong file cấu hình và chỉnh được (D-032).
 
 Đây là chỗ game mình **cố ý khác game gốc**: game gốc không có cày, màn nào cũng chỉ so tài chiến thuật. Game mình là game điện thoại nên cần lý do để người chơi quay lại chơi tiếp mỗi ngày (D-076). Phần nào vẫn bám được game gốc thì bám (D-075). Các game mobile đã tra nằm ở trang [Game mobile](tham-khao-mobile.md).
 
@@ -70,7 +70,7 @@ Tổng 23 ô. **Mỗi ô chia hai tầng** (I-566): tầng 1 (lần nâng 1 tớ
 
 **Giá nâng ô** (đề xuất): lần 1 tới 3 mỗi lần 1 sao, lần 4 tới 6 mỗi lần 2 sao, lần 7 tới 10 mỗi lần 3 sao, tức 21 sao để nâng đầy một ô 10 lần. Ô chỉ 5 lần nâng tốn 7 sao. Cả 23 ô cần 385 sao (tầng 1 của mọi ô 161 sao, tầng 2 224 sao), hơn nửa số sao cả game: người không lấy hết sao vẫn nâng gần đủ, như Kingdom Rush (I-551).
 
-### Bao giờ thì nâng đầy bảng (đề xuất, I-570, tính bằng tools/tinh-sao.js)
+### Bao giờ thì nâng đầy bảng (D-085, tính bằng tools/tinh-sao.js)
 
 Cấp tối đa là **70** (chủ dự án yêu cầu ngày 2026-11-16). Giá mỗi cấp tăng theo số thứ tự của cấp:
 
@@ -221,7 +221,6 @@ Trước khi vào màn, màn hình chuẩn bị hiện "Địch cấp 4, bầy c
 ## 10. Còn để quyết
 
 - Tên của xu.
-- Giá cấp ở các vùng sau vùng 1 (D-079).
 - Danh sách ô và giá nâng ô (đề xuất ở phần 4).
 - Số xu mỗi trận, giá mỗi cấp binh chủng, giá thăng hạng.
 - Trần cấp binh chủng đi theo cấp bảng sao (I-555) và cách chống kẹt (I-559).
