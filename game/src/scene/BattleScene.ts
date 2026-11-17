@@ -62,6 +62,10 @@ export class BattleScene extends Phaser.Scene {
     // Kéo một ngón để cuộn bản đồ bốn hướng
     this.input.on('pointerdown', (p: Phaser.Input.Pointer) => {
       this.dragged = false;
+      if (this.inMini(p)) { // chạm bản đồ thu nhỏ: nhảy khung nhìn tới đó, kéo để lướt
+        this.miniDrag = true; this.dragged = true; this.drag = null;
+        return this.centerFromMini(p);
+      }
       const inBoard = p.x >= BX && p.x < BX + VW && p.y >= BY && p.y < BY + VH;
       this.drag = inBoard && this.mode.k !== 'handoff' && this.mode.k !== 'buy' ? { x: p.x, y: p.y, sx: cam.scrollX, sy: cam.scrollY } : null;
     });
@@ -77,6 +81,7 @@ export class BattleScene extends Phaser.Scene {
         this.zoomAt(mx, my, this.pinch.z0 * (d / this.pinch.d0));
         return;
       }
+      if (this.miniDrag && p.isDown) return this.centerFromMini(p);
       if (!this.drag || !p.isDown) return;
       const dx = p.x - this.drag.x, dy = p.y - this.drag.y;
       if (!this.dragged && Math.hypot(dx, dy) < 14) return;
@@ -87,6 +92,7 @@ export class BattleScene extends Phaser.Scene {
     this.input.on('pointerup', () => {
       if (!this.input.pointer1.isDown || !this.input.pointer2.isDown) this.pinch = null;
       this.drag = null;
+      this.miniDrag = false;
     });
     this.input.on('wheel', (p: Phaser.Input.Pointer, _o: unknown, _dx: number, dy: number) => {
       if (p.x >= BX && p.x < BX + VW && p.y >= BY && p.y < BY + VH) this.zoomAt(p.x, p.y, cam.zoom * (dy > 0 ? 0.9 : 1.1));
@@ -96,6 +102,68 @@ export class BattleScene extends Phaser.Scene {
   }
 
   pinch: { d0: number; z0: number } | null = null;
+
+  // ---------- bản đồ thu nhỏ ở góc (I-618) ----------
+  mini: { x: number; y: number; k: number; w: number; h: number } | null = null;
+  miniShown = true;
+  miniDrag = false;
+  miniBox: Phaser.GameObjects.Container | null = null;
+  miniView: Phaser.GameObjects.Graphics | null = null;
+
+  inMini(p: { x: number; y: number }) {
+    const m = this.mini;
+    return !!m && !!this.miniBox?.visible && this.mode.k !== 'handoff' && this.mode.k !== 'buy' && !this.s.winner
+      && p.x >= m.x - 4 && p.x <= m.x + m.w + 4 && p.y >= m.y - 4 && p.y <= m.y + m.h + 4;
+  }
+
+  centerFromMini(p: { x: number; y: number }) {
+    const m = this.mini!;
+    const tx = Phaser.Math.Clamp((p.x - m.x) / m.k, 0, this.s.w), ty = Phaser.Math.Clamp((p.y - m.y) / m.k, 0, this.s.h);
+    this.cameras.main.centerOn(tx * TILE, ty * TILE);
+    if (this.mode.k === 'action') this.redraw();
+  }
+
+  drawMini() {
+    const s = this.s, MAX = 150, k = Math.min(MAX / s.w, MAX / s.h);
+    const w = s.w * k, h = s.h * k, x = BX + VW - w - 12, y = BY + 12;
+    this.miniBox = null; this.miniView = null; this.mini = null;
+    if (!this.miniShown) {
+      this.button(BX + VW - 64, BY + 10, 54, 54, '🗺', () => { this.miniShown = true; this.redraw(); }, { size: 28, color: 0x22272e });
+      return;
+    }
+    this.mini = { x, y, k, w, h };
+    const c = this.add2(this.add.container(0, 0));
+    this.miniBox = c;
+    c.add(this.add.rectangle(x - 4, y - 4, w + 8, h + 8, 0x0d1117, 0.85).setOrigin(0).setStrokeStyle(2, 0x8b949e).setInteractive());
+    const g = this.add.graphics();
+    c.add(g);
+    for (let ty = 0; ty < s.h; ty++) for (let tx = 0; tx < s.w; tx++) {
+      const b = buildingAt(s, tx, ty);
+      g.fillStyle(b ? (b.owner ? COLOR[b.owner] : 0xffffff) : TERRAIN_COLOR[s.terrain[ty][tx]], 1);
+      g.fillRect(x + tx * k, y + ty * k, k, k);
+    }
+    for (const u of s.units) {
+      g.fillStyle(0xffffff, 1).fillCircle(x + (u.x + 0.5) * k, y + (u.y + 0.5) * k, Math.max(2.5, k * 0.42));
+      g.fillStyle(COLOR[u.side], 1).fillCircle(x + (u.x + 0.5) * k, y + (u.y + 0.5) * k, Math.max(1.8, k * 0.32));
+    }
+    this.miniView = this.add.graphics();
+    c.add(this.miniView);
+    // Nút ẩn, nằm ngoài khung để không lẫn với chạm lên bản đồ thu nhỏ
+    const close = this.add.text(x - 10, y - 4, '✕', { ...txt(22, '#c9d1d9', true), backgroundColor: '#0d1117', padding: { x: 6, y: 2 } }).setOrigin(1, 0).setInteractive();
+    close.on('pointerup', () => { this.miniShown = false; this.redraw(); });
+    c.add(close);
+    this.update();
+  }
+
+  /** Mỗi khung hình: vẽ khung chữ nhật phần đang thấy; thấy trọn bản đồ thì ẩn bản đồ thu nhỏ. */
+  update() {
+    const m = this.mini, g = this.miniView;
+    if (!m || !g || !this.miniBox) return;
+    const v = this.cameras.main.worldView, W0 = this.s.w * TILE, H0 = this.s.h * TILE;
+    this.miniBox.setVisible(!(v.width >= W0 - 1 && v.height >= H0 - 1));
+    const x0 = Math.max(0, v.x), y0 = Math.max(0, v.y), x1 = Math.min(W0, v.right), y1 = Math.min(H0, v.bottom);
+    g.clear().lineStyle(2, 0xffd33d, 1).strokeRect(m.x + (x0 / TILE) * m.k, m.y + (y0 / TILE) * m.k, ((x1 - x0) / TILE) * m.k, ((y1 - y0) / TILE) * m.k);
+  }
   /** Mức thu nhỏ nhất: thấy trọn bản đồ trong khung nhìn. */
   get minZoom() { return Math.min(1, VW / (this.s.w * TILE), VH / (this.s.h * TILE)); }
 
@@ -126,6 +194,7 @@ export class BattleScene extends Phaser.Scene {
     this.ui.ignore(this.board);
     this.drawBoard();
     this.drawTop();
+    this.drawMini();
     this.drawInfo();
     this.drawButtons();
     if (this.mode.k === 'action') this.drawActionMenu(this.mode.u);
