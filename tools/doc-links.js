@@ -34,7 +34,7 @@ const GROUPS = [
     ['design-principles.html', 'Tiêu chí game hay', 'nhap', 'Bản nháp, vẫn dùng để soát ý tưởng.'],
     ['quy-tac.html', 'Quy tắc làm việc', 'dung', ''],
     ['tham-khao-mobile.html', 'Game mobile', 'dung', 'Tra ngày 2026-11-15: nâng cấp, độ khó, cày ở các game mobile; phần gợi ý là đề xuất.'],
-    ['toi-uu-mobile.html', 'Tối ưu điện thoại', 'nhap', 'Kế hoạch tối ưu chống nóng máy và danh sách kiểm tra game mobile; chưa làm.'],
+    ['toi-uu-mobile.html', 'Tối ưu điện thoại', 'nhap', 'Kế hoạch tối ưu chống nóng máy và danh sách kiểm tra game mobile; việc ưu tiên 1 đã làm (D-115), còn lại là kế hoạch.'],
     ['reference.html', 'Tham khảo', 'dung', 'Link ảnh chụp và số liệu của game gốc: quân, sát thương, công trình.'],
   ]],
 ];

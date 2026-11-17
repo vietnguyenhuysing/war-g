@@ -17,7 +17,7 @@ Gộp phase 0 và phase 1: một ván trọn vẹn trên bản đồ màn 4 vùn
 | Bản đồ thu nhỏ ở góc màn hình (I-618) | xong, Claude đã thử chạm, kéo, ẩn và hiện lại |
 | Soát giao diện theo cỡ chạm điện thoại (I-625 đến I-628) | xong, Claude đã thử ở khung điện thoại 375 x 812 |
 | Soát lần hai theo skill game-ui-ux (I-629, I-630) | xong, Claude đã thử 4 cỡ màn hình và xoay máy |
-| Kế hoạch tối ưu chống nóng máy và danh sách kiểm tra game mobile: trang [Tối ưu điện thoại](toi-uu-mobile.md) | kế hoạch, chưa làm |
+| Kế hoạch tối ưu chống nóng máy và danh sách kiểm tra game mobile: trang [Tối ưu điện thoại](toi-uu-mobile.md) | ưu tiên 1 xong (D-115): đứng yên không vẽ, tối đa 30 khung mỗi giây, tự lưu ván; còn lại là kế hoạch; chưa đo trên điện thoại thật |
 | Bài thử giao diện tự động (I-636) | xong: 6 bài (đi và chờ, huỷ nước đi, đánh, gọi quân, kết thúc lượt, soát chỗ hở) x 3 cỡ điện thoại |
 | Công cụ vẽ bản đồ (D-114) | xong, Claude đã thử vẽ, lưu và chơi thử bản đồ vừa vẽ |
 | Chủ dự án chơi thử, trả lời "đánh nhau có vui không, ván có nhịp không" | chờ |

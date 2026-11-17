@@ -5,6 +5,7 @@ import { MapDef } from './core/mapdef';
 // Chiều cao game theo tỷ lệ màn hình máy (bề rộng cố định 720), để không bỏ trống hai dải trên dưới (I-625).
 // Máy ngang hoặc máy tính bảng thì dừng ở 1200 và để hai bên trống.
 const el = document.getElementById('game')!;
+const FPS = 30; // khung hình mỗi giây tối đa khi đang có chuyển động (cấu hình được, D-032)
 if (import.meta.env.DEV) document.body.style.background = '#ffffff';
 const fitHeight = () => Math.round(Math.min(1800, Math.max(1200, (W * el.clientHeight) / Math.max(1, el.clientWidth))));
 
@@ -26,6 +27,9 @@ async function start() {
     // Bản dev để nền trắng: chỗ nào lộ trắng là giao diện bị hở
     backgroundColor: import.meta.env.DEV ? '#ffffff' : '#1f2328',
     scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
+    // Tiết kiệm điện (I-643): game theo lượt không cần 60 khung mỗi giây; xin card đồ hoạ chế độ tiết kiệm
+    fps: { target: FPS, limit: FPS },
+    render: { powerPreference: 'low-power' },
     scene: [BattleScene],
   });
   // Xoay máy, thanh địa chỉ co giãn, đổi cỡ cửa sổ: tính lại bố cục (skill game-ui-ux: "reapply on resize")

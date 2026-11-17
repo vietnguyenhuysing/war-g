@@ -76,6 +76,7 @@ test('không hở giao diện khi thu nhỏ, phóng to, cuộn tới bốn góc'
   // Bản dev để nền trắng (I-634): đếm điểm trắng tinh trên toàn màn hình game, lấy mẫu cách 12 đơn vị
   const white = () => page.evaluate(() => new Promise<number>(done => {
     const g = (window as any).__game;
+    g.scene.getScene('battle').wake(); // vòng vẽ có thể đang nghỉ (I-641)
     g.renderer.snapshot((img: HTMLImageElement) => {
       const c = document.createElement('canvas');
       c.width = img.width; c.height = img.height;

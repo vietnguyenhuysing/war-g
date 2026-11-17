@@ -2,7 +2,7 @@
 // Từ trên xuống: thanh trạng thái, bản đồ, khung thông tin, hàng nút (doc/gameplay.md phần Màn hình).
 import Phaser from 'phaser';
 import { BUILDING, RULES, SIDE_NAME, Side, TERRAIN, speciesById } from '../core/data';
-import { newGame } from '../core/maps';
+import { DEFAULT_MAP, newGame } from '../core/maps';
 import { MapDef } from '../core/mapdef';
 import {
   Building, State, Unit, attack, attackTargets, buildable, buildingAt, buy, canCapture, capture, clone, endTurn,
@@ -22,6 +22,9 @@ const BTN_H = 96; // hàng nút dưới cùng
 const GAP = 10;
 let VH = H - BY - INFO_H - BTN_H - 3 * GAP;
 export function setHeight(h: number) { H = h; VH = H - BY - INFO_H - BTN_H - 3 * GAP; }
+const SAVE_KEY = 'bay-thu-van-dang-choi';
+const SAVE_VERSION = 1; // tăng số này khi đổi dạng dữ liệu của trận, để ván lưu cũ không làm game hỏng
+const IDLE_MS = 600; // không có thao tác quá lâu chừng này thì vòng vẽ nghỉ (I-641)
 const PT_MIN = 34, PT_START = 48, PT_MAX = 72; // cỡ ô nhỏ nhất, lúc vào trận, lớn nhất (điểm trên màn hình)
 const FONT = '"Segoe UI", Roboto, "Noto Sans", sans-serif';
 const EMOJI = '"Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif';
@@ -59,8 +62,48 @@ export class BattleScene extends Phaser.Scene {
 
   constructor() { super('battle'); }
 
+  /** Dấu vân tay của bản đồ đang chơi: sửa bản đồ (công cụ vẽ bản đồ) thì ván lưu cũ không còn đúng nữa và bị bỏ qua. */
+  get mapSig() {
+    const j = JSON.stringify(BattleScene.startMap ?? DEFAULT_MAP);
+    let h = 5381;
+    for (let i = 0; i < j.length; i++) h = ((h << 5) + h + j.charCodeAt(i)) | 0;
+    return `${BattleScene.startMap?.id ?? DEFAULT_MAP.id}:${h}`;
+  }
+
+  /** Lưu ván vào máy (I-642): sau mỗi việc, khi hết lượt, khi app chạy ngầm. Đang đi dở thì lưu thế trước khi đi. */
+  saveGame() {
+    try {
+      if (this.s.winner) localStorage.removeItem(SAVE_KEY);
+      else localStorage.setItem(SAVE_KEY, JSON.stringify({ v: SAVE_VERSION, sig: this.mapSig, state: this.pendingUndo ?? this.s }));
+    } catch { /* trình duyệt chặn lưu thì thôi */ }
+  }
+
+  loadGame(): State | null {
+    try {
+      const v = JSON.parse(localStorage.getItem(SAVE_KEY) ?? 'null');
+      return v && v.v === SAVE_VERSION && v.sig === this.mapSig && v.state && !v.state.winner ? (v.state as State) : null;
+    } catch { return null; }
+  }
+
+  // ---- chỉ vẽ khi có thay đổi (I-641) ----
+  // Game theo lượt: phần lớn thời gian đứng yên. Không có thao tác quá IDLE_MS thì cho vòng vẽ nghỉ;
+  // chạm, kéo, thu phóng, vẽ lại thì đánh thức. Số đo trước khi làm: đứng yên vẫn vẽ 45 đến 60 khung mỗi giây.
+  lastActive = 0;
+  wake() {
+    this.lastActive = performance.now();
+    const loop = this.game.loop;
+    if (!loop.running && !document.hidden) loop.wake();
+  }
+
   create() {
-    this.s = newGame(BattleScene.startMap);
+    const saved = this.loadGame();
+    this.s = saved ?? newGame(BattleScene.startMap);
+    if (saved) this.info = 'Đã mở lại ván đang chơi dở. Muốn chơi lại từ đầu thì vào ⋯ chọn Ván mới.';
+    // Đánh thức vòng vẽ khi có chạm, kéo, lăn chuột (sự kiện chạm vẫn được xử lý cả khi vòng vẽ đang nghỉ)
+    for (const ev of ['pointerdown', 'pointermove', 'wheel', 'touchstart', 'touchmove']) this.game.canvas.addEventListener(ev, () => this.wake(), { passive: true });
+    // App chạy ngầm: Phaser tự dừng vòng vẽ và âm thanh; mình lưu ván (I-642)
+    this.game.events.on(Phaser.Core.Events.HIDDEN, () => this.saveGame());
+    this.game.events.on(Phaser.Core.Events.VISIBLE, () => this.wake());
     this.mode = { k: 'handoff' };
     // Camera bản đồ chỉ vẽ trong khung giữa thanh trên và khung thông tin; camera giao diện phủ cả màn hình
     const cam = this.cameras.main;
@@ -116,6 +159,7 @@ export class BattleScene extends Phaser.Scene {
   /** Sau khi đổi chiều cao game: đặt lại khung camera rồi vẽ lại. */
   relayout() {
     if (!this.s) return;
+    this.wake();
     this.cameras.main.setViewport(BX, BY, VW, VH);
     this.ui.setSize(W, H);
     this.cameras.main.setZoom(this.startZoom); // cỡ ô trên màn hình đổi theo máy, nên về lại mức vừa tay
@@ -139,6 +183,7 @@ export class BattleScene extends Phaser.Scene {
   }
 
   centerFromMini(p: { x: number; y: number }) {
+    this.wake();
     const m = this.mini!;
     const tx = Phaser.Math.Clamp((p.x - m.x) / m.k, 0, this.s.w), ty = Phaser.Math.Clamp((p.y - m.y) / m.k, 0, this.s.h);
     this.cameras.main.centerOn(tx * TILE, ty * TILE);
@@ -172,6 +217,7 @@ export class BattleScene extends Phaser.Scene {
 
   /** Mỗi khung hình: vẽ khung chữ nhật phần đang thấy; thấy trọn bản đồ thì ẩn bản đồ thu nhỏ. */
   update() {
+    if (!this.input.activePointer.isDown && performance.now() - this.lastActive > IDLE_MS) this.game.loop.sleep();
     const m = this.mini, g = this.miniView;
     if (!m || !g || !this.miniBox) return;
     const v = this.cameras.main.worldView, W0 = this.s.w * TILE, H0 = this.s.h * TILE;
@@ -195,6 +241,7 @@ export class BattleScene extends Phaser.Scene {
 
   /** Thu phóng mà giữ nguyên điểm trên bản đồ nằm dưới (sx, sy) của màn hình. */
   zoomAt(sx: number, sy: number, z: number) {
+    this.wake();
     const cam = this.cameras.main;
     z = Phaser.Math.Clamp(z, this.minZoom, this.maxZoom);
     const wx = cam.scrollX + (VW / 2) * (1 - 1 / cam.zoom) + (sx - BX) / cam.zoom;
@@ -212,6 +259,7 @@ export class BattleScene extends Phaser.Scene {
 
   // ---------- vẽ ----------
   redraw() {
+    this.wake();
     this.layer?.destroy();
     this.board?.destroy();
     this.board = this.add.container(0, 0);
@@ -499,6 +547,7 @@ export class BattleScene extends Phaser.Scene {
       this.info = parts.join('; ') + '.';
     }
     this.setMode({ k: 'idle' });
+    this.saveGame();
   }
 
   commit(fn: () => unknown, undoable: boolean) {
@@ -507,6 +556,7 @@ export class BattleScene extends Phaser.Scene {
     fn();
     this.info = this.s.log[this.s.log.length - 1] ?? '';
     this.setMode({ k: 'idle' });
+    this.saveGame();
   }
 
   cancelMove() {
@@ -521,6 +571,7 @@ export class BattleScene extends Phaser.Scene {
     const prev = this.undo.pop();
     if (prev) { this.s = prev; this.info = 'Đã hoàn tác.'; }
     this.setMode({ k: 'idle' });
+    this.saveGame();
   }
 
   doBuy(b: Building, id: string) {
@@ -528,6 +579,7 @@ export class BattleScene extends Phaser.Scene {
     const u = buy(this.s, b, id);
     this.info = u ? `Đã gọi ${speciesById(id).name}. Quân mới gọi lượt sau mới đi được.` : 'Không đủ lương thực hoặc xăng.';
     this.setMode({ k: 'idle' });
+    this.saveGame();
   }
 
   endTurn() {
@@ -545,6 +597,7 @@ export class BattleScene extends Phaser.Scene {
     this.focusHome();
     this.info = '';
     this.setMode({ k: 'handoff' });
+    this.saveGame();
   }
   confirmEnd = false;
 
@@ -560,5 +613,6 @@ export class BattleScene extends Phaser.Scene {
     this.focusHome();
     this.undo = []; this.pendingUndo = null; this.info = '';
     this.setMode({ k: 'handoff' });
+    this.saveGame();
   }
 }

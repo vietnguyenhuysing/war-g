@@ -10,6 +10,21 @@ export interface Snap {
   units: { sp: string; side: string; x: number; y: number; hp: number; done: boolean; fresh: boolean }[];
 }
 
+/**
+ * Chờ game vẽ xong kết quả của cú chạm trước (2 lần vẽ thật).
+ * Lý do: nút và ô mới tạo sau mỗi lần vẽ lại chỉ nhận chạm được từ bước vẽ kế tiếp (Phaser đưa đối tượng mới vào danh sách nhận chạm ở bước đó),
+ * với giới hạn 30 khung mỗi giây thì khe này dài tới 33 mili giây. Người chơi thật không bấm nhanh tới mức đó, bài thử thì có.
+ */
+export async function settle(page: Page) {
+  await page.evaluate(() => new Promise<void>(done => {
+    const g = (window as any).__game;
+    let n = 0;
+    const t = setTimeout(done, 600); // vòng vẽ đang nghỉ và không có gì để vẽ thì thôi chờ
+    const on = () => { if (++n >= 2) { clearTimeout(t); g.events.off('postrender', on); done(); } };
+    g.events.on('postrender', on);
+  }));
+}
+
 /** Mở game, chờ cảnh trận sẵn sàng. */
 export async function openGame(page: Page, url = '/') {
   await page.goto(url);
@@ -51,6 +66,7 @@ export async function tapTile(page: Page, x: number, y: number) {
     return { x: r.left + (gx * r.width) / g.scale.width, y: r.top + (gy * r.height) / g.scale.height };
   }, [x, y]);
   await page.mouse.click(p.x, p.y);
+  await settle(page);
 }
 
 /** Chạm nút thứ i trong hàng nút dưới cùng có n nút chia đều (hàng việc của đơn vị). */
@@ -59,6 +75,7 @@ export async function tapRow(page: Page, i: number, n: number) {
   const w = (L.VW - 12 * (n - 1)) / n;
   const p = await gameToPage(page, L.BX + i * (w + 12) + w / 2, L.H - L.GAP - L.BTN_H / 2);
   await page.mouse.click(p.x, p.y);
+  await settle(page);
 }
 
 /** Hàng nút thường: Hoàn tác (trái) và Kết thúc lượt (phải). */
@@ -66,6 +83,7 @@ export async function tapEndTurn(page: Page) {
   const L = await page.evaluate(() => (window as any).__game.scene.getScene('battle').layoutInfo());
   const p = await gameToPage(page, L.BX + 262 + (L.VW - 262) / 2, L.H - L.GAP - L.BTN_H / 2);
   await page.mouse.click(p.x, p.y);
+  await settle(page);
 }
 
 /** Chạm giữa màn hình (bỏ màn chuyền máy). */
@@ -73,6 +91,7 @@ export async function tapCenter(page: Page) {
   const L = await page.evaluate(() => (window as any).__game.scene.getScene('battle').layoutInfo());
   const p = await gameToPage(page, L.W / 2, L.H / 2);
   await page.mouse.click(p.x, p.y);
+  await settle(page);
 }
 
 /** Chạm món thứ i trong bảng gọi quân có n món. */
@@ -81,15 +100,18 @@ export async function tapBuyItem(page: Page, i: number, n: number) {
   const top = Math.max(L.BY + 20, L.H - L.BTN_H - L.GAP - (110 + n * 108) - 120);
   const p = await gameToPage(page, L.W / 2, top + 80 + i * 108 + 48);
   await page.mouse.click(p.x, p.y);
+  await settle(page);
 }
 
 /** Đặt sẵn tình huống bằng cách sửa trạng thái trận (chỉ dùng để dựng thế cờ, không thay cho thao tác). */
-export const setup = (page: Page, fn: string) =>
-  page.evaluate((code) => {
+export async function setup(page: Page, fn: string) {
+  await page.evaluate((code) => {
     const sc = (window as any).__game.scene.getScene('battle');
     new Function('sc', code)(sc);
     sc.redraw();
   }, fn);
+  await settle(page);
+}
 
 export async function expectMode(page: Page, mode: string) {
   await expect.poll(async () => (await snap(page)).mode).toBe(mode);
