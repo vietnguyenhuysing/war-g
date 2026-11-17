@@ -52,7 +52,8 @@ const attack = (a, d) => { hit(a, d, 1); if (alive(d)) hit(d, a, d.u.phan / 100)
 
 // Nhiều đơn vị mình đánh một đơn vị địch tới khi một bên hết (hoặc quá maxR vòng).
 // Mỗi vòng: mình lần lượt đánh; rồi địch đánh đơn vị mình nó gây đau nhất. enemyFirst: địch ra đòn trước.
-function fight(mine, enemy, pMine, pEnemy, oEnemy, enemyFirst, maxR = 10) {
+// heal: phần mười tổng máu địch hồi đầu mỗi lượt của địch (0 là không hồi).
+function fight(mine, enemy, pMine, pEnemy, oEnemy, enemyFirst, maxR = 10, heal = 0) {
   let win = 0, lost = 0, rounds = 0;
   for (let i = 0; i < N; i++) {
     const ms = mine.map(n => unit(n, pMine)), e = unit(enemy, pEnemy, oEnemy);
@@ -65,6 +66,7 @@ function fight(mine, enemy, pMine, pEnemy, oEnemy, enemyFirst, maxR = 10) {
     while (alive(e) && ms.some(alive) && r < maxR) {
       r++;
       for (const m of ms) if (alive(m) && alive(e)) attack(m, e);
+      if (alive(e) && heal) e.hp = Math.min(e.u.con * e.u.mau, e.hp + Math.round(e.u.con * e.u.mau * heal / 10));
       if (alive(e)) enemyTurn();
     }
     if (!alive(e)) { win++; rounds += r; }
@@ -90,12 +92,17 @@ const CANH = [
   ['Điều kiện thử cho bản Khó màn 1: chỉ 2 đội kiến, chuột đánh trước', ['Kiến', 'Kiến'], 'Chuột', 10, true, 10],
   ['Điều kiện thử cho bản Khó màn 10: trùm 3 x 300 = 900 máu, 2 mèo + 2 vẹt nhỏ', ['Mèo', 'Mèo', 'Vẹt nhỏ', 'Vẹt nhỏ'], 'Đầu đàn 900', 30, false, 4],
   ['Điều kiện thử cho bản Khó màn 10: trùm 900 máu, mèo + 2 vẹt nhỏ', ['Mèo', 'Vẹt nhỏ', 'Vẹt nhỏ'], 'Đầu đàn 900', 30, false, 6],
+  ['Điều kiện thử cho bản Khó màn 10: trùm 750 máu hồi 1 phần mười mỗi lượt, mèo + 2 vẹt nhỏ', ['Mèo', 'Vẹt nhỏ', 'Vẹt nhỏ'], 'Đầu đàn', 30, false, 6, 1],
+  ['Điều kiện thử cho bản Khó màn 10: trùm hồi máu, 2 mèo + 2 vẹt nhỏ', ['Mèo', 'Mèo', 'Vẹt nhỏ', 'Vẹt nhỏ'], 'Đầu đàn', 30, false, 4, 1],
+  ['Điều kiện thử cho bản Khó màn 10: trùm hồi máu, mèo + 3 vẹt nhỏ', ['Mèo', 'Vẹt nhỏ', 'Vẹt nhỏ', 'Vẹt nhỏ'], 'Đầu đàn', 30, false, 4, 1],
+  ['Điều kiện thử cho bản Khó màn 5: vẹt nhỏ đánh xe jeep sóc canh hai xe tăng', ['Vẹt nhỏ'], 'Sóc', 0, false, 3],
+  ['Điều kiện thử cho bản Khó màn 5: mèo dọn xe jeep sóc trước', ['Mèo'], 'Sóc', 0, false, 3],
 ];
 console.log('Mỗi ô: thắng % / mất trung bình mấy đơn vị / thắng sau mấy vòng. Cột: mức nâng cấp của mình.');
-for (const [ten, mine, enemy, o, ef, maxR] of CANH) {
+for (const [ten, mine, enemy, o, ef, maxR, heal = 0] of CANH) {
   console.log('\n' + ten + (maxR < 10 ? ` (tối đa ${maxR} vòng)` : ''));
   for (const [dk, pe] of DO_KHO) {
-    const cells = MINH.map(([, pm]) => { const r = fight(mine, enemy, pm, pe, o, ef, maxR); return `${String(r.win).padStart(3)}% / ${r.lost} / ${r.rounds}`; });
+    const cells = MINH.map(([, pm]) => { const r = fight(mine, enemy, pm, pe, o, ef, maxR, heal); return `${String(r.win).padStart(3)}% / ${r.lost} / ${r.rounds}`; });
     console.log(`  ${dk.padEnd(6)} | ` + cells.map((c, i) => `${MINH[i][0]}: ${c}`).join(' | '));
   }
 }
