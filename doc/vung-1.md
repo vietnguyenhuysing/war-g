@@ -67,7 +67,7 @@ Mục tiêu (D-094): bản Dễ qua được khi không cày, bản Thường kh
 | 6 | Giữ nhà lớn qua 10 lượt, hoặc chiếm nhà ở cửa sổ | **Mất nhà nào của mình cũng là thua** (D-098) | Phòng thủ cả ba nhà chứ không chỉ nhà lớn. Chim sẻ không chiếm được nhà, chuột chiếm chậm nên luôn kịp quay về cứu. Chỉnh tiếp sau khi chơi thử |
 | 7 | Có sẵn 3 đội kiến; chiếm hết 3 nhà trong 8 lượt | **Chỉ có 1 đội kiến** (D-099), vẫn 8 lượt | Kiến duy nhất phải chiếm lần lượt cả 3 nhà (mỗi nhà nhỏ 2 lượt khi đủ quân), nên phải giữ kiến đủ quân và đi đúng thứ tự. Còn đúng lời giải gọn đã tính. Phải chơi thử xem 8 lượt có đủ |
 | 8 | Có sẵn 2 bồ câu, gọi thêm được | **Mất cả 2 bồ câu là thua, không gọi thêm bồ câu** (D-100, D-101; tạm) | Mất 1 con thì chỉ còn 1 con chở, chậm hẳn. Phải thả quân ở chỗ xe jeep sóc không với tới |
-| 9 | Ngỗng tới từ lượt 4 | **Ngỗng tới từ lượt 2** | Phải canh sau lưng ngay từ đầu |
+| 9 | Ngỗng tới từ lượt 4 | **Ngỗng tới từ lượt 2** (D-103; tạm) | Phải canh sau lưng ngay từ đầu |
 | 10 | Trùm 750 máu | **Trùm 3 x 300 = 900 máu** | Giả lập: 2 mèo và 2 vẹt nhỏ vẫn hạ được (mất khoảng 2 đơn vị); mèo và 2 vẹt nhỏ chỉ hạ được 26% khi cày đầy. Phải dồn quân lớn hơn |
 
 Trùm cũng theo độ khó như quân thường: Thường +6%, Khó +12% máu và Công, cộng điều kiện riêng.
