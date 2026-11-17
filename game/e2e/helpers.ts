@@ -46,7 +46,7 @@ export const snap = (page: Page): Promise<Snap> =>
   });
 
 /** Đổi toạ độ game (đơn vị 720 x H) ra toạ độ trang. */
-async function gameToPage(page: Page, gx: number, gy: number) {
+export async function gameToPage(page: Page, gx: number, gy: number) {
   return page.evaluate(([x, y]) => {
     const g = (window as any).__game;
     const r = g.canvas.getBoundingClientRect();

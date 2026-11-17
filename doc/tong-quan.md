@@ -98,6 +98,7 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Công nghệ: Phaser 3 + TypeScript + Vite, code trong thư mục game/ | D-111 |
 | Máy đánh: chơi đúng luật, mỗi lần chọn một nước, quân có ba hành vi (tấn công, giữ chỗ, đứng yên), mỗi màn bật tắt việc máy gọi thêm quân | D-116 |
 | Mặc định chơi với máy (người Trong nhà, máy Ngoài vườn), hai người chung máy chuyển trong menu | D-117 |
+| Chạm ô địa hình đặc biệt hoặc nhà thì hiện bảng nhỏ thông tin và chỉ số của ô | D-118 |
 | Game chạy tiết kiệm điện: chỉ vẽ khi có thay đổi, tối đa 30 khung mỗi giây, tự lưu ván; mở lại vào đúng ván dở | D-115 |
 | Core game: một ván trọn vẹn trên bản đồ màn 4 vùng 1, hai người chơi chung máy | D-112 |
 | Bản đồ lớn hơn màn hình, kéo để cuộn; khung nhìn khoảng 8 x 11 ô; màn 4 core game là 12 x 16 | D-113 |

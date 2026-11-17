@@ -1,6 +1,6 @@
 // Bài thử giao diện một lượt chơi trên bản đồ màn 4 (I-636). Chạy: npm run e2e --prefix game
 import { expect, test } from '@playwright/test';
-import { expectMode, openGame, setup, snap, tapBuyItem, tapCenter, tapEndTurn, tapRow, tapTile } from './helpers';
+import { expectMode, gameToPage, openGame, settle, setup, snap, tapBuyItem, tapCenter, tapEndTurn, tapRow, tapTile } from './helpers';
 
 test.beforeEach(async ({ page }) => {
   const errors: string[] = [];
@@ -50,6 +50,79 @@ test('đánh: một mục tiêu thì chọn sẵn, bấm Đánh! thì trừ máu
   await expectMode(page, 'idle');
   const sau = (await snap(page)).units.find(u => u.sp === 'soc' && u.x === 5 && u.y === 12);
   expect(sau ? sau.hp : 0).toBeLessThan(truoc.hp);
+});
+
+test('chạm thẳng vào địch đứng sát thì đánh được ngay, không cần đi hay chọn việc trước (I-664)', async ({ page }) => {
+  await setup(page, "const soc = sc.s.units.find(u => u.sp === 'soc'); soc.x = 5; soc.y = 12;");
+  await tapTile(page, 5, 13); // chọn mèo
+  await expectMode(page, 'select');
+  const truoc = (await snap(page)).units.find(u => u.sp === 'soc' && u.x === 5 && u.y === 12)!;
+  await tapTile(page, 5, 12); // chạm thẳng con sóc đứng sát
+  await expectMode(page, 'target'); // hiện dự báo luôn, chưa đánh
+  expect((await snap(page)).units.find(u => u.sp === 'soc' && u.x === 5 && u.y === 12)!.hp, 'chưa đánh thì chưa mất máu').toBe(truoc.hp);
+  await tapRow(page, 1, 2); // Quay lại, Đánh!
+  await expectMode(page, 'idle');
+  const sau = (await snap(page)).units.find(u => u.sp === 'soc' && u.x === 5 && u.y === 12);
+  expect(sau ? sau.hp : 0).toBeLessThan(truoc.hp);
+  expect((await snap(page)).units.find(u => u.sp === 'meo' && u.x === 5 && u.y === 13)?.done, 'mèo không đi mà đã đánh xong').toBe(true);
+});
+
+// Bảng nhỏ thông tin ô (I-665): đọc từ cảnh trận (chỉ có khi chạy dev)
+const tipOf = (page: any) =>
+  page.evaluate(() => {
+    const sc = (window as any).__game.scene.getScene('battle'), t = sc.tip;
+    if (!t) return null;
+    const L = sc.layoutInfo(), p = sc.screenXY(t.x, t.y);
+    return { title: t.title as string, lines: t.lines as string[], rect: sc.tipRect as { x: number; y: number; w: number; h: number }, tile: { x: p.px, y: p.py, s: p.size }, L };
+  });
+
+test('chạm ô địa hình hoặc nhà thì hiện bảng nhỏ thông tin, không đè lên ô, nằm trong khung bản đồ (I-665)', async ({ page }) => {
+  const cases: [number, number, string, string][] = [
+    [3, 5, 'Đồ đạc', 'Thủ +20'], // kệ
+    [5, 7, 'Thảm', 'Thủ +10'],
+    [6, 6, 'Gầm', 'Thủ +20'], // thùng giấy
+    [2, 7, 'Nguồn xăng', '+20 xăng'],
+    [2, 2, 'Nhà nhỏ', 'Của Ngoài vườn'], // nhà của địch
+  ];
+  for (const [x, y, ten, dong] of cases) {
+    await tapTile(page, x, y);
+    const t = await tipOf(page);
+    expect(t, `ô (${x},${y}) phải hiện bảng`).not.toBeNull();
+    expect(t!.title).toContain(ten);
+    expect(t!.lines.join(' / ')).toContain(dong);
+    const r = t!.rect, L = t!.L, k = t!.tile;
+    expect(r.x, 'bảng nằm trong khung bản đồ (trái)').toBeGreaterThanOrEqual(L.BX - 1);
+    expect(r.x + r.w, 'bảng nằm trong khung bản đồ (phải)').toBeLessThanOrEqual(L.BX + L.VW + 1);
+    expect(r.y, 'bảng nằm trong khung bản đồ (trên)').toBeGreaterThanOrEqual(L.BY - 1);
+    expect(r.y + r.h, 'bảng nằm trong khung bản đồ (dưới)').toBeLessThanOrEqual(L.BY + L.VH + 1);
+    const khong = r.x >= k.x + k.s || r.x + r.w <= k.x || r.y >= k.y + k.s || r.y + r.h <= k.y;
+    expect(khong, 'bảng không đè lên ô vừa chạm').toBe(true);
+    // chạm vào chính bảng thì tắt bảng (bảng có thể đang phủ lên ô khác, nên chạm vào nó không được chọn nhầm ô bên dưới)
+    const p = await gameToPage(page, r.x + r.w / 2, r.y + r.h / 2);
+    await page.mouse.click(p.x, p.y);
+    await settle(page);
+    expect(await tipOf(page), 'chạm vào bảng thì tắt').toBeNull();
+  }
+  // chạm lại đúng ô đang hiện bảng thì tắt
+  await tapTile(page, 2, 2);
+  expect(await tipOf(page), 'chạm ô thì mở bảng').not.toBeNull();
+  await tapTile(page, 2, 2);
+  expect(await tipOf(page), 'chạm lại thì tắt bảng').toBeNull();
+  // sàn trơn không hiện bảng
+  await tapTile(page, 1, 1);
+  expect(await tipOf(page), 'ô sàn trơn không hiện bảng').toBeNull();
+});
+
+test('kéo bản đồ thì bảng thông tin ô tắt (I-665)', async ({ page }) => {
+  await tapTile(page, 3, 5);
+  expect(await tipOf(page)).not.toBeNull();
+  const c = await page.evaluate(() => { const r = (window as any).__game.canvas.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height * 0.6 }; });
+  await page.mouse.move(c.x, c.y);
+  await page.mouse.down();
+  for (let i = 1; i <= 6; i++) await page.mouse.move(c.x + i * 12, c.y + i * 8);
+  await page.mouse.up();
+  await settle(page);
+  expect(await tipOf(page), 'kéo bản đồ thì tắt bảng').toBeNull();
 });
 
 test('gọi quân ở nhà lớn: trừ lương thực, quân mới chờ lượt sau', async ({ page }) => {

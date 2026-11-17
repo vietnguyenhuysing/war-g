@@ -66,6 +66,8 @@ export class BattleScene extends Phaser.Scene {
   aiSide: Side | null = null; // phe do máy điều khiển; null là hai người chơi chung máy
   aiToken = 0; // đổi mỗi khi máy bắt đầu lượt hoặc bị ngắt (ván mới, đổi chế độ) để các hẹn giờ cũ tự bỏ
   aiResume: (() => void) | null = null; // việc đang chờ vì tab bị ẩn, làm tiếp khi hiện lại
+  tip: { x: number; y: number; title: string; lines: string[] } | null = null; // bảng nhỏ thông tin ô vừa chạm (I-665)
+  tipRect: { x: number; y: number; w: number; h: number } | null = null; // chỗ bảng đang nằm trên màn hình, cho bài thử
   aiTally = { att: 0, cap: 0, buy: 0, move: 0 }; // máy làm gì trong lượt này, để tóm tắt
   aiStats = { steps: 0, maxMs: 0 }; // số nước đã nghĩ và nước nghĩ lâu nhất (mili giây), cho bài đo (I-644)
 
@@ -148,6 +150,7 @@ export class BattleScene extends Phaser.Scene {
       const dx = p.x - this.drag.x, dy = p.y - this.drag.y;
       if (!this.dragged && Math.hypot(dx, dy) < 14) return;
       this.dragged = true;
+      this.dropTip(); // bản đồ chạy đi thì bảng thông tin ô không còn đúng chỗ
       cam.setScroll(this.drag.sx - dx / cam.zoom, this.drag.sy - dy / cam.zoom);
     });
     this.input.on('pointerup', () => {
@@ -305,6 +308,7 @@ export class BattleScene extends Phaser.Scene {
 
   centerFromMini(p: { x: number; y: number }) {
     this.wake();
+    this.dropTip();
     const m = this.mini!;
     const tx = Phaser.Math.Clamp((p.x - m.x) / m.k, 0, this.s.w), ty = Phaser.Math.Clamp((p.y - m.y) / m.k, 0, this.s.h);
     this.cameras.main.centerOn(tx * TILE, ty * TILE);
@@ -363,6 +367,7 @@ export class BattleScene extends Phaser.Scene {
   /** Thu phóng mà giữ nguyên điểm trên bản đồ nằm dưới (sx, sy) của màn hình. */
   zoomAt(sx: number, sy: number, z: number) {
     this.wake();
+    this.dropTip();
     const cam = this.cameras.main;
     z = Phaser.Math.Clamp(z, this.minZoom, this.maxZoom);
     const wx = cam.scrollX + (VW / 2) * (1 - 1 / cam.zoom) + (sx - BX) / cam.zoom;
@@ -392,6 +397,8 @@ export class BattleScene extends Phaser.Scene {
     this.drawMini();
     this.drawInfo();
     this.drawButtons();
+    this.tipRect = null;
+    if (this.tip) this.drawTip();
     if (this.mode.k === 'buy') this.drawBuyMenu(this.mode.b);
     if (this.mode.k === 'menu') this.drawMenu();
     if (this.mode.k === 'handoff') this.drawHandoff();
@@ -422,12 +429,19 @@ export class BattleScene extends Phaser.Scene {
   }
 
   tileXY(x: number, y: number) { return { px: x * TILE, py: y * TILE }; }
+  /** Toạ độ trên màn hình của góc trên trái ô (x, y) và cỡ ô trên màn hình, tính theo mức phóng hiện tại. */
+  screenXY(x: number, y: number) {
+    const c = this.cameras.main, z = c.zoom;
+    const vx = c.scrollX + (VW / 2) * (1 - 1 / z), vy = c.scrollY + (VH / 2) * (1 - 1 / z); // góc trên trái của phần bản đồ đang thấy
+    return { px: BX + (x * TILE - vx) * z, py: BY + (y * TILE - vy) * z, size: TILE * z };
+  }
 
   drawBoard() {
     const s = this.s, m = this.mode;
     const reach = m.k === 'select' ? m.reach : null;
     const enemyReach = this.enemyReach;
-    const targets = m.k === 'target' ? m.targets : [];
+    // Đang chọn quân: kẻ địch đánh được ngay từ chỗ đứng được viền đỏ, chạm vào là đánh (I-664)
+    const targets = m.k === 'target' ? m.targets : m.k === 'select' ? attackTargets(s, m.u) : [];
     // Nền vùng bản đồ: khe giữa các ô thành đường kẻ ô; ngoài vùng này mới là nền game (trắng khi chạy dev, I-634)
     this.addB(this.add.rectangle(0, 0, s.w * TILE, s.h * TILE, 0xcfc4ab).setOrigin(0));
     for (let y = 0; y < s.h; y++) for (let x = 0; x < s.w; x++) {
@@ -592,7 +606,10 @@ export class BattleScene extends Phaser.Scene {
   }
   peek: Unit | null = null;
 
-  setMode(m: Mode) { this.mode = m; if (m.k !== 'idle') this.peek = null; this.redraw(); }
+  setMode(m: Mode) { this.mode = m; if (m.k !== 'idle') { this.peek = null; this.tip = null; } this.redraw(); }
+
+  /** Tắt bảng thông tin ô (khi cuộn, thu phóng hoặc chạm chỗ khác). */
+  dropTip() { if (this.tip) { this.tip = null; this.redraw(); } }
 
   onTile(x: number, y: number) {
     const s = this.s, m = this.mode;
@@ -601,6 +618,12 @@ export class BattleScene extends Phaser.Scene {
     if (s.winner || m.k === 'handoff' || m.k === 'buy' || m.k === 'menu' || m.k === 'ai') return;
     const u = unitAt(s, x, y), b = buildingAt(s, x, y);
     if (m.k === 'select') {
+      const sat = u && u.side !== s.side ? attackTargets(s, m.u).find(t => t === u) : undefined;
+      if (sat) { // chạm thẳng kẻ địch đứng sát: đánh từ chỗ đang đứng, không cần đi hay chọn việc trước (I-664)
+        this.pendingUndo = clone(s); // để "Quay lại" và "Huỷ" vẫn chạy như khi đi rồi mới đánh
+        this.info = this.forecastInfo(m.u, sat);
+        return this.setMode({ k: 'target', u: m.u, targets: attackTargets(s, m.u), pick: sat });
+      }
       if (m.reach.has(key(x, y)) && (!u || u === m.u)) {
         this.pendingUndo = clone(s);
         moveUnit(s, m.u, x, y);
@@ -609,26 +632,27 @@ export class BattleScene extends Phaser.Scene {
         return this.setMode({ k: 'action', u: mu });
       }
       this.info = '';
-      return this.selectAt(u, b);
+      return this.selectAt(u, b, x, y);
     }
     if (m.k === 'target') {
       if (u && m.targets.includes(u)) {
         if (m.pick === u) return this.doAttack(m.u, u);
-        const f = forecast(s, m.u, u);
-        this.info = `${sp(m.u).name} đánh ${sp(u).name}: gây ${f.dmg} (${f.pct}% máu của nó)${f.kill ? ', hạ được' : ''}; bị trả khoảng ${f.back}. Né có thể làm giảm. Bấm "Đánh!" hoặc chạm lần nữa.`;
+        this.info = this.forecastInfo(m.u, u);
         return this.setMode({ ...m, pick: u });
       }
       return;
     }
     if (m.k === 'action') return;
-    this.selectAt(u, b);
+    this.selectAt(u, b, x, y);
   }
 
-  selectAt(u: Unit | undefined, b: Building | undefined) {
+  selectAt(u: Unit | undefined, b: Building | undefined, x: number, y: number) {
     const s = this.s;
+    const again = this.tip && this.tip.x === x && this.tip.y === y; // chạm lại đúng ô đang hiện bảng thì tắt bảng
     this.peek = null;
+    this.tip = null;
     if (u && u.side === s.side && !u.done && !u.fresh) {
-      this.info = this.describe(u);
+      this.info = this.describe(u) + (attackTargets(s, u).length ? ' Chạm địch viền đỏ để đánh.' : '');
       return this.setMode({ k: 'select', u, reach: reachable(s, u) });
     }
     if (u) {
@@ -638,11 +662,58 @@ export class BattleScene extends Phaser.Scene {
       return this.redraw();
     }
     if (b && buildable(s, b).length) return this.setMode({ k: 'buy', b });
+    this.info = '';
+    this.tip = again ? null : this.tileTip(x, y); // ô không có quân: hiện bảng nhỏ thông tin và chỉ số (I-665)
+    this.setMode({ k: 'idle' });
+  }
+
+  /** Nội dung bảng nhỏ của một ô không có quân: nhà (nếu có) hoặc địa hình. */
+  tileTip(x: number, y: number): BattleScene['tip'] {
+    const s = this.s, b = buildingAt(s, x, y);
     if (b) {
       const d = BUILDING[b.kind];
-      this.info = `${d.name} (${b.owner ? SIDE_NAME[b.owner] : 'chưa ai giữ'}): máu ${b.hp}/${d.hp}, cho ${d.food.toLocaleString('vi-VN')} lương thực${d.fuel ? `, ${d.fuel} xăng` : ''} mỗi lượt, Thủ +${d.thu}${d.build ? ', gọi được quân' : ''}.`;
-    } else this.info = '';
-    this.setMode({ k: 'idle' });
+      const lines = [b.owner ? `Của ${SIDE_NAME[b.owner]}` : 'Chưa ai giữ', `Máu nhà ${b.hp}/${d.hp}${b.capBy !== null ? ' (đang bị chiếm)' : ''}`];
+      const gain = [d.food ? `+${d.food.toLocaleString('vi-VN')} lương thực` : '', d.fuel ? `+${d.fuel} xăng` : ''].filter(Boolean).join(', ');
+      if (gain) lines.push(`Mỗi lượt cho ${gain}`);
+      lines.push(`Thủ +${d.thu} cho quân mặt đất đứng trên`, `Hồi ${d.heal} phần mười máu mỗi lượt cho quân của chủ nhà`, d.build ? 'Gọi được quân' : 'Không gọi được quân');
+      return { x, y, title: `${d.icon} ${d.name}`, lines };
+    }
+    if (s.terrain[y][x] === 'san') return null; // sàn trơn không có gì đặc biệt; chạm sàn trống là để bỏ chọn quân
+    const t = TERRAIN[s.terrain[y][x]], c = t.cost;
+    const step = (v: number | null) => (v === null ? '–' : String(v));
+    return {
+      x, y, title: t.name,
+      lines: [
+        t.thu ? `Thủ +${t.thu} cho quân mặt đất đứng trên` : 'Không che chắn',
+        `Bước tốn: chân ${step(c.Chân)}, bánh ${step(c.Bánh)}, xích ${step(c.Xích)}, bay ${step(c.Bay)}`,
+        'Dấu – là không vào được. Quân bay không nhận Thủ từ ô.',
+      ],
+    };
+  }
+
+  drawTip() {
+    const t = this.tip!;
+    const { px, py, size } = this.screenXY(t.x, t.y);
+    const w = 380, pad = 14;
+    const title = this.add.text(0, 0, t.title, { ...txt(28, '#ffffff', true), fontFamily: `${FONT}, ${EMOJI}` });
+    const body = this.add.text(0, 0, t.lines.join('\n'), { ...txt(22, '#d0d7de'), wordWrap: { width: w - 2 * pad }, lineSpacing: 4 });
+    const h = pad * 2 + title.height + 8 + body.height;
+    // Đặt bên phải ô; hết chỗ thì bên trái; hết chỗ cả hai bên thì ngay dưới ô, hết chỗ nữa thì phía trên. Không bao giờ đè lên ô vừa chạm.
+    let x: number, y: number;
+    if (px + size + 8 + w <= BX + VW) { x = px + size + 8; y = py; }
+    else if (px - w - 8 >= BX) { x = px - w - 8; y = py; }
+    else {
+      x = px + size / 2 - w / 2;
+      y = py + size + 8 + h <= BY + VH ? py + size + 8 : py - h - 8;
+    }
+    x = Phaser.Math.Clamp(x, BX, BX + VW - w);
+    y = Phaser.Math.Clamp(y, BY, BY + VH - h);
+    const bg = this.add.rectangle(x, y, w, h, 0x22272e, 0.97).setOrigin(0).setStrokeStyle(2, 0x8b949e).setInteractive();
+    bg.on('pointerup', () => { if (!this.dragged) { this.tip = null; this.redraw(); } }); // chạm vào bảng thì tắt bảng
+    title.setPosition(x + pad, y + pad);
+    body.setPosition(x + pad, y + pad + title.height + 8);
+    this.layer.add([bg, title, body]);
+    this.tipRect = { x, y, w, h };
   }
 
   describe(u: Unit) {
@@ -651,12 +722,17 @@ export class BattleScene extends Phaser.Scene {
     return `${S.icon} ${S.name} (${S.kind}): ${u.hp}/${maxHp(S)} máu, ${soCon(u)} con, Công ${S.cong}, Thủ ${thuOf(this.s, u, { ...u, sp: 'kien' })} ở ${where}, bước ${S.buoc}, né ${Math.round(u.ne)}%.`;
   }
 
+  /** Dòng dự báo một đòn đánh (khi không ai né): gây bao nhiêu, bị trả bao nhiêu. */
+  forecastInfo(a: Unit, d: Unit) {
+    const f = forecast(this.s, a, d);
+    return `${sp(a).name} đánh ${sp(d).name}: gây ${f.dmg} (${f.pct}% máu của nó)${f.kill ? ', hạ được' : ''}; bị trả khoảng ${f.back}. Né có thể làm giảm. Bấm "Đánh!" hoặc chạm lần nữa.`;
+  }
+
   startTarget(u: Unit, targets: Unit[]) {
     this.info = targets.length === 1 ? '' : 'Chạm mục tiêu viền đỏ để xem dự báo.';
     if (targets.length === 1) { // một mục tiêu thì chọn sẵn và hiện dự báo luôn
-      const t = targets[0], f = forecast(this.s, u, t);
-      this.info = `${sp(u).name} đánh ${sp(t).name}: gây ${f.dmg} (${f.pct}% máu của nó)${f.kill ? ', hạ được' : ''}; bị trả khoảng ${f.back}. Né có thể làm giảm. Bấm "Đánh!" hoặc chạm lần nữa.`;
-      return this.setMode({ k: 'target', u, targets, pick: t });
+      this.info = this.forecastInfo(u, targets[0]);
+      return this.setMode({ k: 'target', u, targets, pick: targets[0] });
     }
     this.setMode({ k: 'target', u, targets, pick: null });
   }
