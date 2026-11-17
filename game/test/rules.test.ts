@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { newGame } from '../src/core/maps';
-import { attack, buildingAt, buy, capture, endTurn, forecast, moveUnit, reachable, soCon, spawn, State, unitAt } from '../src/core/rules';
+import { approachTiles, attack, buildingAt, buy, capture, endTurn, forecast, moveUnit, reachable, soCon, spawn, State, unitAt } from '../src/core/rules';
 
 const noDodge = () => 0.999;
 const blank = (): State => {
@@ -99,5 +99,56 @@ describe('chiếm nhà, gọi quân, lượt', () => {
     const u = buy(s, buildingAt(s, 6, 14)!, 'kien')!;
     expect(u).toBeTruthy();
     expect(moveUnit(s, u, 6, 15)).toBe(false);
+  });
+});
+
+describe('ô sát để đánh sau khi đi (I-666)', () => {
+  it('địch ở xa mà đánh được: chọn ô sát nó trong tầm đi, ít bước nhất khi bị trả ngang nhau', () => {
+    const s = blank();
+    const meo = spawn(s, 'meo', 'trong-nha', 5, 13);
+    const soc = spawn(s, 'soc', 'ngoai-vuon', 5, 10);
+    const a = approachTiles(s, meo, reachable(s, meo)).get(soc.uid)!;
+    expect(a).toBeTruthy();
+    expect(Math.abs(a.x - 5) + Math.abs(a.y - 10), 'ô phải sát địch').toBe(1);
+    expect([a.x, a.y]).toEqual([5, 11]); // 2 bước, các ô sát khác tốn nhiều hơn
+    expect([meo.x, meo.y], 'hàm không làm quân dịch chỗ').toEqual([5, 13]);
+  });
+
+  it('địch đã đứng sát thì không có trong kết quả', () => {
+    const s = blank();
+    const meo = spawn(s, 'meo', 'trong-nha', 5, 13);
+    const soc = spawn(s, 'soc', 'ngoai-vuon', 5, 12);
+    expect(approachTiles(s, meo, reachable(s, meo)).has(soc.uid)).toBe(false);
+  });
+
+  it('địch không đánh được (xe tăng không bắn quân bay) thì không có trong kết quả', () => {
+    const s = blank();
+    const meo = spawn(s, 'meo', 'trong-nha', 5, 13);
+    const vet = spawn(s, 'chim-se', 'ngoai-vuon', 5, 10);
+    expect(approachTiles(s, meo, reachable(s, meo)).has(vet.uid)).toBe(false);
+  });
+
+  it('ô sát ở ngoài tầm đi thì bỏ; không ô nào tới được thì không có kết quả', () => {
+    const s = blank();
+    const kien = spawn(s, 'kien', 'trong-nha', 5, 13); // 3 bước
+    const soc = spawn(s, 'soc', 'ngoai-vuon', 5, 4); // rất xa
+    expect(approachTiles(s, kien, reachable(s, kien)).has(soc.uid)).toBe(false);
+  });
+
+  it('chọn ô bị đánh trả ít nhất, không chỉ ô gần nhất', () => {
+    const s = blank();
+    const meo = spawn(s, 'meo', 'trong-nha', 5, 13);
+    const soc = spawn(s, 'soc', 'ngoai-vuon', 5, 10);
+    s.terrain[10][4] = 'tham'; // thảm cho Thủ +10: đứng đó bị trả ít hơn
+    const reach = reachable(s, meo);
+    const a = approachTiles(s, meo, reach).get(soc.uid)!;
+    let min = Infinity;
+    for (const [x, y] of [[4, 10], [6, 10], [5, 9], [5, 11]]) {
+      if (reach.get(x + ',' + y) === undefined) continue;
+      meo.x = x; meo.y = y;
+      min = Math.min(min, forecast(s, meo, soc).back);
+    }
+    meo.x = 5; meo.y = 13;
+    expect(a.back, 'ô được chọn có đòn đánh trả thấp nhất trong các ô tới được').toBe(min);
   });
 });

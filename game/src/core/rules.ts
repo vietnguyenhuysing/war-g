@@ -145,6 +145,33 @@ export function attackTargets(s: State, u: Unit): Unit[] {
   return s.units.filter(t => t.side !== u.side && adjacent(t, u) && canHit(u, t));
 }
 
+export interface Approach { x: number; y: number; cost: number; back: number }
+/**
+ * Với mỗi kẻ địch mà quân u đánh được sau khi đi (I-666, D-119): ô sát nó trong tầm đi của u mà u nên đứng để đánh.
+ * Chọn ô bị đánh trả ít nhất; bằng nhau thì ô đi ít bước nhất; bằng nữa thì ô Thủ cao nhất.
+ * Kẻ địch đã đứng sát u rồi thì không có trong kết quả (đánh ngay được, không cần đi). reach là kết quả của reachable(s, u).
+ */
+export function approachTiles(s: State, u: Unit, reach: Map<string, number>): Map<number, Approach> {
+  const out = new Map<number, Approach>();
+  const ox = u.x, oy = u.y;
+  try {
+    for (const e of s.units) {
+      if (e.side === u.side || !canHit(u, e) || adjacent(u, e)) continue;
+      let best: (Approach & { thu: number }) | null = null;
+      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        const x = e.x + dx, y = e.y + dy;
+        const cost = reach.get(key(x, y));
+        if (cost === undefined) continue; // ô này quân u không tới được (hoặc đang có quân khác đứng)
+        u.x = x; u.y = y; // đặt tạm để Thủ theo ô và đòn đánh trả tính đúng từ ô đó
+        const back = forecast(s, u, e).back, thu = thuOf(s, u, e);
+        if (!best || back < best.back || (back === best.back && (cost < best.cost || (cost === best.cost && thu > best.thu)))) best = { x, y, cost, back, thu };
+      }
+      if (best) out.set(e.uid, { x: best.x, y: best.y, cost: best.cost, back: best.back });
+    }
+  } finally { u.x = ox; u.y = oy; }
+  return out;
+}
+
 export interface AttackResult { hit: HitResult; back: HitResult | null; killed: Unit[] }
 export function attack(s: State, att: Unit, def: Unit, rng: Rng = Math.random): AttackResult | null {
   if (att.done || att.fresh || att.side !== s.side || s.winner) return null;

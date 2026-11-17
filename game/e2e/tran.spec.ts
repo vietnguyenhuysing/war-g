@@ -67,6 +67,36 @@ test('chạm thẳng vào địch đứng sát thì đánh được ngay, không
   expect((await snap(page)).units.find(u => u.sp === 'meo' && u.x === 5 && u.y === 13)?.done, 'mèo không đi mà đã đánh xong').toBe(true);
 });
 
+test('chạm địch ở xa mà đánh được sau khi đi: quân tự đi tới ô sát, hiện dự báo, bấm Đánh! thì đánh (I-666)', async ({ page }) => {
+  await setup(page, "const soc = sc.s.units.find(u => u.sp === 'soc'); soc.x = 5; soc.y = 10;");
+  await tapTile(page, 5, 13); // chọn mèo
+  await expectMode(page, 'select');
+  const truoc = (await snap(page)).units.find(u => u.sp === 'soc' && u.x === 5 && u.y === 10)!;
+  await tapTile(page, 5, 10); // chạm con sóc ở xa (3 ô)
+  await expectMode(page, 'target'); // đã đi tới, đang hiện dự báo, chưa đánh
+  const giua = await snap(page);
+  expect(giua.units.some(u => u.sp === 'meo' && u.x === 5 && u.y === 11 && !u.done), 'mèo đã đi tới ô sát con sóc').toBe(true);
+  expect(giua.units.find(u => u.sp === 'soc' && u.x === 5 && u.y === 10)!.hp, 'chưa đánh thì chưa mất máu').toBe(truoc.hp);
+  await tapRow(page, 1, 2); // Quay lại, Đánh!
+  await expectMode(page, 'idle');
+  const sau = (await snap(page)).units.find(u => u.sp === 'soc' && u.x === 5 && u.y === 10);
+  expect(sau ? sau.hp : 0).toBeLessThan(truoc.hp);
+});
+
+test('chạm địch ở xa rồi Quay lại và Huỷ thì quân về chỗ cũ, chưa mất lượt (I-666)', async ({ page }) => {
+  await setup(page, "const soc = sc.s.units.find(u => u.sp === 'soc'); soc.x = 5; soc.y = 10;");
+  await tapTile(page, 5, 13);
+  await tapTile(page, 5, 10);
+  await expectMode(page, 'target');
+  await tapRow(page, 0, 2); // Quay lại
+  await expectMode(page, 'action');
+  await tapRow(page, 2, 3); // Đánh, Chờ, Huỷ
+  await expectMode(page, 'idle');
+  const s = await snap(page);
+  expect(s.units.some(u => u.sp === 'meo' && u.x === 5 && u.y === 13 && !u.done), 'mèo về chỗ cũ, còn đi được').toBe(true);
+  expect(s.units.find(u => u.sp === 'soc' && u.x === 5 && u.y === 10)).toBeTruthy();
+});
+
 // Bảng nhỏ thông tin ô (I-665): đọc từ cảnh trận (chỉ có khi chạy dev)
 const tipOf = (page: any) =>
   page.evaluate(() => {

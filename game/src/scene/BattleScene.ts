@@ -6,7 +6,7 @@ import { BUILDING, RULES, SIDE_NAME, Side, TERRAIN, speciesById } from '../core/
 import { DEFAULT_MAP, newGame } from '../core/maps';
 import { MapDef } from '../core/mapdef';
 import {
-  Building, State, Unit, attack, attackTargets, buildable, buildingAt, buy, canCapture, capture, clone, endTurn,
+  Approach, Building, State, Unit, approachTiles, attack, attackTargets, buildable, buildingAt, buy, canCapture, capture, clone, endTurn,
   forecast, key, maxHp, moveUnit, reachable, roundsLeft, soCon, sp, thuOf, unitAt, wait,
 } from '../core/rules';
 
@@ -37,7 +37,7 @@ const TERRAIN_COLOR = { san: 0xe8e0cc, tham: 0xd59a8f, gam: 0x8b7b66, dodac: 0x6
 
 type Mode =
   | { k: 'idle' }
-  | { k: 'select'; u: Unit; reach: Map<string, number> }
+  | { k: 'select'; u: Unit; reach: Map<string, number>; soon: Map<number, Approach> } // soon: địch ở xa mà đánh được sau khi đi, kèm ô sẽ đứng (I-666)
   | { k: 'action'; u: Unit }
   | { k: 'target'; u: Unit; targets: Unit[]; pick: Unit | null }
   | { k: 'buy'; b: Building }
@@ -473,6 +473,15 @@ export class BattleScene extends Phaser.Scene {
       else if (enemyReach?.has(key(x, y))) this.addB(this.add.rectangle(px, py, TILE - 2, TILE - 2, 0xe5534b, 0.25).setOrigin(0));
     }
     for (const u of s.units) this.drawUnit(u, targets.includes(u), m.k === 'target' && m.pick === u);
+    if (m.k === 'select') { // viền cam: địch ở xa, chạm vào thì quân tự đi tới đánh (I-666)
+      for (const uid of m.soon.keys()) {
+        const e = s.units.find(x => x.uid === uid);
+        if (!e) continue;
+        const { px, py } = this.tileXY(e.x, e.y);
+        this.addB(this.add.rectangle(px, py, TILE - 2, TILE - 2).setOrigin(0).setStrokeStyle(4, 0xff9800));
+        this.addB(this.add.text(px + 4, py + 2, '⚔', { ...txt(26, '#ff9800', true), fontFamily: `${FONT}, ${EMOJI}` }).setStroke('#ffffff', 4));
+      }
+    }
     const aiFocus = m.k === 'ai' && m.focus !== undefined ? s.units.find(u => u.uid === m.focus) : undefined;
     const sel = m.k === 'select' || m.k === 'action' || m.k === 'target' ? m.u : aiFocus;
     if (sel) {
@@ -624,6 +633,13 @@ export class BattleScene extends Phaser.Scene {
         this.info = this.forecastInfo(m.u, sat);
         return this.setMode({ k: 'target', u: m.u, targets: attackTargets(s, m.u), pick: sat });
       }
+      const xa = u && u.side !== s.side ? m.soon.get(u.uid) : undefined;
+      if (u && xa) { // chạm kẻ địch ở xa mà đánh được sau khi đi: quân tự đi tới ô sát đã chọn rồi hiện dự báo (I-666, D-119)
+        this.pendingUndo = clone(s); // "Quay lại" rồi "Huỷ" đưa quân về chỗ cũ
+        moveUnit(s, m.u, xa.x, xa.y);
+        this.info = this.forecastInfo(m.u, u);
+        return this.setMode({ k: 'target', u: m.u, targets: attackTargets(s, m.u), pick: u });
+      }
       if (m.reach.has(key(x, y)) && (!u || u === m.u)) {
         this.pendingUndo = clone(s);
         moveUnit(s, m.u, x, y);
@@ -652,8 +668,10 @@ export class BattleScene extends Phaser.Scene {
     this.peek = null;
     this.tip = null;
     if (u && u.side === s.side && !u.done && !u.fresh) {
-      this.info = this.describe(u) + (attackTargets(s, u).length ? ' Chạm địch viền đỏ để đánh.' : '');
-      return this.setMode({ k: 'select', u, reach: reachable(s, u) });
+      const reach = reachable(s, u), soon = approachTiles(s, u, reach), now = attackTargets(s, u).length > 0;
+      const hint = now && soon.size ? ' Đỏ: đánh ngay. Cam: tự đi tới đánh.' : now ? ' Chạm địch viền đỏ để đánh.' : soon.size ? ' Chạm địch viền cam: tự đi tới đánh.' : '';
+      this.info = this.describe(u) + hint;
+      return this.setMode({ k: 'select', u, reach, soon });
     }
     if (u) {
       this.info = this.describe(u) + (u.side !== s.side ? ' Vùng đỏ là chỗ nó đi tới được.' : u.fresh ? ' Mới gọi, lượt sau mới đi được.' : ' Đã hành động lượt này.');
