@@ -5,6 +5,7 @@ import { MapDef } from './core/mapdef';
 // Chiều cao game theo tỷ lệ màn hình máy (bề rộng cố định 720), để không bỏ trống hai dải trên dưới (I-625).
 // Máy ngang hoặc máy tính bảng thì dừng ở 1200 và để hai bên trống.
 const el = document.getElementById('game')!;
+if (import.meta.env.DEV) document.body.style.background = '#ffffff';
 const fitHeight = () => Math.round(Math.min(1800, Math.max(1200, (W * el.clientHeight) / Math.max(1, el.clientWidth))));
 
 // ?map=<id> thì chơi bản đồ vẽ bằng công cụ (game/maps/<id>.json, D-114); không có thì dùng màn 4 vùng 1
@@ -22,7 +23,8 @@ async function start() {
     parent: 'game',
     width: W,
     height: H,
-    backgroundColor: '#1f2328',
+    // Bản dev để nền trắng: chỗ nào lộ trắng là giao diện bị hở
+    backgroundColor: import.meta.env.DEV ? '#ffffff' : '#1f2328',
     scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
     scene: [BattleScene],
   });

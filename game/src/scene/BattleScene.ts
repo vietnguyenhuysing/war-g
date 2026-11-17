@@ -105,6 +105,7 @@ export class BattleScene extends Phaser.Scene {
       if (p.x >= BX && p.x < BX + VW && p.y >= BY && p.y < BY + VH) this.zoomAt(p.x, p.y, cam.zoom * (dy > 0 ? 0.9 : 1.1));
     });
     cam.setZoom(this.startZoom);
+    this.fitBounds();
     this.focusHome();
     this.redraw();
   }
@@ -115,6 +116,7 @@ export class BattleScene extends Phaser.Scene {
     this.cameras.main.setViewport(BX, BY, VW, VH);
     this.ui.setSize(W, H);
     this.cameras.main.setZoom(this.startZoom); // cỡ ô trên màn hình đổi theo máy, nên về lại mức vừa tay
+    this.fitBounds();
     this.redraw();
   }
 
@@ -177,8 +179,15 @@ export class BattleScene extends Phaser.Scene {
   /** Một đơn vị game bằng bao nhiêu điểm trên màn hình máy. */
   get pt() { return this.scale.displaySize.width / W || 0.52; }
   /** Thu nhỏ tới khi thấy trọn bản đồ, nhưng ô không nhỏ hơn PT_MIN điểm để còn chạm trúng. */
-  get minZoom() { return Math.min(this.maxZoom, Math.max(Math.min(1, VW / (this.s.w * TILE), VH / (this.s.h * TILE)), PT_MIN / (TILE * this.pt))); }
-  get maxZoom() { return Math.max(1, PT_MAX / (TILE * this.pt)); }
+  // Thu nhỏ tới khi bản đồ vừa phủ kín khung nhìn (không để hở), và ô không nhỏ hơn PT_MIN điểm. Xem toàn cảnh thì dùng bản đồ thu nhỏ.
+  get minZoom() { return Math.max(VW / (this.s.w * TILE), VH / (this.s.h * TILE), PT_MIN / (TILE * this.pt)); }
+  get maxZoom() { return Math.max(1, PT_MAX / (TILE * this.pt), this.minZoom); }
+  /** Giới hạn cuộn; bản đồ nhỏ hơn khung nhìn (bản đồ rất nhỏ) thì đặt vào giữa. */
+  fitBounds() {
+    const cam = this.cameras.main, mw = this.s.w * TILE, mh = this.s.h * TILE;
+    const px = Math.max(0, (VW / cam.zoom - mw) / 2), py = Math.max(0, (VH / cam.zoom - mh) / 2);
+    cam.setBounds(-px, -py, mw + 2 * px, mh + 2 * py);
+  }
   get startZoom() { return Phaser.Math.Clamp(PT_START / (TILE * this.pt), this.minZoom, this.maxZoom); }
 
   /** Thu phóng mà giữ nguyên điểm trên bản đồ nằm dưới (sx, sy) của màn hình. */
@@ -188,6 +197,7 @@ export class BattleScene extends Phaser.Scene {
     const wx = cam.scrollX + (VW / 2) * (1 - 1 / cam.zoom) + (sx - BX) / cam.zoom;
     const wy = cam.scrollY + (VH / 2) * (1 - 1 / cam.zoom) + (sy - BY) / cam.zoom;
     cam.setZoom(z);
+    this.fitBounds();
     cam.setScroll(wx - (VW / 2) * (1 - 1 / z) - (sx - BX) / z, wy - (VH / 2) * (1 - 1 / z) - (sy - BY) / z);
   }
 
@@ -221,6 +231,11 @@ export class BattleScene extends Phaser.Scene {
 
   drawTop() {
     const s = this.s, side = s.side;
+    const bg = 0x1f2328;
+    this.add2(this.add.rectangle(0, 0, W, BY, bg).setOrigin(0));
+    this.add2(this.add.rectangle(0, BY, BX, VH, bg).setOrigin(0));
+    this.add2(this.add.rectangle(BX + VW, BY, W - BX - VW, VH, bg).setOrigin(0));
+    this.add2(this.add.rectangle(0, BY + VH, W, H - BY - VH, bg).setOrigin(0));
     this.add2(this.add.rectangle(0, 0, W, BY - 8, 0x2b3138).setOrigin(0));
     this.add2(this.add.rectangle(16, 16, 18, 72, COLOR[side]).setOrigin(0));
     this.add2(this.add.text(46, 12, `Lượt của ${SIDE_NAME[side]}`, txt(32, '#ffffff', true)));

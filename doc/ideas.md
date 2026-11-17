@@ -886,3 +886,5 @@ Tài liệu nhiều lên, sắp không biết thông tin nằm ở trang nào.
 | I-631 | 2026-11-17 | Cầm máy ngang thì hiện nhắc "xoay dọc máy để chơi", vì game chỉ có màn hình dọc (D-012) | mới | Lúc thử máy ngang, game chỉ chiếm một dải giữa màn hình |
 | I-632 | 2026-11-17 | Khi có màn tạm dừng, cài đặt, xác nhận thì quản lý màn hình theo kiểu chồng (mở là đặt lên trên, quay lại là bỏ lớp trên cùng; chỉ lớp trên cùng nhận chạm) | mới | Skill game-ui-ux; hiện mới có một lớp phủ mỗi lúc |
 | I-633 | 2026-11-17 | Cho chỉnh cỡ chữ trong cài đặt (tới 200%) | mới | Skill game-ui-ux, hướng dẫn trợ năng của Xbox |
+| I-634 | 2026-11-17 | Bản chạy thử (dev) để nền ngoài game màu trắng, khung quanh bản đồ tô tối: chỗ nào lộ trắng là giao diện bị hở | đã làm | Chủ dự án yêu cầu sau khi thấy dải hở bên phải bản đồ khi thu nhỏ |
+| I-635 | 2026-11-17 | Thu nhỏ chỉ tới khi bản đồ vừa phủ kín khung nhìn (không để hở một bên); muốn xem toàn cảnh thì dùng bản đồ thu nhỏ ở góc. Bản đồ rất nhỏ (nhỏ hơn khung nhìn) thì đặt vào giữa | đã làm | Sửa lỗi hở bên phải khi thu nhỏ hết cỡ; thay phần "thu nhỏ tới mức thấy trọn bản đồ" của I-616 |
