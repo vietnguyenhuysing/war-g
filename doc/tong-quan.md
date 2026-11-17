@@ -68,7 +68,7 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Sao đổi ra cấp chỉ huy, giá giãn dần; tạm thời vùng 1 là 2 sao một cấp | D-079 |
 | Vùng 1 mở nâng cấp từ màn 3; màn 1 và 2 chỉ dạy luật | D-080 |
 | Sao theo độ khó: mỗi màn ba độ khó, thắng Dễ 1 sao, Thường 2, Khó 3; bỏ sao theo thành tích | D-081 |
-| Ba độ khó chênh cấp địch: Thường +2, Khó +4 so với Dễ | D-082 |
+| Ba độ khó chênh cấp địch: Thường ít nhất +2, Khó ít nhất +4 so với Dễ; giãn dần theo vùng | D-082, D-108 |
 | Thứ tự mở độ khó: thắng Dễ mở màn sau và bản Thường, thắng Thường mở bản Khó; bản Khó thêm điều kiện khác ngoài cấp | D-083 |
 | Bảng nâng cấp bằng sao (cấp mở ô, sao nâng ô); máu, Công, Thủ nâng bằng cả sao và xu, trần là tổng các trần nhỏ (+37% máu và Công, +5 Thủ) | D-084 |
 | Cấp bảng sao tối đa 70, giá mỗi cấp 2, 6, 9, 12, 15, 19 theo dải; đầy bảng ở cấp 50 | D-085 |
@@ -92,6 +92,7 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Mỗi màn tối đa 99 lượt, hết lượt là thua; màn có giới hạn riêng thì dùng giới hạn riêng | D-102 |
 | Hiện số lượt còn lại, đếm lùi từ giới hạn lượt của màn | D-106 |
 | Phá điều kiện của màn thì thua ngay, nói rõ lý do | D-107 |
+| Đường cấp địch 20 vùng (Dễ / Thường / Khó): vùng 1 là 1/3/5, vùng 20 là 6/11/13 | D-108 |
 
 Đang dùng nhưng chưa chốt số: công thức sát thương "số cá thể còn x Công x Khắc chế % x (100 − Thủ) %" (I-425) và toàn bộ con số ở trang [Chỉ số đơn vị](chi-so-dot-dau.md). Riêng mức tối đa của các chỉ số phần trăm đã chốt (D-050). Mức tối đa cho số con, tổng máu, sức đánh đang là đề xuất (I-457).
 

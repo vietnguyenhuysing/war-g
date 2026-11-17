@@ -1,6 +1,6 @@
 # Nâng cấp
 
-**Trạng thái:** viết lại ngày 2026-11-16 theo hai nhánh sao và xu. Đã chốt: có cày (D-076), thăng hạng (D-077), sao đổi ra cấp với giá giãn dần (D-079), vùng 1 mở nâng cấp từ màn 3 (D-080), sao theo ba độ khó (D-081 đến D-083), bảng nâng cấp bằng sao và trần cộng thêm (D-084), giá cấp tới cấp 70 (D-085), số xu và trần cấp binh chủng theo vùng (D-086), danh sách ô (D-087, D-088), thể lực (D-089, D-090), kỹ năng mang theo (D-091), cứu trợ khi kẹt (D-093). Thứ tự mở ô ở vùng 1 và đường cấp địch qua 20 vùng còn là đề xuất. Mọi con số nằm trong file cấu hình và chỉnh được (D-032).
+**Trạng thái:** viết lại ngày 2026-11-16 theo hai nhánh sao và xu. Đã chốt: có cày (D-076), thăng hạng (D-077), sao đổi ra cấp với giá giãn dần (D-079), vùng 1 mở nâng cấp từ màn 3 (D-080), sao theo ba độ khó (D-081 đến D-083), bảng nâng cấp bằng sao và trần cộng thêm (D-084), giá cấp tới cấp 70 (D-085), số xu và trần cấp binh chủng theo vùng (D-086), danh sách ô (D-087, D-088), thể lực (D-089, D-090), kỹ năng mang theo (D-091), cứu trợ khi kẹt (D-093). Đường cấp địch qua 20 vùng (D-108). Thứ tự mở ô ở vùng 1 còn là đề xuất. Mọi con số nằm trong file cấu hình và chỉnh được (D-032).
 
 Đây là chỗ game mình **cố ý khác game gốc**: game gốc không có cày, màn nào cũng chỉ so tài chiến thuật. Game mình là game điện thoại nên cần lý do để người chơi quay lại chơi tiếp mỗi ngày (D-076). Phần nào vẫn bám được game gốc thì bám (D-075). Các game mobile đã tra nằm ở trang [Game mobile](tham-khao-mobile.md).
 
@@ -24,7 +24,7 @@ Người không cày vẫn đi hết cốt truyện bằng bản Dễ, chỉ v�
 | | Dễ | Thường | Khó |
 |---|---|---|---|
 | Sao khi thắng | 1 | 2 | 3 |
-| Cấp địch | cấp của màn | cao hơn Dễ 2 cấp (khoảng +12% sức mạnh) | cao hơn Dễ 4 cấp (khoảng +25%) |
+| Cấp địch | cấp của màn | cao hơn Dễ ít nhất 2 cấp, giãn dần tới 5 cấp (D-108) | cao hơn Thường ít nhất 2 cấp, Dễ + 4 tới Dễ + 7 (D-108) |
 | Mở khi | thắng Dễ màn trước | thắng Dễ màn này | thắng Thường màn này |
 | Thêm | | | một điều kiện riêng của màn (I-553) |
 
@@ -254,12 +254,12 @@ Thông số từng loài, ghi máu cả đội / sức đánh (số con x Công)
 | Độ khó | Ai qua được | Cấp địch |
 |---|---|---|
 | Dễ | Người không cày | cấp của màn |
-| Thường | Người nâng cấp ở mức bình thường, chơi lại ít | Dễ + 2 (khoảng +12%) |
-| Khó | Người cày nhiều: binh chủng gần chạm trần của vùng, bảng sao đã nâng nhiều | Dễ + 4 (khoảng +25%), cộng điều kiện riêng |
+| Thường | Người nâng cấp ở mức bình thường, chơi lại ít | Dễ + 2 tới Dễ + 5 (D-108) |
+| Khó | Người cày nhiều: binh chủng gần chạm trần của vùng, bảng sao đã nâng nhiều | Dễ + 4 tới Dễ + 7 (D-108), cộng điều kiện riêng |
 
 Con số khớp nhau: người cày đầy hơn người không cày khoảng 25 tới 37% máu và Công (phần 6), gần bằng khoảng cách +25% của bản Khó. Quảng cáo nhân đôi xu (I-586) chỉ làm cày nhanh hơn; số xu (D-086) tính khi không xem quảng cáo.
 
-**Đường cấp địch qua 20 vùng** (đề xuất I-607, tính bằng tools/duong-cap-dich.js). Hướng thử trước đây (I-547, địch bản Dễ cao hơn người chơi bình thường 3 tới 4 cấp) đã bỏ.
+**Đường cấp địch qua 20 vùng** (đã chốt D-108, tính bằng tools/duong-cap-dich.js). Hướng thử trước đây (I-547, địch bản Dễ cao hơn người chơi bình thường 3 tới 4 cấp) đã bỏ.
 
 Cách tính: lấy phần trăm máu và Công mà ba kiểu người chơi có ở đầu mỗi vùng (từ cấp binh chủng và ô Máu, Công của bảng sao), rồi đặt cấp địch không vượt mức đó.
 
@@ -271,7 +271,7 @@ Cách tính: lấy phần trăm máu và Công mà ba kiểu người chơi có 
 
 Khoảng cách giữa người không cày và người cày nhiều tăng từ khoảng 3% (vùng 1) lên 22% (từ vùng 16), nhưng khoảng cách Khó so với Dễ cố định ở D-082 chỉ là +4 cấp, tức +12%. Giữ cố định thì cuối game người cày nhiều hơn bản Khó 10%, người bình thường hơn bản Thường 10%: hai độ khó trên thành dễ.
 
-**Đề xuất:** mỗi độ khó ngang sức một kiểu người chơi. Dễ ngang người không cày; Thường ngang người bình thường (ít nhất Dễ + 2); Khó ngang người cày nhiều (ít nhất Thường + 2). Khoảng cách vì thế giãn dần: Thường từ Dễ + 2 lên Dễ + 5, Khó từ Dễ + 4 lên Dễ + 7.
+**Đã chốt (D-108):** mỗi độ khó ngang sức một kiểu người chơi. Dễ ngang người không cày; Thường ngang người bình thường (ít nhất Dễ + 2); Khó ngang người cày nhiều (ít nhất Thường + 2). Khoảng cách vì thế giãn dần: Thường từ Dễ + 2 lên Dễ + 5, Khó từ Dễ + 4 lên Dễ + 7.
 
 | Vùng | Dễ | Thường | Khó |
 |---|---|---|---|
@@ -324,5 +324,4 @@ Mỗi ngày hồi đủ khoảng 30 trận Thường, trong khi một trận th�
 ## 10. Còn để quyết
 
 - Tên của xu.
-- Đường cấp địch qua 20 vùng (D-078, I-547).
 - Trợ lực khi kẹt: tạm chưa có (D-105), xét lại sau khi chơi thử.
