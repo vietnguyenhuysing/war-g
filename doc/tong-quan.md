@@ -84,6 +84,7 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Màn 1 tới 3 vùng 1 là màn làm quen: một độ khó, thắng là 3 sao, không quét nhanh | D-095 |
 | Màn 4 vùng 1 có 2 nguồn xăng; bản Khó cả hai ở gần địch, một nguồn chuột chiếm sẵn | D-096 |
 | Bản Khó màn 5 vùng 1: thêm xe jeep sóc canh trời sau hai gấu mèo, phải dụ ra rồi diệt | D-097 |
+| Bản Khó màn 6 vùng 1 (màn thủ): mất nhà nào cũng thua | D-098 |
 
 Đang dùng nhưng chưa chốt số: công thức sát thương "số cá thể còn x Công x Khắc chế % x (100 − Thủ) %" (I-425) và toàn bộ con số ở trang [Chỉ số đơn vị](chi-so-dot-dau.md). Riêng mức tối đa của các chỉ số phần trăm đã chốt (D-050). Mức tối đa cho số con, tổng máu, sức đánh đang là đề xuất (I-457).
 

@@ -64,7 +64,7 @@ Mục tiêu (D-094): bản Dễ qua được khi không cày, bản Thường kh
 | 1, 2, 3 | Màn làm quen: một độ khó, thắng là 3 sao (D-095) | Không có bản Khó | Chơi lại bài làm quen không dạy thêm gì |
 | 4 | 2 nguồn xăng cách đều hai phe | **Cả 2 nguồn xăng ở gần địch, một nguồn có chuột chiếm sẵn** (D-096) | Phải giành xăng trước khi đánh lớn. Không ép: 2 mèo có sẵn vẫn đủ hạ gấu mèo, nhà lớn vẫn cho 10 xăng mỗi vòng |
 | 5 | Như thiết kế: địch không có xe jeep, không có trực thăng | **Thêm 1 xe jeep sóc đứng sau hai gấu mèo** (D-097). Lượt địch, sóc đi qua hành lang săn trực thăng trong tầm | Phải dùng vẹt nhỏ làm mồi ở chỗ mèo hoặc chó canh sẵn, dụ sóc ra rồi diệt, sau đó trực thăng mới vào. Giả lập: vẹt nhỏ đánh sóc thắng 0 đến 1%, mèo đánh sóc thắng 100% sau 1 vòng |
-| 6 | Giữ nhà lớn qua 10 lượt, hoặc chiếm nhà ở cửa sổ | **Mất nhà nào của mình cũng là thua** | Phòng thủ cả ba nhà chứ không chỉ nhà lớn |
+| 6 | Giữ nhà lớn qua 10 lượt, hoặc chiếm nhà ở cửa sổ | **Mất nhà nào của mình cũng là thua** (D-098) | Phòng thủ cả ba nhà chứ không chỉ nhà lớn. Chim sẻ không chiếm được nhà, chuột chiếm chậm nên luôn kịp quay về cứu. Chỉnh tiếp sau khi chơi thử |
 | 7 | Chiếm hết 3 nhà trong 8 lượt | **Trong 6 lượt** | Câu đố chặt hơn, gần như phải tìm đúng lời giải |
 | 8 | Như thiết kế | **Không được mất bồ câu, không gọi thêm bồ câu** | Hộ tống: thả quân ở chỗ an toàn |
 | 9 | Ngỗng tới từ lượt 4 | **Ngỗng tới từ lượt 2** | Phải canh sau lưng ngay từ đầu |
