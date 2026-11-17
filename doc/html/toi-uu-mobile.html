@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tối ưu và danh sách kiểm tra cho game mobile</title>
+<!-- Sinh từ doc/toi-uu-mobile.md bằng: node tools/gen-doc-html.js. Đừng sửa tay. -->
+<style>
+:root{--bg:#f6f3ea;--ink:#23211c;--muted:#6a6558;--line:#d6cfbc;--panel:#fffdf7;--head:#efe9d9;--link:#1c5cab;--hl:#fff3b0;
+--p-new:#dbe9fb;--p-new-i:#1c4f8f;--p-review:#fde7c2;--p-review-i:#8a5300;--p-fixed:#cfeccf;--p-fixed-i:#1f6a1f;--p-done:#a9dba9;--p-done-i:#174f17;
+--p-hold:#e6e2d8;--p-hold-i:#5c574b;--p-drop:#f6d0d0;--p-drop-i:#8c2020;--p-draft:#e4dcf9;--p-draft-i:#4b3290;--p-ask:#ffe27a;--p-ask-i:#5a4600;
+--h1:#dbe9fb;--h2:#a9cbf3;--h3:#6fa5e8;--h4:#2a78d6;--h5:#1c5cab;--h0:#f2efe6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1e22;--ink:#ecebe6;--muted:#a5a39b;--line:#3c3e46;--panel:#26282e;--head:#2e3037;--link:#86b6ef;--hl:#4a4320;
+--p-new:#1d3557;--p-new-i:#b9d4f7;--p-review:#4a3713;--p-review-i:#f5d08a;--p-fixed:#1f3d22;--p-fixed-i:#a8dfa8;--p-done:#2b5a2b;--p-done-i:#d4f2d4;
+--p-hold:#36363a;--p-hold-i:#c4c1b8;--p-drop:#4a2222;--p-drop-i:#f2b3b3;--p-draft:#33295a;--p-draft-i:#d2c6f7;--p-ask:#5a4a10;--p-ask-i:#ffe9a0;
+--h1:#1d3557;--h2:#1c4f8f;--h3:#2a78d6;--h4:#5598e7;--h5:#a9cbf3;--h0:#2a2b30}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:90%;margin:0 auto;padding:16px 16px 48px}
+h1{font-size:28px;line-height:1.25;margin:16px 0 8px}
+h2{font-size:22px;margin:36px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+h3{font-size:18px;margin:26px 0 8px}h4{font-size:16px;margin:20px 0 6px}
+h2,h3,h4,tr{scroll-margin-top:100px}
+.anchor{opacity:0;margin-left:-18px;width:18px;display:inline-block;color:var(--muted);text-decoration:none}
+h2:hover .anchor,h3:hover .anchor,h4:hover .anchor{opacity:1}
+a{color:var(--link)}a.code{font-variant-numeric:tabular-nums;white-space:nowrap;text-decoration:none;border-bottom:1px dotted var(--link)}
+code{background:var(--head);padding:1px 5px;border-radius:4px;font-size:.9em}
+pre{background:var(--panel);border:1px solid var(--line);padding:12px;border-radius:8px;overflow-x:auto}
+pre code{background:none;padding:0}
+blockquote{margin:12px 0;padding:4px 14px;border-left:4px solid var(--line);color:var(--muted)}
+hr{border:0;border-top:1px dashed var(--line);margin:32px 0}
+ul,ol{padding-left:24px}li{margin:3px 0}
+.tw{overflow-x:auto;margin:12px 0 18px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:15px}
+th,td{padding:7px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{position:sticky;top:0;background:var(--head);font-weight:700;z-index:1}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:color-mix(in srgb,var(--head) 60%,transparent)}
+tr:target td{background:var(--hl)!important}
+.tw.wide table{min-width:760px}
+td.c-code{white-space:nowrap;font-weight:600}td.c-code a{text-decoration:none}
+td.c-date{white-space:nowrap;font-variant-numeric:tabular-nums}
+td.c-none{color:var(--muted);text-align:center}
+.pill{display:inline-block;padding:1px 9px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+.p-new{background:var(--p-new);color:var(--p-new-i)}.p-review{background:var(--p-review);color:var(--p-review-i)}
+.p-fixed{background:var(--p-fixed);color:var(--p-fixed-i)}.p-done{background:var(--p-done);color:var(--p-done-i)}
+.p-hold{background:var(--p-hold);color:var(--p-hold-i)}.p-drop{background:var(--p-drop);color:var(--p-drop-i)}
+.p-draft{background:var(--p-draft);color:var(--p-draft-i)}.p-ask{background:var(--p-ask);color:var(--p-ask-i)}
+table.matrix td,table.matrix th{text-align:center}table.matrix td:first-child,table.matrix th:first-child{text-align:left}
+td.heat{font-weight:700;font-variant-numeric:tabular-nums}
+.h0{background:var(--h0)}.h1{background:var(--h1)}.h2{background:var(--h2)}.h3{background:var(--h3);color:#fff}.h4{background:var(--h4);color:#fff}.h5{background:var(--h5);color:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .h4,:root:not([data-theme="light"]) .h5{color:#0b0b0b}}
+details.toc{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:12px 0}
+details.toc summary{cursor:pointer;font-weight:700}
+details.toc ul{list-style:none;padding-left:0;margin:8px 0;columns:2 280px}
+details.toc li{break-inside:avoid}details.toc li.l3{padding-left:16px;font-size:14px}
+details.toc a{text-decoration:none}
+.filter{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0;position:sticky;top:50px;z-index:4;background:var(--bg);padding:6px 0}
+.filter input,.filter select{font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}
+.filter input{flex:1;min-width:180px}.filter .n{color:var(--muted);font-size:14px}
+.hide{display:none}
+footer{max-width:90%;margin:0 auto;padding:0 16px 32px;color:var(--muted);font-size:13px}
+@media (max-width:700px){main,footer{max-width:none}}
+@media (max-width:600px){body{font-size:15px}h1{font-size:24px}h2{font-size:20px}table{font-size:14px}th,td{padding:6px 8px}}
+
+.lc-wrap{--lc-in:#2a78d6;--lc-out:#3f8a3a;--lc-up:#1f6a1f;--lc-up-bg:#e3f4e1;--lc-down:#a12d2d;--lc-down-bg:#fbe5e3;--lc-bar:#5b7fae}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .lc-wrap{--lc-in:#5598e7;--lc-out:#6dbb66;--lc-up:#9fdc98;--lc-up-bg:#1f3d22;--lc-down:#f2a7a7;--lc-down-bg:#4a2222;--lc-bar:#7fa3d1}}
+:root[data-theme="dark"] .lc-wrap{--lc-in:#5598e7;--lc-out:#6dbb66;--lc-up:#9fdc98;--lc-up-bg:#1f3d22;--lc-down:#f2a7a7;--lc-down-bg:#4a2222;--lc-bar:#7fa3d1}
+.lc-jump{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.lc-jump a{display:inline-flex;gap:5px;align-items:center;padding:3px 10px;border:1px solid var(--line);border-radius:999px;background:var(--panel);text-decoration:none;font-size:14px;color:var(--ink)}
+.lc-pair{margin:18px 0}.lc-pair-h{font-weight:700;color:var(--muted);font-size:14px;text-transform:uppercase;letter-spacing:.04em;margin:0 0 6px}
+.lc-pair-g{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lc-card{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-top:4px solid var(--lc-side);border-radius:10px;padding:12px 14px;scroll-margin-top:100px;min-width:0;text-align:left}
+.lc-card:target{box-shadow:0 0 0 3px var(--hl,#ffd84d)}
+.lc-trong-nha{--lc-side:var(--lc-in)}.lc-ngoai-vuon{--lc-side:var(--lc-out)}
+.lc-card header{display:flex;gap:10px;align-items:center}
+.lc-ic{font-size:34px;line-height:1}
+.lc-card h4{margin:0;font-size:20px;line-height:1.3}
+.lc-sub{font-size:13px;color:var(--muted)}
+.lc-trait{margin:8px 0 4px;font-style:italic}
+.lc-pm{margin:4px 0 10px;display:flex;flex-wrap:wrap;gap:6px;font-size:14px}
+.lc-pm span{padding:1px 8px;border-radius:999px;font-weight:600}
+.lc-up{color:var(--lc-up)}.lc-down{color:var(--lc-down)}
+.lc-pm .lc-up{background:var(--lc-up-bg)}.lc-pm .lc-down{background:var(--lc-down-bg)}
+.lc-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}
+.lc-tile{border:1px solid var(--line);border-radius:8px;padding:5px 8px;background:var(--bg);min-width:0}
+.lc-tile span{display:block;font-size:12px;color:var(--muted)}
+.lc-tile b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.lc-tile small{display:block;font-size:12px;color:var(--muted)}
+.lc-tile.lc-up{background:var(--lc-up-bg);border-color:var(--lc-up)}.lc-tile.lc-down{background:var(--lc-down-bg);border-color:var(--lc-down)}
+.lc-bars{display:grid;gap:7px;margin:0 0 12px}
+.lc-bar{display:grid;grid-template-columns:7.2em 1fr auto;align-items:center;column-gap:8px;font-size:14px}
+.lc-bl{color:var(--muted)}
+.lc-track{position:relative;height:10px;border-radius:999px;background:var(--bg);border:1px solid var(--line);overflow:hidden}
+.lc-track i{position:absolute;left:0;top:0;bottom:0;background:var(--lc-bar);border-radius:999px}
+.lc-track em{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--ink);opacity:.6}
+.lc-bar b{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.lc-bar small{grid-column:2/4;font-size:12px;color:var(--muted);line-height:1.3}
+.lc-bar.lc-up i{background:var(--lc-up)}.lc-bar.lc-down i{background:var(--lc-down)}
+.lc-bar.lc-up b{color:var(--lc-up)}.lc-bar.lc-down b{color:var(--lc-down)}
+.lc-kv{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;column-gap:16px;font-size:14px}
+.lc-kv li{display:flex;flex-wrap:wrap;gap:0 8px;justify-content:space-between;border-bottom:1px dotted var(--line);padding:3px 0;margin:0}
+.lc-kv li span{color:var(--muted)}.lc-kv li small{flex-basis:100%;color:var(--muted);font-size:12px}
+.lc-embed{border:1px solid var(--line);border-left:4px solid var(--lc-side);border-radius:8px;padding:10px 12px;margin:12px 0;background:var(--panel)}
+.lc-embed-h{margin:0 0 6px;font-size:14px}
+@media (max-width:760px){.lc-pair-g{grid-template-columns:1fr}}
+@media (max-width:420px){.lc-kv{grid-template-columns:1fr}.lc-tiles{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<!--dl-nav--><style>
+.dl-bar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:6px;padding:6px 10px;
+  background:var(--panel,#fffdf7);border-bottom:1px solid var(--line,#d6cfbc);font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink,#23211c)}
+.dl-nav{display:flex;gap:2px;align-items:center;overflow-x:auto;scrollbar-width:thin;flex:1;min-width:0}
+.dl-nav .g{flex:none;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted,#6a6558);margin:0 2px 0 10px}
+.dl-nav .g:first-child{margin-left:0}
+.dl-nav a{flex:none;padding:4px 9px;border-radius:999px;text-decoration:none;color:var(--ink,#23211c);white-space:nowrap}
+.dl-nav a:hover{background:var(--line-soft,#e4ddca)}
+.dl-nav a.on{background:var(--ink,#23211c);color:var(--panel,#fffdf7);font-weight:700}
+.dl-nav a.home{font-weight:700}
+.dl-nav a.st-cu,.dl-nav a.st-mot-phan{opacity:.8}
+.dl-find{position:relative;flex:none}
+.dl-find input{font:inherit;width:190px;padding:5px 10px;border:1px solid var(--line,#d6cfbc);border-radius:999px;background:var(--bg,#f6f3ea);color:var(--ink,#23211c)}
+.dl-res{position:absolute;right:0;top:calc(100% + 6px);width:min(560px,calc(100vw - 20px));max-height:70vh;overflow:auto;background:var(--panel,#fffdf7);
+  border:1px solid var(--line,#d6cfbc);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.18);padding:6px;display:none}
+.dl-res.open{display:block}
+.dl-res a{display:block;padding:7px 9px;border-radius:8px;text-decoration:none;color:var(--ink,#23211c)}
+.dl-res a:hover,.dl-res a.sel{background:var(--line-soft,#e4ddca)}
+.dl-res .p{font-size:12px;font-weight:700;color:var(--muted,#6a6558)}
+.dl-res .x{font-size:14px}
+.dl-res mark{background:#ffe27a;color:#23211c;border-radius:3px}
+.dl-res .none{padding:8px;color:var(--muted,#6a6558)}
+.dl-st{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;padding:6px 14px;font:13px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;border-bottom:1px solid var(--line,#d6cfbc)}
+.dl-st b{padding:1px 8px;border-radius:999px;font-size:12px;white-space:nowrap}
+.dl-st.st-dung{background:#e3f3e3;color:#1f4d1f}.dl-st.st-dung b{background:#a9dba9}
+.dl-st.st-mot-phan{background:#fdf0d5;color:#5c3c00}.dl-st.st-mot-phan b{background:#f5d08a}
+.dl-st.st-cu{background:#f8dddd;color:#6b1a1a}.dl-st.st-cu b{background:#f0a9a9}
+.dl-st.st-nhap{background:#ece6fb;color:#3a2a75}.dl-st.st-nhap b{background:#d2c6f7}
+.dl-st a{color:inherit}
+a.dl-code{white-space:nowrap;text-decoration:none;border-bottom:1px dotted currentColor;color:inherit}
+@media (max-width:640px){.dl-find input{width:110px}.dl-find input:focus{width:170px}}
+</style><div class="dl-bar"><nav class="dl-nav" aria-label="Các trang tài liệu"><span class="g">Bắt đầu</span><a href="brainstorm.html" class="home st-dung">★ Brainstorm</a><a href="tong-quan.html" class="st-dung">Tổng quan</a><span class="g">Thiết kế</span><a href="chi-so-dot-dau.html" class="st-dung">Chỉ số đơn vị</a><a href="vung-1.html" class="st-dung">Vùng 1</a><a href="cong-trinh.html" class="st-dung">Công trình</a><a href="nang-cap.html" class="st-nhap">Nâng cấp</a><a href="regions.html" class="st-mot-phan">20 vùng</a><a href="animals.html" class="st-mot-phan">Con vật</a><a href="game-design.html" class="st-mot-phan">Thiết kế tổng</a><a href="units.html" class="st-mot-phan">Binh chủng (kho)</a><a href="gameplay.html" class="st-cu">Gameplay</a><span class="g">Sổ sách</span><a href="ideas.html" class="st-dung">Ý tưởng</a><a href="decisions.html" class="st-dung">Quyết định</a><span class="g">Cách làm</span><a href="roadmap.html" class="st-nhap">Lịch phase</a><a href="design-principles.html" class="st-nhap">Tiêu chí game hay</a><a href="quy-tac.html" class="st-dung">Quy tắc làm việc</a><a href="tham-khao-mobile.html" class="st-dung">Game mobile</a><a href="toi-uu-mobile.html" class="on st-nhap" aria-current="page">Tối ưu điện thoại</a><a href="reference.html" class="st-dung">Tham khảo</a></nav><div class="dl-find"><input id="dl-q" type="search" placeholder="Tìm mọi trang…" autocomplete="off" aria-label="Tìm trong mọi trang"><div class="dl-res" id="dl-res" role="listbox"></div></div></div><div class="dl-st st-nhap"><b>Bản nháp</b><span>Kế hoạch tối ưu chống nóng máy và danh sách kiểm tra game mobile; chưa làm. Đã chốt gì và tìm ở đâu: <a href="tong-quan.html">Tổng quan</a>.</span></div><!--/dl-nav-->
+<main>
+<h1>Tối ưu và danh sách kiểm tra cho game mobile</h1>
+<details class="toc" open><summary>Các phần trong trang</summary><ul><li class="l2"><a href="#1-tom-tat">1. Tóm tắt</a></li><li class="l2"><a href="#2-so-do-hien-tai-2026-11-17">2. Số đo hiện tại (2026-11-17)</a></li><li class="l2"><a href="#3-ke-hoach-toi-uu">3. Kế hoạch tối ưu</a></li><li class="l2"><a href="#4-do-tren-dien-thoai-that">4. Đo trên điện thoại thật</a></li><li class="l2"><a href="#5-danh-sach-kiem-tra-mot-game-mobile-tot">5. Danh sách kiểm tra một game mobile tốt</a></li><li class="l3"><a href="#hieu-nang-pin-nhiet">Hiệu năng, pin, nhiệt</a></li><li class="l3"><a href="#man-hinh-va-cham">Màn hình và chạm</a></li><li class="l3"><a href="#gian-doan-va-luu">Gián đoạn và lưu</a></li><li class="l3"><a href="#am-thanh-rung-cai-dat">Âm thanh, rung, cài đặt</a></li><li class="l3"><a href="#nguoi-moi-va-noi-dung">Người mới và nội dung</a></li><li class="l3"><a href="#on-dinh-va-bao-loi">Ổn định và báo lỗi</a></li><li class="l3"><a href="#len-google-play-can-tra-lai-quy-dinh-luc-lam-phase-7">Lên Google Play (cần tra lại quy định lúc làm phase 7)</a></li><li class="l3"><a href="#gian-lan-va-bao-mat">Gian lận và bảo mật</a></li><li class="l2"><a href="#6-thu-tu-de-xuat">6. Thứ tự đề xuất</a></li></ul></details>
+
+<p><strong>Trạng thái:</strong> kế hoạch, chưa làm. Viết ngày 2026-11-17 (<a class="code" href="ideas.html#I-641">I-641</a> đến <a class="code" href="ideas.html#I-650">I-650</a>). Số đo ở phần 2 là đo trên máy tính, phải đo lại trên điện thoại thật.</p>
+<p>Trang này có hai phần: kế hoạch để game chạy mát và ít hao pin (phần 1 đến 4), và danh sách những thứ một game mobile tốt cần có (phần 5), kèm tình trạng hiện tại của game mình.</p>
+<h2 id="1-tom-tat"><a class="anchor" href="#1-tom-tat">#</a>1. Tóm tắt</h2>
+<ul><li><strong>Game theo lượt thì phần lớn thời gian là đứng yên</strong> chờ người chơi suy nghĩ. Hiện game vẽ lại cả màn hình khoảng 45 đến 60 lần mỗi giây kể cả khi không có gì đổi. Đây là nguồn nóng máy và hao pin lớn nhất, và cũng dễ sửa nhất: <strong>chỉ vẽ khi có thay đổi</strong>.</li><li>Việc thứ hai là <strong>dừng hẳn khi app chạy ngầm</strong> (nghe điện thoại, chuyển app, tắt màn hình) và lưu ván lại.</li><li>Việc thứ ba là <strong>máy đánh không được làm đứng hình</strong>: tính nước đi chia nhỏ hoặc tính ở luồng riêng.</li><li>Các việc còn lại (gom hình, rút gọn thư viện) làm khi có hình thật và khi đóng gói app.</li></ul>
+<h2 id="2-so-do-hien-tai-2026-11-17"><a class="anchor" href="#2-so-do-hien-tai-2026-11-17">#</a>2. Số đo hiện tại (2026-11-17)</h2>
+<p>Đo bằng Chromium không giao diện trên máy tính Windows, khung 375 x 812, mật độ điểm ảnh 3. Điện thoại yếu hơn máy tính nhiều lần, nên các số này chỉ để so trước và sau khi sửa.</p>
+<div class="tw"><table><thead><tr><th>Chỉ số</th><th>Số đo</th><th>Nhận xét</th></tr></thead><tbody>
+<tr><td>Khung hình mỗi giây khi đứng yên</td><td>khoảng 45 (bình thường là 60)</td><td>Nên gần 0: không có gì đổi thì không cần vẽ</td></tr>
+<tr><td>Thời gian vẽ lại toàn bộ sau mỗi thao tác</td><td>khoảng 5 mili giây</td><td>Xoá rồi tạo lại khoảng 260 hình mỗi lần. Trên điện thoại có thể lên 20 đến 30 mili giây, đủ làm khựng một khung hình</td></tr>
+<tr><td>Số hình trên màn hình</td><td>khoảng 260</td><td>Ổn với bản đồ 12 x 16; bản đồ 30 x 20 sẽ gấp 3</td></tr>
+<tr><td>Bộ nhớ JavaScript</td><td>khoảng 31 MB</td><td>Ổn</td></tr>
+<tr><td>Ảnh nền (texture)</td><td>43, không tăng sau 50 lần vẽ lại</td><td>Không rò bộ nhớ ảnh</td></tr>
+<tr><td>Cỡ khung vẽ</td><td>720 x 1559 điểm ảnh</td><td>Vẽ ở độ phân giải thấp rồi phóng lên màn hình: nhẹ cho card đồ hoạ</td></tr>
+<tr><td>Dung lượng mã game</td><td>khoảng 1,5 MB (nén khoảng 0,35 MB)</td><td>Phần lớn là thư viện Phaser</td></tr>
+</tbody></table></div>
+<h2 id="3-ke-hoach-toi-uu"><a class="anchor" href="#3-ke-hoach-toi-uu">#</a>3. Kế hoạch tối ưu</h2>
+<div class="tw wide"><table><thead><tr><th>Ưu tiên</th><th>Việc</th><th>Vì sao</th><th>Đạt khi</th><th>Làm lúc</th></tr></thead><tbody>
+<tr><td>1</td><td><strong>Chỉ vẽ khi có thay đổi</strong> (<a class="code" href="ideas.html#I-641">I-641</a>): đứng yên thì cho vòng vẽ nghỉ; chạm, kéo, thu phóng, hiệu ứng thì đánh thức; hiệu ứng chạy xong thì nghỉ lại</td><td>Nguồn nóng máy lớn nhất</td><td>Đứng yên gần 0 khung hình mỗi giây</td><td>Ngay, trước máy đánh</td></tr>
+<tr><td>1</td><td><strong>Dừng khi chạy ngầm</strong> (<a class="code" href="ideas.html#I-642">I-642</a>): tab ẩn hoặc app vào nền thì dừng vẽ, dừng nhạc, lưu ván; mở lại thì vào đúng chỗ</td><td>Không hao pin khi không chơi; không mất ván khi có cuộc gọi</td><td>Chuyển app 1 phút rồi quay lại: ván còn nguyên, máy không nóng</td><td>Ngay</td></tr>
+<tr><td>1</td><td><strong>Card đồ hoạ chế độ tiết kiệm</strong> (<a class="code" href="ideas.html#I-643">I-643</a>): xin card đồ hoạ tiết kiệm điện, giới hạn tối đa 30 khung hình mỗi giây khi có hiệu ứng</td><td>Game theo lượt không cần 60 khung hình</td><td>Hiệu ứng vẫn mượt, máy mát hơn</td><td>Ngay</td></tr>
+<tr><td>1</td><td><strong>Máy đánh không làm đứng hình</strong> (<a class="code" href="ideas.html#I-644">I-644</a>): chia việc tính nước đi theo từng khung hình hoặc tính ở luồng riêng (Web Worker); giới hạn thời gian nghĩ mỗi lượt</td><td>Tính cả đội hình cùng lúc dễ đứng hình vài giây trên máy yếu</td><td>Lượt máy không có khoảng nào đứng hình quá 100 mili giây</td><td>Khi làm máy đánh</td></tr>
+<tr><td>2</td><td><strong>Không xoá vẽ lại toàn bộ</strong> (<a class="code" href="ideas.html#I-645">I-645</a>): giữ các hình, chỉ sửa cái đổi (ô tô vùng đi, quân vừa đi, thanh máu)</td><td>Bớt việc cho bộ thu gom rác, bớt khựng</td><td>Mỗi thao tác dưới 2 mili giây trên máy tính</td><td>Khi bản đồ lớn hơn hoặc thấy khựng</td></tr>
+<tr><td>2</td><td><strong>Gom hình vào một tấm (atlas), ảnh nén</strong> (<a class="code" href="ideas.html#I-646">I-646</a>): khi có hình thật (phase 4), gom hình nhân vật, ô, nhà vào vài tấm lớn; dùng định dạng nén; cỡ ảnh vừa đủ</td><td>Ít lần vẽ, ít bộ nhớ, tải nhanh</td><td>Dưới khoảng 20 lần vẽ mỗi khung</td><td>Phase 4</td></tr>
+<tr><td>2</td><td><strong>Chữ số bằng phông ảnh (bitmap font)</strong> (<a class="code" href="ideas.html#I-647">I-647</a>): số con trên quân, số lương thực</td><td>Mỗi chữ thường tạo một khung vẽ riêng, tốn bộ nhớ</td><td>Số trên quân không tạo khung vẽ mới</td><td>Phase 4</td></tr>
+<tr><td>3</td><td><strong>Rút gọn thư viện Phaser</strong> (<a class="code" href="ideas.html#I-648">I-648</a>): bản dựng chỉ gồm phần game dùng</td><td>Mã 1,5 MB, app tải và mở chậm hơn</td><td>Mã dưới 1 MB</td><td>Phase 7</td></tr>
+<tr><td>3</td><td><strong>Tải dần theo vùng</strong> (<a class="code" href="ideas.html#I-649">I-649</a>): hình và âm thanh của vùng nào tải khi vào vùng đó</td><td>Mở game nhanh, ít bộ nhớ</td><td>Mở game dưới 3 giây trên máy tầm trung</td><td>Phase 7</td></tr>
+</tbody></table></div>
+<h2 id="4-do-tren-dien-thoai-that"><a class="anchor" href="#4-do-tren-dien-thoai-that">#</a>4. Đo trên điện thoại thật</h2>
+<ul><li><strong>Máy thử:</strong> ít nhất một máy Android yếu (RAM 3 đến 4 GB, Android 10 hoặc 11) và một máy tầm trung. Game chạy tốt trên máy yếu thì mát trên máy tốt.</li><li><strong>Cách đo khi còn là trang web:</strong> cắm điện thoại vào máy tính qua cáp, bật gỡ lỗi USB, mở Chrome trên máy tính ở chrome://inspect để xem khung hình mỗi giây, thời gian vẽ, bộ nhớ ngay trên điện thoại.</li><li><strong>Cách đo khi đã là app (phase 7):</strong> công cụ đo hiệu năng của Android Studio (CPU, bộ nhớ, năng lượng).</li><li><strong>Thử nóng máy:</strong> chơi liền 20 đến 30 phút, ghi phần trăm pin trước và sau, sờ máy; thử cả khi bật chế độ tiết kiệm pin (máy sẽ hạ tốc độ).</li><li><strong>Thêm vào bài thử tự động</strong> (<a class="code" href="ideas.html#I-650">I-650</a>): một bài đo khung hình khi đứng yên và thời gian vẽ lại, báo hỏng nếu vượt ngưỡng, để không lỡ tay làm game nặng lên.</li></ul>
+<h2 id="5-danh-sach-kiem-tra-mot-game-mobile-tot"><a class="anchor" href="#5-danh-sach-kiem-tra-mot-game-mobile-tot">#</a>5. Danh sách kiểm tra một game mobile tốt</h2>
+<p>Cột &quot;Hiện tại&quot; là tình trạng ngày 2026-11-17. Phase theo trang Lịch phase.</p>
+<h3 id="hieu-nang-pin-nhiet"><a class="anchor" href="#hieu-nang-pin-nhiet">#</a>Hiệu năng, pin, nhiệt</h3>
+<div class="tw"><table><thead><tr><th>Mục</th><th>Hiện tại</th><th>Phase</th></tr></thead><tbody>
+<tr><td>Đứng yên thì không vẽ lại</td><td>chưa (phần 3)</td><td>ngay</td></tr>
+<tr><td>Chạy ngầm thì dừng hẳn</td><td>chưa</td><td>ngay</td></tr>
+<tr><td>Không đứng hình khi máy tính nước đi</td><td>chưa có máy đánh</td><td>2</td></tr>
+<tr><td>Chạy mượt trên máy Android yếu</td><td>chưa thử máy thật</td><td>2 trở đi</td></tr>
+<tr><td>Bộ nhớ không tăng dần khi chơi lâu</td><td>ảnh nền không tăng; chưa thử chơi lâu</td><td>3</td></tr>
+</tbody></table></div>
+<h3 id="man-hinh-va-cham"><a class="anchor" href="#man-hinh-va-cham">#</a>Màn hình và chạm</h3>
+<div class="tw"><table><thead><tr><th>Mục</th><th>Hiện tại</th><th>Phase</th></tr></thead><tbody>
+<tr><td>Nút đủ lớn (khoảng 44 đến 48 điểm), việc chính trong vùng ngón cái</td><td>có (<a class="code" href="ideas.html#I-625">I-625</a>, <a class="code" href="ideas.html#I-626">I-626</a>)</td><td>xong</td></tr>
+<tr><td>Chừa tai thỏ, thanh vuốt</td><td>có</td><td>xong</td></tr>
+<tr><td>Nhiều cỡ màn hình, xoay máy</td><td>có (<a class="code" href="ideas.html#I-630">I-630</a>); máy ngang chưa nhắc xoay dọc (<a class="code" href="ideas.html#I-631">I-631</a>)</td><td>3</td></tr>
+<tr><td>Không chỉ dùng màu để phân biệt</td><td>có (<a class="code" href="ideas.html#I-629">I-629</a>)</td><td>xong</td></tr>
+<tr><td>Khoá màn hình dọc khi là app</td><td>chưa</td><td>7</td></tr>
+<tr><td>Nút Quay lại của Android: lùi một bước hoặc hỏi thoát game, không thoát ngay</td><td>chưa</td><td>7</td></tr>
+</tbody></table></div>
+<h3 id="gian-doan-va-luu"><a class="anchor" href="#gian-doan-va-luu">#</a>Gián đoạn và lưu</h3>
+<div class="tw"><table><thead><tr><th>Mục</th><th>Hiện tại</th><th>Phase</th></tr></thead><tbody>
+<tr><td>Tự lưu ván sau mỗi lượt; tắt app mở lại vẫn chơi tiếp</td><td>chưa</td><td>3</td></tr>
+<tr><td>Có cuộc gọi, chuyển app: tạm dừng, không mất gì</td><td>chưa</td><td>3</td></tr>
+<tr><td>Cập nhật app không mất tiến độ (dữ liệu lưu có số phiên bản)</td><td>chưa</td><td>6</td></tr>
+<tr><td>Sao lưu tiến độ lên mạng (tài khoản Google)</td><td>chưa</td><td>8</td></tr>
+</tbody></table></div>
+<h3 id="am-thanh-rung-cai-dat"><a class="anchor" href="#am-thanh-rung-cai-dat">#</a>Âm thanh, rung, cài đặt</h3>
+<div class="tw"><table><thead><tr><th>Mục</th><th>Hiện tại</th><th>Phase</th></tr></thead><tbody>
+<tr><td>Nhạc và tiếng hiệu ứng chỉnh riêng, tắt được</td><td>chưa có âm thanh</td><td>4</td></tr>
+<tr><td>Dừng âm thanh khi chạy ngầm</td><td>chưa</td><td>4</td></tr>
+<tr><td>Rung nhẹ khi đánh trúng, tắt được</td><td>chưa</td><td>4</td></tr>
+<tr><td>Màn cài đặt: âm lượng, rung, cỡ chữ (<a class="code" href="ideas.html#I-633">I-633</a>), ngôn ngữ, xoá dữ liệu</td><td>chưa</td><td>6</td></tr>
+</tbody></table></div>
+<h3 id="nguoi-moi-va-noi-dung"><a class="anchor" href="#nguoi-moi-va-noi-dung">#</a>Người mới và nội dung</h3>
+<div class="tw"><table><thead><tr><th>Mục</th><th>Hiện tại</th><th>Phase</th></tr></thead><tbody>
+<tr><td>Dạy chơi trong màn đầu, không đọc chữ dài</td><td>đã thiết kế (màn 1 đến 3 vùng 1 là màn làm quen, <a class="code" href="decisions.html#D-095">D-095</a>)</td><td>3</td></tr>
+<tr><td>Chữ tách khỏi code để dịch về sau</td><td>chưa (chữ đang viết thẳng trong code)</td><td>6</td></tr>
+<tr><td>Không mạng vẫn chơi được (trừ quảng cáo)</td><td>có, game chạy hết trên máy</td><td>giữ</td></tr>
+</tbody></table></div>
+<h3 id="on-dinh-va-bao-loi"><a class="anchor" href="#on-dinh-va-bao-loi">#</a>Ổn định và báo lỗi</h3>
+<div class="tw"><table><thead><tr><th>Mục</th><th>Hiện tại</th><th>Phase</th></tr></thead><tbody>
+<tr><td>Bài thử luật và bài thử giao diện chạy được bằng một lệnh</td><td>có (10 bài luật, 18 lần chạy giao diện)</td><td>giữ</td></tr>
+<tr><td>Báo lỗi tự động khi game bị văng trên máy người chơi</td><td>chưa</td><td>7</td></tr>
+<tr><td>Thống kê tối thiểu (màn nào nhiều người bỏ), có xin phép và ghi trong chính sách quyền riêng tư</td><td>chưa</td><td>7</td></tr>
+</tbody></table></div>
+<h3 id="len-google-play-can-tra-lai-quy-dinh-luc-lam-phase-7"><a class="anchor" href="#len-google-play-can-tra-lai-quy-dinh-luc-lam-phase-7">#</a>Lên Google Play (cần tra lại quy định lúc làm phase 7)</h3>
+<div class="tw"><table><thead><tr><th>Mục</th><th>Ghi chú</th></tr></thead><tbody>
+<tr><td>Tài khoản nhà phát triển</td><td>Phí một lần; tài khoản cá nhân mới phải cho người thử kín một thời gian trước khi phát hành chính thức (đã ghi ở Lịch phase)</td></tr>
+<tr><td>Bản dựng nhắm phiên bản Android mới theo quy định của Google</td><td>Google nâng mức này hằng năm</td></tr>
+<tr><td>Trang chính sách quyền riêng tư và mục &quot;an toàn dữ liệu&quot;</td><td>Bắt buộc, nhất là khi có quảng cáo (<a class="code" href="ideas.html#I-584">I-584</a>)</td></tr>
+<tr><td>Phân loại độ tuổi</td><td>Có quảng cáo, mua trong game thì phải khai đúng; nếu nhắm cả trẻ em thì quảng cáo phải theo quy định riêng cho gia đình</td></tr>
+<tr><td>Mua trong game qua hệ thống thanh toán của Google, xác minh giao dịch</td><td>Khi làm mua trong game</td></tr>
+<tr><td>Biểu tượng, ảnh chụp màn hình, ảnh bìa, mô tả</td><td>Có thể dùng skill web-asset-generator (<a class="code" href="ideas.html#I-637">I-637</a>)</td></tr>
+</tbody></table></div>
+<h3 id="gian-lan-va-bao-mat"><a class="anchor" href="#gian-lan-va-bao-mat">#</a>Gian lận và bảo mật</h3>
+<div class="tw"><table><thead><tr><th>Mục</th><th>Ghi chú</th><th>Phase</th></tr></thead><tbody>
+<tr><td>Dữ liệu lưu trên máy khó sửa tay (sao, hạt giống)</td><td>Game chơi một mình nên chỉ cần mức nhẹ</td><td>6</td></tr>
+<tr><td>Thưởng quảng cáo và mua trong game xác nhận được</td><td>Tránh nhận thưởng không xem quảng cáo</td><td>8</td></tr>
+</tbody></table></div>
+<h2 id="6-thu-tu-de-xuat"><a class="anchor" href="#6-thu-tu-de-xuat">#</a>6. Thứ tự đề xuất</h2>
+<ol><li>Ngay bây giờ, trước máy đánh: ba việc ưu tiên 1 đầu tiên ở phần 3 (chỉ vẽ khi có thay đổi, dừng khi chạy ngầm, chế độ tiết kiệm) và bài đo tự động (<a class="code" href="ideas.html#I-650">I-650</a>). Ít việc, lợi lớn, và máy đánh sẽ chạy trên nền đã nhẹ.</li><li>Khi làm máy đánh: máy đánh không làm đứng hình.</li><li>Phase 3: tự lưu, tạm dừng khi có cuộc gọi, thử máy Android thật.</li><li>Phase 4: gom hình, phông ảnh cho số, âm thanh và rung có nút tắt.</li><li>Phase 6 và 7: cài đặt, dịch, rút gọn thư viện, báo lỗi, các mục của Google Play.</li></ol>
+</main>
+<footer>Trang này sinh tự động từ doc/toi-uu-mobile.md. Nội dung chỉ sửa ở file gốc rồi chạy lại <code>node tools/gen-doc-html.js</code>.</footer>
+
+<!--dl-codes--><script>(function(){var cur="toi-uu-mobile.html";
+var re=/\b([ID])-(\d{3})\b/g,skip={A:1,SCRIPT:1,STYLE:1,TEXTAREA:1,INPUT:1,SELECT:1,OPTION:1};
+var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+for(var p=n.parentNode;p&&p!==document.body;p=p.parentNode){if(skip[p.nodeName]||(p.classList&&p.classList.contains('dl-bar')))return NodeFilter.FILTER_REJECT;}
+re.lastIndex=0;return re.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP;}});
+var list=[];while(w.nextNode())list.push(w.currentNode);
+list.forEach(function(n){var s=n.nodeValue,f=document.createDocumentFragment(),last=0,m;re.lastIndex=0;
+while((m=re.exec(s))){f.appendChild(document.createTextNode(s.slice(last,m.index)));
+var page=m[1]==='I'?'ideas.html':'decisions.html',a=document.createElement('a');
+a.href=(page===cur?'':page)+'#'+m[0];a.className='dl-code';a.textContent=m[0];f.appendChild(a);last=re.lastIndex;}
+f.appendChild(document.createTextNode(s.slice(last)));n.parentNode.replaceChild(f,n);});
+// Tìm mọi trang
+var q=document.getElementById('dl-q'),box=document.getElementById('dl-res');if(!q)return;
+var norm=function(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase();};
+var esc=function(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+var idx=null,loading=false,sel=-1,waiting=[];
+function load(cb){if(idx)return cb();waiting.push(cb);if(loading)return;loading=true;var sc=document.createElement('script');sc.src='search-index.js';
+sc.onload=function(){idx=(window.DOC_INDEX||[]).map(function(r){return{p:r[0],t:r[1],h:r[2],a:r[3],x:r[4],n:norm(r[1]+' '+r[2]+' '+r[4])};});var w=waiting;waiting=[];w.forEach(function(f){f();});};
+sc.onerror=function(){box.innerHTML='<div class="none">Chưa có dữ liệu tìm kiếm. Chạy node tools/gen-doc-html.js.</div>';box.classList.add('open');};document.head.appendChild(sc);}
+// norm từng ký tự để vị trí trong chữ không dấu khớp với chữ gốc
+function normEach(text){var out='';for(var i=0;i<text.length;i++){var c=norm(text[i]);out+=c.length===1?c:(c[0]||' ');}return out;}
+function mark(text,words){var nt=normEach(text),on=new Array(text.length).fill(false);
+words.forEach(function(w){var i=nt.indexOf(w);while(i>=0){for(var k=i;k<i+w.length;k++)on[k]=true;i=nt.indexOf(w,i+w.length);}});
+var out='',open=false;for(var i=0;i<text.length;i++){if(on[i]&&!open){out+='<mark>';open=true;}if(!on[i]&&open){out+='</mark>';open=false;}out+=esc(text[i]);}
+return out+(open?'</mark>':'');}
+function snip(x,w){var i=normEach(x).indexOf(w[0]);var a=Math.max(0,i-60);return(a>0?'…':'')+x.slice(a,a+200)+(x.length>a+200?'…':'');}
+function run(){var v=norm(q.value.trim());if(v.length<2){box.classList.remove('open');return;}
+load(function(){var words=v.split(/\s+/).filter(Boolean);var res=[];
+for(var i=0;i<idx.length&&res.length<40;i++){var r=idx[i],ok=true;for(var j=0;j<words.length;j++){if(r.n.indexOf(words[j])<0){ok=false;break;}}if(ok)res.push(r);}
+sel=-1;box.innerHTML=res.length?res.map(function(r){var s=snip(r.x,words);
+return '<a href="'+r.p+(r.a?'#'+r.a:'')+'"><div class="p">'+esc(r.t)+(r.h?' · '+esc(r.h):'')+'</div><div class="x">'+mark(s,words)+'</div></a>';}).join('')
+:'<div class="none">Không thấy. Thử gõ ít chữ hơn.</div>';box.classList.add('open');});}
+q.addEventListener('input',run);q.addEventListener('focus',function(){load(function(){});if(q.value)run();});
+q.addEventListener('keydown',function(e){var items=box.querySelectorAll('a');if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();
+sel=Math.max(0,Math.min(items.length-1,sel+(e.key==='ArrowDown'?1:-1)));items.forEach(function(a,i){a.classList.toggle('sel',i===sel);});if(items[sel])items[sel].scrollIntoView({block:'nearest'});}
+else if(e.key==='Enter'&&items.length){(items[sel>=0?sel:0]).click();}else if(e.key==='Escape'){box.classList.remove('open');q.blur();}});
+document.addEventListener('click',function(e){if(!e.target.closest('.dl-find'))box.classList.remove('open');});
+document.addEventListener('keydown',function(e){if(e.key==='/'&&document.activeElement.tagName!=='INPUT'&&document.activeElement.tagName!=='TEXTAREA'){e.preventDefault();q.focus();}});
+})();</script><!--/dl-codes-->
+</body>
+</html>
