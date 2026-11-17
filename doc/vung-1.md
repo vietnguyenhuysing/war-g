@@ -65,7 +65,7 @@ Mục tiêu (D-094): bản Dễ qua được khi không cày, bản Thường kh
 | 4 | 2 nguồn xăng cách đều hai phe | **Cả 2 nguồn xăng ở gần địch, một nguồn có chuột chiếm sẵn** (D-096) | Phải giành xăng trước khi đánh lớn. Không ép: 2 mèo có sẵn vẫn đủ hạ gấu mèo, nhà lớn vẫn cho 10 xăng mỗi vòng |
 | 5 | Như thiết kế: địch không có xe jeep, không có trực thăng | **Thêm 1 xe jeep sóc đứng sau hai gấu mèo** (D-097). Lượt địch, sóc đi qua hành lang săn trực thăng trong tầm | Phải dùng vẹt nhỏ làm mồi ở chỗ mèo hoặc chó canh sẵn, dụ sóc ra rồi diệt, sau đó trực thăng mới vào. Giả lập: vẹt nhỏ đánh sóc thắng 0 đến 1%, mèo đánh sóc thắng 100% sau 1 vòng |
 | 6 | Giữ nhà lớn qua 10 lượt, hoặc chiếm nhà ở cửa sổ | **Mất nhà nào của mình cũng là thua** (D-098) | Phòng thủ cả ba nhà chứ không chỉ nhà lớn. Chim sẻ không chiếm được nhà, chuột chiếm chậm nên luôn kịp quay về cứu. Chỉnh tiếp sau khi chơi thử |
-| 7 | Chiếm hết 3 nhà trong 8 lượt | **Trong 6 lượt** | Câu đố chặt hơn, gần như phải tìm đúng lời giải |
+| 7 | Có sẵn 3 đội kiến; chiếm hết 3 nhà trong 8 lượt | **Chỉ có 1 đội kiến** (D-099), vẫn 8 lượt | Kiến duy nhất phải chiếm lần lượt cả 3 nhà (mỗi nhà nhỏ 2 lượt khi đủ quân), nên phải giữ kiến đủ quân và đi đúng thứ tự. Còn đúng lời giải gọn đã tính. Phải chơi thử xem 8 lượt có đủ |
 | 8 | Như thiết kế | **Không được mất bồ câu, không gọi thêm bồ câu** | Hộ tống: thả quân ở chỗ an toàn |
 | 9 | Ngỗng tới từ lượt 4 | **Ngỗng tới từ lượt 2** | Phải canh sau lưng ngay từ đầu |
 | 10 | Trùm 750 máu | **Trùm 3 x 300 = 900 máu** | Giả lập: 2 mèo và 2 vẹt nhỏ vẫn hạ được (mất khoảng 2 đơn vị); mèo và 2 vẹt nhỏ chỉ hạ được 26% khi cày đầy. Phải dồn quân lớn hơn |
@@ -188,7 +188,7 @@ Số đơn vị ghi theo đội đủ quân. "Gọi được" là binh chủng m
 |---|---|
 | Chuyện | Cả nhà mất điện. Địch chặn hành lang để khiêng đồ ra. Phải phá vòng vây trước khi đèn sáng lại |
 | Bản đồ | Hành lang dài, hẹp, hai bên là tủ giày (đồ đạc) và gầm tủ |
-| Mình có sẵn | 1 đội kiến, 1 xe jeep chó, 1 xe tăng mèo, 1 trực thăng vẹt nhỏ. Không có nhà gọi quân |
+| Mình có sẵn | 3 đội kiến (bản Khó chỉ 1, D-099), 1 xe jeep chó, 1 xe tăng mèo, 1 trực thăng vẹt nhỏ. Không có nhà gọi quân |
 | Gọi được | Không gọi quân |
 | Địch | 2 đội chuột trong 2 nhà nhỏ, 1 xe jeep sóc, 1 xe tăng gấu mèo, 1 trực thăng chim sẻ, đứng sẵn |
 | Nhà | 3 nhà nhỏ của địch |
