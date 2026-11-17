@@ -36,7 +36,7 @@ Thay cho bảng 7 màn cũ trong [regions.md](regions.md) (I-136), vì đội h�
 
 Đơn vị mới của mình: kiến màn 1, chó màn 3, mèo màn 4, vẹt nhỏ màn 5, bồ câu màn 8 (D-064 đổi màn so với D-042). Màn 1 đến 3 đã chốt nội dung (D-064); thứ tự các màn sau là đề xuất (I-502): màn tranh bàn ăn cũ gộp vào màn 2, các màn khác lùi một màn. Từ màn 3, quân máy móc tốn xăng (D-063). Địch có đơn vị mới cùng màn hoặc sau mình một chút, để người chơi luôn có lời giải trong tay (I-441).
 
-## 2b. Độ khó theo màn (đề xuất, I-587 đến I-589)
+## 2b. Độ khó theo màn (điều kiện bản Khó đã chốt: D-096 đến D-104; trợ lực và lượt mục tiêu còn đề xuất)
 
 Mục tiêu (D-094): bản Dễ qua được khi không cày, bản Thường khi nâng cấp bình thường, bản Khó phải cày nhiều. Màn 1 tới 3 là màn làm quen, chỉ một độ khó (D-095); từ màn 4: Dễ địch cấp 1, Thường cấp 3 (+6% máu và Công), Khó cấp 5 (+12%) cộng một điều kiện riêng (D-082, D-083). Người chơi ở vùng 1 mạnh nhất là +8% (binh chủng cấp 2 là +3%, ô sao tầng 1 là +5%).
 
@@ -68,11 +68,11 @@ Mục tiêu (D-094): bản Dễ qua được khi không cày, bản Thường kh
 | 7 | Có sẵn 3 đội kiến; chiếm hết 3 nhà trong 8 lượt | **Chỉ có 1 đội kiến** (D-099), vẫn 8 lượt | Kiến duy nhất phải chiếm lần lượt cả 3 nhà (mỗi nhà nhỏ 2 lượt khi đủ quân), nên phải giữ kiến đủ quân và đi đúng thứ tự. Còn đúng lời giải gọn đã tính. Phải chơi thử xem 8 lượt có đủ |
 | 8 | Có sẵn 2 bồ câu, gọi thêm được | **Mất cả 2 bồ câu là thua, không gọi thêm bồ câu** (D-100, D-101; tạm) | Mất 1 con thì chỉ còn 1 con chở, chậm hẳn. Phải thả quân ở chỗ xe jeep sóc không với tới |
 | 9 | Ngỗng tới từ lượt 4 | **Ngỗng tới từ lượt 2** (D-103; tạm) | Phải canh sau lưng ngay từ đầu |
-| 10 | Trùm 750 máu | **Trùm 3 x 300 = 900 máu** | Giả lập: 2 mèo và 2 vẹt nhỏ vẫn hạ được (mất khoảng 2 đơn vị); mèo và 2 vẹt nhỏ chỉ hạ được 26% khi cày đầy. Phải dồn quân lớn hơn |
+| 10 | Trùm 750 máu, không hồi máu | **Trùm hồi 75 máu (1 phần mười) đầu mỗi lượt của nó** (D-104) | Đánh lắt nhắt thì trùm hồi lại, phải dồn quân đánh một lần. Giả lập: mèo + 2 vẹt nhỏ thua cả khi cày đầy; 2 mèo + 2 vẹt nhỏ hoặc mèo + 3 vẹt nhỏ thắng 100% |
 
 Trùm cũng theo độ khó như quân thường: Thường +6%, Khó +12% máu và Công, cộng điều kiện riêng.
 
-Các điều kiện màn 2 đến 9 chưa giả lập được (cần bản đồ và máy chọn nước đi), phải chơi thử.
+Các điều kiện màn 4 đến 9 chưa giả lập được (cần bản đồ và máy chọn nước đi), phải chơi thử.
 
 **Trợ lực khi kẹt ở bản Dễ** (D-093, I-588): vì bản Dễ vùng 1 địch đã ở cấp thấp nhất, trợ lực là **cả bầy của mình +10% máu và Công trong trận đó** (khoảng bằng cày đầy vùng 1 thêm một chút). Dùng được cho mọi vùng, không phụ thuộc cấp địch.
 
@@ -255,7 +255,7 @@ Gấu mèo đầu đàn (D-066, D-067, D-068; Công và Thủ là đề xuất):
 | Công mỗi cá thể | 60 |
 | Thủ gốc | 30 |
 | Bước | 0: đứng yên trong ổ, không rời ổ (D-066) |
-| Đặc biệt | Tới lượt địch thì đánh đơn vị đứng trong tầm (sát ổ); bị đánh thì đánh trả như thường. Có súng máy bắn được quân bay, sát thương bằng một nửa đòn chính, tức khắc chế 50% lên trực thăng (D-068); xe tăng thường thì không bắn được quân bay. Không có luật chặn sát thương (bỏ luật 40%, D-066). Không hồi máu trong ổ (D-067) |
+| Đặc biệt | Tới lượt địch thì đánh đơn vị đứng trong tầm (sát ổ); bị đánh thì đánh trả như thường. Có súng máy bắn được quân bay, sát thương bằng một nửa đòn chính, tức khắc chế 50% lên trực thăng (D-068); xe tăng thường thì không bắn được quân bay. Không có luật chặn sát thương (bỏ luật 40%, D-066). Không hồi máu trong ổ (D-067); riêng bản Khó hồi 75 máu đầu mỗi lượt (D-104) |
 
 Giả lập trùm 750 máu, không hồi máu, đứng trong ổ (Thủ 30 + ổ 30, tools/sim-trum-1.js). Một đòn của mèo gây 117 máu, vẹt nhỏ 101, kiến 6, chó 11:
 
