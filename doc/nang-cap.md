@@ -259,7 +259,38 @@ Thông số từng loài, ghi máu cả đội / sức đánh (số con x Công)
 
 Con số khớp nhau: người cày đầy hơn người không cày khoảng 25 tới 37% máu và Công (phần 6), gần bằng khoảng cách +25% của bản Khó. Quảng cáo nhân đôi xu (I-586) chỉ làm cày nhanh hơn; số xu (D-086) tính khi không xem quảng cáo.
 
-**Đường cấp địch qua 20 vùng: tính sau** (D-078), theo mục tiêu trên, khi xong vùng 1. Hướng thử trước đây (I-547, địch bản Dễ cao hơn người chơi bình thường 3 tới 4 cấp) đã bỏ.
+**Đường cấp địch qua 20 vùng** (đề xuất I-607, tính bằng tools/duong-cap-dich.js). Hướng thử trước đây (I-547, địch bản Dễ cao hơn người chơi bình thường 3 tới 4 cấp) đã bỏ.
+
+Cách tính: lấy phần trăm máu và Công mà ba kiểu người chơi có ở đầu mỗi vùng (từ cấp binh chủng và ô Máu, Công của bảng sao), rồi đặt cấp địch không vượt mức đó.
+
+| Kiểu người chơi | Cách chơi | Đầu vùng 5 | Đầu vùng 10 | Đầu vùng 16 | Đầu vùng 20 |
+|---|---|---|---|---|---|
+| Không cày | Chỉ thắng Dễ một lần mỗi màn | +5% | +10% | +15% | +16% |
+| Bình thường | Thắng Dễ và Thường, không chơi lại thêm | +9% | +15% | +27% | +31% |
+| Cày nhiều | Thắng cả ba, binh chủng chạm trần | +13% | +25% | +37% | +37% |
+
+Khoảng cách giữa người không cày và người cày nhiều tăng từ khoảng 3% (vùng 1) lên 22% (từ vùng 16), nhưng khoảng cách Khó so với Dễ cố định ở D-082 chỉ là +4 cấp, tức +12%. Giữ cố định thì cuối game người cày nhiều hơn bản Khó 10%, người bình thường hơn bản Thường 10%: hai độ khó trên thành dễ.
+
+**Đề xuất:** mỗi độ khó ngang sức một kiểu người chơi. Dễ ngang người không cày; Thường ngang người bình thường (ít nhất Dễ + 2); Khó ngang người cày nhiều (ít nhất Thường + 2). Khoảng cách vì thế giãn dần: Thường từ Dễ + 2 lên Dễ + 5, Khó từ Dễ + 4 lên Dễ + 7.
+
+| Vùng | Dễ | Thường | Khó |
+|---|---|---|---|
+| 1 tới 4 | 1 | 3 | 5 |
+| 5, 6 | 2 | 4 | 6 |
+| 7 | 3 | 5 | 7 |
+| 8, 9 | 3 | 5 | 8 |
+| 10 | 4 | 6 | 9 |
+| 11 | 4 | 7 | 9 |
+| 12, 13 | 4 | 7 | 11 |
+| 14, 15 | 4 | 8 | 12 |
+| 16 tới 18 | 6 | 10 | 13 |
+| 19, 20 | 6 | 11 | 13 |
+
+- Mỗi kiểu người chơi ngang địch của độ khó dành cho mình (lệch 0 tới 2%), chưa tính phần hơn từ Thủ (tối đa +5), nhánh thăng hạng và kỹ năng mang theo. Phần hơn đó là khoảng an toàn của người chơi.
+- Vùng 1 giữ đúng 1 / 3 / 5 đã chốt.
+- Từ vùng 16, binh chủng đã chạm trần cấp 10 và bảng sao gần đầy, nên bản Khó cấp 13 là mức người cày đầy vẫn phải đánh khéo (thua 2% về máu và Công, bù bằng Thủ, nhánh, kỹ năng và điều kiện riêng).
+- Bản Dễ cả game chỉ từ cấp 1 lên 6: cái khó của bản Dễ ở các vùng sau đến từ loài mới, luật vùng và đội hình, không từ cấp.
+- Giả định: xu chia đều cho 4 binh chủng chiến đấu, sao nâng đều cả bảng. Người dồn cho 1, 2 binh chủng thì mạnh hơn ở các binh chủng đó.
 
 Trước khi vào màn, màn hình chuẩn bị hiện "Địch cấp 4, bầy của bạn: bộ binh 4, xe jeep 3, ..." và tô đỏ binh chủng đang thấp hơn, để người chơi biết nên cày gì.
 
