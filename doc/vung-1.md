@@ -62,7 +62,7 @@ Mục tiêu (D-094): bản Dễ qua được khi không cày, bản Thường kh
 | Màn | Dễ và Thường | Điều kiện riêng của bản Khó (I-587) | Vì sao |
 |---|---|---|---|
 | 1, 2, 3 | Màn làm quen: một độ khó, thắng là 3 sao (D-095) | Không có bản Khó | Chơi lại bài làm quen không dạy thêm gì |
-| 4 | Gọi được xe tăng | **Không gọi được xe tăng**, chỉ có 2 mèo sẵn | Phải giữ cả hai mèo sống; mất một mèo là không hạ nổi gấu mèo |
+| 4 | 2 nguồn xăng cách đều hai phe | **Cả 2 nguồn xăng ở gần địch, một nguồn có chuột chiếm sẵn** (D-096) | Phải giành xăng trước khi đánh lớn. Không ép: 2 mèo có sẵn vẫn đủ hạ gấu mèo, nhà lớn vẫn cho 10 xăng mỗi vòng |
 | 5 | Như thiết kế | **Thắng trong 10 lượt** | Không thể chậm rãi chờ đủ tiền gọi nhiều trực thăng |
 | 6 | Giữ nhà lớn qua 10 lượt, hoặc chiếm nhà ở cửa sổ | **Mất nhà nào của mình cũng là thua** | Phòng thủ cả ba nhà chứ không chỉ nhà lớn |
 | 7 | Chiếm hết 3 nhà trong 8 lượt | **Trong 6 lượt** | Câu đố chặt hơn, gần như phải tìm đúng lời giải |
@@ -143,7 +143,7 @@ Số đơn vị ghi theo đội đủ quân. "Gọi được" là binh chủng m
 | Mình có sẵn | 1 đội kiến, 1 xe jeep chó, 2 xe tăng mèo, nhà lớn (D-069) |
 | Gọi được | Bộ binh, xe jeep, xe tăng |
 | Địch | 2 đội chuột, 2 xe jeep sóc, 1 xe tăng gấu mèo đủ quân đứng giữ nhà to của địch |
-| Nhà | 6: nhà lớn mỗi bên, 1 nhà nhỏ mỗi bên, 1 nhà to ở góc địch, 1 nguồn xăng ở giữa |
+| Nhà | 7: nhà lớn mỗi bên, 1 nhà nhỏ mỗi bên, 1 nhà to ở góc địch, 2 nguồn xăng (D-096). Dễ và Thường: hai nguồn cách đều hai phe. Khó: cả hai ở gần địch, một nguồn có chuột chiếm sẵn |
 | Lương thực đầu màn | Lượt 1 nhận 3.000 lương thực và 10 xăng (nhà lớn, D-073) |
 | Thắng | Chiếm hết nhà |
 | Lượt mục tiêu | 12 |

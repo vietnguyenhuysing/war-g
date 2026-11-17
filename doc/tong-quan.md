@@ -82,6 +82,7 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Cứu trợ khi kẹt: thua 3 lần thì gợi ý miễn phí; bản Dễ có trợ lực, bật bằng quảng cáo tự nguyện hoặc 1 lần miễn phí mỗi ngày | D-093 |
 | Mục tiêu cân bằng: bản Dễ qua được khi không cày, bản Thường khi nâng cấp bình thường, bản Khó phải cày nhiều | D-094 |
 | Màn 1 tới 3 vùng 1 là màn làm quen: một độ khó, thắng là 3 sao, không quét nhanh | D-095 |
+| Màn 4 vùng 1 có 2 nguồn xăng; bản Khó cả hai ở gần địch, một nguồn chuột chiếm sẵn | D-096 |
 
 Đang dùng nhưng chưa chốt số: công thức sát thương "số cá thể còn x Công x Khắc chế % x (100 − Thủ) %" (I-425) và toàn bộ con số ở trang [Chỉ số đơn vị](chi-so-dot-dau.md). Riêng mức tối đa của các chỉ số phần trăm đã chốt (D-050). Mức tối đa cho số con, tổng máu, sức đánh đang là đề xuất (I-457).
 
