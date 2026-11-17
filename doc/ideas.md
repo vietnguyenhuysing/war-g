@@ -856,3 +856,4 @@ Tài liệu nhiều lên, sắp không biết thông tin nằm ở trang nào.
 | I-601 | 2026-11-17 | Màn 7 vùng 1: bản Dễ và Thường cho 3 đội kiến, bản Khó chỉ 1 đội kiến, còn lại giữ nguyên (8 lượt, không gọi quân). Với 1 kiến, kiến là quân phải bảo vệ: bị hạ là không còn ai chiếm nhà | đã chốt | Chủ dự án nêu, thay "trong 6 lượt" và I-594. 2026-11-17: D-099 |
 | I-602 | 2026-11-17 | Màn 8 vùng 1 có sẵn 2 bồ câu thay vì 1; bản Khó giữ điều kiện không được mất bồ câu, không gọi thêm | đã chốt | Chủ dự án nêu. 2026-11-17: D-100. 2026-11-17: điều kiện thua nới thành mất cả 2 con (D-101) |
 | I-603 | 2026-11-17 | Bản Khó màn 8 vùng 1: mất cả 2 bồ câu mới thua, mất 1 con vẫn chơi tiếp bằng con còn lại; vẫn không gọi thêm | đã chốt | Chủ dự án nêu, nới D-100. 2026-11-17: D-101 (tạm) |
+| I-604 | 2026-11-17 | Số lượt tối đa của một màn là 99, trừ các màn có giới hạn lượt riêng | đã chốt | Chủ dự án nêu. 2026-11-17: D-102 |

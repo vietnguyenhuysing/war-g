@@ -106,7 +106,8 @@ Chỉ kiến chiếm được. Kiến đứng trên bát thức ăn hoặc ổ v
 ## Thắng thua
 
 - Thắng khi chiếm được ổ chính của địch hoặc hạ hết quân địch.
-- Mỗi màn có một số lượt mục tiêu. Thắng trong số lượt đó được thêm sao.
+- Mỗi màn tối đa 99 lượt; hết 99 lượt mà chưa thắng thì thua. Màn có giới hạn lượt riêng chặt hơn thì dùng giới hạn riêng (D-102).
+- Sao chấm theo độ khó, không theo số lượt nữa (D-081).
 - Một số màn có mục tiêu riêng: phòng thủ, hộ tống, thu thức ăn (I-122).
 
 ## Màn hình
