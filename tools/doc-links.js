@@ -18,7 +18,7 @@ const GROUPS = [
     ['chi-so-dot-dau.html', 'Chỉ số đơn vị', 'dung', 'Số đang dùng cho năm binh chủng của đợt đầu; số là đề xuất, chưa chốt.'],
     ['vung-1.html', 'Vùng 1', 'dung', 'Số màn đã chốt; nội dung từng màn là đề xuất.'],
     ['cong-trinh.html', 'Công trình', 'dung', 'Luật chung đã chốt (D-055); số từng loại nhà là đề xuất.'],
-    ['nang-cap.html', 'Nâng cấp', 'nhap', 'Hai nhánh sao và xu, ba độ khó, trần cộng thêm, giá cấp tới 70, số xu, danh sách ô, thể lực, kỹ năng, đường cấp địch đã chốt (D-079 đến D-108); thứ tự mở ô vùng 1 là đề xuất.'],
+    ['nang-cap.html', 'Nâng cấp', 'nhap', 'Hai nhánh sao và xu, ba độ khó, trần cộng thêm, giá cấp tới 70, số xu, danh sách ô, thể lực, kỹ năng, đường cấp địch, thứ tự mở ô vùng 1 đã chốt (D-079 đến D-109).'],
     ['regions.html', '20 vùng', 'mot-phan', 'Bảng 7 màn của vùng 1 trong trang này đã cũ; bản mới ở trang Vùng 1.'],
     ['animals.html', 'Con vật', 'mot-phan', 'Vai của 8 loài vùng 1 chưa sửa theo đội hình mới (D-042); xem Chỉ số đơn vị.'],
     ['game-design.html', 'Thiết kế tổng', 'mot-phan', 'Bản tổng hợp ngày 2026-11-13. Luật nhà và tài nguyên vẫn dùng; bảng thông số nhà đã có bản mới ở Công trình; phần chỉ số đã có bản mới ở Chỉ số đơn vị.'],

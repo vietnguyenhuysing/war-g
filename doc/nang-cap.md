@@ -1,6 +1,6 @@
 # Nâng cấp
 
-**Trạng thái:** viết lại ngày 2026-11-16 theo hai nhánh sao và xu. Đã chốt: có cày (D-076), thăng hạng (D-077), sao đổi ra cấp với giá giãn dần (D-079), vùng 1 mở nâng cấp từ màn 3 (D-080), sao theo ba độ khó (D-081 đến D-083), bảng nâng cấp bằng sao và trần cộng thêm (D-084), giá cấp tới cấp 70 (D-085), số xu và trần cấp binh chủng theo vùng (D-086), danh sách ô (D-087, D-088), thể lực (D-089, D-090), kỹ năng mang theo (D-091), cứu trợ khi kẹt (D-093). Đường cấp địch qua 20 vùng (D-108). Thứ tự mở ô ở vùng 1 còn là đề xuất. Mọi con số nằm trong file cấu hình và chỉnh được (D-032).
+**Trạng thái:** viết lại ngày 2026-11-16 theo hai nhánh sao và xu. Đã chốt: có cày (D-076), thăng hạng (D-077), sao đổi ra cấp với giá giãn dần (D-079), vùng 1 mở nâng cấp từ màn 3 (D-080), sao theo ba độ khó (D-081 đến D-083), bảng nâng cấp bằng sao và trần cộng thêm (D-084), giá cấp tới cấp 70 (D-085), số xu và trần cấp binh chủng theo vùng (D-086), danh sách ô (D-087, D-088), thể lực (D-089, D-090), kỹ năng mang theo (D-091), cứu trợ khi kẹt (D-093). Đường cấp địch qua 20 vùng (D-108), thứ tự mở ô ở vùng 1 (D-109). Mọi con số nằm trong file cấu hình và chỉnh được (D-032).
 
 Đây là chỗ game mình **cố ý khác game gốc**: game gốc không có cày, màn nào cũng chỉ so tài chiến thuật. Game mình là game điện thoại nên cần lý do để người chơi quay lại chơi tiếp mỗi ngày (D-076). Phần nào vẫn bám được game gốc thì bám (D-075). Các game mobile đã tra nằm ở trang [Game mobile](tham-khao-mobile.md).
 
@@ -99,24 +99,29 @@ Cả game có 741 sao nên người lấy hết sao đạt đúng cấp 70 ở c
 
 Đây chỉ là bảng sao. Cấp binh chủng bằng xu (tối đa cấp 10) tính riêng khi bàn số xu.
 
-### Thứ tự mở ô ở vùng 1 (đề xuất)
+### Thứ tự mở ô ở vùng 1 (D-109)
 
-| Cấp | Ô mở | Ghi chú |
-|---|---|---|
-| 1 | Máu bộ binh | Lần đầu vào bảng ở màn 3 đã có cấp 3 (6 sao của màn 1, 2; D-095) |
-| 2 | Công bộ binh | |
-| 3 | Lương thực đầu trận | Màn 2 đã dạy gọi quân |
-| 4 | Nhà nhỏ cho thêm | |
-| 5 | Thủ bộ binh | Mốc 5: kỹ năng mang theo đầu tiên (I-563) |
-| 6, 7 | Máu, Công xe jeep | Xe jeep có từ màn 3 |
-| 8 | Nguồn xăng cho thêm | |
-| 9, 10 | Máu, Công xe tăng | Mốc 10: kỹ năng thứ hai |
-| 11 | Nhà to cho thêm | |
-| 12, 13 | Máu, Công trực thăng | Quân bay có từ màn 5, 6 |
-| 14 | Lương thực gọi bộ binh | |
-| 15 | Mức tối đa kho xăng | Mốc 15: kỹ năng thứ ba |
+Nguyên tắc: binh chủng vừa ra mắt thì có ô Máu ngay, ô Công sau, ô kinh tế lùi về sau. Thứ tự cố định vì vùng 1 là vùng dạy chơi; ý chọn 1 trong 2 ô mỗi cấp (I-609) để dành cho các vùng sau.
 
-Chỉ thắng Dễ cả vùng 1 thì được 16 sao (9 sao của ba màn làm quen), cấp 8: mở 8 ô về bộ binh, xe jeep và kinh tế, thứ dùng nhiều nhất. Thắng thêm Thường được cấp 11, thắng cả Khó được cấp 15.
+| Cấp | Ô mở | Người chỉ thắng Dễ có ô này khi | Ghi chú |
+|---|---|---|---|
+| 1 | Máu bộ binh | vào màn 3 | Lần đầu vào bảng ở màn 3 đã có cấp 3 (6 sao của màn 1, 2; D-095) |
+| 2 | Công bộ binh | vào màn 3 | |
+| 3 | Lương thực đầu trận | vào màn 3 | Màn 2 đã dạy gọi quân |
+| 4 | Máu xe jeep | vào màn 4 | Xe jeep có từ màn 3 |
+| 5 | Máu xe tăng | vào màn 5 | Xe tăng có từ màn 4. Mốc 5: kỹ năng mang theo đầu tiên |
+| 6 | Máu trực thăng | vào màn 7 | Trực thăng có từ màn 5 |
+| 7 | Công trực thăng | vào màn 9 | Có trước trận trùm: trực thăng là lời giải chính |
+| 8 | Công xe tăng | hết vùng 1 | |
+| 9 | Nhà nhỏ cho thêm | | Từ đây là người thắng thêm Thường hoặc Khó |
+| 10 | Công xe jeep | | Mốc 10: kỹ năng thứ hai |
+| 11 | Nguồn xăng cho thêm | | |
+| 12 | Thủ bộ binh | | |
+| 13 | Nhà to cho thêm | | |
+| 14 | Lương thực gọi bộ binh | | |
+| 15 | Mức tối đa kho xăng | | Mốc 15: kỹ năng thứ ba |
+
+Chỉ thắng Dễ cả vùng 1 thì được 16 sao (9 sao của ba màn làm quen), cấp 8: có Máu cả bốn binh chủng chiến đấu, Công bộ binh, Công trực thăng, Công xe tăng. Thắng thêm Thường được cấp 11, thắng cả Khó được cấp 15.
 
 ### Kỹ năng mang theo ô (D-091)
 
