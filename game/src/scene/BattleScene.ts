@@ -110,6 +110,9 @@ export class BattleScene extends Phaser.Scene {
     this.redraw();
   }
 
+  /** Số đo bố cục, cho bài thử giao diện tự động (game/e2e) tính chỗ chạm. */
+  layoutInfo() { return { TILE, BX, BY, VW, VH, INFO_H, BTN_H, GAP, W, H }; }
+
   /** Sau khi đổi chiều cao game: đặt lại khung camera rồi vẽ lại. */
   relayout() {
     if (!this.s) return;
@@ -154,7 +157,7 @@ export class BattleScene extends Phaser.Scene {
     c.add(g);
     for (let ty = 0; ty < s.h; ty++) for (let tx = 0; tx < s.w; tx++) {
       const b = buildingAt(s, tx, ty);
-      g.fillStyle(b ? (b.owner ? COLOR[b.owner] : 0xffffff) : TERRAIN_COLOR[s.terrain[ty][tx]], 1);
+      g.fillStyle(b ? (b.owner ? COLOR[b.owner] : 0xf3ecd8) : TERRAIN_COLOR[s.terrain[ty][tx]], 1);
       g.fillRect(x + tx * k, y + ty * k, k, k);
     }
     for (const u of s.units) {
@@ -255,6 +258,8 @@ export class BattleScene extends Phaser.Scene {
     const reach = m.k === 'select' ? m.reach : null;
     const enemyReach = this.enemyReach;
     const targets = m.k === 'target' ? m.targets : [];
+    // Nền vùng bản đồ: khe giữa các ô thành đường kẻ ô; ngoài vùng này mới là nền game (trắng khi chạy dev, I-634)
+    this.addB(this.add.rectangle(0, 0, s.w * TILE, s.h * TILE, 0xcfc4ab).setOrigin(0));
     for (let y = 0; y < s.h; y++) for (let x = 0; x < s.w; x++) {
       const { px, py } = this.tileXY(x, y);
       const t = s.terrain[y][x], b = buildingAt(s, x, y);

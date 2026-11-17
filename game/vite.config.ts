@@ -1,3 +1,4 @@
+/// <reference types="vitest/config" />
 import { defineConfig, Plugin } from 'vite';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -58,6 +59,7 @@ function mapApi(): Plugin {
 
 export default defineConfig({
   plugins: [mapApi()],
+  test: { include: ['test/**/*.test.ts'] }, // bài thử giao diện (e2e/) chạy bằng Playwright, không phải vitest
   build: {
     rollupOptions: { input: { game: path.resolve(__dirname, 'index.html'), editor: path.resolve(__dirname, 'editor.html') } },
     chunkSizeWarningLimit: 2000,

@@ -7,12 +7,14 @@
     "dev": "vite --host 127.0.0.1 --port 5173 --strictPort",
     "build": "tsc --noEmit && vite build",
     "test": "vitest run",
-    "data": "node ../tools/gen-game-data.js"
+    "data": "node ../tools/gen-game-data.js",
+    "e2e": "playwright test"
   },
   "dependencies": {
     "phaser": "3.88.2"
   },
   "devDependencies": {
+    "@playwright/test": "1.64.1",
     "typescript": "5.8.3",
     "vite": "6.3.5",
     "vitest": "3.2.4"
