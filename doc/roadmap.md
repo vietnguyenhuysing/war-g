@@ -16,6 +16,7 @@ Gộp phase 0 và phase 1: một ván trọn vẹn trên bản đồ màn 4 vùn
 | Kéo để cuộn, chụm hai ngón để thu phóng bản đồ (D-113, I-616) | xong, Claude đã thử bằng chạm giả lập hai ngón và con lăn chuột |
 | Bản đồ thu nhỏ ở góc màn hình (I-618) | xong, Claude đã thử chạm, kéo, ẩn và hiện lại |
 | Soát giao diện theo cỡ chạm điện thoại (I-625 đến I-628) | xong, Claude đã thử ở khung điện thoại 375 x 812 |
+| Soát lần hai theo skill game-ui-ux (I-629, I-630) | xong, Claude đã thử 4 cỡ màn hình và xoay máy |
 | Công cụ vẽ bản đồ (D-114) | xong, Claude đã thử vẽ, lưu và chơi thử bản đồ vừa vẽ |
 | Chủ dự án chơi thử, trả lời "đánh nhau có vui không, ván có nhịp không" | chờ |
 

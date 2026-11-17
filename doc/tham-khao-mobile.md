@@ -145,6 +145,24 @@ Soát màn hình trận trước khi sửa (máy rộng 375 điểm, game cũ 72
 | Nút "Ván mới" nằm giữa Hoàn tác và Kết thúc lượt | dễ bấm nhầm | không | vào menu ⋯, phải chạm hai lần |
 | Tai thỏ, thanh vuốt về màn hình chính | chưa tính | | chừa vùng an toàn của máy |
 
+### Soát lần hai theo skill game-ui-ux (2026-11-17)
+
+Skill `game-ui-ux` (gamedev-skills/awesome-gamedev-agent-skills, cài ở máy cho Claude Code) đưa ra 8 bước và một danh sách lỗi hay gặp cho giao diện game. Áp vào màn hình trận:
+
+| Mục của skill | Màn hình trận | Kết quả |
+|---|---|---|
+| Bố cục bám mép, không đặt toạ độ cứng cho một cỡ màn hình | Thanh trên bám mép trên, khung thông tin và hàng nút bám mép dưới, khung bản đồ chiếm phần giữa | đạt |
+| Một cách co giãn cho cả giao diện | Rộng cố định 720 đơn vị, cao giãn theo máy (giống chế độ "expand") | đạt |
+| Chừa vùng an toàn, tính lại khi xoay máy | Chừa tai thỏ và thanh vuốt; **trước đây không tính lại khi xoay máy hay đổi cỡ** | đã sửa (I-630) |
+| Màn hình chồng lên nhau như một chồng (stack) | Hiện chỉ một lớp phủ mỗi lúc (menu, gọi quân, chuyền máy) | tạm đạt; khi có màn tạm dừng, cài đặt thì đổi sang chồng màn hình |
+| Giao diện cập nhật theo sự kiện, không hỏi mỗi khung hình | Vẽ lại khi trạng thái đổi; chỉ khung vàng của bản đồ thu nhỏ vẽ mỗi khung hình (rất nhẹ) | đạt |
+| Không dùng màu làm dấu hiệu duy nhất | **Phe chỉ phân biệt bằng màu xanh dương và xanh lá**; mục tiêu đánh chỉ có viền đỏ | đã sửa (I-629) |
+| Độ tương phản chữ ít nhất 4,5:1 | Chữ trắng trên nút tối, xanh lá, đỏ đều đạt; chữ trắng trên nút vàng nâu "Chiếm" sát mức | tạm đạt |
+| Vùng chạm khoảng 9 mm | 46 đến 50 điểm (khoảng 10 mm) | đạt |
+| Thử nhiều cỡ màn hình | Thử 320 x 568, 375 x 812, 412 x 915, xoay ngang 915 x 412 rồi xoay lại | không bị cắt, không chồng chữ |
+| Điều khiển bằng tay cầm, bàn phím | Không áp dụng: game chơi bằng chạm | |
+| Chữ dịch sang tiếng khác dài hơn | Nút đang cố định bề rộng; chỉ có tiếng Việt | để sau |
+
 ## 8. Nguồn
 
 - Cỡ chạm: [Tetralogical, Foundations: target sizes](https://tetralogical.com/blog/2022/12/20/foundations-target-size/); [A Designer's Field Guide to WCAG, iOS, and Android Rules](https://www.designsystemscollective.com/a-designers-field-guide-to-wcag-ios-and-android-rules-31ba5d01d46a); [Touch target size, specification.website](https://specification.website/spec/accessibility/touch-target-size.md)

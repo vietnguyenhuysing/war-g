@@ -2,11 +2,14 @@ import Phaser from 'phaser';
 import { BattleScene, H, W, setHeight } from './scene/BattleScene';
 import { MapDef } from './core/mapdef';
 
+// Chiều cao game theo tỷ lệ màn hình máy (bề rộng cố định 720), để không bỏ trống hai dải trên dưới (I-625).
+// Máy ngang hoặc máy tính bảng thì dừng ở 1200 và để hai bên trống.
+const el = document.getElementById('game')!;
+const fitHeight = () => Math.round(Math.min(1800, Math.max(1200, (W * el.clientHeight) / Math.max(1, el.clientWidth))));
+
 // ?map=<id> thì chơi bản đồ vẽ bằng công cụ (game/maps/<id>.json, D-114); không có thì dùng màn 4 vùng 1
 async function start() {
-  // Chiều cao game theo tỷ lệ màn hình máy (bề rộng cố định 720), để không bỏ trống hai dải trên dưới (I-625)
-  const el = document.getElementById('game')!;
-  setHeight(Math.round(Math.min(1800, Math.max(1200, (W * el.clientHeight) / Math.max(1, el.clientWidth)))));
+  setHeight(fitHeight());
   const id = new URLSearchParams(location.search).get('map');
   if (id) {
     try {
@@ -22,6 +25,18 @@ async function start() {
     backgroundColor: '#1f2328',
     scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
     scene: [BattleScene],
+  });
+  // Xoay máy, thanh địa chỉ co giãn, đổi cỡ cửa sổ: tính lại bố cục (skill game-ui-ux: "reapply on resize")
+  let t = 0;
+  window.addEventListener('resize', () => {
+    clearTimeout(t);
+    t = window.setTimeout(() => {
+      const h = fitHeight();
+      if (Math.abs(h - H) < 4) return;
+      setHeight(h);
+      game.scale.setGameSize(W, h);
+      (game.scene.getScene('battle') as BattleScene | null)?.relayout();
+    }, 150);
   });
   if (import.meta.env.DEV) (window as unknown as { __game: Phaser.Game }).__game = game; // để kiểm tra khi chạy dev
 }

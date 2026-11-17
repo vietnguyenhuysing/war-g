@@ -109,6 +109,15 @@ export class BattleScene extends Phaser.Scene {
     this.redraw();
   }
 
+  /** Sau khi đổi chiều cao game: đặt lại khung camera rồi vẽ lại. */
+  relayout() {
+    if (!this.s) return;
+    this.cameras.main.setViewport(BX, BY, VW, VH);
+    this.ui.setSize(W, H);
+    this.cameras.main.setZoom(this.startZoom); // cỡ ô trên màn hình đổi theo máy, nên về lại mức vừa tay
+    this.redraw();
+  }
+
   pinch: { d0: number; z0: number } | null = null;
 
   // ---------- bản đồ thu nhỏ ở góc (I-618) ----------
@@ -147,8 +156,9 @@ export class BattleScene extends Phaser.Scene {
       g.fillRect(x + tx * k, y + ty * k, k, k);
     }
     for (const u of s.units) {
-      g.fillStyle(0xffffff, 1).fillCircle(x + (u.x + 0.5) * k, y + (u.y + 0.5) * k, Math.max(5, k * 0.48));
-      g.fillStyle(COLOR[u.side], 1).fillCircle(x + (u.x + 0.5) * k, y + (u.y + 0.5) * k, Math.max(3.5, k * 0.36));
+      const ux = x + (u.x + 0.5) * k, uy = y + (u.y + 0.5) * k, r1 = Math.max(5, k * 0.48), r2 = Math.max(3.5, k * 0.36);
+      if (u.side === 'trong-nha') g.fillStyle(0xffffff, 1).fillCircle(ux, uy, r1).fillStyle(COLOR[u.side], 1).fillCircle(ux, uy, r2);
+      else g.fillStyle(0xffffff, 1).fillRect(ux - r1, uy - r1, 2 * r1, 2 * r1).fillStyle(COLOR[u.side], 1).fillRect(ux - r2, uy - r2, 2 * r2, 2 * r2);
     }
     this.miniView = this.add.graphics();
     c.add(this.miniView);
@@ -241,7 +251,13 @@ export class BattleScene extends Phaser.Scene {
       if (t === 'gam' && !b) this.addB(this.add.text(px + TILE / 2, py + TILE / 2, '📦', { fontFamily: EMOJI, fontSize: '34px', resolution: 2 }).setOrigin(0.5).setAlpha(0.8));
       if (t === 'dodac' && !b) this.addB(this.add.rectangle(px + 6, py + 6, TILE - 14, TILE - 14, 0x5a4330).setOrigin(0).setStrokeStyle(2, 0x3e2e20));
       if (b) {
-        if (b.owner) this.addB(this.add.rectangle(px, py, TILE - 2, TILE - 2).setOrigin(0).setStrokeStyle(4, COLOR[b.owner]));
+        if (b.owner) {
+          this.addB(this.add.rectangle(px, py, TILE - 2, TILE - 2).setOrigin(0).setStrokeStyle(4, COLOR[b.owner]));
+          // Dấu chủ nhà ở góc trên phải, cùng hình với quân của phe đó (I-629)
+          const mx = px + TILE - 16, my = py + 14;
+          if (b.owner === 'trong-nha') this.addB(this.add.circle(mx, my, 10, COLOR[b.owner]).setStrokeStyle(2, 0xffffff));
+          else this.addB(this.add.rectangle(mx, my, 19, 19, COLOR[b.owner]).setStrokeStyle(2, 0xffffff));
+        }
         this.addB(this.add.text(px + 3, py + 1, BUILDING[b.kind].icon, { fontFamily: EMOJI, fontSize: '30px', resolution: 2 }));
         const full = BUILDING[b.kind].hp;
         if (b.hp < full) {
@@ -266,7 +282,8 @@ export class BattleScene extends Phaser.Scene {
     const S = sp(u);
     const dim = (u.done || u.fresh) && u.side === this.s.side;
     const g = this.addB(this.add.container(0, 0));
-    g.add(this.add.circle(cx, cy - 2, 34, COLOR[u.side]).setStrokeStyle(3, 0xffffff));
+    if (u.side === 'trong-nha') g.add(this.add.circle(cx, cy - 2, 34, COLOR[u.side]).setStrokeStyle(3, 0xffffff));
+    else g.add(this.add.graphics().fillStyle(COLOR[u.side], 1).fillRoundedRect(cx - 32, cy - 34, 64, 64, 12).lineStyle(3, 0xffffff, 1).strokeRoundedRect(cx - 32, cy - 34, 64, 64, 12)); // I-629
     g.add(this.add.text(cx, cy - 4, S.icon, { fontFamily: EMOJI, fontSize: '38px', resolution: 2 }).setOrigin(0.5));
     g.add(this.add.rectangle(px + 8, py + TILE - 12, TILE - 18, 8, 0x333333).setOrigin(0));
     const frac = u.hp / maxHp(S);
@@ -275,6 +292,7 @@ export class BattleScene extends Phaser.Scene {
     if (dim) g.setAlpha(0.45);
     if (isTarget) {
       this.addB(this.add.rectangle(px, py, TILE - 2, TILE - 2).setOrigin(0).setStrokeStyle(picked ? 7 : 4, 0xff3b30));
+      this.addB(this.add.text(px + 4, py + 2, '⚔', { ...txt(26, '#ff3b30', true), fontFamily: `${FONT}, ${EMOJI}` }).setStroke('#ffffff', 4));
     }
   }
 

@@ -881,3 +881,8 @@ Tài liệu nhiều lên, sắp không biết thông tin nằm ở trang nào.
 | I-626 | 2026-11-17 | Các việc của đơn vị (Đánh, Chiếm, Chờ, Huỷ) hiện ở hàng nút dưới cùng thay cho menu nổi cạnh đơn vị, để luôn nằm trong vùng ngón cái | đã làm | Đi kèm I-625 |
 | I-627 | 2026-11-17 | Gom việc ít dùng (ván mới, ẩn hiện bản đồ thu nhỏ) vào nút ⋯ ở góc trên; menu mọc từ dưới lên; "Ván mới" phải chạm hai lần | đã làm | Đi kèm I-625: trước đây "Ván mới" nằm giữa hai nút chính, dễ bấm nhầm |
 | I-628 | 2026-11-17 | Chỉ có một mục tiêu thì chọn sẵn và hiện dự báo ngay; có nút "Đánh!" ở hàng dưới để xác nhận và nút "Quay lại" | đã làm | Đi kèm I-611, I-626 |
+| I-629 | 2026-11-17 | Phe không chỉ phân biệt bằng màu (cho người mù màu): quân Trong nhà hình tròn, quân Ngoài vườn hình vuông bo góc; nhà có dấu chủ cùng hình ở góc; bản đồ thu nhỏ chấm tròn và chấm vuông; mục tiêu đánh có thêm hình kiếm | đã làm | Soát theo skill game-ui-ux |
+| I-630 | 2026-11-17 | Xoay máy, thanh địa chỉ co giãn hay đổi cỡ cửa sổ thì tính lại bố cục và mức phóng | đã làm | Soát theo skill game-ui-ux |
+| I-631 | 2026-11-17 | Cầm máy ngang thì hiện nhắc "xoay dọc máy để chơi", vì game chỉ có màn hình dọc (D-012) | mới | Lúc thử máy ngang, game chỉ chiếm một dải giữa màn hình |
+| I-632 | 2026-11-17 | Khi có màn tạm dừng, cài đặt, xác nhận thì quản lý màn hình theo kiểu chồng (mở là đặt lên trên, quay lại là bỏ lớp trên cùng; chỉ lớp trên cùng nhận chạm) | mới | Skill game-ui-ux; hiện mới có một lớp phủ mỗi lúc |
+| I-633 | 2026-11-17 | Cho chỉnh cỡ chữ trong cài đặt (tới 200%) | mới | Skill game-ui-ux, hướng dẫn trợ năng của Xbox |
