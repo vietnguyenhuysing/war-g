@@ -118,7 +118,37 @@ Rút ra:
 5. **Thua thì được trả lại** (Epic Seven, Arknights; Candy Crush chỉ trừ khi thua): không phạt người chơi hai lần.
 6. **Phần hồi dư không mất hẳn** (Honkai: Star Rail có kho dự trữ, Fire Emblem Heroes cho vượt mức tạm thời).
 
-## 7. Nguồn
+## 7. Cỡ chạm và chỗ đặt nút trên điện thoại
+
+Tra ngày 2026-11-17 để soát màn hình trận của core game (I-625 đến I-628).
+
+| Hướng dẫn | Số | Áp vào game mình |
+|---|---|---|
+| Apple | Vùng chạm tối thiểu 44 x 44 điểm | Mọi nút cao ít nhất 88 đơn vị game (khoảng 46 đến 50 điểm trên máy rộng 375 điểm) |
+| Google Material | Vùng chạm tối thiểu 48 x 48 dp; hình nhỏ hơn được, nhưng vùng chạm phải đủ 48 | Ô bản đồ lúc vào trận khoảng 48 điểm |
+| Microsoft (Windows Phone) | Nên 9 mm (khoảng 34 điểm), tối thiểu 7 mm | Ô bản đồ thu nhỏ nhất 34 điểm; nhỏ hơn thì xem bằng bản đồ thu nhỏ |
+| WCAG 2.2 | Mức AA: 24 x 24; mức AAA: 44 x 44 | |
+| Vùng ngón cái (Steven Hoober) | 49% người cầm máy một tay; việc chính nên ở một phần ba dưới màn hình | Nút chính (Kết thúc lượt, các việc của đơn vị, Đánh!) ở hàng dưới cùng; việc ít dùng gom vào menu ⋯ |
+
+Soát màn hình trận trước khi sửa (máy rộng 375 điểm, game cũ 720 x 1280 đơn vị co lại còn 0,52):
+
+| Chỗ | Trước | Đạt? | Sau khi sửa |
+|---|---|---|---|
+| Hai dải trống trên dưới (máy dài 19,5:9) | mất khoảng 145 điểm | không | chiều cao game theo tỷ lệ máy, khung bản đồ dài thêm khoảng 3 hàng ô |
+| Ô bản đồ lúc vào trận | 46 điểm | đạt | 48 điểm |
+| Ô bản đồ khi thu nhỏ hết cỡ | 31 điểm | không | không nhỏ hơn 34 điểm |
+| Menu việc nổi cạnh đơn vị | cao 36 điểm, có lúc nằm sát mép trên | không | thành hàng nút ở dưới cùng, cao 50 điểm |
+| Nút ✕ ẩn bản đồ thu nhỏ | khoảng 16 điểm | không | chuyển vào menu ⋯ (nút 46 điểm) |
+| Bản đồ thu nhỏ | cao 78 điểm, chấm quân 2 điểm | nhỏ | cao 115 điểm, chấm quân 3 đến 5 điểm |
+| Chữ khung thông tin | 11,5 điểm | sát mức nhỏ nhất | 14 điểm |
+| Số con trên đơn vị | 10 điểm | không | 13,5 điểm, viền đen |
+| Nút "Ván mới" nằm giữa Hoàn tác và Kết thúc lượt | dễ bấm nhầm | không | vào menu ⋯, phải chạm hai lần |
+| Tai thỏ, thanh vuốt về màn hình chính | chưa tính | | chừa vùng an toàn của máy |
+
+## 8. Nguồn
+
+- Cỡ chạm: [Tetralogical, Foundations: target sizes](https://tetralogical.com/blog/2022/12/20/foundations-target-size/); [A Designer's Field Guide to WCAG, iOS, and Android Rules](https://www.designsystemscollective.com/a-designers-field-guide-to-wcag-ios-and-android-rules-31ba5d01d46a); [Touch target size, specification.website](https://specification.website/spec/accessibility/touch-target-size.md)
+- Vùng ngón cái: [UX Magazine, trích sách The Mobile Frontier](https://uxmag.com/articles/excerpt-from-the-new-book-the-mobile-frontier%22); [Designing mobile game input unreachability (AHFE)](https://openaccess.cms-conferences.org/publications/book/978-1-964867-13-7/article/978-1-964867-13-7_13)
 
 - Fire Emblem Heroes: [Game8, cấp và thể lực từng chương](https://game8.co/games/fire-emblem-heroes/archives/267936), [Fire Emblem Heroes Wiki, lịch sử bản cập nhật](https://feheroes.fandom.com/wiki/Version_updates), [bài cơ bản](https://breezewiki.discard.no/feheroes/wiki/Basics)
 - Langrisser Mobile: [PocketGamer, mẹo đội hình](https://www.pocketgamer.com/langrisser-mobile/langrisser-mobile-cheats-and-tips-how-to-get-the-most-powerful-party/), [Level Winner, huấn luyện lính](https://www.levelwinner.com/?p=21655)

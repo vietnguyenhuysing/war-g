@@ -7,7 +7,8 @@
     <title>Bầy thú: core game</title>
     <style>
       html, body { margin: 0; padding: 0; height: 100%; background: #1f2328; overflow: hidden; touch-action: none; }
-      #game { width: 100vw; height: 100vh; height: 100dvh; }
+      /* Chừa tai thỏ và thanh vuốt về màn hình chính của máy */
+      #game { position: fixed; top: env(safe-area-inset-top, 0px); bottom: env(safe-area-inset-bottom, 0px); left: env(safe-area-inset-left, 0px); right: env(safe-area-inset-right, 0px); }
     </style>
   </head>
   <body>

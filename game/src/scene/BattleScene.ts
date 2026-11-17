@@ -9,13 +9,20 @@ import {
   forecast, key, maxHp, moveUnit, reachable, roundsLeft, soCon, sp, thuOf, unitAt, wait,
 } from '../core/rules';
 
+// Đo theo hướng dẫn chạm của Apple (44 điểm) và Google (48 dp): máy rộng 375 điểm thì 1 điểm khoảng 1,92 đơn vị game,
+// nên mọi nút cao ít nhất 88 đơn vị (khoảng 46 điểm), chữ thường ít nhất 26 đơn vị (khoảng 13,5 điểm). I-625.
 export const W = 720;
-export const H = 1280;
+export let H = 1280; // đặt theo tỷ lệ màn hình máy lúc mở game (setHeight), để không bỏ trống hai dải trên dưới
 const TILE = 88;
 const BX = (W - 8 * TILE) / 2;
 const BY = 112;
-const VW = 8 * TILE; // khung nhìn bản đồ: 8 x 11 ô, bản đồ lớn hơn thì kéo để cuộn (D-113)
-const VH = 11 * TILE;
+const VW = 8 * TILE; // khung nhìn bản đồ rộng 8 ô; bản đồ lớn hơn thì kéo để cuộn (D-113)
+const INFO_H = 108; // khung thông tin
+const BTN_H = 96; // hàng nút dưới cùng
+const GAP = 10;
+let VH = H - BY - INFO_H - BTN_H - 3 * GAP;
+export function setHeight(h: number) { H = h; VH = H - BY - INFO_H - BTN_H - 3 * GAP; }
+const PT_MIN = 34, PT_START = 48, PT_MAX = 72; // cỡ ô nhỏ nhất, lúc vào trận, lớn nhất (điểm trên màn hình)
 const FONT = '"Segoe UI", Roboto, "Noto Sans", sans-serif';
 const EMOJI = '"Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif';
 
@@ -29,6 +36,7 @@ type Mode =
   | { k: 'action'; u: Unit }
   | { k: 'target'; u: Unit; targets: Unit[]; pick: Unit | null }
   | { k: 'buy'; b: Building }
+  | { k: 'menu' }
   | { k: 'handoff' };
 
 const txt = (size: number, color = '#1f2328', bold = false): Phaser.Types.GameObjects.Text.TextStyle => ({
@@ -67,7 +75,7 @@ export class BattleScene extends Phaser.Scene {
         return this.centerFromMini(p);
       }
       const inBoard = p.x >= BX && p.x < BX + VW && p.y >= BY && p.y < BY + VH;
-      this.drag = inBoard && this.mode.k !== 'handoff' && this.mode.k !== 'buy' ? { x: p.x, y: p.y, sx: cam.scrollX, sy: cam.scrollY } : null;
+      this.drag = inBoard && this.mode.k !== 'handoff' && this.mode.k !== 'buy' && this.mode.k !== 'menu' ? { x: p.x, y: p.y, sx: cam.scrollX, sy: cam.scrollY } : null;
     });
     // Chụm hai ngón để thu phóng (I-616); trên máy tính dùng con lăn chuột
     this.input.addPointer(1);
@@ -87,7 +95,6 @@ export class BattleScene extends Phaser.Scene {
       if (!this.dragged && Math.hypot(dx, dy) < 14) return;
       this.dragged = true;
       cam.setScroll(this.drag.sx - dx / cam.zoom, this.drag.sy - dy / cam.zoom);
-      if (this.mode.k === 'action') this.redraw(); // menu bám theo đơn vị
     });
     this.input.on('pointerup', () => {
       if (!this.input.pointer1.isDown || !this.input.pointer2.isDown) this.pinch = null;
@@ -97,6 +104,7 @@ export class BattleScene extends Phaser.Scene {
     this.input.on('wheel', (p: Phaser.Input.Pointer, _o: unknown, _dx: number, dy: number) => {
       if (p.x >= BX && p.x < BX + VW && p.y >= BY && p.y < BY + VH) this.zoomAt(p.x, p.y, cam.zoom * (dy > 0 ? 0.9 : 1.1));
     });
+    cam.setZoom(this.startZoom);
     this.focusHome();
     this.redraw();
   }
@@ -112,7 +120,7 @@ export class BattleScene extends Phaser.Scene {
 
   inMini(p: { x: number; y: number }) {
     const m = this.mini;
-    return !!m && !!this.miniBox?.visible && this.mode.k !== 'handoff' && this.mode.k !== 'buy' && !this.s.winner
+    return !!m && !!this.miniBox?.visible && this.mode.k !== 'handoff' && this.mode.k !== 'buy' && this.mode.k !== 'menu' && !this.s.winner
       && p.x >= m.x - 4 && p.x <= m.x + m.w + 4 && p.y >= m.y - 4 && p.y <= m.y + m.h + 4;
   }
 
@@ -120,17 +128,13 @@ export class BattleScene extends Phaser.Scene {
     const m = this.mini!;
     const tx = Phaser.Math.Clamp((p.x - m.x) / m.k, 0, this.s.w), ty = Phaser.Math.Clamp((p.y - m.y) / m.k, 0, this.s.h);
     this.cameras.main.centerOn(tx * TILE, ty * TILE);
-    if (this.mode.k === 'action') this.redraw();
   }
 
   drawMini() {
-    const s = this.s, MAX = 150, k = Math.min(MAX / s.w, MAX / s.h);
+    const s = this.s, MAX = 220, k = Math.min(MAX / s.w, MAX / s.h);
     const w = s.w * k, h = s.h * k, x = BX + VW - w - 12, y = BY + 12;
     this.miniBox = null; this.miniView = null; this.mini = null;
-    if (!this.miniShown) {
-      this.button(BX + VW - 64, BY + 10, 54, 54, '🗺', () => { this.miniShown = true; this.redraw(); }, { size: 28, color: 0x22272e });
-      return;
-    }
+    if (!this.miniShown) return; // bật lại trong menu ⋯
     this.mini = { x, y, k, w, h };
     const c = this.add2(this.add.container(0, 0));
     this.miniBox = c;
@@ -143,15 +147,11 @@ export class BattleScene extends Phaser.Scene {
       g.fillRect(x + tx * k, y + ty * k, k, k);
     }
     for (const u of s.units) {
-      g.fillStyle(0xffffff, 1).fillCircle(x + (u.x + 0.5) * k, y + (u.y + 0.5) * k, Math.max(2.5, k * 0.42));
-      g.fillStyle(COLOR[u.side], 1).fillCircle(x + (u.x + 0.5) * k, y + (u.y + 0.5) * k, Math.max(1.8, k * 0.32));
+      g.fillStyle(0xffffff, 1).fillCircle(x + (u.x + 0.5) * k, y + (u.y + 0.5) * k, Math.max(5, k * 0.48));
+      g.fillStyle(COLOR[u.side], 1).fillCircle(x + (u.x + 0.5) * k, y + (u.y + 0.5) * k, Math.max(3.5, k * 0.36));
     }
     this.miniView = this.add.graphics();
     c.add(this.miniView);
-    // Nút ẩn, nằm ngoài khung để không lẫn với chạm lên bản đồ thu nhỏ
-    const close = this.add.text(x - 10, y - 4, '✕', { ...txt(22, '#c9d1d9', true), backgroundColor: '#0d1117', padding: { x: 6, y: 2 } }).setOrigin(1, 0).setInteractive();
-    close.on('pointerup', () => { this.miniShown = false; this.redraw(); });
-    c.add(close);
     this.update();
   }
 
@@ -164,18 +164,21 @@ export class BattleScene extends Phaser.Scene {
     const x0 = Math.max(0, v.x), y0 = Math.max(0, v.y), x1 = Math.min(W0, v.right), y1 = Math.min(H0, v.bottom);
     g.clear().lineStyle(2, 0xffd33d, 1).strokeRect(m.x + (x0 / TILE) * m.k, m.y + (y0 / TILE) * m.k, ((x1 - x0) / TILE) * m.k, ((y1 - y0) / TILE) * m.k);
   }
-  /** Mức thu nhỏ nhất: thấy trọn bản đồ trong khung nhìn. */
-  get minZoom() { return Math.min(1, VW / (this.s.w * TILE), VH / (this.s.h * TILE)); }
+  /** Một đơn vị game bằng bao nhiêu điểm trên màn hình máy. */
+  get pt() { return this.scale.displaySize.width / W || 0.52; }
+  /** Thu nhỏ tới khi thấy trọn bản đồ, nhưng ô không nhỏ hơn PT_MIN điểm để còn chạm trúng. */
+  get minZoom() { return Math.min(this.maxZoom, Math.max(Math.min(1, VW / (this.s.w * TILE), VH / (this.s.h * TILE)), PT_MIN / (TILE * this.pt))); }
+  get maxZoom() { return Math.max(1, PT_MAX / (TILE * this.pt)); }
+  get startZoom() { return Phaser.Math.Clamp(PT_START / (TILE * this.pt), this.minZoom, this.maxZoom); }
 
   /** Thu phóng mà giữ nguyên điểm trên bản đồ nằm dưới (sx, sy) của màn hình. */
   zoomAt(sx: number, sy: number, z: number) {
     const cam = this.cameras.main;
-    z = Phaser.Math.Clamp(z, this.minZoom, 1.6);
+    z = Phaser.Math.Clamp(z, this.minZoom, this.maxZoom);
     const wx = cam.scrollX + (VW / 2) * (1 - 1 / cam.zoom) + (sx - BX) / cam.zoom;
     const wy = cam.scrollY + (VH / 2) * (1 - 1 / cam.zoom) + (sy - BY) / cam.zoom;
     cam.setZoom(z);
     cam.setScroll(wx - (VW / 2) * (1 - 1 / z) - (sx - BX) / z, wy - (VH / 2) * (1 - 1 / z) - (sy - BY) / z);
-    if (this.mode.k === 'action') this.redraw();
   }
 
   /** Đưa khung nhìn về nhà lớn của phe đang đi. */
@@ -197,8 +200,8 @@ export class BattleScene extends Phaser.Scene {
     this.drawMini();
     this.drawInfo();
     this.drawButtons();
-    if (this.mode.k === 'action') this.drawActionMenu(this.mode.u);
     if (this.mode.k === 'buy') this.drawBuyMenu(this.mode.b);
+    if (this.mode.k === 'menu') this.drawMenu();
     if (this.mode.k === 'handoff') this.drawHandoff();
     if (this.s.winner) this.drawWin();
   }
@@ -209,21 +212,18 @@ export class BattleScene extends Phaser.Scene {
   drawTop() {
     const s = this.s, side = s.side;
     this.add2(this.add.rectangle(0, 0, W, BY - 8, 0x2b3138).setOrigin(0));
-    this.add2(this.add.rectangle(16, 18, 18, 68, COLOR[side]).setOrigin(0));
-    this.add2(this.add.text(46, 16, `Lượt của ${SIDE_NAME[side]}`, txt(30, '#ffffff', true)));
+    this.add2(this.add.rectangle(16, 16, 18, 72, COLOR[side]).setOrigin(0));
+    this.add2(this.add.text(46, 12, `Lượt của ${SIDE_NAME[side]}`, txt(32, '#ffffff', true)));
     const left = roundsLeft(s);
-    this.add2(this.add.text(46, 58, `Còn ${left} lượt`, txt(24, left <= 10 ? '#ff8a80' : '#c9d1d9')));
-    this.add2(this.add.text(W - 16, 16, `🌾 ${s.food[side].toLocaleString('vi-VN')}`, { ...txt(30, '#ffe08a', true), fontFamily: EMOJI }).setOrigin(1, 0));
-    this.add2(this.add.text(W - 16, 58, `⛽ ${s.fuel[side]}/${RULES.khoXangMax}`, { ...txt(24, '#c9d1d9'), fontFamily: EMOJI }).setOrigin(1, 0));
+    this.add2(this.add.text(46, 56, `Còn ${left} lượt`, txt(28, left <= 10 ? '#ff8a80' : '#c9d1d9')));
+    const rx = W - BX - 88 - 14;
+    this.add2(this.add.text(rx, 12, `🌾 ${s.food[side].toLocaleString('vi-VN')}`, { ...txt(32, '#ffe08a', true), fontFamily: EMOJI }).setOrigin(1, 0));
+    this.add2(this.add.text(rx, 56, `⛽ ${s.fuel[side]}/${RULES.khoXangMax}`, { ...txt(28, '#c9d1d9'), fontFamily: EMOJI }).setOrigin(1, 0));
+    // Việc ít dùng (ván mới, bản đồ thu nhỏ) gom vào menu ⋯, không để cạnh nút chính
+    this.button(W - BX - 88, 8, 88, 88, '⋯', () => { if (this.mode.k === 'action' || this.mode.k === 'target') this.cancelMove(); this.setMode({ k: 'menu' }); }, { size: 40, enabled: this.mode.k !== 'handoff' && !this.s.winner });
   }
 
   tileXY(x: number, y: number) { return { px: x * TILE, py: y * TILE }; }
-  /** Toạ độ trên màn hình của góc ô (để đặt menu). */
-  screenXY(x: number, y: number) {
-    const c = this.cameras.main, z = c.zoom;
-    const vx = c.scrollX + (VW / 2) * (1 - 1 / z), vy = c.scrollY + (VH / 2) * (1 - 1 / z); // góc trên trái của phần bản đồ đang thấy
-    return { px: BX + (x * TILE - vx) * z, py: BY + (y * TILE - vy) * z, size: TILE * z };
-  }
 
   drawBoard() {
     const s = this.s, m = this.mode;
@@ -242,7 +242,7 @@ export class BattleScene extends Phaser.Scene {
       if (t === 'dodac' && !b) this.addB(this.add.rectangle(px + 6, py + 6, TILE - 14, TILE - 14, 0x5a4330).setOrigin(0).setStrokeStyle(2, 0x3e2e20));
       if (b) {
         if (b.owner) this.addB(this.add.rectangle(px, py, TILE - 2, TILE - 2).setOrigin(0).setStrokeStyle(4, COLOR[b.owner]));
-        this.addB(this.add.text(px + 4, py + 2, BUILDING[b.kind].icon, { fontFamily: EMOJI, fontSize: '26px', resolution: 2 }));
+        this.addB(this.add.text(px + 3, py + 1, BUILDING[b.kind].icon, { fontFamily: EMOJI, fontSize: '30px', resolution: 2 }));
         const full = BUILDING[b.kind].hp;
         if (b.hp < full) {
           this.addB(this.add.rectangle(px + 4, py + TILE - 12, TILE - 10, 7, 0x444444).setOrigin(0));
@@ -271,7 +271,7 @@ export class BattleScene extends Phaser.Scene {
     g.add(this.add.rectangle(px + 8, py + TILE - 12, TILE - 18, 8, 0x333333).setOrigin(0));
     const frac = u.hp / maxHp(S);
     g.add(this.add.rectangle(px + 8, py + TILE - 12, (TILE - 18) * frac, 8, frac > 0.5 ? 0x3fb950 : frac > 0.25 ? 0xd29922 : 0xf85149).setOrigin(0));
-    g.add(this.add.text(px + TILE - 6, py + TILE - 14, `${soCon(u)}`, txt(20, '#ffffff', true)).setOrigin(1, 1).setStroke('#000000', 4));
+    g.add(this.add.text(px + TILE - 4, py + TILE - 10, `${soCon(u)}`, txt(26, '#ffffff', true)).setOrigin(1, 1).setStroke('#000000', 5));
     if (dim) g.setAlpha(0.45);
     if (isTarget) {
       this.addB(this.add.rectangle(px, py, TILE - 2, TILE - 2).setOrigin(0).setStrokeStyle(picked ? 7 : 4, 0xff3b30));
@@ -279,10 +279,10 @@ export class BattleScene extends Phaser.Scene {
   }
 
   drawInfo() {
-    const y0 = BY + 11 * TILE + 6;
-    this.add2(this.add.rectangle(BX, y0, 8 * TILE - 2, 86, 0x2b3138).setOrigin(0));
-    this.add2(this.add.text(BX + 12, y0 + 8, this.info || 'Chạm đơn vị của mình để đi; chạm nhà gọi quân để gọi quân. Kéo để xem chỗ khác, chụm hai ngón để thu phóng.', {
-      ...txt(22, '#e6edf3'), wordWrap: { width: 8 * TILE - 30 }, lineSpacing: 4,
+    const y0 = BY + VH + GAP;
+    this.add2(this.add.rectangle(BX, y0, VW, INFO_H, 0x2b3138).setOrigin(0));
+    this.add2(this.add.text(BX + 14, y0 + 10, this.info || 'Chạm quân của mình để đi, chạm nhà gọi quân để gọi quân. Kéo để xem chỗ khác.', {
+      ...txt(27, '#e6edf3'), wordWrap: { width: VW - 28 }, lineSpacing: 4, maxLines: 3,
     }));
   }
 
@@ -295,34 +295,56 @@ export class BattleScene extends Phaser.Scene {
   }
 
   drawButtons() {
-    const y = H - 104;
-    const busy = this.mode.k === 'handoff' || !!this.s.winner;
-    this.button(BX, y, 200, 84, '↶ Hoàn tác', () => this.doUndo(), { enabled: !busy && (this.undo.length > 0 || !!this.pendingUndo) });
-    this.button(BX + 212, y, 200, 84, '↺ Ván mới', () => this.confirmNew(), { enabled: true, size: 24 });
-    this.button(W - BX - 280, y, 280, 84, 'Kết thúc lượt ▶', () => this.endTurn(), { color: 0x238636, enabled: !busy });
+    const y = H - BTN_H - GAP, m = this.mode;
+    const row = (items: [string, () => void, number?][]) => {
+      const gap = 12, w = (VW - gap * (items.length - 1)) / items.length;
+      items.forEach(([label, cb, color], i) => this.button(BX + i * (w + gap), y, w, BTN_H, label, cb, { color: color ?? 0x30363d, size: items.length > 3 ? 26 : 28 }));
+    };
+    if (m.k === 'action') return row(this.actionItems(m.u));
+    if (m.k === 'target') {
+      const items: [string, () => void, number?][] = [['← Quay lại', () => this.backToAction(m.u)]];
+      if (m.pick) { const t = m.pick; items.push(['⚔ Đánh!', () => this.doAttack(m.u, t), 0xb62324]); }
+      return row(items);
+    }
+    const busy = m.k === 'handoff' || !!this.s.winner;
+    this.button(BX, y, 250, BTN_H, '↶ Hoàn tác', () => this.doUndo(), { enabled: !busy && (this.undo.length > 0 || !!this.pendingUndo), size: 28 });
+    this.button(BX + 262, y, VW - 262, BTN_H, 'Kết thúc lượt ▶', () => this.endTurn(), { color: 0x238636, enabled: !busy, size: 30 });
   }
 
   // ---------- menu ----------
-  drawActionMenu(u: Unit) {
-    const items: [string, () => void][] = [];
+  actionItems(u: Unit): [string, () => void, number?][] {
+    const items: [string, () => void, number?][] = [];
     const targets = attackTargets(this.s, u);
-    if (targets.length) items.push(['⚔ Đánh', () => this.startTarget(u, targets)]);
+    if (targets.length) items.push(['⚔ Đánh', () => this.startTarget(u, targets), 0xb62324]);
     const b = canCapture(this.s, u);
-    if (b) items.push([`🚩 Chiếm (-${soCon(u)})`, () => this.commit(() => capture(this.s, u), true)]);
+    if (b) items.push([`🚩 Chiếm`, () => this.commit(() => capture(this.s, u), true), 0x9a6700]);
     items.push(['✋ Chờ', () => { this.commit(() => wait(this.s, u), true); this.info = ''; this.redraw(); }]);
     items.push(['✕ Huỷ', () => this.cancelMove()]);
-    const { px, py, size } = this.screenXY(u.x, u.y);
-    const w = 230, h = 70;
-    const x = Math.min(W - w - 8, Math.max(8, px + size + 6 > W - w ? px - w - 6 : px + size + 6));
-    const y = Math.min(BY + VH - items.length * (h + 6), Math.max(BY, py - 20));
-    items.forEach(([label, cb], i) => this.button(x, y + i * (h + 6), w, h, label, cb, { color: 0x30363d }));
+    return items;
+  }
+
+  backToAction(u: Unit) {
+    this.info = `${sp(u).name}: chọn việc làm tiếp. "Huỷ" để đi lại.`;
+    this.setMode({ k: 'action', u });
+  }
+
+  drawMenu() {
+    this.add2(this.add.rectangle(0, 0, W, H, 0x000000, 0.6).setOrigin(0).setInteractive().on('pointerup', () => this.setMode({ k: 'idle' })));
+    const items: [string, () => void, number?][] = [
+      [this.miniShown ? '🗺 Ẩn bản đồ thu nhỏ' : '🗺 Hiện bản đồ thu nhỏ', () => { this.miniShown = !this.miniShown; this.setMode({ k: 'idle' }); }],
+      [this.confirmNewGame ? '↺ Chạm lần nữa: bỏ ván này' : '↺ Ván mới', () => this.confirmNew(), 0x6e2b2b],
+      ['Đóng', () => this.setMode({ k: 'idle' })],
+    ];
+    const top = H - BTN_H - GAP - items.length * (BTN_H + 12) - 40; // menu mọc từ dưới lên, gần ngón cái
+    this.add2(this.add.rectangle(BX, top - 20, VW, items.length * (BTN_H + 12) + 28, 0x22272e).setOrigin(0).setStrokeStyle(2, 0x56606b).setInteractive());
+    items.forEach(([label, cb, color], i) => this.button(BX + 16, top + i * (BTN_H + 12), VW - 32, BTN_H, label, cb, { color: color ?? 0x30363d, size: 30 }));
   }
 
   drawBuyMenu(b: Building) {
     const s = this.s;
     this.add2(this.add.rectangle(0, 0, W, H, 0x000000, 0.55).setOrigin(0).setInteractive().on('pointerup', () => this.setMode({ k: 'idle' })));
     const list = buildable(s, b);
-    const top = 220;
+    const top = Math.max(BY + 20, H - BTN_H - GAP - (110 + list.length * 108) - 120);
     this.add2(this.add.rectangle(40, top, W - 80, 110 + list.length * 108, 0x22272e).setOrigin(0).setStrokeStyle(3, COLOR[s.side]).setInteractive());
     this.add2(this.add.text(W / 2, top + 20, `Gọi quân ở ${BUILDING[b.kind].name}`, txt(32, '#ffffff', true)).setOrigin(0.5, 0));
     list.forEach((S, i) => {
@@ -330,25 +352,26 @@ export class BattleScene extends Phaser.Scene {
       const label = `${S.icon} ${S.name} · ${S.kind}    🌾${S.gia.toLocaleString('vi-VN')}${S.xang ? `  ⛽${S.xang}` : ''}`;
       this.button(64, top + 80 + i * 108, W - 128, 96, label, () => this.doBuy(b, S.id), { enabled: ok, size: 25, color: 0x30363d });
     });
-    this.button(W / 2 - 110, top + 110 + list.length * 108 + 16, 220, 72, 'Đóng', () => this.setMode({ k: 'idle' }));
+    this.button(W / 2 - 150, top + 110 + list.length * 108 + 16, 300, BTN_H, 'Đóng', () => this.setMode({ k: 'idle' }));
   }
 
   drawHandoff() {
     const s = this.s;
     this.add2(this.add.rectangle(0, 0, W, H, 0x0d1117, 0.92).setOrigin(0).setInteractive().on('pointerup', () => this.setMode({ k: 'idle' })));
-    this.add2(this.add.circle(W / 2, 470, 70, COLOR[s.side]));
-    this.add2(this.add.text(W / 2, 600, `Vòng ${s.round}: lượt của ${SIDE_NAME[s.side]}`, txt(38, '#ffffff', true)).setOrigin(0.5));
-    this.add2(this.add.text(W / 2, 660, `🌾 ${s.food[s.side].toLocaleString('vi-VN')}   ⛽ ${s.fuel[s.side]}`, { ...txt(30, '#ffe08a'), fontFamily: `${FONT}, ${EMOJI}` }).setOrigin(0.5));
-    this.add2(this.add.text(W / 2, 740, 'Chuyền máy cho người chơi này rồi chạm để bắt đầu', txt(24, '#8b949e')).setOrigin(0.5));
+    const cy = H / 2;
+    this.add2(this.add.circle(W / 2, cy - 140, 70, COLOR[s.side]));
+    this.add2(this.add.text(W / 2, cy - 10, `Vòng ${s.round}: lượt của ${SIDE_NAME[s.side]}`, txt(38, '#ffffff', true)).setOrigin(0.5));
+    this.add2(this.add.text(W / 2, cy + 50, `🌾 ${s.food[s.side].toLocaleString('vi-VN')}   ⛽ ${s.fuel[s.side]}`, { ...txt(32, '#ffe08a'), fontFamily: `${FONT}, ${EMOJI}` }).setOrigin(0.5));
+    this.add2(this.add.text(W / 2, cy + 130, 'Chuyền máy cho người chơi này\nrồi chạm để bắt đầu', { ...txt(28, '#8b949e'), align: 'center' }).setOrigin(0.5));
   }
 
   drawWin() {
     const s = this.s;
     this.add2(this.add.rectangle(0, 0, W, H, 0x0d1117, 0.85).setOrigin(0).setInteractive());
     const msg = s.winner === 'hoa' ? `Hết ${s.turnLimit} lượt: hoà` : `${SIDE_NAME[s.winner as Side]} thắng!`;
-    this.add2(this.add.text(W / 2, 520, msg, txt(48, '#ffffff', true)).setOrigin(0.5));
-    this.add2(this.add.text(W / 2, 590, 'Chiếm hết nhà trên bản đồ', txt(26, '#8b949e')).setOrigin(0.5));
-    this.button(W / 2 - 150, 660, 300, 90, '↺ Ván mới', () => this.newGame(), { color: 0x238636 });
+    this.add2(this.add.text(W / 2, H / 2 - 90, msg, txt(48, '#ffffff', true)).setOrigin(0.5));
+    this.add2(this.add.text(W / 2, H / 2 - 20, 'Chiếm hết nhà trên bản đồ', txt(28, '#8b949e')).setOrigin(0.5));
+    this.button(W / 2 - 160, H - BTN_H - GAP - 40, 320, BTN_H, '↺ Ván mới', () => this.newGame(), { color: 0x238636, size: 30 });
   }
 
   // ---------- điều khiển ----------
@@ -363,7 +386,7 @@ export class BattleScene extends Phaser.Scene {
     const s = this.s, m = this.mode;
     this.confirmEnd = false;
     this.confirmNewGame = false;
-    if (s.winner || m.k === 'handoff' || m.k === 'buy') return;
+    if (s.winner || m.k === 'handoff' || m.k === 'buy' || m.k === 'menu') return;
     const u = unitAt(s, x, y), b = buildingAt(s, x, y);
     if (m.k === 'select') {
       if (m.reach.has(key(x, y)) && (!u || u === m.u)) {
@@ -380,7 +403,7 @@ export class BattleScene extends Phaser.Scene {
       if (u && m.targets.includes(u)) {
         if (m.pick === u) return this.doAttack(m.u, u);
         const f = forecast(s, m.u, u);
-        this.info = `${sp(m.u).name} đánh ${sp(u).name}: gây ${f.dmg} (${f.pct}% máu của nó)${f.kill ? ', hạ được' : ''}; bị trả khoảng ${f.back}. Né có thể làm giảm. Chạm lần nữa để đánh.`;
+        this.info = `${sp(m.u).name} đánh ${sp(u).name}: gây ${f.dmg} (${f.pct}% máu của nó)${f.kill ? ', hạ được' : ''}; bị trả khoảng ${f.back}. Né có thể làm giảm. Bấm "Đánh!" hoặc chạm lần nữa.`;
         return this.setMode({ ...m, pick: u });
       }
       return;
@@ -417,7 +440,12 @@ export class BattleScene extends Phaser.Scene {
   }
 
   startTarget(u: Unit, targets: Unit[]) {
-    this.info = 'Chạm mục tiêu viền đỏ để xem dự báo.';
+    this.info = targets.length === 1 ? '' : 'Chạm mục tiêu viền đỏ để xem dự báo.';
+    if (targets.length === 1) { // một mục tiêu thì chọn sẵn và hiện dự báo luôn
+      const t = targets[0], f = forecast(this.s, u, t);
+      this.info = `${sp(u).name} đánh ${sp(t).name}: gây ${f.dmg} (${f.pct}% máu của nó)${f.kill ? ', hạ được' : ''}; bị trả khoảng ${f.back}. Né có thể làm giảm. Bấm "Đánh!" hoặc chạm lần nữa.`;
+      return this.setMode({ k: 'target', u, targets, pick: t });
+    }
     this.setMode({ k: 'target', u, targets, pick: null });
   }
 
@@ -483,7 +511,7 @@ export class BattleScene extends Phaser.Scene {
   confirmEnd = false;
 
   confirmNew() {
-    if (!this.confirmNewGame) { this.confirmNewGame = true; this.info = 'Bấm "Ván mới" lần nữa để bỏ ván này và chơi lại từ đầu.'; return this.redraw(); }
+    if (!this.confirmNewGame) { this.confirmNewGame = true; return this.redraw(); }
     this.newGame();
   }
   confirmNewGame = false;
