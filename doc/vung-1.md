@@ -78,6 +78,19 @@ Các điều kiện màn 4 đến 9 chưa giả lập được (cần bản đ�
 
 **Giới hạn lượt** ở từng màn dưới đây (D-102, D-106): mặc định 99, màn 7 là 8. Thanh trạng thái đếm lùi số lượt còn lại. Phá điều kiện của màn (kể cả điều kiện bản Khó) thì thua ngay và nói rõ lý do (D-107).
 
+**Hành vi máy của quân địch (D-116):** mỗi quân địch được đặt một hành vi (tấn công, giữ chỗ, đứng yên) và mỗi màn bật tắt việc máy gọi thêm quân, bằng công cụ vẽ bản đồ. Đã làm cho màn 4: gấu mèo giữ chỗ, địch không gọi thêm quân. Các màn khác là đề xuất, chưa có bản đồ:
+
+| Màn | Hành vi đề xuất | Địch gọi thêm quân |
+|---|---|---|
+| 1 | Chuột nấp nhà nhỏ: giữ chỗ (D-065) | không |
+| 2, 3 | Quân tấn công | không |
+| 4 | Gấu mèo giữ chỗ, quân khác tấn công (đã làm) | không (đã làm) |
+| 5 | Hai gấu mèo chắn hành lang: giữ chỗ; bản Khó: sóc đi săn trực thăng, tấn công (D-097) | không |
+| 6, 9 | Địch tới từng đợt (màn thủ), quân tấn công | chưa có đợt tới theo lượt (I-622) |
+| 10 | Trùm đứng yên (D-066); sóc, chim sẻ canh quanh ổ giữ chỗ | có, từ 2 nhà to (I-510) |
+
+Máy đấu máy trên màn 4 (30 ván mỗi kiểu, cùng bộ óc cho cả hai phe, chỉ để soát không kẹt và so thô): quân cố định thì phần lớn hoà vì hết quân chiếm nhà (Trong nhà thắng 10, Ngoài vườn 2, hoà 18); cho địch gọi thêm quân thì ván dài hơn, trung bình 40 vòng, Trong nhà thắng 18, Ngoài vườn 11, hoà 1. Cho thấy hai mèo có sẵn ở màn 4 đúng là lợi thế của người chơi (D-069); độ khó thật phải chơi thử.
+
 ## 3. Chi tiết từng màn
 
 Số đơn vị ghi theo đội đủ quân. "Gọi được" là binh chủng mình gọi thêm được ở nhà lớn và nhà to.

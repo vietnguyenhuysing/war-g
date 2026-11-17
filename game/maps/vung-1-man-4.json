@@ -112,7 +112,8 @@
     {
       "sp": "gau-meo",
       "x": 10,
-      "y": 0
+      "y": 0,
+      "ai": "giu-cho"
     }
   ],
   "startFood": {
@@ -136,6 +137,7 @@
       "Xe tăng"
     ]
   },
+  "aiBuy": false,
   "win": "Chiếm hết nhà",
   "note": "Bản Dễ và Thường: hai nguồn xăng cách đều hai phe (D-096). Gấu mèo đứng giữ nhà to."
 }

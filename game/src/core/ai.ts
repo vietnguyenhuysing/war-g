@@ -1,0 +1,319 @@
+// Máy đánh (D-116). Không phụ thuộc Phaser, chạy được bằng test và giả lập máy đấu máy.
+//
+// Nguyên tắc:
+//  - Máy chơi đúng luật như người, không có thêm lương thực hay tầm nhìn. Mọi nước đi đều qua các hàm luật của rules.ts.
+//  - Mỗi lần gọi nextAction chỉ chọn MỘT nước (một quân đi và làm một việc, hoặc một lần gọi quân). Nhờ vậy thời gian nghĩ
+//    bị chặn và màn hình chen được cảnh vẽ giữa các nước, không đứng hình (I-644).
+//  - Mỗi nước được chấm điểm bằng "giá trị": máu gây cho địch, hạ quân, chiếm nhà, trừ máu mình mất, trừ rủi ro bị đánh
+//    ở ô đứng cuối nước, cộng điểm đi gần mục tiêu hơn. Nước điểm cao nhất của mọi quân chưa đi được chọn.
+//  - Ba hành vi cho từng quân (AiMode): tấn công, giữ chỗ (quanh nhà mình), đứng yên (như trùm, D-066).
+import { AiMode, BUILDING, KieuDi, SPECIES, Side, Species } from './data';
+import {
+  Building, Rng, State, Unit, attack, buildable, buildingAt, buy, canHit, capture, counterPct, endTurn, forecast, inside, key,
+  maxHp, moveCost, moveUnit, rawDamage, reachable, soCon, sp, unitAt, wait,
+} from './rules';
+
+/** Mọi số của máy ở một chỗ để chỉnh sau khi chơi thử (D-032). */
+export const AI_CONFIG = {
+  xangValue: 50, // một điểm xăng tính bằng bao nhiêu lương thực khi định giá quân
+  progressPerStep: 140, // thưởng cho mỗi bước đi gần mục tiêu hơn
+  killBonus: 0.35, // thêm theo phần trăm giá quân địch hạ được
+  defendWeight: 1.5, // đánh kẻ đang đứng trên nhà mình để chiếm: thưởng theo giá nhà bị đe doạ, tỉ lệ với phần máu kẻ đó mất (chiếm chậm đi)
+  defendKill: 0.5, // hạ luôn kẻ đang chiếm thì thưởng thêm chừng này phần giá nhà
+  lossWeight: 1.0, // máu mình mất tính nặng bằng bao nhiêu so với máu gây cho địch
+  riskWeight: { 'tan-cong': 0.55, 'giu-cho': 0.1, 'dung-yen': 0 } as Record<AiMode, number>, // càng cao càng sợ đứng chỗ nguy hiểm
+  healWeight: 0.8, // thưởng cho việc đứng trên nhà mình để hồi máu
+  captureStart: 0.25, // phần giá nhà được thưởng ngay khi bắt đầu chiếm
+  captureProgress: 0.75, // phần còn lại, theo tỉ lệ máu nhà trừ được trong một lượt
+  buildingBase: 3000, // giá nhà = số này + lương thực và xăng nhà cho mỗi lượt
+  leash: 3, // quân giữ chỗ không rời ô nhà quá chừng này ô
+  maxUnits: 14, // trần số quân của máy khi được gọi thêm
+  winBonus: 1_000_000, // chiếm nốt nhà cuối cùng là thắng
+  moveCost: 30, // mỗi lần đổi ô tốn chừng này điểm: không có lý do thì đứng yên, khỏi nhích qua nhích lại (lớn hơn nhiễu)
+  guardIdleCost: 1500, // quân giữ chỗ đổi ô mà không để đánh, chiếm hay quay về nhà thì bị trừ chừng này: đứng vững ở vị trí, không trốn qua lại
+  jitter: 25, // nhiễu nhỏ để máy không đi y hệt mỗi ván và để phá thế hoà điểm
+  buyMinScore: 0.05, // điểm tối thiểu để chịu gọi một quân
+  patienceFromRound: 8, // từ vòng này, máy bớt sợ rủi ro dần để không đứng nhìn nhau tới hết 99 lượt
+  patienceStep: 0.07,
+  patienceFloor: 0.3,
+};
+
+type Then = { t: 'wait' } | { t: 'capture' } | { t: 'attack'; target: number };
+export type AiAction =
+  | { k: 'unit'; uid: number; x: number; y: number; then: Then; score: number }
+  | { k: 'buy'; x: number; y: number; sp: string; score: number }
+  | { k: 'end' };
+
+const value = (S: Species) => S.gia + S.xang * AI_CONFIG.xangValue;
+const buildingValue = (b: Building) => AI_CONFIG.buildingBase + BUILDING[b.kind].food * 1.5 + BUILDING[b.kind].fuel * 100;
+const modeOf = (u: Unit): AiMode => u.ai ?? 'tan-cong';
+const dist = (ax: number, ay: number, bx: number, by: number) => Math.abs(ax - bx) + Math.abs(ay - by);
+const mh = (u: Unit) => maxHp(sp(u)); // máu tối đa của đơn vị
+const hpFrac = (u: Unit) => u.hp / mh(u);
+const DIRS: [number, number][] = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+
+/** Bộ sinh số ngẫu nhiên có hạt giống, để giả lập và bài thử chạy lại được y hệt. */
+export function seeded(seed: number): Rng {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+interface Ctx {
+  s: State;
+  side: Side;
+  rng: Rng;
+  mine: Unit[];
+  ready: Unit[]; // quân chưa đi và không phải mới gọi
+  enemies: Unit[];
+  attackable: Map<number, Set<string>>; // uid địch -> các ô nó đánh trúng được ở lượt sau
+  fields: Map<string, Map<string, number>>; // bản đồ khoảng cách tới mục tiêu, nhớ lại trong một lần nghĩ
+  goals: Map<number, { x: number; y: number } | null>; // ô mục tiêu đi tới của từng quân mình
+  patience: number; // hệ số nhân lên mức sợ rủi ro
+}
+
+function makeCtx(s: State, rng: Rng): Ctx {
+  const side = s.side;
+  const mine = s.units.filter(u => u.side === side);
+  const enemies = s.units.filter(u => u.side !== side);
+  const attackable = new Map<number, Set<string>>();
+  for (const e of enemies) {
+    const set = new Set<string>();
+    for (const k of reachable(s, e).keys()) {
+      const [x, y] = k.split(',').map(Number);
+      for (const [dx, dy] of DIRS) if (inside(s, x + dx, y + dy)) set.add(key(x + dx, y + dy));
+    }
+    attackable.set(e.uid, set);
+  }
+  const patience = Math.max(AI_CONFIG.patienceFloor, 1 - Math.max(0, s.round - AI_CONFIG.patienceFromRound) * AI_CONFIG.patienceStep);
+  const ctx: Ctx = { s, side, rng, mine, ready: mine.filter(u => !u.done && !u.fresh), enemies, attackable, fields: new Map(), goals: new Map(), patience };
+  assignGoals(ctx);
+  return ctx;
+}
+
+/** Khoảng cách đi bộ (tính theo bước tốn) từ mọi ô tới ô mục tiêu gần nhất, theo kiểu đi của quân. Bỏ qua quân đứng trên đường. */
+function field(ctx: Ctx, kieu: KieuDi, goals: { x: number; y: number }[]): Map<string, number> {
+  const id = kieu + '|' + goals.map(g => key(g.x, g.y)).sort().join(';');
+  const cached = ctx.fields.get(id);
+  if (cached) return cached;
+  const s = ctx.s, goalKeys = new Set(goals.map(g => key(g.x, g.y)));
+  const dist0 = new Map<string, number>();
+  const buckets: [number, number][][] = [[]];
+  for (const g of goals) { dist0.set(key(g.x, g.y), 0); buckets[0].push([g.x, g.y]); }
+  for (let d = 0; d < buckets.length; d++) {
+    for (const [x, y] of buckets[d] ?? []) {
+      if (dist0.get(key(x, y)) !== d) continue;
+      const c = moveCost(s, kieu, x, y) ?? (goalKeys.has(key(x, y)) ? 1 : null); // đi vào ô này tốn c bước
+      if (c === null) continue;
+      for (const [dx, dy] of DIRS) {
+        const nx = x + dx, ny = y + dy;
+        if (!inside(s, nx, ny)) continue;
+        const nd = d + c;
+        if (nd < (dist0.get(key(nx, ny)) ?? Infinity)) { dist0.set(key(nx, ny), nd); (buckets[nd] ??= []).push([nx, ny]); }
+      }
+    }
+  }
+  ctx.fields.set(id, dist0);
+  return dist0;
+}
+
+/** Kẻ đang đứng trên nhà mình để chiếm: đáng đánh trước. */
+const threatensMine = (ctx: Ctx, e: Unit) => {
+  const b = buildingAt(ctx.s, e.x, e.y);
+  return !!b && b.owner === ctx.side && sp(e).chiemNha;
+};
+
+/** Chọn ô mục tiêu cho từng quân: quân chiếm nhà chia nhau các nhà chưa của mình; quân khác nhắm kẻ địch hợp khắc chế và gần. */
+function assignGoals(ctx: Ctx) {
+  const { s, side, mine } = ctx;
+  const targets = s.buildings.filter(b => b.owner !== side);
+  const capturers = mine.filter(u => sp(u).chiemNha && modeOf(u) === 'tan-cong');
+  const pairs: { d: number; u: Unit; b: Building }[] = [];
+  for (const u of capturers) for (const b of targets) {
+    const d = b.capBy === u.uid ? -1 : field(ctx, sp(u).kieuDi, [b]).get(key(u.x, u.y)) ?? Infinity; // đang chiếm dở thì giữ nguyên nhà đó
+    pairs.push({ d, u, b });
+  }
+  pairs.sort((a, b) => a.d - b.d);
+  const usedU = new Set<number>(), usedB = new Set<Building>();
+  for (const p of pairs) {
+    if (usedU.has(p.u.uid) || usedB.has(p.b) || p.d === Infinity) continue;
+    usedU.add(p.u.uid); usedB.add(p.b);
+    ctx.goals.set(p.u.uid, { x: p.b.x, y: p.b.y });
+  }
+  for (const u of capturers) {
+    if (usedU.has(u.uid)) continue;
+    // thừa quân: đi tới nhà gần nhất, hoặc theo kẻ địch như quân thường
+    let best: Building | null = null, bd = Infinity;
+    for (const b of targets) { const d = field(ctx, sp(u).kieuDi, [b]).get(key(u.x, u.y)) ?? Infinity; if (d < bd) { bd = d; best = b; } }
+    ctx.goals.set(u.uid, best ? { x: best.x, y: best.y } : pickEnemyGoal(ctx, u) ?? { x: u.hx ?? u.x, y: u.hy ?? u.y });
+  }
+  for (const u of mine) {
+    if (ctx.goals.has(u.uid)) continue;
+    const m = modeOf(u);
+    if (m === 'dung-yen') ctx.goals.set(u.uid, null);
+    else if (m === 'giu-cho') ctx.goals.set(u.uid, { x: u.hx ?? u.x, y: u.hy ?? u.y });
+    else ctx.goals.set(u.uid, pickEnemyGoal(ctx, u) ?? { x: u.hx ?? u.x, y: u.hy ?? u.y }); // không có mục tiêu hợp thì về nhà, không đi lang thang
+  }
+}
+
+function pickEnemyGoal(ctx: Ctx, u: Unit): { x: number; y: number } | null {
+  const S = sp(u);
+  let best: Unit | null = null, bs = 0;
+  for (const e of ctx.enemies) {
+    if (!canHit(u, e)) continue;
+    const cp = (counterPct(S, sp(e)) ?? 0) / 100, back = (counterPct(sp(e), S) ?? 0) / 100;
+    const w = cp * value(sp(e)) * hpFrac(e) - 0.7 * back * value(S) * hpFrac(u); // hợp khắc chế thì dương
+    const sc = (w * (threatensMine(ctx, e) ? 1.8 : 1)) / (1 + 0.12 * dist(u.x, u.y, e.x, e.y));
+    if (sc > bs) { bs = sc; best = e; }
+  }
+  return best ? { x: best.x, y: best.y } : null; // không có mục tiêu hợp thì giữ chỗ, không lao vào chỗ thua
+}
+
+/** Máu mình có thể mất nếu đứng ở ô hiện tại của quân u (đã đặt tạm vào ô đó), tính bằng giá trị. */
+function riskAt(ctx: Ctx, u: Unit, hpAfter: number): number {
+  const k = key(u.x, u.y);
+  let sum = 0;
+  for (const e of ctx.enemies) {
+    if (!ctx.attackable.get(e.uid)!.has(k) || !canHit(e, u)) continue;
+    sum += rawDamage(ctx.s, e, u);
+  }
+  return (Math.min(hpAfter, sum) / mh(u)) * value(sp(u));
+}
+
+function captureGain(ctx: Ctx, u: Unit, b: Building): number {
+  const dmg = soCon(u), full = BUILDING[b.kind].hp, val = buildingValue(b);
+  let g: number;
+  if (b.hp <= dmg) {
+    g = val;
+    if (ctx.s.buildings.every(x => x === b || x.owner === ctx.side)) g += AI_CONFIG.winBonus; // nhà cuối cùng
+  } else g = val * (AI_CONFIG.captureStart + AI_CONFIG.captureProgress * (dmg / full));
+  if (b.capBy === u.uid) g += val * 0.2; // đang chiếm dở thì đừng bỏ
+  if (b.owner) g *= 1.2; // chiếm nhà của địch còn cắt thu nhập của nó
+  return g;
+}
+
+interface Cand { u: Unit; x: number; y: number; then: Then; score: number }
+
+function evalUnit(ctx: Ctx, u: Unit): Cand | null {
+  const { s, side } = ctx, S = sp(u), m = modeOf(u), ox = u.x, oy = u.y;
+  const reach = reachable(s, u);
+  const goal = ctx.goals.get(u.uid) ?? null;
+  const fld = goal ? field(ctx, S.kieuDi, [goal]) : null;
+  const d0 = fld?.get(key(ox, oy));
+  const hx = u.hx ?? ox, hy = u.hy ?? oy;
+  const riskW = AI_CONFIG.riskWeight[m] * ctx.patience;
+  let best: Cand | null = null;
+  try {
+    for (const k of reach.keys()) {
+      const [tx, ty] = k.split(',').map(Number);
+      if (m === 'dung-yen' && (tx !== ox || ty !== oy)) continue;
+      if (m === 'giu-cho' && dist(tx, ty, hx, hy) > AI_CONFIG.leash && dist(tx, ty, hx, hy) >= dist(ox, oy, hx, hy)) continue;
+      u.x = tx; u.y = ty; // đặt tạm vào ô đang xét để luật Thủ theo ô và đánh trả tính đúng
+      let opt: { then: Then; net: number; back: number } = { then: { t: 'wait' }, net: 0, back: 0 };
+      const b = buildingAt(s, tx, ty);
+      if (b && S.chiemNha && b.owner !== side) {
+        const g = captureGain(ctx, u, b);
+        if (g > opt.net) opt = { then: { t: 'capture' }, net: g, back: 0 };
+      }
+      for (const [dx, dy] of DIRS) {
+        const e = unitAt(s, tx + dx, ty + dy);
+        if (!e || e.side === side || !canHit(u, e)) continue;
+        const f = forecast(s, u, e);
+        let gain = (f.dmg / mh(e)) * value(sp(e)) + (f.kill ? AI_CONFIG.killBonus * value(sp(e)) : 0);
+        if (threatensMine(ctx, e)) {
+          const eb = buildingValue(buildingAt(s, e.x, e.y)!);
+          gain += eb * AI_CONFIG.defendWeight * (f.dmg / mh(e)) + (f.kill ? eb * AI_CONFIG.defendKill : 0);
+        }
+        const net = gain - (f.back / mh(u)) * value(S) * AI_CONFIG.lossWeight;
+        if (net > opt.net) opt = { then: { t: 'attack', target: e.uid }, net, back: f.back };
+      }
+      const hpAfter = u.hp - opt.back;
+      let score = opt.net - riskAt(ctx, u, hpAfter) * riskW;
+      if (b && b.owner === side && hpAfter < maxHp(S)) { // hồi máu trên nhà mình vào đầu lượt sau
+        const tenth = maxHp(S) / 10, n = Math.min(BUILDING[b.kind].heal, Math.ceil((maxHp(S) - hpAfter) / tenth - 1e-9));
+        if (s.food[side] >= n * S.gia * 0.1) score += ((n * tenth) / maxHp(S)) * value(S) * AI_CONFIG.healWeight;
+      }
+      const dt = fld?.get(k);
+      if (d0 !== undefined && dt !== undefined) score += AI_CONFIG.progressPerStep * (d0 - dt);
+      const moved = tx !== ox || ty !== oy;
+      if (moved) score -= AI_CONFIG.moveCost;
+      if (moved && m === 'giu-cho' && opt.then.t === 'wait' && dist(tx, ty, hx, hy) >= dist(ox, oy, hx, hy)) score -= AI_CONFIG.guardIdleCost;
+      score += ctx.rng() * AI_CONFIG.jitter;
+      if (!best || score > best.score) best = { u, x: tx, y: ty, then: opt.then, score };
+    }
+  } finally { u.x = ox; u.y = oy; }
+  return best;
+}
+
+/** Gọi thêm quân: chọn loài hợp khắc chế với quân địch đang có, đủ quân chiếm nhà, rẻ thì cộng nhẹ. */
+function bestBuy(ctx: Ctx): AiAction | null {
+  const { s, side, mine, enemies } = ctx;
+  if (!s.aiBuy || mine.length >= AI_CONFIG.maxUnits) return null;
+  const targets = s.buildings.filter(b => b.owner !== side).length;
+  const need = Math.max(0, targets - mine.filter(u => sp(u).chiemNha).length); // còn thiếu bao nhiêu quân chiếm nhà
+  const maxGia = Math.max(...SPECIES.map(x => x.gia));
+  let wsum = 0;
+  for (const e of enemies) wsum += value(sp(e)) * hpFrac(e);
+  let best: { score: number; b: Building; S: Species } | null = null;
+  for (const b of s.buildings) for (const S of buildable(s, b)) {
+    if (s.food[side] < S.gia || s.fuel[side] < S.xang) continue;
+    let fit = 0;
+    if (wsum > 0) {
+      for (const e of enemies) {
+        const w = value(sp(e)) * hpFrac(e);
+        fit += (w * ((counterPct(S, sp(e)) ?? 0) - 0.8 * (counterPct(sp(e), S) ?? 0))) / 100;
+      }
+      fit /= wsum;
+    }
+    let front = 0;
+    if (enemies.length) front = Math.min(...enemies.map(e => dist(b.x, b.y, e.x, e.y)));
+    const score = fit + (S.chiemNha ? Math.min(1, need) * 0.6 + (need > 1 ? 0.2 : 0) : 0) + 0.4 * (1 - S.gia / maxGia) - 0.01 * front + ctx.rng() * 0.02;
+    if (!best || score > best.score) best = { score, b, S };
+  }
+  return best && best.score > AI_CONFIG.buyMinScore ? { k: 'buy', x: best.b.x, y: best.b.y, sp: best.S.id, score: best.score } : null;
+}
+
+/** Nước kế tiếp của phe đang đi: quân tốt nhất đi và làm một việc; hết quân thì gọi thêm quân; hết việc thì kết thúc lượt. */
+export function nextAction(s: State, rng: Rng = Math.random): AiAction {
+  const ctx = makeCtx(s, rng);
+  let best: Cand | null = null;
+  for (const u of ctx.ready) {
+    const c = evalUnit(ctx, u);
+    if (c && (!best || c.score > best.score)) best = c;
+  }
+  if (best) return { k: 'unit', uid: best.u.uid, x: best.x, y: best.y, then: best.then, score: best.score };
+  return bestBuy(ctx) ?? { k: 'end' };
+}
+
+/** Thực hiện một nước bằng các hàm luật. Nước không còn hợp lệ thì quân đó đứng chờ, để vòng lặp luôn đi tiếp. */
+export function applyAction(s: State, a: AiAction, rng: Rng = Math.random): boolean {
+  if (a.k === 'end') { endTurn(s); return true; }
+  if (a.k === 'buy') { const b = buildingAt(s, a.x, a.y); return !!b && !!buy(s, b, a.sp); }
+  const u = s.units.find(x => x.uid === a.uid);
+  if (!u) return false;
+  if (!moveUnit(s, u, a.x, a.y)) { wait(s, u); return false; }
+  const t = a.then;
+  if (t.t === 'capture') { if (!capture(s, u)) wait(s, u); }
+  else if (t.t === 'attack') { const d = s.units.find(x => x.uid === t.target); if (!d || !attack(s, u, d, rng)) wait(s, u); }
+  else wait(s, u);
+  return true;
+}
+
+/** Chơi trọn một lượt của phe đang đi rồi đổi lượt (dùng cho giả lập và bài thử). */
+export function runAiTurn(s: State, rng: Rng = Math.random, maxSteps = 300): AiAction[] {
+  const side = s.side, acts: AiAction[] = [];
+  for (let i = 0; i < maxSteps && !s.winner && s.side === side; i++) {
+    const a = nextAction(s, rng);
+    acts.push(a);
+    const ok = applyAction(s, a, rng);
+    if (a.k === 'end') return acts;
+    if (!ok && a.k === 'buy') break; // không gọi được thì thôi, tránh lặp mãi
+  }
+  if (!s.winner && s.side === side) endTurn(s);
+  return acts;
+}

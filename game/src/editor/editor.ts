@@ -1,6 +1,6 @@
 // Công cụ vẽ bản đồ (D-114). Chạy cùng máy chủ dev của game: npm run dev --prefix game, mở /editor.html.
 // Lưu thẳng vào game/maps/<id>.json; game chơi thử bằng /?map=<id>.
-import { BUILDING, BuildingKind, SPECIES, SIDE_NAME, SIDES, Side, Species, TERRAIN, TerrainId, other, speciesById } from '../core/data';
+import { AI_MODES, AI_MODE_NAME, AiMode, BUILDING, BuildingKind, SPECIES, SIDE_NAME, SIDES, Side, Species, TERRAIN, TerrainId, other, speciesById } from '../core/data';
 import { ALL_KINDS, CHAR_TERRAIN, MapDef, TERRAIN_CHAR, emptyMap } from '../core/mapdef';
 import { SIZE_GROUPS } from './sizes';
 import { DEFAULT_MAP } from '../core/maps';
@@ -19,6 +19,13 @@ const hadDraft = !!loadDraft();
 let map: MapDef = loadDraft() ?? (JSON.parse(JSON.stringify(DEFAULT_MAP)) as MapDef);
 let brush: Brush = { k: 'terrain', t: 'san' };
 let owner: Side | null = null; // chủ của công trình sắp đặt
+let aiMode: AiMode = 'tan-cong'; // hành vi (khi do máy điều khiển) của quân sắp đặt (D-116, I-623)
+const AI_MODE_HINT: Record<AiMode, string> = {
+  'tan-cong': 'Máy đi tìm địch để đánh và nhà để chiếm.',
+  'giu-cho': 'Ở quanh ô đặt (tối đa 3 ô), chỉ đánh kẻ vào tầm, rồi quay về chỗ. Như gấu mèo giữ nhà to ở màn 4.',
+  'dung-yen': 'Không rời ô, chỉ đánh kẻ đứng sát bên. Như trùm (D-066).',
+};
+const AI_MODE_ICON: Partial<Record<AiMode, string>> = { 'giu-cho': '🛡', 'dung-yen': '⛔' };
 let tool: 'pen' | 'fill' = 'pen';
 let sym: Sym = 'none';
 let T = 40; // cỡ ô (px)
@@ -34,8 +41,10 @@ const TINT: Record<Side, string> = { 'trong-nha': '#b9d1f5', 'ngoai-vuon': '#bfe
 const TERRAIN_COLOR: Record<TerrainId, string> = { san: '#e8e0cc', tham: '#d59a8f', gam: '#8b7b66', dodac: '#6d5338', nuoc: '#86bfe0' };
 const TERRAIN_ICON: Partial<Record<TerrainId, string>> = { gam: '📦', nuoc: '💧' };
 
+/** Bản đồ viết từ trước khi có máy đánh chưa có trường aiBuy: coi là không cho máy gọi thêm quân (như game đọc file). */
+const normalize = (m: MapDef): MapDef => { m.aiBuy = !!m.aiBuy; return m; };
 function loadDraft(): MapDef | null {
-  try { const s = localStorage.getItem(DRAFT); return s ? (JSON.parse(s) as MapDef) : null; } catch { return null; }
+  try { const s = localStorage.getItem(DRAFT); return s ? normalize(JSON.parse(s) as MapDef) : null; } catch { return null; }
 }
 function saveDraft() { try { localStorage.setItem(DRAFT, JSON.stringify(map)); } catch { /* bỏ qua */ } }
 function msg(text: string, cls = '') { const m = $('sMsg'); m.textContent = text; m.className = cls; }
@@ -68,7 +77,7 @@ function paintOne(x: number, y: number, mirrored: boolean) {
     map.buildings.push({ kind: brush.kind, x, y, owner: o });
   } else if (brush.k === 'unit') {
     map.units = map.units.filter(u => !(u.x === x && u.y === y));
-    map.units.push({ sp: mirrored ? counterpart(brush.sp) : brush.sp, x, y });
+    map.units.push({ sp: mirrored ? counterpart(brush.sp) : brush.sp, x, y, ...(aiMode !== 'tan-cong' ? { ai: aiMode } : {}) });
   } else {
     if (unitAt(x, y)) map.units = map.units.filter(u => !(u.x === x && u.y === y));
     else if (buildingAt(x, y)) map.buildings = map.buildings.filter(b => !(b.x === x && b.y === y));
@@ -138,6 +147,8 @@ function draw() {
     ctx.font = `${T * 0.42}px "Segoe UI Emoji", sans-serif`; ctx.fillStyle = '#000';
     ctx.fillText(S.icon, cx, cy + 1);
     if (!canStand(S, u.x, u.y)) { ctx.strokeStyle = '#f85149'; ctx.lineWidth = 3; ctx.strokeRect(u.x * T + 2, u.y * T + 2, T - 4, T - 4); }
+    const badge = u.ai ? AI_MODE_ICON[u.ai] : undefined; // dấu hành vi máy ở góc trên phải ô
+    if (badge) { ctx.font = `${T * 0.34}px "Segoe UI Emoji", sans-serif`; ctx.fillStyle = '#000'; ctx.fillText(badge, u.x * T + T * 0.82, u.y * T + T * 0.2); }
   }
   if (sym !== 'none') {
     ctx.strokeStyle = 'rgba(47,129,247,.8)'; ctx.setLineDash([6, 4]); ctx.lineWidth = 2; ctx.beginPath();
@@ -178,7 +189,11 @@ function renderLeft() {
     <div class="grid">${blds}</div>
     <h2>Đơn vị có sẵn đầu màn</h2>
     <p style="color:var(--muted);font-size:12px;margin:2px 0">Mờ là loài chưa có ở màn này (theo "Có từ màn" của trang Chỉ số đơn vị).</p>
+    <div class="row"><label>Hành vi (máy)</label><select id="aiMode">${AI_MODES.map(m => `<option value="${m}">${AI_MODE_NAME[m]}</option>`).join('')}</select></div>
+    <p id="aiModeHint" style="color:var(--muted);font-size:12px;margin:2px 0">${AI_MODE_HINT[aiMode]} Áp cho quân đặt tiếp theo; đặt lại quân lên ô cũ để đổi hành vi. Chỉ có tác dụng với quân do máy cầm.</p>
     ${units}`;
+  ($('aiMode') as HTMLSelectElement).value = aiMode;
+  ($('aiMode') as HTMLSelectElement).onchange = e => { aiMode = (e.target as HTMLSelectElement).value as AiMode; renderLeft(); };
   ($('sym') as HTMLSelectElement).value = sym;
   ($('owner') as HTMLSelectElement).value = owner ?? '';
   $('left').querySelectorAll<HTMLElement>('[data-b]').forEach(el => el.onclick = () => { brush = JSON.parse(el.dataset.b!); renderLeft(); });
@@ -204,6 +219,7 @@ function renderRight() {
     <div class="row"><label>Cỡ</label><input id="mW" type="number" min="5" max="60" value="${m.w}" /> x <input id="mH" type="number" min="5" max="60" value="${m.h}" /></div>
     <div class="row"><label>Giới hạn lượt</label><input id="mTurns" type="number" min="1" max="99" value="${m.turnLimit}" /></div>
     <div class="row"><label>Thắng khi</label><input id="mWin" style="flex:1" value="${m.win.replace(/"/g, '&quot;')}" /></div>
+    <div class="row"><label>Máy gọi quân</label><label style="min-width:0;color:var(--text);display:inline-flex;gap:4px"><input type="checkbox" id="mAiBuy" ${m.aiBuy ? 'checked' : ''}/> Cho máy gọi thêm quân (cần nhà gọi quân, lương thực, xăng)</label></div>
     ${SIDES.map(s => `
     <h2>${SIDE_NAME[s]}</h2>
     <div class="row"><label>Lương thực thêm</label><input type="number" step="1000" min="0" data-food="${s}" value="${m.startFood[s]}" /></div>
@@ -226,6 +242,8 @@ function renderRight() {
   bind('mH', v => resize(m.w, Math.max(5, Math.min(60, +v || m.h))), true);
   bind('mTurns', v => { m.turnLimit = Math.max(1, Math.min(99, +v || 99)); });
   bind('mWin', v => { m.win = v; });
+  const aiBuyBox = $<HTMLInputElement>('mAiBuy');
+  aiBuyBox.onchange = () => { pushUndo(); m.aiBuy = aiBuyBox.checked; saveDraft(); renderCheck(); };
   const note = $<HTMLTextAreaElement>('mNote');
   note.onchange = () => { pushUndo(); m.note = note.value; saveDraft(); };
   $('right').querySelectorAll<HTMLInputElement>('[data-food]').forEach(el => el.onchange = () => { pushUndo(); m.startFood[el.dataset.food as Side] = +el.value || 0; saveDraft(); renderCheck(); });
@@ -256,7 +274,9 @@ function renderCheck() {
     const S = speciesById(u.sp);
     if (!canStand(S, u.x, u.y)) warn.push(`${S.name} ở ô (${u.x + 1}, ${u.y + 1}) đứng trên ${TERRAIN[terrainAt(u.x, u.y)].name}, kiểu đi ${S.kieuDi} không vào được ô này.`);
     if (m.stage && S.coTuMan > m.stage) warn.push(`${S.name} ở ô (${u.x + 1}, ${u.y + 1}) có từ màn ${S.coTuMan}, màn này là màn ${m.stage}.`);
+    if (u.ai && S.side === 'trong-nha') warn.push(`${S.name} ở ô (${u.x + 1}, ${u.y + 1}) có hành vi máy "${AI_MODE_NAME[u.ai]}" nhưng thuộc phe Trong nhà (phe của người chơi): chỉ có tác dụng khi hai máy đấu nhau.`);
   }
+  if (m.aiBuy && !m.buildings.some(b => b.owner === 'ngoai-vuon' && BUILDING[b.kind].build)) warn.push('Cho máy gọi thêm quân nhưng Ngoài vườn không có nhà gọi quân (nhà to hoặc nhà lớn) thuộc về nó: máy sẽ không gọi được.');
   if (m.buildings.length > 9) warn.push(`Có ${m.buildings.length} công trình; nguyên tắc là ít nhà mỗi màn (D-031, các màn đầu 3 đến 5, về sau 7 đến 9).`);
   if (m.buildings.length && m.buildings.every(b => b.owner && b.owner === m.buildings[0].owner)) warn.push('Mọi nhà đã thuộc một phe: vào trận là thắng luôn.');
   $('check').innerHTML = `
@@ -327,7 +347,7 @@ $<HTMLSelectElement>('bOpen').onchange = async e => {
   const id = (e.target as HTMLSelectElement).value;
   if (!id) return;
   const r = await fetch('/api/maps/' + id);
-  if (r.ok) { pushUndo(); map = await r.json(); changed(); msg('Đã mở ' + id); }
+  if (r.ok) { pushUndo(); map = normalize(await r.json()); changed(); msg('Đã mở ' + id); }
   (e.target as HTMLSelectElement).value = '';
 };
 $('bExport').onclick = () => {
@@ -340,7 +360,7 @@ $('bImport').onclick = () => $('fImport').click();
 $<HTMLInputElement>('fImport').onchange = async e => {
   const f = (e.target as HTMLInputElement).files?.[0];
   if (!f) return;
-  try { pushUndo(); map = JSON.parse(await f.text()); changed(); msg('Đã mở file ' + f.name); } catch { msg('File không đọc được', 'bad'); }
+  try { pushUndo(); map = normalize(JSON.parse(await f.text())); changed(); msg('Đã mở file ' + f.name); } catch { msg('File không đọc được', 'bad'); }
 };
 $<HTMLInputElement>('zoom').oninput = e => { T = +(e.target as HTMLInputElement).value; draw(); };
 document.addEventListener('keydown', e => {

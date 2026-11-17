@@ -41,7 +41,7 @@ Sau khi làm ba việc ưu tiên 1 (2026-11-17), đo lại cùng cách:
 | 1 | **Đã làm** (D-115). **Chỉ vẽ khi có thay đổi** (I-641): đứng yên thì cho vòng vẽ nghỉ; chạm, kéo, thu phóng, hiệu ứng thì đánh thức; hiệu ứng chạy xong thì nghỉ lại | Nguồn nóng máy lớn nhất | Đứng yên gần 0 khung hình mỗi giây | Ngay, trước máy đánh |
 | 1 | **Đã làm** (D-115), trừ nhạc vì chưa có âm thanh. **Dừng khi chạy ngầm** (I-642): tab ẩn hoặc app vào nền thì dừng vẽ, dừng nhạc, lưu ván; mở lại thì vào đúng chỗ | Không hao pin khi không chơi; không mất ván khi có cuộc gọi | Chuyển app 1 phút rồi quay lại: ván còn nguyên, máy không nóng | Ngay |
 | 1 | **Đã làm** (D-115). **Card đồ hoạ chế độ tiết kiệm** (I-643): xin card đồ hoạ tiết kiệm điện, giới hạn tối đa 30 khung hình mỗi giây khi có hiệu ứng | Game theo lượt không cần 60 khung hình | Hiệu ứng vẫn mượt, máy mát hơn | Ngay |
-| 1 | **Máy đánh không làm đứng hình** (I-644): chia việc tính nước đi theo từng khung hình hoặc tính ở luồng riêng (Web Worker); giới hạn thời gian nghĩ mỗi lượt | Tính cả đội hình cùng lúc dễ đứng hình vài giây trên máy yếu | Lượt máy không có khoảng nào đứng hình quá 100 mili giây | Khi làm máy đánh |
+| 1 | **Đã làm** (D-116). **Máy đánh không làm đứng hình** (I-644): chia việc tính nước đi theo từng khung hình hoặc tính ở luồng riêng (Web Worker); giới hạn thời gian nghĩ mỗi lượt | Tính cả đội hình cùng lúc dễ đứng hình vài giây trên máy yếu | Lượt máy không có khoảng nào đứng hình quá 100 mili giây | Khi làm máy đánh |
 | 2 | **Không xoá vẽ lại toàn bộ** (I-645, I-652): giữ các hình, chỉ sửa cái đổi (ô tô vùng đi, quân vừa đi, thanh máu); thay 192 hình nhận chạm bằng một vùng nhận chạm | Bớt việc cho bộ thu gom rác, bớt khựng | Mỗi thao tác dưới 2 mili giây trên máy tính | Khi bản đồ lớn hơn hoặc thấy khựng |
 | 2 | **Gom hình vào một tấm (atlas), ảnh nén** (I-646): khi có hình thật (phase 4), gom hình nhân vật, ô, nhà vào vài tấm lớn; dùng định dạng nén; cỡ ảnh vừa đủ | Ít lần vẽ, ít bộ nhớ, tải nhanh | Dưới khoảng 20 lần vẽ mỗi khung | Phase 4 |
 | 2 | **Chữ số bằng phông ảnh (bitmap font)** (I-647): số con trên quân, số lương thực | Mỗi chữ thường tạo một khung vẽ riêng, tốn bộ nhớ | Số trên quân không tạo khung vẽ mới | Phase 4 |
@@ -68,7 +68,7 @@ Cột "Hiện tại" là tình trạng ngày 2026-11-17. Phase theo trang Lịch
 |---|---|---|
 | Đứng yên thì không vẽ lại | **có** (D-115, có bài thử tự động) | xong |
 | Chạy ngầm thì dừng hẳn | **có** (D-115); nhạc thì chờ phase 4 | xong |
-| Không đứng hình khi máy tính nước đi | chưa có máy đánh | 2 |
+| Không đứng hình khi máy tính nước đi | **có** (D-116): mỗi lần chỉ tính một nước, chậm nhất 4,5 mili giây trên máy tính; chưa đo điện thoại thật | xong |
 | Chạy mượt trên máy Android yếu | chưa thử máy thật | 2 trở đi |
 | Bộ nhớ không tăng dần khi chơi lâu | ảnh nền không tăng; chưa thử chơi lâu | 3 |
 

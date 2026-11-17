@@ -1,6 +1,6 @@
 // Định dạng file bản đồ (D-114). Công cụ vẽ bản đồ (editor.html) ghi file này vào game/maps/,
 // game đọc file này để dựng trận. Một file là một màn (hoặc một bản riêng của màn, ví dụ bản Khó).
-import { BUILDING, BuildingKind, SIDES, Side, TerrainId, speciesById } from './data';
+import { AiMode, BUILDING, BuildingKind, SIDES, Side, TerrainId, speciesById } from './data';
 import { State, spawn, startTurn } from './rules';
 
 export interface MapDef {
@@ -13,11 +13,12 @@ export interface MapDef {
   h: number;
   terrain: string[]; // mỗi hàng một chuỗi, mỗi ký tự một ô (TERRAIN_CHAR)
   buildings: { kind: BuildingKind; x: number; y: number; owner: Side | null }[];
-  units: { sp: string; x: number; y: number }[];
+  units: { sp: string; x: number; y: number; ai?: AiMode }[]; // ai: hành vi khi do máy điều khiển, không ghi là tấn công (D-116)
   startFood: Record<Side, number>; // lương thực có sẵn đầu màn, cộng thêm phần nhận ở lượt 1
   startFuel: Record<Side, number>;
   turnLimit: number; // giới hạn lượt (D-102)
   canBuild: Record<Side, string[]>; // binh chủng gọi được
+  aiBuy: boolean; // máy có được gọi thêm quân không (D-116); file cũ không ghi thì là không
   win: string; // điều kiện thắng, ghi bằng lời (core game chỉ chạy "chiếm hết nhà")
   note: string;
 }
@@ -32,7 +33,7 @@ export function emptyMap(w: number, h: number): MapDef {
     terrain: Array.from({ length: h }, () => '.'.repeat(w)), buildings: [], units: [],
     startFood: { 'trong-nha': 0, 'ngoai-vuon': 0 }, startFuel: { 'trong-nha': 0, 'ngoai-vuon': 0 },
     turnLimit: 99, canBuild: { 'trong-nha': [...ALL_KINDS], 'ngoai-vuon': [...ALL_KINDS] },
-    win: 'Chiếm hết nhà', note: '',
+    aiBuy: true, win: 'Chiếm hết nhà', note: '',
   };
 }
 
@@ -40,7 +41,7 @@ export function stateFromMap(m: MapDef): State {
   const s: State = {
     w: m.w, h: m.h, terrain: [], buildings: [], units: [],
     side: SIDES[0], round: 1, food: { ...m.startFood }, fuel: { ...m.startFuel },
-    nextUid: 1, winner: null, log: [], turnLimit: m.turnLimit, canBuild: m.canBuild, name: m.name,
+    nextUid: 1, winner: null, log: [], turnLimit: m.turnLimit, canBuild: m.canBuild, aiBuy: m.aiBuy ?? false, name: m.name,
   };
   for (let y = 0; y < m.h; y++) {
     const row = m.terrain[y] ?? '';
@@ -50,7 +51,7 @@ export function stateFromMap(m: MapDef): State {
   for (const b of m.buildings) s.buildings.push({ ...b, hp: BUILDING[b.kind].hp, capBy: null });
   for (const u of m.units) {
     const side = u.sp && spSide(u.sp);
-    if (side) spawn(s, u.sp, side, u.x, u.y);
+    if (side) spawn(s, u.sp, side, u.x, u.y, u.ai);
   }
   startTurn(s); // lượt 1 nhận phần của lượt đó (D-073)
   return s;

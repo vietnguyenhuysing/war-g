@@ -1,0 +1,248 @@
+import { describe, expect, it } from 'vitest';
+import { AI_CONFIG, applyAction, nextAction, runAiTurn, seeded } from '../src/core/ai';
+import { speciesById } from '../src/core/data';
+import { newGame } from '../src/core/maps';
+import { State, Unit, buildingAt, endTurn, spawn } from '../src/core/rules';
+
+// Bản đồ màn 4 (12 x 16). Ô dùng trong bài thử: sàn ở (5,5), (5,6), (4,5), (2,6), (10,1), (10,2); nguồn xăng trung lập ở (2,7) và (9,8)
+const aiTurn = (): State => {
+  const s = newGame();
+  s.units = [];
+  s.side = 'ngoai-vuon'; // lượt của máy
+  return s;
+};
+const act = (s: State, seed = 1) => nextAction(s, seeded(seed));
+
+describe('máy chọn nước đánh', () => {
+  it('đánh đúng mục tiêu theo khắc chế: xe tăng chọn xe jeep, không chọn bộ binh', () => {
+    const s = aiTurn();
+    spawn(s, 'gau-meo', 'ngoai-vuon', 5, 5);
+    const kien = spawn(s, 'kien', 'trong-nha', 4, 5);
+    const cho = spawn(s, 'cho', 'trong-nha', 5, 6);
+    const a = act(s);
+    expect(a.k).toBe('unit');
+    if (a.k === 'unit') {
+      expect(a.then).toEqual({ t: 'attack', target: cho.uid });
+      expect(a.then.t === 'attack' && a.then.target).not.toBe(kien.uid);
+    }
+  });
+
+  it('không đâm đầu vào xe tăng bằng xe jeep khi có mục tiêu hợp hơn', () => {
+    const s = aiTurn();
+    spawn(s, 'soc', 'ngoai-vuon', 5, 5);
+    const meo = spawn(s, 'meo', 'trong-nha', 5, 6);
+    const kien = spawn(s, 'kien', 'trong-nha', 6, 5);
+    const a = act(s);
+    expect(a.k).toBe('unit');
+    if (a.k === 'unit' && a.then.t === 'attack') expect(a.then.target).not.toBe(meo.uid);
+    if (a.k === 'unit' && a.then.t === 'attack') expect(a.then.target).toBe(kien.uid);
+  });
+
+  it('ưu tiên đánh kẻ đang đứng trên nhà mình để chiếm', () => {
+    const s = aiTurn();
+    const b = buildingAt(s, 5, 1)!; // nhà lớn của máy
+    expect(b.owner).toBe('ngoai-vuon');
+    spawn(s, 'gau-meo', 'ngoai-vuon', 5, 2);
+    const kien = spawn(s, 'kien', 'trong-nha', 5, 1); // đứng trên nhà lớn của máy
+    const cho = spawn(s, 'cho', 'trong-nha', 4, 2); // quân hợp khắc chế hơn nhưng không đe doạ nhà
+    const a = act(s);
+    expect(a.k).toBe('unit');
+    // Kiến đứng trên nhà thì bị đánh trước dù chó "ngon" hơn về khắc chế
+    if (a.k === 'unit') expect(a.then).toEqual({ t: 'attack', target: kien.uid });
+    expect(cho.uid).not.toBe(kien.uid);
+  });
+});
+
+describe('máy chiếm nhà', () => {
+  it('đi chiếm nhà trung lập khi tới được', () => {
+    const s = aiTurn();
+    spawn(s, 'chuot-cong', 'ngoai-vuon', 2, 6);
+    spawn(s, 'kien', 'trong-nha', 11, 15); // xa, không ảnh hưởng
+    const a = act(s);
+    expect(a.k).toBe('unit');
+    if (a.k === 'unit') {
+      expect([a.x, a.y]).toEqual([2, 7]);
+      expect(a.then).toEqual({ t: 'capture' });
+    }
+  });
+
+  it('đang chiếm dở thì chiếm tiếp, không bỏ đi', () => {
+    const s = aiTurn();
+    const u = spawn(s, 'chuot-cong', 'ngoai-vuon', 2, 7);
+    const b = buildingAt(s, 2, 7)!;
+    b.capBy = u.uid;
+    b.hp = 20;
+    const a = act(s);
+    expect(a.k).toBe('unit');
+    if (a.k === 'unit') {
+      expect([a.x, a.y]).toEqual([2, 7]);
+      expect(a.then).toEqual({ t: 'capture' });
+    }
+  });
+
+  it('chiếm xong nhà cuối cùng thì thắng, và máy biết chọn việc đó', () => {
+    const s = aiTurn();
+    for (const b of s.buildings) b.owner = 'ngoai-vuon';
+    const last = buildingAt(s, 2, 7)!;
+    last.owner = 'trong-nha';
+    last.hp = 10;
+    spawn(s, 'chuot-cong', 'ngoai-vuon', 2, 6);
+    spawn(s, 'kien', 'trong-nha', 11, 15);
+    const a = act(s);
+    expect(a.k).toBe('unit');
+    if (a.k === 'unit') applyAction(s, a);
+    expect(s.winner).toBe('ngoai-vuon');
+  });
+});
+
+describe('hành vi của quân', () => {
+  it('đứng yên: không rời ô, kể cả khi địch ở gần', () => {
+    const s = aiTurn();
+    const boss = spawn(s, 'gau-meo', 'ngoai-vuon', 10, 0, 'dung-yen');
+    spawn(s, 'meo', 'trong-nha', 10, 3);
+    const a = act(s);
+    expect(a.k).toBe('unit');
+    if (a.k === 'unit') {
+      expect([a.x, a.y]).toEqual([boss.x, boss.y]);
+      expect(a.then).toEqual({ t: 'wait' });
+    }
+  });
+
+  it('đứng yên: có địch sát bên thì vẫn đánh', () => {
+    const s = aiTurn();
+    spawn(s, 'gau-meo', 'ngoai-vuon', 10, 0, 'dung-yen');
+    const meo = spawn(s, 'meo', 'trong-nha', 10, 1);
+    const a = act(s);
+    expect(a.k).toBe('unit');
+    if (a.k === 'unit') expect(a.then).toEqual({ t: 'attack', target: meo.uid });
+  });
+
+  it('giữ chỗ: nhiều lượt liền cũng không rời nhà quá tầm', () => {
+    const s = aiTurn();
+    const g = spawn(s, 'gau-meo', 'ngoai-vuon', 10, 1, 'giu-cho');
+    spawn(s, 'kien', 'trong-nha', 2, 13); // địch ở rất xa
+    const rng = seeded(7);
+    for (let i = 0; i < 8; i++) {
+      runAiTurn(s, rng);
+      expect(Math.abs(g.x - 10) + Math.abs(g.y - 1), `lượt ${i + 1}`).toBeLessThanOrEqual(AI_CONFIG.leash);
+      endTurn(s); // phe kia bỏ lượt, trở lại lượt máy
+    }
+  });
+
+  it('tấn công: quân chiếm nhà đi về phía nhà chưa là của mình', () => {
+    const s = aiTurn();
+    const u = spawn(s, 'chuot-cong', 'ngoai-vuon', 5, 3);
+    spawn(s, 'kien', 'trong-nha', 11, 15);
+    const rng = seeded(3);
+    let d0 = Infinity;
+    for (let i = 0; i < 5; i++) {
+      runAiTurn(s, rng);
+      endTurn(s);
+      const d = Math.min(...s.buildings.filter(b => b.owner !== 'ngoai-vuon').map(b => Math.abs(b.x - u.x) + Math.abs(b.y - u.y)));
+      d0 = Math.min(d0, d);
+    }
+    expect(d0, 'đã tới sát hoặc chiếm một nhà').toBeLessThanOrEqual(1);
+  });
+});
+
+describe('gọi quân', () => {
+  const buyState = (aiBuy: boolean) => {
+    const s = aiTurn();
+    s.aiBuy = aiBuy;
+    s.food['ngoai-vuon'] = 6000;
+    s.fuel['ngoai-vuon'] = 20;
+    spawn(s, 'meo', 'trong-nha', 6, 12); // có địch để chọn loài hợp khắc chế
+    return s;
+  };
+
+  it('không gọi thêm khi màn không cho máy gọi', () => {
+    expect(act(buyState(false)).k).toBe('end');
+  });
+
+  it('gọi quân đủ tiền, đúng phe, ở nhà gọi được và còn trống', () => {
+    const s = buyState(true);
+    const a = act(s);
+    expect(a.k).toBe('buy');
+    if (a.k === 'buy') {
+      const S = speciesById(a.sp);
+      expect(S.side).toBe('ngoai-vuon');
+      expect(S.gia).toBeLessThanOrEqual(6000);
+      const before = s.units.length;
+      expect(applyAction(s, a)).toBe(true);
+      expect(s.units.length).toBe(before + 1);
+      expect(s.food['ngoai-vuon']).toBe(6000 - S.gia);
+    }
+  });
+
+  it('không vượt trần số quân', () => {
+    const s = buyState(true);
+    for (let i = 0; i < AI_CONFIG.maxUnits; i++) spawn(s, 'chuot-cong', 'ngoai-vuon', i % 12, 15 - Math.floor(i / 12));
+    for (const u of s.units) { u.done = true; }
+    expect(act(s).k).toBe('end');
+  });
+});
+
+describe('một lượt của máy', () => {
+  it('luôn kết thúc và đổi sang phe kia', () => {
+    const s = aiTurn();
+    for (const [id, x, y] of [['chuot-cong', 4, 2], ['chuot-cong', 6, 2], ['soc', 5, 3], ['soc', 7, 3], ['gau-meo', 10, 0]] as [string, number, number][]) spawn(s, id, 'ngoai-vuon', x, y);
+    for (const [id, x, y] of [['kien', 6, 13], ['cho', 8, 13], ['meo', 5, 13], ['meo', 7, 13]] as [string, number, number][]) spawn(s, id, 'trong-nha', x, y);
+    const acts = runAiTurn(s, seeded(1));
+    expect(acts[acts.length - 1].k).toBe('end');
+    expect(acts.length).toBeLessThanOrEqual(10);
+    expect(s.side).toBe('trong-nha');
+  });
+});
+
+// Máy đấu máy trọn ván trên màn 4 (I-517): luôn kết thúc, luôn đúng luật, nghĩ mỗi nước không quá lâu.
+describe('máy đấu máy', () => {
+  const N = Number((globalThis as { process?: { env?: Record<string, string> } }).process?.env?.SIM_N ?? 4);
+  const invariants = (s: State) => {
+    const seen = new Set<string>();
+    for (const u of s.units) {
+      expect(u.hp, 'quân hết máu mà còn trên bản đồ').toBeGreaterThan(0);
+      const k = u.x + ',' + u.y;
+      expect(seen.has(k), `hai quân cùng ô ${k}`).toBe(false);
+      seen.add(k);
+    }
+    expect(s.food['trong-nha']).toBeGreaterThanOrEqual(0);
+    expect(s.food['ngoai-vuon']).toBeGreaterThanOrEqual(0);
+  };
+
+  const play = (seed: number, aiBuy: boolean) => {
+    const s = newGame();
+    s.aiBuy = aiBuy;
+    const rng = seeded(seed);
+    let maxMs = 0, steps = 0;
+    for (let guard = 0; !s.winner && guard < 400; guard++) {
+      const side = s.side;
+      for (let i = 0; i < 300 && !s.winner && s.side === side; i++) {
+        const t0 = performance.now();
+        const a = nextAction(s, rng);
+        maxMs = Math.max(maxMs, performance.now() - t0);
+        steps++;
+        const ok = applyAction(s, a, rng);
+        if (a.k === 'end') break;
+        if (!ok && a.k === 'buy') { endTurn(s); break; }
+      }
+      if (!s.winner && s.side === side) endTurn(s);
+      invariants(s);
+    }
+    return { winner: s.winner, round: s.round, maxMs, steps, units: s.units.length };
+  };
+
+  for (const aiBuy of [false, true]) {
+    it(`${N} ván, ${aiBuy ? 'có gọi thêm quân' : 'quân cố định'}: ván nào cũng kết thúc, đúng luật, mỗi nước nghĩ dưới 150 mili giây`, () => {
+      const rows = [];
+      for (let seed = 1; seed <= N; seed++) rows.push({ seed, ...play(seed, aiBuy) });
+      console.log(`Máy đấu máy (${aiBuy ? 'gọi thêm quân' : 'quân cố định'}):\n` + rows.map(r => `  hạt ${r.seed}: ${r.winner}, vòng ${r.round}, ${r.steps} nước, còn ${r.units} quân, nước chậm nhất ${r.maxMs.toFixed(1)} ms`).join('\n'));
+      for (const r of rows) {
+        expect(r.winner, `ván ${r.seed} phải có kết quả`).not.toBeNull();
+        expect(r.maxMs, `ván ${r.seed}: nước nghĩ lâu nhất`).toBeLessThan(150);
+      }
+    }, 120_000);
+  }
+});
+
+// Chỉ để TypeScript nhận Unit đã dùng
+export type _U = Unit;

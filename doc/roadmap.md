@@ -6,7 +6,7 @@ Nội dung của từng phần thiết kế: [game-design.md](game-design.md).
 
 ## Đang làm: core game (D-112, bắt đầu 2026-11-17)
 
-Gộp phase 0 và phase 1: một ván trọn vẹn trên bản đồ màn 4 vùng 1 (bản Dễ, 12 x 16 ô, kéo để cuộn: D-113), hai người chơi chung máy. Công nghệ: Phaser 3 + TypeScript + Vite (D-111), code trong `game/`.
+Gộp phase 0 và phase 1: một ván trọn vẹn trên bản đồ màn 4 vùng 1 (bản Dễ, 12 x 16 ô, kéo để cuộn: D-113), chơi với máy hoặc hai người chung máy (D-117). Công nghệ: Phaser 3 + TypeScript + Vite (D-111), code trong `game/`.
 
 | Việc | Tình trạng |
 |---|---|
@@ -20,11 +20,14 @@ Gộp phase 0 và phase 1: một ván trọn vẹn trên bản đồ màn 4 vùn
 | Kế hoạch tối ưu chống nóng máy và danh sách kiểm tra game mobile: trang [Tối ưu điện thoại](toi-uu-mobile.md) | ưu tiên 1 xong (D-115): đứng yên không vẽ, tối đa 30 khung mỗi giây, tự lưu ván; còn lại là kế hoạch; chưa đo trên điện thoại thật |
 | Bài thử giao diện tự động (I-636) | xong: 6 bài (đi và chờ, huỷ nước đi, đánh, gọi quân, kết thúc lượt, soát chỗ hở) x 3 cỡ điện thoại |
 | Công cụ vẽ bản đồ (D-114) | xong, Claude đã thử vẽ, lưu và chơi thử bản đồ vừa vẽ |
+| Máy đánh (D-116, D-117): chơi đúng luật, ba hành vi, gọi thêm quân do từng màn bật tắt, lượt máy chạy từng nước có khung cam và tóm tắt | xong: 16 bài luật cho máy (đánh đúng mục tiêu, chiếm nhà, ba hành vi, gọi quân, 60 ván máy đấu máy), 4 bài giao diện x 3 cỡ điện thoại; Claude đã xem máy chơi trong trình duyệt và thử đặt hành vi từ công cụ vẽ bản đồ. Chưa ai chơi thử với máy, các số trong AI_CONFIG là số khởi đầu |
 | Chủ dự án chơi thử, trả lời "đánh nhau có vui không, ván có nhịp không" | chờ |
 
 Cách chạy: `npm install --prefix game` (lần đầu), rồi `npm run dev --prefix game` và mở http://localhost:5173. Vẽ bản đồ: mở http://localhost:5173/editor.html; chơi thử một bản đồ đã lưu: http://localhost:5173/?map=<tên file>. Kiểm tra luật: `npm test --prefix game`. Thử giao diện tự động: `npm run e2e --prefix game` (lần đầu cần `npx playwright install chromium` trong thư mục game). Đổi số ở trang Chỉ số đơn vị thì chạy `node tools/gen-game-data.js`.
 
-Chưa có trong bản này (D-112): máy đánh, máy bay vận chuyển chở quân, xăng tốn khi đi, nâng cấp, hình vẽ thật.
+Chơi với máy là mặc định; ?ai=0 để hai người chung máy. Chạy nhiều ván máy đấu máy: `SIM_N=200 npx vitest run test/ai.test.ts` trong thư mục game.
+
+Chưa có trong bản này (D-112): máy bay vận chuyển chở quân, xăng tốn khi đi, nâng cấp, hình vẽ thật.
 
 ## Nguyên tắc chia phase
 

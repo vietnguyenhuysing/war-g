@@ -1,5 +1,5 @@
 // Luật trận của core game (D-112). Không phụ thuộc Phaser để chạy được bằng test.
-import { BUILDING, BuildingKind, COUNTER, KieuDi, RULES, Side, SIDES, SPECIES, Species, TERRAIN, TerrainId, other, speciesById } from './data';
+import { AiMode, BUILDING, BuildingKind, COUNTER, KieuDi, RULES, Side, SIDES, SPECIES, Species, TERRAIN, TerrainId, other, speciesById } from './data';
 
 export interface Unit {
   uid: number;
@@ -11,6 +11,9 @@ export interface Unit {
   ne: number; // tỷ lệ né hiện tại, cộng dồn (D-019)
   done: boolean; // đã hành động lượt này
   fresh: boolean; // mới gọi lượt này, chờ lượt sau (D-092)
+  ai?: AiMode; // hành vi khi do máy điều khiển; không ghi thì là tấn công (D-116)
+  hx?: number; // ô nhà của quân (nơi xuất hiện), để quân giữ chỗ biết quay về
+  hy?: number;
 }
 export interface Building { kind: BuildingKind; x: number; y: number; owner: Side | null; hp: number; capBy: number | null }
 export interface State {
@@ -28,6 +31,7 @@ export interface State {
   log: string[];
   turnLimit: number; // giới hạn lượt của màn (D-102)
   canBuild: Record<Side, string[]>; // binh chủng gọi được ở màn này
+  aiBuy: boolean; // máy có được gọi thêm quân không (D-116)
   name: string;
 }
 
@@ -196,9 +200,10 @@ export function buy(s: State, b: Building, id: string): Unit | null {
   return u;
 }
 
-export function spawn(s: State, id: string, side: Side, x: number, y: number): Unit {
+export function spawn(s: State, id: string, side: Side, x: number, y: number, ai?: AiMode): Unit {
   const S = speciesById(id);
-  const u: Unit = { uid: s.nextUid++, sp: id, side, x, y, hp: maxHp(S), ne: S.ne, done: false, fresh: false };
+  const u: Unit = { uid: s.nextUid++, sp: id, side, x, y, hp: maxHp(S), ne: S.ne, done: false, fresh: false, hx: x, hy: y };
+  if (ai && ai !== 'tan-cong') u.ai = ai;
   s.units.push(u);
   return u;
 }

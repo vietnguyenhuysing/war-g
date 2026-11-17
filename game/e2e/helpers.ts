@@ -26,7 +26,8 @@ export async function settle(page: Page) {
 }
 
 /** Mở game, chờ cảnh trận sẵn sàng. */
-export async function openGame(page: Page, url = '/') {
+// Mặc định hai người chung máy (?ai=0) để các bài thử cũ giữ nguyên; bài thử máy đánh truyền ?ai=1
+export async function openGame(page: Page, url = '/?ai=0') {
   await page.goto(url);
   await page.waitForFunction(() => {
     const g = (window as any).__game;
@@ -116,3 +117,27 @@ export async function setup(page: Page, fn: string) {
 export async function expectMode(page: Page, mode: string) {
   await expect.poll(async () => (await snap(page)).mode).toBe(mode);
 }
+
+/** Chạm nút ⋯ ở góc trên phải. */
+export async function tapMore(page: Page) {
+  const L = await page.evaluate(() => (window as any).__game.scene.getScene('battle').layoutInfo());
+  const p = await gameToPage(page, L.W - L.BX - 44, 52);
+  await page.mouse.click(p.x, p.y);
+  await settle(page);
+}
+
+/** Chạm mục thứ i trong menu ⋯ có n mục (menu mọc từ dưới lên, gần ngón cái). */
+export async function tapMenu(page: Page, i: number, n: number) {
+  const L = await page.evaluate(() => (window as any).__game.scene.getScene('battle').layoutInfo());
+  const top = L.H - L.BTN_H - L.GAP - n * (L.BTN_H + 12) - 40;
+  const p = await gameToPage(page, L.W / 2, top + i * (L.BTN_H + 12) + L.BTN_H / 2);
+  await page.mouse.click(p.x, p.y);
+  await settle(page);
+}
+
+/** Số liệu về máy đánh: phe máy cầm và thời gian nghĩ nước lâu nhất. */
+export const aiInfo = (page: Page) =>
+  page.evaluate(() => {
+    const sc = (window as any).__game.scene.getScene('battle');
+    return { aiSide: sc.aiSide as string | null, steps: sc.aiStats.steps as number, maxMs: sc.aiStats.maxMs as number };
+  });

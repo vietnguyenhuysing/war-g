@@ -8,6 +8,11 @@ export const SIDES: Side[] = ['trong-nha', 'ngoai-vuon'];
 export const SIDE_NAME: Record<Side, string> = { 'trong-nha': 'Trong nhà', 'ngoai-vuon': 'Ngoài vườn' };
 export const other = (s: Side): Side => (s === 'trong-nha' ? 'ngoai-vuon' : 'trong-nha');
 
+// Hành vi của quân do máy điều khiển (D-116): tấn công (đi tìm địch và nhà để chiếm), giữ chỗ (ở quanh nhà mình, chỉ đánh cái vào tầm), đứng yên (không rời ô, như trùm D-066)
+export type AiMode = 'tan-cong' | 'giu-cho' | 'dung-yen';
+export const AI_MODES: AiMode[] = ['tan-cong', 'giu-cho', 'dung-yen'];
+export const AI_MODE_NAME: Record<AiMode, string> = { 'tan-cong': 'Tấn công', 'giu-cho': 'Giữ chỗ', 'dung-yen': 'Đứng yên' };
+
 export type KieuDi = 'Chân' | 'Bánh' | 'Xích' | 'Bay';
 
 export interface Species {
