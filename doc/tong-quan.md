@@ -90,6 +90,8 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Bản Khó màn 9 vùng 1: ngỗng tới từ lượt 2 | D-103 |
 | Bản Khó màn 10 vùng 1: trùm hồi 75 máu mỗi lượt | D-104 |
 | Mỗi màn tối đa 99 lượt, hết lượt là thua; màn có giới hạn riêng thì dùng giới hạn riêng | D-102 |
+| Hiện số lượt còn lại, đếm lùi từ giới hạn lượt của màn | D-106 |
+| Phá điều kiện của màn thì thua ngay, nói rõ lý do | D-107 |
 
 Đang dùng nhưng chưa chốt số: công thức sát thương "số cá thể còn x Công x Khắc chế % x (100 − Thủ) %" (I-425) và toàn bộ con số ở trang [Chỉ số đơn vị](chi-so-dot-dau.md). Riêng mức tối đa của các chỉ số phần trăm đã chốt (D-050). Mức tối đa cho số con, tổng máu, sức đánh đang là đề xuất (I-457).
 

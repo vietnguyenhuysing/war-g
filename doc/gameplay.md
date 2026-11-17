@@ -106,13 +106,14 @@ Chỉ kiến chiếm được. Kiến đứng trên bát thức ăn hoặc ổ v
 ## Thắng thua
 
 - Thắng khi chiếm được ổ chính của địch hoặc hạ hết quân địch.
-- Mỗi màn tối đa 99 lượt; hết 99 lượt mà chưa thắng thì thua. Màn có giới hạn lượt riêng chặt hơn thì dùng giới hạn riêng (D-102).
+- Mỗi màn tối đa 99 lượt; hết 99 lượt mà chưa thắng thì thua. Màn có giới hạn lượt riêng chặt hơn thì dùng giới hạn riêng (D-102). Thanh trạng thái hiện số lượt còn lại, đếm lùi (D-106).
+- Điều kiện của màn bị phá (ví dụ mất đơn vị phải hộ tống) thì thua ngay, màn hình thua nói rõ lý do (D-107).
 - Sao chấm theo độ khó, không theo số lượt nữa (D-081).
 - Một số màn có mục tiêu riêng: phòng thủ, hộ tống, thu thức ăn (I-122).
 
 ## Màn hình
 
-Màn hình dọc (đã chốt, D-012). Từ trên xuống: thanh trạng thái (lượt thứ mấy, thức ăn), bản đồ, hàng nút dưới cùng (hoàn tác, thông tin, kết thúc lượt). Nút kết thúc lượt nằm góc dưới bên phải, vừa tầm ngón cái.
+Màn hình dọc (đã chốt, D-012). Từ trên xuống: thanh trạng thái (số lượt còn lại đếm lùi, D-106; thức ăn), bản đồ, hàng nút dưới cùng (hoàn tác, thông tin, kết thúc lượt). Nút kết thúc lượt nằm góc dưới bên phải, vừa tầm ngón cái.
 
 ## Để sau, chưa có trong vùng 1
 

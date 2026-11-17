@@ -36,7 +36,7 @@ Thay cho bảng 7 màn cũ trong [regions.md](regions.md) (I-136), vì đội h�
 
 Đơn vị mới của mình: kiến màn 1, chó màn 3, mèo màn 4, vẹt nhỏ màn 5, bồ câu màn 8 (D-064 đổi màn so với D-042). Màn 1 đến 3 đã chốt nội dung (D-064); thứ tự các màn sau là đề xuất (I-502): màn tranh bàn ăn cũ gộp vào màn 2, các màn khác lùi một màn. Từ màn 3, quân máy móc tốn xăng (D-063). Địch có đơn vị mới cùng màn hoặc sau mình một chút, để người chơi luôn có lời giải trong tay (I-441).
 
-## 2b. Độ khó theo màn (điều kiện bản Khó đã chốt: D-096 đến D-104; lượt mục tiêu còn đề xuất)
+## 2b. Độ khó theo màn (điều kiện bản Khó đã chốt: D-096 đến D-104)
 
 Mục tiêu (D-094): bản Dễ qua được khi không cày, bản Thường khi nâng cấp bình thường, bản Khó phải cày nhiều. Màn 1 tới 3 là màn làm quen, chỉ một độ khó (D-095); từ màn 4: Dễ địch cấp 1, Thường cấp 3 (+6% máu và Công), Khó cấp 5 (+12%) cộng một điều kiện riêng (D-082, D-083). Người chơi ở vùng 1 mạnh nhất là +8% (binh chủng cấp 2 là +3%, ô sao tầng 1 là +5%).
 
@@ -76,7 +76,7 @@ Các điều kiện màn 4 đến 9 chưa giả lập được (cần bản đ�
 
 **Trợ lực khi kẹt ở bản Dễ: tạm chưa có** (D-105), thêm sau khi chơi thử. Đề xuất để dành (I-588): vì bản Dễ vùng 1 địch đã ở cấp thấp nhất, trợ lực là **cả bầy của mình +10% máu và Công trong trận đó** (khoảng bằng cày đầy vùng 1 thêm một chút). Dùng được cho mọi vùng, không phụ thuộc cấp địch.
 
-**Dòng "Lượt mục tiêu" ở từng màn** dưới đây là của cách chấm sao cũ (D-081 đã bỏ). Đề xuất bỏ dòng này; số lượt chỉ còn ở màn có điều kiện thời gian (I-589).
+**Giới hạn lượt** ở từng màn dưới đây (D-102, D-106): mặc định 99, màn 7 là 8. Thanh trạng thái đếm lùi số lượt còn lại. Phá điều kiện của màn (kể cả điều kiện bản Khó) thì thua ngay và nói rõ lý do (D-107).
 
 ## 3. Chi tiết từng màn
 
@@ -98,7 +98,7 @@ Số đơn vị ghi theo đội đủ quân. "Gọi được" là binh chủng m
 | Nhà | 3 nhà nhỏ: 1 của địch (chuột đang giữ), 2 nhà trống |
 | Lương thực đầu màn | 0 |
 | Thắng | Chiếm hết nhà |
-| Lượt mục tiêu | 6 |
+| Giới hạn lượt | 99 |
 | Dạy | Chạm đơn vị, chạm ô để đi, chạm địch để đánh, lệnh chiếm. Bu đông: ba đội kiến cùng đánh thì hạ được một đội chuột. Hướng dẫn ngay trong màn, mỗi lần một bước (I-162) |
 | Ghi chú thiết kế | Giả lập bằng tools/sim-man-1.js (I-499). 3 đội kiến áp sát và đánh trước: thắng 100%, không mất đội nào. Nếu người chơi đi lỡ vào tầm để chuột đánh trước: vẫn thắng 100% nhưng mất khoảng 1 đội kiến, tức là bị phạt mà không thua. Chỉ 2 đội kiến thì đánh trước vẫn thắng 100%, nhưng để chuột đánh trước chỉ thắng 70%: quá gắt cho màn đầu |
 
@@ -114,7 +114,7 @@ Số đơn vị ghi theo đội đủ quân. "Gọi được" là binh chủng m
 | Nhà | 7: nhà lớn mỗi bên, 1 nhà nhỏ sát mỗi bên, giữa bản đồ dưới gầm bàn có 1 nhà to và 2 nhà nhỏ trung lập (ba vòng nhà, I-297) |
 | Lương thực đầu màn | Lượt 1 nhận 3.000 (nhà lớn), địch cũng vậy (D-073) |
 | Thắng | Chiếm hết nhà |
-| Lượt mục tiêu | 12 |
+| Giới hạn lượt | 99 |
 | Dạy | Gọi quân bằng lương thực: nhà nào cho bao nhiêu lương thực, gọi quân ở nhà lớn và nhà to. Lấy nhanh nhà gần để có thêm lương thực, rồi tranh nhà ở giữa |
 | Ghi chú thiết kế | Màn đầu tiên hai bên bắt đầu ngang nhau, như một ván đấu thật. Kiến rẻ (giá 1.000) và chiếm nhanh (trừ 30 máu nhà mỗi lượt, chuột 15) nên người chơi lấy nhà giữa trước nếu chịu đi sớm. Chuột đắt hơn nhưng một đội chuột hạ được hai đội kiến, nên vẫn phải bu đông như màn 1. Nhà to ở giữa gọi được quân: ai giữ nó thì gọi quân sát tiền tuyến |
 
@@ -130,7 +130,7 @@ Số đơn vị ghi theo đội đủ quân. "Gọi được" là binh chủng m
 | Nhà | 6: nhà lớn mỗi bên, nhà nhỏ sát mỗi bên, 1 nhà to ở giữa, 1 nguồn xăng ở giữa có chuột canh (D-074) |
 | Lương thực đầu màn | Lượt 1 nhận 3.000 lương thực và 10 xăng (nhà lớn, D-073): chưa đủ gọi xe jeep (4.000 và 10 xăng), phải chiếm thêm nhà nhỏ hoặc để dành một lượt |
 | Thắng | Chiếm hết nhà |
-| Lượt mục tiêu | 10 |
+| Giới hạn lượt | 99 |
 | Dạy | Xăng (D-063, D-074): gọi xe jeep tốn xăng, xe đi thì hao xăng, đứng trên nhà phe mình thì được đổ lại từ kho xăng chung, chiếm nguồn xăng thì kho tăng nhanh (từ 10 lên 30 mỗi vòng). Xe jeep diệt bộ binh: xe jeep chó đánh chuột ngoài trống mất 65%; bộ binh nấp gầm ghế hoặc nhà thì đỡ hơn |
 | Ghi chú thiết kế | Sóc tới lượt 3, sau khi người chơi đã tự dùng chó vài lượt: thấy xe jeep của mình mạnh trước rồi mới phải chống xe jeep của địch. Màn này dạy hai thứ (xe jeep và xăng), nên xăng để ở mức dễ: kho đầu màn đủ dùng, bản đồ nhỏ nên xe khó hết xăng. Người chơi chỉ cần thấy xăng có thật và biết về nhà là được đổ. Nguồn xăng ở giữa là mục tiêu chính: chỉ kiến chiếm được, mà chuột đang canh, nên xe jeep chó phải đi hộ tống vì xe jeep diệt bộ binh. Hai bài của màn (xe jeep, xăng) gộp vào một việc. Nguồn xăng giống nhà cho lương thực đã học ở màn 2, chỉ khác thứ nó cho. Không có nguồn xăng thì 10 xăng mỗi vòng chỉ vừa đủ gọi 1 xe jeep, không còn để đổ cho xe đang chạy |
 
@@ -146,7 +146,7 @@ Số đơn vị ghi theo đội đủ quân. "Gọi được" là binh chủng m
 | Nhà | 7: nhà lớn mỗi bên, 1 nhà nhỏ mỗi bên, 1 nhà to ở góc địch, 2 nguồn xăng (D-096). Dễ và Thường: hai nguồn cách đều hai phe. Khó: cả hai ở gần địch, một nguồn có chuột chiếm sẵn |
 | Lương thực đầu màn | Lượt 1 nhận 3.000 lương thực và 10 xăng (nhà lớn, D-073) |
 | Thắng | Chiếm hết nhà |
-| Lượt mục tiêu | 12 |
+| Giới hạn lượt | 99 |
 | Dạy | Xe tăng nghiền xe jeep (mèo đánh sóc 87%); xe jeep và bộ binh gần như không làm gì được xe tăng (sóc đánh gấu mèo 4%, chuột 5%); xe tăng xuyên che chắn nên moi được chuột nấp trong nhà; mèo là con nhẹ nên phải hai mèo đánh dồn mới hạ được gấu mèo |
 | Ghi chú thiết kế | Địch chỉ có 1 xe tăng và mình có sẵn 2 xe tăng (I-431, D-069): người chơi không bao giờ bị kẹt trước xe tăng mà không có gì để đánh. Xe tăng gấu mèo chỉ đứng giữ nhà, không lao lên, để màn này là màn của xe tăng mình. Một mèo đánh gấu mèo đủ quân chỉ thắng 9% (D-054); hai mèo đánh dồn thì thắng 100% sau 2 vòng, không mất con nào, kể cả khi gấu mèo đánh trước. Cùng bài với màn 1: con nhẹ phải bu đông |
 
@@ -162,7 +162,7 @@ Số đơn vị ghi theo đội đủ quân. "Gọi được" là binh chủng m
 | Nhà | 5: nhà lớn mỗi bên, 2 nhà nhỏ, 1 nhà to sau lưng hai xe tăng |
 | Lương thực đầu màn | Lượt 1 nhận 3.000 lương thực và 10 xăng (nhà lớn, D-073): gọi thêm 1 trực thăng (7.000 và 20 xăng) phải để dành khoảng 3 lượt. Muốn có trực thăng thứ hai sớm hơn thì cho người chơi giữ sẵn thêm nhà |
 | Thắng | Chiếm hết nhà |
-| Lượt mục tiêu | 12 |
+| Giới hạn lượt | 99 |
 | Dạy | Trực thăng đánh xe tăng mà xe tăng không bắn lại được (vẹt đánh gấu mèo 44%); quân bay vượt đồ đạc |
 | Ghi chú thiết kế | Ở bản Dễ và Thường, địch cố ý không có xe jeep và trực thăng (bản Khó thêm 1 sóc, D-097), để trực thăng là lời giải cho câu đố "hai xe tăng chắn đường" (I-431). Chuột vẫn bắn được vẹt (bộ binh đánh trực thăng 30%: chuột đánh vẹt 29%), nên vẹt nên tránh chuột hoặc để kiến lo chuột |
 
@@ -178,7 +178,7 @@ Số đơn vị ghi theo đội đủ quân. "Gọi được" là binh chủng m
 | Nhà | 4: 3 nhà của mình, 1 nhà to của địch ở cửa sổ |
 | Lương thực đầu màn | Lượt 1 nhận 5.000 lương thực và 10 xăng (nhà lớn, 2 nhà nhỏ; D-073) |
 | Thắng | Giữ nhà lớn qua 10 lượt, hoặc chiếm nhà to ở cửa sổ |
-| Lượt mục tiêu | 10 |
+| Giới hạn lượt | 99 |
 | Dạy | Xe jeep bắn trực thăng có lời (chó đánh chim sẻ 72%, chim sẻ đánh chó chỉ 15%); trực thăng của mình lao vào xe jeep địch thì lỗ (vẹt đánh sóc 29%, sóc đánh vẹt 45%) |
 | Ghi chú thiết kế | Đây là màn phòng thủ đầu tiên (I-122). Có thêm đường thắng sớm (chiếm nhà ở cửa sổ) cho người chơi thích tấn công |
 
@@ -194,7 +194,7 @@ Số đơn vị ghi theo đội đủ quân. "Gọi được" là binh chủng m
 | Nhà | 3 nhà nhỏ của địch |
 | Lương thực đầu màn | 0 |
 | Thắng | Chiếm hết 3 nhà trong 8 lượt; quá 8 lượt là thua |
-| Lượt mục tiêu | 7 |
+| Giới hạn lượt | 8 (quá 8 lượt là thua) |
 | Dạy | Màn câu đố: đúng đơn vị đánh đúng mục tiêu, đúng thứ tự (xe tăng đánh xe jeep, trực thăng đánh xe tăng, xe jeep đánh trực thăng), và để kiến sống sót đi chiếm |
 | Ghi chú thiết kế | Có một lời giải gọn đã tính trước; hoàn tác nước đi (I-043) giúp thử lại không bực. Lời giải phải tính lại theo số mới: mèo không thắng nổi gấu mèo đủ quân, nên gấu mèo phải do vẹt nhỏ lo (I-515) |
 
@@ -210,7 +210,7 @@ Số đơn vị ghi theo đội đủ quân. "Gọi được" là binh chủng m
 | Nhà | 5: nhà lớn của mình và 1 nhà nhỏ ở bờ này; 1 nhà to, 2 nhà nhỏ ở bờ kia |
 | Lương thực đầu màn | Lượt 1 nhận 3.000 lương thực và 10 xăng (nhà lớn, D-073) |
 | Thắng | Chiếm hết nhà |
-| Lượt mục tiêu | 12 |
+| Giới hạn lượt | 99 |
 | Dạy | Lên máy bay, bay qua nước, thả bộ binh xuống cạnh nhà địch. Máy bay bồ câu bị xe jeep sóc bắn mất 75% máu nên phải thả ở chỗ xe jeep sóc chưa với tới |
 | Ghi chú thiết kế | Bản đồ có nhà ở chỗ đi bộ không tới kịp (I-432). Lội nước vẫn được nhưng mỗi lượt chỉ một ô, để người chơi tự thấy máy bay nhanh hơn hẳn |
 
@@ -226,7 +226,7 @@ Số đơn vị ghi theo đội đủ quân. "Gọi được" là binh chủng m
 | Nhà | 7 |
 | Lương thực đầu màn | Lượt 1 nhận 5.000 lương thực và 10 xăng (nhà lớn, nhà to; D-073) |
 | Thắng | Chiếm hết nhà |
-| Lượt mục tiêu | 15 |
+| Giới hạn lượt | 99 |
 | Dạy | Canh nhà sau lưng; dùng xe jeep hoặc trực thăng bắn hạ máy bay vận chuyển trước khi nó thả quân (bắn hạ là mất luôn đội chuột trên đó) |
 | Ghi chú thiết kế | Người chơi bị máy bay vận chuyển của địch dùng lên mình trước, rồi mới tới màn cuối dùng tự do. Bắn rơi ngỗng (300 máu) trong một lượt cần dồn 2 đến 3 đơn vị: chó 48%, vẹt nhỏ 47%, kiến 12%; nên ngỗng báo trước một lượt (I-514) |
 
@@ -242,7 +242,7 @@ Số đơn vị ghi theo đội đủ quân. "Gọi được" là binh chủng m
 | Nhà | 8, có ổ trùm là một nhà lớn |
 | Lương thực đầu màn | Lượt 1 nhận 3.000 lương thực và 10 xăng (nhà lớn, D-073) |
 | Thắng | Hạ gấu mèo đầu đàn và chiếm ổ |
-| Lượt mục tiêu | 18 |
+| Giới hạn lượt | 99 |
 | Dạy | Dùng hết những gì đã học |
 | Ghi chú thiết kế | Gấu mèo đầu đàn đứng yên trong ổ chờ người chơi tới, không bao giờ rời ổ (D-066). Ai đứng sát ổ thì bị nó đánh mỗi lượt, đánh nó thì bị đánh trả. Nó là xe tăng nên không bắn được quân bay: trực thăng là lời giải chính, nhưng địch có chim sẻ và sóc canh trời quanh ổ nên phải dọn chúng trước. Trùm đứng trong ổ nên ổ không gọi được quân (I-509); tiếp viện của địch ra từ 2 nhà to, nên người chơi phải cắt tiếp viện trước (đứng lên hoặc chiếm 2 nhà to) rồi mới vây trùm (I-510) |
 
