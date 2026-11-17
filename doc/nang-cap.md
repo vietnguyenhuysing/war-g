@@ -1,6 +1,6 @@
 # Nâng cấp
 
-**Trạng thái:** viết lại ngày 2026-11-16 theo hai nhánh sao và xu. Đã chốt: có cày (D-076), thăng hạng (D-077), sao đổi ra cấp với giá giãn dần (D-079), vùng 1 mở nâng cấp từ màn 3 (D-080), sao theo ba độ khó (D-081 đến D-083), bảng nâng cấp bằng sao và trần cộng thêm (D-084), giá cấp tới cấp 70 (D-085), số xu và trần cấp binh chủng theo vùng (D-086), danh sách ô (D-087, D-088), thể lực (D-089, D-090), kỹ năng mang theo (D-091), cứu trợ khi kẹt (D-093). Đường cấp địch qua 20 vùng (D-108), thứ tự mở ô ở vùng 1 (D-109). Mọi con số nằm trong file cấu hình và chỉnh được (D-032).
+**Trạng thái:** viết lại ngày 2026-11-16 theo hai nhánh sao và hạt giống. Đã chốt: có cày (D-076), thăng hạng (D-077), sao đổi ra cấp với giá giãn dần (D-079), vùng 1 mở nâng cấp từ màn 3 (D-080), sao theo ba độ khó (D-081 đến D-083), bảng nâng cấp bằng sao và trần cộng thêm (D-084), giá cấp tới cấp 70 (D-085), số hạt giống và trần cấp binh chủng theo vùng (D-086), danh sách ô (D-087, D-088), thể lực (D-089, D-090), kỹ năng mang theo (D-091), cứu trợ khi kẹt (D-093). Đường cấp địch qua 20 vùng (D-108), thứ tự mở ô ở vùng 1 (D-109). Mọi con số nằm trong file cấu hình và chỉnh được (D-032).
 
 Đây là chỗ game mình **cố ý khác game gốc**: game gốc không có cày, màn nào cũng chỉ so tài chiến thuật. Game mình là game điện thoại nên cần lý do để người chơi quay lại chơi tiếp mỗi ngày (D-076). Phần nào vẫn bám được game gốc thì bám (D-075). Các game mobile đã tra nằm ở trang [Game mobile](tham-khao-mobile.md).
 
@@ -8,14 +8,14 @@
 
 1. Mỗi màn có **ba độ khó** trên cùng bản đồ: Dễ, Thường, Khó. Thắng Dễ được 1 sao, Thường 2 sao, Khó 3 sao.
 2. **Sao** (không cày được, tổng có hạn): tổng sao đã kiếm cho **cấp**; mỗi cấp mở thêm một **ô nâng**; sao trong túi dùng để nâng ô. Mỗi lần nâng cộng nhẹ một thứ cụ thể, ví dụ +1% máu bộ binh, +20 lương thực mỗi lượt cho nhà to.
-3. **Xu** (cày được): thắng trận nào cũng có, chơi lại vẫn có; dùng nâng **cấp binh chủng** 1 tới 10. Tới cấp 4 và 7 thì **thăng hạng**, chọn nhánh.
-4. Hai nhánh nuôi nhau: cày xu cho quân mạnh lên, đủ mạnh thì thắng bản Thường, bản Khó để lấy sao.
+3. **Hạt giống** (cày được): thắng trận nào cũng có, chơi lại vẫn có; dùng nâng **cấp binh chủng** 1 tới 10. Tới cấp 4 và 7 thì **thăng hạng**, chọn nhánh.
+4. Hai nhánh nuôi nhau: cày hạt giống cho quân mạnh lên, đủ mạnh thì thắng bản Thường, bản Khó để lấy sao.
 5. **Trần cộng thêm** là tổng các trần nhỏ: tối đa +37% máu và Công, +5 Thủ (chưa tính nhánh).
 6. **Địch chỉ mạnh lên nhờ cấp**, ghi ở mỗi màn và mỗi độ khó.
 
 ## 2. Vòng chơi
 
-Thắng Dễ để đi tiếp → thấy bản Thường, bản Khó khó hơn → cày xu nâng binh chủng (chơi lại hoặc quét nhanh) → thắng bản khó hơn, lấy sao → nâng ô trong bảng sao → màn mới dễ thở hơn.
+Thắng Dễ để đi tiếp → thấy bản Thường, bản Khó khó hơn → cày hạt giống nâng binh chủng (chơi lại hoặc quét nhanh) → thắng bản khó hơn, lấy sao → nâng ô trong bảng sao → màn mới dễ thở hơn.
 
 Người không cày vẫn đi hết cốt truyện bằng bản Dễ, chỉ vất vả hơn. Cày là để dễ thở và để lấy hết sao, không phải bức tường bắt buộc.
 
@@ -97,7 +97,7 @@ Cả game có 741 sao nên người lấy hết sao đạt đúng cấp 70 ở c
 - **Thắng Dễ và Thường:** đầy bảng ở **vùng 17**.
 - **Chỉ thắng Dễ:** không bao giờ đầy, hết game nâng được khoảng 63% bảng (253 trên 399 sao), đạt cấp 41.
 
-Đây chỉ là bảng sao. Cấp binh chủng bằng xu (tối đa cấp 10) tính riêng khi bàn số xu.
+Đây chỉ là bảng sao. Cấp binh chủng bằng hạt giống (tối đa cấp 10) tính riêng khi bàn số hạt giống.
 
 ### Thứ tự mở ô ở vùng 1 (D-109)
 
@@ -161,7 +161,9 @@ Hai loại:
 
 Mỗi vùng có cơ chế mới thì có thể thêm hoặc thay 1 kỹ năng gắn với cơ chế đó (I-556). Không có kỹ năng chiếm nhà nhanh (D-052).
 
-## 5. Nhánh xu: cấp binh chủng và thăng hạng
+## 5. Nhánh hạt giống: cấp binh chủng và thăng hạng
+
+Tiền của nhánh này tên là **hạt giống** (D-110; trước gọi tạm là xu).
 
 Mỗi binh chủng phe mình (bộ binh, xe jeep, xe tăng, trực thăng, máy bay vận chuyển) có cấp riêng 1 tới 10, áp cho mọi đơn vị của binh chủng đó. Mỗi cấp trên 1: **máu mỗi cá thể +3%, Công mỗi cá thể +3%.** Không cộng bước đi, né, khắc chế, để luật đọc được vẫn y nguyên (I-415).
 
@@ -170,17 +172,17 @@ Mỗi binh chủng phe mình (bộ binh, xe jeep, xe tăng, trực thăng, máy 
 | Máu và Công cộng dồn | +3% | +6% | +9% | +12% | +15% | +18% | +21% | +24% | +27% |
 | Thăng hạng | | | nhánh bậc 1 | | | nhánh bậc 2 | | | |
 
-### Số xu (D-086, tính bằng tools/tinh-xu.js)
+### Số hạt giống (D-086, tính bằng tools/tinh-xu.js)
 
-**Xu mỗi lần thắng**, lần đầu hay chơi lại như nhau: Dễ 100, Thường 150, Khó 200; quét nhanh nhận như thắng Khó. Thưởng riêng cho lần thắng đầu là sao, còn xu là thưởng cho mỗi lần chơi.
+**Hạt giống mỗi lần thắng**, lần đầu hay chơi lại như nhau: Dễ 100, Thường 150, Khó 200; quét nhanh nhận như thắng Khó. Thưởng riêng cho lần thắng đầu là sao, còn hạt giống là thưởng cho mỗi lần chơi.
 
 **Giá lên cấp** của một binh chủng (giá cấp 4 và cấp 7 đã gồm thăng hạng, không tốn thêm thứ gì):
 
 | Lên cấp | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | Tổng |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Xu | 900 | 1.400 | 1.800 | 2.000 | 2.200 | 2.400 | 2.500 | 2.600 | 2.700 | 18.500 |
+| Hạt giống | 900 | 1.400 | 1.800 | 2.000 | 2.200 | 2.400 | 2.500 | 2.600 | 2.700 | 18.500 |
 
-Cả năm binh chủng lên cấp 10: 92.500 xu.
+Cả năm binh chủng lên cấp 10: 92.500 hạt giống.
 
 **Trần cấp binh chủng theo vùng** (D-086): cày bao nhiêu cũng không vượt trần, để đầu game không cày quá tay.
 
@@ -220,7 +222,7 @@ Không có trần chung ẩn: mỗi nguồn có trần riêng, trần tổng là
 
 | Nguồn | Máu | Công | Thủ |
 |---|---|---|---|
-| Cấp binh chủng (xu), cấp 1 tới 10 | tối đa +27% | tối đa +27% | |
+| Cấp binh chủng (hạt giống), cấp 1 tới 10 | tối đa +27% | tối đa +27% | |
 | Ô binh chủng trong bảng sao | tối đa +10% | tối đa +10% | tối đa +5 |
 | **Tổng tối đa** (chưa tính nhánh) | **+37%** | **+37%** | **+5** |
 | Nhánh thăng hạng | theo nhánh | theo nhánh | theo nhánh |
@@ -262,7 +264,7 @@ Thông số từng loài, ghi máu cả đội / sức đánh (số con x Công)
 | Thường | Người nâng cấp ở mức bình thường, chơi lại ít | Dễ + 2 tới Dễ + 5 (D-108) |
 | Khó | Người cày nhiều: binh chủng gần chạm trần của vùng, bảng sao đã nâng nhiều | Dễ + 4 tới Dễ + 7 (D-108), cộng điều kiện riêng |
 
-Con số khớp nhau: người cày đầy hơn người không cày khoảng 25 tới 37% máu và Công (phần 6), gần bằng khoảng cách +25% của bản Khó. Quảng cáo nhân đôi xu (I-586) chỉ làm cày nhanh hơn; số xu (D-086) tính khi không xem quảng cáo.
+Con số khớp nhau: người cày đầy hơn người không cày khoảng 25 tới 37% máu và Công (phần 6), gần bằng khoảng cách +25% của bản Khó. Quảng cáo nhân đôi hạt giống (I-586) chỉ làm cày nhanh hơn; số hạt giống (D-086) tính khi không xem quảng cáo.
 
 **Đường cấp địch qua 20 vùng** (đã chốt D-108, tính bằng tools/duong-cap-dich.js). Hướng thử trước đây (I-547, địch bản Dễ cao hơn người chơi bình thường 3 tới 4 cấp) đã bỏ.
 
@@ -295,13 +297,13 @@ Khoảng cách giữa người không cày và người cày nhiều tăng từ 
 - Vùng 1 giữ đúng 1 / 3 / 5 đã chốt.
 - Từ vùng 16, binh chủng đã chạm trần cấp 10 và bảng sao gần đầy, nên bản Khó cấp 13 là mức người cày đầy vẫn phải đánh khéo (thua 2% về máu và Công, bù bằng Thủ, nhánh, kỹ năng và điều kiện riêng).
 - Bản Dễ cả game chỉ từ cấp 1 lên 6: cái khó của bản Dễ ở các vùng sau đến từ loài mới, luật vùng và đội hình, không từ cấp.
-- Giả định: xu chia đều cho 4 binh chủng chiến đấu, sao nâng đều cả bảng. Người dồn cho 1, 2 binh chủng thì mạnh hơn ở các binh chủng đó.
+- Giả định: hạt giống chia đều cho 4 binh chủng chiến đấu, sao nâng đều cả bảng. Người dồn cho 1, 2 binh chủng thì mạnh hơn ở các binh chủng đó.
 
 Trước khi vào màn, màn hình chuẩn bị hiện "Địch cấp 4, bầy của bạn: bộ binh 4, xe jeep 3, ..." và tô đỏ binh chủng đang thấp hơn, để người chơi biết nên cày gì.
 
 ## 8. Quét nhanh và thể lực
 
-- **Quét nhanh** chỉ khi màn đã đủ 3 sao, tức đã thắng bản Khó (I-550): nhận phần thưởng chơi lại mà không cần đánh. Bản Khó nên cho nhiều xu nhất để quét nhanh đáng giá.
+- **Quét nhanh** chỉ khi màn đã đủ 3 sao, tức đã thắng bản Khó (I-550): nhận phần thưởng chơi lại mà không cần đánh. Bản Khó nên cho nhiều hạt giống nhất để quét nhanh đáng giá.
 - **Thể lực** (D-089): mỗi lần chơi đều tốn, cả đánh thật lẫn quét nhanh. Số đã chốt (D-090), học từ các game ở trang [Game mobile](tham-khao-mobile.md) phần 6:
 
 | | Số |
@@ -328,5 +330,4 @@ Mỗi ngày hồi đủ khoảng 30 trận Thường, trong khi một trận th�
 
 ## 10. Còn để quyết
 
-- Tên của xu.
 - Trợ lực khi kẹt: tạm chưa có (D-105), xét lại sau khi chơi thử.

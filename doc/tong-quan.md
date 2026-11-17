@@ -70,9 +70,9 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Sao theo độ khó: mỗi màn ba độ khó, thắng Dễ 1 sao, Thường 2, Khó 3; bỏ sao theo thành tích | D-081 |
 | Ba độ khó chênh cấp địch: Thường ít nhất +2, Khó ít nhất +4 so với Dễ; giãn dần theo vùng | D-082, D-108 |
 | Thứ tự mở độ khó: thắng Dễ mở màn sau và bản Thường, thắng Thường mở bản Khó; bản Khó thêm điều kiện khác ngoài cấp | D-083 |
-| Bảng nâng cấp bằng sao (cấp mở ô, sao nâng ô); máu, Công, Thủ nâng bằng cả sao và xu, trần là tổng các trần nhỏ (+37% máu và Công, +5 Thủ) | D-084 |
+| Bảng nâng cấp bằng sao (cấp mở ô, sao nâng ô); máu, Công, Thủ nâng bằng cả sao và hạt giống, trần là tổng các trần nhỏ (+37% máu và Công, +5 Thủ) | D-084 |
 | Cấp bảng sao tối đa 70, giá mỗi cấp 2, 6, 9, 12, 15, 19 theo dải; đầy bảng ở cấp 50 | D-085 |
-| Xu mỗi lần thắng Dễ 100, Thường 150, Khó 200; cấp binh chủng 2 tới 10 tốn tổng 18.500 xu, đã gồm thăng hạng; trần cấp binh chủng theo vùng, cấp 10 từ vùng 16 | D-086 |
+| Hạt giống mỗi lần thắng Dễ 100, Thường 150, Khó 200; cấp binh chủng 2 tới 10 tốn tổng 18.500 hạt giống, đã gồm thăng hạng; trần cấp binh chủng theo vùng, cấp 10 từ vùng 16 | D-086 |
 | Danh sách 23 ô của bảng sao, mỗi ô hai tầng, nâng đầy 385 sao; các ô không làm | D-087 |
 | Ô giảm lương thực gọi quân theo từng binh chủng (tối đa −10%), thay ô chung; bảng sao thành 27 ô, nâng đầy 399 sao | D-088 |
 | Có thể lực, mỗi lần chơi đều tốn | D-089 |
@@ -94,6 +94,7 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Phá điều kiện của màn thì thua ngay, nói rõ lý do | D-107 |
 | Đường cấp địch 20 vùng (Dễ / Thường / Khó): vùng 1 là 1/3/5, vùng 20 là 6/11/13 | D-108 |
 | Thứ tự mở ô bảng sao ở vùng 1: binh chủng vừa ra mắt có ô Máu ngay, ô kinh tế lùi về sau | D-109 |
+| Tiền nâng cấp binh chủng tên là hạt giống (trước gọi tạm là xu) | D-110 |
 
 Đang dùng nhưng chưa chốt số: công thức sát thương "số cá thể còn x Công x Khắc chế % x (100 − Thủ) %" (I-425) và toàn bộ con số ở trang [Chỉ số đơn vị](chi-so-dot-dau.md). Riêng mức tối đa của các chỉ số phần trăm đã chốt (D-050). Mức tối đa cho số con, tổng máu, sức đánh đang là đề xuất (I-457).
 
