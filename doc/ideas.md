@@ -35,7 +35,7 @@ Mọi ý tưởng đều được ghi ở đây, kể cả ý tưởng có thể
 
 | Mã | Ngày | Ý tưởng | Trạng thái | Ghi chú |
 |---|---|---|---|---|
-| I-007 | 2026-11-12 | Dùng Phaser 3 + TypeScript + Vite, đóng gói Android bằng Capacitor | đang xét | Chạy được trong trình duyệt nên dễ kiểm tra và chơi thử |
+| I-007 | 2026-11-12 | Dùng Phaser 3 + TypeScript + Vite, đóng gói Android bằng Capacitor | đã chốt | Chạy được trong trình duyệt nên dễ kiểm tra và chơi thử. 2026-11-17: D-111 |
 | I-008 | 2026-11-12 | Làm Android trước, iOS sau | đang xét | Máy Windows; build iOS cần máy Mac |
 | I-009 | 2026-11-12 | Tạo tài khoản Google Play sớm (khoảng tuần 4) | mới | Phí 25 USD; cần kiểm tra lại quy định closed test cho tài khoản cá nhân mới |
 | I-010 | 2026-11-12 | Quảng cáo / mua trong game để sau bản phát hành đầu | đang xét | Thêm vào sẽ kéo dài lịch 1–2 tuần |
@@ -863,3 +863,8 @@ Tài liệu nhiều lên, sắp không biết thông tin nằm ở trang nào.
 | I-608 | 2026-11-17 | Thứ tự mở ô vùng 1 theo nguyên tắc "binh chủng mới ra mắt thì có ô của nó ngay": cấp 1 tới 3 Máu bộ binh, Công bộ binh, Lương thực đầu trận; 4 Máu xe jeep; 5 Máu xe tăng; 6 Máu trực thăng; 7 Công trực thăng; 8 Công xe tăng; 9 Nhà nhỏ cho thêm; 10 Công xe jeep; 11 Nguồn xăng cho thêm; 12 Thủ bộ binh; 13 Nhà to cho thêm; 14 Lương thực gọi bộ binh; 15 Mức tối đa kho xăng. Người chỉ thắng Dễ vào màn 4 đã có ô xe jeep, vào màn 5 có ô xe tăng, vào màn trùm có cả Máu và Công trực thăng (lời giải chính của trùm). Bản cũ để ô xe tăng, trực thăng ở cấp 9 tới 13 nên người chỉ thắng Dễ (hết vùng 1 cấp 8) không có ô nào cho hai binh chủng đánh trùm | đã chốt | Soát lại thứ tự mở ô vùng 1 ở trang Nâng cấp. 2026-11-17: D-109 |
 | I-609 | 2026-11-17 | Mỗi cấp bảng sao cho chọn 1 trong 2 ô để mở (ô còn lại mở ở cấp sau), để người chơi tự ưu tiên binh chủng mình hay dùng | mới | Phương án khác cho thứ tự mở ô; thêm một quyết định nhưng làm bảng khó đọc hơn. 2026-11-17: vùng 1 dùng thứ tự cố định (D-109); xét lại cho các vùng sau |
 | I-610 | 2026-11-17 | Gọi tiền nâng cấp binh chủng là "hạt giống" | đã chốt | Chủ dự án nêu. 2026-11-17: D-110 |
+| I-611 | 2026-11-17 | Chạm mục tiêu lần đầu thì hiện dự báo (gây bao nhiêu, bao nhiêu phần trăm máu, bị trả khoảng bao nhiêu, khi không ai né); chạm lần nữa mới đánh | đã làm | Core game (D-112); chờ chủ dự án chơi thử |
+| I-612 | 2026-11-17 | Chạm một đơn vị địch thì tô đỏ vùng nó đi tới được, để tính chỗ đứng an toàn | đã làm | Core game (D-112) |
+| I-613 | 2026-11-17 | Hoàn tác (I-043) chỉ lùi được các lệnh không có may rủi (đi, chờ, chiếm, gọi quân); đánh xong thì không lùi qua được, vì né theo xác suất: lùi được thì người chơi đánh lại tới khi né trúng | đã làm | Core game (D-112) |
+| I-614 | 2026-11-17 | Hai người chơi chung máy: hết lượt thì hiện màn hình che bản đồ "chuyền máy cho người chơi này", chạm mới vào lượt | đã làm | Core game (D-112) |
+| I-615 | 2026-11-17 | Bấm "Kết thúc lượt" khi còn đơn vị chưa hành động thì nhắc số đơn vị còn lại, bấm lần nữa mới chuyển lượt | đã làm | Core game (D-112) |
