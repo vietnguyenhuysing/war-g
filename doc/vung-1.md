@@ -63,7 +63,7 @@ Mục tiêu (D-094): bản Dễ qua được khi không cày, bản Thường kh
 |---|---|---|---|
 | 1, 2, 3 | Màn làm quen: một độ khó, thắng là 3 sao (D-095) | Không có bản Khó | Chơi lại bài làm quen không dạy thêm gì |
 | 4 | 2 nguồn xăng cách đều hai phe | **Cả 2 nguồn xăng ở gần địch, một nguồn có chuột chiếm sẵn** (D-096) | Phải giành xăng trước khi đánh lớn. Không ép: 2 mèo có sẵn vẫn đủ hạ gấu mèo, nhà lớn vẫn cho 10 xăng mỗi vòng |
-| 5 | Như thiết kế | **Thắng trong 10 lượt** | Không thể chậm rãi chờ đủ tiền gọi nhiều trực thăng |
+| 5 | Như thiết kế: địch không có xe jeep, không có trực thăng | **Thêm 1 xe jeep sóc đứng sau hai gấu mèo** (D-097). Lượt địch, sóc đi qua hành lang săn trực thăng trong tầm | Phải dùng vẹt nhỏ làm mồi ở chỗ mèo hoặc chó canh sẵn, dụ sóc ra rồi diệt, sau đó trực thăng mới vào. Giả lập: vẹt nhỏ đánh sóc thắng 0 đến 1%, mèo đánh sóc thắng 100% sau 1 vòng |
 | 6 | Giữ nhà lớn qua 10 lượt, hoặc chiếm nhà ở cửa sổ | **Mất nhà nào của mình cũng là thua** | Phòng thủ cả ba nhà chứ không chỉ nhà lớn |
 | 7 | Chiếm hết 3 nhà trong 8 lượt | **Trong 6 lượt** | Câu đố chặt hơn, gần như phải tìm đúng lời giải |
 | 8 | Như thiết kế | **Không được mất bồ câu, không gọi thêm bồ câu** | Hộ tống: thả quân ở chỗ an toàn |
@@ -164,7 +164,7 @@ Số đơn vị ghi theo đội đủ quân. "Gọi được" là binh chủng m
 | Thắng | Chiếm hết nhà |
 | Lượt mục tiêu | 12 |
 | Dạy | Trực thăng đánh xe tăng mà xe tăng không bắn lại được (vẹt đánh gấu mèo 44%); quân bay vượt đồ đạc |
-| Ghi chú thiết kế | Địch cố ý không có xe jeep và trực thăng, để trực thăng là lời giải cho câu đố "hai xe tăng chắn đường" (I-431). Chuột vẫn bắn được vẹt (bộ binh đánh trực thăng 30%: chuột đánh vẹt 29%), nên vẹt nên tránh chuột hoặc để kiến lo chuột |
+| Ghi chú thiết kế | Ở bản Dễ và Thường, địch cố ý không có xe jeep và trực thăng (bản Khó thêm 1 sóc, D-097), để trực thăng là lời giải cho câu đố "hai xe tăng chắn đường" (I-431). Chuột vẫn bắn được vẹt (bộ binh đánh trực thăng 30%: chuột đánh vẹt 29%), nên vẹt nên tránh chuột hoặc để kiến lo chuột |
 
 ### Màn 6: Chim sẻ ngoài cửa sổ
 
