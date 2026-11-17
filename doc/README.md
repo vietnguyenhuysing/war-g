@@ -61,4 +61,5 @@
 | `sim-vung-1.js` | Giả lập các trận đụng độ chính của vùng 1 ở ba độ khó và ba mức nâng cấp của người chơi, kèm điều kiện thử cho bản Khó (I-587) |
 | `duong-cap-dich.js` | Tính sức mạnh ba kiểu người chơi ở đầu mỗi vùng và đề xuất cấp địch ba độ khó qua 20 vùng (I-607) |
 | `gen-game-data.js` | Sinh dữ liệu loài và bảng khắc chế cho game (`game/src/data/units.json`) từ trang Chỉ số đơn vị (D-111) |
+| `game/editor.html` | Công cụ vẽ bản đồ (D-114): chạy `npm run dev --prefix game` rồi mở http://localhost:5173/editor.html; lưu vào `game/maps/` |
 | `serve-doc.js` | Mở thư mục doc qua http://localhost:8737 để xem thử |

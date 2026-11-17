@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Vẽ bản đồ</title>
+    <style>
+      :root { --bg: #1f2328; --panel: #2b3138; --line: #444c56; --text: #e6edf3; --muted: #8b949e; --accent: #2f81f7; --ok: #238636; --warn: #d29922; --bad: #f85149; }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.4 "Segoe UI", Roboto, "Noto Sans", sans-serif; height: 100vh; display: flex; flex-direction: column; }
+      header { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 8px 12px; background: var(--panel); border-bottom: 1px solid var(--line); }
+      header h1 { font-size: 16px; margin: 0 12px 0 0; }
+      button, select, input { font: inherit; color: var(--text); background: #30363d; border: 1px solid var(--line); border-radius: 6px; padding: 5px 9px; }
+      button { cursor: pointer; }
+      button:hover { border-color: var(--muted); }
+      button.primary { background: var(--ok); border-color: #2ea043; }
+      button.on { background: var(--accent); border-color: var(--accent); }
+      input[type=number] { width: 70px; }
+      main { flex: 1; display: grid; grid-template-columns: 250px 1fr 300px; min-height: 0; }
+      aside { overflow: auto; padding: 10px; background: #22272e; border-right: 1px solid var(--line); }
+      aside.right { border-right: 0; border-left: 1px solid var(--line); }
+      h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 14px 0 6px; }
+      .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+      .pal { display: flex; align-items: center; gap: 6px; text-align: left; padding: 6px; }
+      .pal .sw { width: 22px; height: 22px; border-radius: 4px; flex: none; display: grid; place-items: center; font-size: 16px; }
+      .pal small { color: var(--muted); display: block; font-size: 11px; }
+      .pal.late { opacity: .5; }
+      .row { display: flex; gap: 6px; align-items: center; margin: 4px 0; flex-wrap: wrap; }
+      .row label { min-width: 92px; color: var(--muted); }
+      #wrap { overflow: auto; position: relative; display: grid; place-items: center; padding: 16px; }
+      canvas { image-rendering: pixelated; cursor: crosshair; box-shadow: 0 0 0 1px var(--line); touch-action: none; }
+      #status { padding: 4px 12px; background: var(--panel); border-top: 1px solid var(--line); color: var(--muted); display: flex; gap: 16px; }
+      #status b { color: var(--text); }
+      .warn { color: var(--warn); } .bad { color: var(--bad); } .ok { color: #3fb950; }
+      ul { margin: 4px 0; padding-left: 18px; }
+      table.stats { width: 100%; border-collapse: collapse; font-size: 13px; }
+      table.stats td, table.stats th { border-bottom: 1px solid var(--line); padding: 3px 4px; text-align: left; }
+      dialog { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 10px; width: min(520px, 94vw); }
+      dialog::backdrop { background: rgba(0,0,0,.6); }
+      textarea { width: 100%; min-height: 56px; font: inherit; color: var(--text); background: #30363d; border: 1px solid var(--line); border-radius: 6px; padding: 6px; }
+      @media (max-width: 900px) { main { grid-template-columns: 1fr; } aside { border: 0; } #wrap { min-height: 60vh; } }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>🗺️ Vẽ bản đồ</h1>
+      <button id="bNew">Mới</button>
+      <select id="bOpen"><option value="">Mở bản đồ đã lưu…</option></select>
+      <button id="bSave" class="primary">Lưu vào game</button>
+      <button id="bPlay">▶ Chơi thử</button>
+      <button id="bUndo" title="Ctrl+Z">↶ Hoàn tác</button>
+      <button id="bRedo" title="Ctrl+Y">↷ Làm lại</button>
+      <button id="bExport">Tải file JSON</button>
+      <label><button id="bImport" type="button">Mở file JSON</button><input id="fImport" type="file" accept=".json" hidden /></label>
+      <span style="flex:1"></span>
+      <label>Cỡ ô <input id="zoom" type="range" min="20" max="64" value="40" /></label>
+    </header>
+    <main>
+      <aside id="left"></aside>
+      <div id="wrap"><canvas id="cv"></canvas></div>
+      <aside class="right" id="right"></aside>
+    </main>
+    <div id="status"><span id="sCell">Ô: –</span><span id="sMsg"></span></div>
+
+    <dialog id="dNew">
+      <h2 style="margin-top:0">Bản đồ mới</h2>
+      <div class="row"><label>Cỡ có sẵn</label><select id="nPreset" style="flex:1"></select></div>
+      <div class="row"><label>Rộng x cao</label><input id="nW" type="number" min="5" max="60" value="12" /> x <input id="nH" type="number" min="5" max="60" value="16" /></div>
+      <div class="row"><label></label><label style="min-width:0;color:var(--text)"><input id="nRot" type="checkbox" checked /> Xoay cho màn hình dọc (cao hơn rộng)</label></div>
+      <p style="color:var(--muted);font-size:12px">Cỡ các màn của game gốc lấy từ Advance Wars Wiki. Game gốc chơi màn hình ngang nên cỡ ghi theo ngang; ô "xoay" đổi rộng và cao cho màn hình dọc của mình.</p>
+      <div class="row" style="justify-content:flex-end"><button id="nCancel">Huỷ</button><button id="nOk" class="primary">Tạo bản đồ trống</button></div>
+    </dialog>
+    <script type="module" src="/src/editor/editor.ts"></script>
+  </body>
+</html>

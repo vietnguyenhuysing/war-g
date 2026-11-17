@@ -26,6 +26,9 @@ export interface State {
   nextUid: number;
   winner: Side | 'hoa' | null;
   log: string[];
+  turnLimit: number; // giới hạn lượt của màn (D-102)
+  canBuild: Record<Side, string[]>; // binh chủng gọi được ở màn này
+  name: string;
 }
 
 export type Rng = () => number;
@@ -37,7 +40,7 @@ export const unitAt = (s: State, x: number, y: number) => s.units.find(u => u.x 
 export const buildingAt = (s: State, x: number, y: number) => s.buildings.find(b => b.x === x && b.y === y);
 export const inside = (s: State, x: number, y: number) => x >= 0 && y >= 0 && x < s.w && y < s.h;
 export const key = (x: number, y: number) => `${x},${y}`;
-export const roundsLeft = (s: State) => RULES.luotToiDa - s.round + 1; // D-106: đếm lùi
+export const roundsLeft = (s: State) => s.turnLimit - s.round + 1; // D-106: đếm lùi
 
 const log = (s: State, m: string) => { s.log.push(m); if (s.log.length > 50) s.log.shift(); };
 
@@ -178,7 +181,7 @@ export function wait(s: State, u: Unit) { if (u.side === s.side) u.done = true; 
 // ---------- Gọi quân ----------
 export function buildable(s: State, b: Building): Species[] {
   if (!BUILDING[b.kind].build || b.owner !== s.side || unitAt(s, b.x, b.y)) return [];
-  return SPECIES.filter(x => x.side === s.side && !RULES.khongGoi.includes(x.kind));
+  return SPECIES.filter(x => x.side === s.side && s.canBuild[s.side].includes(x.kind) && !RULES.khongGoi.includes(x.kind));
 }
 
 export function buy(s: State, b: Building, id: string): Unit | null {
@@ -226,7 +229,7 @@ export function endTurn(s: State) {
   s.side = other(s.side);
   if (s.side === SIDES[0]) {
     s.round++;
-    if (s.round > RULES.luotToiDa) { s.winner = 'hoa'; log(s, 'Hết lượt'); return; } // D-102; hai người chơi thì tính hoà
+    if (s.round > s.turnLimit) { s.winner = 'hoa'; log(s, 'Hết lượt'); return; } // D-102; hai người chơi thì tính hoà
   }
   startTurn(s);
 }

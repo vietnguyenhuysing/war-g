@@ -3,6 +3,7 @@
 import Phaser from 'phaser';
 import { BUILDING, RULES, SIDE_NAME, Side, TERRAIN, speciesById } from '../core/data';
 import { newGame } from '../core/maps';
+import { MapDef } from '../core/mapdef';
 import {
   Building, State, Unit, attack, attackTargets, buildable, buildingAt, buy, canCapture, capture, clone, endTurn,
   forecast, key, maxHp, moveUnit, reachable, roundsLeft, soCon, sp, thuOf, unitAt, wait,
@@ -46,10 +47,12 @@ export class BattleScene extends Phaser.Scene {
   drag: { x: number; y: number; sx: number; sy: number } | null = null;
   dragged = false;
 
+  static startMap: MapDef | undefined; // bản đồ chọn qua ?map=<id>
+
   constructor() { super('battle'); }
 
   create() {
-    this.s = newGame();
+    this.s = newGame(BattleScene.startMap);
     this.mode = { k: 'handoff' };
     // Camera bản đồ chỉ vẽ trong khung giữa thanh trên và khung thông tin; camera giao diện phủ cả màn hình
     const cam = this.cameras.main;
@@ -237,7 +240,7 @@ export class BattleScene extends Phaser.Scene {
   drawWin() {
     const s = this.s;
     this.add2(this.add.rectangle(0, 0, W, H, 0x0d1117, 0.85).setOrigin(0).setInteractive());
-    const msg = s.winner === 'hoa' ? 'Hết 99 lượt: hoà' : `${SIDE_NAME[s.winner as Side]} thắng!`;
+    const msg = s.winner === 'hoa' ? `Hết ${s.turnLimit} lượt: hoà` : `${SIDE_NAME[s.winner as Side]} thắng!`;
     this.add2(this.add.text(W / 2, 520, msg, txt(48, '#ffffff', true)).setOrigin(0.5));
     this.add2(this.add.text(W / 2, 590, 'Chiếm hết nhà trên bản đồ', txt(26, '#8b949e')).setOrigin(0.5));
     this.button(W / 2 - 150, 660, 300, 90, '↺ Ván mới', () => this.newGame(), { color: 0x238636 });
@@ -382,7 +385,7 @@ export class BattleScene extends Phaser.Scene {
 
   newGame() {
     this.confirmNewGame = false;
-    this.s = newGame();
+    this.s = newGame(BattleScene.startMap);
     this.focusHome();
     this.undo = []; this.pendingUndo = null; this.info = '';
     this.setMode({ k: 'handoff' });

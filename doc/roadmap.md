@@ -13,9 +13,10 @@ Gộp phase 0 và phase 1: một ván trọn vẹn trên bản đồ màn 4 vùn
 | Khung dự án, dữ liệu loài sinh từ trang Chỉ số đơn vị | xong |
 | Luật trận: đi, đánh, né, phản đòn, chiếm nhà, lương thực, xăng, gọi quân, hồi máu, thắng thua | xong, có 10 bài kiểm tra (`game/test/`) |
 | Màn hình trận chơi được trên điện thoại (màn hình dọc) | xong, Claude đã chạy thử ở khung điện thoại |
+| Công cụ vẽ bản đồ (D-114) | xong, Claude đã thử vẽ, lưu và chơi thử bản đồ vừa vẽ |
 | Chủ dự án chơi thử, trả lời "đánh nhau có vui không, ván có nhịp không" | chờ |
 
-Cách chạy: `npm install --prefix game` (lần đầu), rồi `npm run dev --prefix game` và mở http://localhost:5173. Kiểm tra luật: `npm test --prefix game`. Đổi số ở trang Chỉ số đơn vị thì chạy `node tools/gen-game-data.js`.
+Cách chạy: `npm install --prefix game` (lần đầu), rồi `npm run dev --prefix game` và mở http://localhost:5173. Vẽ bản đồ: mở http://localhost:5173/editor.html; chơi thử một bản đồ đã lưu: http://localhost:5173/?map=<tên file>. Kiểm tra luật: `npm test --prefix game`. Đổi số ở trang Chỉ số đơn vị thì chạy `node tools/gen-game-data.js`.
 
 Chưa có trong bản này (D-112): máy đánh, máy bay vận chuyển chở quân, xăng tốn khi đi, nâng cấp, hình vẽ thật.
 

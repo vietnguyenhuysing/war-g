@@ -1,0 +1,141 @@
+{
+  "id": "vung-1-man-4",
+  "name": "Tiếng gầm trong gara",
+  "region": 1,
+  "stage": 4,
+  "variant": "de",
+  "w": 12,
+  "h": 16,
+  "terrain": [
+    "............",
+    "............",
+    "............",
+    "..........g.",
+    ".g.#....#...",
+    "...#....#...",
+    "...#..g.#...",
+    ".....tt.....",
+    ".....tt.....",
+    "...#.g..#...",
+    "...#....#...",
+    "...#....#.g.",
+    ".g..........",
+    "............",
+    "............",
+    "............"
+  ],
+  "buildings": [
+    {
+      "kind": "to",
+      "x": 10,
+      "y": 0,
+      "owner": "ngoai-vuon"
+    },
+    {
+      "kind": "lon",
+      "x": 5,
+      "y": 1,
+      "owner": "ngoai-vuon"
+    },
+    {
+      "kind": "nho",
+      "x": 2,
+      "y": 2,
+      "owner": "ngoai-vuon"
+    },
+    {
+      "kind": "xang",
+      "x": 2,
+      "y": 7,
+      "owner": null
+    },
+    {
+      "kind": "xang",
+      "x": 9,
+      "y": 8,
+      "owner": null
+    },
+    {
+      "kind": "nho",
+      "x": 9,
+      "y": 13,
+      "owner": "trong-nha"
+    },
+    {
+      "kind": "lon",
+      "x": 6,
+      "y": 14,
+      "owner": "trong-nha"
+    }
+  ],
+  "units": [
+    {
+      "sp": "kien",
+      "x": 6,
+      "y": 13
+    },
+    {
+      "sp": "cho",
+      "x": 8,
+      "y": 13
+    },
+    {
+      "sp": "meo",
+      "x": 5,
+      "y": 13
+    },
+    {
+      "sp": "meo",
+      "x": 7,
+      "y": 13
+    },
+    {
+      "sp": "chuot-cong",
+      "x": 4,
+      "y": 2
+    },
+    {
+      "sp": "chuot-cong",
+      "x": 6,
+      "y": 2
+    },
+    {
+      "sp": "soc",
+      "x": 5,
+      "y": 3
+    },
+    {
+      "sp": "soc",
+      "x": 7,
+      "y": 3
+    },
+    {
+      "sp": "gau-meo",
+      "x": 10,
+      "y": 0
+    }
+  ],
+  "startFood": {
+    "trong-nha": 0,
+    "ngoai-vuon": 0
+  },
+  "startFuel": {
+    "trong-nha": 0,
+    "ngoai-vuon": 0
+  },
+  "turnLimit": 99,
+  "canBuild": {
+    "trong-nha": [
+      "Bộ binh",
+      "Xe jeep",
+      "Xe tăng"
+    ],
+    "ngoai-vuon": [
+      "Bộ binh",
+      "Xe jeep",
+      "Xe tăng"
+    ]
+  },
+  "win": "Chiếm hết nhà",
+  "note": "Bản Dễ và Thường: hai nguồn xăng cách đều hai phe (D-096). Gấu mèo đứng giữ nhà to."
+}

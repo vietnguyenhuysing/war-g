@@ -1,0 +1,59 @@
+// Định dạng file bản đồ (D-114). Công cụ vẽ bản đồ (editor.html) ghi file này vào game/maps/,
+// game đọc file này để dựng trận. Một file là một màn (hoặc một bản riêng của màn, ví dụ bản Khó).
+import { BUILDING, BuildingKind, SIDES, Side, TerrainId, speciesById } from './data';
+import { State, spawn, startTurn } from './rules';
+
+export interface MapDef {
+  id: string; // tên file, ví dụ "vung-1-man-4" hoặc "vung-1-man-4-kho"
+  name: string; // tên màn
+  region: number | null; // vùng
+  stage: number | null; // màn
+  variant: 'chung' | 'de' | 'thuong' | 'kho'; // bản đồ dùng cho độ khó nào
+  w: number;
+  h: number;
+  terrain: string[]; // mỗi hàng một chuỗi, mỗi ký tự một ô (TERRAIN_CHAR)
+  buildings: { kind: BuildingKind; x: number; y: number; owner: Side | null }[];
+  units: { sp: string; x: number; y: number }[];
+  startFood: Record<Side, number>; // lương thực có sẵn đầu màn, cộng thêm phần nhận ở lượt 1
+  startFuel: Record<Side, number>;
+  turnLimit: number; // giới hạn lượt (D-102)
+  canBuild: Record<Side, string[]>; // binh chủng gọi được
+  win: string; // điều kiện thắng, ghi bằng lời (core game chỉ chạy "chiếm hết nhà")
+  note: string;
+}
+
+export const TERRAIN_CHAR: Record<TerrainId, string> = { san: '.', tham: 't', gam: 'g', dodac: '#', nuoc: '~' };
+export const CHAR_TERRAIN: Record<string, TerrainId> = Object.fromEntries(Object.entries(TERRAIN_CHAR).map(([k, v]) => [v, k as TerrainId]));
+export const ALL_KINDS = ['Bộ binh', 'Xe jeep', 'Xe tăng', 'Trực thăng', 'Máy bay vận chuyển'];
+
+export function emptyMap(w: number, h: number): MapDef {
+  return {
+    id: 'ban-do-moi', name: 'Bản đồ mới', region: null, stage: null, variant: 'chung', w, h,
+    terrain: Array.from({ length: h }, () => '.'.repeat(w)), buildings: [], units: [],
+    startFood: { 'trong-nha': 0, 'ngoai-vuon': 0 }, startFuel: { 'trong-nha': 0, 'ngoai-vuon': 0 },
+    turnLimit: 99, canBuild: { 'trong-nha': [...ALL_KINDS], 'ngoai-vuon': [...ALL_KINDS] },
+    win: 'Chiếm hết nhà', note: '',
+  };
+}
+
+export function stateFromMap(m: MapDef): State {
+  const s: State = {
+    w: m.w, h: m.h, terrain: [], buildings: [], units: [],
+    side: SIDES[0], round: 1, food: { ...m.startFood }, fuel: { ...m.startFuel },
+    nextUid: 1, winner: null, log: [], turnLimit: m.turnLimit, canBuild: m.canBuild, name: m.name,
+  };
+  for (let y = 0; y < m.h; y++) {
+    const row = m.terrain[y] ?? '';
+    s.terrain[y] = [];
+    for (let x = 0; x < m.w; x++) s.terrain[y][x] = CHAR_TERRAIN[row[x]] ?? 'san';
+  }
+  for (const b of m.buildings) s.buildings.push({ ...b, hp: BUILDING[b.kind].hp, capBy: null });
+  for (const u of m.units) {
+    const side = u.sp && spSide(u.sp);
+    if (side) spawn(s, u.sp, side, u.x, u.y);
+  }
+  startTurn(s); // lượt 1 nhận phần của lượt đó (D-073)
+  return s;
+}
+
+const spSide = (id: string): Side | null => { try { return speciesById(id).side; } catch { return null; } };
