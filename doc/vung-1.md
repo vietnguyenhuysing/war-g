@@ -36,7 +36,7 @@ Thay cho bảng 7 màn cũ trong [regions.md](regions.md) (I-136), vì đội h�
 
 Đơn vị mới của mình: kiến màn 1, chó màn 3, mèo màn 4, vẹt nhỏ màn 5, bồ câu màn 8 (D-064 đổi màn so với D-042). Màn 1 đến 3 đã chốt nội dung (D-064); thứ tự các màn sau là đề xuất (I-502): màn tranh bàn ăn cũ gộp vào màn 2, các màn khác lùi một màn. Từ màn 3, quân máy móc tốn xăng (D-063). Địch có đơn vị mới cùng màn hoặc sau mình một chút, để người chơi luôn có lời giải trong tay (I-441).
 
-## 2b. Độ khó theo màn (điều kiện bản Khó đã chốt: D-096 đến D-104; trợ lực và lượt mục tiêu còn đề xuất)
+## 2b. Độ khó theo màn (điều kiện bản Khó đã chốt: D-096 đến D-104; lượt mục tiêu còn đề xuất)
 
 Mục tiêu (D-094): bản Dễ qua được khi không cày, bản Thường khi nâng cấp bình thường, bản Khó phải cày nhiều. Màn 1 tới 3 là màn làm quen, chỉ một độ khó (D-095); từ màn 4: Dễ địch cấp 1, Thường cấp 3 (+6% máu và Công), Khó cấp 5 (+12%) cộng một điều kiện riêng (D-082, D-083). Người chơi ở vùng 1 mạnh nhất là +8% (binh chủng cấp 2 là +3%, ô sao tầng 1 là +5%).
 
@@ -74,7 +74,7 @@ Trùm cũng theo độ khó như quân thường: Thường +6%, Khó +12% máu 
 
 Các điều kiện màn 4 đến 9 chưa giả lập được (cần bản đồ và máy chọn nước đi), phải chơi thử.
 
-**Trợ lực khi kẹt ở bản Dễ** (D-093, I-588): vì bản Dễ vùng 1 địch đã ở cấp thấp nhất, trợ lực là **cả bầy của mình +10% máu và Công trong trận đó** (khoảng bằng cày đầy vùng 1 thêm một chút). Dùng được cho mọi vùng, không phụ thuộc cấp địch.
+**Trợ lực khi kẹt ở bản Dễ: tạm chưa có** (D-105), thêm sau khi chơi thử. Đề xuất để dành (I-588): vì bản Dễ vùng 1 địch đã ở cấp thấp nhất, trợ lực là **cả bầy của mình +10% máu và Công trong trận đó** (khoảng bằng cày đầy vùng 1 thêm một chút). Dùng được cho mọi vùng, không phụ thuộc cấp địch.
 
 **Dòng "Lượt mục tiêu" ở từng màn** dưới đây là của cách chấm sao cũ (D-081 đã bỏ). Đề xuất bỏ dòng này; số lượt chỉ còn ở màn có điều kiện thời gian (I-589).
 

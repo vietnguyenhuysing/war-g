@@ -79,7 +79,7 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Số thể lực: hồi 1 điểm mỗi 6 phút, tối đa 100 cộng 1 mỗi cấp bảng sao, mỗi trận Dễ 6, Thường 8, Khó 10, thua được trả lại trừ 1 | D-090 |
 | Kỹ năng mang theo: 14 kỹ năng đổi cách chơi (bị động và chủ động), mỗi 5 cấp bảng sao mở 1, ô mang mở ở cấp 5, 15, 30, 50 | D-091 |
 | Quân mới gọi phải chờ lượt sau mới đi, đánh được | D-092 |
-| Cứu trợ khi kẹt: thua 3 lần thì gợi ý miễn phí; bản Dễ có trợ lực, bật bằng quảng cáo tự nguyện hoặc 1 lần miễn phí mỗi ngày | D-093 |
+| Cứu trợ khi kẹt: thua 3 lần thì gợi ý miễn phí; trợ lực cho bản Dễ tạm chưa có, thêm sau khi chơi thử | D-093, D-105 |
 | Mục tiêu cân bằng: bản Dễ qua được khi không cày, bản Thường khi nâng cấp bình thường, bản Khó phải cày nhiều | D-094 |
 | Màn 1 tới 3 vùng 1 là màn làm quen: một độ khó, thắng là 3 sao, không quét nhanh | D-095 |
 | Màn 4 vùng 1 có 2 nguồn xăng; bản Khó cả hai ở gần địch, một nguồn chuột chiếm sẵn | D-096 |

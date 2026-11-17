@@ -279,7 +279,7 @@ Trước khi vào màn, màn hình chuẩn bị hiện "Địch cấp 4, bầy c
 
 Mỗi ngày hồi đủ khoảng 30 trận Thường, trong khi một trận thật mất 5 đến 15 phút, nên đánh thật gần như không bị chặn; cái bị chặn chủ yếu là quét nhanh. Người thắng Dễ và Thường cả game đánh khoảng 800 trận, tốn khoảng 6.000 điểm, tức khoảng 25 ngày hồi.
 - **Bản Khó tối đa 3 lần mỗi ngày** (I-543): bỏ, vì bản Khó không còn nguyên liệu hiếm và thể lực đã giữ nhịp.
-- **Cứu trợ khi kẹt** (D-093): thua cùng một màn 3 lần thì màn hình thua hiện gợi ý miễn phí (binh chủng nên nâng, màn nên cày, kỹ năng nên mang). Riêng bản Dễ còn có **trợ lực** cho lần đánh sau (ví dụ địch thấp hơn 1 cấp hoặc thêm lương thực đầu trận), bật bằng cách **xem một quảng cáo tự nguyện**, mỗi ngày có 1 lần bật miễn phí để người không xem được quảng cáo vẫn không bị khoá. Bản Thường, bản Khó không có trợ lực. Độ khó không bao giờ được thiết kế để ép xem quảng cáo.
+- **Cứu trợ khi kẹt** (D-093): thua cùng một màn 3 lần thì màn hình thua hiện gợi ý miễn phí (binh chủng nên nâng, màn nên cày, kỹ năng nên mang). **Tạm thời chưa có trợ lực** (D-105), thêm sau khi chơi thử. Hướng đã bàn (D-093): riêng bản Dễ có **trợ lực** cho lần đánh sau (ví dụ địch thấp hơn 1 cấp hoặc thêm lương thực đầu trận), bật bằng cách **xem một quảng cáo tự nguyện**, mỗi ngày có 1 lần bật miễn phí để người không xem được quảng cáo vẫn không bị khoá. Bản Thường, bản Khó không có trợ lực. Độ khó không bao giờ được thiết kế để ép xem quảng cáo.
 
 ## 9. Giữ cho cày vẫn vui
 
@@ -294,4 +294,4 @@ Mỗi ngày hồi đủ khoảng 30 trận Thường, trong khi một trận th�
 
 - Tên của xu.
 - Đường cấp địch qua 20 vùng (D-078, I-547).
-- Trợ lực khi kẹt cụ thể là gì (tính khi thiết kế vùng 1).
+- Trợ lực khi kẹt: tạm chưa có (D-105), xét lại sau khi chơi thử.
