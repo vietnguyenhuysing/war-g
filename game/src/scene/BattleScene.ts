@@ -65,17 +65,49 @@ export class BattleScene extends Phaser.Scene {
       const inBoard = p.x >= BX && p.x < BX + VW && p.y >= BY && p.y < BY + VH;
       this.drag = inBoard && this.mode.k !== 'handoff' && this.mode.k !== 'buy' ? { x: p.x, y: p.y, sx: cam.scrollX, sy: cam.scrollY } : null;
     });
+    // Chụm hai ngón để thu phóng (I-616); trên máy tính dùng con lăn chuột
+    this.input.addPointer(1);
     this.input.on('pointermove', (p: Phaser.Input.Pointer) => {
+      const a = this.input.pointer1, b = this.input.pointer2;
+      if (a.isDown && b.isDown) {
+        const d = Math.hypot(a.x - b.x, a.y - b.y), mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+        if (!this.pinch) this.pinch = { d0: Math.max(1, d), z0: cam.zoom };
+        this.dragged = true; // nhấc tay ra không tính là chạm ô
+        this.drag = null;
+        this.zoomAt(mx, my, this.pinch.z0 * (d / this.pinch.d0));
+        return;
+      }
       if (!this.drag || !p.isDown) return;
       const dx = p.x - this.drag.x, dy = p.y - this.drag.y;
       if (!this.dragged && Math.hypot(dx, dy) < 14) return;
       this.dragged = true;
-      cam.setScroll(this.drag.sx - dx, this.drag.sy - dy);
+      cam.setScroll(this.drag.sx - dx / cam.zoom, this.drag.sy - dy / cam.zoom);
       if (this.mode.k === 'action') this.redraw(); // menu bám theo đơn vị
     });
-    this.input.on('pointerup', () => { this.drag = null; });
+    this.input.on('pointerup', () => {
+      if (!this.input.pointer1.isDown || !this.input.pointer2.isDown) this.pinch = null;
+      this.drag = null;
+    });
+    this.input.on('wheel', (p: Phaser.Input.Pointer, _o: unknown, _dx: number, dy: number) => {
+      if (p.x >= BX && p.x < BX + VW && p.y >= BY && p.y < BY + VH) this.zoomAt(p.x, p.y, cam.zoom * (dy > 0 ? 0.9 : 1.1));
+    });
     this.focusHome();
     this.redraw();
+  }
+
+  pinch: { d0: number; z0: number } | null = null;
+  /** Mức thu nhỏ nhất: thấy trọn bản đồ trong khung nhìn. */
+  get minZoom() { return Math.min(1, VW / (this.s.w * TILE), VH / (this.s.h * TILE)); }
+
+  /** Thu phóng mà giữ nguyên điểm trên bản đồ nằm dưới (sx, sy) của màn hình. */
+  zoomAt(sx: number, sy: number, z: number) {
+    const cam = this.cameras.main;
+    z = Phaser.Math.Clamp(z, this.minZoom, 1.6);
+    const wx = cam.scrollX + (VW / 2) * (1 - 1 / cam.zoom) + (sx - BX) / cam.zoom;
+    const wy = cam.scrollY + (VH / 2) * (1 - 1 / cam.zoom) + (sy - BY) / cam.zoom;
+    cam.setZoom(z);
+    cam.setScroll(wx - (VW / 2) * (1 - 1 / z) - (sx - BX) / z, wy - (VH / 2) * (1 - 1 / z) - (sy - BY) / z);
+    if (this.mode.k === 'action') this.redraw();
   }
 
   /** Đưa khung nhìn về nhà lớn của phe đang đi. */
@@ -118,7 +150,11 @@ export class BattleScene extends Phaser.Scene {
 
   tileXY(x: number, y: number) { return { px: x * TILE, py: y * TILE }; }
   /** Toạ độ trên màn hình của góc ô (để đặt menu). */
-  screenXY(x: number, y: number) { const c = this.cameras.main; return { px: BX + x * TILE - c.scrollX, py: BY + y * TILE - c.scrollY }; }
+  screenXY(x: number, y: number) {
+    const c = this.cameras.main, z = c.zoom;
+    const vx = c.scrollX + (VW / 2) * (1 - 1 / z), vy = c.scrollY + (VH / 2) * (1 - 1 / z); // góc trên trái của phần bản đồ đang thấy
+    return { px: BX + (x * TILE - vx) * z, py: BY + (y * TILE - vy) * z, size: TILE * z };
+  }
 
   drawBoard() {
     const s = this.s, m = this.mode;
@@ -176,7 +212,7 @@ export class BattleScene extends Phaser.Scene {
   drawInfo() {
     const y0 = BY + 11 * TILE + 6;
     this.add2(this.add.rectangle(BX, y0, 8 * TILE - 2, 86, 0x2b3138).setOrigin(0));
-    this.add2(this.add.text(BX + 12, y0 + 8, this.info || 'Chạm đơn vị của mình để đi; chạm nhà gọi quân để gọi quân. Kéo bản đồ để xem chỗ khác.', {
+    this.add2(this.add.text(BX + 12, y0 + 8, this.info || 'Chạm đơn vị của mình để đi; chạm nhà gọi quân để gọi quân. Kéo để xem chỗ khác, chụm hai ngón để thu phóng.', {
       ...txt(22, '#e6edf3'), wordWrap: { width: 8 * TILE - 30 }, lineSpacing: 4,
     }));
   }
@@ -206,9 +242,9 @@ export class BattleScene extends Phaser.Scene {
     if (b) items.push([`🚩 Chiếm (-${soCon(u)})`, () => this.commit(() => capture(this.s, u), true)]);
     items.push(['✋ Chờ', () => { this.commit(() => wait(this.s, u), true); this.info = ''; this.redraw(); }]);
     items.push(['✕ Huỷ', () => this.cancelMove()]);
-    const { px, py } = this.screenXY(u.x, u.y);
+    const { px, py, size } = this.screenXY(u.x, u.y);
     const w = 230, h = 70;
-    const x = Math.min(W - w - 8, Math.max(8, px + TILE + 6 > W - w ? px - w - 6 : px + TILE + 6));
+    const x = Math.min(W - w - 8, Math.max(8, px + size + 6 > W - w ? px - w - 6 : px + size + 6));
     const y = Math.min(BY + VH - items.length * (h + 6), Math.max(BY, py - 20));
     items.forEach(([label, cb], i) => this.button(x, y + i * (h + 6), w, h, label, cb, { color: 0x30363d }));
   }

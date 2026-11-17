@@ -11,7 +11,7 @@ async function start() {
       if (r.ok) BattleScene.startMap = (await r.json()) as MapDef;
     } catch { /* không có máy chủ dev thì dùng bản đồ có sẵn */ }
   }
-  new Phaser.Game({
+  const game = new Phaser.Game({
     type: Phaser.AUTO,
     parent: 'game',
     width: W,
@@ -20,5 +20,6 @@ async function start() {
     scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
     scene: [BattleScene],
   });
+  if (import.meta.env.DEV) (window as unknown as { __game: Phaser.Game }).__game = game; // để kiểm tra khi chạy dev
 }
 start();

@@ -868,7 +868,7 @@ Tài liệu nhiều lên, sắp không biết thông tin nằm ở trang nào.
 | I-613 | 2026-11-17 | Hoàn tác (I-043) chỉ lùi được các lệnh không có may rủi (đi, chờ, chiếm, gọi quân); đánh xong thì không lùi qua được, vì né theo xác suất: lùi được thì người chơi đánh lại tới khi né trúng | đã làm | Core game (D-112) |
 | I-614 | 2026-11-17 | Hai người chơi chung máy: hết lượt thì hiện màn hình che bản đồ "chuyền máy cho người chơi này", chạm mới vào lượt | đã làm | Core game (D-112) |
 | I-615 | 2026-11-17 | Bấm "Kết thúc lượt" khi còn đơn vị chưa hành động thì nhắc số đơn vị còn lại, bấm lần nữa mới chuyển lượt | đã làm | Core game (D-112) |
-| I-616 | 2026-11-17 | Chụm hai ngón để thu nhỏ, xem toàn cảnh bản đồ; mở ra để phóng to lại | mới | Bù cho việc bản đồ lớn hơn màn hình (D-113) |
+| I-616 | 2026-11-17 | Chụm hai ngón để thu nhỏ, xem toàn cảnh bản đồ; mở ra để phóng to lại | đã làm | Bù cho việc bản đồ lớn hơn màn hình (D-113). 2026-11-17: đã làm trong core game: chụm hai ngón (máy tính dùng con lăn chuột), thu nhỏ tới mức thấy trọn bản đồ, phóng to tới 1,6 lần, giữ nguyên chỗ giữa hai ngón |
 | I-617 | 2026-11-17 | Đầu mỗi lượt khung nhìn tự về nhà lớn của phe đang đi | đã làm | Đi kèm D-113 |
 | I-618 | 2026-11-17 | Bản đồ thu nhỏ ở góc màn hình, chấm màu cho quân và nhà hai phe; chạm vào để nhảy khung nhìn tới đó | mới | Bù cho việc bản đồ lớn hơn màn hình (D-113) |
 | I-619 | 2026-11-17 | Lượt địch (máy đánh hoặc người kia) thì khung nhìn đi theo đơn vị đang hành động, để không bỏ lỡ đòn đánh ngoài màn hình | mới | Cần khi có máy đánh (phase 2) |

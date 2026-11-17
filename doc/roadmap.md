@@ -13,6 +13,7 @@ Gộp phase 0 và phase 1: một ván trọn vẹn trên bản đồ màn 4 vùn
 | Khung dự án, dữ liệu loài sinh từ trang Chỉ số đơn vị | xong |
 | Luật trận: đi, đánh, né, phản đòn, chiếm nhà, lương thực, xăng, gọi quân, hồi máu, thắng thua | xong, có 10 bài kiểm tra (`game/test/`) |
 | Màn hình trận chơi được trên điện thoại (màn hình dọc) | xong, Claude đã chạy thử ở khung điện thoại |
+| Kéo để cuộn, chụm hai ngón để thu phóng bản đồ (D-113, I-616) | xong, Claude đã thử bằng chạm giả lập hai ngón và con lăn chuột |
 | Công cụ vẽ bản đồ (D-114) | xong, Claude đã thử vẽ, lưu và chơi thử bản đồ vừa vẽ |
 | Chủ dự án chơi thử, trả lời "đánh nhau có vui không, ván có nhịp không" | chờ |
 
