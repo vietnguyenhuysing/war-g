@@ -6,7 +6,7 @@ Nội dung của từng phần thiết kế: [game-design.md](game-design.md).
 
 ## Đang làm: core game (D-112, bắt đầu 2026-11-17)
 
-Gộp phase 0 và phase 1: một ván trọn vẹn trên bản đồ màn 4 vùng 1 (bản Dễ), hai người chơi chung máy. Công nghệ: Phaser 3 + TypeScript + Vite (D-111), code trong `game/`.
+Gộp phase 0 và phase 1: một ván trọn vẹn trên bản đồ màn 4 vùng 1 (bản Dễ, 12 x 16 ô, kéo để cuộn: D-113), hai người chơi chung máy. Công nghệ: Phaser 3 + TypeScript + Vite (D-111), code trong `game/`.
 
 | Việc | Tình trạng |
 |---|---|

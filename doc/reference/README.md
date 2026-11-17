@@ -22,7 +22,7 @@ Các link trên lấy từ kết quả tìm kiếm ngày 2026-11-13; chưa mở 
 
 | Thứ cần xem | Câu hỏi cho game mình |
 |---|---|
-| Bản đồ ô vuông | Một màn hình ngang hiện 15 x 10 ô. Màn hình dọc của mình hiện 8 x 11 ô thì mỗi ô to cỡ nào, ngón tay chạm có trúng không? |
+| Bản đồ ô vuông | Một màn hình ngang hiện 15 x 10 ô. Bản đồ tự dựng trong game gốc từ 10 x 10 tới 30 x 20 ô (bản Re-Boot Camp; bản GBA chỉ có cỡ 30 x 20); cộng đồng Advance Wars By Web coi khoảng 15 x 15 là bản đồ nhỏ. Màn hình dọc của mình hiện khoảng 8 x 11 ô và kéo để xem phần còn lại (D-113) |
 | Nhà trên bản đồ | Nhìn vào là biết nhà của phe nào nhờ màu. Mình thể hiện chủ nhà, loại nhà và máu nhà bằng cách nào? |
 | Thanh chiếm | Lúc quân đang chiếm dở, người chơi thấy còn bao nhiêu điểm ở đâu? |
 | Số máu trên quân | Một con số nhỏ ở góc ô. Với đội bầy đàn của mình (máu là số con), hiện số hay hiện số con vật? |

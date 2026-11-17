@@ -30,8 +30,8 @@ describe('sát thương (chi-so-dot-dau.md phần 4)', () => {
   });
   it('xe tăng xuyên che chắn nhà', () => {
     const s = blank();
-    const m = spawn(s, 'meo', 'trong-nha', 1, 2);
-    const c = spawn(s, 'chuot-cong', 'ngoai-vuon', 1, 1); // đứng trên nhà nhỏ (Thủ +10)
+    const m = spawn(s, 'meo', 'trong-nha', 2, 3);
+    const c = spawn(s, 'chuot-cong', 'ngoai-vuon', 2, 2); // đứng trên nhà nhỏ (Thủ +10)
     expect(forecast(s, m, c).dmg).toBe(Math.round(3 * 65 * 0.8 * 0.8)); // nhà +10 bị xuyên hết, còn Thủ gốc 20
   });
   it('né được thì giảm sát thương, rồi về tỷ lệ gốc', () => {
@@ -46,45 +46,45 @@ describe('sát thương (chi-so-dot-dau.md phần 4)', () => {
 describe('di chuyển', () => {
   it('xe bánh không vào đồ đạc, bộ binh leo được', () => {
     const s = newGame();
-    const cho = unitAt(s, 5, 9)!;
-    const kien = unitAt(s, 3, 9)!;
-    expect(reachable(s, cho).has('5,7')).toBe(false); // kệ
-    expect(reachable(s, kien).has('2,7')).toBe(false); // 3 bước: 1 sàn + 3 đồ đạc > 3
-    expect(reachable(s, kien).has('3,6')).toBe(true);
+    const cho = unitAt(s, 8, 13)!;
+    const kien = unitAt(s, 6, 13)!;
+    expect(reachable(s, cho).has('8,11')).toBe(false); // kệ
+    expect(reachable(s, kien).has('8,11')).toBe(false); // 2 sàn + 3 đồ đạc > 3 bước
+    expect(reachable(s, kien).has('6,10')).toBe(true);
   });
 });
 
 describe('chiếm nhà, gọi quân, lượt', () => {
   it('kiến chiếm nhà nhỏ trong 2 lượt; rời ô thì máu nhà đầy lại', () => {
     const s = blank();
-    const k = spawn(s, 'kien', 'trong-nha', 1, 1);
+    const k = spawn(s, 'kien', 'trong-nha', 2, 2);
     capture(s, k);
-    expect(buildingAt(s, 1, 1)!.hp).toBe(15);
+    expect(buildingAt(s, 2, 2)!.hp).toBe(15);
     endTurn(s); endTurn(s);
     capture(s, k);
-    expect(buildingAt(s, 1, 1)!.owner).toBe('trong-nha');
+    expect(buildingAt(s, 2, 2)!.owner).toBe('trong-nha');
   });
   it('rời ô đang chiếm thì nhà đầy máu lại', () => {
     const s = blank();
-    const k = spawn(s, 'kien', 'trong-nha', 1, 1);
+    const k = spawn(s, 'kien', 'trong-nha', 2, 2);
     capture(s, k);
     endTurn(s); endTurn(s);
-    moveUnit(s, k, 1, 2);
-    expect(buildingAt(s, 1, 1)!.hp).toBe(45);
+    moveUnit(s, k, 2, 3);
+    expect(buildingAt(s, 2, 2)!.hp).toBe(45);
   });
   it('chiếm nốt nhà cuối cùng thì thắng', () => {
     const s = blank();
     for (const b of s.buildings) b.owner = 'trong-nha';
-    const last = buildingAt(s, 1, 1)!;
+    const last = buildingAt(s, 2, 2)!;
     last.owner = 'ngoai-vuon';
     last.hp = 10;
-    const k = spawn(s, 'kien', 'trong-nha', 1, 1);
+    const k = spawn(s, 'kien', 'trong-nha', 2, 2);
     capture(s, k);
     expect(s.winner).toBe('trong-nha');
   });
   it('đứng trên nhà mình thì đầu lượt hồi 2 phần mười máu, tốn 10% giá mỗi phần mười', () => {
     const s = blank();
-    const k = spawn(s, 'kien', 'trong-nha', 6, 9);
+    const k = spawn(s, 'kien', 'trong-nha', 9, 13);
     k.hp = 100;
     endTurn(s);
     const food = s.food['trong-nha'];
@@ -96,9 +96,8 @@ describe('chiếm nhà, gọi quân, lượt', () => {
     const s = newGame();
     expect(s.food['trong-nha']).toBe(4000); // nhà lớn 3.000 + nhà nhỏ 1.000
     expect(s.fuel['trong-nha']).toBe(10);
-    s.units = s.units.filter(u => !(u.x === 4 && u.y === 10));
-    const u = buy(s, buildingAt(s, 4, 10)!, 'kien')!;
+    const u = buy(s, buildingAt(s, 6, 14)!, 'kien')!;
     expect(u).toBeTruthy();
-    expect(moveUnit(s, u, 4, 9)).toBe(false);
+    expect(moveUnit(s, u, 6, 15)).toBe(false);
   });
 });

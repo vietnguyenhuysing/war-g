@@ -13,6 +13,8 @@ export const H = 1280;
 const TILE = 88;
 const BX = (W - 8 * TILE) / 2;
 const BY = 112;
+const VW = 8 * TILE; // khung nhìn bản đồ: 8 x 11 ô, bản đồ lớn hơn thì kéo để cuộn (D-113)
+const VH = 11 * TILE;
 const FONT = '"Segoe UI", Roboto, "Noto Sans", sans-serif';
 const EMOJI = '"Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif';
 
@@ -38,22 +40,57 @@ export class BattleScene extends Phaser.Scene {
   undo: State[] = []; // hoàn tác (I-043): chỉ lùi được các lệnh không có may rủi
   pendingUndo: State | null = null; // ảnh chụp trước khi đi, để huỷ nước đi
   info = '';
-  layer!: Phaser.GameObjects.Container;
+  layer!: Phaser.GameObjects.Container; // giao diện, không cuộn
+  board!: Phaser.GameObjects.Container; // bản đồ, cuộn được
+  ui!: Phaser.Cameras.Scene2D.Camera;
+  drag: { x: number; y: number; sx: number; sy: number } | null = null;
+  dragged = false;
 
   constructor() { super('battle'); }
 
   create() {
     this.s = newGame();
     this.mode = { k: 'handoff' };
+    // Camera bản đồ chỉ vẽ trong khung giữa thanh trên và khung thông tin; camera giao diện phủ cả màn hình
+    const cam = this.cameras.main;
+    cam.setViewport(BX, BY, VW, VH);
+    cam.setBounds(0, 0, this.s.w * TILE, this.s.h * TILE);
+    this.ui = this.cameras.add(0, 0, W, H);
+    // Kéo một ngón để cuộn bản đồ bốn hướng
+    this.input.on('pointerdown', (p: Phaser.Input.Pointer) => {
+      this.dragged = false;
+      const inBoard = p.x >= BX && p.x < BX + VW && p.y >= BY && p.y < BY + VH;
+      this.drag = inBoard && this.mode.k !== 'handoff' && this.mode.k !== 'buy' ? { x: p.x, y: p.y, sx: cam.scrollX, sy: cam.scrollY } : null;
+    });
+    this.input.on('pointermove', (p: Phaser.Input.Pointer) => {
+      if (!this.drag || !p.isDown) return;
+      const dx = p.x - this.drag.x, dy = p.y - this.drag.y;
+      if (!this.dragged && Math.hypot(dx, dy) < 14) return;
+      this.dragged = true;
+      cam.setScroll(this.drag.sx - dx, this.drag.sy - dy);
+      if (this.mode.k === 'action') this.redraw(); // menu bám theo đơn vị
+    });
+    this.input.on('pointerup', () => { this.drag = null; });
+    this.focusHome();
     this.redraw();
+  }
+
+  /** Đưa khung nhìn về nhà lớn của phe đang đi. */
+  focusHome() {
+    const home = this.s.buildings.find(b => b.kind === 'lon' && b.owner === this.s.side) ?? this.s.units.find(u => u.side === this.s.side);
+    if (home) this.cameras.main.centerOn(home.x * TILE + TILE / 2, home.y * TILE + TILE / 2);
   }
 
   // ---------- vẽ ----------
   redraw() {
     this.layer?.destroy();
+    this.board?.destroy();
+    this.board = this.add.container(0, 0);
     this.layer = this.add.container(0, 0);
-    this.drawTop();
+    this.cameras.main.ignore(this.layer);
+    this.ui.ignore(this.board);
     this.drawBoard();
+    this.drawTop();
     this.drawInfo();
     this.drawButtons();
     if (this.mode.k === 'action') this.drawActionMenu(this.mode.u);
@@ -63,6 +100,7 @@ export class BattleScene extends Phaser.Scene {
   }
 
   add2<T extends Phaser.GameObjects.GameObject>(o: T): T { this.layer.add(o); return o; }
+  addB<T extends Phaser.GameObjects.GameObject>(o: T): T { this.board.add(o); return o; }
 
   drawTop() {
     const s = this.s, side = s.side;
@@ -75,7 +113,9 @@ export class BattleScene extends Phaser.Scene {
     this.add2(this.add.text(W - 16, 58, `⛽ ${s.fuel[side]}/${RULES.khoXangMax}`, { ...txt(24, '#c9d1d9'), fontFamily: EMOJI }).setOrigin(1, 0));
   }
 
-  tileXY(x: number, y: number) { return { px: BX + x * TILE, py: BY + y * TILE }; }
+  tileXY(x: number, y: number) { return { px: x * TILE, py: y * TILE }; }
+  /** Toạ độ trên màn hình của góc ô (để đặt menu). */
+  screenXY(x: number, y: number) { const c = this.cameras.main; return { px: BX + x * TILE - c.scrollX, py: BY + y * TILE - c.scrollY }; }
 
   drawBoard() {
     const s = this.s, m = this.mode;
@@ -87,28 +127,28 @@ export class BattleScene extends Phaser.Scene {
       const t = s.terrain[y][x], b = buildingAt(s, x, y);
       let color: number = TERRAIN_COLOR[t];
       if (b) color = b.owner ? TINT[b.owner] : 0xf3ecd8;
-      const r = this.add2(this.add.rectangle(px, py, TILE - 2, TILE - 2, color).setOrigin(0));
-      r.setInteractive().on('pointerup', () => this.onTile(x, y));
-      if (t === 'tham' && !b) this.add2(this.add.rectangle(px + 8, py + 8, TILE - 18, TILE - 18).setOrigin(0).setStrokeStyle(2, 0xb8776c));
-      if (t === 'gam' && !b) this.add2(this.add.text(px + TILE / 2, py + TILE / 2, '📦', { fontFamily: EMOJI, fontSize: '34px', resolution: 2 }).setOrigin(0.5).setAlpha(0.8));
-      if (t === 'dodac' && !b) this.add2(this.add.rectangle(px + 6, py + 6, TILE - 14, TILE - 14, 0x5a4330).setOrigin(0).setStrokeStyle(2, 0x3e2e20));
+      const r = this.addB(this.add.rectangle(px, py, TILE - 2, TILE - 2, color).setOrigin(0));
+      r.setInteractive().on('pointerup', () => { if (!this.dragged) this.onTile(x, y); });
+      if (t === 'tham' && !b) this.addB(this.add.rectangle(px + 8, py + 8, TILE - 18, TILE - 18).setOrigin(0).setStrokeStyle(2, 0xb8776c));
+      if (t === 'gam' && !b) this.addB(this.add.text(px + TILE / 2, py + TILE / 2, '📦', { fontFamily: EMOJI, fontSize: '34px', resolution: 2 }).setOrigin(0.5).setAlpha(0.8));
+      if (t === 'dodac' && !b) this.addB(this.add.rectangle(px + 6, py + 6, TILE - 14, TILE - 14, 0x5a4330).setOrigin(0).setStrokeStyle(2, 0x3e2e20));
       if (b) {
-        if (b.owner) this.add2(this.add.rectangle(px, py, TILE - 2, TILE - 2).setOrigin(0).setStrokeStyle(4, COLOR[b.owner]));
-        this.add2(this.add.text(px + 4, py + 2, BUILDING[b.kind].icon, { fontFamily: EMOJI, fontSize: '26px', resolution: 2 }));
+        if (b.owner) this.addB(this.add.rectangle(px, py, TILE - 2, TILE - 2).setOrigin(0).setStrokeStyle(4, COLOR[b.owner]));
+        this.addB(this.add.text(px + 4, py + 2, BUILDING[b.kind].icon, { fontFamily: EMOJI, fontSize: '26px', resolution: 2 }));
         const full = BUILDING[b.kind].hp;
         if (b.hp < full) {
-          this.add2(this.add.rectangle(px + 4, py + TILE - 12, TILE - 10, 7, 0x444444).setOrigin(0));
-          this.add2(this.add.rectangle(px + 4, py + TILE - 12, (TILE - 10) * (b.hp / full), 7, 0xff9800).setOrigin(0));
+          this.addB(this.add.rectangle(px + 4, py + TILE - 12, TILE - 10, 7, 0x444444).setOrigin(0));
+          this.addB(this.add.rectangle(px + 4, py + TILE - 12, (TILE - 10) * (b.hp / full), 7, 0xff9800).setOrigin(0));
         }
       }
-      if (reach?.has(key(x, y))) this.add2(this.add.rectangle(px, py, TILE - 2, TILE - 2, 0x2f81f7, 0.35).setOrigin(0));
-      else if (enemyReach?.has(key(x, y))) this.add2(this.add.rectangle(px, py, TILE - 2, TILE - 2, 0xe5534b, 0.25).setOrigin(0));
+      if (reach?.has(key(x, y))) this.addB(this.add.rectangle(px, py, TILE - 2, TILE - 2, 0x2f81f7, 0.35).setOrigin(0));
+      else if (enemyReach?.has(key(x, y))) this.addB(this.add.rectangle(px, py, TILE - 2, TILE - 2, 0xe5534b, 0.25).setOrigin(0));
     }
     for (const u of s.units) this.drawUnit(u, targets.includes(u), m.k === 'target' && m.pick === u);
     const sel = m.k === 'select' || m.k === 'action' || m.k === 'target' ? m.u : null;
     if (sel) {
       const { px, py } = this.tileXY(sel.x, sel.y);
-      this.add2(this.add.rectangle(px, py, TILE - 2, TILE - 2).setOrigin(0).setStrokeStyle(5, 0xffd33d));
+      this.addB(this.add.rectangle(px, py, TILE - 2, TILE - 2).setOrigin(0).setStrokeStyle(5, 0xffd33d));
     }
   }
 
@@ -117,7 +157,7 @@ export class BattleScene extends Phaser.Scene {
     const cx = px + TILE / 2, cy = py + TILE / 2;
     const S = sp(u);
     const dim = (u.done || u.fresh) && u.side === this.s.side;
-    const g = this.add2(this.add.container(0, 0));
+    const g = this.addB(this.add.container(0, 0));
     g.add(this.add.circle(cx, cy - 2, 34, COLOR[u.side]).setStrokeStyle(3, 0xffffff));
     g.add(this.add.text(cx, cy - 4, S.icon, { fontFamily: EMOJI, fontSize: '38px', resolution: 2 }).setOrigin(0.5));
     g.add(this.add.rectangle(px + 8, py + TILE - 12, TILE - 18, 8, 0x333333).setOrigin(0));
@@ -126,14 +166,14 @@ export class BattleScene extends Phaser.Scene {
     g.add(this.add.text(px + TILE - 6, py + TILE - 14, `${soCon(u)}`, txt(20, '#ffffff', true)).setOrigin(1, 1).setStroke('#000000', 4));
     if (dim) g.setAlpha(0.45);
     if (isTarget) {
-      this.add2(this.add.rectangle(px, py, TILE - 2, TILE - 2).setOrigin(0).setStrokeStyle(picked ? 7 : 4, 0xff3b30));
+      this.addB(this.add.rectangle(px, py, TILE - 2, TILE - 2).setOrigin(0).setStrokeStyle(picked ? 7 : 4, 0xff3b30));
     }
   }
 
   drawInfo() {
     const y0 = BY + 11 * TILE + 6;
     this.add2(this.add.rectangle(BX, y0, 8 * TILE - 2, 86, 0x2b3138).setOrigin(0));
-    this.add2(this.add.text(BX + 12, y0 + 8, this.info || 'Chạm một đơn vị của mình để đi; chạm nhà gọi quân để gọi quân.', {
+    this.add2(this.add.text(BX + 12, y0 + 8, this.info || 'Chạm đơn vị của mình để đi; chạm nhà gọi quân để gọi quân. Kéo bản đồ để xem chỗ khác.', {
       ...txt(22, '#e6edf3'), wordWrap: { width: 8 * TILE - 30 }, lineSpacing: 4,
     }));
   }
@@ -163,10 +203,10 @@ export class BattleScene extends Phaser.Scene {
     if (b) items.push([`🚩 Chiếm (-${soCon(u)})`, () => this.commit(() => capture(this.s, u), true)]);
     items.push(['✋ Chờ', () => { this.commit(() => wait(this.s, u), true); this.info = ''; this.redraw(); }]);
     items.push(['✕ Huỷ', () => this.cancelMove()]);
-    const { px, py } = this.tileXY(u.x, u.y);
+    const { px, py } = this.screenXY(u.x, u.y);
     const w = 230, h = 70;
     const x = Math.min(W - w - 8, Math.max(8, px + TILE + 6 > W - w ? px - w - 6 : px + TILE + 6));
-    const y = Math.min(BY + 11 * TILE - items.length * (h + 6), Math.max(BY, py - 20));
+    const y = Math.min(BY + VH - items.length * (h + 6), Math.max(BY, py - 20));
     items.forEach(([label, cb], i) => this.button(x, y + i * (h + 6), w, h, label, cb, { color: 0x30363d }));
   }
 
@@ -328,6 +368,7 @@ export class BattleScene extends Phaser.Scene {
     this.undo = [];
     this.pendingUndo = null;
     endTurn(this.s);
+    this.focusHome();
     this.info = '';
     this.setMode({ k: 'handoff' });
   }
@@ -342,6 +383,7 @@ export class BattleScene extends Phaser.Scene {
   newGame() {
     this.confirmNewGame = false;
     this.s = newGame();
+    this.focusHome();
     this.undo = []; this.pendingUndo = null; this.info = '';
     this.setMode({ k: 'handoff' });
   }

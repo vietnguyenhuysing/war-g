@@ -12,7 +12,7 @@ Thay cho bảng 7 màn cũ trong [regions.md](regions.md) (I-136), vì đội h�
 | Đối thủ | Phe ngoài vườn: chuột, sóc, gấu mèo, chim sẻ, ngỗng |
 | Câu chuyện | Đồ ăn trong nhà biến mất, đồ đạc bị lục tung. Bầy thú trong nhà lần theo dấu vết và phát hiện phe ngoài vườn đang lẻn vào nhà theo lệnh của một con gấu mèo đầu đàn. Ở màn cuối, trong ổ của nó có một tấm bản đồ cả thành phố: chuyện lớn hơn một ngôi nhà, nên bầy thú lên đường sang vùng 2 |
 | Số màn | **10 màn** (đã chốt, D-046). Mỗi màn dạy đúng một điều mới |
-| Bản đồ | Màn hình dọc 8 cột x 11 hàng, thấy hết không cần cuộn (I-149) |
+| Bản đồ | Màn hình dọc, khung nhìn khoảng 8 x 11 ô; bản đồ được lớn hơn và kéo để cuộn (D-113). Màn 4 trong core game là 12 x 16 |
 | Địa hình dùng ở vùng này | Sàn, thảm, gầm tủ và gầm ghế, đồ đạc, nhà, nước (bước tốn: [units.md](units.md) phần 7) |
 | Cách thắng mặc định | Chiếm hết nhà trên bản đồ (D-017, D-018). Vài màn có mục tiêu khác, ghi ở từng màn |
 | Loại nhà | Nhà lớn (90 máu, 3.000 lương thực mỗi lượt, gọi được quân), nhà to (60 máu, 2.000 lương thực, gọi được quân), nhà nhỏ (45 máu, 1.000 lương thực) (I-327, D-071). Đủ chỉ số và hình ở trang [Công trình](cong-trinh.md) |

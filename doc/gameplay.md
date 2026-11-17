@@ -36,7 +36,7 @@ Hai bầy thú lần lượt đi quân trên một bản đồ ô vuông nhỏ; 
 
 | Ở game tham khảo | Ở game mình | Vì sao |
 |---|---|---|
-| Màn hình ngang, bản đồ lớn phải cuộn | Màn hình dọc, bản đồ khoảng 8 cột x 11 hàng, thấy hết không cần cuộn (I-149) | Chơi một tay; luôn thấy toàn cảnh |
+| Màn hình ngang, bản đồ lớn phải cuộn | Màn hình dọc; khung nhìn khoảng 8 cột x 11 hàng, bản đồ lớn hơn thì kéo để cuộn (D-113) | Chơi một tay; luôn thấy toàn cảnh |
 | Mỗi bên hàng chục quân | Mỗi bên tối đa 6 đến 8 quân trên bản đồ (I-150) | Lượt nhanh; mỗi quân đều quan trọng |
 | Ván 20 đến 40 phút | Ván 5 đến 10 phút, khoảng 8 đến 15 lượt (I-151) | Chơi được trong lúc rảnh ngắn (tiêu chí 6) |
 | Bấm nút, mở menu nhiều tầng | Hai chạm: chạm quân, chạm ô đích để xem trước, chạm lần nữa để xác nhận (I-152) | Ngón tay che màn hình và dễ bấm nhầm |

@@ -229,7 +229,7 @@ Bản nháp đầy đủ: [gameplay.md](gameplay.md). Bảng brainstorm: [brains
 | I-146 | 2026-11-12 | Mỗi quân 10 máu; quân bị thương đánh yếu đi theo máu còn lại; sát thương là số nguyên 0 đến 10 | gác lại | Giữ từ thể loại; đánh trước có lợi. Gác lại vì đã chốt khác: máu và số con là hai chỉ số riêng, thang máu lớn hơn (D-033); sức đánh giảm theo số con chứ không theo máu (D-034). Cái lợi của việc đánh trước vẫn còn nhờ D-034 |
 | I-147 | 2026-11-12 | Bị đánh gần thì đánh trả; quân bắn xa không bị đánh trả | mới | Giữ từ thể loại |
 | I-148 | 2026-11-12 | Bỏ hẳn nhiên liệu và đạn | mới | Bớt quản lý lặt vặt, hợp ván ngắn |
-| I-149 | 2026-11-12 | Màn hình dọc, chơi một tay; bản đồ khoảng 8 cột x 11 hàng, thấy hết không cần cuộn | đã chốt | Đã chọn màn hình dọc (D-012). Kích thước bản đồ 8 x 11 vẫn là số nháp |
+| I-149 | 2026-11-12 | Màn hình dọc, chơi một tay; bản đồ khoảng 8 cột x 11 hàng, thấy hết không cần cuộn | đã chốt | Đã chọn màn hình dọc (D-012). Kích thước bản đồ 8 x 11 vẫn là số nháp. 2026-11-17: phần "thấy hết không cần cuộn" thay bởi D-113 (bản đồ lớn hơn màn hình, kéo để cuộn) |
 | I-150 | 2026-11-12 | Mỗi bên tối đa 6 đến 8 quân trên bản đồ | mới | Lượt nhanh, mỗi quân đều quan trọng |
 | I-151 | 2026-11-12 | Ván 5 đến 10 phút, khoảng 8 đến 15 lượt | mới | Ngắn hơn I-042 (10 đến 15 phút) |
 | I-152 | 2026-11-12 | Điều khiển hai chạm (chạm quân, chạm ô đích để xem trước, chạm lần nữa để xác nhận) và hành động theo ngữ cảnh, không menu nhiều tầng | mới | |
@@ -868,3 +868,7 @@ Tài liệu nhiều lên, sắp không biết thông tin nằm ở trang nào.
 | I-613 | 2026-11-17 | Hoàn tác (I-043) chỉ lùi được các lệnh không có may rủi (đi, chờ, chiếm, gọi quân); đánh xong thì không lùi qua được, vì né theo xác suất: lùi được thì người chơi đánh lại tới khi né trúng | đã làm | Core game (D-112) |
 | I-614 | 2026-11-17 | Hai người chơi chung máy: hết lượt thì hiện màn hình che bản đồ "chuyền máy cho người chơi này", chạm mới vào lượt | đã làm | Core game (D-112) |
 | I-615 | 2026-11-17 | Bấm "Kết thúc lượt" khi còn đơn vị chưa hành động thì nhắc số đơn vị còn lại, bấm lần nữa mới chuyển lượt | đã làm | Core game (D-112) |
+| I-616 | 2026-11-17 | Chụm hai ngón để thu nhỏ, xem toàn cảnh bản đồ; mở ra để phóng to lại | mới | Bù cho việc bản đồ lớn hơn màn hình (D-113) |
+| I-617 | 2026-11-17 | Đầu mỗi lượt khung nhìn tự về nhà lớn của phe đang đi | đã làm | Đi kèm D-113 |
+| I-618 | 2026-11-17 | Bản đồ thu nhỏ ở góc màn hình, chấm màu cho quân và nhà hai phe; chạm vào để nhảy khung nhìn tới đó | mới | Bù cho việc bản đồ lớn hơn màn hình (D-113) |
+| I-619 | 2026-11-17 | Lượt địch (máy đánh hoặc người kia) thì khung nhìn đi theo đơn vị đang hành động, để không bỏ lỡ đòn đánh ngoài màn hình | mới | Cần khi có máy đánh (phase 2) |

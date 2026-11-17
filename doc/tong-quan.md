@@ -97,6 +97,7 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Tiền nâng cấp binh chủng tên là hạt giống (trước gọi tạm là xu) | D-110 |
 | Công nghệ: Phaser 3 + TypeScript + Vite, code trong thư mục game/ | D-111 |
 | Core game: một ván trọn vẹn trên bản đồ màn 4 vùng 1, hai người chơi chung máy | D-112 |
+| Bản đồ lớn hơn màn hình, kéo để cuộn; khung nhìn khoảng 8 x 11 ô; màn 4 core game là 12 x 16 | D-113 |
 
 Đang dùng nhưng chưa chốt số: công thức sát thương "số cá thể còn x Công x Khắc chế % x (100 − Thủ) %" (I-425) và toàn bộ con số ở trang [Chỉ số đơn vị](chi-so-dot-dau.md). Riêng mức tối đa của các chỉ số phần trăm đã chốt (D-050). Mức tối đa cho số con, tổng máu, sức đánh đang là đề xuất (I-457).
 
