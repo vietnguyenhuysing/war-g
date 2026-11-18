@@ -25,6 +25,8 @@ let VH = H - BY - INFO_H - BTN_H - 3 * GAP;
 export function setHeight(h: number) { H = h; VH = H - BY - INFO_H - BTN_H - 3 * GAP; }
 const SAVE_KEY = 'bay-thu-van-dang-choi';
 const FOG_INFO = 'Màn có sương mù: chỉ thấy quanh quân và nhà của mình. Quân địch nấp dưới gầm chỉ hiện khi có quân mình đứng sát.';
+const MINI_KEY = 'bay-thu-goc-ban-do-nho'; // góc người chơi kéo bản đồ thu nhỏ tới: 0 trên phải, 1 trên trái, 2 dưới phải, 3 dưới trái
+const MINI_HOLD_MS = 350; // giữ ngón tay trên bản đồ thu nhỏ chừng này thì nắm được để kéo đi
 const THREAT_KEY = 'bay-thu-vung-nguy-hiem'; // '1' khi người chơi bật hiện vùng nguy hiểm của địch (I-660)
 const SAVE_VERSION = 2; // tăng số này khi đổi dạng dữ liệu của trận, để ván lưu cũ không làm game hỏng
 const MODE_KEY = 'bay-thu-che-do'; // 'may' hoặc 'hai-nguoi': lần chọn gần nhất ở menu ⋯
@@ -138,6 +140,7 @@ export class BattleScene extends Phaser.Scene {
     this.game.events.on(Phaser.Core.Events.HIDDEN, () => this.saveGame());
     this.game.events.on(Phaser.Core.Events.VISIBLE, () => { this.wake(); const r = this.aiResume; this.aiResume = null; r?.(); });
     try { this.threatOn = localStorage.getItem(THREAT_KEY) === '1'; } catch { /* không đọc được thì để tắt */ }
+    try { const c = Number(localStorage.getItem(MINI_KEY)); if (c >= 0 && c <= 3) this.miniCorner = Math.floor(c); } catch { /* để góc mặc định */ }
     this.aiSide = this.readAiSide();
     if (import.meta.env.DEV) { const ms = new URLSearchParams(location.search).get('aiMs'); if (ms !== null) BattleScene.aiStepMs = Math.max(0, Number(ms) || 0); }
     this.mode = this.aiSide ? { k: 'idle' } : { k: 'handoff' };
@@ -149,9 +152,13 @@ export class BattleScene extends Phaser.Scene {
     // Kéo một ngón để cuộn bản đồ bốn hướng
     this.input.on('pointerdown', (p: Phaser.Input.Pointer) => {
       this.dragged = false;
-      if (this.inMini(p)) { // chạm bản đồ thu nhỏ: nhảy khung nhìn tới đó, kéo để lướt
-        this.miniDrag = true; this.dragged = true; this.drag = null;
-        return this.centerFromMini(p);
+      if (this.inMini(p)) {
+        // Bản đồ thu nhỏ: chạm nhanh thì nhảy khung nhìn tới đó, kéo ngay thì lướt; giữ yên một lúc thì nắm được để kéo sang góc khác
+        this.dragged = true; this.drag = null;
+        const hold = { x: p.x, y: p.y, dx: p.x - this.mini!.x, dy: p.y - this.mini!.y, mode: 'wait' as 'wait' | 'nav' | 'move' };
+        this.miniHold = hold;
+        window.setTimeout(() => { if (this.miniHold === hold && hold.mode === 'wait' && this.input.activePointer.isDown) this.grabMini(); }, MINI_HOLD_MS);
+        return;
       }
       const inBoard = p.x >= BX && p.x < BX + VW && p.y >= BY && p.y < BY + VH;
       this.drag = inBoard && this.mode.k !== 'handoff' && this.mode.k !== 'buy' && this.mode.k !== 'menu' ? { x: p.x, y: p.y, sx: cam.scrollX, sy: cam.scrollY } : null;
@@ -168,7 +175,13 @@ export class BattleScene extends Phaser.Scene {
         this.zoomAt(mx, my, this.pinch.z0 * (d / this.pinch.d0));
         return;
       }
-      if (this.miniDrag && p.isDown) return this.centerFromMini(p);
+      const mh = this.miniHold;
+      if (mh && p.isDown) {
+        if (mh.mode === 'wait' && Math.hypot(p.x - mh.x, p.y - mh.y) >= 14) mh.mode = 'nav';
+        if (mh.mode === 'nav') return this.centerFromMini(p);
+        if (mh.mode === 'move') return this.placeMini(p.x - mh.dx, p.y - mh.dy);
+        return;
+      }
       if (!this.drag || !p.isDown) return;
       const dx = p.x - this.drag.x, dy = p.y - this.drag.y;
       if (!this.dragged && Math.hypot(dx, dy) < 14) return;
@@ -179,7 +192,10 @@ export class BattleScene extends Phaser.Scene {
     this.input.on('pointerup', () => {
       if (!this.input.pointer1.isDown || !this.input.pointer2.isDown) this.pinch = null;
       this.drag = null;
-      this.miniDrag = false;
+      const mh = this.miniHold;
+      this.miniHold = null;
+      if (mh?.mode === 'wait') this.centerFromMini(mh); // chạm nhanh: nhảy khung nhìn tới chỗ chạm
+      if (mh?.mode === 'move') this.dropMini();
     });
     this.input.on('wheel', (p: Phaser.Input.Pointer, _o: unknown, _dx: number, dy: number) => {
       if (p.x >= BX && p.x < BX + VW && p.y >= BY && p.y < BY + VH) this.zoomAt(p.x, p.y, cam.zoom * (dy > 0 ? 0.9 : 1.1));
@@ -376,9 +392,11 @@ export class BattleScene extends Phaser.Scene {
   pinch: { d0: number; z0: number } | null = null;
 
   // ---------- bản đồ thu nhỏ ở góc (I-618) ----------
-  mini: { x: number; y: number; k: number; w: number; h: number } | null = null;
+  // x, y: chỗ đang đứng trên màn hình; x0, y0: chỗ lúc vẽ (hình vẽ theo chỗ này, rồi dời cả khối khi né)
+  mini: { x: number; y: number; x0: number; y0: number; k: number; w: number; h: number } | null = null;
   miniShown = true;
-  miniDrag = false;
+  miniCorner = 0; // góc đang đặt bản đồ thu nhỏ (xem miniCorners)
+  miniHold: { x: number; y: number; dx: number; dy: number; mode: 'wait' | 'nav' | 'move' } | null = null; // đang chạm bản đồ thu nhỏ: chờ, lướt khung nhìn, hay đang nắm kéo nó đi
   miniBox: Phaser.GameObjects.Container | null = null;
   miniView: Phaser.GameObjects.Graphics | null = null;
 
@@ -396,12 +414,77 @@ export class BattleScene extends Phaser.Scene {
     this.cameras.main.centerOn(tx * TILE, ty * TILE);
   }
 
+  /** Bốn góc của khung bản đồ mà bản đồ thu nhỏ đứng được: trên phải (mặc định), trên trái, dưới phải, dưới trái. */
+  miniCorners(w: number, h: number) {
+    return [
+      { x: BX + VW - w - 12, y: BY + 12 }, { x: BX + 12, y: BY + 12 },
+      { x: BX + VW - w - 12, y: BY + VH - h - 12 }, { x: BX + 12, y: BY + VH - h - 12 },
+    ];
+  }
+
+  /**
+   * Bản đồ thu nhỏ che bao nhiêu thứ quan trọng nếu đứng ở (x, y): quân đang hiện (quân đang chọn nặng nhất), nhà, ô xanh đi tới được.
+   * Dùng để né sang góc khác (chủ dự án thấy bản đồ thu nhỏ che quân).
+   */
+  miniCover(x: number, y: number, w: number, h: number) {
+    const s = this.s, m = this.mode;
+    const sel = m.k === 'select' || m.k === 'action' || m.k === 'target' ? m.u : null;
+    const hit = (tx: number, ty: number) => {
+      const p = this.screenXY(tx, ty);
+      return p.px + p.size > x - 4 && p.px < x + w + 4 && p.py + p.size > y - 4 && p.py < y + h + 4;
+    };
+    let n = 0;
+    for (const u of s.units) if (this.seen(u) && hit(u.x, u.y)) n += u === sel ? 6 : 3;
+    for (const b of s.buildings) if (hit(b.x, b.y)) n += 1;
+    if (m.k === 'select') for (const k of m.reach.keys()) { const [tx, ty] = k.split(',').map(Number); if (hit(tx, ty)) n += 0.25; }
+    return n;
+  }
+
+  /** Bản đồ thu nhỏ đè lên quân thì mờ đi để nhìn xuyên qua; đang nắm kéo thì rõ hẳn. Góc do người chơi chọn, không tự nhảy. */
+  fadeMini() {
+    const m = this.mini, c = this.miniBox;
+    if (!m || !c) return;
+    c.setAlpha(this.miniHold?.mode === 'move' ? 1 : this.miniCover(m.x, m.y, m.w, m.h) >= 3 ? 0.45 : 1);
+  }
+
+  /** Dời bản đồ thu nhỏ tới (x, y) trên màn hình (góc trên trái), giữ trong khung bản đồ. */
+  placeMini(x: number, y: number) {
+    const m = this.mini, c = this.miniBox;
+    if (!m || !c) return;
+    m.x = Phaser.Math.Clamp(x, BX + 4, BX + VW - m.w - 4);
+    m.y = Phaser.Math.Clamp(y, BY + 4, BY + VH - m.h - 4);
+    c.setPosition(m.x - m.x0, m.y - m.y0);
+  }
+
+  /** Giữ đủ lâu: nắm bản đồ thu nhỏ, viền vàng cho biết đang kéo được. */
+  grabMini() {
+    if (!this.miniHold || !this.miniBox) return;
+    this.miniHold.mode = 'move';
+    this.wake();
+    (this.miniBox.list[0] as Phaser.GameObjects.Rectangle).setStrokeStyle(4, 0xffd33d);
+    this.fadeMini();
+  }
+
+  /** Thả tay: hút vào góc gần nhất và nhớ góc đó. */
+  dropMini() {
+    const m = this.mini;
+    if (!m) return;
+    const cs = this.miniCorners(m.w, m.h);
+    let bi = 0;
+    cs.forEach((p, i) => { if (Math.hypot(p.x - m.x, p.y - m.y) < Math.hypot(cs[bi].x - m.x, cs[bi].y - m.y)) bi = i; });
+    this.miniCorner = bi;
+    try { localStorage.setItem(MINI_KEY, String(bi)); } catch { /* không lưu được thì thôi */ }
+    this.redraw();
+  }
+
   drawMini() {
     const s = this.s, MAX = 220, k = Math.min(MAX / s.w, MAX / s.h);
-    const w = s.w * k, h = s.h * k, x = BX + VW - w - 12, y = BY + 12;
+    const w = s.w * k, h = s.h * k;
+    const keep = this.miniHold?.mode === 'move' ? this.mini : null; // đang nắm kéo thì vẽ lại ngay chỗ ngón tay
+    const { x, y } = keep ? { x: keep.x, y: keep.y } : this.miniCorners(w, h)[this.miniCorner];
     this.miniBox = null; this.miniView = null; this.mini = null;
     if (!this.miniShown) return; // bật lại trong menu ⋯
-    this.mini = { x, y, k, w, h };
+    this.mini = { x, y, x0: x, y0: y, k, w, h };
     const c = this.add2(this.add.container(0, 0));
     this.miniBox = c;
     c.add(this.add.rectangle(x - 4, y - 4, w + 8, h + 8, 0x0d1117, 0.85).setOrigin(0).setStrokeStyle(2, 0x8b949e).setInteractive());
@@ -421,6 +504,8 @@ export class BattleScene extends Phaser.Scene {
     }
     this.miniView = this.add.graphics();
     c.add(this.miniView);
+    if (keep) (c.list[0] as Phaser.GameObjects.Rectangle).setStrokeStyle(4, 0xffd33d);
+    this.fadeMini();
     this.update();
   }
 
@@ -432,8 +517,9 @@ export class BattleScene extends Phaser.Scene {
     if (!m || !g || !this.miniBox) return;
     const v = this.cameras.main.worldView, W0 = this.s.w * TILE, H0 = this.s.h * TILE;
     this.miniBox.setVisible(!(v.width >= W0 - 1 && v.height >= H0 - 1));
+    this.fadeMini(); // kéo bản đồ thì quân dời theo: xem lại có đè lên quân không
     const x0 = Math.max(0, v.x), y0 = Math.max(0, v.y), x1 = Math.min(W0, v.right), y1 = Math.min(H0, v.bottom);
-    g.clear().lineStyle(2, 0xffd33d, 1).strokeRect(m.x + (x0 / TILE) * m.k, m.y + (y0 / TILE) * m.k, ((x1 - x0) / TILE) * m.k, ((y1 - y0) / TILE) * m.k);
+    g.clear().lineStyle(2, 0xffd33d, 1).strokeRect(m.x0 + (x0 / TILE) * m.k, m.y0 + (y0 / TILE) * m.k, ((x1 - x0) / TILE) * m.k, ((y1 - y0) / TILE) * m.k); // vẽ theo chỗ lúc vẽ, khối được dời cùng
   }
   /** Một đơn vị game bằng bao nhiêu điểm trên màn hình máy. */
   get pt() { return this.scale.displaySize.width / W || 0.52; }

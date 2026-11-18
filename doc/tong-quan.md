@@ -106,6 +106,7 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Sương mù bật theo từng bản đồ: chỉ thấy quanh quân và nhà mình, địch nấp dưới gầm, đi vào địch ẩn thì bị chặn, máy cũng không thấy hết | D-123 |
 | Sương mù chỉ ở một số màn (màn đặc biệt, bản khó); mặc định không có, bật từng màn trong công cụ vẽ bản đồ; chưa chốt màn nào | D-125 |
 | Màn 4: máy gọi thêm quân; máy nhường nhà gọi quân | D-126 |
+| Bản đồ thu nhỏ: giữ rồi kéo sang bốn góc, nhớ góc; đè lên quân thì mờ | D-127 |
 | Game chạy tiết kiệm điện: chỉ vẽ khi có thay đổi, tối đa 30 khung mỗi giây, tự lưu ván; mở lại vào đúng ván dở | D-115 |
 | Core game: một ván trọn vẹn trên bản đồ màn 4 vùng 1, hai người chơi chung máy | D-112 |
 | Bản đồ lớn hơn màn hình, kéo để cuộn; khung nhìn khoảng 8 x 11 ô; màn 4 core game là 12 x 16 | D-113 |
