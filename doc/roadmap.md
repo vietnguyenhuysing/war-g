@@ -20,6 +20,7 @@ Gộp phase 0 và phase 1: một ván trọn vẹn trên bản đồ màn 4 vùn
 | Kế hoạch tối ưu chống nóng máy và danh sách kiểm tra game mobile: trang [Tối ưu điện thoại](toi-uu-mobile.md) | ưu tiên 1 xong (D-115): đứng yên không vẽ, tối đa 30 khung mỗi giây, tự lưu ván; còn lại là kế hoạch; chưa đo trên điện thoại thật |
 | Bài thử giao diện tự động (I-636) | xong: 6 bài (đi và chờ, huỷ nước đi, đánh, gọi quân, kết thúc lượt, soát chỗ hở) x 3 cỡ điện thoại |
 | Công cụ vẽ bản đồ (D-114) | xong, Claude đã thử vẽ, lưu và chơi thử bản đồ vừa vẽ |
+| Bảng nhỏ chỉ số khi chạm quân (I-667, D-121) | xong, 3 bài giao diện x 3 cỡ điện thoại; Claude đã xem trong trình duyệt cả quân mình đang chọn lẫn quân địch |
 | Hiệu ứng quân đi qua từng ô (I-668, D-120) | xong, 5 bài luật dựng đường đi và 6 bài giao diện x 3 cỡ điện thoại, thêm 1 bài cho lượt máy; Claude đã xem quân đang trượt giữa hai ô trong trình duyệt |
 | Chạm địch ở xa thì quân tự đi tới ô sát rồi đánh (I-666, D-119) | xong, 5 bài luật cho hàm chọn ô sát và 2 bài giao diện x 3 cỡ điện thoại; Claude đã xem trong trình duyệt |
 | Chạm kẻ địch đứng sát để đánh ngay (I-664) và bảng nhỏ thông tin ô (D-118, I-665) | xong, 3 bài giao diện x 3 cỡ điện thoại; Claude đã xem trong trình duyệt đúng tình huống chủ dự án gặp |

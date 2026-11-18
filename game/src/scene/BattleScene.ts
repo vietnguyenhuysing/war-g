@@ -68,7 +68,7 @@ export class BattleScene extends Phaser.Scene {
   aiSide: Side | null = null; // phe do máy điều khiển; null là hai người chơi chung máy
   aiToken = 0; // đổi mỗi khi máy bắt đầu lượt hoặc bị ngắt (ván mới, đổi chế độ) để các hẹn giờ cũ tự bỏ
   aiResume: (() => void) | null = null; // việc đang chờ vì tab bị ẩn, làm tiếp khi hiện lại
-  tip: { x: number; y: number; title: string; lines: string[] } | null = null; // bảng nhỏ thông tin ô vừa chạm (I-665)
+  tip: { x: number; y: number; title: string; lines: string[]; pass?: boolean } | null = null; // bảng nhỏ thông tin ô hoặc quân vừa chạm (I-665, I-667); pass: chạm xuyên qua bảng được (bảng của quân đang chọn nằm trên vùng đi)
   tipRect: { x: number; y: number; w: number; h: number } | null = null; // chỗ bảng đang nằm trên màn hình, cho bài thử
   static animOn = true; // hiệu ứng quân đi qua từng ô (I-668); khi chạy dev tắt được bằng ?anim=0
   static slideScale = 1; // nhân thời gian trượt; khi chạy dev đổi được bằng ?slideScale=5 (làm chậm để bài thử bắt kịp)
@@ -701,7 +701,8 @@ export class BattleScene extends Phaser.Scene {
     if (this.slide || performance.now() < this.swallowUntil) return;
     const u = unitAt(s, x, y), b = buildingAt(s, x, y);
     if (m.k === 'select') {
-      const sat = u && u.side !== s.side ? attackTargets(s, m.u).find(t => t === u) : undefined;
+      this.tip = null; // bảng của quân đang chọn tắt khi chạm bất cứ đâu; chọn quân khác thì selectAt hiện bảng mới
+      const sat =u && u.side !== s.side ? attackTargets(s, m.u).find(t => t === u) : undefined;
       if (sat) { // chạm thẳng kẻ địch đứng sát: đánh từ chỗ đang đứng, không cần đi hay chọn việc trước (I-664)
         this.pendingUndo = clone(s); // để "Quay lại" và "Huỷ" vẫn chạy như khi đi rồi mới đánh
         this.info = this.forecastInfo(m.u, sat);
@@ -753,13 +754,17 @@ export class BattleScene extends Phaser.Scene {
     if (u && u.side === s.side && !u.done && !u.fresh) {
       const reach = reachable(s, u), soon = approachTiles(s, u, reach), now = attackTargets(s, u).length > 0;
       const hint = now && soon.size ? ' Đỏ: đánh ngay. Cam: tự đi tới đánh.' : now ? ' Chạm địch viền đỏ để đánh.' : soon.size ? ' Chạm địch viền cam: tự đi tới đánh.' : '';
-      this.info = this.describe(u) + hint;
-      return this.setMode({ k: 'select', u, reach, soon });
+      this.info = 'Chạm ô xanh để đi.' + hint;
+      this.mode = { k: 'select', u, reach, soon };
+      this.tip = { ...this.unitTip(u, ''), pass: true }; // chỉ số hiện ở bảng nhỏ (I-667); chạm xuyên qua được vì bảng nằm trên vùng đi
+      return this.redraw();
     }
     if (u) {
-      this.info = this.describe(u) + (u.side !== s.side ? ' Vùng đỏ là chỗ nó đi tới được.' : u.fresh ? ' Mới gọi, lượt sau mới đi được.' : ' Đã hành động lượt này.');
+      const note = u.side !== s.side ? 'Vùng đỏ là chỗ nó đi tới được.' : u.fresh ? 'Mới gọi, lượt sau mới đi được.' : 'Đã hành động lượt này.';
+      this.info = '';
       this.mode = { k: 'idle' };
       this.peek = u.side !== s.side ? u : null;
+      this.tip = again ? null : this.unitTip(u, note); // chạm lại đúng quân đó thì tắt bảng
       return this.redraw();
     }
     if (b && buildable(s, b).length) return this.setMode({ k: 'buy', b });
@@ -809,18 +814,27 @@ export class BattleScene extends Phaser.Scene {
     }
     x = Phaser.Math.Clamp(x, BX, BX + VW - w);
     y = Phaser.Math.Clamp(y, BY, BY + VH - h);
-    const bg = this.add.rectangle(x, y, w, h, 0x22272e, 0.97).setOrigin(0).setStrokeStyle(2, 0x8b949e).setInteractive();
-    bg.on('pointerup', () => { if (!this.dragged) { this.tip = null; this.redraw(); } }); // chạm vào bảng thì tắt bảng
+    const bg = this.add.rectangle(x, y, w, h, 0x22272e, t.pass ? 0.9 : 0.97).setOrigin(0).setStrokeStyle(2, 0x8b949e);
+    if (!t.pass) bg.setInteractive().on('pointerup', () => { if (!this.dragged) { this.tip = null; this.redraw(); } }); // chạm vào bảng thì tắt bảng
     title.setPosition(x + pad, y + pad);
     body.setPosition(x + pad, y + pad + title.height + 8);
     this.layer.add([bg, title, body]);
     this.tipRect = { x, y, w, h };
   }
 
-  describe(u: Unit) {
+  /** Nội dung bảng nhỏ của một quân: máu, số con, Công, Thủ ở ô đang đứng, bước, né, phản đòn, xuyên che chắn (I-667). note là dòng ghi chú thêm, có thể để trống. */
+  unitTip(u: Unit, note: string): NonNullable<BattleScene['tip']> {
     const S = sp(u), t = this.s.terrain[u.y][u.x], b = buildingAt(this.s, u.x, u.y);
     const where = b ? BUILDING[b.kind].name : TERRAIN[t].name;
-    return `${S.icon} ${S.name} (${S.kind}): ${u.hp}/${maxHp(S)} máu, ${soCon(u)} con, Công ${S.cong}, Thủ ${thuOf(this.s, u, { ...u, sp: 'kien' })} ở ${where}, bước ${S.buoc}, né ${Math.round(u.ne)}%.`;
+    const lines = [
+      `Máu ${u.hp}/${maxHp(S)} (${soCon(u)} con)`,
+      `Công ${S.cong} · Thủ ${thuOf(this.s, u, { ...u, sp: 'kien' })} (ở ${where})`,
+      `Bước ${S.buoc} (${S.kieuDi}) · Né ${Math.round(u.ne)}%`,
+    ];
+    const ex = [S.phan > 0 ? `Phản đòn ${S.phan}%` : '', S.xuyen > 0 ? `Xuyên che chắn ${S.xuyen}` : ''].filter(Boolean).join(' · ');
+    if (ex) lines.push(ex);
+    if (note) lines.push(note);
+    return { x: u.x, y: u.y, title: `${S.icon} ${S.name} (${S.kind})${u.side === this.s.side ? '' : ' · địch'}`, lines };
   }
 
   /** Dòng dự báo một đòn đánh (khi không ai né): gây bao nhiêu, bị trả bao nhiêu. */
