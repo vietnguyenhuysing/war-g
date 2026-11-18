@@ -156,7 +156,7 @@ Số đơn vị ghi theo đội đủ quân. "Gọi được" là binh chủng m
 | Mình có sẵn | 1 đội kiến, 1 xe jeep chó, 2 xe tăng mèo, nhà lớn (D-069) |
 | Gọi được | Bộ binh, xe jeep, xe tăng |
 | Địch | 2 đội chuột, 2 xe jeep sóc, 1 xe tăng gấu mèo đủ quân đứng giữ nhà to của địch |
-| Nhà | 7: nhà lớn mỗi bên, 1 nhà nhỏ mỗi bên, 1 nhà to ở góc địch, 2 nguồn xăng (D-096). Dễ và Thường: hai nguồn cách đều hai phe. Khó: cả hai ở gần địch, một nguồn có chuột chiếm sẵn |
+| Nhà | 8: nhà lớn mỗi bên, 1 nhà nhỏ mỗi bên, 1 nhà to ở góc địch, 1 nhà to vô chủ bên trái làn kệ phía mình (D-128), 2 nguồn xăng (D-096). Dễ và Thường: hai nguồn cách đều hai phe. Khó: cả hai ở gần địch, một nguồn có chuột chiếm sẵn |
 | Lương thực đầu màn | Lượt 1 nhận 3.000 lương thực và 10 xăng (nhà lớn, D-073) |
 | Thắng | Chiếm hết nhà |
 | Giới hạn lượt | 99 |

@@ -1,9 +1,10 @@
-// Chạy hai máy chủ của dự án thường trực bằng pm2:
-//   pm2 start ecosystem.config.cjs     (bật cả hai)
+// Chạy các máy chủ của dự án thường trực bằng pm2:
+//   pm2 start ecosystem.config.cjs     (bật tất cả)
 //   pm2 restart all | pm2 stop all | pm2 logs | pm2 status
 //
-//   game-dev : game + công cụ vẽ bản đồ   http://localhost:5173  (editor: /editor.html)
-//   game-doc : các trang đọc trong doc/    http://localhost:8737
+//   game-dev    : game                        http://localhost:5173
+//   game-editor : công cụ vẽ bản đồ            http://localhost:5174  (chuyển tới 5173/editor.html)
+//   game-doc    : các trang đọc trong doc/     http://localhost:8737
 module.exports = {
   apps: [
     {
@@ -11,6 +12,13 @@ module.exports = {
       cwd: './game',
       script: 'node_modules/vite/bin/vite.js',
       args: '--host 127.0.0.1 --port 5173 --strictPort',
+      autorestart: true,
+      watch: false,
+    },
+    {
+      name: 'game-editor',
+      script: 'tools/serve-editor.js',
+      args: '5174',
       autorestart: true,
       watch: false,
     },

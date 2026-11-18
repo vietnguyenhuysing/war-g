@@ -66,6 +66,12 @@
       "x": 6,
       "y": 14,
       "owner": "trong-nha"
+    },
+    {
+      "kind": "to",
+      "x": 2,
+      "y": 11,
+      "owner": null
     }
   ],
   "units": [
