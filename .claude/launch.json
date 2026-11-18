@@ -3,14 +3,12 @@
   "configurations": [
     {
       "name": "doc",
-      "runtimeExecutable": "node",
-      "runtimeArgs": ["tools/serve-doc.js", "8737"],
+      "url": "http://localhost:8737",
       "port": 8737
     },
     {
       "name": "game",
-      "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "dev", "--prefix", "game"],
+      "url": "http://localhost:5173",
       "port": 5173
     }
   ]
