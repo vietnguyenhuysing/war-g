@@ -1,6 +1,6 @@
 // Định dạng file bản đồ (D-114). Công cụ vẽ bản đồ (editor.html) ghi file này vào game/maps/,
 // game đọc file này để dựng trận. Một file là một màn (hoặc một bản riêng của màn, ví dụ bản Khó).
-import { AiMode, BUILDING, BuildingKind, SIDES, Side, TerrainId, speciesById } from './data';
+import { AiMode, BUILDING, BuildingKind, RULES, SIDES, Side, TerrainId, speciesById } from './data';
 import { State, spawn, startTurn } from './rules';
 
 export interface MapDef {
@@ -19,7 +19,7 @@ export interface MapDef {
   turnLimit: number; // giới hạn lượt (D-102)
   canBuild: Record<Side, string[]>; // binh chủng gọi được
   aiBuy: boolean; // máy có được gọi thêm quân không (D-116); file cũ không ghi thì là không
-  fog?: boolean; // sương mù (I-669); không ghi thì là không có
+  fog?: boolean; // sương mù (I-669); không ghi thì theo fogDefault (D-124)
   win: string; // điều kiện thắng, ghi bằng lời (core game chỉ chạy "chiếm hết nhà")
   note: string;
 }
@@ -38,11 +38,16 @@ export function emptyMap(w: number, h: number): MapDef {
   };
 }
 
+/** Màn này mặc định có sương mù không (D-124): có, trừ các màn trong RULES.khongSuongMu. Bản đồ chưa gắn vùng và màn thì cũng có. */
+export const fogDefault = (m: Pick<MapDef, 'region' | 'stage'>): boolean => !(m.region && m.stage && RULES.khongSuongMu.includes(`${m.region}-${m.stage}`));
+/** Sương mù của bản đồ: theo file nếu file ghi, không thì theo mặc định của màn. */
+export const fogOf = (m: MapDef): boolean => m.fog ?? fogDefault(m);
+
 export function stateFromMap(m: MapDef): State {
   const s: State = {
     w: m.w, h: m.h, terrain: [], buildings: [], units: [],
     side: SIDES[0], round: 1, food: { ...m.startFood }, fuel: { ...m.startFuel },
-    nextUid: 1, winner: null, log: [], turnLimit: m.turnLimit, canBuild: m.canBuild, aiBuy: m.aiBuy ?? false, fog: m.fog ?? false, name: m.name,
+    nextUid: 1, winner: null, log: [], turnLimit: m.turnLimit, canBuild: m.canBuild, aiBuy: m.aiBuy ?? false, fog: fogOf(m), name: m.name,
   };
   for (let y = 0; y < m.h; y++) {
     const row = m.terrain[y] ?? '';

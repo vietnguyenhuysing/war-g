@@ -92,3 +92,9 @@ test('chơi với máy trong sương mù: máy chơi xong lượt, không báo c
   await expect.poll(async () => { const s = await snap(page); return s.mode === 'idle' && s.side === 'trong-nha' && s.round >= 2; }, { timeout: 25_000 }).toBe(true);
   expect(await page.evaluate(() => (window as any).__bad), 'các dòng báo lộ chỗ quân bị che').toEqual([]);
 });
+
+test('màn 4 vùng 1 mặc định có sương mù (D-124)', async ({ page }) => {
+  await openGame(page, '/?ai=0&fog=mac-dinh'); // không ép bật hay tắt
+  expect(await scene(page, 'return sc.s.fog')).toBe(true);
+  expect(await scene(page, "return sc.seen(sc.s.units.find(u => u.sp === 'soc'))"), 'quân địch ở xa bị che').toBe(false);
+});

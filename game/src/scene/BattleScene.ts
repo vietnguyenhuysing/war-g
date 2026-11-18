@@ -4,7 +4,7 @@ import Phaser from 'phaser';
 import { AiAction, applyAction, nextAction } from '../core/ai';
 import { BUILDING, RULES, SIDE_NAME, Side, TERRAIN, other, speciesById } from '../core/data';
 import { DEFAULT_MAP, newGame } from '../core/maps';
-import { MapDef } from '../core/mapdef';
+import { MapDef, fogOf } from '../core/mapdef';
 import {
   Approach, Building, State, Unit, approachTiles, attack, attackTargets, buildable, buildingAt, buy, canCapture, capture, clone, endTurn,
   canHit, canSee, forecast, key, maxHp, moveUnit, pathTo, reachable, roundsLeft, sightOf, soCon, sp, threatOf, thuOf, unitAt, wait,
@@ -102,7 +102,9 @@ export class BattleScene extends Phaser.Scene {
   loadGame(): State | null {
     try {
       const v = JSON.parse(localStorage.getItem(SAVE_KEY) ?? 'null');
-      return v && v.v === SAVE_VERSION && v.sig === this.mapSig && v.state && !v.state.winner ? (v.state as State) : null;
+      const st = v && v.v === SAVE_VERSION && v.sig === this.mapSig && v.state && !v.state.winner ? (v.state as State) : null;
+      if (st && st.fog === undefined) st.fog = fogOf(BattleScene.startMap ?? DEFAULT_MAP); // ván lưu từ trước khi có sương mù: theo bản đồ (D-124)
+      return st;
     } catch { return null; }
   }
 
@@ -119,6 +121,7 @@ export class BattleScene extends Phaser.Scene {
   create() {
     const saved = this.loadGame();
     this.s = saved ?? newGame(BattleScene.startMap);
+    if (import.meta.env.DEV) { const f = new URLSearchParams(location.search).get('fog'); if (f === '0' || f === '1') this.s.fog = f === '1'; } // khi chạy dev: ?fog=0 tắt, ?fog=1 bật (bài thử)
     if (saved) this.info = 'Đã mở lại ván đang chơi dở. Muốn chơi lại từ đầu thì vào ⋯ chọn Ván mới.';
     else if (this.s.fog) this.info = FOG_INFO;
     // Đánh thức vòng vẽ khi có chạm, kéo, lăn chuột (sự kiện chạm vẫn được xử lý cả khi vòng vẽ đang nghỉ)

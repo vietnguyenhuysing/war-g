@@ -1,7 +1,7 @@
 // Công cụ vẽ bản đồ (D-114). Chạy cùng máy chủ dev của game: npm run dev --prefix game, mở /editor.html.
 // Lưu thẳng vào game/maps/<id>.json; game chơi thử bằng /?map=<id>.
 import { AI_MODES, AI_MODE_NAME, AiMode, BUILDING, BuildingKind, SPECIES, SIDE_NAME, SIDES, Side, Species, TERRAIN, TerrainId, other, speciesById } from '../core/data';
-import { ALL_KINDS, CHAR_TERRAIN, MapDef, TERRAIN_CHAR, emptyMap } from '../core/mapdef';
+import { ALL_KINDS, CHAR_TERRAIN, MapDef, TERRAIN_CHAR, emptyMap, fogDefault, fogOf } from '../core/mapdef';
 import { SIZE_GROUPS } from './sizes';
 import { DEFAULT_MAP } from '../core/maps';
 
@@ -220,7 +220,7 @@ function renderRight() {
     <div class="row"><label>Giới hạn lượt</label><input id="mTurns" type="number" min="1" max="99" value="${m.turnLimit}" /></div>
     <div class="row"><label>Thắng khi</label><input id="mWin" style="flex:1" value="${m.win.replace(/"/g, '&quot;')}" /></div>
     <div class="row"><label>Máy gọi quân</label><label style="min-width:0;color:var(--text);display:inline-flex;gap:4px"><input type="checkbox" id="mAiBuy" ${m.aiBuy ? 'checked' : ''}/> Cho máy gọi thêm quân (cần nhà gọi quân, lương thực, xăng)</label></div>
-    <div class="row"><label>Sương mù</label><label style="min-width:0;color:var(--text);display:inline-flex;gap:4px"><input type="checkbox" id="mFog" ${m.fog ? 'checked' : ''}/> Mỗi phe chỉ thấy quanh quân và nhà của mình (I-669)</label></div>
+    <div class="row"><label>Sương mù</label><label style="min-width:0;color:var(--text);display:inline-flex;gap:4px"><input type="checkbox" id="mFog" ${fogOf(m) ? 'checked' : ''}/> Mỗi phe chỉ thấy quanh quân và nhà của mình (mặc định của màn này: ${fogDefault(m) ? 'có' : 'không'}, D-124)</label></div>
     ${SIDES.map(s => `
     <h2>${SIDE_NAME[s]}</h2>
     <div class="row"><label>Lương thực thêm</label><input type="number" step="1000" min="0" data-food="${s}" value="${m.startFood[s]}" /></div>
@@ -235,7 +235,7 @@ function renderRight() {
   };
   const autoId = () => { if (m.region && m.stage) { m.id = `vung-${m.region}-man-${m.stage}${m.variant === 'chung' ? '' : '-' + m.variant}`; $<HTMLInputElement>('mId').value = m.id; } };
   bind('mName', v => { m.name = v; });
-  bind('mRegion', v => { m.region = v ? +v : null; autoId(); });
+  bind('mRegion', v => { m.region = v ? +v : null; autoId(); }, true); // vẽ lại để ô Sương mù theo mặc định của màn mới
   bind('mStage', v => { m.stage = v ? +v : null; autoId(); }, true);
   bind('mVariant', v => { m.variant = v as MapDef['variant']; autoId(); });
   bind('mId', v => { m.id = slug(v) || 'ban-do-moi'; });
@@ -246,7 +246,7 @@ function renderRight() {
   const aiBuyBox = $<HTMLInputElement>('mAiBuy');
   aiBuyBox.onchange = () => { pushUndo(); m.aiBuy = aiBuyBox.checked; saveDraft(); renderCheck(); };
   const fogBox = $<HTMLInputElement>('mFog');
-  fogBox.onchange = () => { pushUndo(); if (fogBox.checked) m.fog = true; else delete m.fog; saveDraft(); renderCheck(); }; // tắt thì bỏ hẳn trường, file bản đồ cũ giữ nguyên
+  fogBox.onchange = () => { pushUndo(); if (fogBox.checked === fogDefault(m)) delete m.fog; else m.fog = fogBox.checked; saveDraft(); renderCheck(); }; // giống mặc định của màn thì không ghi vào file, đổi vùng hay màn sau này vẫn theo mặc định mới
   const note = $<HTMLTextAreaElement>('mNote');
   note.onchange = () => { pushUndo(); m.note = note.value; saveDraft(); };
   $('right').querySelectorAll<HTMLInputElement>('[data-food]').forEach(el => el.onchange = () => { pushUndo(); m.startFood[el.dataset.food as Side] = +el.value || 0; saveDraft(); renderCheck(); });

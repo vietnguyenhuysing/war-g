@@ -5,6 +5,7 @@ import { approachTiles, attack, buildingAt, buy, capture, endTurn, forecast, mov
 const noDodge = () => 0.999;
 const blank = (): State => {
   const s = newGame();
+  s.fog = false; // bài thử luật thường: tắt sương mù (màn 4 có sương mù, D-124)
   s.units = [];
   return s;
 };
@@ -46,6 +47,7 @@ describe('sát thương (chi-so-dot-dau.md phần 4)', () => {
 describe('di chuyển', () => {
   it('xe bánh không vào đồ đạc, bộ binh leo được', () => {
     const s = newGame();
+    s.fog = false;
     const cho = unitAt(s, 8, 13)!;
     const kien = unitAt(s, 6, 13)!;
     expect(reachable(s, cho).has('8,11')).toBe(false); // kệ
@@ -94,6 +96,7 @@ describe('chiếm nhà, gọi quân, lượt', () => {
   });
   it('lượt 1 nhận lương thực từ nhà; quân mới gọi phải chờ lượt sau', () => {
     const s = newGame();
+    s.fog = false;
     expect(s.food['trong-nha']).toBe(4000); // nhà lớn 3.000 + nhà nhỏ 1.000
     expect(s.fuel['trong-nha']).toBe(10);
     const u = buy(s, buildingAt(s, 6, 14)!, 'kien')!;
@@ -286,5 +289,19 @@ describe('sương mù (I-669 đến I-671)', () => {
     const k = spawn(s, 'kien', 'trong-nha', 5, 13);
     spawn(s, 'chuot-cong', 'ngoai-vuon', 5, 11); // cách 2, thấy
     expect(reachable(s, k).has('5,11')).toBe(false);
+  });
+});
+
+describe('màn nào có sương mù (D-124)', () => {
+  it('mọi màn có sương mù trừ màn 1 và 2 của vùng 1; file ghi rõ thì theo file', async () => {
+    const { fogDefault, fogOf } = await import('../src/core/mapdef');
+    expect(fogDefault({ region: 1, stage: 1 })).toBe(false);
+    expect(fogDefault({ region: 1, stage: 2 })).toBe(false);
+    expect(fogDefault({ region: 1, stage: 3 })).toBe(true);
+    expect(fogDefault({ region: 2, stage: 1 }), 'màn 1 của vùng khác vẫn có').toBe(true);
+    expect(fogDefault({ region: null, stage: null }), 'bản đồ chưa gắn màn').toBe(true);
+    expect(newGame().fog, 'màn 4 vùng 1').toBe(true);
+    const m = { ...(await import('../src/core/maps')).DEFAULT_MAP, fog: false };
+    expect(fogOf(m), 'file ghi tắt thì tắt').toBe(false);
   });
 });
