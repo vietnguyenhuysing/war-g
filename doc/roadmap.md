@@ -20,6 +20,7 @@ Gộp phase 0 và phase 1: một ván trọn vẹn trên bản đồ màn 4 vùn
 | Kế hoạch tối ưu chống nóng máy và danh sách kiểm tra game mobile: trang [Tối ưu điện thoại](toi-uu-mobile.md) | ưu tiên 1 xong (D-115): đứng yên không vẽ, tối đa 30 khung mỗi giây, tự lưu ván; còn lại là kế hoạch; chưa đo trên điện thoại thật |
 | Bài thử giao diện tự động (I-636) | xong: 6 bài (đi và chờ, huỷ nước đi, đánh, gọi quân, kết thúc lượt, soát chỗ hở) x 3 cỡ điện thoại |
 | Công cụ vẽ bản đồ (D-114) | xong, Claude đã thử vẽ, lưu và chơi thử bản đồ vừa vẽ |
+| Màn 4 máy gọi thêm quân, máy nhường nhà gọi quân (D-126) | xong, 1 bài thử máy; đo máy đấu máy 30 ván: Ngoài vườn thắng cả 30; chờ chủ dự án chơi thử độ khó |
 | Sương mù chỉ ở một số màn, mặc định không có (D-125, thay D-124) | xong, bài thử đổi theo; màn 4 trở lại không có sương mù |
 | Mọi màn có sương mù trừ màn 1, 2 vùng 1 (D-124, đã bị D-125 thay) | xong, 1 bài luật và 1 bài giao diện x 3 cỡ điện thoại; Claude đã xem màn 4 mở lại ván dở có sương mù |
 | Sương mù (I-669 đến I-672, I-663, D-123) | xong, 7 bài luật, 2 bài cho máy và 6 bài giao diện x 3 cỡ điện thoại; Claude đã xem trong trình duyệt. Màn 4 chưa bật sương mù: bật ở công cụ vẽ bản đồ |

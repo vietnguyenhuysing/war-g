@@ -274,3 +274,23 @@ describe('máy trong sương mù (I-663)', () => {
     }
   });
 });
+
+describe('máy nhường chỗ ở nhà gọi quân', () => {
+  it('quân giữ chỗ đứng trên nhà to bước ra để máy gọi quân ở đó; màn không cho gọi quân thì đứng yên', () => {
+    const mk = (aiBuy: boolean) => {
+      const s = aiTurn();
+      s.aiBuy = aiBuy;
+      s.food['ngoai-vuon'] = 10000;
+      s.fuel['ngoai-vuon'] = 50;
+      spawn(s, 'gau-meo', 'ngoai-vuon', 10, 0, 'giu-cho'); // nhà to ở (10,0)
+      spawn(s, 'kien', 'trong-nha', 5, 13);
+      return s;
+    };
+    const co = mk(true);
+    const acts = runAiTurn(co, seeded(3));
+    expect(acts.some(a => a.k === 'buy' && a.x === 10 && a.y === 0), 'gọi được quân ở nhà to').toBe(true);
+    const khong = mk(false);
+    runAiTurn(khong, seeded(3));
+    expect(khong.units.some(u => u.sp === 'gau-meo' && u.x === 10 && u.y === 0), 'không gọi quân thì giữ nguyên chỗ').toBe(true);
+  });
+});

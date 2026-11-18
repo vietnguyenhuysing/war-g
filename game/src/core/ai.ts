@@ -30,6 +30,7 @@ export const AI_CONFIG = {
   maxUnits: 14, // trần số quân của máy khi được gọi thêm
   winBonus: 1_000_000, // chiếm nốt nhà cuối cùng là thắng
   moveCost: 30, // mỗi lần đổi ô tốn chừng này điểm: không có lý do thì đứng yên, khỏi nhích qua nhích lại (lớn hơn nhiễu)
+  blockFactoryCost: 400, // đứng yên trên nhà gọi quân của mình thì bị trừ chừng này khi màn cho máy gọi quân: nhường chỗ để gọi quân mới (nhà có quân đứng thì không gọi được, I-509)
   guardIdleCost: 1500, // quân giữ chỗ đổi ô mà không để đánh, chiếm hay quay về nhà thì bị trừ chừng này: đứng vững ở vị trí, không trốn qua lại
   jitter: 25, // nhiễu nhỏ để máy không đi y hệt mỗi ván và để phá thế hoà điểm
   buyMinScore: 0.05, // điểm tối thiểu để chịu gọi một quân
@@ -122,6 +123,12 @@ const threatensMine = (ctx: Ctx, e: Unit) => {
   const b = buildingAt(ctx.s, e.x, e.y);
   return !!b && b.owner === ctx.side && sp(e).chiemNha;
 };
+
+/** Ô (x, y) là nhà gọi quân của phe máy. */
+function isFactory(ctx: Ctx, x: number, y: number): boolean {
+  const b = buildingAt(ctx.s, x, y);
+  return !!b && b.owner === ctx.side && BUILDING[b.kind].build;
+}
 
 /** Nhà chưa của mình gần u nhất (theo đường đi), dùng khi sương mù che hết địch. */
 function nearestTarget(ctx: Ctx, u: Unit, targets: Building[]): { x: number; y: number } | null {
@@ -244,7 +251,9 @@ function evalUnit(ctx: Ctx, u: Unit): Cand | null {
       if (d0 !== undefined && dt !== undefined) score += AI_CONFIG.progressPerStep * (d0 - dt);
       const moved = tx !== ox || ty !== oy;
       if (moved) score -= AI_CONFIG.moveCost;
-      if (moved && m === 'giu-cho' && opt.then.t === 'wait' && dist(tx, ty, hx, hy) >= dist(ox, oy, hx, hy)) score -= AI_CONFIG.guardIdleCost;
+      if (s.aiBuy && opt.then.t === 'wait' && isFactory(ctx, tx, ty)) score -= AI_CONFIG.blockFactoryCost;
+      // quân giữ chỗ bước ra khỏi nhà gọi quân để nhường chỗ thì không tính là bỏ vị trí
+      if (moved && m === 'giu-cho' && opt.then.t === 'wait' && dist(tx, ty, hx, hy) >= dist(ox, oy, hx, hy) && !(s.aiBuy && isFactory(ctx, ox, oy))) score -= AI_CONFIG.guardIdleCost;
       score += ctx.rng() * AI_CONFIG.jitter;
       if (!best || score > best.score) best = { u, x: tx, y: ty, then: opt.then, score };
     }
