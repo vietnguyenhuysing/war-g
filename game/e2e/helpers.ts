@@ -142,3 +142,11 @@ export const aiInfo = (page: Page) =>
     const sc = (window as any).__game.scene.getScene('battle');
     return { aiSide: sc.aiSide as string | null, steps: sc.aiStats.steps as number, maxMs: sc.aiStats.maxMs as number };
   });
+
+/** Chạm nút ⚠ (bật tắt vùng nguy hiểm của địch) trong hàng nút thường, giữa Hoàn tác và Kết thúc lượt. */
+export async function tapThreat(page: Page) {
+  const L = await page.evaluate(() => (window as any).__game.scene.getScene('battle').layoutInfo());
+  const p = await gameToPage(page, L.BX + 162 + 44, L.H - L.GAP - L.BTN_H / 2);
+  await page.mouse.click(p.x, p.y);
+  await settle(page);
+}

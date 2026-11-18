@@ -7,7 +7,7 @@ import { DEFAULT_MAP, newGame } from '../core/maps';
 import { MapDef } from '../core/mapdef';
 import {
   Approach, Building, State, Unit, approachTiles, attack, attackTargets, buildable, buildingAt, buy, canCapture, capture, clone, endTurn,
-  forecast, key, maxHp, moveUnit, pathTo, reachable, roundsLeft, soCon, sp, thuOf, unitAt, wait,
+  canHit, forecast, key, maxHp, moveUnit, pathTo, reachable, roundsLeft, soCon, sp, threatOf, thuOf, unitAt, wait,
 } from '../core/rules';
 
 // Đo theo hướng dẫn chạm của Apple (44 điểm) và Google (48 dp): máy rộng 375 điểm thì 1 điểm khoảng 1,92 đơn vị game,
@@ -24,6 +24,7 @@ const GAP = 10;
 let VH = H - BY - INFO_H - BTN_H - 3 * GAP;
 export function setHeight(h: number) { H = h; VH = H - BY - INFO_H - BTN_H - 3 * GAP; }
 const SAVE_KEY = 'bay-thu-van-dang-choi';
+const THREAT_KEY = 'bay-thu-vung-nguy-hiem'; // '1' khi người chơi bật hiện vùng nguy hiểm của địch (I-660)
 const SAVE_VERSION = 2; // tăng số này khi đổi dạng dữ liệu của trận, để ván lưu cũ không làm game hỏng
 const MODE_KEY = 'bay-thu-che-do'; // 'may' hoặc 'hai-nguoi': lần chọn gần nhất ở menu ⋯
 const IDLE_MS = 600; // không có thao tác quá lâu chừng này thì vòng vẽ nghỉ (I-641)
@@ -131,6 +132,7 @@ export class BattleScene extends Phaser.Scene {
     // App chạy ngầm: Phaser tự dừng vòng vẽ và âm thanh; mình lưu ván (I-642)
     this.game.events.on(Phaser.Core.Events.HIDDEN, () => this.saveGame());
     this.game.events.on(Phaser.Core.Events.VISIBLE, () => { this.wake(); const r = this.aiResume; this.aiResume = null; r?.(); });
+    try { this.threatOn = localStorage.getItem(THREAT_KEY) === '1'; } catch { /* không đọc được thì để tắt */ }
     this.aiSide = this.readAiSide();
     if (import.meta.env.DEV) { const ms = new URLSearchParams(location.search).get('aiMs'); if (ms !== null) BattleScene.aiStepMs = Math.max(0, Number(ms) || 0); }
     this.mode = this.aiSide ? { k: 'idle' } : { k: 'handoff' };
@@ -508,6 +510,9 @@ export class BattleScene extends Phaser.Scene {
     const s = this.s, m = this.mode;
     const reach = m.k === 'select' ? m.reach : null;
     const enemyReach = this.enemyReach;
+    const showThreat = this.threatOn && !s.winner && m.k !== 'ai' && m.k !== 'handoff' && s.side !== this.aiSide; // lượt của máy thì không có "địch" nào để người chơi canh
+    const threat = showThreat ? this.threatMap(m.k === 'select' || m.k === 'action' || m.k === 'target' ? m.u : undefined) : null;
+    this.lastThreat = threat;
     // Đang chọn quân: kẻ địch đánh được ngay từ chỗ đứng được viền đỏ, chạm vào là đánh (I-664)
     const targets = m.k === 'target' ? m.targets : m.k === 'select' ? attackTargets(s, m.u) : [];
     // Nền vùng bản đồ: khe giữa các ô thành đường kẻ ô; ngoài vùng này mới là nền game (trắng khi chạy dev, I-634)
@@ -539,6 +544,8 @@ export class BattleScene extends Phaser.Scene {
       }
       if (reach?.has(key(x, y))) this.addB(this.add.rectangle(px, py, TILE - 2, TILE - 2, 0x2f81f7, 0.35).setOrigin(0));
       else if (enemyReach?.has(key(x, y))) this.addB(this.add.rectangle(px, py, TILE - 2, TILE - 2, 0xe5534b, 0.25).setOrigin(0));
+      const th = threat?.get(key(x, y));
+      if (th) this.addB(this.add.rectangle(px, py, TILE - 2, TILE - 2, 0xd1242f, th >= 3 ? 0.46 : th === 2 ? 0.34 : 0.22).setOrigin(0)); // vùng nguy hiểm, đậm dần theo số quân địch
     }
     for (const u of s.units) this.drawUnit(u, targets.includes(u), m.k === 'target' && m.pick === u);
     if (m.k === 'select') { // viền cam: địch ở xa, chạm vào thì quân tự đi tới đánh (I-666)
@@ -612,7 +619,8 @@ export class BattleScene extends Phaser.Scene {
       return row(items);
     }
     const busy = m.k === 'handoff' || m.k === 'ai' || !!this.s.winner;
-    this.button(BX, y, 250, BTN_H, '↶ Hoàn tác', () => this.doUndo(), { enabled: !busy && (this.undo.length > 0 || !!this.pendingUndo), size: 28 });
+    this.button(BX, y, 150, BTN_H, '↶ Hoàn tác', () => this.doUndo(), { enabled: !busy && (this.undo.length > 0 || !!this.pendingUndo), size: 26 });
+    this.button(BX + 162, y, 88, BTN_H, '⚠', () => this.toggleThreat(), { color: this.threatOn ? 0x9e2a2b : 0x30363d, enabled: !busy, size: 40 }); // bật tắt vùng nguy hiểm của địch (I-660)
     this.button(BX + 262, y, VW - 262, BTN_H, 'Kết thúc lượt ▶', () => this.endTurn(), { color: 0x238636, enabled: !busy, size: 30 });
   }
 
@@ -680,6 +688,31 @@ export class BattleScene extends Phaser.Scene {
     this.add2(this.add.text(W / 2, H / 2 - 90, msg, txt(48, '#ffffff', true)).setOrigin(0.5));
     this.add2(this.add.text(W / 2, H / 2 - 20, 'Chiếm hết nhà trên bản đồ', txt(28, '#8b949e')).setOrigin(0.5));
     this.button(W / 2 - 160, H - BTN_H - GAP - 40, 320, BTN_H, '↺ Ván mới', () => this.newGame(), { color: 0x238636, size: 30 });
+  }
+
+  // ---------- vùng nguy hiểm của địch (I-660) ----------
+  threatOn = false; // đang bật hiện vùng nguy hiểm; nhớ lại giữa các lần mở game
+  lastThreat: Map<string, number> | null = null; // vùng vừa vẽ (ô -> số quân địch đánh tới được), cho bài thử
+
+  /**
+   * Mọi ô mà quân địch đánh trúng được ở lượt của chúng: ô nào càng nhiều quân địch tới được thì số càng lớn.
+   * Có quân đang chọn (target) thì chỉ tính những quân địch đánh được loài đó, vì quân địch không đánh được nó thì không nguy hiểm với nó.
+   */
+  threatMap(target?: Unit): Map<string, number> {
+    const s = this.s, out = new Map<string, number>();
+    for (const e of s.units) {
+      if (e.side === s.side) continue;
+      if (target ? !canHit(e, target) : sp(e).cong <= 0) continue; // không có quân đang chọn thì bỏ quân không biết đánh (máy bay vận chuyển)
+      for (const k of threatOf(s, e)) out.set(k, (out.get(k) ?? 0) + 1);
+    }
+    return out;
+  }
+
+  toggleThreat() {
+    this.threatOn = !this.threatOn;
+    try { localStorage.setItem(THREAT_KEY, this.threatOn ? '1' : '0'); } catch { /* không lưu được thì thôi */ }
+    this.info = this.threatOn ? 'Vùng đỏ: chỗ địch đánh tới được ở lượt của chúng, càng đậm càng nhiều quân. Chọn quân thì chỉ tính địch đánh được quân đó.' : '';
+    this.redraw();
   }
 
   // ---------- điều khiển ----------

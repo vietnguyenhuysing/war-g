@@ -10,7 +10,7 @@
 import { AiMode, BUILDING, KieuDi, SPECIES, Side, Species } from './data';
 import {
   Building, Rng, State, Unit, attack, buildable, buildingAt, buy, canHit, capture, counterPct, endTurn, forecast, inside, key,
-  maxHp, moveCost, moveUnit, rawDamage, reachable, soCon, sp, unitAt, wait,
+  maxHp, moveCost, moveUnit, rawDamage, reachable, soCon, sp, threatOf, unitAt, wait,
 } from './rules';
 
 /** Mọi số của máy ở một chỗ để chỉnh sau khi chơi thử (D-032). */
@@ -82,14 +82,7 @@ function makeCtx(s: State, rng: Rng): Ctx {
   const mine = s.units.filter(u => u.side === side);
   const enemies = s.units.filter(u => u.side !== side);
   const attackable = new Map<number, Set<string>>();
-  for (const e of enemies) {
-    const set = new Set<string>();
-    for (const k of reachable(s, e).keys()) {
-      const [x, y] = k.split(',').map(Number);
-      for (const [dx, dy] of DIRS) if (inside(s, x + dx, y + dy)) set.add(key(x + dx, y + dy));
-    }
-    attackable.set(e.uid, set);
-  }
+  for (const e of enemies) attackable.set(e.uid, threatOf(s, e));
   const patience = Math.max(AI_CONFIG.patienceFloor, 1 - Math.max(0, s.round - AI_CONFIG.patienceFromRound) * AI_CONFIG.patienceStep);
   const ctx: Ctx = { s, side, rng, mine, ready: mine.filter(u => !u.done && !u.fresh), enemies, attackable, fields: new Map(), goals: new Map(), patience };
   assignGoals(ctx);

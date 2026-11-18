@@ -83,6 +83,16 @@ function explore(s: State, u: Unit) {
 /** Các ô đi tới được (kể cả ô đang đứng), giá trị là số bước đã tốn. Đi xuyên quân mình, không xuyên quân địch. */
 export function reachable(s: State, u: Unit): Map<string, number> { return explore(s, u).out; }
 
+/** Các ô mà u đánh trúng được ở lượt của nó: mọi ô kề với ô nó đi tới được (I-660). Máy cũng dùng đúng hàm này để tính rủi ro, người chơi xem "vùng nguy hiểm" cũng từ đây. */
+export function threatOf(s: State, u: Unit): Set<string> {
+  const out = new Set<string>();
+  for (const k of reachable(s, u).keys()) {
+    const [x, y] = k.split(',').map(Number);
+    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) if (inside(s, x + dx, y + dy)) out.add(key(x + dx, y + dy));
+  }
+  return out;
+}
+
 /** Đường đi rẻ nhất từ chỗ quân đang đứng tới (x, y), liệt kê từng ô, gồm cả ô xuất phát và ô tới (cho hiệu ứng đi, I-668). Không tới được thì null. */
 export function pathTo(s: State, u: Unit, x: number, y: number): { x: number; y: number }[] | null {
   const { out, prev } = explore(s, u);

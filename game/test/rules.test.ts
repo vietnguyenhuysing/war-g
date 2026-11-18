@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { newGame } from '../src/core/maps';
-import { approachTiles, attack, buildingAt, buy, capture, endTurn, forecast, moveCost, moveUnit, pathTo, reachable, sp, soCon, spawn, State, unitAt } from '../src/core/rules';
+import { approachTiles, attack, buildingAt, buy, capture, endTurn, forecast, moveCost, moveUnit, pathTo, reachable, sp, soCon, spawn, State, threatOf, unitAt } from '../src/core/rules';
 
 const noDodge = () => 0.999;
 const blank = (): State => {
@@ -192,5 +192,31 @@ describe('đường đi từng ô (I-668)', () => {
     spawn(s, 'kien', 'trong-nha', 5, 12);
     const p = pathTo(s, meo, 5, 11)!;
     expect(p.length).toBe(3);
+  });
+});
+
+describe('vùng đánh tới được của một quân (I-660)', () => {
+  const flat = (): State => {
+    const s = blank();
+    s.buildings = [];
+    s.terrain = s.terrain.map(r => r.map(() => 'san' as const));
+    return s;
+  };
+  it('là các ô kề với mọi ô quân đó đi tới được: kiến bước 3 đánh tới cách 4 ô, không tới 5 ô', () => {
+    const s = flat();
+    const kien = spawn(s, 'kien', 'ngoai-vuon', 5, 8);
+    const t = threatOf(s, kien);
+    expect(t.has('5,4'), 'cách 4 ô').toBe(true);
+    expect(t.has('9,8'), 'cách 4 ô theo chiều ngang').toBe(true);
+    expect(t.has('5,3'), 'cách 5 ô thì không').toBe(false);
+    expect(t.has('7,6'), 'cách 4 ô theo đường chéo').toBe(true);
+    expect(t.has('8,6'), 'cách 5 ô theo đường chéo thì không').toBe(false);
+  });
+  it('bị chặn kín thì chỉ đánh được các ô sát mình', () => {
+    const s = flat();
+    const kien = spawn(s, 'kien', 'ngoai-vuon', 0, 0);
+    spawn(s, 'kien', 'trong-nha', 1, 0);
+    spawn(s, 'kien', 'trong-nha', 0, 1);
+    expect([...threatOf(s, kien)].sort()).toEqual(['0,1', '1,0']);
   });
 });
