@@ -13,7 +13,9 @@ const fitHeight = () => Math.round(Math.min(1800, Math.max(1200, (W * el.clientH
 async function start() {
   setHeight(fitHeight());
   const id = new URLSearchParams(location.search).get('map');
-  if (id) {
+  if (import.meta.env.DEV && id === 'bai-thu') { // bản đồ cố định cho bài thử giao diện (game/test/ban-do-bai-thu.json), không đổi khi sửa màn 4 thật
+    BattleScene.startMap = (await import('../test/ban-do-bai-thu.json')).default as unknown as MapDef;
+  } else if (id) {
     try {
       const r = await fetch('/api/maps/' + encodeURIComponent(id));
       if (r.ok) BattleScene.startMap = (await r.json()) as MapDef;

@@ -1,0 +1,149 @@
+{
+  "id": "bai-thu",
+  "name": "Bản đồ cho bài thử (đừng sửa: bài thử dựa vào chỗ đứng của quân ở đây)",
+  "region": null,
+  "stage": null,
+  "variant": "de",
+  "w": 12,
+  "h": 16,
+  "terrain": [
+    "............",
+    "............",
+    "............",
+    "..........g.",
+    ".g.#....#...",
+    "...#....#...",
+    "...#..g.#...",
+    ".....tt.....",
+    ".....tt.....",
+    "...#.g..#...",
+    "...#....#...",
+    "...#....#.g.",
+    ".g..........",
+    "............",
+    "............",
+    "............"
+  ],
+  "buildings": [
+    {
+      "kind": "to",
+      "x": 10,
+      "y": 0,
+      "owner": "ngoai-vuon"
+    },
+    {
+      "kind": "lon",
+      "x": 5,
+      "y": 1,
+      "owner": "ngoai-vuon"
+    },
+    {
+      "kind": "nho",
+      "x": 2,
+      "y": 2,
+      "owner": "ngoai-vuon"
+    },
+    {
+      "kind": "xang",
+      "x": 2,
+      "y": 7,
+      "owner": null
+    },
+    {
+      "kind": "xang",
+      "x": 9,
+      "y": 8,
+      "owner": null
+    },
+    {
+      "kind": "nho",
+      "x": 9,
+      "y": 13,
+      "owner": "trong-nha"
+    },
+    {
+      "kind": "lon",
+      "x": 6,
+      "y": 14,
+      "owner": "trong-nha"
+    },
+    {
+      "kind": "to",
+      "x": 2,
+      "y": 11,
+      "owner": null
+    }
+  ],
+  "units": [
+    {
+      "sp": "kien",
+      "x": 6,
+      "y": 13
+    },
+    {
+      "sp": "cho",
+      "x": 8,
+      "y": 13
+    },
+    {
+      "sp": "meo",
+      "x": 5,
+      "y": 13
+    },
+    {
+      "sp": "meo",
+      "x": 7,
+      "y": 13
+    },
+    {
+      "sp": "chuot-cong",
+      "x": 4,
+      "y": 2
+    },
+    {
+      "sp": "chuot-cong",
+      "x": 6,
+      "y": 2
+    },
+    {
+      "sp": "soc",
+      "x": 5,
+      "y": 3
+    },
+    {
+      "sp": "soc",
+      "x": 7,
+      "y": 3
+    },
+    {
+      "sp": "gau-meo",
+      "x": 10,
+      "y": 0,
+      "ai": "giu-cho"
+    }
+  ],
+  "startFood": {
+    "trong-nha": 0,
+    "ngoai-vuon": 0
+  },
+  "startFuel": {
+    "trong-nha": 0,
+    "ngoai-vuon": 0
+  },
+  "turnLimit": 99,
+  "canBuild": {
+    "trong-nha": [
+      "Bộ binh",
+      "Xe jeep",
+      "Xe tăng"
+    ],
+    "ngoai-vuon": [
+      "Bộ binh",
+      "Xe jeep",
+      "Xe tăng"
+    ]
+  },
+  "aiBuy": true,
+  "win": "Chiếm hết nhà",
+  "note": "Bản sao màn 4 vùng 1 ngày 2026-11-19 (có nhà to vô chủ ở (2,11)), dùng cho bài thử luật và giao diện. Sửa màn 4 thật thì không ảnh hưởng tới đây."
+}

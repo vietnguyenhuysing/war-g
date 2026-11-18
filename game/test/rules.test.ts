@@ -1,10 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { newGame } from '../src/core/maps';
+import { testGame } from './ban-do-bai-thu';
 import { approachTiles, attack, buildingAt, buy, capture, endTurn, forecast, moveCost, moveUnit, pathTo, reachable, sightOf, canSee, sp, soCon, spawn, State, threatOf, unitAt } from '../src/core/rules';
 
 const noDodge = () => 0.999;
 const blank = (): State => {
-  const s = newGame();
+  const s = testGame();
   s.fog = false; // bài thử luật thường: chắc chắn không có sương mù
   s.units = [];
   return s;
@@ -46,7 +47,7 @@ describe('sát thương (chi-so-dot-dau.md phần 4)', () => {
 
 describe('di chuyển', () => {
   it('xe bánh không vào đồ đạc, bộ binh leo được', () => {
-    const s = newGame();
+    const s = testGame();
     s.fog = false;
     const cho = unitAt(s, 8, 13)!;
     const kien = unitAt(s, 6, 13)!;
@@ -95,7 +96,7 @@ describe('chiếm nhà, gọi quân, lượt', () => {
     expect(s.food['trong-nha']).toBe(food + 4000 - 200);
   });
   it('lượt 1 nhận lương thực từ nhà; quân mới gọi phải chờ lượt sau', () => {
-    const s = newGame();
+    const s = testGame();
     s.fog = false;
     expect(s.food['trong-nha']).toBe(4000); // nhà lớn 3.000 + nhà nhỏ 1.000
     expect(s.fuel['trong-nha']).toBe(10);

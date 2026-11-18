@@ -2,11 +2,12 @@ import { describe, expect, it } from 'vitest';
 import { AI_CONFIG, applyAction, nextAction, runAiTurn, seeded } from '../src/core/ai';
 import { speciesById } from '../src/core/data';
 import { newGame } from '../src/core/maps';
+import { testGame } from './ban-do-bai-thu';
 import { State, Unit, buildingAt, endTurn, spawn } from '../src/core/rules';
 
 // Bản đồ màn 4 (12 x 16). Ô dùng trong bài thử: sàn ở (5,5), (5,6), (4,5), (2,6), (10,1), (10,2); nguồn xăng trung lập ở (2,7) và (9,8)
 const aiTurn = (): State => {
-  const s = newGame();
+  const s = testGame();
   s.fog = false; // bài thử máy thường: chắc chắn không có sương mù
   s.units = [];
   s.side = 'ngoai-vuon'; // lượt của máy
@@ -211,7 +212,7 @@ describe('máy đấu máy', () => {
   };
 
   const play = (seed: number, aiBuy: boolean) => {
-    const s = newGame();
+    const s = testGame();
     s.fog = false; // số liệu tự đánh ở vung-1.md đo khi chưa có sương mù
     s.aiBuy = aiBuy;
     const rng = seeded(seed);
@@ -266,7 +267,7 @@ describe('máy trong sương mù (I-663)', () => {
 
   it('máy tự đánh cả ván có sương mù mà không lỗi, ván kết thúc', () => {
     for (let g = 0; g < 2; g++) {
-      const s = newGame();
+      const s = testGame();
       s.fog = true;
       const rng = seeded(100 + g);
       for (let i = 0; i < 2 * 99 && !s.winner; i++) runAiTurn(s, rng);
