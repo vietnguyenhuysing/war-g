@@ -19,7 +19,7 @@ export interface MapDef {
   turnLimit: number; // giới hạn lượt (D-102)
   canBuild: Record<Side, string[]>; // binh chủng gọi được
   aiBuy: boolean; // máy có được gọi thêm quân không (D-116); file cũ không ghi thì là không
-  fog?: boolean; // sương mù (I-669); không ghi thì theo fogDefault (D-124)
+  fog?: boolean; // sương mù (I-669); không ghi thì theo fogDefault (D-125: không có)
   win: string; // điều kiện thắng, ghi bằng lời (core game chỉ chạy "chiếm hết nhà")
   note: string;
 }
@@ -38,8 +38,8 @@ export function emptyMap(w: number, h: number): MapDef {
   };
 }
 
-/** Màn này mặc định có sương mù không (D-124): có, trừ các màn trong RULES.khongSuongMu. Bản đồ chưa gắn vùng và màn thì cũng có. */
-export const fogDefault = (m: Pick<MapDef, 'region' | 'stage'>): boolean => !(m.region && m.stage && RULES.khongSuongMu.includes(`${m.region}-${m.stage}`));
+/** Màn này mặc định có sương mù không (D-125): không; sương mù chỉ có ở màn đặc biệt hoặc bản khó, bật từng màn trong công cụ vẽ bản đồ. */
+export const fogDefault = (_m: Pick<MapDef, 'region' | 'stage'>): boolean => RULES.suongMuMacDinh;
 /** Sương mù của bản đồ: theo file nếu file ghi, không thì theo mặc định của màn. */
 export const fogOf = (m: MapDef): boolean => m.fog ?? fogDefault(m);
 

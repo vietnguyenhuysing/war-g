@@ -29,7 +29,7 @@ export async function settle(page: Page) {
 // Mặc định hai người chung máy (?ai=0) để các bài thử cũ giữ nguyên; bài thử máy đánh truyền ?ai=1
 export async function openGame(page: Page, url = '/?ai=0') {
   if (!/anim=/.test(url)) url += (url.includes('?') ? '&' : '?') + 'anim=0';
-  if (!/fog=/.test(url)) url += '&fog=0'; // màn 4 có sương mù (D-124); bài thử thường tắt đi, bài thử sương mù tự bật // bài thử thường tắt hiệu ứng đi từng ô (I-668) cho khỏi phải chờ; bài thử hiệu ứng tự truyền anim=1
+  if (!/fog=/.test(url)) url += '&fog=0'; // bài thử thường chắc chắn không có sương mù dù sau này bản đồ có bật; bài thử sương mù tự bật // bài thử thường tắt hiệu ứng đi từng ô (I-668) cho khỏi phải chờ; bài thử hiệu ứng tự truyền anim=1
   await page.goto(url);
   await page.waitForFunction(() => {
     const g = (window as any).__game;

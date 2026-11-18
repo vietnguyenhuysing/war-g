@@ -7,7 +7,7 @@ import { State, Unit, buildingAt, endTurn, spawn } from '../src/core/rules';
 // Bản đồ màn 4 (12 x 16). Ô dùng trong bài thử: sàn ở (5,5), (5,6), (4,5), (2,6), (10,1), (10,2); nguồn xăng trung lập ở (2,7) và (9,8)
 const aiTurn = (): State => {
   const s = newGame();
-  s.fog = false; // bài thử máy thường: tắt sương mù (màn 4 có sương mù, D-124)
+  s.fog = false; // bài thử máy thường: chắc chắn không có sương mù
   s.units = [];
   s.side = 'ngoai-vuon'; // lượt của máy
   return s;

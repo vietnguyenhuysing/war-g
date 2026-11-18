@@ -5,7 +5,7 @@ import { approachTiles, attack, buildingAt, buy, capture, endTurn, forecast, mov
 const noDodge = () => 0.999;
 const blank = (): State => {
   const s = newGame();
-  s.fog = false; // bài thử luật thường: tắt sương mù (màn 4 có sương mù, D-124)
+  s.fog = false; // bài thử luật thường: chắc chắn không có sương mù
   s.units = [];
   return s;
 };
@@ -292,16 +292,12 @@ describe('sương mù (I-669 đến I-671)', () => {
   });
 });
 
-describe('màn nào có sương mù (D-124)', () => {
-  it('mọi màn có sương mù trừ màn 1 và 2 của vùng 1; file ghi rõ thì theo file', async () => {
+describe('màn nào có sương mù (D-125)', () => {
+  it('mặc định không có; file bản đồ bật thì có', async () => {
     const { fogDefault, fogOf } = await import('../src/core/mapdef');
-    expect(fogDefault({ region: 1, stage: 1 })).toBe(false);
-    expect(fogDefault({ region: 1, stage: 2 })).toBe(false);
-    expect(fogDefault({ region: 1, stage: 3 })).toBe(true);
-    expect(fogDefault({ region: 2, stage: 1 }), 'màn 1 của vùng khác vẫn có').toBe(true);
-    expect(fogDefault({ region: null, stage: null }), 'bản đồ chưa gắn màn').toBe(true);
-    expect(newGame().fog, 'màn 4 vùng 1').toBe(true);
-    const m = { ...(await import('../src/core/maps')).DEFAULT_MAP, fog: false };
-    expect(fogOf(m), 'file ghi tắt thì tắt').toBe(false);
+    expect(fogDefault({ region: 1, stage: 4 })).toBe(false);
+    expect(newGame().fog, 'màn 4 vùng 1 chưa bật').toBe(false);
+    const m = { ...(await import('../src/core/maps')).DEFAULT_MAP, fog: true };
+    expect(fogOf(m), 'file ghi bật thì bật').toBe(true);
   });
 });

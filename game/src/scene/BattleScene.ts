@@ -103,7 +103,7 @@ export class BattleScene extends Phaser.Scene {
     try {
       const v = JSON.parse(localStorage.getItem(SAVE_KEY) ?? 'null');
       const st = v && v.v === SAVE_VERSION && v.sig === this.mapSig && v.state && !v.state.winner ? (v.state as State) : null;
-      if (st && st.fog === undefined) st.fog = fogOf(BattleScene.startMap ?? DEFAULT_MAP); // ván lưu từ trước khi có sương mù: theo bản đồ (D-124)
+      if (st) st.fog = fogOf(BattleScene.startMap ?? DEFAULT_MAP); // sương mù là của bản đồ, không phải của ván: luôn theo bản đồ hiện tại (D-125)
       return st;
     } catch { return null; }
   }

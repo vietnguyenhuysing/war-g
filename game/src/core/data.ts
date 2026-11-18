@@ -76,7 +76,7 @@ export const RULES = {
   luotToiDa: 99, // D-102
   hoiMoiPhanMuoiGia: 0.1, // mỗi phần mười máu hồi tốn 10% giá (D-029)
   nhaNhin: 1, // sương mù: nhà của mình sáng chính nó và các ô cách nó chừng này (I-670, đề xuất, chưa xác minh game gốc)
-  khongSuongMu: ['1-1', '1-2'], // D-124: mọi màn có sương mù trừ các màn này (vùng-màn), là hai màn dạy chơi đầu game; file bản đồ ghi rõ fog thì theo file
+  suongMuMacDinh: false, // D-125: màn không ghi gì thì không có sương mù; chỉ bật ở màn đặc biệt hoặc bản khó, đặt từng màn trong công cụ vẽ bản đồ
   nhinDoDac: 1, // sương mù: quân mặt đất đứng trên đồ đạc nhìn xa thêm chừng này ô (I-670; game gốc: bộ binh trên núi +3)
   // Binh chủng chưa làm trong core game (D-112): máy bay vận chuyển chưa chở được quân
   khongGoi: ['Máy bay vận chuyển'],
