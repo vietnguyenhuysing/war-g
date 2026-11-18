@@ -2,12 +2,12 @@
 // Từ trên xuống: thanh trạng thái, bản đồ, khung thông tin, hàng nút (doc/gameplay.md phần Màn hình).
 import Phaser from 'phaser';
 import { AiAction, applyAction, nextAction } from '../core/ai';
-import { BUILDING, RULES, SIDE_NAME, Side, TERRAIN, speciesById } from '../core/data';
+import { BUILDING, RULES, SIDE_NAME, Side, TERRAIN, other, speciesById } from '../core/data';
 import { DEFAULT_MAP, newGame } from '../core/maps';
 import { MapDef } from '../core/mapdef';
 import {
   Approach, Building, State, Unit, approachTiles, attack, attackTargets, buildable, buildingAt, buy, canCapture, capture, clone, endTurn,
-  canHit, forecast, key, maxHp, moveUnit, pathTo, reachable, roundsLeft, soCon, sp, threatOf, thuOf, unitAt, wait,
+  canHit, canSee, forecast, key, maxHp, moveUnit, pathTo, reachable, roundsLeft, sightOf, soCon, sp, threatOf, thuOf, unitAt, wait,
 } from '../core/rules';
 
 // Đo theo hướng dẫn chạm của Apple (44 điểm) và Google (48 dp): máy rộng 375 điểm thì 1 điểm khoảng 1,92 đơn vị game,
@@ -24,6 +24,7 @@ const GAP = 10;
 let VH = H - BY - INFO_H - BTN_H - 3 * GAP;
 export function setHeight(h: number) { H = h; VH = H - BY - INFO_H - BTN_H - 3 * GAP; }
 const SAVE_KEY = 'bay-thu-van-dang-choi';
+const FOG_INFO = 'Màn có sương mù: chỉ thấy quanh quân và nhà của mình. Quân địch nấp dưới gầm chỉ hiện khi có quân mình đứng sát.';
 const THREAT_KEY = 'bay-thu-vung-nguy-hiem'; // '1' khi người chơi bật hiện vùng nguy hiểm của địch (I-660)
 const SAVE_VERSION = 2; // tăng số này khi đổi dạng dữ liệu của trận, để ván lưu cũ không làm game hỏng
 const MODE_KEY = 'bay-thu-che-do'; // 'may' hoặc 'hai-nguoi': lần chọn gần nhất ở menu ⋯
@@ -119,6 +120,7 @@ export class BattleScene extends Phaser.Scene {
     const saved = this.loadGame();
     this.s = saved ?? newGame(BattleScene.startMap);
     if (saved) this.info = 'Đã mở lại ván đang chơi dở. Muốn chơi lại từ đầu thì vào ⋯ chọn Ván mới.';
+    else if (this.s.fog) this.info = FOG_INFO;
     // Đánh thức vòng vẽ khi có chạm, kéo, lăn chuột (sự kiện chạm vẫn được xử lý cả khi vòng vẽ đang nghỉ)
     for (const ev of ['pointerdown', 'pointermove', 'wheel', 'touchstart', 'touchmove']) this.game.canvas.addEventListener(ev, () => this.wake(), { passive: true });
     // Chạm vào màn hình trong lúc quân đang đi thì quân tới đích ngay (I-668)
@@ -302,6 +304,7 @@ export class BattleScene extends Phaser.Scene {
     }
     const u = s.units.find(x => x.uid === a.uid);
     if (!u) return this.aiLater(token, () => this.aiStep(token), 0);
+    if (!this.seenNow(u)) return this.aiLater(token, () => this.aiAct(token, a), 0); // quân trong sương mù: người chơi không thấy, đi luôn
     this.focusOn(u.x, u.y);
     this.setMode({ k: 'ai', focus: u.uid }); // khung cam quanh quân sắp đi
     this.aiLater(token, () => this.aiAct(token, a), Math.round(BattleScene.aiStepMs * 0.7));
@@ -310,24 +313,31 @@ export class BattleScene extends Phaser.Scene {
   aiAct(token: number, a: Extract<AiAction, { k: 'unit' }>) {
     const s = this.s, u = s.units.find(x => x.uid === a.uid);
     if (!u) return this.aiStep(token);
-    const name = sp(u).name, moved = a.x !== u.x || a.y !== u.y;
+    const name = sp(u).name, moved = a.x !== u.x || a.y !== u.y, seenBefore = this.seenNow(u);
     const go = () => { // áp nước đi vào luật sau khi quân đã trượt xong
       if (token !== this.aiToken) return;
       const logFrom = s.log.length;
       applyAction(s, a);
       const fresh = s.log.slice(logFrom);
+      const seenAfter = this.seenNow(u);
       if (a.then.t === 'attack') { this.aiTally.att++; this.info = `Máy: ${fresh[fresh.length - 1] ?? name + ' đánh'}.`; }
+      else if (!seenAfter) this.info = seenBefore ? `Máy: ${name} đi vào sương mù.` : 'Máy: có quân đi trong sương mù.'; // không lộ chỗ người chơi không thấy
       else if (a.then.t === 'capture') { this.aiTally.cap++; this.info = `Máy: ${fresh[fresh.length - 1] ?? name + ' chiếm nhà'}.`; }
-      else if (moved) { this.aiTally.move++; this.info = `Máy: ${name} đi tới (${a.x + 1}, ${a.y + 1}).`; }
+      else if (moved) { this.aiTally.move++; this.info = `Máy: ${name} đi tới (${u.x + 1}, ${u.y + 1}).`; }
       else this.info = `Máy: ${name} đứng yên.`;
-      this.focusOn(a.x, a.y);
+      if (seenAfter) this.focusOn(u.x, u.y);
       this.setMode({ k: 'ai', focus: a.uid });
       this.saveGame();
       if (s.winner) { this.aiToken++; return; }
       this.aiLater(token, () => this.aiStep(token), BattleScene.aiStepMs);
     };
     // Máy đi thì người chơi thấy quân trượt qua từng ô; quân còn ở chỗ cũ trong luật tới khi trượt xong
-    this.startSlide(u, moved ? pathTo(s, u, a.x, a.y) : null, { x: u.x, y: u.y }, go, true);
+    let path = moved && seenBefore ? pathTo(s, u, a.x, a.y) : null; // quân đang trong sương mù thì không diễn cảnh đi
+    if (path && s.fog) { // máy cũng có thể bị quân của người chơi nấp chặn: chỉ trượt tới chỗ sẽ dừng
+      const j = path.findIndex((p, i) => i > 0 && s.units.some(o => o.side !== u.side && o.x === p.x && o.y === p.y));
+      if (j > 0) path = path.slice(0, j);
+    }
+    this.startSlide(u, path, { x: u.x, y: u.y }, go, true);
   }
 
   /** Hết việc: đổi lượt về người chơi, đưa khung nhìn về nhà mình, tóm tắt máy vừa làm gì. */
@@ -398,8 +408,10 @@ export class BattleScene extends Phaser.Scene {
       const b = buildingAt(s, tx, ty);
       g.fillStyle(b ? (b.owner ? COLOR[b.owner] : 0xf3ecd8) : TERRAIN_COLOR[s.terrain[ty][tx]], 1);
       g.fillRect(x + tx * k, y + ty * k, k, k);
+      if (this.sight && !this.sight.has(key(tx, ty))) g.fillStyle(0x1b1f24, 0.6).fillRect(x + tx * k, y + ty * k, k, k); // sương mù
     }
     for (const u of s.units) {
+      if (!this.seen(u)) continue;
       const ux = x + (u.x + 0.5) * k, uy = y + (u.y + 0.5) * k, r1 = Math.max(5, k * 0.48), r2 = Math.max(3.5, k * 0.36);
       if (u.side === 'trong-nha') g.fillStyle(0xffffff, 1).fillCircle(ux, uy, r1).fillStyle(COLOR[u.side], 1).fillCircle(ux, uy, r2);
       else g.fillStyle(0xffffff, 1).fillRect(ux - r1, uy - r1, 2 * r1, 2 * r1).fillStyle(COLOR[u.side], 1).fillRect(ux - r2, uy - r2, 2 * r2, 2 * r2);
@@ -456,6 +468,7 @@ export class BattleScene extends Phaser.Scene {
   // ---------- vẽ ----------
   redraw() {
     this.wake();
+    this.sight = sightOf(this.s, this.viewer); // sương mù: các ô người chơi đang thấy (null là thấy hết)
     this.layer?.destroy();
     this.board?.destroy();
     this.board = this.add.container(0, 0);
@@ -490,7 +503,7 @@ export class BattleScene extends Phaser.Scene {
     this.add2(this.add.text(46, 12, side === this.aiSide ? `Máy: ${SIDE_NAME[side]}` : `Lượt của ${SIDE_NAME[side]}`, txt(32, '#ffffff', true)));
     const left = roundsLeft(s);
     if (this.mode.k === 'ai') this.add2(this.add.text(46, 56, '🤖 Máy đang chơi…', { ...txt(28, '#ffd33d', true), fontFamily: `${FONT}, ${EMOJI}` }));
-    else this.add2(this.add.text(46, 56, `Còn ${left} lượt`, txt(28, left <= 10 ? '#ff8a80' : '#c9d1d9')));
+    else this.add2(this.add.text(46, 56, `Còn ${left} lượt${s.fog ? ' · có sương mù' : ''}`, txt(28, left <= 10 ? '#ff8a80' : '#c9d1d9'))); // biểu tượng sương mù không có trong phông emoji của nhiều máy nên ghi chữ
     const rx = W - BX - 88 - 14;
     this.add2(this.add.text(rx, 12, `🌾 ${s.food[side].toLocaleString('vi-VN')}`, { ...txt(32, '#ffe08a', true), fontFamily: EMOJI }).setOrigin(1, 0));
     this.add2(this.add.text(rx, 56, `⛽ ${s.fuel[side]}/${RULES.khoXangMax}`, { ...txt(28, '#c9d1d9'), fontFamily: EMOJI }).setOrigin(1, 0));
@@ -537,7 +550,7 @@ export class BattleScene extends Phaser.Scene {
         }
         this.addB(this.add.text(px + 3, py + 1, BUILDING[b.kind].icon, { fontFamily: EMOJI, fontSize: '30px', resolution: 2 }));
         const full = BUILDING[b.kind].hp;
-        if (b.hp < full) {
+        if (b.hp < full && (!this.sight || this.sight.has(key(x, y)))) { // ô trong sương mù thì không thấy nhà đang bị chiếm tới đâu
           this.addB(this.add.rectangle(px + 4, py + TILE - 12, TILE - 10, 7, 0x444444).setOrigin(0));
           this.addB(this.add.rectangle(px + 4, py + TILE - 12, (TILE - 10) * (b.hp / full), 7, 0xff9800).setOrigin(0));
         }
@@ -546,8 +559,9 @@ export class BattleScene extends Phaser.Scene {
       else if (enemyReach?.has(key(x, y))) this.addB(this.add.rectangle(px, py, TILE - 2, TILE - 2, 0xe5534b, 0.25).setOrigin(0));
       const th = threat?.get(key(x, y));
       if (th) this.addB(this.add.rectangle(px, py, TILE - 2, TILE - 2, 0xd1242f, th >= 3 ? 0.46 : th === 2 ? 0.34 : 0.22).setOrigin(0)); // vùng nguy hiểm, đậm dần theo số quân địch
+      if (this.sight && !this.sight.has(key(x, y))) this.addB(this.add.rectangle(px - 1, py - 1, TILE, TILE, 0x1b1f24, 0.55).setOrigin(0)); // sương mù (I-669)
     }
-    for (const u of s.units) this.drawUnit(u, targets.includes(u), m.k === 'target' && m.pick === u);
+    for (const u of s.units) if (this.seen(u)) this.drawUnit(u, targets.includes(u), m.k === 'target' && m.pick === u);
     if (m.k === 'select') { // viền cam: địch ở xa, chạm vào thì quân tự đi tới đánh (I-666)
       for (const uid of m.soon.keys()) {
         const e = s.units.find(x => x.uid === uid);
@@ -557,7 +571,7 @@ export class BattleScene extends Phaser.Scene {
         this.addB(this.add.text(px + 4, py + 2, '⚔', { ...txt(26, '#ff9800', true), fontFamily: `${FONT}, ${EMOJI}` }).setStroke('#ffffff', 4));
       }
     }
-    const aiFocus = m.k === 'ai' && m.focus !== undefined ? s.units.find(u => u.uid === m.focus) : undefined;
+    const aiFocus = m.k === 'ai' && m.focus !== undefined ? s.units.find(u => u.uid === m.focus && this.seen(u)) : undefined;
     const sel = m.k === 'select' || m.k === 'action' || m.k === 'target' ? m.u : aiFocus;
     if (sel && !this.slide) { // đang trượt thì chưa vẽ khung quanh quân
       const { px, py } = this.tileXY(sel.x, sel.y);
@@ -632,12 +646,12 @@ export class BattleScene extends Phaser.Scene {
     const b = canCapture(this.s, u);
     if (b) items.push([`🚩 Chiếm`, () => this.commit(() => capture(this.s, u), true), 0x9a6700]);
     items.push(['✋ Chờ', () => { this.commit(() => wait(this.s, u), true); this.info = ''; this.redraw(); }]);
-    items.push(['✕ Huỷ', () => this.cancelMove()]);
+    if (this.pendingUndo) items.push(['✕ Huỷ', () => this.cancelMove()]); // sương mù: đi rồi thấy thêm địch thì không huỷ được (I-672)
     return items;
   }
 
   backToAction(u: Unit) {
-    this.info = `${sp(u).name}: chọn việc làm tiếp. "Huỷ" để đi lại.`;
+    this.info = `${sp(u).name}: chọn việc làm tiếp.` + this.undoNote;
     this.setMode({ k: 'action', u });
   }
 
@@ -671,7 +685,7 @@ export class BattleScene extends Phaser.Scene {
 
   drawHandoff() {
     const s = this.s;
-    this.add2(this.add.rectangle(0, 0, W, H, 0x0d1117, 0.92).setOrigin(0).setInteractive().on('pointerup', () => this.setMode({ k: 'idle' })));
+    this.add2(this.add.rectangle(0, 0, W, H, 0x0d1117, s.fog ? 1 : 0.92).setOrigin(0).setInteractive().on('pointerup', () => this.setMode({ k: 'idle' }))); // sương mù: che kín, người sau không nhìn được bản đồ của người trước
     const cy = H / 2;
     this.add2(this.add.circle(W / 2, cy - 140, 70, COLOR[s.side]));
     this.add2(this.add.text(W / 2, cy - 10, `Vòng ${s.round}: lượt của ${SIDE_NAME[s.side]}`, txt(38, '#ffffff', true)).setOrigin(0.5));
@@ -690,6 +704,51 @@ export class BattleScene extends Phaser.Scene {
     this.button(W / 2 - 160, H - BTN_H - GAP - 40, 320, BTN_H, '↺ Ván mới', () => this.newGame(), { color: 0x238636, size: 30 });
   }
 
+  // ---------- sương mù (I-669 đến I-672) ----------
+  sight: Set<string> | null = null; // các ô người chơi đang thấy ở lần vẽ gần nhất; null là bản đồ không có sương mù
+
+  /** Phe mà màn hình đang cho xem: chơi với máy thì luôn là phe của người, hai người chung máy thì phe đang đi. */
+  get viewer(): Side { return this.aiSide ? other(this.aiSide) : this.s.side; }
+
+  /** Người chơi có thấy quân u trên màn hình không (theo lần vẽ gần nhất, đúng cái đang hiện). */
+  seen(u: Unit) { return canSee(this.s, this.viewer, u, this.sight); }
+
+  /** Như seen nhưng tính lại theo thế cờ hiện tại (sau khi vừa đi, chưa vẽ lại). */
+  seenNow(u: Unit) { return canSee(this.s, this.viewer, u); }
+
+  seenEnemyIds() {
+    const sight = sightOf(this.s, this.viewer);
+    return new Set(this.s.units.filter(e => e.side !== this.viewer && canSee(this.s, this.viewer, e, sight)).map(e => e.uid));
+  }
+
+  /**
+   * Người chơi cho quân đi tới (x, y), quân trượt tới nơi rồi mới làm then. Sương mù: gặp quân địch nấp thì dừng trước nó và hết lượt;
+   * đi xong mà thấy thêm quân địch thì không cho "Huỷ" hay "Hoàn tác" nữa, kẻo đi dò rồi rút về (I-672).
+   */
+  movePlayer(mover: Unit, x: number, y: number, then: () => void) {
+    const s = this.s;
+    this.pendingUndo = clone(s);
+    const before = this.seenEnemyIds();
+    const path = pathTo(s, mover, x, y);
+    moveUnit(s, mover, x, y);
+    const i = path ? path.findIndex(p => p.x === mover.x && p.y === mover.y) : -1;
+    const shown = path && i >= 0 ? path.slice(0, i + 1) : null; // bị chặn thì chỉ trượt tới chỗ dừng
+    if (s.fog && (mover.done || [...this.seenEnemyIds()].some(id => !before.has(id)))) { this.pendingUndo = null; this.undo = []; }
+    this.mode = { k: 'idle' };
+    this.info = '';
+    this.startSlide(mover, shown, { x: mover.x, y: mover.y }, () => {
+      if (mover.done) { // bị chặn
+        this.info = `${sp(mover).name} bị chặn: gặp quân địch nấp trong sương mù, quân này hết lượt.`;
+        this.setMode({ k: 'idle' });
+        return this.saveGame();
+      }
+      then();
+    });
+  }
+
+  /** Dòng nhắc sau khi đi: còn Huỷ được hay không. */
+  get undoNote() { return this.pendingUndo ? ' "Huỷ" để đi lại.' : ' Đã thấy thêm quân địch nên không đi lại được.'; }
+
   // ---------- vùng nguy hiểm của địch (I-660) ----------
   threatOn = false; // đang bật hiện vùng nguy hiểm; nhớ lại giữa các lần mở game
   lastThreat: Map<string, number> | null = null; // vùng vừa vẽ (ô -> số quân địch đánh tới được), cho bài thử
@@ -701,7 +760,7 @@ export class BattleScene extends Phaser.Scene {
   threatMap(target?: Unit): Map<string, number> {
     const s = this.s, out = new Map<string, number>();
     for (const e of s.units) {
-      if (e.side === s.side) continue;
+      if (e.side === s.side || !this.seen(e)) continue;
       if (target ? !canHit(e, target) : sp(e).cong <= 0) continue; // không có quân đang chọn thì bỏ quân không biết đánh (máy bay vận chuyển)
       for (const k of threatOf(s, e)) out.set(k, (out.get(k) ?? 0) + 1);
     }
@@ -717,7 +776,7 @@ export class BattleScene extends Phaser.Scene {
 
   // ---------- điều khiển ----------
   get enemyReach(): Map<string, number> | null {
-    return this.mode.k === 'idle' && this.peek ? reachable(this.s, this.peek) : null;
+    return this.mode.k === 'idle' && this.peek && this.seen(this.peek) ? reachable(this.s, this.peek) : null;
   }
   peek: Unit | null = null;
 
@@ -732,7 +791,8 @@ export class BattleScene extends Phaser.Scene {
     this.confirmNewGame = false;
     if (s.winner || m.k === 'handoff' || m.k === 'buy' || m.k === 'menu' || m.k === 'ai') return;
     if (this.slide || performance.now() < this.swallowUntil) return;
-    const u = unitAt(s, x, y), b = buildingAt(s, x, y);
+    const found = unitAt(s, x, y), b = buildingAt(s, x, y);
+    const u = found && this.seen(found) ? found : undefined; // quân địch nấp trong sương mù: coi như ô trống
     if (m.k === 'select') {
       this.tip = null; // bảng của quân đang chọn tắt khi chạm bất cứ đâu; chọn quân khác thì selectAt hiện bảng mới
       const sat =u && u.side !== s.side ? attackTargets(s, m.u).find(t => t === u) : undefined;
@@ -743,24 +803,18 @@ export class BattleScene extends Phaser.Scene {
       }
       const xa = u && u.side !== s.side ? m.soon.get(u.uid) : undefined;
       if (u && xa) { // chạm kẻ địch ở xa mà đánh được sau khi đi: quân tự đi tới ô sát đã chọn rồi hiện dự báo (I-666, D-119)
-        this.pendingUndo = clone(s); // "Quay lại" rồi "Huỷ" đưa quân về chỗ cũ
-        const mover = m.u, path = pathTo(s, mover, xa.x, xa.y);
-        moveUnit(s, mover, xa.x, xa.y);
-        this.mode = { k: 'idle' };
-        this.info = '';
-        return this.startSlide(mover, path, { x: xa.x, y: xa.y }, () => {
+        const mover = m.u; // "Quay lại" rồi "Huỷ" đưa quân về chỗ cũ
+        return this.movePlayer(mover, xa.x, xa.y, () => {
+          const targets = attackTargets(s, mover);
+          if (!targets.includes(u)) { this.info = `${sp(mover).name}: chọn việc làm tiếp.` + this.undoNote; return this.setMode({ k: 'action', u: mover }); }
           this.info = this.forecastInfo(mover, u);
-          this.setMode({ k: 'target', u: mover, targets: attackTargets(s, mover), pick: u });
+          this.setMode({ k: 'target', u: mover, targets, pick: u });
         });
       }
       if (m.reach.has(key(x, y)) && (!u || u === m.u)) {
-        this.pendingUndo = clone(s);
-        const mover = m.u, path = pathTo(s, mover, x, y);
-        moveUnit(s, mover, x, y);
-        this.mode = { k: 'idle' };
-        this.info = '';
-        return this.startSlide(mover, path, { x, y }, () => {
-          this.info = `${sp(mover).name}: chọn việc làm tiếp. "Huỷ" để đi lại.`;
+        const mover = m.u;
+        return this.movePlayer(mover, x, y, () => {
+          this.info = `${sp(mover).name}: chọn việc làm tiếp.` + this.undoNote;
           this.setMode({ k: 'action', u: mover });
         });
       }
@@ -786,6 +840,7 @@ export class BattleScene extends Phaser.Scene {
     this.tip = null;
     if (u && u.side === s.side && !u.done && !u.fresh) {
       const reach = reachable(s, u), soon = approachTiles(s, u, reach), now = attackTargets(s, u).length > 0;
+      for (const id of [...soon.keys()]) { const e = s.units.find(o => o.uid === id); if (!e || !this.seen(e)) soon.delete(id); } // sương mù: chỉ nhắm quân đang thấy
       const hint = now && soon.size ? ' Đỏ: đánh ngay. Cam: tự đi tới đánh.' : now ? ' Chạm địch viền đỏ để đánh.' : soon.size ? ' Chạm địch viền cam: tự đi tới đánh.' : '';
       this.info = 'Chạm ô xanh để đi.' + hint;
       this.mode = { k: 'select', u, reach, soon };

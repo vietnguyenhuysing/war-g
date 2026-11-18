@@ -19,6 +19,7 @@ export interface MapDef {
   turnLimit: number; // giới hạn lượt (D-102)
   canBuild: Record<Side, string[]>; // binh chủng gọi được
   aiBuy: boolean; // máy có được gọi thêm quân không (D-116); file cũ không ghi thì là không
+  fog?: boolean; // sương mù (I-669); không ghi thì là không có
   win: string; // điều kiện thắng, ghi bằng lời (core game chỉ chạy "chiếm hết nhà")
   note: string;
 }
@@ -41,7 +42,7 @@ export function stateFromMap(m: MapDef): State {
   const s: State = {
     w: m.w, h: m.h, terrain: [], buildings: [], units: [],
     side: SIDES[0], round: 1, food: { ...m.startFood }, fuel: { ...m.startFuel },
-    nextUid: 1, winner: null, log: [], turnLimit: m.turnLimit, canBuild: m.canBuild, aiBuy: m.aiBuy ?? false, name: m.name,
+    nextUid: 1, winner: null, log: [], turnLimit: m.turnLimit, canBuild: m.canBuild, aiBuy: m.aiBuy ?? false, fog: m.fog ?? false, name: m.name,
   };
   for (let y = 0; y < m.h; y++) {
     const row = m.terrain[y] ?? '';

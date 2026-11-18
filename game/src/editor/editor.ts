@@ -220,6 +220,7 @@ function renderRight() {
     <div class="row"><label>Giới hạn lượt</label><input id="mTurns" type="number" min="1" max="99" value="${m.turnLimit}" /></div>
     <div class="row"><label>Thắng khi</label><input id="mWin" style="flex:1" value="${m.win.replace(/"/g, '&quot;')}" /></div>
     <div class="row"><label>Máy gọi quân</label><label style="min-width:0;color:var(--text);display:inline-flex;gap:4px"><input type="checkbox" id="mAiBuy" ${m.aiBuy ? 'checked' : ''}/> Cho máy gọi thêm quân (cần nhà gọi quân, lương thực, xăng)</label></div>
+    <div class="row"><label>Sương mù</label><label style="min-width:0;color:var(--text);display:inline-flex;gap:4px"><input type="checkbox" id="mFog" ${m.fog ? 'checked' : ''}/> Mỗi phe chỉ thấy quanh quân và nhà của mình (I-669)</label></div>
     ${SIDES.map(s => `
     <h2>${SIDE_NAME[s]}</h2>
     <div class="row"><label>Lương thực thêm</label><input type="number" step="1000" min="0" data-food="${s}" value="${m.startFood[s]}" /></div>
@@ -244,6 +245,8 @@ function renderRight() {
   bind('mWin', v => { m.win = v; });
   const aiBuyBox = $<HTMLInputElement>('mAiBuy');
   aiBuyBox.onchange = () => { pushUndo(); m.aiBuy = aiBuyBox.checked; saveDraft(); renderCheck(); };
+  const fogBox = $<HTMLInputElement>('mFog');
+  fogBox.onchange = () => { pushUndo(); if (fogBox.checked) m.fog = true; else delete m.fog; saveDraft(); renderCheck(); }; // tắt thì bỏ hẳn trường, file bản đồ cũ giữ nguyên
   const note = $<HTMLTextAreaElement>('mNote');
   note.onchange = () => { pushUndo(); m.note = note.value; saveDraft(); };
   $('right').querySelectorAll<HTMLInputElement>('[data-food]').forEach(el => el.onchange = () => { pushUndo(); m.startFood[el.dataset.food as Side] = +el.value || 0; saveDraft(); renderCheck(); });

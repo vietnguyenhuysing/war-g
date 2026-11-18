@@ -10,7 +10,7 @@
 import { AiMode, BUILDING, KieuDi, SPECIES, Side, Species } from './data';
 import {
   Building, Rng, State, Unit, attack, buildable, buildingAt, buy, canHit, capture, counterPct, endTurn, forecast, inside, key,
-  maxHp, moveCost, moveUnit, rawDamage, reachable, soCon, sp, threatOf, unitAt, wait,
+  canSee, maxHp, moveCost, moveUnit, rawDamage, reachable, sightOf, soCon, sp, threatOf, unitAt, wait,
 } from './rules';
 
 /** Mọi số của máy ở một chỗ để chỉnh sau khi chơi thử (D-032). */
@@ -80,7 +80,9 @@ interface Ctx {
 function makeCtx(s: State, rng: Rng): Ctx {
   const side = s.side;
   const mine = s.units.filter(u => u.side === side);
-  const enemies = s.units.filter(u => u.side !== side);
+  // Sương mù (I-663): máy chỉ biết quân địch nó nhìn thấy, như người chơi
+  const sight = sightOf(s, side);
+  const enemies = s.units.filter(u => u.side !== side && canSee(s, side, u, sight));
   const attackable = new Map<number, Set<string>>();
   for (const e of enemies) attackable.set(e.uid, threatOf(s, e));
   const patience = Math.max(AI_CONFIG.patienceFloor, 1 - Math.max(0, s.round - AI_CONFIG.patienceFromRound) * AI_CONFIG.patienceStep);
@@ -121,6 +123,13 @@ const threatensMine = (ctx: Ctx, e: Unit) => {
   return !!b && b.owner === ctx.side && sp(e).chiemNha;
 };
 
+/** Nhà chưa của mình gần u nhất (theo đường đi), dùng khi sương mù che hết địch. */
+function nearestTarget(ctx: Ctx, u: Unit, targets: Building[]): { x: number; y: number } | null {
+  let best: Building | null = null, bd = Infinity;
+  for (const b of targets) { const d = field(ctx, sp(u).kieuDi, [b]).get(key(u.x, u.y)) ?? Infinity; if (d < bd) { bd = d; best = b; } }
+  return best ? { x: best.x, y: best.y } : null;
+}
+
 /** Chọn ô mục tiêu cho từng quân: quân chiếm nhà chia nhau các nhà chưa của mình; quân khác nhắm kẻ địch hợp khắc chế và gần. */
 function assignGoals(ctx: Ctx) {
   const { s, side, mine } = ctx;
@@ -150,7 +159,7 @@ function assignGoals(ctx: Ctx) {
     const m = modeOf(u);
     if (m === 'dung-yen') ctx.goals.set(u.uid, null);
     else if (m === 'giu-cho') ctx.goals.set(u.uid, { x: u.hx ?? u.x, y: u.hy ?? u.y });
-    else ctx.goals.set(u.uid, pickEnemyGoal(ctx, u) ?? { x: u.hx ?? u.x, y: u.hy ?? u.y }); // không có mục tiêu hợp thì về nhà, không đi lang thang
+    else ctx.goals.set(u.uid, pickEnemyGoal(ctx, u) ?? (s.fog ? nearestTarget(ctx, u, targets) : null) ?? { x: u.hx ?? u.x, y: u.hy ?? u.y }); // không có mục tiêu hợp thì về nhà, không đi lang thang; có sương mù thì đi về phía nhà chưa của mình để dò địch
   }
 }
 
@@ -215,7 +224,7 @@ function evalUnit(ctx: Ctx, u: Unit): Cand | null {
       }
       for (const [dx, dy] of DIRS) {
         const e = unitAt(s, tx + dx, ty + dy);
-        if (!e || e.side === side || !canHit(u, e)) continue;
+        if (!e || e.side === side || !canHit(u, e) || !ctx.enemies.includes(e)) continue; // quân địch không thấy thì máy không biết mà đánh
         const f = forecast(s, u, e);
         let gain = (f.dmg / mh(e)) * value(sp(e)) + (f.kill ? AI_CONFIG.killBonus * value(sp(e)) : 0);
         if (threatensMine(ctx, e)) {
@@ -290,6 +299,7 @@ export function applyAction(s: State, a: AiAction, rng: Rng = Math.random): bool
   const u = s.units.find(x => x.uid === a.uid);
   if (!u) return false;
   if (!moveUnit(s, u, a.x, a.y)) { wait(s, u); return false; }
+  if (u.done) return true; // bị chặn bởi quân địch nấp trong sương mù: hết lượt của quân này
   const t = a.then;
   if (t.t === 'capture') { if (!capture(s, u)) wait(s, u); }
   else if (t.t === 'attack') { const d = s.units.find(x => x.uid === t.target); if (!d || !attack(s, u, d, rng)) wait(s, u); }

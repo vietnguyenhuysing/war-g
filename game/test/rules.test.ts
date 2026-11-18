@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { newGame } from '../src/core/maps';
-import { approachTiles, attack, buildingAt, buy, capture, endTurn, forecast, moveCost, moveUnit, pathTo, reachable, sp, soCon, spawn, State, threatOf, unitAt } from '../src/core/rules';
+import { approachTiles, attack, buildingAt, buy, capture, endTurn, forecast, moveCost, moveUnit, pathTo, reachable, sightOf, canSee, sp, soCon, spawn, State, threatOf, unitAt } from '../src/core/rules';
 
 const noDodge = () => 0.999;
 const blank = (): State => {
@@ -218,5 +218,73 @@ describe('vùng đánh tới được của một quân (I-660)', () => {
     spawn(s, 'kien', 'trong-nha', 1, 0);
     spawn(s, 'kien', 'trong-nha', 0, 1);
     expect([...threatOf(s, kien)].sort()).toEqual(['0,1', '1,0']);
+  });
+});
+
+describe('sương mù (I-669 đến I-671)', () => {
+  const foggy = (): State => {
+    const s = blank();
+    s.buildings = [];
+    s.terrain = s.terrain.map(r => r.map(() => 'san' as const));
+    s.fog = true;
+    return s;
+  };
+  it('không có sương mù thì thấy hết', () => {
+    const s = blank();
+    const k = spawn(s, 'kien', 'trong-nha', 5, 13);
+    const soc = spawn(s, 'soc', 'ngoai-vuon', 5, 2);
+    expect(sightOf(s, 'trong-nha')).toBeNull();
+    expect(canSee(s, 'trong-nha', soc)).toBe(true);
+    expect(k).toBeTruthy();
+  });
+  it('kiến nhìn 2 ô: thấy địch cách 2 ô, không thấy địch cách 3 ô; quân mình luôn thấy', () => {
+    const s = foggy();
+    spawn(s, 'kien', 'trong-nha', 5, 10);
+    const gan = spawn(s, 'chuot-cong', 'ngoai-vuon', 6, 9); // cách 2
+    const xa = spawn(s, 'chuot-cong', 'ngoai-vuon', 5, 7); // cách 3
+    const ban = spawn(s, 'kien', 'trong-nha', 0, 0);
+    expect(canSee(s, 'trong-nha', gan)).toBe(true);
+    expect(canSee(s, 'trong-nha', xa)).toBe(false);
+    expect(canSee(s, 'trong-nha', ban)).toBe(true);
+  });
+  it('đứng trên đồ đạc nhìn xa thêm 1 ô (quân mặt đất)', () => {
+    const s = foggy();
+    s.terrain[10][5] = 'dodac';
+    spawn(s, 'kien', 'trong-nha', 5, 10);
+    const xa = spawn(s, 'chuot-cong', 'ngoai-vuon', 5, 7); // cách 3
+    expect(canSee(s, 'trong-nha', xa)).toBe(true);
+  });
+  it('nhà của mình sáng chính nó và ô sát nó', () => {
+    const s = foggy();
+    s.buildings.push({ x: 3, y: 3, kind: 'nho', owner: 'trong-nha', hp: 45, capBy: null } as any);
+    const sight = sightOf(s, 'trong-nha')!;
+    expect(sight.has('3,3')).toBe(true);
+    expect(sight.has('3,4')).toBe(true);
+    expect(sight.has('3,5')).toBe(false);
+  });
+  it('quân địch nấp dưới gầm chỉ hiện khi có quân mình đứng sát', () => {
+    const s = foggy();
+    s.terrain[8][5] = 'gam';
+    const k = spawn(s, 'kien', 'trong-nha', 5, 10); // cách 2: trong tầm nhìn
+    const nap = spawn(s, 'chuot-cong', 'ngoai-vuon', 5, 8);
+    expect(canSee(s, 'trong-nha', nap), 'trong tầm nhìn nhưng đang nấp').toBe(false);
+    k.y = 9;
+    expect(canSee(s, 'trong-nha', nap), 'đứng sát thì thấy').toBe(true);
+  });
+  it('quân địch ẩn không chặn bảng đi; đi vào thì bị chặn ở ô trước nó và hết lượt', () => {
+    const s = foggy();
+    const k = spawn(s, 'kien', 'trong-nha', 5, 13);
+    spawn(s, 'chuot-cong', 'ngoai-vuon', 5, 10); // cách 3, kiến không thấy
+    expect(reachable(s, k).has('5,10'), 'ô có địch ẩn vẫn hiện là đi tới được').toBe(true);
+    expect(moveUnit(s, k, 5, 10)).toBe(true);
+    expect([k.x, k.y], 'dừng ở ô ngay trước quân địch').toEqual([5, 11]);
+    expect(k.done, 'bị chặn thì hết lượt').toBe(true);
+    expect(s.log[s.log.length - 1]).toContain('bị chặn');
+  });
+  it('quân địch đã thấy thì vẫn chặn đường như thường', () => {
+    const s = foggy();
+    const k = spawn(s, 'kien', 'trong-nha', 5, 13);
+    spawn(s, 'chuot-cong', 'ngoai-vuon', 5, 11); // cách 2, thấy
+    expect(reachable(s, k).has('5,11')).toBe(false);
   });
 });

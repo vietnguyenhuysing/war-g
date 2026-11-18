@@ -32,6 +32,7 @@ export interface State {
   turnLimit: number; // giới hạn lượt của màn (D-102)
   canBuild: Record<Side, string[]>; // binh chủng gọi được ở màn này
   aiBuy: boolean; // máy có được gọi thêm quân không (D-116)
+  fog?: boolean; // bản đồ có sương mù: mỗi phe chỉ thấy quanh quân và nhà của mình (I-669)
   name: string;
 }
 
@@ -48,6 +49,41 @@ export const roundsLeft = (s: State) => s.turnLimit - s.round + 1; // D-106: đ�
 
 const log = (s: State, m: string) => { s.log.push(m); if (s.log.length > 50) s.log.shift(); };
 
+// ---------- Sương mù (I-669 đến I-672) ----------
+const manhattan = (a: { x: number; y: number }, b: { x: number; y: number }) => Math.abs(a.x - b.x) + Math.abs(a.y - b.y);
+
+/** Tầm nhìn của quân u ở ô đang đứng: quân mặt đất đứng trên đồ đạc nhìn xa thêm (I-670). */
+export function visionOf(s: State, u: Unit): number {
+  const S = sp(u);
+  const onFurniture = S.kieuDi !== 'Bay' && !buildingAt(s, u.x, u.y) && s.terrain[u.y][u.x] === 'dodac';
+  return S.nhin + (onFurniture ? RULES.nhinDoDac : 0);
+}
+
+/** Các ô phe side đang nhìn thấy: quanh mỗi quân theo tầm nhìn, quanh mỗi nhà của mình. Không có sương mù thì null, nghĩa là thấy hết. */
+export function sightOf(s: State, side: Side): Set<string> | null {
+  if (!s.fog) return null;
+  const out = new Set<string>();
+  const around = (cx: number, cy: number, r: number) => {
+    for (let dy = -r; dy <= r; dy++) for (let dx = -(r - Math.abs(dy)); dx <= r - Math.abs(dy); dx++) {
+      if (inside(s, cx + dx, cy + dy)) out.add(key(cx + dx, cy + dy));
+    }
+  };
+  for (const u of s.units) if (u.side === side) around(u.x, u.y, visionOf(s, u));
+  for (const b of s.buildings) if (b.owner === side) around(b.x, b.y, RULES.nhaNhin);
+  return out;
+}
+
+/**
+ * Phe side có thấy quân u không. Quân mình luôn thấy. Quân địch phải đứng trong vùng nhìn; đứng ở ô giấu quân (gầm, I-671)
+ * thì chỉ thấy khi có quân của side đứng sát, như rừng trong game gốc. sight truyền vào để khỏi tính lại khi xét nhiều quân.
+ */
+export function canSee(s: State, side: Side, u: Unit, sight: Set<string> | null = sightOf(s, side)): boolean {
+  if (!sight || u.side === side) return true;
+  if (!sight.has(key(u.x, u.y))) return false;
+  if (!buildingAt(s, u.x, u.y) && TERRAIN[s.terrain[u.y][u.x]].an) return s.units.some(o => o.side === side && manhattan(o, u) === 1);
+  return true;
+}
+
 // ---------- Di chuyển ----------
 export function moveCost(s: State, kieu: KieuDi, x: number, y: number): number | null {
   if (buildingAt(s, x, y)) return 1;
@@ -59,12 +95,15 @@ function explore(s: State, u: Unit) {
   const S = sp(u), out = new Map<string, number>(), best = new Map<string, number>(), prev = new Map<string, string>();
   const q: [number, number, number][] = [[u.x, u.y, 0]];
   best.set(key(u.x, u.y), 0);
+  // Sương mù: quân địch mình không thấy thì coi như không có (đi vào thì bị chặn, xem moveUnit)
+  let sight: Set<string> | null | undefined;
+  const seen = (o: Unit) => { if (!s.fog) return true; if (sight === undefined) sight = sightOf(s, u.side); return canSee(s, u.side, o, sight); };
   while (q.length) {
     q.sort((a, b) => a[2] - b[2]);
     const [x, y, c] = q.shift()!;
     if (c > (best.get(key(x, y)) ?? Infinity)) continue;
     const o = unitAt(s, x, y);
-    if (!o || o === u) out.set(key(x, y), c);
+    if (!o || o === u || (o.side !== u.side && !seen(o))) out.set(key(x, y), c);
     for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
       const nx = x + dx, ny = y + dy;
       if (!inside(s, nx, ny)) continue;
@@ -73,7 +112,7 @@ function explore(s: State, u: Unit) {
       const nc = c + mc;
       if (nc > S.buoc) continue;
       const occ = unitAt(s, nx, ny);
-      if (occ && occ.side !== u.side) continue;
+      if (occ && occ.side !== u.side && seen(occ)) continue;
       if (nc < (best.get(key(nx, ny)) ?? Infinity)) { best.set(key(nx, ny), nc); prev.set(key(nx, ny), key(x, y)); q.push([nx, ny, nc]); }
     }
   }
@@ -109,11 +148,28 @@ function leaveCapture(s: State, u: Unit) {
   for (const b of s.buildings) if (b.capBy === u.uid) { b.capBy = null; b.hp = BUILDING[b.kind].hp; } // D-027: rời ô thì máu nhà về đầy
 }
 
+/**
+ * Đi tới (x, y). Có sương mù mà trên đường có quân địch ẩn thì dừng ở ô ngay trước nó và hết lượt của quân này (bị chặn, như "Trap" của game gốc);
+ * khi đó u.done là true và nhật ký ghi lại. Trả về false nếu nước đi không hợp lệ.
+ */
 export function moveUnit(s: State, u: Unit, x: number, y: number): boolean {
   if (u.done || u.fresh || u.side !== s.side || s.winner) return false;
   if (!reachable(s, u).has(key(x, y))) return false;
+  let trapped = false;
+  if (s.fog) {
+    const p = pathTo(s, u, x, y)!;
+    let stop = p.length - 1;
+    for (let i = 1; i < p.length; i++) {
+      const o = unitAt(s, p[i].x, p[i].y);
+      if (o && o.side !== u.side) { stop = i - 1; trapped = true; break; }
+    }
+    // ô dừng có thể đang có quân mình (đi xuyên qua): lùi về ô trống gần nhất trên đường
+    while (stop > 0) { const o = unitAt(s, p[stop].x, p[stop].y); if (!o || o === u) break; stop--; }
+    x = p[stop].x; y = p[stop].y;
+  }
   if (x !== u.x || y !== u.y) leaveCapture(s, u);
   u.x = x; u.y = y;
+  if (trapped) { u.done = true; log(s, `${sp(u).name} bị chặn: gặp quân địch nấp trong sương mù`); }
   return true;
 }
 

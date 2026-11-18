@@ -246,3 +246,29 @@ describe('máy đấu máy', () => {
 
 // Chỉ để TypeScript nhận Unit đã dùng
 export type _U = Unit;
+
+describe('máy trong sương mù (I-663)', () => {
+  it('không đánh quân địch nó không thấy; tắt sương mù thì đánh', () => {
+    const mk = (fog: boolean) => {
+      const s = aiTurn();
+      s.fog = fog;
+      spawn(s, 'kien', 'ngoai-vuon', 5, 5); // máy: kiến nhìn 2 ô, đi 3 ô
+      const dich = spawn(s, 'kien', 'trong-nha', 5, 8); // cách 3: đi 2 ô là đánh được, nhưng ngoài tầm nhìn
+      return { s, dich };
+    };
+    const thay = mk(false), mu = mk(true);
+    const a1 = act(thay.s), a2 = act(mu.s);
+    expect(a1.k === 'unit' && a1.then.t === 'attack' && a1.then.target === thay.dich.uid, 'không sương mù: đánh').toBe(true);
+    expect(a2.k === 'unit' && a2.then.t === 'attack', 'sương mù: không biết để đánh').toBe(false);
+  });
+
+  it('máy tự đánh cả ván có sương mù mà không lỗi, ván kết thúc', () => {
+    for (let g = 0; g < 2; g++) {
+      const s = newGame();
+      s.fog = true;
+      const rng = seeded(100 + g);
+      for (let i = 0; i < 2 * 99 && !s.winner; i++) runAiTurn(s, rng);
+      expect(s.winner, 'ván phải kết thúc').not.toBeNull();
+    }
+  });
+});

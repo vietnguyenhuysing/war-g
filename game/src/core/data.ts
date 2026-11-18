@@ -31,6 +31,7 @@ export interface Species {
   phan: number; // sức phản đòn (%)
   xuyen: number; // xuyên che chắn
   tam: number;
+  nhin: number; // tầm nhìn khi bản đồ có sương mù (I-670)
   kieuDi: KieuDi;
   nhanThuO: boolean; // nhận Thủ từ ô
   chiemNha: boolean;
@@ -49,11 +50,11 @@ export const speciesById = (id: string): Species => {
 
 // Địa hình: số bước tốn theo kiểu đi (null là không vào được) và Thủ cộng cho đơn vị mặt đất (mỗi điểm che chắn là +10, I-396)
 export type TerrainId = 'san' | 'tham' | 'gam' | 'dodac' | 'nuoc';
-export interface TerrainDef { name: string; cost: Record<KieuDi, number | null>; thu: number }
+export interface TerrainDef { name: string; cost: Record<KieuDi, number | null>; thu: number; an?: boolean } // an: có sương mù thì quân đứng đây chỉ hiện khi bị đứng sát (I-671)
 export const TERRAIN: Record<TerrainId, TerrainDef> = {
   san: { name: 'Sàn', cost: { Chân: 1, Bánh: 1, Xích: 1, Bay: 1 }, thu: 0 },
   tham: { name: 'Thảm', cost: { Chân: 1, Bánh: 2, Xích: 1, Bay: 1 }, thu: 10 },
-  gam: { name: 'Gầm', cost: { Chân: 2, Bánh: null, Xích: null, Bay: null }, thu: 20 },
+  gam: { name: 'Gầm', cost: { Chân: 2, Bánh: null, Xích: null, Bay: null }, thu: 20, an: true },
   dodac: { name: 'Đồ đạc', cost: { Chân: 3, Bánh: null, Xích: null, Bay: 1 }, thu: 20 },
   nuoc: { name: 'Nước', cost: { Chân: 3, Bánh: null, Xích: null, Bay: 1 }, thu: 0 },
 };
@@ -74,6 +75,8 @@ export const RULES = {
   khoXangMax: 300, // kho xăng chung (cong-trinh.md phần 3, số đề xuất)
   luotToiDa: 99, // D-102
   hoiMoiPhanMuoiGia: 0.1, // mỗi phần mười máu hồi tốn 10% giá (D-029)
+  nhaNhin: 1, // sương mù: nhà của mình sáng chính nó và các ô cách nó chừng này (I-670, đề xuất, chưa xác minh game gốc)
+  nhinDoDac: 1, // sương mù: quân mặt đất đứng trên đồ đạc nhìn xa thêm chừng này ô (I-670; game gốc: bộ binh trên núi +3)
   // Binh chủng chưa làm trong core game (D-112): máy bay vận chuyển chưa chở được quân
   khongGoi: ['Máy bay vận chuyển'],
 };

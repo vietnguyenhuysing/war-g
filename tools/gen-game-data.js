@@ -30,6 +30,7 @@ const species = stat.species().map(sp => {
     phan: /Không/.test(phan) ? 0 : stat.num(phan),
     xuyen: n(sp, 'Xuyên che chắn'),
     tam: n(sp, 'Tầm đánh') || 0,
+    nhin: n(sp, 'Tầm nhìn (để dành)'), // tầm nhìn khi bản đồ có sương mù (I-669, I-670)
     kieuDi: v(sp, 'Kiểu đi'),
     nhanThuO: /^Có/.test(v(sp, 'Nhận Thủ từ ô')),
     chiemNha: /^Có/.test(chiem),
