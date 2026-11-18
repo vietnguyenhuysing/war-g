@@ -7,7 +7,7 @@ import { DEFAULT_MAP, newGame } from '../core/maps';
 import { MapDef } from '../core/mapdef';
 import {
   Approach, Building, State, Unit, approachTiles, attack, attackTargets, buildable, buildingAt, buy, canCapture, capture, clone, endTurn,
-  forecast, key, maxHp, moveUnit, reachable, roundsLeft, soCon, sp, thuOf, unitAt, wait,
+  forecast, key, maxHp, moveUnit, pathTo, reachable, roundsLeft, soCon, sp, thuOf, unitAt, wait,
 } from '../core/rules';
 
 // Đo theo hướng dẫn chạm của Apple (44 điểm) và Google (48 dp): máy rộng 375 điểm thì 1 điểm khoảng 1,92 đơn vị game,
@@ -27,6 +27,8 @@ const SAVE_KEY = 'bay-thu-van-dang-choi';
 const SAVE_VERSION = 2; // tăng số này khi đổi dạng dữ liệu của trận, để ván lưu cũ không làm game hỏng
 const MODE_KEY = 'bay-thu-che-do'; // 'may' hoặc 'hai-nguoi': lần chọn gần nhất ở menu ⋯
 const IDLE_MS = 600; // không có thao tác quá lâu chừng này thì vòng vẽ nghỉ (I-641)
+const SLIDE_STEP_MS = 90; // quân trượt qua một ô mất chừng này (I-668)
+const SLIDE_MAX_MS = 600; // đường dài thì đi nhanh hơn để tổng thời gian không quá chừng này
 const PT_MIN = 34, PT_START = 48, PT_MAX = 72; // cỡ ô nhỏ nhất, lúc vào trận, lớn nhất (điểm trên màn hình)
 const FONT = '"Segoe UI", Roboto, "Noto Sans", sans-serif';
 const EMOJI = '"Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif';
@@ -68,6 +70,12 @@ export class BattleScene extends Phaser.Scene {
   aiResume: (() => void) | null = null; // việc đang chờ vì tab bị ẩn, làm tiếp khi hiện lại
   tip: { x: number; y: number; title: string; lines: string[] } | null = null; // bảng nhỏ thông tin ô vừa chạm (I-665)
   tipRect: { x: number; y: number; w: number; h: number } | null = null; // chỗ bảng đang nằm trên màn hình, cho bài thử
+  static animOn = true; // hiệu ứng quân đi qua từng ô (I-668); khi chạy dev tắt được bằng ?anim=0
+  static slideScale = 1; // nhân thời gian trượt; khi chạy dev đổi được bằng ?slideScale=5 (làm chậm để bài thử bắt kịp)
+  /** Quân đang trượt qua từng ô. base là ô mà quân đang được vẽ ở đó (đích khi luật đã đi xong, chỗ cũ khi chưa áp nước đi). */
+  slide: { uid: number; path: { x: number; y: number }[]; base: { x: number; y: number }; t0: number; per: number; follow: boolean; done: () => void } | null = null;
+  slideG: Phaser.GameObjects.Container | null = null; // hình quân đang trượt, dời mỗi khung hình
+  swallowUntil = 0; // chạm để bỏ qua hiệu ứng thì lần nhả tay đó không tính là chạm ô hay nút
   aiTally = { att: 0, cap: 0, buy: 0, move: 0 }; // máy làm gì trong lượt này, để tóm tắt
   aiStats = { steps: 0, maxMs: 0 }; // số nước đã nghĩ và nước nghĩ lâu nhất (mili giây), cho bài đo (I-644)
 
@@ -112,6 +120,14 @@ export class BattleScene extends Phaser.Scene {
     if (saved) this.info = 'Đã mở lại ván đang chơi dở. Muốn chơi lại từ đầu thì vào ⋯ chọn Ván mới.';
     // Đánh thức vòng vẽ khi có chạm, kéo, lăn chuột (sự kiện chạm vẫn được xử lý cả khi vòng vẽ đang nghỉ)
     for (const ev of ['pointerdown', 'pointermove', 'wheel', 'touchstart', 'touchmove']) this.game.canvas.addEventListener(ev, () => this.wake(), { passive: true });
+    // Chạm vào màn hình trong lúc quân đang đi thì quân tới đích ngay (I-668)
+    this.game.canvas.addEventListener('pointerdown', () => { if (this.slide) { this.swallowUntil = performance.now() + 350; this.endSlide(); } }, { passive: true });
+    if (import.meta.env.DEV) {
+      const q = new URLSearchParams(location.search);
+      if (q.get('anim') === '0') BattleScene.animOn = false;
+      const k = Number(q.get('slideScale'));
+      if (k > 0) BattleScene.slideScale = k;
+    }
     // App chạy ngầm: Phaser tự dừng vòng vẽ và âm thanh; mình lưu ván (I-642)
     this.game.events.on(Phaser.Core.Events.HIDDEN, () => this.saveGame());
     this.game.events.on(Phaser.Core.Events.VISIBLE, () => { this.wake(); const r = this.aiResume; this.aiResume = null; r?.(); });
@@ -210,6 +226,51 @@ export class BattleScene extends Phaser.Scene {
     }, ms);
   }
 
+  // ---------- hiệu ứng quân đi qua từng ô (I-668) ----------
+  /**
+   * Cho quân trượt dọc đường path (từng ô), xong thì gọi done. Luật không biết gì về hiệu ứng: chỉ là hình vẽ dời theo thời gian.
+   * base là ô mà quân đang được vẽ ở đó. Tắt hiệu ứng (?anim=0), đường chỉ có một ô thì gọi done ngay.
+   */
+  startSlide(u: Unit, path: { x: number; y: number }[] | null, base: { x: number; y: number }, done: () => void, follow = false) {
+    if (!BattleScene.animOn || !path || path.length < 2) return done();
+    const k = BattleScene.slideScale, per = Math.min(SLIDE_STEP_MS * k, (SLIDE_MAX_MS * k) / (path.length - 1));
+    const sl = { uid: u.uid, path, base, t0: performance.now(), per, follow, done };
+    this.slide = sl;
+    this.wake();
+    this.redraw();
+    // Phòng khi vòng vẽ không chạy (tab bị ẩn): hết giờ vẫn kết thúc, không để ván kẹt
+    window.setTimeout(() => { if (this.slide === sl) this.endSlide(); }, per * (path.length - 1) + 150);
+  }
+
+  endSlide() {
+    const sl = this.slide;
+    if (!sl) return;
+    this.slide = null;
+    this.slideG = null;
+    sl.done();
+  }
+
+  /** Vị trí (theo ô) của quân đang trượt ở thời điểm hiện tại. */
+  slidePos(sl: NonNullable<BattleScene['slide']>, now = performance.now()) {
+    const n = sl.path.length - 1, t = Math.min(n, Math.max(0, (now - sl.t0) / sl.per)), i = Math.min(n - 1, Math.floor(t)), f = t - i;
+    const a = sl.path[i], b = sl.path[i + 1];
+    return { x: a.x + (b.x - a.x) * f, y: a.y + (b.y - a.y) * f, over: t >= n };
+  }
+
+  /** Dời hình quân tới chỗ đang đi; tới đích thì kết thúc. */
+  stepSlide() {
+    const sl = this.slide;
+    if (!sl) return;
+    const p = this.slidePos(sl);
+    if (p.over) return this.endSlide();
+    this.placeSlide(sl, p);
+    if (sl.follow) this.focusOn(Math.round(p.x), Math.round(p.y));
+  }
+
+  placeSlide(sl: NonNullable<BattleScene['slide']>, p = this.slidePos(sl)) {
+    this.slideG?.setPosition((p.x - sl.base.x) * TILE, (p.y - sl.base.y) * TILE);
+  }
+
   /** Đưa khung nhìn tới ô (x, y) nếu nó đang ngoài màn hình hoặc sát mép (I-619). */
   focusOn(x: number, y: number) {
     const cam = this.cameras.main, v = cam.worldView, wx = (x + 0.5) * TILE, wy = (y + 0.5) * TILE;
@@ -247,18 +308,24 @@ export class BattleScene extends Phaser.Scene {
   aiAct(token: number, a: Extract<AiAction, { k: 'unit' }>) {
     const s = this.s, u = s.units.find(x => x.uid === a.uid);
     if (!u) return this.aiStep(token);
-    const name = sp(u).name, moved = a.x !== u.x || a.y !== u.y, logFrom = s.log.length;
-    applyAction(s, a);
-    const fresh = s.log.slice(logFrom);
-    if (a.then.t === 'attack') { this.aiTally.att++; this.info = `Máy: ${fresh[fresh.length - 1] ?? name + ' đánh'}.`; }
-    else if (a.then.t === 'capture') { this.aiTally.cap++; this.info = `Máy: ${fresh[fresh.length - 1] ?? name + ' chiếm nhà'}.`; }
-    else if (moved) { this.aiTally.move++; this.info = `Máy: ${name} đi tới (${a.x + 1}, ${a.y + 1}).`; }
-    else this.info = `Máy: ${name} đứng yên.`;
-    this.focusOn(a.x, a.y);
-    this.setMode({ k: 'ai', focus: a.uid });
-    this.saveGame();
-    if (s.winner) { this.aiToken++; return; }
-    this.aiLater(token, () => this.aiStep(token), BattleScene.aiStepMs);
+    const name = sp(u).name, moved = a.x !== u.x || a.y !== u.y;
+    const go = () => { // áp nước đi vào luật sau khi quân đã trượt xong
+      if (token !== this.aiToken) return;
+      const logFrom = s.log.length;
+      applyAction(s, a);
+      const fresh = s.log.slice(logFrom);
+      if (a.then.t === 'attack') { this.aiTally.att++; this.info = `Máy: ${fresh[fresh.length - 1] ?? name + ' đánh'}.`; }
+      else if (a.then.t === 'capture') { this.aiTally.cap++; this.info = `Máy: ${fresh[fresh.length - 1] ?? name + ' chiếm nhà'}.`; }
+      else if (moved) { this.aiTally.move++; this.info = `Máy: ${name} đi tới (${a.x + 1}, ${a.y + 1}).`; }
+      else this.info = `Máy: ${name} đứng yên.`;
+      this.focusOn(a.x, a.y);
+      this.setMode({ k: 'ai', focus: a.uid });
+      this.saveGame();
+      if (s.winner) { this.aiToken++; return; }
+      this.aiLater(token, () => this.aiStep(token), BattleScene.aiStepMs);
+    };
+    // Máy đi thì người chơi thấy quân trượt qua từng ô; quân còn ở chỗ cũ trong luật tới khi trượt xong
+    this.startSlide(u, moved ? pathTo(s, u, a.x, a.y) : null, { x: u.x, y: u.y }, go, true);
   }
 
   /** Hết việc: đổi lượt về người chơi, đưa khung nhìn về nhà mình, tóm tắt máy vừa làm gì. */
@@ -342,6 +409,7 @@ export class BattleScene extends Phaser.Scene {
 
   /** Mỗi khung hình: vẽ khung chữ nhật phần đang thấy; thấy trọn bản đồ thì ẩn bản đồ thu nhỏ. */
   update() {
+    if (this.slide) { this.wake(); this.stepSlide(); }
     if (!this.input.activePointer.isDown && performance.now() - this.lastActive > IDLE_MS) this.game.loop.sleep();
     const m = this.mini, g = this.miniView;
     if (!m || !g || !this.miniBox) return;
@@ -484,7 +552,7 @@ export class BattleScene extends Phaser.Scene {
     }
     const aiFocus = m.k === 'ai' && m.focus !== undefined ? s.units.find(u => u.uid === m.focus) : undefined;
     const sel = m.k === 'select' || m.k === 'action' || m.k === 'target' ? m.u : aiFocus;
-    if (sel) {
+    if (sel && !this.slide) { // đang trượt thì chưa vẽ khung quanh quân
       const { px, py } = this.tileXY(sel.x, sel.y);
       this.addB(this.add.rectangle(px, py, TILE - 2, TILE - 2).setOrigin(0).setStrokeStyle(5, aiFocus ? 0xff9800 : 0xffd33d)); // cam là quân của máy, vàng là quân của người
     }
@@ -504,6 +572,7 @@ export class BattleScene extends Phaser.Scene {
     g.add(this.add.rectangle(px + 8, py + TILE - 12, (TILE - 18) * frac, 8, frac > 0.5 ? 0x3fb950 : frac > 0.25 ? 0xd29922 : 0xf85149).setOrigin(0));
     g.add(this.add.text(px + TILE - 4, py + TILE - 10, `${soCon(u)}`, txt(26, '#ffffff', true)).setOrigin(1, 1).setStroke('#000000', 5));
     if (dim) g.setAlpha(0.45);
+    if (this.slide?.uid === u.uid) { this.slideG = g; this.placeSlide(this.slide); }
     if (isTarget) {
       this.addB(this.add.rectangle(px, py, TILE - 2, TILE - 2).setOrigin(0).setStrokeStyle(picked ? 7 : 4, 0xff3b30));
       this.addB(this.add.text(px + 4, py + 2, '⚔', { ...txt(26, '#ff3b30', true), fontFamily: `${FONT}, ${EMOJI}` }).setStroke('#ffffff', 4));
@@ -522,7 +591,11 @@ export class BattleScene extends Phaser.Scene {
     const en = opts.enabled ?? true;
     const r = this.add2(this.add.rectangle(x, y, w, h, en ? opts.color ?? 0x3b444f : 0x2a2f36).setOrigin(0).setStrokeStyle(2, 0x56606b));
     this.add2(this.add.text(x + w / 2, y + h / 2, label, { ...txt(opts.size ?? 26, en ? '#ffffff' : '#6e7681', true), fontFamily: `${FONT}, ${EMOJI}` }).setOrigin(0.5));
-    if (en) r.setInteractive().on('pointerup', (_p: unknown, _x: unknown, _y: unknown, e: Phaser.Types.Input.EventData) => { e?.stopPropagation(); cb(); });
+    if (en) r.setInteractive().on('pointerup', (_p: unknown, _x: unknown, _y: unknown, e: Phaser.Types.Input.EventData) => {
+      e?.stopPropagation();
+      if (this.slide || performance.now() < this.swallowUntil) return; // quân đang đi, hoặc đây là lần chạm bỏ qua hiệu ứng
+      cb();
+    });
     return r;
   }
 
@@ -625,6 +698,7 @@ export class BattleScene extends Phaser.Scene {
     this.confirmEnd = false;
     this.confirmNewGame = false;
     if (s.winner || m.k === 'handoff' || m.k === 'buy' || m.k === 'menu' || m.k === 'ai') return;
+    if (this.slide || performance.now() < this.swallowUntil) return;
     const u = unitAt(s, x, y), b = buildingAt(s, x, y);
     if (m.k === 'select') {
       const sat = u && u.side !== s.side ? attackTargets(s, m.u).find(t => t === u) : undefined;
@@ -636,16 +710,25 @@ export class BattleScene extends Phaser.Scene {
       const xa = u && u.side !== s.side ? m.soon.get(u.uid) : undefined;
       if (u && xa) { // chạm kẻ địch ở xa mà đánh được sau khi đi: quân tự đi tới ô sát đã chọn rồi hiện dự báo (I-666, D-119)
         this.pendingUndo = clone(s); // "Quay lại" rồi "Huỷ" đưa quân về chỗ cũ
-        moveUnit(s, m.u, xa.x, xa.y);
-        this.info = this.forecastInfo(m.u, u);
-        return this.setMode({ k: 'target', u: m.u, targets: attackTargets(s, m.u), pick: u });
+        const mover = m.u, path = pathTo(s, mover, xa.x, xa.y);
+        moveUnit(s, mover, xa.x, xa.y);
+        this.mode = { k: 'idle' };
+        this.info = '';
+        return this.startSlide(mover, path, { x: xa.x, y: xa.y }, () => {
+          this.info = this.forecastInfo(mover, u);
+          this.setMode({ k: 'target', u: mover, targets: attackTargets(s, mover), pick: u });
+        });
       }
       if (m.reach.has(key(x, y)) && (!u || u === m.u)) {
         this.pendingUndo = clone(s);
-        moveUnit(s, m.u, x, y);
-        const mu = unitAt(s, x, y)!;
-        this.info = `${sp(mu).name}: chọn việc làm tiếp. "Huỷ" để đi lại.`;
-        return this.setMode({ k: 'action', u: mu });
+        const mover = m.u, path = pathTo(s, mover, x, y);
+        moveUnit(s, mover, x, y);
+        this.mode = { k: 'idle' };
+        this.info = '';
+        return this.startSlide(mover, path, { x, y }, () => {
+          this.info = `${sp(mover).name}: chọn việc làm tiếp. "Huỷ" để đi lại.`;
+          this.setMode({ k: 'action', u: mover });
+        });
       }
       this.info = '';
       return this.selectAt(u, b, x, y);

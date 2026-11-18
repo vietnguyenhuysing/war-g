@@ -28,6 +28,7 @@ export async function settle(page: Page) {
 /** Mở game, chờ cảnh trận sẵn sàng. */
 // Mặc định hai người chung máy (?ai=0) để các bài thử cũ giữ nguyên; bài thử máy đánh truyền ?ai=1
 export async function openGame(page: Page, url = '/?ai=0') {
+  if (!/anim=/.test(url)) url += (url.includes('?') ? '&' : '?') + 'anim=0'; // bài thử thường tắt hiệu ứng đi từng ô (I-668) cho khỏi phải chờ; bài thử hiệu ứng tự truyền anim=1
   await page.goto(url);
   await page.waitForFunction(() => {
     const g = (window as any).__game;

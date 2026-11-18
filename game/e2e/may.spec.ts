@@ -73,3 +73,19 @@ test('tải lại trang giữa lượt máy thì máy chơi tiếp rồi trả l
   await page.waitForFunction(() => !!(window as any).__game?.scene.getScene('battle')?.s);
   await waitMyTurn(page);
 });
+
+test('máy đi quân thì quân trượt qua từng ô (I-668), và lượt máy vẫn chạy trọn', async ({ page }) => {
+  await openGame(page, '/?ai=1&aiMs=0&anim=1');
+  await page.evaluate(() => {
+    const sc = (window as any).__game.scene.getScene('battle');
+    (window as any).__slides = 0;
+    let was = false;
+    setInterval(() => { const now = !!sc.slide; if (now && !was) (window as any).__slides++; was = now; }, 10);
+  });
+  await endMyTurn(page);
+  await waitMyTurn(page);
+  const n = await page.evaluate(() => (window as any).__slides as number);
+  expect(n, 'số quân của máy đã trượt').toBeGreaterThan(0);
+  const s = await snap(page);
+  expect(s.units.some(u => u.side === 'ngoai-vuon')).toBe(true);
+});

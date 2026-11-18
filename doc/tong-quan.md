@@ -100,6 +100,7 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Mặc định chơi với máy (người Trong nhà, máy Ngoài vườn), hai người chung máy chuyển trong menu | D-117 |
 | Chạm ô địa hình đặc biệt hoặc nhà thì hiện bảng nhỏ thông tin và chỉ số của ô | D-118 |
 | Chạm địch ở xa mà đánh được sau khi đi thì quân tự đi tới ô sát (ít bị trả nhất) rồi hiện dự báo; viền cam | D-119 |
+| Quân di chuyển thì trượt qua từng ô (người chơi, máy, tự đi tới địch); chạm màn hình để bỏ qua | D-120 |
 | Game chạy tiết kiệm điện: chỉ vẽ khi có thay đổi, tối đa 30 khung mỗi giây, tự lưu ván; mở lại vào đúng ván dở | D-115 |
 | Core game: một ván trọn vẹn trên bản đồ màn 4 vùng 1, hai người chơi chung máy | D-112 |
 | Bản đồ lớn hơn màn hình, kéo để cuộn; khung nhìn khoảng 8 x 11 ô; màn 4 core game là 12 x 16 | D-113 |

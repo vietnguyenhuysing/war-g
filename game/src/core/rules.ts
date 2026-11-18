@@ -54,9 +54,9 @@ export function moveCost(s: State, kieu: KieuDi, x: number, y: number): number |
   return TERRAIN[s.terrain[y][x]].cost[kieu];
 }
 
-/** Các ô đi tới được (kể cả ô đang đứng), giá trị là số bước đã tốn. Đi xuyên quân mình, không xuyên quân địch. */
-export function reachable(s: State, u: Unit): Map<string, number> {
-  const S = sp(u), out = new Map<string, number>(), best = new Map<string, number>();
+/** Tìm đường từ chỗ quân đang đứng: ô nào tới được, tốn bao nhiêu bước, và ô liền trước trên đường rẻ nhất (để dựng lại đường đi). */
+function explore(s: State, u: Unit) {
+  const S = sp(u), out = new Map<string, number>(), best = new Map<string, number>(), prev = new Map<string, string>();
   const q: [number, number, number][] = [[u.x, u.y, 0]];
   best.set(key(u.x, u.y), 0);
   while (q.length) {
@@ -74,10 +74,25 @@ export function reachable(s: State, u: Unit): Map<string, number> {
       if (nc > S.buoc) continue;
       const occ = unitAt(s, nx, ny);
       if (occ && occ.side !== u.side) continue;
-      if (nc < (best.get(key(nx, ny)) ?? Infinity)) { best.set(key(nx, ny), nc); q.push([nx, ny, nc]); }
+      if (nc < (best.get(key(nx, ny)) ?? Infinity)) { best.set(key(nx, ny), nc); prev.set(key(nx, ny), key(x, y)); q.push([nx, ny, nc]); }
     }
   }
-  return out;
+  return { out, prev };
+}
+
+/** Các ô đi tới được (kể cả ô đang đứng), giá trị là số bước đã tốn. Đi xuyên quân mình, không xuyên quân địch. */
+export function reachable(s: State, u: Unit): Map<string, number> { return explore(s, u).out; }
+
+/** Đường đi rẻ nhất từ chỗ quân đang đứng tới (x, y), liệt kê từng ô, gồm cả ô xuất phát và ô tới (cho hiệu ứng đi, I-668). Không tới được thì null. */
+export function pathTo(s: State, u: Unit, x: number, y: number): { x: number; y: number }[] | null {
+  const { out, prev } = explore(s, u);
+  if (!out.has(key(x, y))) return null;
+  const path: { x: number; y: number }[] = [];
+  for (let k: string | undefined = key(x, y); k !== undefined; k = prev.get(k)) {
+    const [px, py] = k.split(',').map(Number);
+    path.push({ x: px, y: py });
+  }
+  return path.reverse();
 }
 
 function leaveCapture(s: State, u: Unit) {

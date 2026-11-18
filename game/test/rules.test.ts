@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { newGame } from '../src/core/maps';
-import { approachTiles, attack, buildingAt, buy, capture, endTurn, forecast, moveUnit, reachable, soCon, spawn, State, unitAt } from '../src/core/rules';
+import { approachTiles, attack, buildingAt, buy, capture, endTurn, forecast, moveCost, moveUnit, pathTo, reachable, sp, soCon, spawn, State, unitAt } from '../src/core/rules';
 
 const noDodge = () => 0.999;
 const blank = (): State => {
@@ -150,5 +150,47 @@ describe('ô sát để đánh sau khi đi (I-666)', () => {
     }
     meo.x = 5; meo.y = 13;
     expect(a.back, 'ô được chọn có đòn đánh trả thấp nhất trong các ô tới được').toBe(min);
+  });
+});
+
+describe('đường đi từng ô (I-668)', () => {
+  it('đường bắt đầu ở chỗ đứng, kết thúc ở đích, mỗi bước sang một ô kề, tổng bước đúng bảng bước đi', () => {
+    const s = blank();
+    const meo = spawn(s, 'meo', 'trong-nha', 5, 13);
+    const reach = reachable(s, meo);
+    const p = pathTo(s, meo, 5, 10)!;
+    expect(p[0]).toEqual({ x: 5, y: 13 });
+    expect(p[p.length - 1]).toEqual({ x: 5, y: 10 });
+    let cost = 0;
+    for (let i = 1; i < p.length; i++) {
+      expect(Math.abs(p[i].x - p[i - 1].x) + Math.abs(p[i].y - p[i - 1].y)).toBe(1);
+      cost += moveCost(s, sp(meo).kieuDi, p[i].x, p[i].y)!;
+    }
+    expect(cost).toBe(reach.get('5,10'));
+  });
+  it('đứng yên thì đường chỉ có một ô', () => {
+    const s = blank();
+    const meo = spawn(s, 'meo', 'trong-nha', 5, 13);
+    expect(pathTo(s, meo, 5, 13)).toEqual([{ x: 5, y: 13 }]);
+  });
+  it('ô ngoài tầm đi thì không có đường', () => {
+    const s = blank();
+    const kien = spawn(s, 'kien', 'trong-nha', 5, 13);
+    expect(pathTo(s, kien, 5, 4)).toBeNull();
+  });
+  it('đi vòng qua kẻ địch đứng chắn, không đi xuyên', () => {
+    const s = blank();
+    const meo = spawn(s, 'meo', 'trong-nha', 5, 13);
+    spawn(s, 'soc', 'ngoai-vuon', 5, 12);
+    const p = pathTo(s, meo, 5, 11)!;
+    expect(p).not.toBeNull();
+    expect(p.some(t => t.x === 5 && t.y === 12)).toBe(false);
+  });
+  it('đi xuyên quân mình được', () => {
+    const s = blank();
+    const meo = spawn(s, 'meo', 'trong-nha', 5, 13);
+    spawn(s, 'kien', 'trong-nha', 5, 12);
+    const p = pathTo(s, meo, 5, 11)!;
+    expect(p.length).toBe(3);
   });
 });
