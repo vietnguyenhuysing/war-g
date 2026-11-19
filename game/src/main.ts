@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import { BattleScene, H, W, setHeight } from './scene/BattleScene';
 import { MapDef } from './core/mapdef';
+import { lastStage } from './core/maps';
 
 // Chiều cao game theo tỷ lệ màn hình máy (bề rộng cố định 720), để không bỏ trống hai dải trên dưới (I-625).
 // Máy ngang hoặc máy tính bảng thì dừng ở 1200 và để hai bên trống.
@@ -21,6 +22,7 @@ async function start() {
       if (r.ok) BattleScene.startMap = (await r.json()) as MapDef;
     } catch { /* không có máy chủ dev thì dùng bản đồ có sẵn */ }
   }
+  if (!BattleScene.startMap) BattleScene.startMap = lastStage(); // không ghi ?map thì mở màn chọn lần trước, lần đầu là màn 1 (D-134)
   const game = new Phaser.Game({
     type: Phaser.AUTO,
     parent: 'game',

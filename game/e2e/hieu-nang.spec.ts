@@ -71,7 +71,7 @@ test('ván lưu của bản đồ đã bị sửa thì bỏ qua (I-642)', async 
   await tapRow(page, 0, 2); // Chờ: có ván lưu
   // Sửa dấu vân tay ngay khi trang mới bắt đầu tải, sau lần tự lưu lúc trang cũ ẩn đi và trước khi game đọc bản lưu
   await page.addInitScript(() => {
-    const k = 'bay-thu-van-dang-choi', raw = localStorage.getItem(k);
+    const k = 'bay-thu-van-dang-choi:bai-thu', raw = localStorage.getItem(k); // mỗi màn một chỗ lưu (D-134)
     if (!raw) return;
     const v = JSON.parse(raw);
     v.sig = 'ban-do-khac:0'; // như thể bản đồ vừa được sửa

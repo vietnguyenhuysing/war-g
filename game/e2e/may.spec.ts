@@ -56,7 +56,7 @@ test('menu ⋯: chuyển sang hai người thì hết lượt hiện màn chuy�
   await openGame(page, '/?ai=1&aiMs=0');
   await tapMore(page);
   await expectMode(page, 'menu');
-  await tapMenu(page, 1, 4); // mục "Chuyển sang chơi 2 người" (4 mục: bản đồ thu nhỏ, chế độ, ván mới, đóng)
+  await tapMenu(page, 1, 5); // mục "Chuyển sang chơi 2 người" (5 mục: bản đồ thu nhỏ, chế độ, chọn màn, ván mới, đóng)
   await expectMode(page, 'idle');
   expect((await aiInfo(page)).aiSide).toBeNull();
   await endMyTurn(page);

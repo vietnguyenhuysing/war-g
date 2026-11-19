@@ -78,12 +78,13 @@ Các điều kiện màn 4 đến 9 chưa giả lập được (cần bản đ�
 
 **Giới hạn lượt** ở từng màn dưới đây (D-102, D-106): mặc định 99, màn 7 là 8. Thanh trạng thái đếm lùi số lượt còn lại. Phá điều kiện của màn (kể cả điều kiện bản Khó) thì thua ngay và nói rõ lý do (D-107).
 
-**Hành vi máy của quân địch (D-116):** mỗi quân địch được đặt một hành vi (tấn công, giữ chỗ, đứng yên) và mỗi màn bật tắt việc máy gọi thêm quân, bằng công cụ vẽ bản đồ. Đã làm cho màn 4: gấu mèo giữ chỗ, địch gọi thêm quân (D-126). Các màn khác là đề xuất, chưa có bản đồ:
+**Hành vi máy của quân địch (D-116):** mỗi quân địch được đặt một hành vi (tấn công, giữ chỗ, đứng yên) và mỗi màn bật tắt việc máy gọi thêm quân, bằng công cụ vẽ bản đồ. Đã làm cho màn 1 đến 4 (D-126, D-134). Các màn khác là đề xuất, chưa có bản đồ:
 
 | Màn | Hành vi đề xuất | Địch gọi thêm quân |
 |---|---|---|
-| 1 | Chuột nấp nhà nhỏ: giữ chỗ (D-065) | không |
-| 2, 3 | Quân tấn công | không |
+| 1 | Chuột nấp nhà nhỏ: đứng yên (đã làm, D-134; bảng cũ ghi giữ chỗ) | không (đã làm) |
+| 2 | Quân tấn công (đã làm) | có (đã làm, D-134; bảng cũ ghi không, phần chi tiết màn ghi có) |
+| 3 | Chuột giữ nguồn xăng: giữ chỗ; chuột còn lại và sóc (tới từ vòng 3, D-135): tấn công (đã làm) | không (đã làm) |
 | 4 | Gấu mèo giữ chỗ, quân khác tấn công (đã làm) | có, từ nhà lớn và nhà to (đã làm, D-126; trước là không) |
 | 5 | Hai gấu mèo chắn hành lang: giữ chỗ; bản Khó: sóc đi săn trực thăng, tấn công (D-097) | không |
 | 6, 9 | Địch tới từng đợt (màn thủ), quân tấn công | chưa có đợt tới theo lượt (I-622) |
@@ -104,7 +105,7 @@ Số đơn vị ghi theo đội đủ quân. "Gọi được" là binh chủng m
 | Mục | Nội dung |
 |---|---|
 | Chuyện | Bát cơm của cả nhà sáng nào cũng trống trơn. Đàn kiến lần theo vụn cơm và gặp một đám chuột |
-| Bản đồ | Bếp: sàn, vài ô thảm chùi chân, gầm tủ bếp. Bản đồ nhỏ, hai bên cách nhau 5 hàng |
+| Bản đồ | Bếp: sàn, vài ô thảm chùi chân, gầm tủ bếp. Bản đồ nhỏ, hai bên cách nhau 5 hàng. Đã vẽ (D-134): 8 x 10, game/maps/vung-1-man-1.json |
 | Mình có sẵn | 3 đội kiến (D-065) |
 | Gọi được | Không. Màn này chỉ có nhà nhỏ, nhà nhỏ không gọi được quân, nên không bên nào gọi thêm (D-064) |
 | Địch | 1 đội chuột đủ quân (15 cá thể) nấp trong nhà nhỏ, đứng giữ nhà, không xông ra (D-065) |
@@ -120,11 +121,11 @@ Số đơn vị ghi theo đội đủ quân. "Gọi được" là binh chủng m
 | Mục | Nội dung |
 |---|---|
 | Chuyện | Bàn ăn là kho đồ ăn lớn nhất nhà. Hai phe cùng nhắm vào nó |
-| Bản đồ | Phòng ăn: nhà lớn của mỗi bên ở hai đầu; giữa bản đồ là bàn ăn, ghế (đồ đạc) bao quanh, hai lối vào |
+| Bản đồ | Phòng ăn: nhà lớn của mỗi bên ở hai đầu; giữa bản đồ là bàn ăn, ghế (đồ đạc) bao quanh, hai lối vào. Đã vẽ (D-134): 9 x 13, đối xứng xoay quanh tâm, game/maps/vung-1-man-2.json |
 | Mình có sẵn | 1 đội kiến, nhà lớn |
 | Gọi được | Chỉ bộ binh: mình gọi kiến, địch gọi chuột (D-064) |
 | Địch | Bắt đầu giống mình: 1 đội chuột, nhà lớn. Máy gọi quân theo lương thực |
-| Nhà | 7: nhà lớn mỗi bên, 1 nhà nhỏ sát mỗi bên, giữa bản đồ dưới gầm bàn có 1 nhà to và 2 nhà nhỏ trung lập (ba vòng nhà, I-297) |
+| Nhà | 7: nhà lớn mỗi bên, 1 nhà nhỏ sát mỗi bên (còn trống lúc vào màn), giữa bản đồ dưới gầm bàn có 1 nhà to và 2 nhà nhỏ trung lập (ba vòng nhà, I-297) |
 | Lương thực đầu màn | Lượt 1 nhận 3.000 (nhà lớn), địch cũng vậy (D-073) |
 | Thắng | Chiếm hết nhà |
 | Giới hạn lượt | 99 |
@@ -136,11 +137,11 @@ Số đơn vị ghi theo đội đủ quân. "Gọi được" là binh chủng m
 | Mục | Nội dung |
 |---|---|
 | Chuyện | Thảm phòng khách đầy dấu chân lạ. Chó canh nhà vào cuộc |
-| Bản đồ | Phòng khách: thảm rộng ở giữa, sàn hai bên, gầm ghế sofa. Xe bánh đi thảm tốn 2 bước nên xe jeep phải chạy vòng theo sàn |
+| Bản đồ | Phòng khách: thảm rộng ở giữa, sàn hai bên, gầm ghế sofa. Xe bánh đi thảm tốn 2 bước nên xe jeep phải chạy vòng theo sàn. Đã vẽ (D-134): 9 x 13, game/maps/vung-1-man-3.json |
 | Mình có sẵn | 1 đội kiến, 1 xe jeep chó, nhà lớn |
 | Gọi được | Bộ binh, xe jeep |
-| Địch | 2 đội chuột, 1 xe jeep sóc (xuất hiện từ lượt 3) |
-| Nhà | 6: nhà lớn mỗi bên, nhà nhỏ sát mỗi bên, 1 nhà to ở giữa, 1 nguồn xăng ở giữa có chuột canh (D-074) |
+| Địch | 2 đội chuột, 1 xe jeep sóc (xuất hiện từ lượt 3; đã làm bằng quân vào trận muộn, D-135) |
+| Nhà | 6: nhà lớn mỗi bên, nhà nhỏ sát mỗi bên (còn trống lúc vào màn), 1 nhà to ở giữa, 1 nguồn xăng ở giữa có chuột canh (D-074) |
 | Lương thực đầu màn | Lượt 1 nhận 3.000 lương thực và 10 xăng (nhà lớn, D-073): chưa đủ gọi xe jeep (4.000 và 10 xăng), phải chiếm thêm nhà nhỏ hoặc để dành một lượt |
 | Thắng | Chiếm hết nhà |
 | Giới hạn lượt | 99 |

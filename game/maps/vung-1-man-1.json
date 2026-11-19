@@ -1,0 +1,80 @@
+{
+  "id": "vung-1-man-1",
+  "name": "Bát cơm trống trơn",
+  "region": 1,
+  "stage": 1,
+  "variant": "chung",
+  "w": 8,
+  "h": 10,
+  "terrain": [
+    "##gg##gg",
+    "........",
+    "........",
+    "..t.....",
+    "........",
+    "......t.",
+    "........",
+    "........",
+    "...tt...",
+    "........"
+  ],
+  "buildings": [
+    {
+      "kind": "nho",
+      "x": 4,
+      "y": 2,
+      "owner": "ngoai-vuon"
+    },
+    {
+      "kind": "nho",
+      "x": 1,
+      "y": 5,
+      "owner": null
+    },
+    {
+      "kind": "nho",
+      "x": 6,
+      "y": 4,
+      "owner": null
+    }
+  ],
+  "units": [
+    {
+      "sp": "chuot-cong",
+      "x": 4,
+      "y": 2,
+      "ai": "dung-yen"
+    },
+    {
+      "sp": "kien",
+      "x": 2,
+      "y": 7
+    },
+    {
+      "sp": "kien",
+      "x": 4,
+      "y": 7
+    },
+    {
+      "sp": "kien",
+      "x": 6,
+      "y": 7
+    }
+  ],
+  "startFood": {
+    "trong-nha": 0,
+    "ngoai-vuon": 0
+  },
+  "startFuel": {
+    "trong-nha": 0,
+    "ngoai-vuon": 0
+  },
+  "turnLimit": 99,
+  "canBuild": {
+    "trong-nha": [],
+    "ngoai-vuon": []
+  },
+  "aiBuy": false,
+  "win": "Chiếm hết nhà",
+  "note": "Màn làm quen (D-064, D-065): 3 đội kiến, 1 đội chuột nấp nhà nhỏ đứng yên không xông ra. Chỉ có nhà nhỏ nên không ai gọi quân. Bếp: tủ bếp ở hàng trên cùng (đồ đạc, gầm tủ), vài ô thảm chùi chân."
+}

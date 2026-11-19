@@ -3,7 +3,7 @@
 import Phaser from 'phaser';
 import { AiAction, applyAction, nextAction } from '../core/ai';
 import { BUILDING, RULES, SIDE_NAME, Side, TERRAIN, other, speciesById } from '../core/data';
-import { DEFAULT_MAP, newGame } from '../core/maps';
+import { DEFAULT_MAP, STAGES, newGame, nextStage, rememberStage } from '../core/maps';
 import { MapDef, fogOf } from '../core/mapdef';
 import {
   Approach, Building, State, Unit, approachTiles, attack, attackTargets, buildable, buildingAt, buy, canCapture, capture, clone, endTurn,
@@ -48,6 +48,7 @@ type Mode =
   | { k: 'target'; u: Unit; targets: Unit[]; pick: Unit | null }
   | { k: 'buy'; b: Building }
   | { k: 'menu' }
+  | { k: 'stages' } // danh sách màn để chọn (D-134)
   | { k: 'ai'; focus?: number } // lượt của máy; focus là quân đang được máy điều khiển (D-116)
   | { k: 'handoff' };
 
@@ -93,21 +94,69 @@ export class BattleScene extends Phaser.Scene {
     return `${BattleScene.startMap?.id ?? DEFAULT_MAP.id}:${h}`;
   }
 
+  /** Mỗi màn một ván lưu riêng (D-134): đổi màn rồi quay lại thì ván dở vẫn còn. */
+  get saveKey() { return `${SAVE_KEY}:${(BattleScene.startMap ?? DEFAULT_MAP).id}`; }
+
   /** Lưu ván vào máy (I-642): sau mỗi việc, khi hết lượt, khi app chạy ngầm. Đang đi dở thì lưu thế trước khi đi. */
   saveGame() {
     try {
-      if (this.s.winner) localStorage.removeItem(SAVE_KEY);
-      else localStorage.setItem(SAVE_KEY, JSON.stringify({ v: SAVE_VERSION, sig: this.mapSig, state: this.pendingUndo ?? this.s }));
+      if (this.s.winner) localStorage.removeItem(this.saveKey);
+      else localStorage.setItem(this.saveKey, JSON.stringify({ v: SAVE_VERSION, sig: this.mapSig, state: this.pendingUndo ?? this.s }));
+      const old = localStorage.getItem(SAVE_KEY); // chỗ lưu chung của bản cũ (trước khi lưu theo màn): là của màn này thì đã chuyển sang chỗ lưu của màn, xoá đi
+      if (old && JSON.parse(old)?.sig === this.mapSig) localStorage.removeItem(SAVE_KEY);
     } catch { /* trình duyệt chặn lưu thì thôi */ }
   }
 
   loadGame(): State | null {
     try {
-      const v = JSON.parse(localStorage.getItem(SAVE_KEY) ?? 'null');
+      const v = JSON.parse(localStorage.getItem(this.saveKey) ?? localStorage.getItem(SAVE_KEY) ?? 'null'); // bản cũ lưu chung một chỗ: dấu vân tay (sig) bảo đảm đúng màn
       const st = v && v.v === SAVE_VERSION && v.sig === this.mapSig && v.state && !v.state.winner ? (v.state as State) : null;
       if (st) st.fog = fogOf(BattleScene.startMap ?? DEFAULT_MAP); // sương mù là của bản đồ, không phải của ván: luôn theo bản đồ hiện tại (D-125)
       return st;
     } catch { return null; }
+  }
+
+  /** Dòng thông tin khi vào một màn: tên màn, ván dở hay ván mới, sương mù. */
+  openNote(saved: boolean) {
+    const m = BattleScene.startMap ?? DEFAULT_MAP;
+    const title = m.stage ? `Màn ${m.stage}: ${m.name}.` : `${m.name}.`;
+    if (saved) return `${title} Đã mở lại ván đang chơi dở. Muốn chơi lại từ đầu thì vào ⋯ chọn Ván mới.`;
+    return this.s.fog ? `${title} ${FOG_INFO}` : `${title} Chiếm hết nhà trên bản đồ để thắng.`;
+  }
+
+  /** Đổi sang màn khác (D-134): lưu ván đang chơi của màn cũ, mở ván dở của màn mới nếu có, không thì ván mới. */
+  switchMap(m: MapDef) {
+    this.saveGame();
+    this.aiToken++; // ngắt lượt máy đang chạy dở
+    this.aiResume = null;
+    BattleScene.startMap = m;
+    rememberStage(m);
+    const saved = this.loadGame();
+    this.s = saved ?? newGame(m);
+    this.undo = []; this.pendingUndo = null; this.tip = null;
+    this.confirmNewGame = false; this.confirmEnd = false;
+    const cam = this.cameras.main;
+    cam.setZoom(this.startZoom);
+    this.fitBounds();
+    this.focusHome();
+    this.info = this.openNote(!!saved);
+    this.setMode(this.aiSide || this.s.winner ? { k: 'idle' } : { k: 'handoff' });
+    this.saveGame();
+    this.maybeRunAi();
+  }
+
+  /** Phe này hết quân, không còn quân chờ vào trận và không gọi được quân: không thể thắng nữa (không có kết thúc sớm, D-018), nhắc chơi lại. */
+  stuckNote(side: Side) {
+    const s = this.s;
+    if (s.units.some(u => u.side === side) || s.reserve?.some(r => r.side === side)) return '';
+    if (s.canBuild[side].length && s.buildings.some(b => b.owner === side && BUILDING[b.kind].build)) return '';
+    return ' Bạn đã hết quân và không gọi được quân nên không chiếm hết nhà được nữa: vào ⋯ chọn Ván mới để chơi lại.';
+  }
+
+  /** Quân chờ sẵn vừa vào trận (D-135): ghi vào dòng thông tin để người chơi để ý. */
+  arrivalNote(logFrom: number) {
+    const a = this.s.log.slice(logFrom).filter(l => l.includes('xuất hiện'));
+    return a.length ? ` ${a.join('. ')}!` : '';
   }
 
   // ---- chỉ vẽ khi có thay đổi (I-641) ----
@@ -124,8 +173,7 @@ export class BattleScene extends Phaser.Scene {
     const saved = this.loadGame();
     this.s = saved ?? newGame(BattleScene.startMap);
     if (import.meta.env.DEV) { const f = new URLSearchParams(location.search).get('fog'); if (f === '0' || f === '1') this.s.fog = f === '1'; } // khi chạy dev: ?fog=0 tắt, ?fog=1 bật (bài thử)
-    if (saved) this.info = 'Đã mở lại ván đang chơi dở. Muốn chơi lại từ đầu thì vào ⋯ chọn Ván mới.';
-    else if (this.s.fog) this.info = FOG_INFO;
+    this.info = this.openNote(!!saved);
     // Đánh thức vòng vẽ khi có chạm, kéo, lăn chuột (sự kiện chạm vẫn được xử lý cả khi vòng vẽ đang nghỉ)
     for (const ev of ['pointerdown', 'pointermove', 'wheel', 'touchstart', 'touchmove']) this.game.canvas.addEventListener(ev, () => this.wake(), { passive: true });
     // Chạm vào màn hình trong lúc quân đang đi thì quân tới đích ngay (I-668)
@@ -161,7 +209,7 @@ export class BattleScene extends Phaser.Scene {
         return;
       }
       const inBoard = p.x >= BX && p.x < BX + VW && p.y >= BY && p.y < BY + VH;
-      this.drag = inBoard && this.mode.k !== 'handoff' && this.mode.k !== 'buy' && this.mode.k !== 'menu' ? { x: p.x, y: p.y, sx: cam.scrollX, sy: cam.scrollY } : null;
+      this.drag = inBoard && this.mode.k !== 'handoff' && this.mode.k !== 'buy' && this.mode.k !== 'menu' && this.mode.k !== 'stages' ? { x: p.x, y: p.y, sx: cam.scrollX, sy: cam.scrollY } : null;
     });
     // Chụm hai ngón để thu phóng (I-616); trên máy tính dùng con lăn chuột
     this.input.addPointer(1);
@@ -363,13 +411,14 @@ export class BattleScene extends Phaser.Scene {
   aiFinish() {
     const s = this.s, t = this.aiTally;
     this.aiToken++;
+    const logFrom = s.log.length;
     endTurn(s);
     const parts: string[] = [];
     if (t.att) parts.push(`${t.att} đòn đánh`);
     if (t.cap) parts.push(`chiếm nhà ${t.cap} lần`);
     if (t.buy) parts.push(`gọi thêm ${t.buy} quân`);
     if (!parts.length && t.move) parts.push(`${t.move} quân di chuyển`);
-    this.info = `Máy vừa chơi: ${parts.join(', ') || 'không làm gì'}. Đến lượt bạn.`;
+    this.info = `Máy vừa chơi: ${parts.join(', ') || 'không làm gì'}. Đến lượt bạn.` + this.arrivalNote(logFrom) + this.stuckNote(s.side);
     this.focusHome();
     this.setMode({ k: 'idle' });
     this.saveGame();
@@ -573,6 +622,7 @@ export class BattleScene extends Phaser.Scene {
     if (this.tip) this.drawTip();
     if (this.mode.k === 'buy') this.drawBuyMenu(this.mode.b);
     if (this.mode.k === 'menu') this.drawMenu();
+    if (this.mode.k === 'stages') this.drawStages();
     if (this.mode.k === 'handoff') this.drawHandoff();
     if (this.s.winner) this.drawWin();
   }
@@ -749,12 +799,29 @@ export class BattleScene extends Phaser.Scene {
     const items: [string, () => void, number?][] = [
       [this.miniShown ? '🗺 Ẩn bản đồ thu nhỏ' : '🗺 Hiện bản đồ thu nhỏ', () => { this.miniShown = !this.miniShown; this.setMode({ k: 'idle' }); }],
       [this.aiSide ? '👥 Chuyển sang chơi 2 người' : '🤖 Chơi với máy', () => this.setAiSide(this.aiSide ? null : 'ngoai-vuon')],
+      ['🏁 Chọn màn', () => this.setMode({ k: 'stages' })],
       [this.confirmNewGame ? '↺ Chạm lần nữa: bỏ ván này' : '↺ Ván mới', () => this.confirmNew(), 0x6e2b2b],
       ['Đóng', () => this.setMode({ k: 'idle' })],
     ];
     const top = H - BTN_H - GAP - items.length * (BTN_H + 12) - 40; // menu mọc từ dưới lên, gần ngón cái
     this.add2(this.add.rectangle(BX, top - 20, VW, items.length * (BTN_H + 12) + 28, 0x22272e).setOrigin(0).setStrokeStyle(2, 0x56606b).setInteractive());
     items.forEach(([label, cb, color], i) => this.button(BX + 16, top + i * (BTN_H + 12), VW - 32, BTN_H, label, cb, { color: color ?? 0x30363d, size: 30 }));
+  }
+
+  /** Danh sách màn (D-134): màn đang chơi tô sáng; chọn màn khác thì ván dở của màn này vẫn được lưu. */
+  drawStages() {
+    this.add2(this.add.rectangle(0, 0, W, H, 0x000000, 0.6).setOrigin(0).setInteractive().on('pointerup', () => this.setMode({ k: 'idle' })));
+    const cur = (BattleScene.startMap ?? DEFAULT_MAP).id;
+    const items: [string, () => void, number?][] = STAGES.map(m => [
+      `${m.id === cur ? '▶ ' : ''}Màn ${m.stage} · ${m.name}`,
+      () => (m.id === cur ? this.setMode({ k: 'idle' }) : this.switchMap(m)),
+      m.id === cur ? 0x238636 : undefined,
+    ]);
+    items.push(['Đóng', () => this.setMode({ k: 'idle' })]);
+    const top = H - BTN_H - GAP - items.length * (BTN_H + 12) - 40;
+    this.add2(this.add.rectangle(BX, top - 70, VW, items.length * (BTN_H + 12) + 78, 0x22272e).setOrigin(0).setStrokeStyle(2, 0x56606b).setInteractive());
+    this.add2(this.add.text(W / 2, top - 56, 'Vùng 1 · Bí ẩn trong khu phố', txt(28, '#c9d1d9', true)).setOrigin(0.5, 0));
+    items.forEach(([label, cb, color], i) => this.button(BX + 16, top + i * (BTN_H + 12), VW - 32, BTN_H, label, cb, { color: color ?? 0x30363d, size: 28 }));
   }
 
   drawBuyMenu(b: Building) {
@@ -790,7 +857,13 @@ export class BattleScene extends Phaser.Scene {
       : `${SIDE_NAME[s.winner as Side]} thắng!`;
     this.add2(this.add.text(W / 2, H / 2 - 90, msg, txt(48, '#ffffff', true)).setOrigin(0.5));
     this.add2(this.add.text(W / 2, H / 2 - 20, 'Chiếm hết nhà trên bản đồ', txt(28, '#8b949e')).setOrigin(0.5));
-    this.button(W / 2 - 160, H - BTN_H - GAP - 40, 320, BTN_H, '↺ Ván mới', () => this.newGame(), { color: 0x238636, size: 30 });
+    // Thắng màn này (chơi với máy: người thắng; hai người: ai thắng cũng được) thì mời sang màn sau (D-134)
+    const next = nextStage(BattleScene.startMap);
+    const won = s.winner !== 'hoa' && (!this.aiSide || s.winner !== this.aiSide);
+    if (next && won) {
+      this.button(W / 2 - 300, H - BTN_H - GAP - 40, 280, BTN_H, '↺ Chơi lại', () => this.newGame(), { color: 0x30363d, size: 30 });
+      this.button(W / 2 + 20, H - BTN_H - GAP - 40, 280, BTN_H, `▶ Màn ${next.stage}`, () => this.switchMap(next), { color: 0x238636, size: 30 });
+    } else this.button(W / 2 - 160, H - BTN_H - GAP - 40, 320, BTN_H, '↺ Ván mới', () => this.newGame(), { color: 0x238636, size: 30 });
   }
 
   // ---------- sương mù (I-669 đến I-672) ----------
@@ -878,7 +951,7 @@ export class BattleScene extends Phaser.Scene {
     const s = this.s, m = this.mode;
     this.confirmEnd = false;
     this.confirmNewGame = false;
-    if (s.winner || m.k === 'handoff' || m.k === 'buy' || m.k === 'menu' || m.k === 'ai') return;
+    if (s.winner || m.k === 'handoff' || m.k === 'buy' || m.k === 'menu' || m.k === 'stages' || m.k === 'ai') return;
     if (this.slide || performance.now() < this.swallowUntil) return;
     const found = unitAt(s, x, y), b = buildingAt(s, x, y);
     const u = found && this.seen(found) ? found : undefined; // quân địch nấp trong sương mù: coi như ô trống
@@ -1087,8 +1160,9 @@ export class BattleScene extends Phaser.Scene {
     this.confirmEnd = false;
     this.undo = [];
     this.pendingUndo = null;
+    const logFrom = this.s.log.length;
     endTurn(this.s);
-    this.info = '';
+    this.info = this.arrivalNote(logFrom).trim();
     if (this.aiSide) { // chơi với máy: không cần màn chuyền máy; tới lượt máy thì máy chạy
       if (this.s.side !== this.aiSide) this.focusHome();
       this.setMode({ k: 'idle' });

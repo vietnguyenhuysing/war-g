@@ -108,6 +108,8 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Màn 4: máy gọi thêm quân; máy nhường nhà gọi quân | D-126 |
 | Máy gọi quân chậm lại: mỗi lượt tối đa 1 quân, không hơn quân người chơi quá 1 con | D-130 |
 | Mèo: 4 x 80 máu, Công 50, Thủ 25 (gấu mèo giữ nguyên) | D-131, D-133 |
+| Màn 1, 2, 3 vùng 1 chơi được; menu ⋯ có "Chọn màn", mỗi màn một ván lưu, thắng thì sang màn sau | D-134 |
+| Quân vào trận muộn (ví dụ sóc tới từ vòng 3 ở màn 3), đặt bằng công cụ vẽ bản đồ | D-135 |
 | Bản đồ thu nhỏ: giữ rồi kéo sang bốn góc, nhớ góc; đè lên quân thì mờ | D-127 |
 | Màn 4 có thêm nhà to vô chủ ở (2,11) | D-128 |
 | Công cụ vẽ bản đồ ở http://localhost:5174 (nút "editor" trong khung trình duyệt) | D-129 |

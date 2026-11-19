@@ -19,6 +19,7 @@ const hadDraft = !!loadDraft();
 let map: MapDef = loadDraft() ?? (JSON.parse(JSON.stringify(DEFAULT_MAP)) as MapDef);
 let brush: Brush = { k: 'terrain', t: 'san' };
 let owner: Side | null = null; // chủ của công trình sắp đặt
+let fromRound = 1; // quân đặt tiếp theo vào trận từ vòng này (D-135); 1 là có từ đầu
 let aiMode: AiMode = 'tan-cong'; // hành vi (khi do máy điều khiển) của quân sắp đặt (D-116, I-623)
 const AI_MODE_HINT: Record<AiMode, string> = {
   'tan-cong': 'Máy đi tìm địch để đánh và nhà để chiếm.',
@@ -77,7 +78,7 @@ function paintOne(x: number, y: number, mirrored: boolean) {
     map.buildings.push({ kind: brush.kind, x, y, owner: o });
   } else if (brush.k === 'unit') {
     map.units = map.units.filter(u => !(u.x === x && u.y === y));
-    map.units.push({ sp: mirrored ? counterpart(brush.sp) : brush.sp, x, y, ...(aiMode !== 'tan-cong' ? { ai: aiMode } : {}) });
+    map.units.push({ sp: mirrored ? counterpart(brush.sp) : brush.sp, x, y, ...(aiMode !== 'tan-cong' ? { ai: aiMode } : {}), ...(fromRound > 1 ? { from: fromRound } : {}) });
   } else {
     if (unitAt(x, y)) map.units = map.units.filter(u => !(u.x === x && u.y === y));
     else if (buildingAt(x, y)) map.buildings = map.buildings.filter(b => !(b.x === x && b.y === y));
@@ -149,6 +150,10 @@ function draw() {
     if (!canStand(S, u.x, u.y)) { ctx.strokeStyle = '#f85149'; ctx.lineWidth = 3; ctx.strokeRect(u.x * T + 2, u.y * T + 2, T - 4, T - 4); }
     const badge = u.ai ? AI_MODE_ICON[u.ai] : undefined; // dấu hành vi máy ở góc trên phải ô
     if (badge) { ctx.font = `${T * 0.34}px "Segoe UI Emoji", sans-serif`; ctx.fillStyle = '#000'; ctx.fillText(badge, u.x * T + T * 0.82, u.y * T + T * 0.2); }
+    if (u.from && u.from > 1) { // quân vào trận muộn: số vòng ở góc dưới trái, ô mờ đi một chút (D-135)
+      ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.fillRect(u.x * T + 1, u.y * T + 1, T - 2, T - 2);
+      ctx.font = `bold ${T * 0.3}px sans-serif`; ctx.fillStyle = '#9a3412'; ctx.fillText('v' + u.from, u.x * T + T * 0.2, u.y * T + T * 0.82);
+    }
   }
   if (sym !== 'none') {
     ctx.strokeStyle = 'rgba(47,129,247,.8)'; ctx.setLineDash([6, 4]); ctx.lineWidth = 2; ctx.beginPath();
@@ -191,9 +196,12 @@ function renderLeft() {
     <p style="color:var(--muted);font-size:12px;margin:2px 0">Mờ là loài chưa có ở màn này (theo "Có từ màn" của trang Chỉ số đơn vị).</p>
     <div class="row"><label>Hành vi (máy)</label><select id="aiMode">${AI_MODES.map(m => `<option value="${m}">${AI_MODE_NAME[m]}</option>`).join('')}</select></div>
     <p id="aiModeHint" style="color:var(--muted);font-size:12px;margin:2px 0">${AI_MODE_HINT[aiMode]} Áp cho quân đặt tiếp theo; đặt lại quân lên ô cũ để đổi hành vi. Chỉ có tác dụng với quân do máy cầm.</p>
+    <div class="row"><label>Vào trận từ vòng</label><input id="fromRound" type="number" min="1" max="99" value="${fromRound}" /></div>
+    <p style="color:var(--muted);font-size:12px;margin:2px 0">1 là có sẵn từ đầu. Số lớn hơn: quân xuất hiện ở ô đặt vào đầu vòng đó (ô có quân đứng thì chờ vòng sau), trên bản vẽ có chữ v và số vòng. Áp cho quân đặt tiếp theo.</p>
     ${units}`;
   ($('aiMode') as HTMLSelectElement).value = aiMode;
   ($('aiMode') as HTMLSelectElement).onchange = e => { aiMode = (e.target as HTMLSelectElement).value as AiMode; renderLeft(); };
+  ($('fromRound') as HTMLInputElement).onchange = e => { fromRound = Math.max(1, Math.min(99, Math.floor(+(e.target as HTMLInputElement).value) || 1)); renderLeft(); };
   ($('sym') as HTMLSelectElement).value = sym;
   ($('owner') as HTMLSelectElement).value = owner ?? '';
   $('left').querySelectorAll<HTMLElement>('[data-b]').forEach(el => el.onclick = () => { brush = JSON.parse(el.dataset.b!); renderLeft(); });

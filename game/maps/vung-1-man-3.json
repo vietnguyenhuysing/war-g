@@ -1,0 +1,113 @@
+{
+  "id": "vung-1-man-3",
+  "name": "Dấu chân trên thảm",
+  "region": 1,
+  "stage": 3,
+  "variant": "chung",
+  "w": 9,
+  "h": 13,
+  "terrain": [
+    ".........",
+    ".........",
+    ".........",
+    "gg.......",
+    "..ttttt..",
+    "..ttttt..",
+    "..ttttt..",
+    "..ttttt..",
+    "..ttttt..",
+    ".......gg",
+    ".........",
+    ".........",
+    "........."
+  ],
+  "buildings": [
+    {
+      "kind": "lon",
+      "x": 4,
+      "y": 1,
+      "owner": "ngoai-vuon"
+    },
+    {
+      "kind": "nho",
+      "x": 7,
+      "y": 2,
+      "owner": null
+    },
+    {
+      "kind": "lon",
+      "x": 4,
+      "y": 11,
+      "owner": "trong-nha"
+    },
+    {
+      "kind": "nho",
+      "x": 1,
+      "y": 10,
+      "owner": null
+    },
+    {
+      "kind": "xang",
+      "x": 4,
+      "y": 5,
+      "owner": null
+    },
+    {
+      "kind": "to",
+      "x": 4,
+      "y": 7,
+      "owner": null
+    }
+  ],
+  "units": [
+    {
+      "sp": "chuot-cong",
+      "x": 4,
+      "y": 5,
+      "ai": "giu-cho"
+    },
+    {
+      "sp": "chuot-cong",
+      "x": 3,
+      "y": 2
+    },
+    {
+      "sp": "soc",
+      "x": 5,
+      "y": 2,
+      "from": 3
+    },
+    {
+      "sp": "kien",
+      "x": 3,
+      "y": 10
+    },
+    {
+      "sp": "cho",
+      "x": 5,
+      "y": 10
+    }
+  ],
+  "startFood": {
+    "trong-nha": 0,
+    "ngoai-vuon": 0
+  },
+  "startFuel": {
+    "trong-nha": 0,
+    "ngoai-vuon": 0
+  },
+  "turnLimit": 99,
+  "canBuild": {
+    "trong-nha": [
+      "Bộ binh",
+      "Xe jeep"
+    ],
+    "ngoai-vuon": [
+      "Bộ binh",
+      "Xe jeep"
+    ]
+  },
+  "aiBuy": false,
+  "win": "Chiếm hết nhà",
+  "note": "Dạy xe jeep và xăng (D-064, D-074): thảm rộng ở giữa (xe bánh đi thảm tốn 2 bước nên chó chạy vòng theo sàn hai bên), gầm ghế sofa ở hai góc. Nguồn xăng giữa bản đồ có chuột giữ chỗ; sóc tới từ vòng 3 (D-135). Nhà nhỏ sát mỗi bên còn trống: lượt 1 chỉ có 3.000 lương thực và 10 xăng, chưa đủ gọi chó. Máy không gọi thêm quân."
+}

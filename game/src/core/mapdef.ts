@@ -13,7 +13,7 @@ export interface MapDef {
   h: number;
   terrain: string[]; // mỗi hàng một chuỗi, mỗi ký tự một ô (TERRAIN_CHAR)
   buildings: { kind: BuildingKind; x: number; y: number; owner: Side | null }[];
-  units: { sp: string; x: number; y: number; ai?: AiMode }[]; // ai: hành vi khi do máy điều khiển, không ghi là tấn công (D-116)
+  units: { sp: string; x: number; y: number; ai?: AiMode; from?: number }[]; // ai: hành vi khi do máy điều khiển, không ghi là tấn công (D-116); from: xuất hiện từ vòng này, không ghi là có từ đầu (D-135)
   startFood: Record<Side, number>; // lương thực có sẵn đầu màn, cộng thêm phần nhận ở lượt 1
   startFuel: Record<Side, number>;
   turnLimit: number; // giới hạn lượt (D-102)
@@ -57,7 +57,9 @@ export function stateFromMap(m: MapDef): State {
   for (const b of m.buildings) s.buildings.push({ ...b, hp: BUILDING[b.kind].hp, capBy: null });
   for (const u of m.units) {
     const side = u.sp && spSide(u.sp);
-    if (side) spawn(s, u.sp, side, u.x, u.y, u.ai);
+    if (!side) continue;
+    if (u.from && u.from > 1) (s.reserve ??= []).push({ sp: u.sp, side, x: u.x, y: u.y, ai: u.ai, from: u.from });
+    else spawn(s, u.sp, side, u.x, u.y, u.ai);
   }
   startTurn(s); // lượt 1 nhận phần của lượt đó (D-073)
   return s;

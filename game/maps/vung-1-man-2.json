@@ -1,0 +1,100 @@
+{
+  "id": "vung-1-man-2",
+  "name": "Tranh bàn ăn",
+  "region": 1,
+  "stage": 2,
+  "variant": "chung",
+  "w": 9,
+  "h": 13,
+  "terrain": [
+    ".........",
+    ".........",
+    ".........",
+    ".........",
+    "..#.###..",
+    "..#ggg#..",
+    "..#ggg#..",
+    "..#ggg#..",
+    "..###.#..",
+    ".........",
+    ".........",
+    ".........",
+    "........."
+  ],
+  "buildings": [
+    {
+      "kind": "lon",
+      "x": 4,
+      "y": 1,
+      "owner": "ngoai-vuon"
+    },
+    {
+      "kind": "nho",
+      "x": 7,
+      "y": 2,
+      "owner": null
+    },
+    {
+      "kind": "lon",
+      "x": 4,
+      "y": 11,
+      "owner": "trong-nha"
+    },
+    {
+      "kind": "nho",
+      "x": 1,
+      "y": 10,
+      "owner": null
+    },
+    {
+      "kind": "to",
+      "x": 4,
+      "y": 6,
+      "owner": null
+    },
+    {
+      "kind": "nho",
+      "x": 3,
+      "y": 5,
+      "owner": null
+    },
+    {
+      "kind": "nho",
+      "x": 5,
+      "y": 7,
+      "owner": null
+    }
+  ],
+  "units": [
+    {
+      "sp": "chuot-cong",
+      "x": 4,
+      "y": 2
+    },
+    {
+      "sp": "kien",
+      "x": 4,
+      "y": 10
+    }
+  ],
+  "startFood": {
+    "trong-nha": 0,
+    "ngoai-vuon": 0
+  },
+  "startFuel": {
+    "trong-nha": 0,
+    "ngoai-vuon": 0
+  },
+  "turnLimit": 99,
+  "canBuild": {
+    "trong-nha": [
+      "Bộ binh"
+    ],
+    "ngoai-vuon": [
+      "Bộ binh"
+    ]
+  },
+  "aiBuy": true,
+  "win": "Chiếm hết nhà",
+  "note": "Dạy gọi quân (D-064): hai bên bắt đầu ngang nhau, mỗi bên 1 bộ binh, nhà lớn; nhà nhỏ sát mỗi bên còn trống, lấy nhanh để có thêm lương thực. Giữa là bàn ăn: ghế (đồ đạc) bao quanh, hai lối vào đối xứng, dưới gầm bàn có nhà to và 2 nhà nhỏ trung lập. Bản đồ đối xứng xoay quanh tâm (4,6)."
+}

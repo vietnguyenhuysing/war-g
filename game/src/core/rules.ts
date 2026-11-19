@@ -34,7 +34,9 @@ export interface State {
   aiBuy: boolean; // máy có được gọi thêm quân không (D-116)
   fog?: boolean; // bản đồ có sương mù: mỗi phe chỉ thấy quanh quân và nhà của mình (I-669)
   name: string;
+  reserve?: Reserve[]; // quân chưa vào trận, xuất hiện từ vòng from (D-135, như sóc tới từ lượt 3 ở màn 3)
 }
+export interface Reserve { sp: string; side: Side; x: number; y: number; ai?: AiMode; from: number }
 
 export type Rng = () => number;
 
@@ -318,8 +320,23 @@ export function spawn(s: State, id: string, side: Side, x: number, y: number, ai
 
 // ---------- Lượt ----------
 /** Đầu lượt: nhận lương thực, xăng (D-073), hồi máu trên nhà phe mình (D-029), làm mới đơn vị. */
+/** Quân chờ sẵn tới vòng của nó thì vào trận ở ô đặt (D-135); ô đang có quân đứng thì chờ tới lượt sau. Trả về các quân vừa vào. */
+export function arrive(s: State): Unit[] {
+  const out: Unit[] = [];
+  if (!s.reserve?.length) return out;
+  s.reserve = s.reserve.filter(r => {
+    if (r.from > s.round || unitAt(s, r.x, r.y)) return true;
+    const u = spawn(s, r.sp, r.side, r.x, r.y, r.ai);
+    out.push(u);
+    log(s, `${sp(u).name} xuất hiện ở ô (${r.x + 1}, ${r.y + 1})`);
+    return false;
+  });
+  return out;
+}
+
 export function startTurn(s: State) {
   const side = s.side;
+  arrive(s);
   let food = 0, fuel = 0;
   for (const b of s.buildings) if (b.owner === side) { food += BUILDING[b.kind].food; fuel += BUILDING[b.kind].fuel; }
   s.food[side] += food;
