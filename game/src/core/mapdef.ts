@@ -20,8 +20,19 @@ export interface MapDef {
   canBuild: Record<Side, string[]>; // binh chủng gọi được
   aiBuy: boolean; // máy có được gọi thêm quân không (D-116); file cũ không ghi thì là không
   fog?: boolean; // sương mù (I-669); không ghi thì theo fogDefault (D-125: không có)
+  hints?: MapHint[]; // câu nhắc cho người chơi (phe Trong nhà) đầu lượt của vòng ghi sẵn (D-140)
   win: string; // điều kiện thắng, ghi bằng lời (core game chỉ chạy "chiếm hết nhà")
   note: string;
+}
+
+/** Câu nhắc đầu lượt người chơi ở vòng round (D-140). unless: id loài; người chơi đã có loài này trên bản đồ thì không nhắc (đã làm theo rồi). */
+export interface MapHint { round: number; text: string; unless?: string }
+
+/** Câu nhắc cho phe side ở đầu lượt vòng hiện tại, nếu có. Chỉ nhắc phe Trong nhà (phe người chơi khi chơi với máy). */
+export function hintOf(m: MapDef, s: State, side: Side): string | null {
+  if (side !== 'trong-nha') return null;
+  const h = m.hints?.find(x => x.round === s.round && !(x.unless && s.units.some(u => u.side === side && u.sp === x.unless)));
+  return h ? h.text : null;
 }
 
 export const TERRAIN_CHAR: Record<TerrainId, string> = { san: '.', tham: 't', gam: 'g', dodac: '#', nuoc: '~' };

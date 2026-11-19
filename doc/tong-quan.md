@@ -112,6 +112,8 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Quân vào trận muộn (ví dụ sóc tới từ vòng 3 ở màn 3), đặt bằng công cụ vẽ bản đồ | D-135 |
 | Quân có sẵn của màn 1 đến 4 theo bản đồ chủ dự án sửa: màn 2 có 3 kiến đấu 2 chuột, màn 3 có 3 kiến (chó phải gọi) đấu 2 chuột và sóc, màn 4 địch còn 1 sóc | D-136, D-137, D-139 |
 | Bản đồ thu nhỏ mặc định ẩn, bật trong menu ⋯ | D-138 |
+| Câu nhắc theo vòng của màn (màn 3 nhắc gọi chó) | D-140 |
+| Màn 1 chỉ còn nhà nhỏ của chuột | D-141 |
 | Bản đồ thu nhỏ: giữ rồi kéo sang bốn góc, nhớ góc; đè lên quân thì mờ | D-127 |
 | Màn 4 có thêm nhà to vô chủ ở (2,11) | D-128 |
 | Công cụ vẽ bản đồ ở http://localhost:5174 (nút "editor" trong khung trình duyệt) | D-129 |

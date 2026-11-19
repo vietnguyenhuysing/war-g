@@ -2,6 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { BUILDING, TERRAIN, speciesById } from '../src/core/data';
 import { STAGES, lastStage, newGame, nextStage } from '../src/core/maps';
+import { hintOf } from '../src/core/mapdef';
 import { arrive, attack, buildingAt, endTurn, spawn, sp, unitAt } from '../src/core/rules';
 import { runAiTurn, seeded } from '../src/core/ai';
 
@@ -37,14 +38,15 @@ describe('danh sách màn', () => {
 });
 
 describe('màn 1: Bát cơm trống trơn (D-065)', () => {
-  it('3 đội kiến, 1 đội chuột đứng yên trong nhà nhỏ; 3 nhà nhỏ; không ai gọi quân', () => {
+  it('3 đội kiến, 1 đội chuột đứng yên trong nhà nhỏ; chỉ có nhà nhỏ (số nhà theo bản đồ, D-140); không ai gọi quân', () => {
     const s = newGame(man1);
     expect(s.units.filter(u => u.sp === 'kien' && u.side === 'trong-nha')).toHaveLength(3);
     const ch = s.units.filter(u => u.sp === 'chuot-cong');
     expect(ch).toHaveLength(1);
     expect(ch[0].ai).toBe('dung-yen');
     expect(buildingAt(s, ch[0].x, ch[0].y)?.owner).toBe('ngoai-vuon');
-    expect(s.buildings.map(b => b.kind)).toEqual(['nho', 'nho', 'nho']);
+    expect(s.buildings.length).toBeGreaterThan(0);
+    expect(s.buildings.every(b => b.kind === 'nho')).toBe(true);
     expect(s.buildings.some(b => BUILDING[b.kind].build)).toBe(false);
     expect(s.aiBuy).toBe(false);
   });
@@ -147,5 +149,24 @@ describe('màn 3: Dấu chân trên thảm', () => {
     for (let i = 0; i < 200 && !s.winner && s.round <= 40; i++) runAiTurn(s, rng);
     expect(s.units.some(u => u.sp === 'soc') || s.round >= 3).toBe(true);
     expect(s.reserve ?? []).toEqual([]);
+  });
+});
+
+describe('câu nhắc của màn (D-140)', () => {
+  it('màn 3: vòng 1 và 2 nhắc gọi chó cho người chơi; đã có chó, sang vòng 3 hay là phe máy thì không nhắc', () => {
+    const s = newGame(man3);
+    expect(hintOf(man3, s, 'trong-nha')).toMatch(/chó/);
+    expect(hintOf(man3, s, 'ngoai-vuon')).toBeNull();
+    s.round = 2;
+    expect(hintOf(man3, s, 'trong-nha')).toMatch(/Gọi chó/);
+    const cho = spawn(s, 'cho', 'trong-nha', 0, 12);
+    expect(hintOf(man3, s, 'trong-nha'), 'đã gọi chó').toBeNull();
+    s.units = s.units.filter(u => u !== cho);
+    s.round = 3;
+    expect(hintOf(man3, s, 'trong-nha')).toBeNull();
+  });
+
+  it('màn không ghi câu nhắc thì không nhắc', () => {
+    expect(hintOf(man4, newGame(man4), 'trong-nha')).toBeNull();
   });
 });

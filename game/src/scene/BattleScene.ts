@@ -4,7 +4,7 @@ import Phaser from 'phaser';
 import { AiAction, applyAction, nextAction } from '../core/ai';
 import { BUILDING, RULES, SIDE_NAME, Side, TERRAIN, other, speciesById } from '../core/data';
 import { DEFAULT_MAP, STAGES, newGame, nextStage, rememberStage } from '../core/maps';
-import { MapDef, fogOf } from '../core/mapdef';
+import { MapDef, fogOf, hintOf } from '../core/mapdef';
 import {
   Approach, Building, State, Unit, approachTiles, attack, attackTargets, buildable, buildingAt, buy, canCapture, capture, clone, endTurn,
   canHit, canSee, forecast, key, maxHp, moveUnit, pathTo, reachable, roundsLeft, sightOf, soCon, sp, threatOf, thuOf, unitAt, wait,
@@ -121,7 +121,9 @@ export class BattleScene extends Phaser.Scene {
   openNote(saved: boolean) {
     const m = BattleScene.startMap ?? DEFAULT_MAP;
     const title = m.stage ? `Màn ${m.stage}: ${m.name}.` : `${m.name}.`;
-    if (saved) return `${title} Đã mở lại ván đang chơi dở. Muốn chơi lại từ đầu thì vào ⋯ chọn Ván mới.`;
+    const hint = this.hintNote();
+    if (saved) return hint ? `${title} Đã mở lại ván dở. ${hint}` : `${title} Đã mở lại ván đang chơi dở. Muốn chơi lại từ đầu thì vào ⋯ chọn Ván mới.`;
+    if (hint) return `${title} ${hint}`;
     return this.s.fog ? `${title} ${FOG_INFO}` : `${title} Chiếm hết nhà trên bản đồ để thắng.`;
   }
 
@@ -152,6 +154,12 @@ export class BattleScene extends Phaser.Scene {
     if (s.units.some(u => u.side === side) || s.reserve?.some(r => r.side === side)) return '';
     if (s.canBuild[side].length && s.buildings.some(b => b.owner === side && BUILDING[b.kind].build)) return '';
     return ' Bạn đã hết quân và không gọi được quân nên không chiếm hết nhà được nữa: vào ⋯ chọn Ván mới để chơi lại.';
+  }
+
+  /** Câu nhắc của màn cho đầu lượt này (D-140), có dấu 💡; không có thì chuỗi rỗng. */
+  hintNote() {
+    const h = hintOf(BattleScene.startMap ?? DEFAULT_MAP, this.s, this.s.side);
+    return h ? `💡 ${h}` : '';
   }
 
   /** Quân chờ sẵn vừa vào trận (D-135): ghi vào dòng thông tin để người chơi để ý. */
@@ -421,7 +429,9 @@ export class BattleScene extends Phaser.Scene {
     if (t.cap) parts.push(`chiếm nhà ${t.cap} lần`);
     if (t.buy) parts.push(`gọi thêm ${t.buy} quân`);
     if (!parts.length && t.move) parts.push(`${t.move} quân di chuyển`);
-    this.info = `Máy vừa chơi: ${parts.join(', ') || 'không làm gì'}. Đến lượt bạn.` + this.arrivalNote(logFrom) + this.stuckNote(s.side);
+    const sum = `Máy vừa chơi: ${parts.join(', ') || 'không làm gì'}. Đến lượt bạn.` + this.arrivalNote(logFrom) + this.stuckNote(s.side);
+    const hint = this.hintNote();
+    this.info = hint ? `${hint} ${sum}` : sum; // câu nhắc của màn đặt trước, khung thông tin chỉ có 3 dòng
     this.focusHome();
     this.setMode({ k: 'idle' });
     this.saveGame();
@@ -1169,7 +1179,7 @@ export class BattleScene extends Phaser.Scene {
     this.pendingUndo = null;
     const logFrom = this.s.log.length;
     endTurn(this.s);
-    this.info = this.arrivalNote(logFrom).trim();
+    this.info = (this.hintNote() + this.arrivalNote(logFrom)).trim();
     if (this.aiSide) { // chơi với máy: không cần màn chuyền máy; tới lượt máy thì máy chạy
       if (this.s.side !== this.aiSide) this.focusHome();
       this.setMode({ k: 'idle' });
@@ -1194,7 +1204,7 @@ export class BattleScene extends Phaser.Scene {
     this.aiToken++; // ngắt lượt máy đang chạy dở
     this.s = newGame(BattleScene.startMap);
     this.focusHome();
-    this.undo = []; this.pendingUndo = null; this.info = '';
+    this.undo = []; this.pendingUndo = null; this.info = this.openNote(false);
     this.setMode(this.aiSide ? { k: 'idle' } : { k: 'handoff' });
     this.saveGame();
     this.maybeRunAi();

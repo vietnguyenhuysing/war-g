@@ -109,7 +109,7 @@ Số đơn vị ghi theo đội đủ quân. "Gọi được" là binh chủng m
 | Mình có sẵn | 3 đội kiến (D-065) |
 | Gọi được | Không. Màn này chỉ có nhà nhỏ, nhà nhỏ không gọi được quân, nên không bên nào gọi thêm (D-064) |
 | Địch | 1 đội chuột đủ quân (15 cá thể) nấp trong nhà nhỏ, đứng giữ nhà, không xông ra (D-065) |
-| Nhà | 3 nhà nhỏ: 1 của địch (chuột đang giữ), 2 nhà trống |
+| Nhà | 1 nhà nhỏ của địch (chuột đang giữ) (D-141; bản đầu thêm 2 nhà trống) |
 | Lương thực đầu màn | 0 |
 | Thắng | Chiếm hết nhà |
 | Giới hạn lượt | 99 |

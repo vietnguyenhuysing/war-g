@@ -114,5 +114,17 @@
   },
   "aiBuy": false,
   "win": "Chiếm hết nhà",
-  "note": "Dạy xe jeep và xăng (D-064, D-074): thảm rộng ở giữa (xe bánh đi thảm tốn 2 bước nên chó chạy vòng theo sàn hai bên), gầm ghế sofa ở hai góc. Nguồn xăng giữa bản đồ có chuột giữ chỗ; sóc tới từ vòng 3 (D-135). Nhà nhỏ sát mỗi bên còn trống: lượt 1 chỉ có 3.000 lương thực và 10 xăng, chưa đủ gọi chó. Máy không gọi thêm quân."
+  "note": "Dạy xe jeep và xăng (D-064, D-074): thảm rộng ở giữa (xe bánh đi thảm tốn 2 bước nên chó chạy vòng theo sàn hai bên), gầm ghế sofa ở hai góc. Nguồn xăng giữa bản đồ có chuột giữ chỗ; sóc tới từ vòng 3 (D-135). Nhà nhỏ sát mỗi bên còn trống: lượt 1 chỉ có 3.000 lương thực và 10 xăng, chưa đủ gọi chó. Máy không gọi thêm quân.",
+  "hints": [
+    {
+      "round": 1,
+      "text": "Chưa có chó: để dành lương thực, lượt sau gọi chó ở nhà lớn. Sóc tới ở vòng 3.",
+      "unless": "cho"
+    },
+    {
+      "round": 2,
+      "text": "Gọi chó ở nhà lớn (4.000 lương thực, 10 xăng): xe jeep diệt bộ binh, kịp chặn sóc tới ở vòng 3.",
+      "unless": "cho"
+    }
+  ]
 }
