@@ -138,7 +138,7 @@ Số đơn vị ghi theo đội đủ quân. "Gọi được" là binh chủng m
 |---|---|
 | Chuyện | Thảm phòng khách đầy dấu chân lạ. Chó canh nhà vào cuộc |
 | Bản đồ | Phòng khách: thảm rộng ở giữa, sàn hai bên, gầm ghế sofa. Xe bánh đi thảm tốn 2 bước nên xe jeep phải chạy vòng theo sàn. Đã vẽ (D-134): 9 x 13, game/maps/vung-1-man-3.json |
-| Mình có sẵn | 2 đội kiến, 2 xe jeep chó, nhà lớn (D-136; bản đầu là 1 kiến, 1 chó) |
+| Mình có sẵn | 3 đội kiến, nhà lớn, không có chó sẵn: gọi chó từ vòng 2 (D-139; bản đầu là 1 kiến, 1 chó; D-136 là 2 kiến, 2 chó) |
 | Gọi được | Bộ binh, xe jeep |
 | Địch | 2 đội chuột (D-137; D-136 từng tăng lên 3), 1 xe jeep sóc (xuất hiện từ lượt 3; đã làm bằng quân vào trận muộn, D-135) |
 | Nhà | 6: nhà lớn mỗi bên, nhà nhỏ sát mỗi bên (còn trống lúc vào màn), 1 nhà to ở giữa, 1 nguồn xăng ở giữa có chuột canh (D-074) |

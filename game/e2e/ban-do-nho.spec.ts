@@ -7,7 +7,7 @@ test.beforeEach(async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', e => errors.push(e.message));
   (page as any).errors = errors;
-  await openGame(page);
+  await openGame(page, '/?ai=0&mini=1'); // bản đồ thu nhỏ mặc định ẩn (D-138): bài này bật lên để thử
   await expectMode(page, 'handoff');
   await tapCenter(page);
   await expectMode(page, 'idle');

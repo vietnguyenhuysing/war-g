@@ -26,6 +26,7 @@ export function setHeight(h: number) { H = h; VH = H - BY - INFO_H - BTN_H - 3 *
 const SAVE_KEY = 'bay-thu-van-dang-choi';
 const FOG_INFO = 'Màn có sương mù: chỉ thấy quanh quân và nhà của mình. Quân địch nấp dưới gầm chỉ hiện khi có quân mình đứng sát.';
 const MINI_KEY = 'bay-thu-goc-ban-do-nho'; // góc người chơi kéo bản đồ thu nhỏ tới: 0 trên phải, 1 trên trái, 2 dưới phải, 3 dưới trái
+const MINI_SHOW_KEY = 'bay-thu-hien-ban-do-nho'; // '1' khi người chơi bật bản đồ thu nhỏ trong menu ⋯ (mặc định ẩn, D-138)
 const MINI_HOLD_MS = 350; // giữ ngón tay trên bản đồ thu nhỏ chừng này thì nắm được để kéo đi
 const THREAT_KEY = 'bay-thu-vung-nguy-hiem'; // '1' khi người chơi bật hiện vùng nguy hiểm của địch (I-660)
 const SAVE_VERSION = 2; // tăng số này khi đổi dạng dữ liệu của trận, để ván lưu cũ không làm game hỏng
@@ -189,6 +190,8 @@ export class BattleScene extends Phaser.Scene {
     this.game.events.on(Phaser.Core.Events.VISIBLE, () => { this.wake(); const r = this.aiResume; this.aiResume = null; r?.(); });
     try { this.threatOn = localStorage.getItem(THREAT_KEY) === '1'; } catch { /* không đọc được thì để tắt */ }
     try { const c = Number(localStorage.getItem(MINI_KEY)); if (c >= 0 && c <= 3) this.miniCorner = Math.floor(c); } catch { /* để góc mặc định */ }
+    try { this.miniShown = localStorage.getItem(MINI_SHOW_KEY) === '1'; } catch { /* để ẩn */ }
+    if (import.meta.env.DEV) { const q = new URLSearchParams(location.search).get('mini'); if (q === '0' || q === '1') this.miniShown = q === '1'; } // khi chạy dev: ?mini=1 hiện (bài thử bản đồ thu nhỏ)
     this.aiSide = this.readAiSide();
     if (import.meta.env.DEV) { const ms = new URLSearchParams(location.search).get('aiMs'); if (ms !== null) BattleScene.aiStepMs = Math.max(0, Number(ms) || 0); }
     this.mode = this.aiSide ? { k: 'idle' } : { k: 'handoff' };
@@ -443,7 +446,7 @@ export class BattleScene extends Phaser.Scene {
   // ---------- bản đồ thu nhỏ ở góc (I-618) ----------
   // x, y: chỗ đang đứng trên màn hình; x0, y0: chỗ lúc vẽ (hình vẽ theo chỗ này, rồi dời cả khối khi né)
   mini: { x: number; y: number; x0: number; y0: number; k: number; w: number; h: number } | null = null;
-  miniShown = true;
+  miniShown = false; // mặc định ẩn (D-138): che một góc bản đồ mà màn nhỏ không cần; bật trong menu ⋯, nhớ lựa chọn
   miniCorner = 0; // góc đang đặt bản đồ thu nhỏ (xem miniCorners)
   miniHold: { x: number; y: number; dx: number; dy: number; mode: 'wait' | 'nav' | 'move' } | null = null; // đang chạm bản đồ thu nhỏ: chờ, lướt khung nhìn, hay đang nắm kéo nó đi
   miniBox: Phaser.GameObjects.Container | null = null;
@@ -797,7 +800,11 @@ export class BattleScene extends Phaser.Scene {
   drawMenu() {
     this.add2(this.add.rectangle(0, 0, W, H, 0x000000, 0.6).setOrigin(0).setInteractive().on('pointerup', () => this.setMode({ k: 'idle' })));
     const items: [string, () => void, number?][] = [
-      [this.miniShown ? '🗺 Ẩn bản đồ thu nhỏ' : '🗺 Hiện bản đồ thu nhỏ', () => { this.miniShown = !this.miniShown; this.setMode({ k: 'idle' }); }],
+      [this.miniShown ? '🗺 Ẩn bản đồ thu nhỏ' : '🗺 Hiện bản đồ thu nhỏ', () => {
+        this.miniShown = !this.miniShown;
+        try { localStorage.setItem(MINI_SHOW_KEY, this.miniShown ? '1' : '0'); } catch { /* bỏ qua */ }
+        this.setMode({ k: 'idle' });
+      }],
       [this.aiSide ? '👥 Chuyển sang chơi 2 người' : '🤖 Chơi với máy', () => this.setAiSide(this.aiSide ? null : 'ngoai-vuon')],
       ['🏁 Chọn màn', () => this.setMode({ k: 'stages' })],
       [this.confirmNewGame ? '↺ Chạm lần nữa: bỏ ván này' : '↺ Ván mới', () => this.confirmNew(), 0x6e2b2b],
