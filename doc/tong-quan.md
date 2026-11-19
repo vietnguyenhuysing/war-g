@@ -107,6 +107,7 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Sương mù chỉ ở một số màn (màn đặc biệt, bản khó); mặc định không có, bật từng màn trong công cụ vẽ bản đồ; chưa chốt màn nào | D-125 |
 | Màn 4: máy gọi thêm quân; máy nhường nhà gọi quân | D-126 |
 | Máy gọi quân chậm lại: mỗi lượt tối đa 1 quân, không hơn quân người chơi quá 1 con | D-130 |
+| Mèo: 4 x 80 máu, Công 50, Thủ 25 (gấu mèo giữ nguyên) | D-131 |
 | Bản đồ thu nhỏ: giữ rồi kéo sang bốn góc, nhớ góc; đè lên quân thì mờ | D-127 |
 | Màn 4 có thêm nhà to vô chủ ở (2,11) | D-128 |
 | Công cụ vẽ bản đồ ở http://localhost:5174 (nút "editor" trong khung trình duyệt) | D-129 |
