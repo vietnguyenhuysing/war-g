@@ -110,7 +110,7 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Mèo: 4 x 80 máu, Công 50, Thủ 25 (gấu mèo giữ nguyên) | D-131, D-133 |
 | Màn 1, 2, 3 vùng 1 chơi được; menu ⋯ có "Chọn màn", mỗi màn một ván lưu, thắng thì sang màn sau | D-134 |
 | Quân vào trận muộn (ví dụ sóc tới từ vòng 3 ở màn 3), đặt bằng công cụ vẽ bản đồ | D-135 |
-| Quân có sẵn của màn 1, 2, 3 theo bản đồ chủ dự án sửa: màn 2 có 3 kiến đấu 2 chuột, màn 3 có 2 kiến 2 chó đấu 3 chuột và sóc | D-136 |
+| Quân có sẵn của màn 1 đến 4 theo bản đồ chủ dự án sửa: màn 2 có 3 kiến đấu 2 chuột, màn 3 có 2 kiến 2 chó đấu 2 chuột và sóc, màn 4 địch còn 1 sóc | D-136, D-137 |
 | Bản đồ thu nhỏ: giữ rồi kéo sang bốn góc, nhớ góc; đè lên quân thì mờ | D-127 |
 | Màn 4 có thêm nhà to vô chủ ở (2,11) | D-128 |
 | Công cụ vẽ bản đồ ở http://localhost:5174 (nút "editor" trong khung trình duyệt) | D-129 |

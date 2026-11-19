@@ -67,11 +67,6 @@
       "ai": "giu-cho"
     },
     {
-      "sp": "chuot-cong",
-      "x": 3,
-      "y": 2
-    },
-    {
       "sp": "soc",
       "x": 5,
       "y": 2,
@@ -99,8 +94,8 @@
     },
     {
       "sp": "chuot-cong",
-      "x": 8,
-      "y": 1
+      "x": 3,
+      "y": 2
     }
   ],
   "startFood": {
