@@ -42,8 +42,8 @@ Mỗi loài một thẻ, xếp theo cặp cùng binh chủng: bên trái là phe
 | Số cá thể | ▲ 30 (chuột 15) | ▼ 15 (kiến 30) | 4 | 6 | 4 | 4 | 3 | 10 | 2 | 2 |
 | Máu mỗi cá thể | 10 | 17 | 70 | 45 | 80 | 100 | 80 | 20 | 100 | 150 |
 | Tổng máu | ▲ 300 (chuột 255) | ▼ 255 (kiến 300) | ▲ 280 (sóc 270) | ▼ 270 (chó 280) | ▼ 320 (gấu mèo 400) | ▲ 400 (mèo 320) | ▲ 240 (chim sẻ 200) | ▼ 200 (vẹt nhỏ 240) | ▼ 200 (ngỗng 300) | ▲ 300 (bồ câu 200) |
-| Công mỗi cá thể | ▼ 5 (chuột 17) | ▲ 17 (kiến 5) | ▲ 45 (sóc 25) | ▼ 25 (chó 45) | ▲ 55 (gấu mèo 40) | ▼ 40 (mèo 55) | ▲ 65 (chim sẻ 12) | ▼ 12 (vẹt nhỏ 65) | 0 | 0 |
-| Sức đánh khi đủ quân | ▼ 150 (chuột 255) | ▲ 255 (kiến 150) | ▲ 180 (sóc 150) | ▼ 150 (chó 180) | ▲ 220 (gấu mèo 160) | ▼ 160 (mèo 220) | ▲ 195 (chim sẻ 120) | ▼ 120 (vẹt nhỏ 195) | 0 | 0 |
+| Công mỗi cá thể | ▼ 5 (chuột 17) | ▲ 17 (kiến 5) | ▲ 45 (sóc 25) | ▼ 25 (chó 45) | ▲ 50 (gấu mèo 40) | ▼ 40 (mèo 50) | ▲ 65 (chim sẻ 12) | ▼ 12 (vẹt nhỏ 65) | 0 | 0 |
+| Sức đánh khi đủ quân | ▼ 150 (chuột 255) | ▲ 255 (kiến 150) | ▲ 180 (sóc 150) | ▼ 150 (chó 180) | ▲ 200 (gấu mèo 160) | ▼ 160 (mèo 200) | ▲ 195 (chim sẻ 120) | ▼ 120 (vẹt nhỏ 195) | 0 | 0 |
 | Thủ gốc | ▼ 10 (chuột 20) | ▲ 20 (kiến 10) | ▲ 15 (sóc 0) | ▼ 0 (chó 15) | ▼ 25 (gấu mèo 30) | ▲ 30 (mèo 25) | ▲ 10 (chim sẻ 0) | ▼ 0 (vẹt nhỏ 10) | ▼ 0 (ngỗng 20) | ▲ 20 (bồ câu 0) |
 | Bước đi | ▼ 3 (chuột 4) | ▲ 4 (kiến 3) | ▼ 5 (sóc 8) | ▲ 8 (chó 5) | ▲ 4 (gấu mèo 3) | ▼ 3 (mèo 4) | ▼ 4 (chim sẻ 7) | ▲ 7 (vẹt nhỏ 4) | ▲ 8 (ngỗng 5) | ▼ 5 (bồ câu 8) |
 | Né gốc | ▲ 6% (chuột 4%) | ▼ 4% (kiến 6%) | ▼ 4% (sóc 15%) | ▲ 15% (chó 4%) | ▲ 3% (gấu mèo 0%) | ▼ 0% (mèo 3%) | ▼ 3% (chim sẻ 12%) | ▲ 12% (vẹt nhỏ 3%) | ▲ 8% (ngỗng 0%) | ▼ 0% (bồ câu 8%) |
@@ -146,13 +146,13 @@ Bảng số gốc ở trên chỉ còn để tham khảo và để đọc bảng
 |---|---|---|
 | Bộ binh | Chuột: 15 con, sức đánh 255, Thủ 20, giá 2.000 | Kiến: 30 con, 300 máu, rẻ (giá 1.000), chiếm nhà nhanh gấp đôi |
 | Xe jeep | Chó: 280 máu, sức đánh 180, Thủ 15, giá 4.000 | Sóc: bước 8, né 15%, giá 3.000 |
-| Xe tăng | Gấu mèo: 400 máu, Thủ 30, giá 6.000 | Mèo: 4 x 80 = 320 máu, Thủ 25, bước 4, sức đánh 220, giá 5.000 (D-070, D-132) |
+| Xe tăng | Gấu mèo: 400 máu, Thủ 30, giá 6.000 | Mèo: 4 x 80 = 320 máu, Thủ 25, bước 4, sức đánh 200, giá 5.000 (D-070, D-133) |
 | Trực thăng | Vẹt nhỏ: sức đánh 195, giá 7.000 | Chim sẻ: 10 con, bước 7, né 12%, giá 4.000 |
 | Máy bay vận chuyển | Ngỗng: 300 máu, Thủ 20, giá 5.000 | Bồ câu: bước 8, né 8%, giá 3.000 |
 
 Giả lập bằng tools/sim-loai.js (đủ quân, đứng trên sàn, có né, 4000 lần mỗi trận):
 
-- **Trong cặp, con nặng thắng khi đụng mặt:** chó đánh sóc thắng 100%, sóc đánh trước cũng chỉ thắng 11%; ai đánh trước thì thắng: mèo đánh trước thắng gấu mèo 100%, gấu mèo đánh trước thắng mèo 84%; vẹt nhỏ thắng chim sẻ 100%.
+- **Trong cặp, con nặng thắng khi đụng mặt:** chó đánh sóc thắng 100%, sóc đánh trước cũng chỉ thắng 11%; gấu mèo thắng mèo cả khi mèo đánh trước (mèo thắng 8%); vẹt nhỏ thắng chim sẻ 100%.
 - **Vòng khắc chế vẫn đúng với mọi con:** xe tăng (mèo, gấu mèo) đánh trước thắng cả chó lẫn sóc 100%; xe jeep (chó, sóc) đánh trước thắng cả vẹt nhỏ lẫn chim sẻ 98 đến 100%; trực thăng thắng cả hai xe tăng vì xe tăng không bắn được quân bay.
 - **Xe jeep vẫn là sát thủ bộ binh:** sóc đánh trước thắng chuột 99%, chó thắng chuột 100%.
 - **Không đòn nào hạ trọn một đơn vị đầy máu.** Đòn đau nhất: chó đánh bồ câu 90%, vẹt nhỏ đánh bồ câu 88%, mèo đánh sóc 87%.
@@ -268,7 +268,7 @@ Bảng trên dùng số gốc của binh chủng; phần này dùng số thật 
 |---|---|---|---|---|---|
 | Kiến | 3% | 0% | 0% | 6% | 100% |
 | Chó | 100% | 100% | 0% | 100% | 100% |
-| Mèo | 100% | 100% | 100% | không với tới | không với tới |
+| Mèo | 100% | 100% | 8% | không với tới | không với tới |
 | Vẹt nhỏ | 100% | 0% | 100% | 100% | 100% |
 
 **Địch đánh trước**, phần trăm số lần địch thắng:
@@ -277,7 +277,7 @@ Bảng trên dùng số gốc của binh chủng; phần này dùng số thật 
 |---|---|---|---|---|---|
 | Chuột | 100% | 0% | 0% | 0% | 100% |
 | Sóc | 100% | 11% | 0% | 98% | 100% |
-| Gấu mèo | 100% | 100% | 84% | không với tới | không với tới |
+| Gấu mèo | 100% | 100% | 82% | không với tới | không với tới |
 | Chim sẻ | 99% | 0% | 100% | 0% | 100% |
 
 **Theo giá** (máu hiệu dụng là máu tính cả Thủ; đòn trung bình là một đòn đủ quân lên năm loài phe kia, tính cả loài không đánh được là 0):
