@@ -74,11 +74,11 @@ describe('màn 1: Bát cơm trống trơn (D-065)', () => {
 
 describe('màn 2: Tranh bàn ăn', () => {
   // Số quân và chỗ đứng do chủ dự án đặt bằng công cụ vẽ bản đồ, hay đổi: chỉ kiểm tra cái cốt lõi của màn
-  it('chỉ có bộ binh, mỗi bên có quân và nhà lớn, 7 nhà, chỉ gọi được bộ binh, máy được gọi quân', () => {
+  it('chỉ có bộ binh, mỗi bên có quân và nhà lớn, có nhà to trung lập để tranh, chỉ gọi được bộ binh, máy được gọi quân', () => {
     const s = newGame(man2);
     expect(new Set(s.units.map(u => speciesById(u.sp).kind))).toEqual(new Set(['Bộ binh']));
     expect(s.units.some(u => u.side === 'trong-nha') && s.units.some(u => u.side === 'ngoai-vuon')).toBe(true);
-    expect(s.buildings).toHaveLength(7);
+    expect(s.buildings.some(b => b.kind === 'to' && b.owner === null)).toBe(true);
     expect(s.buildings.filter(b => b.kind === 'lon').map(b => b.owner).sort()).toEqual(['ngoai-vuon', 'trong-nha']);
     expect(s.canBuild['trong-nha']).toEqual(['Bộ binh']);
     expect(s.canBuild['ngoai-vuon']).toEqual(['Bộ binh']);

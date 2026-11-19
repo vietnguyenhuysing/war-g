@@ -1,7 +1,7 @@
 // Bài thử sương mù (I-669 đến I-672). Bản đồ màn 4 chưa bật sương mù nên bật bằng setup (sc.s.fog = true).
 // Quân Trong nhà lúc đầu: kiến (6,13) nhìn 2, chó (8,13) nhìn 4, mèo (5,13) và (7,13) nhìn 2; nhà lớn (6,14) sáng 1 ô quanh nó.
 import { expect, test } from '@playwright/test';
-import { expectMode, openGame, settle, setup, snap, tapCenter, tapEndTurn, tapTile } from './helpers';
+import { expectMode, holdTile, openGame, settle, setup, snap, tapCenter, tapEndTurn, tapTile } from './helpers';
 
 const scene = (page: any, fn: string) => page.evaluate((code: string) => new Function('sc', code)((window as any).__game.scene.getScene('battle')), fn);
 
@@ -26,7 +26,7 @@ test('quân địch ngoài tầm nhìn không hiện; chạm ô của nó như c
   await vaoVan(page);
   expect(await scene(page, "return sc.sight !== null"), 'có sương mù').toBe(true);
   expect(await scene(page, "return sc.seen(sc.s.units.find(u => u.sp === 'soc'))"), 'sóc ở xa bị che').toBe(false);
-  await tapTile(page, 5, 3); // ô con sóc đang đứng
+  await holdTile(page, 5, 3); // ô con sóc đang đứng: giữ cũng không lộ nó
   expect(await scene(page, 'return sc.peek'), 'không xem được vùng đi của quân bị che').toBeNull();
   const tip = await scene(page, 'return sc.tip && sc.tip.title');
   expect(tip ?? '', 'không hiện bảng của quân bị che').not.toContain('Sóc');
@@ -35,7 +35,7 @@ test('quân địch ngoài tầm nhìn không hiện; chạm ô của nó như c
 test('quân địch vào tầm nhìn thì hiện và chạm xem được', async ({ page }) => {
   await vaoVan(page, "const soc = sc.s.units.find(u => u.sp === 'soc'); soc.x = 5; soc.y = 11;"); // cách mèo (5,13) 2 ô
   expect(await scene(page, "return sc.seen(sc.s.units.find(u => u.sp === 'soc'))")).toBe(true);
-  await tapTile(page, 5, 11);
+  await holdTile(page, 5, 11); // giữ 1 giây thì hiện bảng (D-142)
   expect(await scene(page, 'return sc.tip && sc.tip.title')).toContain('Sóc');
 });
 

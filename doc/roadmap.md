@@ -34,6 +34,8 @@ Gộp phase 0 và phase 1: một ván trọn vẹn trên bản đồ màn 4 vùn
 | Màn 3 không có chó sẵn (D-139) | xong, bài thử đổi theo; máy đấu máy gọi chó ở vòng 2, thắng 20/20; chờ chủ dự án chơi thử |
 | Câu nhắc theo vòng, màn 3 nhắc gọi chó (D-140) | xong, 2 bài luật mới; Claude đã xem trên khung điện thoại vòng 1 và 2 |
 | Màn 1 chỉ còn nhà của chuột (D-141) | xong, bài thử đổi theo |
+| Bảng thông tin chỉ hiện khi giữ 1 giây (D-142) | xong, 8 bài giao diện viết lại x 3 cỡ điện thoại |
+| Màn 2 vẽ lại bàn ăn (D-143) | xong, bài thử đổi theo |
 | Sương mù chỉ ở một số màn, mặc định không có (D-125, thay D-124) | xong, bài thử đổi theo; màn 4 trở lại không có sương mù |
 | Mọi màn có sương mù trừ màn 1, 2 vùng 1 (D-124, đã bị D-125 thay) | xong, 1 bài luật và 1 bài giao diện x 3 cỡ điện thoại; Claude đã xem màn 4 mở lại ván dở có sương mù |
 | Sương mù (I-669 đến I-672, I-663, D-123) | xong, 7 bài luật, 2 bài cho máy và 6 bài giao diện x 3 cỡ điện thoại; Claude đã xem trong trình duyệt. Màn 4 chưa bật sương mù: bật ở công cụ vẽ bản đồ |

@@ -934,3 +934,4 @@ Tài liệu nhiều lên, sắp không biết thông tin nằm ở trang nào.
 | I-679 | 2026-11-19 | Bản đồ vừa khít khung nhìn (màn 1, 2, 3) thì ẩn bản đồ thu nhỏ đi, vì nó chỉ che mất một góc mà không giúp gì | gác lại: bản đồ thu nhỏ đã ẩn mặc định (D-138) | Thấy khi xem màn 2, 3 trên khung điện thoại |
 | I-680 | 2026-11-19 | Báo trước ô sắp có quân địch vào trận (D-135): vẽ dấu mờ ở ô đó và số vòng còn lại, như cách nhiều game chiến thuật báo quân tiếp viện, để người chơi chuẩn bị chứ không bị bất ngờ | mới | Làm sóc tới từ vòng 3 ở màn 3 |
 | I-681 | 2026-11-20 | Màn 3: đầu màn có câu nhắc "Gọi chó ở nhà lớn: xe jeep diệt bộ binh; lượt sau đủ lương thực" (hoặc chỉ tay vào nhà lớn khi đủ tiền), vì người chơi không có chó sẵn (D-139) mà sóc tới ở vòng 3 | đã làm (D-140) | Chủ dự án bỏ chó có sẵn ở màn 3 |
+| I-682 | 2026-11-20 | Bảng thông tin chỉ hiện khi nhấn giữ ô (thay cho hiện khi chạm), giữ 1 giây | đã làm (D-142) | Chủ dự án thấy bảng hiện mỗi lần chạm quân làm vướng |

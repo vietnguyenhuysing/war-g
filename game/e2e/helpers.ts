@@ -73,6 +73,26 @@ export async function tapTile(page: Page, x: number, y: number) {
   await settle(page);
 }
 
+/** Giữ ngón tay trên một ô ms mili giây rồi nhả (D-142: giữ 1 giây thì hiện bảng thông tin của ô). */
+export async function holdTile(page: Page, x: number, y: number, ms = 1600) { // dư 0,6 giây để máy bận vẫn kịp
+  const p = await page.evaluate(([tx, ty]) => {
+    const g = (window as any).__game, sc = g.scene.getScene('battle'), L = sc.layoutInfo(), cam = sc.cameras.main;
+    const wx = (tx + 0.5) * L.TILE, wy = (ty + 0.5) * L.TILE, v = cam.worldView;
+    if (wx < v.x + L.TILE / 2 || wx > v.right - L.TILE / 2 || wy < v.y + L.TILE / 2 || wy > v.bottom - L.TILE / 2) { cam.centerOn(wx, wy); sc.redraw(); }
+    cam.preRender();
+    const v2 = cam.worldView;
+    const gx = L.BX + (wx - v2.x) * cam.zoom, gy = L.BY + (wy - v2.y) * cam.zoom;
+    const r = g.canvas.getBoundingClientRect();
+    return { x: r.left + (gx * r.width) / g.scale.width, y: r.top + (gy * r.height) / g.scale.height };
+  }, [x, y]);
+  await settle(page);
+  await page.mouse.move(p.x, p.y);
+  await page.mouse.down();
+  await page.waitForTimeout(ms);
+  await page.mouse.up();
+  await settle(page);
+}
+
 /** Chạm nút thứ i trong hàng nút dưới cùng có n nút chia đều (hàng việc của đơn vị). */
 export async function tapRow(page: Page, i: number, n: number) {
   const L = await page.evaluate(() => (window as any).__game.scene.getScene('battle').layoutInfo());

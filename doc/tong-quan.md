@@ -114,6 +114,8 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Bản đồ thu nhỏ mặc định ẩn, bật trong menu ⋯ | D-138 |
 | Câu nhắc theo vòng của màn (màn 3 nhắc gọi chó) | D-140 |
 | Màn 1 chỉ còn nhà nhỏ của chuột | D-141 |
+| Bảng thông tin quân, nhà, địa hình: giữ ngón tay 1 giây trên ô; chạm thường không hiện | D-142 |
+| Màn 2 vẽ lại bàn ăn, còn 5 nhà | D-143 |
 | Bản đồ thu nhỏ: giữ rồi kéo sang bốn góc, nhớ góc; đè lên quân thì mờ | D-127 |
 | Màn 4 có thêm nhà to vô chủ ở (2,11) | D-128 |
 | Công cụ vẽ bản đồ ở http://localhost:5174 (nút "editor" trong khung trình duyệt) | D-129 |

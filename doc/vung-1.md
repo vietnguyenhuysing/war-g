@@ -125,7 +125,7 @@ Số đơn vị ghi theo đội đủ quân. "Gọi được" là binh chủng m
 | Mình có sẵn | 3 đội kiến, nhà lớn (D-136; bản đầu là 1 đội) |
 | Gọi được | Chỉ bộ binh: mình gọi kiến, địch gọi chuột (D-064) |
 | Địch | 2 đội chuột, nhà lớn (D-136; bản đầu là 1 đội, giống mình). Máy gọi quân theo lương thực |
-| Nhà | 7: nhà lớn mỗi bên, 1 nhà nhỏ sát mỗi bên (còn trống lúc vào màn), giữa bản đồ dưới gầm bàn có 1 nhà to và 2 nhà nhỏ trung lập (ba vòng nhà, I-297) |
+| Nhà | 5: nhà lớn mỗi bên, 1 nhà nhỏ sát mỗi bên (còn trống lúc vào màn), giữa bản đồ dưới gầm bàn có 1 nhà to trung lập (D-143; bản đầu có thêm 2 nhà nhỏ dưới gầm bàn, ba vòng nhà theo I-297) |
 | Lương thực đầu màn | Lượt 1 nhận 3.000 (nhà lớn), địch cũng vậy (D-073) |
 | Thắng | Chiếm hết nhà |
 | Giới hạn lượt | 99 |

@@ -27,7 +27,8 @@ const SAVE_KEY = 'bay-thu-van-dang-choi';
 const FOG_INFO = 'Màn có sương mù: chỉ thấy quanh quân và nhà của mình. Quân địch nấp dưới gầm chỉ hiện khi có quân mình đứng sát.';
 const MINI_KEY = 'bay-thu-goc-ban-do-nho'; // góc người chơi kéo bản đồ thu nhỏ tới: 0 trên phải, 1 trên trái, 2 dưới phải, 3 dưới trái
 const MINI_SHOW_KEY = 'bay-thu-hien-ban-do-nho'; // '1' khi người chơi bật bản đồ thu nhỏ trong menu ⋯ (mặc định ẩn, D-138)
-const MINI_HOLD_MS = 350; // giữ ngón tay trên bản đồ thu nhỏ chừng này thì nắm được để kéo đi
+const MINI_HOLD_MS = 350;
+const TIP_HOLD_MS = 1000; // giữ ngón tay trên một ô chừng này thì hiện bảng thông tin của ô đó (D-142; chủ dự án chọn 1 giây) // giữ ngón tay trên bản đồ thu nhỏ chừng này thì nắm được để kéo đi
 const THREAT_KEY = 'bay-thu-vung-nguy-hiem'; // '1' khi người chơi bật hiện vùng nguy hiểm của địch (I-660)
 const SAVE_VERSION = 2; // tăng số này khi đổi dạng dữ liệu của trận, để ván lưu cũ không làm game hỏng
 const MODE_KEY = 'bay-thu-che-do'; // 'may' hoặc 'hai-nguoi': lần chọn gần nhất ở menu ⋯
@@ -249,6 +250,7 @@ export class BattleScene extends Phaser.Scene {
       cam.setScroll(this.drag.sx - dx / cam.zoom, this.drag.sy - dy / cam.zoom);
     });
     this.input.on('pointerup', () => {
+      this.holdToken++; // nhả tay trước khi đủ thời gian giữ thì không hiện bảng
       if (!this.input.pointer1.isDown || !this.input.pointer2.isDown) this.pinch = null;
       this.drag = null;
       const mh = this.miniHold;
@@ -688,7 +690,9 @@ export class BattleScene extends Phaser.Scene {
       let color: number = TERRAIN_COLOR[t];
       if (b) color = b.owner ? TINT[b.owner] : 0xf3ecd8;
       const r = this.addB(this.add.rectangle(px, py, TILE - 2, TILE - 2, color).setOrigin(0));
-      r.setInteractive().on('pointerup', () => { if (!this.dragged) this.onTile(x, y); });
+      r.setInteractive()
+        .on('pointerdown', () => this.startHold(x, y))
+        .on('pointerup', () => { if (this.holdShown) { this.holdShown = false; return; } if (!this.dragged) this.onTile(x, y); });
       if (t === 'tham' && !b) this.addB(this.add.rectangle(px + 8, py + 8, TILE - 18, TILE - 18).setOrigin(0).setStrokeStyle(2, 0xb8776c));
       if (t === 'gam' && !b) this.addB(this.add.text(px + TILE / 2, py + TILE / 2, '📦', { fontFamily: EMOJI, fontSize: '34px', resolution: 2 }).setOrigin(0.5).setAlpha(0.8));
       if (t === 'dodac' && !b) this.addB(this.add.rectangle(px + 6, py + 6, TILE - 14, TILE - 14, 0x5a4330).setOrigin(0).setStrokeStyle(2, 0x3e2e20));
@@ -755,7 +759,7 @@ export class BattleScene extends Phaser.Scene {
   drawInfo() {
     const y0 = BY + VH + GAP;
     this.add2(this.add.rectangle(BX, y0, VW, INFO_H, 0x2b3138).setOrigin(0));
-    this.add2(this.add.text(BX + 14, y0 + 10, this.info || 'Chạm quân của mình để đi, chạm nhà gọi quân để gọi quân. Kéo để xem chỗ khác.', {
+    this.add2(this.add.text(BX + 14, y0 + 10, this.info || 'Chạm quân của mình để đi, chạm nhà gọi quân để gọi quân. Giữ ngón tay 1 giây trên ô để xem thông tin.', {
       ...txt(27, '#e6edf3'), wordWrap: { width: VW - 28 }, lineSpacing: 4, maxLines: 3,
     }));
   }
@@ -961,6 +965,30 @@ export class BattleScene extends Phaser.Scene {
 
   setMode(m: Mode) { this.mode = m; if (m.k !== 'idle') { this.peek = null; this.tip = null; } this.redraw(); }
 
+  holdToken = 0; // đổi mỗi lần nhấn hay nhả tay, để hẹn giờ của lần giữ cũ tự bỏ
+  holdShown = false; // bảng vừa hiện nhờ giữ: lần nhả tay đó không tính là chạm ô
+
+  /** Nhấn xuống một ô: giữ đủ TIP_HOLD_MS mà không kéo thì hiện bảng thông tin của ô đó (D-142). */
+  startHold(x: number, y: number) {
+    this.holdShown = false;
+    const token = ++this.holdToken;
+    window.setTimeout(() => {
+      if (token !== this.holdToken || this.dragged || this.pinch || !this.input.activePointer.isDown) return;
+      const k = this.mode.k;
+      if (this.s.winner || this.slide || (k !== 'idle' && k !== 'select' && k !== 'action' && k !== 'target')) return;
+      this.showHoldTip(x, y);
+    }, TIP_HOLD_MS);
+  }
+
+  /** Bảng thông tin của ô (x, y): quân đứng đó (nếu người chơi thấy), không thì nhà hoặc địa hình. Không đổi việc đang làm. */
+  showHoldTip(x: number, y: number) {
+    const s = this.s, found = unitAt(s, x, y), u = found && this.seen(found) ? found : undefined;
+    const note = !u ? '' : u.side !== s.side ? '' : u.fresh ? 'Mới gọi, lượt sau mới đi được.' : u.done ? 'Đã hành động lượt này.' : '';
+    this.tip = u ? this.unitTip(u, note) : this.tileTip(x, y);
+    this.holdShown = true;
+    this.redraw();
+  }
+
   /** Tắt bảng thông tin ô (khi cuộn, thu phóng hoặc chạm chỗ khác). */
   dropTip() { if (this.tip) { this.tip = null; this.redraw(); } }
 
@@ -970,6 +998,7 @@ export class BattleScene extends Phaser.Scene {
     this.confirmNewGame = false;
     if (s.winner || m.k === 'handoff' || m.k === 'buy' || m.k === 'menu' || m.k === 'stages' || m.k === 'ai') return;
     if (this.slide || performance.now() < this.swallowUntil) return;
+    if (this.tip && !this.tip.pass) { this.tip = null; return this.redraw(); } // đang mở bảng thông tin: chạm kế tiếp chỉ để tắt bảng, khỏi lỡ tay đi quân (D-142)
     const found = unitAt(s, x, y), b = buildingAt(s, x, y);
     const u = found && this.seen(found) ? found : undefined; // quân địch nấp trong sương mù: coi như ô trống
     if (m.k === 'select') {
@@ -1014,7 +1043,7 @@ export class BattleScene extends Phaser.Scene {
 
   selectAt(u: Unit | undefined, b: Building | undefined, x: number, y: number) {
     const s = this.s;
-    const again = this.tip && this.tip.x === x && this.tip.y === y; // chạm lại đúng ô đang hiện bảng thì tắt bảng
+    const again = !!this.peek && this.peek.x === x && this.peek.y === y; // chạm lại đúng quân địch đang xem vùng đi thì tắt
     this.peek = null;
     this.tip = null;
     if (u && u.side === s.side && !u.done && !u.fresh) {
@@ -1023,21 +1052,18 @@ export class BattleScene extends Phaser.Scene {
       const hint = now && soon.size ? ' Đỏ: đánh ngay. Cam: tự đi tới đánh.' : now ? ' Chạm địch viền đỏ để đánh.' : soon.size ? ' Chạm địch viền cam: tự đi tới đánh.' : '';
       this.info = 'Chạm ô xanh để đi.' + hint;
       this.mode = { k: 'select', u, reach, soon };
-      this.tip = { ...this.unitTip(u, ''), pass: true }; // chỉ số hiện ở bảng nhỏ (I-667); chạm xuyên qua được vì bảng nằm trên vùng đi
-      return this.redraw();
+      return this.redraw(); // chỉ số của quân: giữ ngón tay trên quân 1 giây (D-142)
     }
     if (u) {
       const note = u.side !== s.side ? 'Vùng đỏ là chỗ nó đi tới được.' : u.fresh ? 'Mới gọi, lượt sau mới đi được.' : 'Đã hành động lượt này.';
-      this.info = '';
+      this.info = `${sp(u).name}${u.side !== s.side ? ' của địch' : ''}: ${note} Giữ ngón tay trên quân 1 giây để xem chỉ số.`;
       this.mode = { k: 'idle' };
-      this.peek = u.side !== s.side ? u : null;
-      this.tip = again ? null : this.unitTip(u, note); // chạm lại đúng quân đó thì tắt bảng
+      this.peek = u.side !== s.side && !again ? u : null; // chạm lại đúng quân địch đó thì tắt vùng đỏ
       return this.redraw();
     }
     if (b && buildable(s, b).length) return this.setMode({ k: 'buy', b });
     this.info = '';
-    this.tip = again ? null : this.tileTip(x, y); // ô không có quân: hiện bảng nhỏ thông tin và chỉ số (I-665)
-    this.setMode({ k: 'idle' });
+    this.setMode({ k: 'idle' }); // thông tin ô: giữ ngón tay 1 giây (D-142)
   }
 
   /** Nội dung bảng nhỏ của một ô không có quân: nhà (nếu có) hoặc địa hình. */
@@ -1051,7 +1077,6 @@ export class BattleScene extends Phaser.Scene {
       lines.push(`Thủ +${d.thu} cho quân mặt đất đứng trên`, `Hồi ${d.heal} phần mười máu mỗi lượt cho quân của chủ nhà`, d.build ? 'Gọi được quân' : 'Không gọi được quân');
       return { x, y, title: `${d.icon} ${d.name}`, lines };
     }
-    if (s.terrain[y][x] === 'san') return null; // sàn trơn không có gì đặc biệt; chạm sàn trống là để bỏ chọn quân
     const t = TERRAIN[s.terrain[y][x]], c = t.cost;
     const step = (v: number | null) => (v === null ? '–' : String(v));
     return {
