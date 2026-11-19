@@ -28,17 +28,22 @@ test('đổi màn rồi quay lại thì ván dở của màn cũ vẫn còn', as
   await openGame(page, '/?ai=1&aiMs=0');
   await pickStage(page, 0);
   await expectMode(page, 'idle');
-  await tapTile(page, 2, 7); // kiến
-  await tapTile(page, 2, 6);
+  // Một con kiến bất kỳ đi lên một ô (chỗ đứng do chủ dự án đặt, hay đổi): tìm ô trống ngay trên nó
+  const k = (await snap(page)).units.find(u => u.sp === 'kien' && u.y > 0)!;
+  const free = await page.evaluate(([x, y]) => { const s = (window as any).__game.scene.getScene('battle').s; return !s.units.some((u: any) => u.x === x && u.y === y) && s.terrain[y][x] === 'san'; }, [k.x, k.y - 1]);
+  expect(free, 'ô ngay trên con kiến đầu tiên phải trống').toBe(true);
+  await tapTile(page, k.x, k.y);
+  await tapTile(page, k.x, k.y - 1);
   await tapRow(page, 0, 2); // Chờ
-  expect((await snap(page)).units.some(u => u.sp === 'kien' && u.x === 2 && u.y === 6 && u.done)).toBe(true);
+  const moved = (u: { sp: string; x: number; y: number; done: boolean }) => u.sp === 'kien' && u.x === k.x && u.y === k.y - 1 && u.done;
+  expect((await snap(page)).units.some(moved)).toBe(true);
   await pickStage(page, 1); // màn 2
   await expectMode(page, 'idle');
   expect(await mapName(page)).toBe('Tranh bàn ăn');
   await pickStage(page, 0); // về màn 1
   await expectMode(page, 'idle');
   expect(await mapName(page)).toBe('Bát cơm trống trơn');
-  expect((await snap(page)).units.some(u => u.sp === 'kien' && u.x === 2 && u.y === 6 && u.done), 'ván dở của màn 1').toBe(true);
+  expect((await snap(page)).units.some(moved), 'ván dở của màn 1').toBe(true);
 });
 
 test('thắng màn 1 thì có nút sang màn 2', async ({ page }) => {
@@ -55,5 +60,5 @@ test('thắng màn 1 thì có nút sang màn 2', async ({ page }) => {
   await expect.poll(() => mapName(page)).toBe('Tranh bàn ăn');
   const s = await snap(page);
   expect(s.round).toBe(1);
-  expect(s.units.map(u => u.sp).sort()).toEqual(['chuot-cong', 'kien']);
+  expect(new Set(s.units.map(u => u.sp))).toEqual(new Set(['chuot-cong', 'kien']));
 });

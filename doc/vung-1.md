@@ -122,9 +122,9 @@ Số đơn vị ghi theo đội đủ quân. "Gọi được" là binh chủng m
 |---|---|
 | Chuyện | Bàn ăn là kho đồ ăn lớn nhất nhà. Hai phe cùng nhắm vào nó |
 | Bản đồ | Phòng ăn: nhà lớn của mỗi bên ở hai đầu; giữa bản đồ là bàn ăn, ghế (đồ đạc) bao quanh, hai lối vào. Đã vẽ (D-134): 9 x 13, đối xứng xoay quanh tâm, game/maps/vung-1-man-2.json |
-| Mình có sẵn | 1 đội kiến, nhà lớn |
+| Mình có sẵn | 3 đội kiến, nhà lớn (D-136; bản đầu là 1 đội) |
 | Gọi được | Chỉ bộ binh: mình gọi kiến, địch gọi chuột (D-064) |
-| Địch | Bắt đầu giống mình: 1 đội chuột, nhà lớn. Máy gọi quân theo lương thực |
+| Địch | 2 đội chuột, nhà lớn (D-136; bản đầu là 1 đội, giống mình). Máy gọi quân theo lương thực |
 | Nhà | 7: nhà lớn mỗi bên, 1 nhà nhỏ sát mỗi bên (còn trống lúc vào màn), giữa bản đồ dưới gầm bàn có 1 nhà to và 2 nhà nhỏ trung lập (ba vòng nhà, I-297) |
 | Lương thực đầu màn | Lượt 1 nhận 3.000 (nhà lớn), địch cũng vậy (D-073) |
 | Thắng | Chiếm hết nhà |
@@ -138,9 +138,9 @@ Số đơn vị ghi theo đội đủ quân. "Gọi được" là binh chủng m
 |---|---|
 | Chuyện | Thảm phòng khách đầy dấu chân lạ. Chó canh nhà vào cuộc |
 | Bản đồ | Phòng khách: thảm rộng ở giữa, sàn hai bên, gầm ghế sofa. Xe bánh đi thảm tốn 2 bước nên xe jeep phải chạy vòng theo sàn. Đã vẽ (D-134): 9 x 13, game/maps/vung-1-man-3.json |
-| Mình có sẵn | 1 đội kiến, 1 xe jeep chó, nhà lớn |
+| Mình có sẵn | 2 đội kiến, 2 xe jeep chó, nhà lớn (D-136; bản đầu là 1 kiến, 1 chó) |
 | Gọi được | Bộ binh, xe jeep |
-| Địch | 2 đội chuột, 1 xe jeep sóc (xuất hiện từ lượt 3; đã làm bằng quân vào trận muộn, D-135) |
+| Địch | 3 đội chuột (D-136; bản đầu là 2), 1 xe jeep sóc (xuất hiện từ lượt 3; đã làm bằng quân vào trận muộn, D-135) |
 | Nhà | 6: nhà lớn mỗi bên, nhà nhỏ sát mỗi bên (còn trống lúc vào màn), 1 nhà to ở giữa, 1 nguồn xăng ở giữa có chuột canh (D-074) |
 | Lương thực đầu màn | Lượt 1 nhận 3.000 lương thực và 10 xăng (nhà lớn, D-073): chưa đủ gọi xe jeep (4.000 và 10 xăng), phải chiếm thêm nhà nhỏ hoặc để dành một lượt |
 | Thắng | Chiếm hết nhà |

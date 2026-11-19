@@ -67,14 +67,29 @@
   ],
   "units": [
     {
-      "sp": "chuot-cong",
-      "x": 4,
-      "y": 2
-    },
-    {
       "sp": "kien",
       "x": 4,
       "y": 10
+    },
+    {
+      "sp": "chuot-cong",
+      "x": 3,
+      "y": 1
+    },
+    {
+      "sp": "chuot-cong",
+      "x": 8,
+      "y": 1
+    },
+    {
+      "sp": "kien",
+      "x": 1,
+      "y": 9
+    },
+    {
+      "sp": "kien",
+      "x": 5,
+      "y": 9
     }
   ],
   "startFood": {
@@ -96,5 +111,5 @@
   },
   "aiBuy": true,
   "win": "Chiếm hết nhà",
-  "note": "Dạy gọi quân (D-064): hai bên bắt đầu ngang nhau, mỗi bên 1 bộ binh, nhà lớn; nhà nhỏ sát mỗi bên còn trống, lấy nhanh để có thêm lương thực. Giữa là bàn ăn: ghế (đồ đạc) bao quanh, hai lối vào đối xứng, dưới gầm bàn có nhà to và 2 nhà nhỏ trung lập. Bản đồ đối xứng xoay quanh tâm (4,6)."
+  "note": "Dạy gọi quân (D-064): mình 3 đội kiến, địch 2 đội chuột (D-136), mỗi bên nhà lớn; nhà nhỏ sát mỗi bên còn trống, lấy nhanh để có thêm lương thực. Giữa là bàn ăn: ghế (đồ đạc) bao quanh, hai lối vào đối xứng, dưới gầm bàn có nhà to và 2 nhà nhỏ trung lập. Bản đồ đối xứng xoay quanh tâm (4,6)."
 }

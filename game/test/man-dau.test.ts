@@ -71,9 +71,11 @@ describe('màn 1: Bát cơm trống trơn (D-065)', () => {
 });
 
 describe('màn 2: Tranh bàn ăn', () => {
-  it('mỗi bên 1 bộ binh và nhà lớn, 7 nhà, chỉ gọi được bộ binh, máy được gọi quân', () => {
+  // Số quân và chỗ đứng do chủ dự án đặt bằng công cụ vẽ bản đồ, hay đổi: chỉ kiểm tra cái cốt lõi của màn
+  it('chỉ có bộ binh, mỗi bên có quân và nhà lớn, 7 nhà, chỉ gọi được bộ binh, máy được gọi quân', () => {
     const s = newGame(man2);
-    expect(s.units.map(u => u.sp).sort()).toEqual(['chuot-cong', 'kien']);
+    expect(new Set(s.units.map(u => speciesById(u.sp).kind))).toEqual(new Set(['Bộ binh']));
+    expect(s.units.some(u => u.side === 'trong-nha') && s.units.some(u => u.side === 'ngoai-vuon')).toBe(true);
     expect(s.buildings).toHaveLength(7);
     expect(s.buildings.filter(b => b.kind === 'lon').map(b => b.owner).sort()).toEqual(['ngoai-vuon', 'trong-nha']);
     expect(s.canBuild['trong-nha']).toEqual(['Bộ binh']);
@@ -97,27 +99,28 @@ describe('màn 2: Tranh bàn ăn', () => {
 });
 
 describe('màn 3: Dấu chân trên thảm', () => {
-  it('mình có kiến và chó; địch 2 chuột, chuột giữ nguồn xăng; sóc chưa có lúc đầu; máy không gọi quân', () => {
+  it('mình có kiến và chó; địch chỉ có chuột lúc đầu, có chuột giữ nguồn xăng; sóc chờ tới vòng 3; máy không gọi quân', () => {
     const s = newGame(man3);
-    expect(s.units.filter(u => u.side === 'trong-nha').map(u => u.sp).sort()).toEqual(['cho', 'kien']);
-    expect(s.units.filter(u => u.side === 'ngoai-vuon').map(u => u.sp)).toEqual(['chuot-cong', 'chuot-cong']);
+    expect(new Set(s.units.filter(u => u.side === 'trong-nha').map(u => u.sp))).toEqual(new Set(['cho', 'kien']));
+    expect(new Set(s.units.filter(u => u.side === 'ngoai-vuon').map(u => u.sp))).toEqual(new Set(['chuot-cong']));
     const xang = s.buildings.find(b => b.kind === 'xang')!;
     expect(unitAt(s, xang.x, xang.y)?.ai).toBe('giu-cho');
     expect(s.units.some(u => u.sp === 'soc')).toBe(false);
-    expect(s.reserve).toEqual([{ sp: 'soc', side: 'ngoai-vuon', x: 5, y: 2, ai: undefined, from: 3 }]);
+    expect(s.reserve?.map(r => [r.sp, r.side, r.from])).toEqual([['soc', 'ngoai-vuon', 3]]);
     expect(s.aiBuy).toBe(false);
     expect(s.canBuild['trong-nha']).toEqual(['Bộ binh', 'Xe jeep']);
   });
 
   it('sóc vào trận đầu vòng 3, ở ô đặt, đi được ngay lượt của nó (D-135)', () => {
     const s = newGame(man3);
+    const at = [s.reserve![0].x, s.reserve![0].y];
     endTurn(s); endTurn(s); // vòng 2
     expect(s.round).toBe(2);
     expect(s.units.some(u => u.sp === 'soc')).toBe(false);
     endTurn(s); endTurn(s); // vòng 3, lượt người chơi
     expect(s.round).toBe(3);
     const soc = s.units.find(u => u.sp === 'soc')!;
-    expect([soc.x, soc.y]).toEqual([5, 2]);
+    expect([soc.x, soc.y]).toEqual(at);
     expect(s.reserve).toEqual([]);
     expect(s.log.some(l => l.includes('Sóc xuất hiện'))).toBe(true);
     endTurn(s); // lượt máy
@@ -127,7 +130,8 @@ describe('màn 3: Dấu chân trên thảm', () => {
   it('ô xuất hiện đang có quân đứng thì chờ, ô trống thì vào', () => {
     const s = newGame(man3);
     s.round = 3;
-    const chan = spawn(s, 'kien', 'trong-nha', 5, 2);
+    const r = s.reserve![0];
+    const chan = spawn(s, 'kien', 'trong-nha', r.x, r.y);
     expect(arrive(s)).toHaveLength(0);
     expect(s.reserve).toHaveLength(1);
     s.units = s.units.filter(u => u !== chan);
