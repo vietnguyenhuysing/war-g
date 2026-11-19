@@ -28,6 +28,8 @@ export const AI_CONFIG = {
   buildingBase: 3000, // giá nhà = số này + lương thực và xăng nhà cho mỗi lượt
   leash: 3, // quân giữ chỗ không rời ô nhà quá chừng này ô
   maxUnits: 14, // trần số quân của máy khi được gọi thêm
+  buysPerTurn: 1, // mỗi lượt máy gọi tối đa chừng này quân (D-130): không dồn tiền gọi cả đàn xe tăng cùng lúc
+  armyLead: 1, // máy chỉ gọi thêm khi số quân của nó chưa hơn quân người chơi quá chừng này con (D-130): người chơi ít quân thì máy cũng không ào ào
   winBonus: 1_000_000, // chiếm nốt nhà cuối cùng là thắng
   moveCost: 30, // mỗi lần đổi ô tốn chừng này điểm: không có lý do thì đứng yên, khỏi nhích qua nhích lại (lớn hơn nhiễu)
   blockFactoryCost: 400, // đứng yên trên nhà gọi quân của mình thì bị trừ chừng này khi màn cho máy gọi quân: nhường chỗ để gọi quân mới (nhà có quân đứng thì không gọi được, I-509)
@@ -265,6 +267,8 @@ function evalUnit(ctx: Ctx, u: Unit): Cand | null {
 function bestBuy(ctx: Ctx): AiAction | null {
   const { s, side, mine, enemies } = ctx;
   if (!s.aiBuy || mine.length >= AI_CONFIG.maxUnits) return null;
+  if (mine.filter(u => u.fresh).length >= AI_CONFIG.buysPerTurn) return null;
+  if (mine.length >= s.units.filter(u => u.side !== side).length + AI_CONFIG.armyLead) return null;
   const targets = s.buildings.filter(b => b.owner !== side).length;
   const need = Math.max(0, targets - mine.filter(u => sp(u).chiemNha).length); // còn thiếu bao nhiêu quân chiếm nhà
   const maxGia = Math.max(...SPECIES.map(x => x.gia));

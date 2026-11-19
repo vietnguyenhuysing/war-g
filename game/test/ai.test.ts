@@ -182,6 +182,24 @@ describe('gọi quân', () => {
     for (const u of s.units) { u.done = true; }
     expect(act(s).k).toBe('end');
   });
+
+  it('mỗi lượt chỉ gọi tối đa buysPerTurn quân, dù còn tiền (D-130)', () => {
+    const s = buyState(true);
+    s.food['ngoai-vuon'] = 60000;
+    s.fuel['ngoai-vuon'] = 500;
+    for (let i = 0; i < 6; i++) spawn(s, 'kien', 'trong-nha', i, 13); // người chơi đông quân, không vướng luật armyLead
+    const before = s.units.filter(u => u.side === 'ngoai-vuon').length;
+    const acts = runAiTurn(s, seeded(2));
+    expect(acts.filter(a => a.k === 'buy').length).toBe(AI_CONFIG.buysPerTurn);
+    expect(s.units.filter(u => u.side === 'ngoai-vuon').length).toBe(before + AI_CONFIG.buysPerTurn);
+  });
+
+  it('không gọi thêm khi quân máy đã hơn quân người chơi quá armyLead con (D-130)', () => {
+    const s = buyState(true); // người chơi có 1 quân
+    for (let i = 0; i < AI_CONFIG.armyLead + 1; i++) spawn(s, 'chuot-cong', 'ngoai-vuon', i, 15);
+    for (const u of s.units) u.done = true;
+    expect(act(s).k).toBe('end');
+  });
 });
 
 describe('một lượt của máy', () => {
@@ -289,7 +307,8 @@ describe('máy nhường chỗ ở nhà gọi quân', () => {
     };
     const co = mk(true);
     const acts = runAiTurn(co, seeded(3));
-    expect(acts.some(a => a.k === 'buy' && a.x === 10 && a.y === 0), 'gọi được quân ở nhà to').toBe(true);
+    expect(co.units.some(u => u.sp === 'gau-meo' && u.x === 10 && u.y === 0), 'quân giữ chỗ bước ra khỏi nhà to').toBe(false);
+    expect(acts.some(a => a.k === 'buy'), 'gọi được quân').toBe(true);
     const khong = mk(false);
     runAiTurn(khong, seeded(3));
     expect(khong.units.some(u => u.sp === 'gau-meo' && u.x === 10 && u.y === 0), 'không gọi quân thì giữ nguyên chỗ').toBe(true);

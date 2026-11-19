@@ -24,6 +24,7 @@ Gộp phase 0 và phase 1: một ván trọn vẹn trên bản đồ màn 4 vùn
 | Màn 4 thêm nhà to vô chủ (D-128) | xong, toàn bộ bài thử vẫn đạt; Claude đã xem trong công cụ vẽ bản đồ |
 | Kéo bản đồ thu nhỏ sang bốn góc, mờ khi đè quân (D-127) | xong, 4 bài giao diện x 3 cỡ điện thoại |
 | Màn 4 máy gọi thêm quân, máy nhường nhà gọi quân (D-126) | xong, 1 bài thử máy; đo máy đấu máy 30 ván: Ngoài vườn thắng cả 30; chờ chủ dự án chơi thử độ khó |
+| Máy gọi quân chậm lại vì gấu mèo mạnh quá (D-130) | xong, 2 bài thử máy mới, 51 bài luật và 15 bài giao diện máy đều đạt; đo máy đấu máy: gấu mèo đầu vòng 10 từ 7,5 xuống 3,5 con; chờ chủ dự án chơi thử |
 | Sương mù chỉ ở một số màn, mặc định không có (D-125, thay D-124) | xong, bài thử đổi theo; màn 4 trở lại không có sương mù |
 | Mọi màn có sương mù trừ màn 1, 2 vùng 1 (D-124, đã bị D-125 thay) | xong, 1 bài luật và 1 bài giao diện x 3 cỡ điện thoại; Claude đã xem màn 4 mở lại ván dở có sương mù |
 | Sương mù (I-669 đến I-672, I-663, D-123) | xong, 7 bài luật, 2 bài cho máy và 6 bài giao diện x 3 cỡ điện thoại; Claude đã xem trong trình duyệt. Màn 4 chưa bật sương mù: bật ở công cụ vẽ bản đồ |
