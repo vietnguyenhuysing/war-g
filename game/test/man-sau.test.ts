@@ -1,0 +1,169 @@
+// Bài thử cho màn 5 đến 10 vùng 1 (D-145): chở quân (D-144), trùm, luật thắng thua riêng của màn (D-146).
+import { describe, expect, it } from 'vitest';
+import { speciesById } from '../src/core/data';
+import { STAGES, newGame } from '../src/core/maps';
+import {
+  State, attack, buildable, buildingAt, canBoard, checkWin, counterPct, dropCargo, dropTiles, endTurn, loadNew, moveUnit, reachable, spawn, startTurn, unitAt,
+} from '../src/core/rules';
+import { AI_CONFIG, nextAction, runAiTurn, seeded } from '../src/core/ai';
+import { testGame } from './ban-do-bai-thu';
+
+const [, , , , man5, man6, man7, man8, man9, man10] = STAGES;
+const empty = (): State => { const s = testGame(); s.fog = false; s.units = []; s.side = 'trong-nha'; return s; };
+
+describe('chở quân bằng máy bay vận chuyển (D-144)', () => {
+  it('kiến đi vào ô bồ câu thì lên máy bay; bồ câu bay đi rồi thả kiến xuống ô sát, cả hai hết lượt', () => {
+    const s = empty();
+    const bc = spawn(s, 'bo-cau', 'trong-nha', 5, 5);
+    const k = spawn(s, 'kien', 'trong-nha', 5, 7);
+    expect(canBoard(k, bc)).toBe(true);
+    expect(reachable(s, k).has('5,5'), 'ô bồ câu nằm trong vùng đi của kiến').toBe(true);
+    expect(moveUnit(s, k, 5, 5)).toBe(true);
+    expect(s.units.includes(k), 'kiến rời bản đồ').toBe(false);
+    expect(bc.cargo).toBe(k);
+    expect(canBoard(spawn(s, 'kien', 'trong-nha', 4, 7), bc), 'đầy chỗ thì không lên thêm').toBe(false);
+    expect(moveUnit(s, bc, 5, 2)).toBe(true);
+    const tiles = dropTiles(s, bc);
+    expect(tiles.length).toBeGreaterThan(0);
+    expect(dropCargo(s, bc, tiles[0].x, tiles[0].y)).toBe(true);
+    expect(bc.cargo).toBeUndefined();
+    expect(unitAt(s, tiles[0].x, tiles[0].y)).toBe(k);
+    expect(k.done && bc.done).toBe(true);
+  });
+
+  it('xe không lên máy bay được; quân phe kia không lên được', () => {
+    const s = empty();
+    const bc = spawn(s, 'bo-cau', 'trong-nha', 5, 5);
+    expect(canBoard(spawn(s, 'cho', 'trong-nha', 5, 6), bc)).toBe(false);
+    expect(canBoard(spawn(s, 'chuot-cong', 'ngoai-vuon', 4, 5), bc)).toBe(false);
+  });
+
+  it('bắn rơi máy bay thì quân trên đó mất theo', () => {
+    const s = empty();
+    s.side = 'ngoai-vuon';
+    const ng = spawn(s, 'bo-cau', 'trong-nha', 5, 5);
+    loadNew(s, ng, 'kien');
+    ng.hp = 1;
+    const soc = spawn(s, 'soc', 'ngoai-vuon', 5, 4);
+    const r = attack(s, soc, ng, () => 0.99)!;
+    expect(r.killed).toContain(ng);
+    expect(s.log.some(l => l.includes('mất theo'))).toBe(true);
+    expect(s.units.some(u => u.sp === 'kien')).toBe(false);
+  });
+
+  it('máy cầm ngỗng chở chuột thì bay tới gần nhà chưa của nó rồi thả chuột', () => {
+    const s = empty();
+    s.side = 'ngoai-vuon';
+    const ng = spawn(s, 'ngong', 'ngoai-vuon', 5, 5);
+    const c = loadNew(s, ng, 'chuot-cong')!;
+    expect(ng.cargo).toBe(c);
+    for (let i = 0; i < 6 && ng.cargo; i++) { runAiTurn(s, seeded(i + 1)); endTurn(s); }
+    expect(ng.cargo, 'ngỗng đã thả chuột').toBeUndefined();
+    expect(s.units.includes(c)).toBe(true);
+  });
+});
+
+describe('trùm gấu mèo đầu đàn (màn 10)', () => {
+  it('750 máu, không gọi được, bắn quân bay một nửa sức (D-068), không hồi máu trong ổ (D-067)', () => {
+    const B = speciesById('gau-meo-dau-dan');
+    expect(B.con * B.mauCon).toBe(750);
+    expect(counterPct(B, speciesById('vet'))).toBe(50);
+    expect(counterPct(speciesById('gau-meo'), speciesById('vet')), 'xe tăng thường không bắn được quân bay').toBeNull();
+    const s = newGame(man10);
+    const boss = s.units.find(u => u.sp === 'gau-meo-dau-dan')!;
+    expect(buildingAt(s, boss.x, boss.y)?.kind).toBe('lon');
+    for (const b of s.buildings) { s.side = 'ngoai-vuon'; expect(buildable(s, b).some(x => x.boss)).toBe(false); }
+    boss.hp = 300;
+    s.side = 'ngoai-vuon';
+    startTurn(s);
+    expect(boss.hp, 'không hồi máu').toBe(300);
+  });
+
+  it('trùm đứng yên: tới lượt máy không rời ổ', () => {
+    const s = newGame(man10);
+    const boss = s.units.find(u => u.sp === 'gau-meo-dau-dan')!;
+    endTurn(s);
+    runAiTurn(s, seeded(2));
+    expect([boss.x, boss.y]).toEqual([6, 0]);
+  });
+});
+
+describe('luật thắng thua riêng của màn (D-146)', () => {
+  it('màn 6: giữ nhà lớn qua 10 lượt là thắng', () => {
+    const s = newGame(man6);
+    s.round = 10; s.side = 'ngoai-vuon';
+    endTurn(s);
+    expect(s.winner).toBe('trong-nha');
+  });
+
+  it('màn 6: mất nhà lớn là thua; chiếm nhà to ở cửa sổ là thắng', () => {
+    const a = newGame(man6);
+    a.buildings.find(b => b.kind === 'lon')!.owner = 'ngoai-vuon';
+    checkWin(a);
+    expect(a.winner).toBe('ngoai-vuon');
+    const b = newGame(man6);
+    b.buildings.find(x => x.x === 4 && x.y === 0)!.owner = 'trong-nha';
+    checkWin(b);
+    expect(b.winner).toBe('trong-nha');
+  });
+
+  it('màn 7: quá 8 lượt là thua, không tính hoà', () => {
+    const s = newGame(man7);
+    expect(s.turnLimit).toBe(8);
+    s.round = 8; s.side = 'ngoai-vuon';
+    endTurn(s);
+    expect(s.winner).toBe('ngoai-vuon');
+  });
+
+  it('màn 10: chiếm được ổ là thắng dù còn nhà khác của địch', () => {
+    const s = newGame(man10);
+    s.buildings.find(b => b.x === 6 && b.y === 0)!.owner = 'trong-nha';
+    checkWin(s);
+    expect(s.winner).toBe('trong-nha');
+  });
+
+  it('màn không có luật riêng: hết lượt vẫn là hoà', () => {
+    const s = newGame(man5);
+    s.round = s.turnLimit; s.side = 'ngoai-vuon';
+    endTurn(s);
+    expect(s.winner).toBe('hoa');
+  });
+});
+
+describe('màn 5 đến 10', () => {
+  it('màn 8: có 2 bồ câu, nước chia đôi bản đồ, gọi được máy bay vận chuyển', () => {
+    const s = newGame(man8);
+    expect(s.units.filter(u => u.sp === 'bo-cau')).toHaveLength(2);
+    expect(s.terrain.some(r => r.every(t => t === 'nuoc'))).toBe(true);
+    const lon = s.buildings.find(b => b.kind === 'lon' && b.owner === 'trong-nha')!;
+    expect(buildable(s, lon).some(x => x.id === 'bo-cau')).toBe(true);
+  });
+
+  it('màn 9: ngỗng tới vòng 4, chở sẵn chuột', () => {
+    const s = newGame(man9);
+    expect(s.units.some(u => u.sp === 'ngong')).toBe(false);
+    s.round = 4; startTurn(s);
+    const ng = s.units.find(u => u.sp === 'ngong')!;
+    expect(ng.cargo?.sp).toBe('chuot-cong');
+  });
+
+  it('máy tự chơi cả hai phe ở màn 5 đến 10 không lỗi, mỗi nước nghĩ nhanh', () => {
+    const keep = { ...AI_CONFIG };
+    const out: string[] = [];
+    for (const m of [man5, man6, man7, man8, man9, man10]) {
+      const s = newGame(m);
+      const rng = seeded(7);
+      let maxMs = 0;
+      for (let i = 0; i < 120 && !s.winner && s.round <= 30; i++) {
+        const me = s.side === 'trong-nha';
+        s.aiBuy = me ? true : m.aiBuy; AI_CONFIG.armyLead = me ? 99 : keep.armyLead;
+        const t = performance.now(); nextAction(s, rng); maxMs = Math.max(maxMs, performance.now() - t);
+        runAiTurn(s, rng);
+      }
+      out.push(`${m.id}: thắng=${s.winner} vòng=${s.round}`);
+      expect(maxMs, m.id).toBeLessThan(300);
+    }
+    Object.assign(AI_CONFIG, keep);
+    console.log(out.join('\n'));
+  }, 120000);
+});

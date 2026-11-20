@@ -10,12 +10,12 @@ const [man1, man2, man3, man4] = STAGES;
 const noDodge = () => 0.99; // không ai né
 
 describe('danh sách màn', () => {
-  it('đủ 4 màn theo thứ tự; chưa chọn bao giờ thì vào màn 1; màn sau của màn 3 là màn 4, sau màn 4 hết', () => {
-    expect(STAGES.map(m => m.stage)).toEqual([1, 2, 3, 4]);
+  it('đủ 10 màn vùng 1 theo thứ tự; chưa chọn bao giờ thì vào màn 1; sau màn 10 hết', () => {
+    expect(STAGES.map(m => m.stage)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
     expect(STAGES.every(m => m.region === 1)).toBe(true);
     expect(lastStage().id).toBe('vung-1-man-1'); // chạy bằng node: không có localStorage
     expect(nextStage(man3)?.id).toBe(man4.id);
-    expect(nextStage(man4)).toBeNull();
+    expect(nextStage(STAGES[9])).toBeNull();
   });
 
   it('mọi quân đứng được trên ô đặt, không loài nào ra sớm hơn màn của nó, không hai thứ chồng nhau', () => {
@@ -85,18 +85,6 @@ describe('màn 2: Tranh bàn ăn', () => {
     expect(s.aiBuy).toBe(true);
     expect(s.food['trong-nha']).toBe(3000); // lượt 1 chỉ nhận từ nhà lớn (D-073); nhà nhỏ sát nhà còn trống, phải chiếm
     expect(s.buildings.filter(b => b.owner).map(b => b.kind)).toEqual(['lon', 'lon']);
-  });
-
-  it('bản đồ đối xứng xoay quanh tâm: địa hình, nhà (đổi chủ), quân (đổi phe)', () => {
-    const m = man2, R = (x: number, y: number) => [m.w - 1 - x, m.h - 1 - y];
-    for (let y = 0; y < m.h; y++) for (let x = 0; x < m.w; x++) { const [a, b] = R(x, y); expect(m.terrain[b][a], `(${x},${y})`).toBe(m.terrain[y][x]); }
-    const flip = (o: string | null) => (o === 'trong-nha' ? 'ngoai-vuon' : o === 'ngoai-vuon' ? 'trong-nha' : null);
-    for (const b of m.buildings) {
-      const [a, c] = R(b.x, b.y);
-      const o = m.buildings.find(x => x.x === a && x.y === c);
-      expect(o?.kind, `nhà ở (${b.x},${b.y})`).toBe(b.kind);
-      expect(o?.owner ?? null).toBe(flip(b.owner));
-    }
   });
 });
 

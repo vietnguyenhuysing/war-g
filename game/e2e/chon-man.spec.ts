@@ -4,13 +4,18 @@ import { expectMode, gameToPage, openGame, settle, setup, snap, tapMenu, tapMore
 
 const mapName = (page: Page) => page.evaluate(() => (window as any).__game.scene.getScene('battle').s.name as string);
 
-/** Mở danh sách màn rồi chạm màn thứ i (0 là màn 1). Danh sách có 4 màn và nút Đóng, xếp như menu ⋯ 5 mục. */
+/** Mở danh sách màn rồi chạm màn thứ i (0 là màn 1). */
 async function pickStage(page: Page, i: number) {
   await tapMore(page);
   await expectMode(page, 'menu');
   await tapMenu(page, 2, 5); // "Chọn màn"
   await expectMode(page, 'stages');
-  await tapMenu(page, i, 5);
+  await settle(page);
+  // danh sách 10 màn xếp hai cột (D-145): chạm giữa nút thứ i theo chỗ game ghi lại
+  const r = await page.evaluate((k) => (window as any).__game.scene.getScene('battle').stageRects[k], i);
+  const p = await gameToPage(page, r.x + r.w / 2, r.y + r.h / 2);
+  await page.mouse.click(p.x, p.y);
+  await settle(page);
 }
 
 test('menu ⋯ → Chọn màn: vào màn 1 với 3 đội kiến và 1 đội chuột', async ({ page }) => {
@@ -61,4 +66,17 @@ test('thắng màn 1 thì có nút sang màn 2', async ({ page }) => {
   const s = await snap(page);
   expect(s.round).toBe(1);
   expect(new Set(s.units.map(u => u.sp))).toEqual(new Set(['chuot-cong', 'kien']));
+});
+
+test('danh sách màn có đủ 10 màn, nút nằm trong màn hình; chọn được màn 10', async ({ page }) => {
+  await openGame(page, '/?ai=1&aiMs=0');
+  await tapMore(page);
+  await tapMenu(page, 2, 5);
+  await expectMode(page, 'stages');
+  const rs = await page.evaluate(() => { const sc = (window as any).__game.scene.getScene('battle'); return { rs: sc.stageRects, L: sc.layoutInfo() }; });
+  expect(rs.rs).toHaveLength(10);
+  for (const r of rs.rs) { expect(r.y).toBeGreaterThanOrEqual(0); expect(r.y + r.h).toBeLessThanOrEqual(rs.L.H); }
+  await setup(page, "sc.setMode({ k: 'idle' });"); // đóng danh sách, mở lại và chọn màn 10
+  await pickStage(page, 9);
+  await expect.poll(() => mapName(page)).toBe('Ổ gấu mèo');
 });

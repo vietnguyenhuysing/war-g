@@ -10,7 +10,7 @@
 import { AiMode, BUILDING, KieuDi, SPECIES, Side, Species } from './data';
 import {
   Building, Rng, State, Unit, attack, buildable, buildingAt, buy, canHit, capture, counterPct, endTurn, forecast, inside, key,
-  canSee, maxHp, moveCost, moveUnit, rawDamage, reachable, sightOf, soCon, sp, threatOf, unitAt, wait,
+  canSee, dropCargo, dropTiles, maxHp, moveCost, moveUnit, rawDamage, reachable, sightOf, soCon, sp, threatOf, unitAt, wait,
 } from './rules';
 
 /** Mọi số của máy ở một chỗ để chỉnh sau khi chơi thử (D-032). */
@@ -27,6 +27,7 @@ export const AI_CONFIG = {
   captureProgress: 0.75, // phần còn lại, theo tỉ lệ máu nhà trừ được trong một lượt
   buildingBase: 3000, // giá nhà = số này + lương thực và xăng nhà cho mỗi lượt
   leash: 3, // quân giữ chỗ không rời ô nhà quá chừng này ô
+  dropWeight: 0.6, // máy bay vận chuyển thả quân sát nhà chưa của mình: thưởng chừng này phần giá nhà, giảm theo khoảng cách (D-144)
   maxUnits: 14, // trần số quân của máy khi được gọi thêm
   buysPerTurn: 1, // mỗi lượt máy gọi tối đa chừng này quân (D-130): không dồn tiền gọi cả đàn xe tăng cùng lúc
   armyLead: 1, // máy chỉ gọi thêm khi số quân của nó chưa hơn quân người chơi quá chừng này con (D-130): người chơi ít quân thì máy cũng không ào ào
@@ -41,7 +42,7 @@ export const AI_CONFIG = {
   patienceFloor: 0.3,
 };
 
-type Then = { t: 'wait' } | { t: 'capture' } | { t: 'attack'; target: number };
+type Then = { t: 'wait' } | { t: 'capture' } | { t: 'attack'; target: number } | { t: 'drop'; x: number; y: number }; // drop: máy bay vận chuyển thả quân xuống ô (x, y) (D-144)
 export type AiAction =
   | { k: 'unit'; uid: number; x: number; y: number; then: Then; score: number }
   | { k: 'buy'; x: number; y: number; sp: string; score: number }
@@ -165,6 +166,7 @@ function assignGoals(ctx: Ctx) {
   }
   for (const u of mine) {
     if (ctx.goals.has(u.uid)) continue;
+    if (u.cargo) { ctx.goals.set(u.uid, nearestTarget(ctx, u, targets)); continue; } // máy bay đang chở quân: bay về phía nhà chưa của mình để thả quân chiếm
     const m = modeOf(u);
     if (m === 'dung-yen') ctx.goals.set(u.uid, null);
     else if (m === 'giu-cho') ctx.goals.set(u.uid, { x: u.hx ?? u.x, y: u.hy ?? u.y });
@@ -224,6 +226,8 @@ function evalUnit(ctx: Ctx, u: Unit): Cand | null {
       const [tx, ty] = k.split(',').map(Number);
       if (m === 'dung-yen' && (tx !== ox || ty !== oy)) continue;
       if (m === 'giu-cho' && dist(tx, ty, hx, hy) > AI_CONFIG.leash && dist(tx, ty, hx, hy) >= dist(ox, oy, hx, hy)) continue;
+      const occ = unitAt(s, tx, ty);
+      if (occ && occ !== u) continue; // ô có máy bay vận chuyển của mình: máy không cho quân lên máy bay (chưa dạy)
       u.x = tx; u.y = ty; // đặt tạm vào ô đang xét để luật Thủ theo ô và đánh trả tính đúng
       let opt: { then: Then; net: number; back: number } = { then: { t: 'wait' }, net: 0, back: 0 };
       const b = buildingAt(s, tx, ty);
@@ -242,6 +246,13 @@ function evalUnit(ctx: Ctx, u: Unit): Cand | null {
         }
         const net = gain - (f.back / mh(u)) * value(S) * AI_CONFIG.lossWeight;
         if (net > opt.net) opt = { then: { t: 'attack', target: e.uid }, net, back: f.back };
+      }
+      if (u.cargo) for (const p of dropTiles(s, u)) { // thả quân: gần nhà chưa của mình thì đáng (D-144)
+        let near = Infinity, nb: Building | null = null;
+        for (const t of s.buildings) if (t.owner !== side) { const d = dist(p.x, p.y, t.x, t.y); if (d < near) { near = d; nb = t; } }
+        if (!nb) continue;
+        const net = buildingValue(nb) * AI_CONFIG.dropWeight / (1 + near);
+        if (net > opt.net) opt = { then: { t: 'drop', x: p.x, y: p.y }, net, back: 0 };
       }
       const hpAfter = u.hp - opt.back;
       let score = opt.net - riskAt(ctx, u, hpAfter) * riskW;
@@ -316,6 +327,7 @@ export function applyAction(s: State, a: AiAction, rng: Rng = Math.random): bool
   const t = a.then;
   if (t.t === 'capture') { if (!capture(s, u)) wait(s, u); }
   else if (t.t === 'attack') { const d = s.units.find(x => x.uid === t.target); if (!d || !attack(s, u, d, rng)) wait(s, u); }
+  else if (t.t === 'drop') { if (!dropCargo(s, u, t.x, t.y)) wait(s, u); }
   else wait(s, u);
   return true;
 }

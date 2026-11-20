@@ -38,9 +38,21 @@ export interface Species {
   gia: number; // lương thực
   xang: number;
   coTuMan: number;
+  boss?: boolean; // trùm: không gọi được, không hồi máu trong ổ (D-067), máu được vượt trần
+  counterOver?: Record<string, number>; // khắc chế riêng của loài này, thay cho bảng chung theo binh chủng (trùm có súng máy bắn quân bay, D-068)
+  cho?: number; // máy bay vận chuyển: chở được mấy đơn vị bộ binh (D-144)
 }
 
-export const SPECIES: Species[] = (raw as { species: Species[] }).species;
+// Trùm không có thẻ ở trang Chỉ số đơn vị: số lấy từ doc/vung-1.md (Gấu mèo đầu đàn, D-066, D-067, D-068; Công và Thủ là đề xuất)
+export const BOSSES: Species[] = [{
+  id: 'gau-meo-dau-dan', name: 'Gấu mèo đầu đàn', icon: '🦝', side: 'ngoai-vuon', kind: 'Xe tăng', con: 3, mauCon: 250, cong: 60, thu: 30, buoc: 0, ne: 0, giamNe: 30,
+  phan: 100, xuyen: 20, tam: 1, nhin: 2, kieuDi: 'Xích', nhanThuO: true, chiemNha: false, gia: 20000, xang: 0, coTuMan: 10,
+  boss: true, counterOver: { 'Trực thăng': 50, 'Máy bay vận chuyển': 50 },
+}];
+export const SPECIES: Species[] = [
+  ...(raw as { species: Species[] }).species.map(s => (s.kind === 'Máy bay vận chuyển' ? { ...s, cho: 1 } : s)), // thẻ ghi "Chở: 1 đơn vị bộ binh"
+  ...BOSSES,
+];
 export const COUNTER: Record<string, Record<string, number | null>> = (raw as { counter: Record<string, Record<string, number | null>> }).counter;
 export const speciesById = (id: string): Species => {
   const s = SPECIES.find(x => x.id === id);
@@ -78,6 +90,5 @@ export const RULES = {
   nhaNhin: 1, // sương mù: nhà của mình sáng chính nó và các ô cách nó chừng này (I-670, đề xuất, chưa xác minh game gốc)
   suongMuMacDinh: false, // D-125: màn không ghi gì thì không có sương mù; chỉ bật ở màn đặc biệt hoặc bản khó, đặt từng màn trong công cụ vẽ bản đồ
   nhinDoDac: 1, // sương mù: quân mặt đất đứng trên đồ đạc nhìn xa thêm chừng này ô (I-670; game gốc: bộ binh trên núi +3)
-  // Binh chủng chưa làm trong core game (D-112): máy bay vận chuyển chưa chở được quân
-  khongGoi: ['Máy bay vận chuyển'],
+  khongGoi: [] as string[], // binh chủng không gọi được ở mọi màn (máy bay vận chuyển đã chở được quân từ D-144)
 };

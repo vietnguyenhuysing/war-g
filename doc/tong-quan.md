@@ -116,6 +116,10 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Màn 1 chỉ còn nhà nhỏ của chuột | D-141 |
 | Bảng thông tin quân, nhà, địa hình: giữ ngón tay 1 giây trên ô; chạm thường không hiện | D-142 |
 | Màn 2 vẽ lại bàn ăn, còn 5 nhà | D-143 |
+| Màn 2: nhà sát mình là nhà to | D-147 |
+| Máy bay vận chuyển chở 1 đội bộ binh: đi vào ô máy bay để lên, nút Thả để xuống | D-144 |
+| Màn 5 đến 10 vùng 1 có bản đồ nháp, chọn được trong menu ⋯ (hai cột); trùm gấu mèo đầu đàn ở màn 10 | D-145 |
+| Luật thắng thua riêng: màn 6 giữ nhà lớn 10 lượt, màn 7 quá 8 lượt là thua, màn 10 chiếm ổ trùm là thắng | D-146 |
 | Bản đồ thu nhỏ: giữ rồi kéo sang bốn góc, nhớ góc; đè lên quân thì mờ | D-127 |
 | Màn 4 có thêm nhà to vô chủ ở (2,11) | D-128 |
 | Công cụ vẽ bản đồ ở http://localhost:5174 (nút "editor" trong khung trình duyệt) | D-129 |

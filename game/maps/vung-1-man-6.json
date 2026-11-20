@@ -1,0 +1,149 @@
+{
+  "id": "vung-1-man-6",
+  "name": "Chim sẻ ngoài cửa sổ",
+  "region": 1,
+  "stage": 6,
+  "variant": "chung",
+  "w": 10,
+  "h": 14,
+  "terrain": [
+    "..........",
+    "..........",
+    "..tt..tt..",
+    "..........",
+    "..######..",
+    "..#gggg#..",
+    "..#gggg#..",
+    "..######..",
+    "..........",
+    "..tt..tt..",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+  ],
+  "buildings": [
+    {
+      "kind": "to",
+      "x": 4,
+      "y": 0,
+      "owner": "ngoai-vuon"
+    },
+    {
+      "kind": "nho",
+      "x": 1,
+      "y": 11,
+      "owner": "trong-nha"
+    },
+    {
+      "kind": "nho",
+      "x": 8,
+      "y": 11,
+      "owner": "trong-nha"
+    },
+    {
+      "kind": "lon",
+      "x": 5,
+      "y": 12,
+      "owner": "trong-nha"
+    }
+  ],
+  "units": [
+    {
+      "sp": "chuot-cong",
+      "x": 3,
+      "y": 1
+    },
+    {
+      "sp": "soc",
+      "x": 6,
+      "y": 1
+    },
+    {
+      "sp": "chim-se",
+      "x": 2,
+      "y": 0,
+      "from": 3
+    },
+    {
+      "sp": "chim-se",
+      "x": 7,
+      "y": 0,
+      "from": 3
+    },
+    {
+      "sp": "chuot-cong",
+      "x": 5,
+      "y": 0,
+      "from": 5
+    },
+    {
+      "sp": "kien",
+      "x": 2,
+      "y": 10
+    },
+    {
+      "sp": "kien",
+      "x": 7,
+      "y": 10
+    },
+    {
+      "sp": "cho",
+      "x": 4,
+      "y": 10
+    },
+    {
+      "sp": "meo",
+      "x": 5,
+      "y": 10
+    }
+  ],
+  "startFood": {
+    "trong-nha": 0,
+    "ngoai-vuon": 0
+  },
+  "startFuel": {
+    "trong-nha": 0,
+    "ngoai-vuon": 0
+  },
+  "turnLimit": 99,
+  "canBuild": {
+    "trong-nha": [
+      "Bộ binh",
+      "Xe jeep",
+      "Xe tăng",
+      "Trực thăng"
+    ],
+    "ngoai-vuon": [
+      "Bộ binh",
+      "Xe jeep",
+      "Xe tăng",
+      "Trực thăng"
+    ]
+  },
+  "aiBuy": false,
+  "win": "Giữ nhà lớn qua 10 lượt, hoặc chiếm nhà to ở cửa sổ",
+  "rules": {
+    "surviveRounds": 10,
+    "loseIfLostLon": true,
+    "winAt": {
+      "x": 4,
+      "y": 0
+    }
+  },
+  "hints": [
+    {
+      "round": 1,
+      "text": "Giữ nhà lớn qua 10 lượt là thắng, mất nhà lớn là thua. Chiếm nhà to ở cửa sổ thì thắng sớm."
+    },
+    {
+      "round": 2,
+      "text": "Vòng sau chim sẻ bay vào: chó bắn trực thăng rất đau. Đừng cho vẹt lao vào sóc."
+    },
+    {
+      "round": 4,
+      "text": "Vòng sau thêm một đội chuột vào từ cửa sổ."
+    }
+  ],
+  "note": "Màn phòng thủ đầu tiên (vung-1.md màn 6, D-146). Địch tới từng đợt: chuột và sóc từ đầu, 2 chim sẻ vòng 3, thêm chuột vòng 5. Máy không gọi quân."
+}

@@ -7,7 +7,7 @@ import { DEFAULT_MAP, STAGES, newGame, nextStage, rememberStage } from '../core/
 import { MapDef, fogOf, hintOf } from '../core/mapdef';
 import {
   Approach, Building, State, Unit, approachTiles, attack, attackTargets, buildable, buildingAt, buy, canCapture, capture, clone, endTurn,
-  canHit, canSee, forecast, key, maxHp, moveUnit, pathTo, reachable, roundsLeft, sightOf, soCon, sp, threatOf, thuOf, unitAt, wait,
+  canBoard, canHit, canSee, dropCargo, dropTiles, forecast, key, maxHp, moveUnit, pathTo, reachable, roundsLeft, sightOf, soCon, sp, threatOf, thuOf, unitAt, wait,
 } from '../core/rules';
 
 // Đo theo hướng dẫn chạm của Apple (44 điểm) và Google (48 dp): máy rộng 375 điểm thì 1 điểm khoảng 1,92 đơn vị game,
@@ -49,6 +49,7 @@ type Mode =
   | { k: 'action'; u: Unit }
   | { k: 'target'; u: Unit; targets: Unit[]; pick: Unit | null }
   | { k: 'buy'; b: Building }
+  | { k: 'drop'; u: Unit; tiles: { x: number; y: number }[] } // máy bay vận chuyển chọn ô thả quân (D-144)
   | { k: 'menu' }
   | { k: 'stages' } // danh sách màn để chọn (D-134)
   | { k: 'ai'; focus?: number } // lượt của máy; focus là quân đang được máy điều khiển (D-116)
@@ -402,6 +403,7 @@ export class BattleScene extends Phaser.Scene {
       const seenAfter = this.seenNow(u);
       if (a.then.t === 'attack') { this.aiTally.att++; this.info = `Máy: ${fresh[fresh.length - 1] ?? name + ' đánh'}.`; }
       else if (!seenAfter) this.info = seenBefore ? `Máy: ${name} đi vào sương mù.` : 'Máy: có quân đi trong sương mù.'; // không lộ chỗ người chơi không thấy
+      else if (a.then.t === 'drop') { this.aiTally.move++; this.info = `Máy: ${fresh[fresh.length - 1] ?? name + ' thả quân'}.`; }
       else if (a.then.t === 'capture') { this.aiTally.cap++; this.info = `Máy: ${fresh[fresh.length - 1] ?? name + ' chiếm nhà'}.`; }
       else if (moved) { this.aiTally.move++; this.info = `Máy: ${name} đi tới (${u.x + 1}, ${u.y + 1}).`; }
       else this.info = `Máy: ${name} đứng yên.`;
@@ -711,6 +713,7 @@ export class BattleScene extends Phaser.Scene {
           this.addB(this.add.rectangle(px + 4, py + TILE - 12, (TILE - 10) * (b.hp / full), 7, 0xff9800).setOrigin(0));
         }
       }
+      if (m.k === 'drop' && m.tiles.some(p => p.x === x && p.y === y)) this.addB(this.add.rectangle(px, py, TILE - 2, TILE - 2, 0x3fb950, 0.45).setOrigin(0).setStrokeStyle(4, 0x1a7f37)); // ô thả quân
       if (reach?.has(key(x, y))) this.addB(this.add.rectangle(px, py, TILE - 2, TILE - 2, 0x2f81f7, 0.35).setOrigin(0));
       else if (enemyReach?.has(key(x, y))) this.addB(this.add.rectangle(px, py, TILE - 2, TILE - 2, 0xe5534b, 0.25).setOrigin(0));
       const th = threat?.get(key(x, y));
@@ -728,7 +731,7 @@ export class BattleScene extends Phaser.Scene {
       }
     }
     const aiFocus = m.k === 'ai' && m.focus !== undefined ? s.units.find(u => u.uid === m.focus && this.seen(u)) : undefined;
-    const sel = m.k === 'select' || m.k === 'action' || m.k === 'target' ? m.u : aiFocus;
+    const sel = m.k === 'select' || m.k === 'action' || m.k === 'target' || m.k === 'drop' ? m.u : aiFocus;
     if (sel && !this.slide) { // đang trượt thì chưa vẽ khung quanh quân
       const { px, py } = this.tileXY(sel.x, sel.y);
       this.addB(this.add.rectangle(px, py, TILE - 2, TILE - 2).setOrigin(0).setStrokeStyle(5, aiFocus ? 0xff9800 : 0xffd33d)); // cam là quân của máy, vàng là quân của người
@@ -748,6 +751,10 @@ export class BattleScene extends Phaser.Scene {
     const frac = u.hp / maxHp(S);
     g.add(this.add.rectangle(px + 8, py + TILE - 12, (TILE - 18) * frac, 8, frac > 0.5 ? 0x3fb950 : frac > 0.25 ? 0xd29922 : 0xf85149).setOrigin(0));
     g.add(this.add.text(px + TILE - 4, py + TILE - 10, `${soCon(u)}`, txt(26, '#ffffff', true)).setOrigin(1, 1).setStroke('#000000', 5));
+    if (u.cargo) { // máy bay đang chở quân: hình quân được chở ở góc trên trái (D-144)
+      g.add(this.add.circle(px + 18, py + 18, 16, COLOR[u.side]).setStrokeStyle(2, 0xffffff));
+      g.add(this.add.text(px + 18, py + 18, sp(u.cargo).icon, { fontFamily: EMOJI, fontSize: '20px', resolution: 2 }).setOrigin(0.5));
+    }
     if (dim) g.setAlpha(0.45);
     if (this.slide?.uid === u.uid) { this.slideG = g; this.placeSlide(this.slide); }
     if (isTarget) {
@@ -767,7 +774,7 @@ export class BattleScene extends Phaser.Scene {
   button(x: number, y: number, w: number, h: number, label: string, cb: () => void, opts: { color?: number; enabled?: boolean; size?: number } = {}) {
     const en = opts.enabled ?? true;
     const r = this.add2(this.add.rectangle(x, y, w, h, en ? opts.color ?? 0x3b444f : 0x2a2f36).setOrigin(0).setStrokeStyle(2, 0x56606b));
-    this.add2(this.add.text(x + w / 2, y + h / 2, label, { ...txt(opts.size ?? 26, en ? '#ffffff' : '#6e7681', true), fontFamily: `${FONT}, ${EMOJI}` }).setOrigin(0.5));
+    this.add2(this.add.text(x + w / 2, y + h / 2, label, { ...txt(opts.size ?? 26, en ? '#ffffff' : '#6e7681', true), fontFamily: `${FONT}, ${EMOJI}`, align: 'center' }).setOrigin(0.5));
     if (en) r.setInteractive().on('pointerup', (_p: unknown, _x: unknown, _y: unknown, e: Phaser.Types.Input.EventData) => {
       e?.stopPropagation();
       if (this.slide || performance.now() < this.swallowUntil) return; // quân đang đi, hoặc đây là lần chạm bỏ qua hiệu ứng
@@ -783,6 +790,7 @@ export class BattleScene extends Phaser.Scene {
       items.forEach(([label, cb, color], i) => this.button(BX + i * (w + gap), y, w, BTN_H, label, cb, { color: color ?? 0x30363d, size: items.length > 3 ? 26 : 28 }));
     };
     if (m.k === 'action') return row(this.actionItems(m.u));
+    if (m.k === 'drop') return row([['← Quay lại', () => this.backToAction(m.u)]]);
     if (m.k === 'target') {
       const items: [string, () => void, number?][] = [['← Quay lại', () => this.backToAction(m.u)]];
       if (m.pick) { const t = m.pick; items.push(['⚔ Đánh!', () => this.doAttack(m.u, t), 0xb62324]); }
@@ -801,6 +809,8 @@ export class BattleScene extends Phaser.Scene {
     if (targets.length) items.push(['⚔ Đánh', () => this.startTarget(u, targets), 0xb62324]);
     const b = canCapture(this.s, u);
     if (b) items.push([`🚩 Chiếm`, () => this.commit(() => capture(this.s, u), true), 0x9a6700]);
+    const drops = dropTiles(this.s, u);
+    if (drops.length) items.push(['⬇ Thả', () => { this.info = `Chạm ô xanh lá để thả ${sp(u.cargo!).name} xuống.`; this.setMode({ k: 'drop', u, tiles: drops }); }, 0x1a7f37]);
     items.push(['✋ Chờ', () => { this.commit(() => wait(this.s, u), true); this.info = ''; this.redraw(); }]);
     if (this.pendingUndo) items.push(['✕ Huỷ', () => this.cancelMove()]); // sương mù: đi rồi thấy thêm địch thì không huỷ được (I-672)
     return items;
@@ -830,19 +840,23 @@ export class BattleScene extends Phaser.Scene {
   }
 
   /** Danh sách màn (D-134): màn đang chơi tô sáng; chọn màn khác thì ván dở của màn này vẫn được lưu. */
+  stageRects: { x: number; y: number; w: number; h: number }[] = []; // chỗ từng nút màn trên màn hình, cho bài thử
+
   drawStages() {
     this.add2(this.add.rectangle(0, 0, W, H, 0x000000, 0.6).setOrigin(0).setInteractive().on('pointerup', () => this.setMode({ k: 'idle' })));
     const cur = (BattleScene.startMap ?? DEFAULT_MAP).id;
-    const items: [string, () => void, number?][] = STAGES.map(m => [
-      `${m.id === cur ? '▶ ' : ''}Màn ${m.stage} · ${m.name}`,
-      () => (m.id === cur ? this.setMode({ k: 'idle' }) : this.switchMap(m)),
-      m.id === cur ? 0x238636 : undefined,
-    ]);
-    items.push(['Đóng', () => this.setMode({ k: 'idle' })]);
-    const top = H - BTN_H - GAP - items.length * (BTN_H + 12) - 40;
-    this.add2(this.add.rectangle(BX, top - 70, VW, items.length * (BTN_H + 12) + 78, 0x22272e).setOrigin(0).setStrokeStyle(2, 0x56606b).setInteractive());
+    // Hai cột (D-145): 10 màn một cột thì không vừa màn hình điện thoại
+    const gap = 12, bw = (VW - 32 - gap) / 2, rows = Math.ceil(STAGES.length / 2);
+    const top = H - BTN_H - GAP - (rows + 1) * (BTN_H + gap) - 40;
+    this.add2(this.add.rectangle(BX, top - 70, VW, (rows + 1) * (BTN_H + gap) + 78, 0x22272e).setOrigin(0).setStrokeStyle(2, 0x56606b).setInteractive());
     this.add2(this.add.text(W / 2, top - 56, 'Vùng 1 · Bí ẩn trong khu phố', txt(28, '#c9d1d9', true)).setOrigin(0.5, 0));
-    items.forEach(([label, cb, color], i) => this.button(BX + 16, top + i * (BTN_H + 12), VW - 32, BTN_H, label, cb, { color: color ?? 0x30363d, size: 28 }));
+    this.stageRects = [];
+    STAGES.forEach((m, i) => {
+      const x = BX + 16 + (i % 2) * (bw + gap), y = top + Math.floor(i / 2) * (BTN_H + gap);
+      this.stageRects.push({ x, y, w: bw, h: BTN_H });
+      this.button(x, y, bw, BTN_H, `${m.id === cur ? '▶ ' : ''}Màn ${m.stage}\n${m.name}`, () => (m.id === cur ? this.setMode({ k: 'idle' }) : this.switchMap(m)), { color: m.id === cur ? 0x238636 : 0x30363d, size: 22 });
+    });
+    this.button(BX + 16, top + rows * (BTN_H + gap), VW - 32, BTN_H, 'Đóng', () => this.setMode({ k: 'idle' }), { color: 0x30363d, size: 28 });
   }
 
   drawBuyMenu(b: Building) {
@@ -877,7 +891,8 @@ export class BattleScene extends Phaser.Scene {
       : this.aiSide ? (s.winner === this.aiSide ? 'Máy thắng, bạn thua' : 'Bạn thắng!')
       : `${SIDE_NAME[s.winner as Side]} thắng!`;
     this.add2(this.add.text(W / 2, H / 2 - 90, msg, txt(48, '#ffffff', true)).setOrigin(0.5));
-    this.add2(this.add.text(W / 2, H / 2 - 20, 'Chiếm hết nhà trên bản đồ', txt(28, '#8b949e')).setOrigin(0.5));
+    const why = s.log[s.log.length - 1] ?? '';
+    this.add2(this.add.text(W / 2, H / 2 - 20, /thắng|thua/i.test(why) && why !== 'Thắng!' ? why : (BattleScene.startMap ?? DEFAULT_MAP).win, { ...txt(28, '#8b949e'), wordWrap: { width: W - 120 }, align: 'center' }).setOrigin(0.5, 0));
     // Thắng màn này (chơi với máy: người thắng; hai người: ai thắng cũng được) thì mời sang màn sau (D-134)
     const next = nextStage(BattleScene.startMap);
     const won = s.winner !== 'hoa' && (!this.aiSide || s.winner !== this.aiSide);
@@ -920,6 +935,7 @@ export class BattleScene extends Phaser.Scene {
     this.mode = { k: 'idle' };
     this.info = '';
     this.startSlide(mover, shown, { x: mover.x, y: mover.y }, () => {
+      if (!s.units.includes(mover)) return this.commit(() => undefined, true); // vừa lên máy bay vận chuyển (D-144): xong việc, hoàn tác được
       if (mover.done) { // bị chặn
         this.info = `${sp(mover).name} bị chặn: gặp quân địch nấp trong sương mù, quân này hết lượt.`;
         this.setMode({ k: 'idle' });
@@ -975,7 +991,7 @@ export class BattleScene extends Phaser.Scene {
     window.setTimeout(() => {
       if (token !== this.holdToken || this.dragged || this.pinch || !this.input.activePointer.isDown) return;
       const k = this.mode.k;
-      if (this.s.winner || this.slide || (k !== 'idle' && k !== 'select' && k !== 'action' && k !== 'target')) return;
+      if (this.s.winner || this.slide || (k !== 'idle' && k !== 'select' && k !== 'action' && k !== 'target' && k !== 'drop')) return;
       this.showHoldTip(x, y);
     }, TIP_HOLD_MS);
   }
@@ -1019,7 +1035,7 @@ export class BattleScene extends Phaser.Scene {
           this.setMode({ k: 'target', u: mover, targets, pick: u });
         });
       }
-      if (m.reach.has(key(x, y)) && (!u || u === m.u)) {
+      if (m.reach.has(key(x, y)) && (!u || u === m.u || canBoard(m.u, u))) { // ô có máy bay vận chuyển của mình: bộ binh lên máy bay (D-144)
         const mover = m.u;
         return this.movePlayer(mover, x, y, () => {
           this.info = `${sp(mover).name}: chọn việc làm tiếp.` + this.undoNote;
@@ -1035,6 +1051,10 @@ export class BattleScene extends Phaser.Scene {
         this.info = this.forecastInfo(m.u, u);
         return this.setMode({ ...m, pick: u });
       }
+      return;
+    }
+    if (m.k === 'drop') {
+      if (m.tiles.some(p => p.x === x && p.y === y)) this.commit(() => dropCargo(s, m.u, x, y), true);
       return;
     }
     if (m.k === 'action') return;
@@ -1125,6 +1145,8 @@ export class BattleScene extends Phaser.Scene {
     ];
     const ex = [S.phan > 0 ? `Phản đòn ${S.phan}%` : '', S.xuyen > 0 ? `Xuyên che chắn ${S.xuyen}` : ''].filter(Boolean).join(' · ');
     if (ex) lines.push(ex);
+    if (u.cargo) lines.push(`Đang chở ${sp(u.cargo).name} (${u.cargo.hp}/${maxHp(sp(u.cargo))} máu)`);
+    else if (S.cho) lines.push('Chở được 1 đội bộ binh: cho bộ binh đi vào ô của nó');
     if (note) lines.push(note);
     return { x: u.x, y: u.y, title: `${S.icon} ${S.name} (${S.kind})${u.side === this.s.side ? '' : ' · địch'}`, lines };
   }

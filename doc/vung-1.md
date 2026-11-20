@@ -78,7 +78,7 @@ Các điều kiện màn 4 đến 9 chưa giả lập được (cần bản đ�
 
 **Giới hạn lượt** ở từng màn dưới đây (D-102, D-106): mặc định 99, màn 7 là 8. Thanh trạng thái đếm lùi số lượt còn lại. Phá điều kiện của màn (kể cả điều kiện bản Khó) thì thua ngay và nói rõ lý do (D-107).
 
-**Hành vi máy của quân địch (D-116):** mỗi quân địch được đặt một hành vi (tấn công, giữ chỗ, đứng yên) và mỗi màn bật tắt việc máy gọi thêm quân, bằng công cụ vẽ bản đồ. Đã làm cho màn 1 đến 4 (D-126, D-134). Các màn khác là đề xuất, chưa có bản đồ:
+**Hành vi máy của quân địch (D-116):** mỗi quân địch được đặt một hành vi (tấn công, giữ chỗ, đứng yên) và mỗi màn bật tắt việc máy gọi thêm quân, bằng công cụ vẽ bản đồ. Đã làm cho cả 10 màn (D-126, D-134, D-145; màn 5 đến 10 là bản nháp, chỉnh sau khi chơi thử):
 
 | Màn | Hành vi đề xuất | Địch gọi thêm quân |
 |---|---|---|
@@ -86,13 +86,17 @@ Các điều kiện màn 4 đến 9 chưa giả lập được (cần bản đ�
 | 2 | Quân tấn công (đã làm) | có (đã làm, D-134; bảng cũ ghi không, phần chi tiết màn ghi có) |
 | 3 | Chuột giữ nguồn xăng: giữ chỗ; chuột còn lại và sóc (tới từ vòng 3, D-135): tấn công (đã làm) | không (đã làm) |
 | 4 | Gấu mèo giữ chỗ, quân khác tấn công (đã làm) | có, từ nhà lớn và nhà to (đã làm, D-126; trước là không) |
-| 5 | Hai gấu mèo chắn hành lang: giữ chỗ; bản Khó: sóc đi săn trực thăng, tấn công (D-097) | không |
-| 6, 9 | Địch tới từng đợt (màn thủ), quân tấn công | chưa có đợt tới theo lượt (I-622) |
-| 10 | Trùm đứng yên (D-066); sóc, chim sẻ canh quanh ổ giữ chỗ | có, từ 2 nhà to (I-510) |
+| 5 | Hai gấu mèo chắn hành lang: giữ chỗ (đã làm, D-145); bản Khó: sóc đi săn trực thăng, tấn công (D-097) | không (đã làm) |
+| 6, 9 | Địch tới từng đợt (màn thủ), quân tấn công (đã làm bằng quân vào trận muộn, D-135, D-145) | màn 6 không; màn 9 có (đã làm) |
+| 7 | Địch đứng sẵn giữ chỗ (đã làm, D-145) | không (đã làm) |
+| 8 | Chuột giữ nhà nhỏ, sóc tấn công (đã làm, D-145) | không (đã làm) |
+| 10 | Trùm đứng yên (D-066); gấu mèo, sóc, chim sẻ, ngỗng canh quanh ổ giữ chỗ (đã làm, D-145) | có, từ 2 nhà to (I-510; đã làm) |
 
 Máy đấu máy trên màn 4 (30 ván mỗi kiểu, cùng bộ óc cho cả hai phe, chỉ để soát không kẹt và so thô): quân cố định thì phần lớn hoà vì hết quân chiếm nhà (Trong nhà thắng 10, Ngoài vườn 2, hoà 18); cho địch gọi thêm quân thì ván dài hơn, trung bình 40 vòng, Trong nhà thắng 18, Ngoài vườn 11, hoà 1. Cho thấy hai mèo có sẵn ở màn 4 đúng là lợi thế của người chơi (D-069); độ khó thật phải chơi thử. Đo lại sau khi máy biết nhường nhà gọi quân (D-126): Ngoài vườn thắng cả 30 ván, trung bình 48 vòng, vì nó có 2 nhà gọi quân còn Trong nhà 1 (trước đó gấu mèo đứng lì trên nhà to nên địch thực ra chỉ gọi được ở 1 nhà).
 
 ## 3. Chi tiết từng màn
+
+Bản đồ của cả 10 màn nằm ở game/maps/vung-1-man-<số>.json (màn 1 đến 4: D-134 đến D-143; màn 5 đến 10: bản nháp D-145, luật thắng thua riêng D-146, chở quân D-144). Chọn màn trong game: menu ⋯ → Chọn màn.
 
 Số đơn vị ghi theo đội đủ quân. "Gọi được" là binh chủng mình gọi thêm được ở nhà lớn và nhà to.
 

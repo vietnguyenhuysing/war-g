@@ -1,0 +1,128 @@
+{
+  "id": "vung-1-man-5",
+  "name": "Bóng lạ trên gác",
+  "region": 1,
+  "stage": 5,
+  "variant": "chung",
+  "w": 10,
+  "h": 14,
+  "terrain": [
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "####..####",
+    "#g##..##g#",
+    "####..####",
+    "##g#..#g##",
+    "####..####",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+  ],
+  "buildings": [
+    {
+      "kind": "lon",
+      "x": 5,
+      "y": 1,
+      "owner": "ngoai-vuon"
+    },
+    {
+      "kind": "to",
+      "x": 4,
+      "y": 2,
+      "owner": null
+    },
+    {
+      "kind": "nho",
+      "x": 8,
+      "y": 2,
+      "owner": null
+    },
+    {
+      "kind": "nho",
+      "x": 1,
+      "y": 11,
+      "owner": null
+    },
+    {
+      "kind": "lon",
+      "x": 4,
+      "y": 12,
+      "owner": "trong-nha"
+    }
+  ],
+  "units": [
+    {
+      "sp": "chuot-cong",
+      "x": 2,
+      "y": 1
+    },
+    {
+      "sp": "chuot-cong",
+      "x": 7,
+      "y": 1
+    },
+    {
+      "sp": "gau-meo",
+      "x": 4,
+      "y": 4,
+      "ai": "giu-cho"
+    },
+    {
+      "sp": "gau-meo",
+      "x": 5,
+      "y": 4,
+      "ai": "giu-cho"
+    },
+    {
+      "sp": "kien",
+      "x": 3,
+      "y": 11
+    },
+    {
+      "sp": "meo",
+      "x": 5,
+      "y": 11
+    },
+    {
+      "sp": "vet",
+      "x": 6,
+      "y": 12
+    }
+  ],
+  "startFood": {
+    "trong-nha": 0,
+    "ngoai-vuon": 0
+  },
+  "startFuel": {
+    "trong-nha": 0,
+    "ngoai-vuon": 0
+  },
+  "turnLimit": 99,
+  "canBuild": {
+    "trong-nha": [
+      "Bộ binh",
+      "Xe jeep",
+      "Xe tăng",
+      "Trực thăng"
+    ],
+    "ngoai-vuon": [
+      "Bộ binh",
+      "Xe jeep",
+      "Xe tăng",
+      "Trực thăng"
+    ]
+  },
+  "aiBuy": false,
+  "win": "Chiếm hết nhà",
+  "hints": [
+    {
+      "round": 1,
+      "text": "Hai gấu mèo chắn hành lang. Vẹt bay qua đồ đạc và đánh xe tăng mà không bị bắn lại; tránh chuột, chuột bắn được vẹt."
+    }
+  ],
+  "note": "Dạy trực thăng hạ xe tăng (vung-1.md màn 5). Xe chỉ đi được hành lang giữa (cột 5, 6); bộ binh lội qua đồ đạc chậm; quân bay bay qua. Địch không có xe jeep, không có trực thăng. Máy không gọi quân."
+}

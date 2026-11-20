@@ -1,0 +1,152 @@
+{
+  "id": "vung-1-man-9",
+  "name": "Cửa sau bỏ ngỏ",
+  "region": 1,
+  "stage": 9,
+  "variant": "chung",
+  "w": 12,
+  "h": 14,
+  "terrain": [
+    "............",
+    "......#.....",
+    "..~.........",
+    "........#...",
+    "...#........",
+    "......~~....",
+    "....#.......",
+    "............",
+    ".......#....",
+    "...~~.......",
+    "........#...",
+    "....#.......",
+    "............",
+    "............"
+  ],
+  "buildings": [
+    {
+      "kind": "lon",
+      "x": 2,
+      "y": 12,
+      "owner": "trong-nha"
+    },
+    {
+      "kind": "to",
+      "x": 2,
+      "y": 1,
+      "owner": "trong-nha"
+    },
+    {
+      "kind": "lon",
+      "x": 10,
+      "y": 6,
+      "owner": "ngoai-vuon"
+    },
+    {
+      "kind": "nho",
+      "x": 9,
+      "y": 3,
+      "owner": "ngoai-vuon"
+    },
+    {
+      "kind": "nho",
+      "x": 9,
+      "y": 10,
+      "owner": "ngoai-vuon"
+    },
+    {
+      "kind": "nho",
+      "x": 5,
+      "y": 4,
+      "owner": null
+    },
+    {
+      "kind": "nho",
+      "x": 6,
+      "y": 9,
+      "owner": null
+    }
+  ],
+  "units": [
+    {
+      "sp": "chuot-cong",
+      "x": 9,
+      "y": 5
+    },
+    {
+      "sp": "soc",
+      "x": 9,
+      "y": 7
+    },
+    {
+      "sp": "gau-meo",
+      "x": 8,
+      "y": 6,
+      "ai": "giu-cho"
+    },
+    {
+      "sp": "chim-se",
+      "x": 10,
+      "y": 4
+    },
+    {
+      "sp": "ngong",
+      "x": 8,
+      "y": 0,
+      "from": 4,
+      "cargo": "chuot-cong"
+    },
+    {
+      "sp": "kien",
+      "x": 3,
+      "y": 11
+    },
+    {
+      "sp": "cho",
+      "x": 1,
+      "y": 11
+    },
+    {
+      "sp": "meo",
+      "x": 3,
+      "y": 12
+    }
+  ],
+  "startFood": {
+    "trong-nha": 0,
+    "ngoai-vuon": 0
+  },
+  "startFuel": {
+    "trong-nha": 0,
+    "ngoai-vuon": 0
+  },
+  "turnLimit": 99,
+  "canBuild": {
+    "trong-nha": [
+      "Bộ binh",
+      "Xe jeep",
+      "Xe tăng",
+      "Trực thăng",
+      "Máy bay vận chuyển"
+    ],
+    "ngoai-vuon": [
+      "Bộ binh",
+      "Xe jeep",
+      "Xe tăng",
+      "Trực thăng",
+      "Máy bay vận chuyển"
+    ]
+  },
+  "aiBuy": true,
+  "win": "Chiếm hết nhà",
+  "hints": [
+    {
+      "round": 1,
+      "text": "Nhà to ở góc trên cũng là của bạn, đừng bỏ trống. Địch kéo vào từ vườn bên phải."
+    },
+    {
+      "round": 3,
+      "text": "Vòng sau ngỗng chở chuột bay tới sau lưng: bắn rơi nó bằng chó hoặc vẹt trước khi nó thả quân."
+    }
+  ],
+  "note": "Canh nhà sau lưng (vung-1.md màn 9): ngỗng chở chuột tới vòng 4 (D-135, D-144). Máy được gọi quân."
+}
