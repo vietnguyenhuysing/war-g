@@ -751,6 +751,7 @@ export class BattleScene extends Phaser.Scene {
     const frac = u.hp / maxHp(S);
     g.add(this.add.rectangle(px + 8, py + TILE - 12, (TILE - 18) * frac, 8, frac > 0.5 ? 0x3fb950 : frac > 0.25 ? 0xd29922 : 0xf85149).setOrigin(0));
     g.add(this.add.text(px + TILE - 4, py + TILE - 10, `${soCon(u)}`, txt(26, '#ffffff', true)).setOrigin(1, 1).setStroke('#000000', 5));
+    if (S.boss) g.add(this.add.text(cx, py - 6, '👑', { fontFamily: EMOJI, fontSize: '30px', resolution: 2 }).setOrigin(0.5, 0)); // trùm có vương miện, khác gấu mèo thường (I-676)
     if (u.cargo) { // máy bay đang chở quân: hình quân được chở ở góc trên trái (D-144)
       g.add(this.add.circle(px + 18, py + 18, 16, COLOR[u.side]).setStrokeStyle(2, 0xffffff));
       g.add(this.add.text(px + 18, py + 18, sp(u.cargo).icon, { fontFamily: EMOJI, fontSize: '20px', resolution: 2 }).setOrigin(0.5));
