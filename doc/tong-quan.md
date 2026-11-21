@@ -120,7 +120,7 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Máy bay vận chuyển chở 1 đội bộ binh: đi vào ô máy bay để lên, nút Thả để xuống | D-144 |
 | Màn 5 đến 10 vùng 1 có bản đồ nháp, chọn được trong menu ⋯ (hai cột); trùm gấu mèo đầu đàn ở màn 10 | D-145 |
 | Luật thắng thua riêng: màn 6 giữ nhà lớn 10 lượt, màn 7 quá 8 lượt là thua, màn 10 chiếm ổ trùm là thắng | D-146 |
-| Chuột: Công 14 (trước 17), bớt nghiền kiến | D-148 |
+| Chuột: 15 x 20 = 300 máu, Công 15, Thủ 14 | D-149 (thay D-148) |
 | Bản đồ thu nhỏ: giữ rồi kéo sang bốn góc, nhớ góc; đè lên quân thì mờ | D-127 |
 | Màn 4 có thêm nhà to vô chủ ở (2,11) | D-128 |
 | Công cụ vẽ bản đồ ở http://localhost:5174 (nút "editor" trong khung trình duyệt) | D-129 |

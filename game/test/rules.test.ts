@@ -17,10 +17,10 @@ describe('sát thương (chi-so-dot-dau.md phần 4)', () => {
     const k = spawn(s, 'kien', 'trong-nha', 0, 3);
     const c = spawn(s, 'chuot-cong', 'ngoai-vuon', 0, 4);
     attack(s, k, c, noDodge);
-    // 30 x 5 x 100% x (100 - 20)% = 120; chuột còn 135 (8 con); trả 8 x 14 x 100% x 90% = 101 (Công chuột 14, D-148)
-    expect(c.hp).toBe(135);
-    expect(soCon(c)).toBe(8);
-    expect(k.hp).toBe(300 - 101);
+    // chuột 15 x 20 máu, Công 15, Thủ 14 (D-149): 30 x 5 x 100% x (100 - 14)% = 129; chuột còn 171 (9 con); trả 9 x 15 x 100% x 90% = 122
+    expect(c.hp).toBe(171);
+    expect(soCon(c)).toBe(9);
+    expect(k.hp).toBe(300 - 122);
   });
   it('mèo bắn sóc mất 89% máu (khắc chế 120%)', () => {
     const s = blank();
@@ -34,7 +34,7 @@ describe('sát thương (chi-so-dot-dau.md phần 4)', () => {
     const s = blank();
     const m = spawn(s, 'meo', 'trong-nha', 2, 3);
     const c = spawn(s, 'chuot-cong', 'ngoai-vuon', 2, 2); // đứng trên nhà nhỏ (Thủ +10)
-    expect(forecast(s, m, c).dmg).toBe(Math.round(4 * 50 * 0.8 * 0.8)); // nhà +10 bị xuyên hết, còn Thủ gốc 20
+    expect(forecast(s, m, c).dmg).toBe(Math.round(4 * 50 * 0.8 * 0.86)); // nhà +10 bị xuyên hết, còn Thủ gốc 14 (D-149)
   });
   it('né được thì giảm sát thương, rồi về tỷ lệ gốc', () => {
     const s = blank();

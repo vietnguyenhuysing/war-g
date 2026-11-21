@@ -45,7 +45,7 @@ Mục tiêu (D-094): bản Dễ qua được khi không cày, bản Thường kh
 | Trận | Dễ | Thường | Khó |
 |---|---|---|---|
 | Màn 1: 3 kiến đánh chuột nấp nhà nhỏ, chuột đánh trước | 100 / 100 / 100 | 100 / 100 / 100 | 100 / 100 / 100 |
-| Màn 2: 2 kiến đánh chuột ngoài sàn, chuột đánh trước (Công chuột 14, D-148) | 100 / 100 / 100 | 91 / 99 / 100 | 89 / 92 / 99 |
+| Màn 2: 2 kiến đánh chuột ngoài sàn, chuột đánh trước (chuột 15 x 20, Công 15, Thủ 14, D-149) | 91 / 100 / 100 | 81 / 92 / 99 | 20 / 81 / 89 |
 | Màn 3: chó đụng sóc, sóc đánh trước | 89 / 97 / 98 | 70 / 88 / 92 | 4 / 64 / 72 |
 | Màn 4: 2 mèo đánh gấu mèo giữ nhà to | 100 / 100 / 100 | 100 / 100 / 100 | 100 / 100 / 100 |
 | Màn 5: 2 vẹt nhỏ đánh gấu mèo | 100 / 100 / 100 | 100 / 100 / 100 | 100 / 100 / 100 |
@@ -308,7 +308,7 @@ Không đội hình nào hạ được trùm trong 1 lượt. Gọi thêm 3 vẹ
 | [Mèo](chi-so-dot-dau.md#loai-meo) | Trong nhà | Xe tăng | 4 | 4 x 80 | 50 | 25 | 4 | 3% | 100% | 20 | 5.000 | Nhanh, đánh mạnh, rẻ hơn gấu mèo | Mỏng, thua gấu mèo khi đụng mặt |
 | [Vẹt nhỏ](chi-so-dot-dau.md#loai-vet-nho) | Trong nhà | Trực thăng | 5 | 3 x 80 | 65 | 10 | 4 | 3% | 80% | 0 | 7.000 | Mổ rất đau, thắng chim sẻ | Chậm, đắt |
 | [Bồ câu](chi-so-dot-dau.md#loai-bo-cau) | Trong nhà | Máy bay vận chuyển | 8 | 2 x 100 | 0 | 0 | 8 | 8% | – | 0 | 3.000 | Bay xa nhất, rẻ | Mỏng |
-| [Chuột](chi-so-dot-dau.md#loai-chuot) | Ngoài vườn | Bộ binh | 1 | 15 x 17 | 14 | 20 | 4 | 4% | 100% | 0 | 2.000 | Đánh mạnh, Thủ cao, nhanh hơn | Ít con, chiếm nhà chậm, đắt |
+| [Chuột](chi-so-dot-dau.md#loai-chuot) | Ngoài vườn | Bộ binh | 1 | 15 x 20 | 15 | 14 | 4 | 4% | 100% | 0 | 2.000 | Đánh mạnh, Thủ cao, nhanh hơn | Ít con, chiếm nhà chậm, đắt |
 | [Sóc](chi-so-dot-dau.md#loai-soc) | Ngoài vườn | Xe jeep | 3 | 6 x 45 | 25 | 0 | 8 | 15% | 70% | 0 | 3.000 | Nhanh nhất, né giỏi, rẻ | Thua chó khi đụng mặt |
 | [Gấu mèo](chi-so-dot-dau.md#loai-gau-meo) | Ngoài vườn | Xe tăng | 4 | 4 x 100 | 40 | 30 | 3 | 0% | 100% | 20 | 6.000 | Lì đòn, thắng mèo khi đụng mặt | Chậm, đắt |
 | [Chim sẻ](chi-so-dot-dau.md#loai-chim-se) | Ngoài vườn | Trực thăng | 6 | 10 x 20 | 12 | 0 | 7 | 12% | 80% | 0 | 4.000 | Bầy đông, bay nhanh, né giỏi, rẻ | Mổ nhẹ, thua vẹt nhỏ |
