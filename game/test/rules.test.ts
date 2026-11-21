@@ -12,15 +12,18 @@ const blank = (): State => {
 };
 
 describe('sát thương (chi-so-dot-dau.md phần 4)', () => {
-  it('kiến bắn chuột trên sàn, chuột phản đòn', () => {
+  it('kiến bắn chuột trên sàn, chuột phản đòn; đòn kiến thứ hai hạ chuột (D-151)', () => {
     const s = blank();
     const k = spawn(s, 'kien', 'trong-nha', 0, 3);
     const c = spawn(s, 'chuot-cong', 'ngoai-vuon', 0, 4);
     attack(s, k, c, noDodge);
-    // chuột 20 x 15 máu, Công 10, Thủ 14 (D-150): 30 x 5 x 100% x (100 - 14)% = 129; chuột còn 171 (12 con); trả 12 x 10 x 100% x 90% = 108
-    expect(c.hp).toBe(171);
-    expect(soCon(c)).toBe(12);
-    expect(k.hp).toBe(300 - 108);
+    // kiến Công 6 (D-151), chuột 20 x 15 máu, Công 10, Thủ 14 (D-150): 30 x 6 x 100% x (100 - 14)% = 155; chuột còn 145 (10 con); trả 10 x 10 x 100% x 90% = 90
+    expect(c.hp).toBe(145);
+    expect(soCon(c)).toBe(10);
+    expect(k.hp).toBe(300 - 90);
+    const k2 = spawn(s, 'kien', 'trong-nha', 1, 4);
+    attack(s, k2, c, noDodge);
+    expect(c.hp, '2 đội kiến đủ quân hạ 1 đội chuột trong 1 lượt').toBe(0);
   });
   it('mèo bắn sóc mất 89% máu (khắc chế 120%)', () => {
     const s = blank();

@@ -121,6 +121,7 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Màn 5 đến 10 vùng 1 có bản đồ nháp, chọn được trong menu ⋯ (hai cột); trùm gấu mèo đầu đàn ở màn 10 | D-145 |
 | Luật thắng thua riêng: màn 6 giữ nhà lớn 10 lượt, màn 7 quá 8 lượt là thua, màn 10 chiếm ổ trùm là thắng | D-146 |
 | Chuột: 20 x 15 = 300 máu, Công 10, Thủ 14 | D-150 (thay D-148, D-149) |
+| Kiến: Công 6 (trước 5); 2 đội kiến hạ được 1 đội chuột trong 1 lượt | D-151 |
 | Bản đồ thu nhỏ: giữ rồi kéo sang bốn góc, nhớ góc; đè lên quân thì mờ | D-127 |
 | Màn 4 có thêm nhà to vô chủ ở (2,11) | D-128 |
 | Công cụ vẽ bản đồ ở http://localhost:5174 (nút "editor" trong khung trình duyệt) | D-129 |

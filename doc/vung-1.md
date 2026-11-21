@@ -45,7 +45,7 @@ Mục tiêu (D-094): bản Dễ qua được khi không cày, bản Thường kh
 | Trận | Dễ | Thường | Khó |
 |---|---|---|---|
 | Màn 1: 3 kiến đánh chuột nấp nhà nhỏ, chuột đánh trước | 100 / 100 / 100 | 100 / 100 / 100 | 100 / 100 / 100 |
-| Màn 2: 2 kiến đánh chuột ngoài sàn, chuột đánh trước (chuột 20 x 15, Công 10, Thủ 14, D-150) | 100 / 100 / 100 | 92 / 100 / 100 | 89 / 92 / 99 |
+| Màn 2: 2 kiến đánh chuột ngoài sàn, chuột đánh trước (chuột 20 x 15, Công 10, Thủ 14, D-150; kiến Công 6, D-151) | 100 / 100 / 100 | 100 / 100 / 100 | 93 / 100 / 100 |
 | Màn 3: chó đụng sóc, sóc đánh trước | 89 / 97 / 98 | 70 / 88 / 92 | 4 / 64 / 72 |
 | Màn 4: 2 mèo đánh gấu mèo giữ nhà to | 100 / 100 / 100 | 100 / 100 / 100 | 100 / 100 / 100 |
 | Màn 5: 2 vẹt nhỏ đánh gấu mèo | 100 / 100 / 100 | 100 / 100 / 100 | 100 / 100 / 100 |
@@ -303,7 +303,7 @@ Không đội hình nào hạ được trùm trong 1 lượt. Gọi thêm 3 vẹ
 
 | Loài | Phe | Binh chủng | Có từ màn | Cá thể x máu | Công mỗi cá thể | Thủ gốc | Bước | Né gốc | Phản đòn | Xuyên che chắn | Giá | Điểm mạnh | Điểm yếu |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| [Kiến](chi-so-dot-dau.md#loai-kien) | Trong nhà | Bộ binh | 1 | 30 x 10 | 5 | 10 | 3 | 6% | 100% | 0 | 1.000 | Đông, rẻ, chiếm nhà nhanh | Đánh yếu, Thủ thấp, chậm |
+| [Kiến](chi-so-dot-dau.md#loai-kien) | Trong nhà | Bộ binh | 1 | 30 x 10 | 6 | 10 | 3 | 6% | 100% | 0 | 1.000 | Đông, rẻ, chiếm nhà nhanh | Đánh yếu, Thủ thấp, chậm |
 | [Chó](chi-so-dot-dau.md#loai-cho) | Trong nhà | Xe jeep | 3 | 4 x 70 | 45 | 15 | 5 | 4% | 70% | 0 | 4.000 | Lì, cắn đau, thắng sóc khi đụng mặt | Chậm hơn sóc, đắt hơn |
 | [Mèo](chi-so-dot-dau.md#loai-meo) | Trong nhà | Xe tăng | 4 | 4 x 80 | 50 | 25 | 4 | 3% | 100% | 20 | 5.000 | Nhanh, đánh mạnh, rẻ hơn gấu mèo | Mỏng, thua gấu mèo khi đụng mặt |
 | [Vẹt nhỏ](chi-so-dot-dau.md#loai-vet-nho) | Trong nhà | Trực thăng | 5 | 3 x 80 | 65 | 10 | 4 | 3% | 80% | 0 | 7.000 | Mổ rất đau, thắng chim sẻ | Chậm, đắt |
