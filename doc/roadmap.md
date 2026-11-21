@@ -41,6 +41,7 @@ Gộp phase 0 và phase 1: một ván trọn vẹn trên bản đồ màn 4 vùn
 | Chuột 15 x 20 máu, Công 15, Thủ 14 (D-149) | xong, bài thử đổi theo; mục tiêu "2 kiến hạ 1 chuột trong 1 lượt" chưa đạt, chờ chủ dự án chọn có tăng Công kiến lên 6 không |
 | Chuột 20 x 15 máu, Công 10 (D-150) | xong, bài thử đổi theo; mục tiêu "2 kiến hạ 1 chuột trong 1 lượt" vẫn chưa đạt, chờ chủ dự án chọn |
 | Kiến Công 6 (D-151) | xong, 2 kiến hạ 1 chuột trong 1 lượt 89%; chờ chủ dự án chơi thử màn 1, 2 |
+| Sóc Thủ 8 (D-152) | xong, bài thử đổi theo; chờ chủ dự án chơi thử màn 3, 4 |
 | Sương mù chỉ ở một số màn, mặc định không có (D-125, thay D-124) | xong, bài thử đổi theo; màn 4 trở lại không có sương mù |
 | Mọi màn có sương mù trừ màn 1, 2 vùng 1 (D-124, đã bị D-125 thay) | xong, 1 bài luật và 1 bài giao diện x 3 cỡ điện thoại; Claude đã xem màn 4 mở lại ván dở có sương mù |
 | Sương mù (I-669 đến I-672, I-663, D-123) | xong, 7 bài luật, 2 bài cho máy và 6 bài giao diện x 3 cỡ điện thoại; Claude đã xem trong trình duyệt. Màn 4 chưa bật sương mù: bật ở công cụ vẽ bản đồ |
