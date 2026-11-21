@@ -30,6 +30,7 @@ const PAGES = [
   ['regions.md', 'regions.html'],
   ['roadmap.md', 'roadmap.html'],
   ['chi-so-dot-dau.md', 'chi-so-dot-dau.html'],
+  ['can-bang.md', 'can-bang.html'],
   ['vung-1.md', 'vung-1.html'],
   ['cong-trinh.md', 'cong-trinh.html'],
   ['nang-cap.md', 'nang-cap.html'],
@@ -153,6 +154,7 @@ function render(md, ctx) {
     const line = L[i];
     if (!line.trim()) { i++; continue; }
     if (line.trim() === '<!--the-loai-->') { asCards = true; i++; continue; }
+    if (/^<!--[^]*-->$/.test(line.trim())) { i++; continue; } // dòng chỉ có chú thích (dấu để script ghi đè một đoạn, ví dụ <!--ket-qua--> ở can-bang.md): không hiện ra trang
     if (line.startsWith('```')) {
       const buf = []; i++;
       while (i < L.length && !L[i].startsWith('```')) buf.push(L[i++]);

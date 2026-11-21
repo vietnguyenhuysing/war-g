@@ -123,6 +123,7 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Chuột: 20 x 15 = 300 máu, Công 10, Thủ 14 | D-150 (thay D-148, D-149) |
 | Kiến: Công 6 (trước 5); 2 đội kiến hạ được 1 đội chuột trong 1 lượt | D-151 |
 | Sóc: Thủ gốc 10 (trước 0) | D-153 (thay D-152) |
+| Bảng mục tiêu cân bằng, máy tự kiểm mỗi lần đổi chỉ số: trang Mục tiêu cân bằng | D-154 |
 | Bản đồ thu nhỏ: giữ rồi kéo sang bốn góc, nhớ góc; đè lên quân thì mờ | D-127 |
 | Màn 4 có thêm nhà to vô chủ ở (2,11) | D-128 |
 | Công cụ vẽ bản đồ ở http://localhost:5174 (nút "editor" trong khung trình duyệt) | D-129 |

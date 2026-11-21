@@ -8,7 +8,8 @@
     "build": "tsc --noEmit && vite build",
     "test": "vitest run",
     "data": "node ../tools/gen-game-data.js",
-    "e2e": "playwright test"
+    "e2e": "playwright test",
+    "can-bang": "vite-node scripts/bao-cao-can-bang.ts"
   },
   "dependencies": {
     "phaser": "3.88.2"

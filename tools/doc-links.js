@@ -16,6 +16,7 @@ const GROUPS = [
   ]],
   ['Thiết kế', [
     ['chi-so-dot-dau.html', 'Chỉ số đơn vị', 'dung', 'Số đang dùng cho năm binh chủng của đợt đầu; số là đề xuất, chưa chốt.'],
+    ['can-bang.html', 'Mục tiêu cân bằng', 'dung', 'Các câu "phải đúng" về đánh nhau, máy tự kiểm mỗi lần đổi chỉ số (D-154).'],
     ['vung-1.html', 'Vùng 1', 'dung', 'Số màn đã chốt; cả 10 màn đã có bản đồ chơi được; màn 5 đến 10 là bản nháp, chưa chơi thử.'],
     ['cong-trinh.html', 'Công trình', 'dung', 'Luật chung đã chốt (D-055); số từng loại nhà là đề xuất.'],
     ['nang-cap.html', 'Nâng cấp', 'nhap', 'Hai nhánh sao và hạt giống, ba độ khó, trần cộng thêm, giá cấp tới 70, số xu, danh sách ô, thể lực, kỹ năng, đường cấp địch, thứ tự mở ô vùng 1 đã chốt (D-079 đến D-109).'],
@@ -55,6 +56,7 @@ const MD = {
   'regions.md': 'regions.html',
   'roadmap.md': 'roadmap.html',
   'chi-so-dot-dau.md': 'chi-so-dot-dau.html',
+  'can-bang.md': 'can-bang.html',
   'vung-1.md': 'vung-1.html',
   'cong-trinh.md': 'cong-trinh.html',
   'nang-cap.md': 'nang-cap.html',
