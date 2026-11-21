@@ -25,13 +25,13 @@ describe('sát thương (chi-so-dot-dau.md phần 4)', () => {
     attack(s, k2, c, noDodge);
     expect(c.hp, '2 đội kiến đủ quân hạ 1 đội chuột trong 1 lượt').toBe(0);
   });
-  it('mèo bắn sóc mất 82% máu (khắc chế 120%, sóc Thủ 8, D-152)', () => {
+  it('mèo bắn sóc mất 80% máu (khắc chế 120%, sóc Thủ 10, D-153)', () => {
     const s = blank();
     const m = spawn(s, 'meo', 'trong-nha', 0, 3);
     const so = spawn(s, 'soc', 'ngoai-vuon', 0, 4);
     const f = forecast(s, m, so);
-    expect(f.dmg).toBe(221);
-    expect(f.pct).toBe(82);
+    expect(f.dmg).toBe(216);
+    expect(f.pct).toBe(80);
   });
   it('xe tăng xuyên che chắn nhà', () => {
     const s = blank();

@@ -938,3 +938,4 @@ Tài liệu nhiều lên, sắp không biết thông tin nằm ở trang nào.
 | I-683 | 2026-11-21 | Dạy máy cho bộ binh lên máy bay vận chuyển rồi chở đi chiếm nhà ở xa (hiện máy chỉ biết thả quân đã chở sẵn, D-144) | mới | Làm chở quân cho màn 8, 9 |
 | I-684 | 2026-11-21 | Màn 7: tính một lời giải gọn trong 8 lượt rồi chỉnh chỗ đứng của địch cho khớp, như ghi chú thiết kế của màn (I-515) | mới | Bản đồ màn 7 là bản nháp (D-145) |
 | I-685 | 2026-11-21 | Hao xăng khi xe và máy bay di chuyển, đổ lại khi đứng trên nhà mình (D-063 đã chốt, core game chưa làm) | mới | Thấy khi làm màn 8 có máy bay bay xa |
+| I-686 | 2026-11-21 | Cho Thủ có tác dụng mạnh hơn: mỗi điểm Thủ bớt 1,5% sát thương thay vì 1% (cả Thủ gốc của loài lẫn Thủ từ ô). Hiện Thủ 8 hay 10 chỉ làm đòn nhẹ đi chút ít | mới | Chủ dự án thấy Thủ của sóc ít tác dụng |
