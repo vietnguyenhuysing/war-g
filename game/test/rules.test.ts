@@ -17,10 +17,10 @@ describe('sát thương (chi-so-dot-dau.md phần 4)', () => {
     const k = spawn(s, 'kien', 'trong-nha', 0, 3);
     const c = spawn(s, 'chuot-cong', 'ngoai-vuon', 0, 4);
     attack(s, k, c, noDodge);
-    // 30 x 5 x 100% x (100 - 20)% = 120; chuột còn 135 (8 con); trả 8 x 17 x 100% x 90% = 122
+    // 30 x 5 x 100% x (100 - 20)% = 120; chuột còn 135 (8 con); trả 8 x 14 x 100% x 90% = 101 (Công chuột 14, D-148)
     expect(c.hp).toBe(135);
     expect(soCon(c)).toBe(8);
-    expect(k.hp).toBe(300 - 122);
+    expect(k.hp).toBe(300 - 101);
   });
   it('mèo bắn sóc mất 89% máu (khắc chế 120%)', () => {
     const s = blank();
