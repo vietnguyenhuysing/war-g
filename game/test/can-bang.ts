@@ -2,7 +2,7 @@
 // đủ quân, đứng trên sàn trơn, có né, giả lập nhiều lần với số ngẫu nhiên cố định (chạy lại ra y hệt).
 // Đổi chỉ số ở trang Chỉ số đơn vị rồi chạy: npm run can-bang (game/) để cập nhật bảng trong doc/can-bang.md,
 // và npm test để bài thử báo mục tiêu nào bị vỡ.
-import { SIDES, speciesById } from '../src/core/data';
+import { SIDES, SPECIES, speciesById } from '../src/core/data';
 import { MapDef, stateFromMap } from '../src/core/mapdef';
 import { State, Unit, attack, canHit, forecast, maxHp, spawn } from '../src/core/rules';
 import { seeded } from '../src/core/ai';
@@ -91,7 +91,17 @@ export function hardestHit(): { pct: number; who: string } {
   return best;
 }
 
-const name = (id: string) => speciesById(id).name;
+/**
+ * Loài id sau khi nâng cấp: máu mỗi con và Công +p%, Thủ +t (trang Nâng cấp: phe mình tối đa +37% và Thủ +5, nhánh Lì của bộ binh thêm Thủ +5;
+ * địch mỗi cấp +3%, cấp 14 là +39%). Thêm tạm vào danh sách loài dưới một id riêng, trả về id đó.
+ */
+export function boosted(id: string, p: number, t = 0): string {
+  const S = speciesById(id), nid = `${id}+${p}+${t}`;
+  if (!SPECIES.some(x => x.id === nid)) SPECIES.push({ ...S, id: nid, mauCon: S.mauCon * (1 + p / 100), cong: S.cong * (1 + p / 100), thu: S.thu + t });
+  return nid;
+}
+
+const name = (id: string) => speciesById(id.split('+')[0]).name;
 const pct = (v: number) => `${Math.round(v * 100)}%`;
 
 export interface Goal {
@@ -132,6 +142,9 @@ export const GOALS: Goal[] = [
   { nhom: 'Bu đông', text: '3 đội kiến hạ được 1 đội chuột trong 1 lượt (màn 1)', can: 'từ 95%', run: () => { const v = gangKill('kien', 3, 'chuot-cong'); return { ok: v >= 0.95, now: pct(v) }; } },
   { nhom: 'Bu đông', text: '2 đội mèo hạ được 1 gấu mèo trong 2 lượt của mèo (màn 4, D-069)', can: 'từ 95%', run: () => { const v = gangKillIn('meo', 2, 'gau-meo', 2); return { ok: v >= 0.95, now: pct(v) }; } },
   { nhom: 'Bu đông', text: '1 đội mèo không hạ nổi gấu mèo một mình trong 2 lượt (con nhẹ phải đánh dồn)', can: 'tới 10%', run: () => { const v = gangKillIn('meo', 1, 'gau-meo', 2); return { ok: v <= 0.1, now: pct(v) }; } },
+  // ---- Sau nâng cấp: nâng tối đa cũng không phá vòng khắc chế ----
+  { nhom: 'Sau nâng cấp', text: 'Kiến nâng tối đa (+37% máu và Công, Thủ +5) đánh trước vẫn không thắng xe tăng (mèo, gấu mèo) chưa nâng cấp', can: 'mọi trận tới 10%', run: allLose([boosted('kien', 37, 5)], TANG, 0.1) },
+  { nhom: 'Sau nâng cấp', text: 'Kiến nâng tối đa đánh trước vẫn không thắng chó chưa nâng cấp', can: 'tới 10%', run: allLose([boosted('kien', 37, 5)], ['cho'], 0.1) },
   // ---- Giới hạn chung ----
   { nhom: 'Giới hạn', text: 'Không đòn nào (đủ quân, không né, trên sàn) hạ trọn một đội đầy máu', can: 'đòn đau nhất dưới 100%', run: () => { const h = hardestHit(); return { ok: h.pct < 100, now: `${Math.round(h.pct)}% (${h.who})` }; } },
   {

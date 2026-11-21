@@ -16,7 +16,7 @@ Mỗi dòng dưới đây là một câu "phải đúng" về đánh nhau. Mỗi
 
 <!--ket-qua-->
 
-Kết quả với chỉ số hiện tại: **15/15 mục tiêu đạt**.
+Kết quả với chỉ số hiện tại: **17/17 mục tiêu đạt**.
 
 | Nhóm | Mục tiêu | Ngưỡng | Hiện tại | Đạt |
 |---|---|---|---|---|
@@ -33,8 +33,22 @@ Kết quả với chỉ số hiện tại: **15/15 mục tiêu đạt**.
 | Bu đông | 3 đội kiến hạ được 1 đội chuột trong 1 lượt (màn 1) | từ 95% | 100% | ✓ |
 | Bu đông | 2 đội mèo hạ được 1 gấu mèo trong 2 lượt của mèo (màn 4, D-069) | từ 95% | 100% | ✓ |
 | Bu đông | 1 đội mèo không hạ nổi gấu mèo một mình trong 2 lượt (con nhẹ phải đánh dồn) | tới 10% | 8% | ✓ |
+| Sau nâng cấp | Kiến nâng tối đa (+37% máu và Công, Thủ +5) đánh trước vẫn không thắng xe tăng (mèo, gấu mèo) chưa nâng cấp | mọi trận tới 10% | cao nhất 0% (Kiến đánh Mèo) | ✓ |
+| Sau nâng cấp | Kiến nâng tối đa đánh trước vẫn không thắng chó chưa nâng cấp | tới 10% | cao nhất 2% (Kiến đánh Chó) | ✓ |
 | Giới hạn | Không đòn nào (đủ quân, không né, trên sàn) hạ trọn một đội đầy máu | đòn đau nhất dưới 100% | 90% (Chó đánh Bồ câu) | ✓ |
 | Giá | Trong mỗi cặp, con nhẹ rẻ hơn con nặng | cả 5 cặp | đúng cả 5 cặp | ✓ |
+
+### Tham khảo: kiến nâng cấp tới đâu thì hạ được xe
+
+Kiến ở từng mức nâng cấp đánh xe chưa nâng cấp. Mỗi ô ghi hai số: một đội kiến đánh trước thắng tay đôi bao nhiêu / 4 đội kiến bu quanh (tối đa 4 ô sát) hạ được xe trong 1 lượt bao nhiêu. Bảng này không phải mục tiêu, chỉ để xem.
+
+| Kiến | Chó | Sóc | Mèo | Gấu mèo |
+|---|---|---|---|---|
+| Chưa nâng | 0% / 0% | 0% / 0% | 0% / 0% | 0% / 0% |
+| Giữa game (+12%, Thủ +2) | 0% / 0% | 0% / 22% | 0% / 0% | 0% / 0% |
+| Cấp binh chủng tối đa (+27%) | 0% / 65% | 4% / 76% | 0% / 0% | 0% / 0% |
+| Tối đa (+37%, Thủ +5) | 2% / 97% | 42% / 76% | 0% / 0% | 0% / 0% |
+| Tối đa và nhánh Lì (+37%, Thủ +10) | 8% / 97% | 51% / 76% | 0% / 0% | 0% / 0% |
 
 Chỉ số dùng để tính: Kiến 30x10, Công 6, Thủ 10; Chuột 20x15, Công 10, Thủ 14; Chó 4x70, Công 45, Thủ 15; Sóc 6x45, Công 25, Thủ 10; Mèo 4x80, Công 50, Thủ 25; Gấu mèo 4x100, Công 40, Thủ 30; Vẹt nhỏ 3x80, Công 65, Thủ 10; Chim sẻ 10x20, Công 12, Thủ 0; Bồ câu 2x100, Công 0, Thủ 0; Ngỗng 2x150, Công 0, Thủ 20.
 
