@@ -145,6 +145,7 @@ export const GOALS: Goal[] = [
   // ---- Sau nâng cấp: nâng tối đa cũng không phá vòng khắc chế ----
   { nhom: 'Sau nâng cấp', text: 'Kiến nâng tối đa (+37% máu và Công, Thủ +5) đánh trước vẫn không thắng xe tăng (mèo, gấu mèo) chưa nâng cấp', can: 'mọi trận tới 10%', run: allLose([boosted('kien', 37, 5)], TANG, 0.1) },
   { nhom: 'Sau nâng cấp', text: 'Kiến nâng tối đa đánh trước vẫn không thắng chó chưa nâng cấp', can: 'tới 10%', run: allLose([boosted('kien', 37, 5)], ['cho'], 0.1) },
+  { nhom: 'Sau nâng cấp', text: 'Kiến nâng đầy ở vùng 1 (+8% máu và Công, Thủ +5) đánh trước vẫn không thắng xe jeep, xe tăng bản Dễ', can: 'mọi trận tới 10%', run: allLose([boosted('kien', 8, 5)], [...JEEP, ...TANG], 0.1) },
   // ---- Giới hạn chung ----
   { nhom: 'Giới hạn', text: 'Không đòn nào (đủ quân, không né, trên sàn) hạ trọn một đội đầy máu', can: 'đòn đau nhất dưới 100%', run: () => { const h = hardestHit(); return { ok: h.pct < 100, now: `${Math.round(h.pct)}% (${h.who})` }; } },
   {

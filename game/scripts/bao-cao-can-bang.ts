@@ -21,6 +21,18 @@ const lv = LEVELS.map(([label, p, t]) => {
   return `| ${label} | ${FOES.map(f => `${pc(duel(k, f))} / ${pc(gangKill(k, 4, f))}`).join(' | ')} |`;
 });
 
+// Vùng 1: kiến không cày và nâng đầy vùng 1 (+8%, Thủ +5: binh chủng cấp 2, ô Máu, Công, Thủ bộ binh tầng 1) đánh địch Dễ cấp 1, Thường cấp 3 (+6%), Khó cấp 5 (+12%)
+const V1_FOES = ['chuot-cong', 'cho', 'soc', 'meo', 'gau-meo'];
+const V1_ME: [string, number, number][] = [['Không cày', 0, 0], ['Nâng đầy vùng 1 (+8%, Thủ +5)', 8, 5]];
+const V1_EN: [string, number][] = [['Dễ', 0], ['Thường', 6], ['Khó', 12]];
+const v1 = V1_ME.flatMap(([ml, mp, mt]) => {
+  const k = boosted('kien', mp, mt);
+  return V1_EN.map(([el, ep]) => {
+    const cells = V1_FOES.map(f => { const e = boosted(f, ep, 0); return pc(duel(k, e)) + ' / ' + pc(gangKill(k, 2, e)) + ' / ' + pc(gangKill(k, 3, e)); });
+    return '| ' + ml + ' | ' + el + ' | ' + cells.join(' | ') + ' |';
+  });
+});
+
 const out = [
   '<!--ket-qua-->',
   '',
@@ -30,7 +42,15 @@ const out = [
   '|---|---|---|---|---|',
   ...rows.map(r => `| ${r.nhom} | ${esc(r.text)} | ${esc(r.can)} | ${esc(r.now)} | ${r.ok ? '✓' : '✗'} |`),
   '',
-  '### Tham khảo: kiến nâng cấp tới đâu thì hạ được xe',
+  '### Tham khảo: kiến ở vùng 1 theo độ khó',
+  '',
+  'Kiến không cày và kiến nâng đầy ở vùng 1 đánh địch theo độ khó (Dễ cấp 1, Thường cấp 3 tức +6% máu và Công, Khó cấp 5 tức +12%). Mỗi ô: 1 đội kiến đánh trước thắng tay đôi / 2 đội kiến hạ được trong 1 lượt / 3 đội kiến hạ được trong 1 lượt.',
+  '',
+  '| Kiến | Địch | ' + V1_FOES.map(f => speciesById(f).name).join(' | ') + ' |',
+  '|---|---|' + V1_FOES.map(() => '---').join('|') + '|',
+  ...v1,
+  '',
+  '### Tham khảo: kiến nâng cấp tới đâu thì hạ được xe (các vùng sau)',
   '',
   'Kiến ở từng mức nâng cấp đánh xe chưa nâng cấp. Mỗi ô ghi hai số: một đội kiến đánh trước thắng tay đôi bao nhiêu / 4 đội kiến bu quanh (tối đa 4 ô sát) hạ được xe trong 1 lượt bao nhiêu. Bảng này không phải mục tiêu, chỉ để xem.',
   '',

@@ -16,7 +16,7 @@ Mỗi dòng dưới đây là một câu "phải đúng" về đánh nhau. Mỗi
 
 <!--ket-qua-->
 
-Kết quả với chỉ số hiện tại: **17/17 mục tiêu đạt**.
+Kết quả với chỉ số hiện tại: **18/18 mục tiêu đạt**.
 
 | Nhóm | Mục tiêu | Ngưỡng | Hiện tại | Đạt |
 |---|---|---|---|---|
@@ -35,10 +35,24 @@ Kết quả với chỉ số hiện tại: **17/17 mục tiêu đạt**.
 | Bu đông | 1 đội mèo không hạ nổi gấu mèo một mình trong 2 lượt (con nhẹ phải đánh dồn) | tới 10% | 8% | ✓ |
 | Sau nâng cấp | Kiến nâng tối đa (+37% máu và Công, Thủ +5) đánh trước vẫn không thắng xe tăng (mèo, gấu mèo) chưa nâng cấp | mọi trận tới 10% | cao nhất 0% (Kiến đánh Mèo) | ✓ |
 | Sau nâng cấp | Kiến nâng tối đa đánh trước vẫn không thắng chó chưa nâng cấp | tới 10% | cao nhất 2% (Kiến đánh Chó) | ✓ |
+| Sau nâng cấp | Kiến nâng đầy ở vùng 1 (+8% máu và Công, Thủ +5) đánh trước vẫn không thắng xe jeep, xe tăng bản Dễ | mọi trận tới 10% | cao nhất 0% (Kiến đánh Chó) | ✓ |
 | Giới hạn | Không đòn nào (đủ quân, không né, trên sàn) hạ trọn một đội đầy máu | đòn đau nhất dưới 100% | 90% (Chó đánh Bồ câu) | ✓ |
 | Giá | Trong mỗi cặp, con nhẹ rẻ hơn con nặng | cả 5 cặp | đúng cả 5 cặp | ✓ |
 
-### Tham khảo: kiến nâng cấp tới đâu thì hạ được xe
+### Tham khảo: kiến ở vùng 1 theo độ khó
+
+Kiến không cày và kiến nâng đầy ở vùng 1 đánh địch theo độ khó (Dễ cấp 1, Thường cấp 3 tức +6% máu và Công, Khó cấp 5 tức +12%). Mỗi ô: 1 đội kiến đánh trước thắng tay đôi / 2 đội kiến hạ được trong 1 lượt / 3 đội kiến hạ được trong 1 lượt.
+
+| Kiến | Địch | Chuột | Chó | Sóc | Mèo | Gấu mèo |
+|---|---|---|---|---|---|---|
+| Không cày | Dễ | 95% / 89% / 100% | 0% / 0% / 0% | 0% / 0% / 0% | 0% / 0% / 0% | 0% / 0% / 0% |
+| Không cày | Thường | 16% / 0% / 99% | 0% / 0% / 0% | 0% / 0% / 0% | 0% / 0% / 0% | 0% / 0% / 0% |
+| Không cày | Khó | 14% / 0% / 99% | 0% / 0% / 0% | 0% / 0% / 0% | 0% / 0% / 0% | 0% / 0% / 0% |
+| Nâng đầy vùng 1 (+8%, Thủ +5) | Dễ | 96% / 89% / 100% | 0% / 0% / 0% | 0% / 0% / 0% | 0% / 0% / 0% | 0% / 0% / 0% |
+| Nâng đầy vùng 1 (+8%, Thủ +5) | Thường | 96% / 89% / 100% | 0% / 0% / 0% | 0% / 0% / 0% | 0% / 0% / 0% | 0% / 0% / 0% |
+| Nâng đầy vùng 1 (+8%, Thủ +5) | Khó | 80% / 0% / 99% | 0% / 0% / 0% | 0% / 0% / 0% | 0% / 0% / 0% | 0% / 0% / 0% |
+
+### Tham khảo: kiến nâng cấp tới đâu thì hạ được xe (các vùng sau)
 
 Kiến ở từng mức nâng cấp đánh xe chưa nâng cấp. Mỗi ô ghi hai số: một đội kiến đánh trước thắng tay đôi bao nhiêu / 4 đội kiến bu quanh (tối đa 4 ô sát) hạ được xe trong 1 lượt bao nhiêu. Bảng này không phải mục tiêu, chỉ để xem.
 
