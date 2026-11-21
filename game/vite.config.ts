@@ -59,6 +59,8 @@ function mapApi(): Plugin {
 
 export default defineConfig({
   plugins: [mapApi()],
+  // Cho phép mở game qua tunnel Cloudflare (Vite mặc định chặn tên miền lạ)
+  server: { allowedHosts: ['tgame.blakcat.xyz'] },
   test: { include: ['test/**/*.test.ts'] }, // bài thử giao diện (e2e/) chạy bằng Playwright, không phải vitest
   build: {
     rollupOptions: { input: { game: path.resolve(__dirname, 'index.html'), editor: path.resolve(__dirname, 'editor.html') } },
