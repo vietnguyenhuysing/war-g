@@ -52,6 +52,7 @@ Gộp phase 0 và phase 1: một ván trọn vẹn trên bản đồ màn 4 vùn
 | Quân vào trận đi vào từ mép bản đồ (D-161) | xong: thấy sóc màn 3 đi vào ở vòng 3 trên trình duyệt; bài thử đường vào cho mọi quân tới muộn ở 10 màn; chờ chủ dự án chơi thử |
 | Bộ binh vào đồ đạc, nước tốn 2 bước (D-162) | xong: giả lập màn 2, 3, 4 và bảng cân bằng không lệch; chờ chủ dự án chơi thử |
 | Máy địch gọi quân mặc định ở mọi màn (D-163) | xong: màn 5, 6, 7 bật; giả lập màn 5 thắng 99% ở vòng 16, màn 6 không đổi |
+| Quân bay bay qua gầm, không đáp (D-164) | xong: thử vẹt bay qua dải gầm bàn ở màn 5 trên trình duyệt; bài thử luật mới |
 | Sương mù chỉ ở một số màn, mặc định không có (D-125, thay D-124) | xong, bài thử đổi theo; màn 4 trở lại không có sương mù |
 | Mọi màn có sương mù trừ màn 1, 2 vùng 1 (D-124, đã bị D-125 thay) | xong, 1 bài luật và 1 bài giao diện x 3 cỡ điện thoại; Claude đã xem màn 4 mở lại ván dở có sương mù |
 | Sương mù (I-669 đến I-672, I-663, D-123) | xong, 7 bài luật, 2 bài cho máy và 6 bài giao diện x 3 cỡ điện thoại; Claude đã xem trong trình duyệt. Màn 4 chưa bật sương mù: bật ở công cụ vẽ bản đồ |

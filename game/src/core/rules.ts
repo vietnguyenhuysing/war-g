@@ -102,6 +102,13 @@ export function moveCost(s: State, kieu: KieuDi, x: number, y: number): number |
   return TERRAIN[s.terrain[y][x]].cost[kieu];
 }
 
+/** Số bước để đi ngang qua ô (x, y): như moveCost, thêm ô quân bay bay qua được mà không dừng lại được (gầm, D-164). */
+export function passCost(s: State, kieu: KieuDi, x: number, y: number): number | null {
+  const c = moveCost(s, kieu, x, y);
+  if (c !== null || kieu !== 'Bay') return c;
+  return TERRAIN[s.terrain[y][x]].quaBay ?? null;
+}
+
 /** Tìm đường từ chỗ quân đang đứng: ô nào tới được, tốn bao nhiêu bước, và ô liền trước trên đường rẻ nhất (để dựng lại đường đi). */
 function explore(s: State, u: Unit) {
   const S = sp(u), out = new Map<string, number>(), best = new Map<string, number>(), prev = new Map<string, string>();
@@ -115,11 +122,12 @@ function explore(s: State, u: Unit) {
     const [x, y, c] = q.shift()!;
     if (c > (best.get(key(x, y)) ?? Infinity)) continue;
     const o = unitAt(s, x, y);
-    if (!o || o === u || (o.side !== u.side && !seen(o)) || canBoard(u, o)) out.set(key(x, y), c); // ô có máy bay vận chuyển của mình còn trống chỗ: bộ binh lên được (D-144)
+    const stop = (x === u.x && y === u.y) || moveCost(s, S.kieuDi, x, y) !== null; // ô chỉ bay qua được (gầm) thì không dừng lại (D-164)
+    if (stop && (!o || o === u || (o.side !== u.side && !seen(o)) || canBoard(u, o))) out.set(key(x, y), c); // ô có máy bay vận chuyển của mình còn trống chỗ: bộ binh lên được (D-144)
     for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
       const nx = x + dx, ny = y + dy;
       if (!inside(s, nx, ny)) continue;
-      const mc = moveCost(s, S.kieuDi, nx, ny);
+      const mc = passCost(s, S.kieuDi, nx, ny);
       if (mc === null) continue;
       const nc = c + mc;
       if (nc > S.buoc) continue;
@@ -179,7 +187,7 @@ export function moveUnit(s: State, u: Unit, x: number, y: number): boolean {
       if (o && o.side !== u.side) { stop = i - 1; trapped = true; break; }
     }
     // ô dừng có thể đang có quân mình (đi xuyên qua): lùi về ô trống gần nhất trên đường
-    while (stop > 0) { const o = unitAt(s, p[stop].x, p[stop].y); if (!o || o === u || (stop === p.length - 1 && canBoard(u, o))) break; stop--; }
+    while (stop > 0) { const o = unitAt(s, p[stop].x, p[stop].y); if ((!o || o === u || (stop === p.length - 1 && canBoard(u, o))) && moveCost(s, sp(u).kieuDi, p[stop].x, p[stop].y) !== null) break; stop--; } // không dừng ở ô chỉ bay qua được (D-164)
     x = p[stop].x; y = p[stop].y;
   }
   if (x !== u.x || y !== u.y) leaveCapture(s, u);
@@ -392,7 +400,7 @@ export function entryPath(s: State, u: Unit): { x: number; y: number }[] {
     const [x, y] = q[i];
     for (const [dx, dy] of [[0, -1], [1, 0], [0, 1], [-1, 0]]) {
       const nx = x + dx, ny = y + dy, k = key(nx, ny);
-      if (!inside(s, nx, ny) || prev.has(k) || moveCost(s, kieu, nx, ny) === null) continue;
+      if (!inside(s, nx, ny) || prev.has(k) || passCost(s, kieu, nx, ny) === null) continue;
       prev.set(k, key(x, y));
       if (edge(nx, ny)) { end = [nx, ny]; break; }
       q.push([nx, ny]);

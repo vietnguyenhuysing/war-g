@@ -58,6 +58,23 @@ describe('di chuyển', () => {
     expect(reachable(s, kien).has('8,11')).toBe(false); // 2 sàn + 2 đồ đạc > 3 bước
     expect(reachable(s, kien).has('6,10')).toBe(true);
   });
+
+  it('quân bay bay qua dải gầm bàn tới bờ bên kia nhưng không đáp xuống gầm; xe vẫn bị chặn (D-164)', () => {
+    const s = blank();
+    s.buildings = [];
+    for (let x = 0; x < s.w; x++) s.terrain[6][x] = 'gam'; // cả một hàng gầm bàn chắn ngang
+    const vet = spawn(s, 'vet', 'trong-nha', 3, 8); // vẹt đi 4 bước
+    const r = reachable(s, vet);
+    expect(r.has('3,6'), 'không đáp xuống gầm').toBe(false);
+    expect(r.has('3,5'), 'bay qua tới bên kia (2 bước qua gầm, thêm 1)').toBe(true);
+    expect(r.get('3,5')).toBe(3);
+    const p = pathTo(s, vet, 3, 5)!;
+    expect(p.map(q => `${q.x},${q.y}`)).toEqual(['3,8', '3,7', '3,6', '3,5']); // đường bay đi ngang qua ô gầm
+    expect(moveUnit(s, vet, 3, 6)).toBe(false);
+    expect(moveUnit(s, vet, 3, 5)).toBe(true);
+    const cho = spawn(s, 'cho', 'trong-nha', 5, 8);
+    expect([...reachable(s, cho).keys()].some(k => Number(k.split(',')[1]) < 6), 'xe không qua gầm').toBe(false);
+  });
 });
 
 describe('chiếm nhà, gọi quân, lượt', () => {

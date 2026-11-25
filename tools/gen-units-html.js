@@ -161,7 +161,7 @@ const pctRows = UNITS.map(a => `            <tr><th scope="row">${a.short}</th>$
 const TERRAIN = [
   { name: 'Sàn', cost: [1, 1, 1, 1], cover: '0' },
   { name: 'Thảm', cost: [1, 2, 1, 1], cover: '1' },
-  { name: 'Gầm tủ, gầm ghế', cost: [2, null, null, null], cover: '2' },
+  { name: 'Gầm tủ, gầm ghế', cost: [2, null, null, 'bay qua (1), không đáp'], cover: '2' },
   { name: 'Đồ đạc (bàn, tủ)', cost: [2, null, null, 1], cover: '2' },
   { name: 'Nhà (cứ điểm)', cost: [1, 1, 1, 1], cover: 'Theo bảng nhà, 1 đến 4' },
   { name: 'Lỗ tường', cost: [1, null, null, null], cover: '0' },

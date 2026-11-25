@@ -10,7 +10,7 @@
 import { AiMode, BUILDING, KieuDi, SPECIES, Side, Species } from './data';
 import {
   Building, Rng, State, Unit, attack, buildable, buildingAt, buy, canHit, capture, counterPct, endTurn, forecast, inside, key,
-  canSee, dropCargo, dropTiles, maxHp, moveCost, moveUnit, rawDamage, reachable, sightOf, soCon, sp, threatOf, unitAt, wait,
+  canSee, dropCargo, dropTiles, maxHp, moveCost, moveUnit, passCost, rawDamage, reachable, sightOf, soCon, sp, threatOf, unitAt, wait,
 } from './rules';
 
 /** Mọi số của máy ở một chỗ để chỉnh sau khi chơi thử (D-032). */
@@ -107,7 +107,7 @@ function field(ctx: Ctx, kieu: KieuDi, goals: { x: number; y: number }[]): Map<s
   for (let d = 0; d < buckets.length; d++) {
     for (const [x, y] of buckets[d] ?? []) {
       if (dist0.get(key(x, y)) !== d) continue;
-      const c = moveCost(s, kieu, x, y) ?? (goalKeys.has(key(x, y)) ? 1 : null); // đi vào ô này tốn c bước
+      const c = passCost(s, kieu, x, y) ?? (goalKeys.has(key(x, y)) ? 1 : null); // đi vào ô này tốn c bước (quân bay tính cả ô bay qua được, D-164)
       if (c === null) continue;
       for (const [dx, dy] of DIRS) {
         const nx = x + dx, ny = y + dy;

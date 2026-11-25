@@ -62,11 +62,11 @@ export const speciesById = (id: string): Species => {
 
 // Địa hình: số bước tốn theo kiểu đi (null là không vào được) và Thủ cộng cho đơn vị mặt đất (mỗi điểm che chắn là +10, I-396)
 export type TerrainId = 'san' | 'tham' | 'gam' | 'dodac' | 'nuoc';
-export interface TerrainDef { name: string; cost: Record<KieuDi, number | null>; thu: number; an?: boolean } // an: có sương mù thì quân đứng đây chỉ hiện khi bị đứng sát (I-671)
+export interface TerrainDef { name: string; cost: Record<KieuDi, number | null>; thu: number; an?: boolean; quaBay?: number } // an: có sương mù thì quân đứng đây chỉ hiện khi bị đứng sát (I-671); quaBay: quân bay bay ngang qua ô này tốn chừng này bước nhưng không dừng lại được (D-164)
 export const TERRAIN: Record<TerrainId, TerrainDef> = {
   san: { name: 'Sàn', cost: { Chân: 1, Bánh: 1, Xích: 1, Bay: 1 }, thu: 0 },
   tham: { name: 'Thảm', cost: { Chân: 1, Bánh: 2, Xích: 1, Bay: 1 }, thu: 10 },
-  gam: { name: 'Gầm', cost: { Chân: 2, Bánh: null, Xích: null, Bay: null }, thu: 20, an: true },
+  gam: { name: 'Gầm', cost: { Chân: 2, Bánh: null, Xích: null, Bay: null }, thu: 20, an: true, quaBay: 1 }, // quân bay bay qua mặt bàn, không chui xuống gầm (D-164)
   dodac: { name: 'Đồ đạc', cost: { Chân: 2, Bánh: null, Xích: null, Bay: 1 }, thu: 20 },
   nuoc: { name: 'Nước', cost: { Chân: 2, Bánh: null, Xích: null, Bay: 1 }, thu: 0 },
 };
