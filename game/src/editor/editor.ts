@@ -43,7 +43,7 @@ const TERRAIN_COLOR: Record<TerrainId, string> = { san: '#e8e0cc', tham: '#d59a8
 const TERRAIN_ICON: Partial<Record<TerrainId, string>> = { gam: '📦', nuoc: '💧' };
 
 /** Bản đồ không ghi aiBuy: coi là cho máy gọi thêm quân, như game đọc file (D-163). */
-const normalize = (m: MapDef): MapDef => { m.aiBuy = m.aiBuy ?? true; return m; };
+function normalize(m: MapDef): MapDef { m.aiBuy = m.aiBuy ?? true; return m; } // khai báo hàm (không phải const) để đọc được bản nháp ở đầu file
 function loadDraft(): MapDef | null {
   try { const s = localStorage.getItem(DRAFT); return s ? normalize(JSON.parse(s) as MapDef) : null; } catch { return null; }
 }
@@ -239,7 +239,7 @@ function renderRight() {
   ($('mVariant') as HTMLSelectElement).value = m.variant;
   const bind = (id: string, fn: (v: string) => void, structural = false) => {
     const el = $<HTMLInputElement>(id);
-    el.onchange = () => { pushUndo(); fn(el.value); if (structural) changed(); else { saveDraft(); renderCheck(); } };
+    el.onchange = () => { pushUndo(); fn(el.value); if (structural) changed(); else { saveDraft(); renderCheck(); syncOpen(); } };
   };
   const autoId = () => { if (m.region && m.stage) { m.id = `vung-${m.region}-man-${m.stage}${m.variant === 'chung' ? '' : '-' + m.variant}`; $<HTMLInputElement>('mId').value = m.id; } };
   bind('mName', v => { m.name = v; });
@@ -296,7 +296,7 @@ function renderCheck() {
     ${warn.length ? `<ul class="warn">${warn.map(w => `<li>${w}</li>`).join('')}</ul>` : '<p class="ok">Không thấy lỗi.</p>'}`;
 }
 
-function changed() { saveDraft(); draw(); renderLeft(); renderRight(); }
+function changed() { saveDraft(); draw(); renderLeft(); renderRight(); syncOpen(); }
 
 // ---------- chuột, cảm ứng ----------
 let painting = false;
@@ -330,12 +330,25 @@ cv.addEventListener('pointerup', stop);
 cv.addEventListener('pointercancel', stop);
 
 // ---------- nút trên cùng ----------
+let savedIds = new Set<string>(); // các bản đồ đã lưu trong game/maps, để ô chọn hiện đúng bản đang xem
 async function listMaps() {
   const sel = $<HTMLSelectElement>('bOpen');
   try {
     const list = (await (await fetch('/api/maps')).json()) as { id: string; name: string; w: number; h: number; locked?: boolean }[];
+    savedIds = new Set(list.map(m => m.id));
     sel.innerHTML = '<option value="">Mở bản đồ đã lưu…</option>' + list.map(m => `<option value="${m.id}">${m.locked ? "🔒 " : ""}${m.id} · ${m.name} (${m.w} x ${m.h})</option>`).join('');
   } catch { sel.innerHTML = '<option value="">(cần chạy npm run dev)</option>'; }
+  syncOpen();
+}
+
+/** Ô chọn bản đồ luôn hiện bản đang xem; bản chưa lưu lần nào thì ghi "đang vẽ ... (chưa lưu)". */
+function syncOpen() {
+  const sel = $<HTMLSelectElement>('bOpen');
+  const first = sel.options[0];
+  if (!first || first.textContent === '(cần chạy npm run dev)') return;
+  const saved = savedIds.has(map.id);
+  first.textContent = saved ? 'Mở bản đồ đã lưu…' : `Đang vẽ: ${map.id} (chưa lưu)`;
+  sel.value = saved ? map.id : '';
 }
 
 async function saveToGame(): Promise<boolean> {
@@ -363,7 +376,7 @@ $<HTMLSelectElement>('bOpen').onchange = async e => {
     if (map.locked) msg(`🔒 ${id} đã khoá (${map.locked}). Xem được nhưng không lưu đè được; muốn thử thì đổi tên bản đồ rồi lưu thành bản khác.`, 'bad');
     else msg('Đã mở ' + id);
   }
-  (e.target as HTMLSelectElement).value = '';
+  syncOpen(); // giữ tên bản vừa mở trong ô chọn
 };
 $('bExport').onclick = () => {
   const a = document.createElement('a');
