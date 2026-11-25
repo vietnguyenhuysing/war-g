@@ -4,7 +4,7 @@ import Phaser from 'phaser';
 import { AiAction, applyAction, nextAction } from '../core/ai';
 import { BUILDING, RULES, SIDE_NAME, Side, TERRAIN, other, speciesById } from '../core/data';
 import { DEFAULT_MAP, STAGES, newGame, nextStage, rememberStage } from '../core/maps';
-import { MapDef, fogOf, guideNow, hintOf } from '../core/mapdef';
+import { MapDef, fogOf, guideNow, hintOf, rulesBrief } from '../core/mapdef';
 import {
   Approach, Building, State, Unit, approachTiles, attack, attackTargets, buildable, buildingAt, buy, canCapture, capture, clone, endTurn, entryPath,
   canBoard, canHit, canSee, dropCargo, dropTiles, forecast, key, maxHp, moveUnit, pathTo, reachable, roundsLeft, sightOf, soCon, sp, threatOf, thuOf, unitAt, wait,
@@ -147,6 +147,7 @@ export class BattleScene extends Phaser.Scene {
     this.fitBounds();
     this.focusHome();
     this.info = this.openNote(!!saved);
+    this.rulesCard = !saved && !this.s.winner && !!this.brief; // D-168
     this.setMode(this.aiSide || this.s.winner ? { k: 'idle' } : { k: 'handoff' });
     this.saveGame();
     this.maybeRunAi();
@@ -199,6 +200,7 @@ export class BattleScene extends Phaser.Scene {
     this.s = saved ?? newGame(BattleScene.startMap);
     if (import.meta.env.DEV) { const f = new URLSearchParams(location.search).get('fog'); if (f === '0' || f === '1') this.s.fog = f === '1'; } // khi chạy dev: ?fog=0 tắt, ?fog=1 bật (bài thử)
     this.info = this.openNote(!!saved);
+    this.rulesCard = !saved && !!this.brief; // màn có luật riêng: hiện bảng luật khi vào ván mới (D-168)
     // Đánh thức vòng vẽ khi có chạm, kéo, lăn chuột (sự kiện chạm vẫn được xử lý cả khi vòng vẽ đang nghỉ)
     for (const ev of ['pointerdown', 'pointermove', 'wheel', 'touchstart', 'touchmove']) this.game.canvas.addEventListener(ev, () => this.wake(), { passive: true });
     // Chạm vào màn hình trong lúc quân đang đi thì quân tới đích ngay (I-668)
@@ -661,6 +663,7 @@ export class BattleScene extends Phaser.Scene {
     if (this.mode.k === 'menu') this.drawMenu();
     if (this.mode.k === 'stages') this.drawStages();
     if (this.mode.k === 'handoff') this.drawHandoff();
+    else if (this.rulesCard && !this.s.winner && this.mode.k !== 'ai') this.drawRules();
     if (this.s.winner) this.drawWin();
   }
 
@@ -676,7 +679,12 @@ export class BattleScene extends Phaser.Scene {
     this.add2(this.add.rectangle(0, BY + VH, W, H - BY - VH, bg).setOrigin(0));
     this.add2(this.add.rectangle(0, 0, W, BY - 8, 0x2b3138).setOrigin(0));
     this.add2(this.add.rectangle(16, 16, 18, 72, COLOR[side]).setOrigin(0));
-    this.add2(this.add.text(46, 12, side === this.aiSide ? `Máy: ${SIDE_NAME[side]}` : `Lượt của ${SIDE_NAME[side]}`, txt(32, '#ffffff', true)));
+    const brief = this.brief;
+    this.add2(this.add.text(46, 12, (side === this.aiSide ? `Máy: ${SIDE_NAME[side]}` : `Lượt của ${SIDE_NAME[side]}`) + (brief ? ' 📜' : ''), { ...txt(32, '#ffffff', true), fontFamily: `${FONT}, ${EMOJI}` }));
+    if (brief) this.add2(this.add.rectangle(0, 0, W * 0.55, BY - 8, 0x000000, 0).setOrigin(0).setInteractive().on('pointerup', () => { // chạm vào đây để xem lại luật của màn (D-168)
+      if (this.s.winner || this.mode.k === 'ai' || this.mode.k === 'handoff' || this.slide) return;
+      this.rulesCard = true; this.redraw();
+    }));
     const left = roundsLeft(s);
     if (this.mode.k === 'ai') this.add2(this.add.text(46, 56, '🤖 Máy đang chơi…', { ...txt(28, '#ffd33d', true), fontFamily: `${FONT}, ${EMOJI}` }));
     else this.add2(this.add.text(46, 56, `Còn ${left} lượt${s.fog ? ' · có sương mù' : ''}`, txt(28, left <= 10 ? '#ff8a80' : '#c9d1d9'))); // biểu tượng sương mù không có trong phông emoji của nhiều máy nên ghi chữ
@@ -940,6 +948,37 @@ export class BattleScene extends Phaser.Scene {
     this.button(W / 2 - 150, top + 110 + list.length * 108 + 16, 300, BTN_H, 'Đóng', () => this.setMode({ k: 'idle' }));
   }
 
+  // ---------- bảng luật của màn (D-168) ----------
+  rulesCard = false; // đang hiện bảng luật
+
+  get brief() { return rulesBrief(BattleScene.startMap ?? DEFAULT_MAP, this.s); }
+
+  drawRules() {
+    const b = this.brief;
+    if (!b) { this.rulesCard = false; return; }
+    const close = () => { this.rulesCard = false; this.redraw(); };
+    this.add2(this.add.rectangle(0, 0, W, H, 0x000000, 0.65).setOrigin(0).setInteractive().on('pointerup', close));
+    const x0 = 40, w = W - 80, pad = 32;
+    const parts: [string, string, string[]][] = [['🏆 Thắng khi', '#7ee787', b.win], ['💀 Thua khi', '#ff8a80', b.lose], ['⚠️ Địch tới thêm', '#ffd33d', b.waves]];
+    const items: Phaser.GameObjects.Text[] = [];
+    let y = 0;
+    const add = (t: string, size: number, color: string, bold = false, gap = 10) => {
+      const o = this.add.text(x0 + pad, y, t, { ...txt(size, color, bold), fontFamily: `${FONT}, ${EMOJI}`, wordWrap: { width: w - 2 * pad }, lineSpacing: 6 });
+      items.push(o); y += o.height + gap;
+    };
+    add(b.title, 38, '#ffffff', true, 26);
+    for (const [head, color, lines] of parts) {
+      if (!lines.length) continue;
+      add(head, 30, color, true, 8);
+      for (const l of lines) add('• ' + l, 28, '#e6edf3', false, 8);
+      y += 18;
+    }
+    const h = y + BTN_H + pad, top = Math.max(BY, (H - h) / 2);
+    this.add2(this.add.rectangle(x0, top - pad, w, h + pad, 0x22272e).setOrigin(0).setStrokeStyle(3, 0x56606b).setInteractive());
+    for (const o of items) { o.y += top; this.add2(o); }
+    this.button(x0 + pad, top + y, w - 2 * pad, BTN_H, this.s.round === 1 && this.s.side === 'trong-nha' ? 'Bắt đầu' : 'Đóng', close, { color: 0x238636, size: 30 });
+  }
+
   drawHandoff() {
     const s = this.s;
     this.add2(this.add.rectangle(0, 0, W, H, 0x0d1117, s.fog ? 1 : 0.92).setOrigin(0).setInteractive().on('pointerup', () => this.setMode({ k: 'idle' }))); // sương mù: che kín, người sau không nhìn được bản đồ của người trước
@@ -1053,6 +1092,7 @@ export class BattleScene extends Phaser.Scene {
   /** Nhấn xuống một ô: giữ đủ TIP_HOLD_MS mà không kéo thì hiện bảng thông tin của ô đó (D-142). */
   startHold(x: number, y: number) {
     this.holdShown = false;
+    if (this.rulesCard) return; // bảng luật đang mở (D-168)
     const token = ++this.holdToken;
     window.setTimeout(() => {
       if (token !== this.holdToken || this.dragged || this.pinch || !this.input.activePointer.isDown) return;
@@ -1080,6 +1120,7 @@ export class BattleScene extends Phaser.Scene {
     this.confirmNewGame = false;
     if (s.winner || m.k === 'handoff' || m.k === 'buy' || m.k === 'menu' || m.k === 'stages' || m.k === 'ai') return;
     if (this.slide || performance.now() < this.swallowUntil) return;
+    if (this.rulesCard) return; // bảng luật đang mở (D-168)
     if (this.tip && !this.tip.pass) { this.tip = null; return this.redraw(); } // đang mở bảng thông tin: chạm kế tiếp chỉ để tắt bảng, khỏi lỡ tay đi quân (D-142)
     const g = this.guide;
     if (g && !this.guideAllows(g, x, y)) return this.redraw(); // dắt tay (D-159): chạm chỗ khác thì không làm gì, bàn tay vẫn chỉ
@@ -1321,6 +1362,7 @@ export class BattleScene extends Phaser.Scene {
     this.s = newGame(BattleScene.startMap);
     this.focusHome();
     this.undo = []; this.pendingUndo = null; this.info = this.openNote(false);
+    this.rulesCard = !!this.brief; // D-168
     this.setMode(this.aiSide ? { k: 'idle' } : { k: 'handoff' });
     this.saveGame();
     this.maybeRunAi();

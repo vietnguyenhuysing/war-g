@@ -140,7 +140,28 @@ function nearestTarget(ctx: Ctx, u: Unit, targets: Building[]): { x: number; y: 
   return best ? { x: best.x, y: best.y } : null;
 }
 
-/** Chọn ô mục tiêu cho từng quân: quân chiếm nhà chia nhau các nhà chưa của mình; quân khác nhắm kẻ địch hợp khắc chế và gần. */
+/**
+ * Chiếm xong nhà b thì phe side thắng ngay không (D-167): nhà cuối cùng chưa của mình, hoặc theo luật riêng của màn
+ * (màn thủ: Ngoài vườn chiếm nhà lớn cuối cùng của Trong nhà; nhà ở winAt: Trong nhà chiếm là thắng).
+ */
+function winsByCapture(s: State, side: Side, b: Building): boolean {
+  if (s.buildings.every(x => x === b || x.owner === side)) return true;
+  const r = s.rules;
+  if (!r) return false;
+  if (side === 'ngoai-vuon' && r.loseIfLostLon && b.kind === 'lon' && b.owner === 'trong-nha' && !s.buildings.some(x => x !== b && x.kind === 'lon' && x.owner === 'trong-nha')) return true;
+  if (side === 'trong-nha' && r.winAt && r.winAt.x === b.x && r.winAt.y === b.y) return true;
+  return false;
+}
+
+/** Nhà mà chiếm được là đi tới thắng theo luật màn (nhà lớn của người thủ, nhà ở winAt): quân chiếm nhà ưu tiên nhắm tới (D-167). */
+function isKeyBuilding(s: State, side: Side, b: Building): boolean {
+  const r = s.rules;
+  if (!r) return false;
+  if (side === 'ngoai-vuon' && r.loseIfLostLon && b.kind === 'lon' && b.owner === 'trong-nha') return true;
+  return side === 'trong-nha' && !!r.winAt && r.winAt.x === b.x && r.winAt.y === b.y;
+}
+
+/** Chọn ô mục tiêu cho từng quân: quân chiếm nhà chia nhau các nhà chưa của mình (nhà then chốt theo luật màn trước); quân khác nhắm kẻ địch hợp khắc chế và gần. */
 function assignGoals(ctx: Ctx) {
   const { s, side, mine } = ctx;
   const targets = s.buildings.filter(b => b.owner !== side);
@@ -150,7 +171,8 @@ function assignGoals(ctx: Ctx) {
     const d = b.capBy === u.uid ? -1 : field(ctx, sp(u).kieuDi, [b]).get(key(u.x, u.y)) ?? Infinity; // đang chiếm dở thì giữ nguyên nhà đó
     pairs.push({ d, u, b });
   }
-  pairs.sort((a, b) => a.d - b.d);
+  const keyB = (b: Building) => (isKeyBuilding(s, side, b) ? 0 : 1);
+  pairs.sort((a, b) => keyB(a.b) - keyB(b.b) || a.d - b.d); // nhà then chốt theo luật màn được nhận quân trước (D-167)
   const usedU = new Set<number>(), usedB = new Set<Building>();
   for (const p of pairs) {
     if (usedU.has(p.u.uid) || usedB.has(p.b) || p.d === Infinity) continue;
@@ -203,7 +225,7 @@ function captureGain(ctx: Ctx, u: Unit, b: Building): number {
   let g: number;
   if (b.hp <= dmg) {
     g = val;
-    if (ctx.s.buildings.every(x => x === b || x.owner === ctx.side)) g += AI_CONFIG.winBonus; // nhà cuối cùng
+    if (winsByCapture(ctx.s, ctx.side, b)) g += AI_CONFIG.winBonus; // nhà cuối cùng, hoặc nhà chiếm là thắng theo luật màn (D-167)
   } else g = val * (AI_CONFIG.captureStart + AI_CONFIG.captureProgress * (dmg / full));
   if (b.capBy === u.uid) g += val * 0.2; // đang chiếm dở thì đừng bỏ
   if (b.owner) g *= 1.2; // chiếm nhà của địch còn cắt thu nhập của nó

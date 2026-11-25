@@ -60,6 +60,36 @@ export function guideNow(m: MapDef, s: State): { i: number; step: GuideStep; uni
   return null;
 }
 
+/**
+ * Bảng luật của màn có luật riêng (D-168): cách thắng, cách thua, các đợt địch tới thêm. Màn không có luật riêng,
+ * hoặc màn dắt tay (đã có bàn tay chỉ), thì null. Toạ độ ghi từ 1 như dòng thông tin trong game.
+ */
+export function rulesBrief(m: MapDef, s: State): { title: string; win: string[]; lose: string[]; waves: string[] } | null {
+  const r = m.rules;
+  if (!r || !Object.keys(r).length || m.guide?.length) return null;
+  const win: string[] = [], lose: string[] = [], waves: string[] = [];
+  if (r.surviveRounds) win.push(`Giữ được ít nhất một nhà lớn tới hết vòng ${r.surviveRounds}.`);
+  if (r.winAt) {
+    const b = s.buildings.find(x => x.x === r.winAt!.x && x.y === r.winAt!.y);
+    win.push(`Chiếm được ${b ? BUILDING[b.kind].name.toLowerCase() : 'nhà'} ở ô (${r.winAt.x + 1}, ${r.winAt.y + 1}): thắng ngay.`);
+  }
+  if (r.killAll) win.push('Hạ hết quân địch.');
+  win.push(win.length ? 'Hoặc chiếm hết nhà trên bản đồ.' : 'Chiếm hết nhà trên bản đồ.');
+  if (r.loseIfLostLon) lose.push('Mất hết nhà lớn của mình.');
+  if (r.timeoutLoser === 'trong-nha') lose.push(`Hết ${m.turnLimit} lượt mà chưa thắng.`);
+  const byRound = new Map<number, Map<string, number>>();
+  for (const q of s.reserve ?? []) {
+    if (q.side !== 'ngoai-vuon') continue;
+    const g = byRound.get(q.from) ?? new Map<string, number>();
+    g.set(q.sp, (g.get(q.sp) ?? 0) + 1);
+    byRound.set(q.from, g);
+  }
+  for (const [round, g] of [...byRound].sort((a, b) => a[0] - b[0])) {
+    waves.push(`Vòng ${round}: ` + [...g].map(([id, n]) => `${n} ${speciesById(id).name.toLowerCase()}`).join(', '));
+  }
+  return { title: m.stage ? `Màn ${m.stage}: ${m.name}` : m.name, win, lose, waves };
+}
+
 export const TERRAIN_CHAR: Record<TerrainId, string> = { san: '.', tham: 't', gam: 'g', dodac: '#', nuoc: '~' };
 export const CHAR_TERRAIN: Record<string, TerrainId> = Object.fromEntries(Object.entries(TERRAIN_CHAR).map(([k, v]) => [v, k as TerrainId]));
 export const ALL_KINDS = ['Bộ binh', 'Xe jeep', 'Xe tăng', 'Trực thăng', 'Máy bay vận chuyển'];

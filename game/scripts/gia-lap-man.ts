@@ -16,6 +16,7 @@ const BASE = { armyLead: AI_CONFIG.armyLead, buysPerTurn: AI_CONFIG.buysPerTurn 
 for (const n of list) {
   const m = STAGES[n - 1];
   let win = 0, lose = 0, draw = 0, roundsWin = 0, buyMe = 0, buyAi = 0;
+  const reasons = new Map<string, number>();
   const t0 = Date.now();
   for (let g = 0; g < van; g++) {
     const s = newGame(m);
@@ -30,10 +31,13 @@ for (const n of list) {
       if (me) buyMe += bought; else buyAi += bought;
     }
     if (s.winner === 'trong-nha') { win++; roundsWin += s.round; } else if (s.winner === 'ngoai-vuon') lose++; else draw++;
+    const why = `${s.winner === 'trong-nha' ? 'thắng' : s.winner === 'ngoai-vuon' ? 'thua' : 'hoà'}: ${s.log[s.log.length - 1] ?? ''}`; // lý do kết thúc ván (thủ đủ lượt, chiếm nhà, mất nhà lớn...)
+    reasons.set(why, (reasons.get(why) ?? 0) + 1);
   }
   Object.assign(AI_CONFIG, BASE);
   const pc = (x: number) => `${Math.round((x / van) * 100)}%`;
   console.log(`Màn ${n} (${m.name}): ${van} ván, người chơi thắng ${pc(win)}, thua ${pc(lose)}, hết lượt ${pc(draw)}` +
     (win ? `; ván thắng xong ở vòng ${(roundsWin / win).toFixed(1)}` : '') +
     `; mỗi ván gọi thêm: người chơi ${(buyMe / van).toFixed(1)}, máy ${(buyAi / van).toFixed(1)} [${((Date.now() - t0) / 1000).toFixed(0)}s]`);
+  for (const [why, k] of [...reasons].sort((a, b) => b[1] - a[1])) console.log(`    ${pc(k)} ${why}`);
 }

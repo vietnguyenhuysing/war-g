@@ -96,9 +96,9 @@ describe('luật thắng thua riêng của màn (D-146)', () => {
     expect(s.winner).toBe('trong-nha');
   });
 
-  it('màn 6: mất nhà lớn là thua; chiếm nhà to ở cửa sổ là thắng', () => {
+  it('màn 6: mất hết nhà lớn là thua; chiếm nhà ở cửa sổ là thắng', () => {
     const a = newGame(man6);
-    a.buildings.find(b => b.kind === 'lon')!.owner = 'ngoai-vuon';
+    for (const b of a.buildings) if (b.kind === 'lon' && b.owner === 'trong-nha') b.owner = 'ngoai-vuon'; // mất hết nhà lớn của mình
     checkWin(a);
     expect(a.winner).toBe('ngoai-vuon');
     const b = newGame(man6);
@@ -166,4 +166,46 @@ describe('màn 5 đến 10', () => {
     Object.assign(AI_CONFIG, keep);
     console.log(out.join('\n'));
   }, 120000);
+});
+
+describe('bảng luật của màn (D-168)', () => {
+  it('màn có luật riêng thì có bảng luật: màn 7 thua khi hết lượt, màn 10 chiếm ổ là thắng; màn thường và màn dắt tay thì không', async () => {
+    const { rulesBrief } = await import('../src/core/mapdef');
+    const b7 = rulesBrief(man7, newGame(man7))!;
+    expect(b7.lose.join(' ')).toMatch(/Hết 8 lượt/);
+    const b10 = rulesBrief(man10, newGame(man10))!;
+    expect(b10.win[0]).toMatch(/thắng ngay/);
+    expect(rulesBrief(STAGES[1], newGame(STAGES[1]))).toBeNull(); // màn 2: chỉ chiếm hết nhà
+    expect(rulesBrief(STAGES[0], newGame(STAGES[0]))).toBeNull(); // màn 1: dắt tay
+  });
+
+  it('đợt địch tới thêm được gom theo vòng', async () => {
+    const { rulesBrief } = await import('../src/core/mapdef');
+    const s = newGame(man7);
+    s.reserve = [
+      { sp: 'chim-se', side: 'ngoai-vuon', x: 0, y: 0, from: 3 }, { sp: 'chim-se', side: 'ngoai-vuon', x: 1, y: 0, from: 3 },
+      { sp: 'chuot-cong', side: 'ngoai-vuon', x: 2, y: 0, from: 5 },
+    ];
+    expect(rulesBrief(man7, s)!.waves).toEqual(['Vòng 3: 2 chim sẻ', 'Vòng 5: 1 chuột']);
+  });
+});
+
+describe('máy hiểu luật riêng của màn (D-167)', () => {
+  it('màn thủ: chuột của máy đứng trên nhà lớn cuối cùng của người chơi, chiếm nốt là thắng thì chiếm ngay', () => {
+    const s = empty();
+    s.rules = { loseIfLostLon: true };
+    s.buildings = [
+      { kind: 'lon', x: 6, y: 14, owner: 'trong-nha', hp: 10, capBy: null },
+      { kind: 'lon', x: 5, y: 1, owner: 'ngoai-vuon', hp: 90, capBy: null },
+      { kind: 'nho', x: 9, y: 13, owner: null, hp: 45, capBy: null },
+    ];
+    s.side = 'ngoai-vuon';
+    spawn(s, 'chuot-cong', 'ngoai-vuon', 6, 14);
+    spawn(s, 'kien', 'trong-nha', 3, 3); // có quân mình để màn chưa kết thúc
+    const a = nextAction(s, seeded(1));
+    expect(a.k === 'unit' && a.then.t === 'capture').toBe(true);
+    runAiTurn(s, seeded(1));
+    checkWin(s);
+    expect(s.winner).toBe('ngoai-vuon');
+  });
 });
