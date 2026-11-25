@@ -89,7 +89,7 @@ describe('màn 2: Tranh bàn ăn', () => {
 });
 
 describe('màn 3: Dấu chân trên thảm', () => {
-  it('mình có kiến, gọi được xe jeep (chó có sẵn hay phải gọi tuỳ bản đồ, D-139); địch chỉ có chuột lúc đầu, có chuột giữ nguồn xăng; sóc chờ tới vòng 3; máy không gọi quân', () => {
+  it('mình có kiến, gọi được xe jeep (chó có sẵn hay phải gọi tuỳ bản đồ, D-139); địch chỉ có chuột lúc đầu, có chuột giữ nguồn xăng; sóc chờ tới vòng 3; máy gọi quân (D-157)', () => {
     const s = newGame(man3);
     expect(s.units.some(u => u.side === 'trong-nha' && u.sp === 'kien')).toBe(true);
     expect(s.units.filter(u => u.side === 'trong-nha').every(u => ['kien', 'cho'].includes(u.sp))).toBe(true);
@@ -98,7 +98,7 @@ describe('màn 3: Dấu chân trên thảm', () => {
     expect(unitAt(s, xang.x, xang.y)?.ai).toBe('giu-cho');
     expect(s.units.some(u => u.sp === 'soc')).toBe(false);
     expect(s.reserve?.map(r => [r.sp, r.side, r.from])).toEqual([['soc', 'ngoai-vuon', 3]]);
-    expect(s.aiBuy).toBe(false);
+    expect(s.aiBuy).toBe(true);
     expect(s.canBuild['trong-nha']).toEqual(['Bộ binh', 'Xe jeep']);
   });
 
