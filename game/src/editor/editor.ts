@@ -42,8 +42,8 @@ const TINT: Record<Side, string> = { 'trong-nha': '#b9d1f5', 'ngoai-vuon': '#bfe
 const TERRAIN_COLOR: Record<TerrainId, string> = { san: '#e8e0cc', tham: '#d59a8f', gam: '#8b7b66', dodac: '#6d5338', nuoc: '#86bfe0' };
 const TERRAIN_ICON: Partial<Record<TerrainId, string>> = { gam: '📦', nuoc: '💧' };
 
-/** Bản đồ viết từ trước khi có máy đánh chưa có trường aiBuy: coi là không cho máy gọi thêm quân (như game đọc file). */
-const normalize = (m: MapDef): MapDef => { m.aiBuy = !!m.aiBuy; return m; };
+/** Bản đồ không ghi aiBuy: coi là cho máy gọi thêm quân, như game đọc file (D-163). */
+const normalize = (m: MapDef): MapDef => { m.aiBuy = m.aiBuy ?? true; return m; };
 function loadDraft(): MapDef | null {
   try { const s = localStorage.getItem(DRAFT); return s ? normalize(JSON.parse(s) as MapDef) : null; } catch { return null; }
 }

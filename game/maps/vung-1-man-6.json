@@ -121,7 +121,7 @@
       "Trực thăng"
     ]
   },
-  "aiBuy": false,
+  "aiBuy": true,
   "win": "Giữ nhà lớn qua 10 lượt, hoặc chiếm nhà to ở cửa sổ",
   "rules": {
     "surviveRounds": 10,

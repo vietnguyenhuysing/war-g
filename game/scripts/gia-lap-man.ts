@@ -19,7 +19,7 @@ for (const n of list) {
   const t0 = Date.now();
   for (let g = 0; g < van; g++) {
     const s = newGame(m);
-    const enemyBuy = s.aiBuy || args.includes('--may-goi'); // --may-goi: thử cho máy địch gọi quân dù màn không cho
+    const enemyBuy = !args.includes('--may-khong-goi') && (s.aiBuy || args.includes('--may-goi')); // --may-goi: thử cho máy địch gọi quân dù màn không cho; --may-khong-goi: thử cấm
     const rng = seeded(1000 + g);
     for (let i = 0; i < 2 * 120 && !s.winner; i++) {
       const me = s.side === 'trong-nha';

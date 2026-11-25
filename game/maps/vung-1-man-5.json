@@ -116,7 +116,7 @@
       "Trực thăng"
     ]
   },
-  "aiBuy": false,
+  "aiBuy": true,
   "win": "Chiếm hết nhà",
   "hints": [
     {

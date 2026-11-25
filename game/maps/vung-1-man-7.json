@@ -118,7 +118,7 @@
     "trong-nha": [],
     "ngoai-vuon": []
   },
-  "aiBuy": false,
+  "aiBuy": true,
   "win": "Chiếm hết 3 nhà trong 8 lượt; quá 8 lượt là thua",
   "rules": {
     "timeoutLoser": "trong-nha"
