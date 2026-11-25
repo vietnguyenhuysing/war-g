@@ -51,6 +51,24 @@
       "x": 1,
       "y": 10,
       "owner": null
+    },
+    {
+      "kind": "to",
+      "x": 7,
+      "y": 10,
+      "owner": null
+    },
+    {
+      "kind": "to",
+      "x": 0,
+      "y": 7,
+      "owner": null
+    },
+    {
+      "kind": "to",
+      "x": 8,
+      "y": 6,
+      "owner": null
     }
   ],
   "units": [

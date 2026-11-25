@@ -1,0 +1,39 @@
+// Giả lập máy đấu máy trên các màn: máy chơi thay người chơi (cùng bộ não máy địch), đếm tỉ lệ thắng.
+//   cd game && npx vite-node scripts/gia-lap-man.ts -- 2 3 4      (số màn; mặc định 2 3 4; thêm --van=100 để đổi số ván)
+// Mặc định phe người chơi gọi quân thoải mái như người thật (không chịu giới hạn D-130 của máy địch).
+// Thêm --gioi-han thì phe người chơi gọi quân y như máy địch (mỗi lượt 1 con, không hơn quân địch quá 1 con).
+// Thêm --khong-goi thì phe người chơi không gọi quân, chỉ đánh bằng quân có sẵn.
+import { AI_CONFIG, runAiTurn, seeded } from '../src/core/ai';
+import { STAGES, newGame } from '../src/core/maps';
+
+const args = process.argv.slice(2).filter(a => a !== '--');
+const van = Number(args.find(a => a.startsWith('--van='))?.slice(6) ?? 100);
+const mans = args.filter(a => /^\d+$/.test(a)).map(Number);
+const list = mans.length ? mans : [2, 3, 4];
+const lim = args.includes('--gioi-han'), noBuy = args.includes('--khong-goi');
+const BASE = { armyLead: AI_CONFIG.armyLead, buysPerTurn: AI_CONFIG.buysPerTurn };
+
+for (const n of list) {
+  const m = STAGES[n - 1];
+  let win = 0, lose = 0, draw = 0, roundsWin = 0, buyMe = 0, buyAi = 0;
+  const t0 = Date.now();
+  for (let g = 0; g < van; g++) {
+    const s = newGame(m);
+    const enemyBuy = s.aiBuy;
+    const rng = seeded(1000 + g);
+    for (let i = 0; i < 2 * 120 && !s.winner; i++) {
+      const me = s.side === 'trong-nha';
+      s.aiBuy = me ? !noBuy : enemyBuy;
+      AI_CONFIG.armyLead = me && !lim ? 99 : BASE.armyLead;
+      AI_CONFIG.buysPerTurn = me && !lim ? 99 : BASE.buysPerTurn;
+      const bought = runAiTurn(s, rng).filter(a => a.k === 'buy').length;
+      if (me) buyMe += bought; else buyAi += bought;
+    }
+    if (s.winner === 'trong-nha') { win++; roundsWin += s.round; } else if (s.winner === 'ngoai-vuon') lose++; else draw++;
+  }
+  Object.assign(AI_CONFIG, BASE);
+  const pc = (x: number) => `${Math.round((x / van) * 100)}%`;
+  console.log(`Màn ${n} (${m.name}): ${van} ván, người chơi thắng ${pc(win)}, thua ${pc(lose)}, hết lượt ${pc(draw)}` +
+    (win ? `; ván thắng xong ở vòng ${(roundsWin / win).toFixed(1)}` : '') +
+    `; mỗi ván gọi thêm: người chơi ${(buyMe / van).toFixed(1)}, máy ${(buyAi / van).toFixed(1)} [${((Date.now() - t0) / 1000).toFixed(0)}s]`);
+}

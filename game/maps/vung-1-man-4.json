@@ -78,6 +78,48 @@
       "x": 7,
       "y": 6,
       "owner": null
+    },
+    {
+      "kind": "to",
+      "x": 0,
+      "y": 9,
+      "owner": null
+    },
+    {
+      "kind": "to",
+      "x": 2,
+      "y": 7,
+      "owner": null
+    },
+    {
+      "kind": "to",
+      "x": 9,
+      "y": 7,
+      "owner": null
+    },
+    {
+      "kind": "to",
+      "x": 11,
+      "y": 9,
+      "owner": null
+    },
+    {
+      "kind": "to",
+      "x": 6,
+      "y": 12,
+      "owner": null
+    },
+    {
+      "kind": "xang",
+      "x": 1,
+      "y": 10,
+      "owner": null
+    },
+    {
+      "kind": "xang",
+      "x": 9,
+      "y": 9,
+      "owner": null
     }
   ],
   "units": [
@@ -121,6 +163,21 @@
       "sp": "cho",
       "x": 10,
       "y": 12
+    },
+    {
+      "sp": "kien",
+      "x": 2,
+      "y": 12
+    },
+    {
+      "sp": "kien",
+      "x": 9,
+      "y": 12
+    },
+    {
+      "sp": "chuot-cong",
+      "x": 8,
+      "y": 2
     }
   ],
   "startFood": {
