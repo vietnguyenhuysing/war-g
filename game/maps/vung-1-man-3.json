@@ -81,12 +81,6 @@
       "x": 0,
       "y": 4,
       "owner": null
-    },
-    {
-      "kind": "to",
-      "x": 7,
-      "y": 10,
-      "owner": null
     }
   ],
   "units": [
