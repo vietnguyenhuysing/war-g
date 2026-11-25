@@ -275,6 +275,7 @@ describe('máy trong sương mù (I-663)', () => {
       s.fog = fog;
       spawn(s, 'kien', 'ngoai-vuon', 5, 5); // máy: kiến nhìn 2 ô, đi 3 ô
       const dich = spawn(s, 'kien', 'trong-nha', 5, 8); // cách 3: đi 2 ô là đánh được, nhưng ngoài tầm nhìn
+      dich.hp = 50; // còn ít quân: đánh là hạ được, đáng đánh hơn trèo lên đồ đạc nấp (D-162 cho kiến lên đồ đạc cách 1 ô)
       return { s, dich };
     };
     const thay = mk(false), mu = mk(true);

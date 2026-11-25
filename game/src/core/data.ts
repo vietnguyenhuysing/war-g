@@ -67,8 +67,8 @@ export const TERRAIN: Record<TerrainId, TerrainDef> = {
   san: { name: 'Sàn', cost: { Chân: 1, Bánh: 1, Xích: 1, Bay: 1 }, thu: 0 },
   tham: { name: 'Thảm', cost: { Chân: 1, Bánh: 2, Xích: 1, Bay: 1 }, thu: 10 },
   gam: { name: 'Gầm', cost: { Chân: 2, Bánh: null, Xích: null, Bay: null }, thu: 20, an: true },
-  dodac: { name: 'Đồ đạc', cost: { Chân: 3, Bánh: null, Xích: null, Bay: 1 }, thu: 20 },
-  nuoc: { name: 'Nước', cost: { Chân: 3, Bánh: null, Xích: null, Bay: 1 }, thu: 0 },
+  dodac: { name: 'Đồ đạc', cost: { Chân: 2, Bánh: null, Xích: null, Bay: 1 }, thu: 20 },
+  nuoc: { name: 'Nước', cost: { Chân: 2, Bánh: null, Xích: null, Bay: 1 }, thu: 0 },
 };
 
 // Công trình (doc/cong-trinh.md phần 2; số là đề xuất)

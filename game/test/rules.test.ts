@@ -55,7 +55,7 @@ describe('di chuyển', () => {
     const cho = unitAt(s, 8, 13)!;
     const kien = unitAt(s, 6, 13)!;
     expect(reachable(s, cho).has('8,11')).toBe(false); // kệ
-    expect(reachable(s, kien).has('8,11')).toBe(false); // 2 sàn + 3 đồ đạc > 3 bước
+    expect(reachable(s, kien).has('8,11')).toBe(false); // 2 sàn + 2 đồ đạc > 3 bước
     expect(reachable(s, kien).has('6,10')).toBe(true);
   });
 });

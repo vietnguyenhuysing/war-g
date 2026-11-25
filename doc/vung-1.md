@@ -223,7 +223,7 @@ Số đơn vị ghi theo đội đủ quân. "Gọi được" là binh chủng m
 | Mục | Nội dung |
 |---|---|
 | Chuyện | Nước bồn tắm tràn ra chia đôi phòng tắm. Đồ ăn bị giấu bên kia vũng nước. Bồ câu tới giúp chở quân |
-| Bản đồ | Phòng tắm: một dải nước ngang giữa bản đồ (bộ binh lội tốn 3 bước, xe không qua được), hai bên là sàn gạch |
+| Bản đồ | Phòng tắm: một dải nước ngang giữa bản đồ (bộ binh lội tốn 2 bước, D-162; xe không qua được), hai bên là sàn gạch |
 | Mình có sẵn | 2 đội kiến, 1 xe jeep chó, 2 máy bay vận chuyển bồ câu (D-100), nhà lớn |
 | Gọi được | Bộ binh, xe jeep, xe tăng, trực thăng, máy bay vận chuyển |
 | Địch | 2 đội chuột, 1 xe jeep sóc, giữ 3 nhà ở bờ bên kia |

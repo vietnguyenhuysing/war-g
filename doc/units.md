@@ -237,17 +237,17 @@ Bốn kiểu di chuyển (I-353), thay cho phần di chuyển trong bảng khả
 | Sàn | 1 | 1 | 1 | 1 | 0 |
 | Thảm | 1 | 2 | 1 | 1 | 1 |
 | Gầm tủ, gầm ghế | 2 | – | – | – | 2 |
-| Đồ đạc (bàn, tủ) | 3 | – | – | 1 | 2 |
+| Đồ đạc (bàn, tủ) | 2 | – | – | 1 | 2 |
 | Nhà (cứ điểm) | 1 | 1 | 1 | 1 | Theo bảng nhà, 1 đến 4 |
 | Lỗ tường | 1 | – | – | – | 0 |
-| Nước (vũng nước, chậu, bồn tắm) | 3 | – | – | 1 | 0 |
+| Nước (vũng nước, chậu, bồn tắm) | 2 | – | – | 1 | 0 |
 
 Đọc bảng:
 
 - **Bộ binh** đi được mọi chỗ, kể cả leo đồ đạc (chậm) và chui gầm tủ. Gầm tủ là chỗ bộ binh trốn xe và máy bay.
 - **Xe bánh** nhanh trên sàn nhưng sa lầy trên thảm. **Xe xích** đi thảm bình thường nhưng không leo được gì.
 - **Quân bay** bay qua đồ đạc nhưng không chui gầm được, và không được che chắn.
-- **Nước** (I-365): bộ binh thường lội được nhưng tốn 3, tức mỗi lượt qua được đúng một ô; xe không vào được. Con vật có đặc tính bơi thì khác, xem phần 12.
+- **Nước** (I-365): bộ binh thường lội được, tốn 2 như đồ đạc (D-162, giống núi và sông với bộ binh ở game gốc; trước là 3); xe không vào được. Con vật có đặc tính bơi thì khác, xem phần 12.
 - So với bản nháp cũ: trước đây chỉ mèo leo được đồ đạc. Sau D-035 leo trèo là việc của kiểu di chuyển, không của loài.
 
 ## 8. Khắc chế

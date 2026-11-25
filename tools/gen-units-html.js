@@ -162,10 +162,10 @@ const TERRAIN = [
   { name: 'Sàn', cost: [1, 1, 1, 1], cover: '0' },
   { name: 'Thảm', cost: [1, 2, 1, 1], cover: '1' },
   { name: 'Gầm tủ, gầm ghế', cost: [2, null, null, null], cover: '2' },
-  { name: 'Đồ đạc (bàn, tủ)', cost: [3, null, null, 1], cover: '2' },
+  { name: 'Đồ đạc (bàn, tủ)', cost: [2, null, null, 1], cover: '2' },
   { name: 'Nhà (cứ điểm)', cost: [1, 1, 1, 1], cover: 'Theo bảng nhà, 1 đến 4' },
   { name: 'Lỗ tường', cost: [1, null, null, null], cover: '0' },
-  { name: 'Nước (vũng nước, chậu, bồn tắm)', cost: [3, null, null, 1], cover: '0' },
+  { name: 'Nước (vũng nước, chậu, bồn tắm)', cost: [2, null, null, 1], cover: '0' },
 ];
 const moveRows = TERRAIN.map(t => `            <tr><th scope="row">${t.name}</th>${t.cost.map(c => c == null ? '<td class="num blocked" title="Không vào được">–</td>' : `<td class="num">${c}</td>`).join('')}<td>${t.cover}</td></tr>`).join('\n');
 
@@ -883,7 +883,7 @@ ${moveRows}
       <li><b>Bộ binh</b> đi được mọi chỗ, kể cả leo đồ đạc (chậm) và chui gầm tủ. Gầm tủ là chỗ bộ binh trốn xe và máy bay.</li>
       <li><b>Xe bánh</b> nhanh trên sàn nhưng sa lầy trên thảm. <b>Xe xích</b> đi thảm bình thường nhưng không leo được gì.</li>
       <li><b>Quân bay</b> bay qua đồ đạc nhưng không chui gầm được, và không được che chắn.</li>
-      <li><b>Nước</b> (I-365): bộ binh thường lội được nhưng tốn 3, tức mỗi lượt qua được đúng một ô; xe không vào được. Con vật có đặc tính bơi thì khác, xem <a href="#dac-tinh">phần 12</a>.</li>
+      <li><b>Nước</b> (I-365): bộ binh thường lội được, tốn 2 như đồ đạc (D-162, giống núi và sông với bộ binh ở game gốc; trước là 3); xe không vào được. Con vật có đặc tính bơi thì khác, xem <a href="#dac-tinh">phần 12</a>.</li>
       <li>So với bản nháp cũ: trước đây chỉ mèo leo được đồ đạc. Sau D-035 leo trèo là việc của kiểu di chuyển, không của loài.</li>
     </ul>
   </section>
