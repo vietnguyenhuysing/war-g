@@ -21,7 +21,7 @@ Kết quả với chỉ số hiện tại: **18/18 mục tiêu đạt**.
 | Nhóm | Mục tiêu | Ngưỡng | Hiện tại | Đạt |
 |---|---|---|---|---|
 | Vòng khắc chế | Xe tăng (mèo, gấu mèo) đánh trước thì thắng xe jeep (chó, sóc) | mọi trận từ 95% | thấp nhất 100% (Mèo đánh Chó) | ✓ |
-| Vòng khắc chế | Xe jeep (chó, sóc) đánh trước thì thắng trực thăng (vẹt nhỏ, chim sẻ) | mọi trận từ 90% | thấp nhất 100% (Chó đánh Vẹt nhỏ) | ✓ |
+| Vòng khắc chế | Xe jeep (chó, sóc) đánh trước thì thắng trực thăng (vẹt nhỏ, chim sẻ) | mọi trận từ 90% | thấp nhất 98% (Sóc đánh Vẹt nhỏ) | ✓ |
 | Vòng khắc chế | Trực thăng (vẹt nhỏ, chim sẻ) đánh trước thì thắng xe tăng (mèo, gấu mèo), vì xe tăng không bắn được quân bay | mọi trận từ 95% | thấp nhất 100% (Vẹt nhỏ đánh Mèo) | ✓ |
 | Vòng khắc chế | Xe jeep (chó, sóc) đánh trước thì thắng bộ binh (kiến, chuột) | mọi trận từ 95% | thấp nhất 100% (Chó đánh Kiến) | ✓ |
 | Vòng khắc chế | Bộ binh (kiến, chuột) một đội đánh trước cũng không thắng nổi xe (xe jeep, xe tăng) | mọi trận tới 10% | cao nhất 0% (Kiến đánh Chó) | ✓ |
@@ -36,7 +36,7 @@ Kết quả với chỉ số hiện tại: **18/18 mục tiêu đạt**.
 | Sau nâng cấp | Kiến nâng tối đa (+37% máu và Công, Thủ +5) đánh trước vẫn không thắng xe tăng (mèo, gấu mèo) chưa nâng cấp | mọi trận tới 10% | cao nhất 0% (Kiến đánh Mèo) | ✓ |
 | Sau nâng cấp | Kiến nâng tối đa đánh trước vẫn không thắng chó chưa nâng cấp | tới 10% | cao nhất 2% (Kiến đánh Chó) | ✓ |
 | Sau nâng cấp | Kiến nâng đầy ở vùng 1 (+8% máu và Công, Thủ +5) đánh trước vẫn không thắng xe jeep, xe tăng bản Dễ | mọi trận tới 10% | cao nhất 0% (Kiến đánh Chó) | ✓ |
-| Giới hạn | Không đòn nào (đủ quân, không né, trên sàn) hạ trọn một đội đầy máu | đòn đau nhất dưới 100% | 90% (Chó đánh Bồ câu) | ✓ |
+| Giới hạn | Không đòn nào (đủ quân, không né, trên sàn) hạ trọn một đội đầy máu | đòn đau nhất dưới 100% | 81% (Chim sẻ đánh Bồ câu) | ✓ |
 | Giá | Trong mỗi cặp, con nhẹ rẻ hơn con nặng | cả 5 cặp | đúng cả 5 cặp | ✓ |
 
 ### Tham khảo: kiến ở vùng 1 theo độ khó
@@ -64,7 +64,7 @@ Kiến ở từng mức nâng cấp đánh xe chưa nâng cấp. Mỗi ô ghi ha
 | Tối đa (+37%, Thủ +5) | 2% / 97% | 42% / 76% | 0% / 0% | 0% / 0% |
 | Tối đa và nhánh Lì (+37%, Thủ +10) | 8% / 97% | 51% / 76% | 0% / 0% | 0% / 0% |
 
-Chỉ số dùng để tính: Kiến 30x10, Công 6, Thủ 10; Chuột 20x15, Công 10, Thủ 14; Chó 4x70, Công 45, Thủ 15; Sóc 6x45, Công 25, Thủ 10; Mèo 4x80, Công 50, Thủ 25; Gấu mèo 4x100, Công 40, Thủ 30; Vẹt nhỏ 3x80, Công 65, Thủ 10; Chim sẻ 10x20, Công 12, Thủ 0; Bồ câu 2x100, Công 0, Thủ 0; Ngỗng 2x150, Công 0, Thủ 20.
+Chỉ số dùng để tính: Kiến 30x10, Công 6, Thủ 10; Chuột 20x15, Công 10, Thủ 14; Chó 4x70, Công 45, Thủ 15; Sóc 6x45, Công 25, Thủ 10; Mèo 4x80, Công 50, Thủ 25; Gấu mèo 4x100, Công 40, Thủ 30; Vẹt nhỏ 3x80, Công 80, Thủ 15; Chim sẻ 10x20, Công 18, Thủ 10; Bồ câu 2x100, Công 0, Thủ 0; Ngỗng 2x150, Công 0, Thủ 20.
 
 <!--/ket-qua-->
 

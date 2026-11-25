@@ -82,6 +82,7 @@ export function hardestHit(): { pct: number; who: string } {
   const ids = ['kien', 'chuot-cong', 'cho', 'soc', 'meo', 'gau-meo', 'vet', 'chim-se', 'bo-cau', 'ngong'];
   let best = { pct: 0, who: '' };
   for (const a of ids) for (const d of ids) {
+    if (speciesById(a).side === speciesById(d).side) continue; // cùng phe thì không bao giờ đánh nhau (ví dụ vẹt nhỏ và bồ câu đều của Trong nhà)
     const s = field();
     const x = spawn(s, a, 'trong-nha', 3, 4), y = spawn(s, d, 'ngoai-vuon', 4, 4);
     if (!canHit(x, y)) continue;
