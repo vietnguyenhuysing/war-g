@@ -4,7 +4,7 @@ import Phaser from 'phaser';
 import { AiAction, applyAction, nextAction } from '../core/ai';
 import { BUILDING, RULES, SIDE_NAME, Side, TERRAIN, other, speciesById } from '../core/data';
 import { DEFAULT_MAP, STAGES, newGame, nextStage, rememberStage } from '../core/maps';
-import { MapDef, fogOf, hintOf } from '../core/mapdef';
+import { MapDef, fogOf, guideNow, hintOf } from '../core/mapdef';
 import {
   Approach, Building, State, Unit, approachTiles, attack, attackTargets, buildable, buildingAt, buy, canCapture, capture, clone, endTurn,
   canBoard, canHit, canSee, dropCargo, dropTiles, forecast, key, maxHp, moveUnit, pathTo, reachable, roundsLeft, sightOf, soCon, sp, threatOf, thuOf, unitAt, wait,
@@ -578,6 +578,7 @@ export class BattleScene extends Phaser.Scene {
   /** Mỗi khung hình: vẽ khung chữ nhật phần đang thấy; thấy trọn bản đồ thì ẩn bản đồ thu nhỏ. */
   update() {
     if (this.slide) { this.wake(); this.stepSlide(); }
+    if (this.handTween) this.wake(); // bàn tay dắt tay đang nhún (D-159)
     if (!this.input.activePointer.isDown && performance.now() - this.lastActive > IDLE_MS) this.game.loop.sleep();
     const m = this.mini, g = this.miniView;
     if (!m || !g || !this.miniBox) return;
@@ -624,6 +625,8 @@ export class BattleScene extends Phaser.Scene {
   redraw() {
     this.wake();
     this.sight = sightOf(this.s, this.viewer); // sương mù: các ô người chơi đang thấy (null là thấy hết)
+    this.handTween?.remove();
+    this.handTween = null;
     this.layer?.destroy();
     this.board?.destroy();
     this.board = this.add.container(0, 0);
@@ -636,6 +639,7 @@ export class BattleScene extends Phaser.Scene {
     this.drawInfo();
     this.drawButtons();
     this.tipRect = null;
+    if (this.mode.k !== 'menu' && this.mode.k !== 'stages') this.drawHand();
     if (this.tip) this.drawTip();
     if (this.mode.k === 'buy') this.drawBuyMenu(this.mode.b);
     if (this.mode.k === 'menu') this.drawMenu();
@@ -764,10 +768,54 @@ export class BattleScene extends Phaser.Scene {
     }
   }
 
+  // ---------- dắt tay ở vòng 1 (D-159) ----------
+  handTween: Phaser.Tweens.Tween | null = null; // bàn tay nhún lên xuống; huỷ mỗi lần vẽ lại
+
+  /** Bước dắt tay đang tới; chỉ khi chơi với máy và người chơi cầm phe Trong nhà. */
+  get guide() { return this.aiSide === 'ngoai-vuon' ? guideNow(BattleScene.startMap ?? DEFAULT_MAP, this.s) : null; }
+
+  /** Lúc dắt tay chỉ nhận đúng chạm của bước đang tới: chọn quân được chỉ, chạm ô được chỉ, chạm địch để đánh. */
+  guideAllows(g: NonNullable<BattleScene['guide']>, x: number, y: number) {
+    const m = this.mode;
+    if (!g.moved) return (m.k === 'idle' && x === g.unit.x && y === g.unit.y) || (m.k === 'select' && m.u === g.unit && x === g.step.to.x && y === g.step.to.y);
+    return m.k === 'target' && m.u === g.unit && m.targets.some(t => t.x === x && t.y === y);
+  }
+
+  guideText(g: NonNullable<BattleScene['guide']>) {
+    const m = this.mode;
+    if (m.k === 'target') return this.info.replace(' Né có thể làm giảm.', ''); // lúc dắt tay không ai né
+    if (m.k === 'action') return 'Đã tới sát chuột. Bấm nút "⚔ Đánh" có bàn tay chỉ.';
+    if (m.k === 'select') return 'Ô xanh là chỗ đi tới được. Chạm ô có bàn tay để tới sát chuột.';
+    const foe = this.s.units.find(u => u.side !== g.unit.side);
+    if (g.i === 0 || !foe) return 'Chuột đang giữ nhà nhỏ. Ba đội kiến cùng đánh là hạ được nó. Chạm vào đội kiến có bàn tay chỉ.';
+    return `${this.info ? this.info + ' ' : ''}Chuột còn ${Math.ceil(foe.hp)} máu. Chạm đội kiến tiếp theo có bàn tay chỉ.`;
+  }
+
+  /** Vẽ bàn tay chỉ vào quân, ô, hoặc nút của bước đang tới. */
+  drawHand() {
+    const g = this.guide, m = this.mode;
+    if (!g) return;
+    const font = { fontFamily: EMOJI, fontSize: '72px', resolution: 2 };
+    let hand: Phaser.GameObjects.Text, dy: number;
+    if (m.k === 'action' || m.k === 'target') { // hàng nút chỉ còn một nút: chỉ xuống nút đó
+      const y = H - BTN_H - GAP;
+      hand = this.add2(this.add.text(BX + VW * 0.72, y + 18, '👇', font).setOrigin(0.5, 1));
+      dy = -16;
+    } else {
+      const p = m.k === 'select' ? g.step.to : g.unit;
+      const { px, py } = this.tileXY(p.x, p.y);
+      this.addB(this.add.rectangle(px + 2, py + 2, TILE - 6, TILE - 6).setOrigin(0).setStrokeStyle(6, 0xffd33d));
+      hand = this.addB(this.add.text(px + TILE * 0.62, py + TILE * 0.55, '👆', font).setOrigin(0.5, 0));
+      dy = 16;
+    }
+    this.handTween = this.tweens.add({ targets: hand, y: hand.y + dy, duration: 450, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+  }
+
   drawInfo() {
     const y0 = BY + VH + GAP;
+    const g = this.guide;
     this.add2(this.add.rectangle(BX, y0, VW, INFO_H, 0x2b3138).setOrigin(0));
-    this.add2(this.add.text(BX + 14, y0 + 10, this.info || 'Chạm quân của mình để đi, chạm nhà gọi quân để gọi quân. Giữ ngón tay 1 giây trên ô để xem thông tin.', {
+    this.add2(this.add.text(BX + 14, y0 + 10, (g ? this.guideText(g) : '') || this.info ||'Chạm quân của mình để đi, chạm nhà gọi quân để gọi quân. Giữ ngón tay 1 giây trên ô để xem thông tin.', {
       ...txt(27, '#e6edf3'), wordWrap: { width: VW - 28 }, lineSpacing: 4, maxLines: 3,
     }));
   }
@@ -793,11 +841,11 @@ export class BattleScene extends Phaser.Scene {
     if (m.k === 'action') return row(this.actionItems(m.u));
     if (m.k === 'drop') return row([['← Quay lại', () => this.backToAction(m.u)]]);
     if (m.k === 'target') {
-      const items: [string, () => void, number?][] = [['← Quay lại', () => this.backToAction(m.u)]];
+      const items: [string, () => void, number?][] = this.guide ? [] : [['← Quay lại', () => this.backToAction(m.u)]]; // dắt tay: chỉ còn nút Đánh (D-159)
       if (m.pick) { const t = m.pick; items.push(['⚔ Đánh!', () => this.doAttack(m.u, t), 0xb62324]); }
       return row(items);
     }
-    const busy = m.k === 'handoff' || m.k === 'ai' || !!this.s.winner;
+    const busy = m.k === 'handoff' || m.k === 'ai' || !!this.s.winner || !!this.guide; // đang dắt tay thì làm theo bàn tay chỉ, chưa kết thúc lượt
     this.button(BX, y, 150, BTN_H, '↶ Hoàn tác', () => this.doUndo(), { enabled: !busy && (this.undo.length > 0 || !!this.pendingUndo), size: 26 });
     this.button(BX + 162, y, 88, BTN_H, '⚠', () => this.toggleThreat(), { color: this.threatOn ? 0x9e2a2b : 0x30363d, enabled: !busy, size: 40 }); // bật tắt vùng nguy hiểm của địch (I-660)
     this.button(BX + 262, y, VW - 262, BTN_H, 'Kết thúc lượt ▶', () => this.endTurn(), { color: 0x238636, enabled: !busy, size: 30 });
@@ -808,6 +856,7 @@ export class BattleScene extends Phaser.Scene {
     const items: [string, () => void, number?][] = [];
     const targets = attackTargets(this.s, u);
     if (targets.length) items.push(['⚔ Đánh', () => this.startTarget(u, targets), 0xb62324]);
+    if (targets.length && this.guide) return items; // dắt tay: chỉ còn nút Đánh (D-159)
     const b = canCapture(this.s, u);
     if (b) items.push([`🚩 Chiếm`, () => this.commit(() => capture(this.s, u), true), 0x9a6700]);
     const drops = dropTiles(this.s, u);
@@ -1016,6 +1065,8 @@ export class BattleScene extends Phaser.Scene {
     if (s.winner || m.k === 'handoff' || m.k === 'buy' || m.k === 'menu' || m.k === 'stages' || m.k === 'ai') return;
     if (this.slide || performance.now() < this.swallowUntil) return;
     if (this.tip && !this.tip.pass) { this.tip = null; return this.redraw(); } // đang mở bảng thông tin: chạm kế tiếp chỉ để tắt bảng, khỏi lỡ tay đi quân (D-142)
+    const g = this.guide;
+    if (g && !this.guideAllows(g, x, y)) return this.redraw(); // dắt tay (D-159): chạm chỗ khác thì không làm gì, bàn tay vẫn chỉ
     const found = unitAt(s, x, y), b = buildingAt(s, x, y);
     const u = found && this.seen(found) ? found : undefined; // quân địch nấp trong sương mù: coi như ô trống
     if (m.k === 'select') {
@@ -1171,7 +1222,7 @@ export class BattleScene extends Phaser.Scene {
     this.pendingUndo = null;
     this.undo = []; // đánh có né theo may rủi nên không hoàn tác được
     const before = { an: sp(a).name, dn: sp(d).name };
-    const r = attack(this.s, a, d);
+    const r = attack(this.s, a, d, this.guide ? () => 0.99 : undefined); // dắt tay: không ai né, 3 đòn chắc chắn hạ chuột như bàn tay hứa (D-159)
     if (r) {
       const parts = [`${before.an} gây ${r.hit.dmg}${r.hit.dodged ? ' (bị né)' : ''}`];
       if (r.back) parts.push(`${before.dn} trả ${r.back.dmg}${r.back.dodged ? ' (né được)' : ''}`);

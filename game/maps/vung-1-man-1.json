@@ -36,17 +36,17 @@
     {
       "sp": "kien",
       "x": 4,
-      "y": 7
-    },
-    {
-      "sp": "kien",
-      "x": 2,
       "y": 6
     },
     {
       "sp": "kien",
-      "x": 7,
-      "y": 5
+      "x": 2,
+      "y": 4
+    },
+    {
+      "sp": "kien",
+      "x": 6,
+      "y": 4
     }
   ],
   "startFood": {
@@ -63,6 +63,41 @@
     "ngoai-vuon": []
   },
   "aiBuy": false,
-  "win": "Chiếm hết nhà",
-  "note": "Màn làm quen (D-064, D-065): 3 đội kiến, 1 đội chuột nấp nhà nhỏ đứng yên không xông ra. Chỉ có nhà nhỏ nên không ai gọi quân. Bếp: tủ bếp ở hàng trên cùng (đồ đạc, gầm tủ), vài ô thảm chùi chân."
+  "win": "Hạ chuột (hoặc chiếm nhà của nó)",
+  "note": "Màn làm quen (D-064, D-065): 3 đội kiến, 1 đội chuột nấp nhà nhỏ đứng yên không xông ra. Chỉ có nhà nhỏ nên không ai gọi quân. Bếp: tủ bếp ở hàng trên cùng (đồ đạc, gầm tủ), vài ô thảm chùi chân. Vòng 1 dắt tay (D-159): bàn tay chỉ lần lượt 3 đội kiến đi tới sát chuột và đánh; 3 đòn là chuột hết quân, hạ hết quân địch là thắng.",
+  "guide": [
+    {
+      "from": {
+        "x": 4,
+        "y": 6
+      },
+      "to": {
+        "x": 4,
+        "y": 3
+      }
+    },
+    {
+      "from": {
+        "x": 2,
+        "y": 4
+      },
+      "to": {
+        "x": 3,
+        "y": 2
+      }
+    },
+    {
+      "from": {
+        "x": 6,
+        "y": 4
+      },
+      "to": {
+        "x": 5,
+        "y": 2
+      }
+    }
+  ],
+  "rules": {
+    "killAll": true
+  }
 }

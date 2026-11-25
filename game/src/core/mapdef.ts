@@ -1,7 +1,7 @@
 // Định dạng file bản đồ (D-114). Công cụ vẽ bản đồ (editor.html) ghi file này vào game/maps/,
 // game đọc file này để dựng trận. Một file là một màn (hoặc một bản riêng của màn, ví dụ bản Khó).
 import { AiMode, BUILDING, BuildingKind, RULES, SIDES, Side, TerrainId, speciesById } from './data';
-import { MapRules, State, loadNew, spawn, startTurn } from './rules';
+import { MapRules, State, Unit, loadNew, spawn, startTurn } from './rules';
 
 export interface MapDef {
   id: string; // tên file, ví dụ "vung-1-man-4" hoặc "vung-1-man-4-kho"
@@ -22,6 +22,7 @@ export interface MapDef {
   fog?: boolean; // sương mù (I-669); không ghi thì theo fogDefault (D-125: không có)
   rules?: MapRules; // luật thắng thua riêng của màn (D-146)
   hints?: MapHint[]; // câu nhắc cho người chơi (phe Trong nhà) đầu lượt của vòng ghi sẵn (D-140)
+  guide?: GuideStep[]; // hướng dẫn dắt tay ở vòng 1 (D-159): lần lượt từng quân đi tới ô chỉ định rồi đánh
   win: string; // điều kiện thắng, ghi bằng lời (core game chỉ chạy "chiếm hết nhà")
   note: string;
 }
@@ -34,6 +35,28 @@ export function hintOf(m: MapDef, s: State, side: Side): string | null {
   if (side !== 'trong-nha') return null;
   const h = m.hints?.find(x => x.round === s.round && !(x.unless && s.units.some(u => u.side === side && u.sp === x.unless)));
   return h ? h.text : null;
+}
+
+/** Một bước dắt tay (D-159): quân của người chơi đứng ở from đi tới ô to, rồi đánh quân địch đứng sát. */
+export interface GuideStep { from: { x: number; y: number }; to: { x: number; y: number } }
+
+/**
+ * Bước dắt tay đang tới, tính lại từ thế cờ nên lưu ván, mở lại vẫn đúng (D-159). Chỉ có ở vòng 1, lượt phe Trong nhà.
+ * Bước i xong khi đã có quân mình đứng ở ô to và đã hành động. moved: quân đã tới ô to, đang chờ đánh.
+ * Thế cờ lệch kịch bản (không thấy quân ở from) thì thôi dắt tay, để người chơi không bị kẹt.
+ */
+export function guideNow(m: MapDef, s: State): { i: number; step: GuideStep; unit: Unit; moved: boolean } | null {
+  if (!m.guide?.length || s.winner || s.round !== 1 || s.side !== 'trong-nha') return null;
+  const mine = (x: number, y: number) => s.units.find(u => u.side === 'trong-nha' && u.x === x && u.y === y);
+  for (let i = 0; i < m.guide.length; i++) {
+    const step = m.guide[i];
+    const at = mine(step.to.x, step.to.y);
+    if (at?.done) continue;
+    if (at) return { i, step, unit: at, moved: true };
+    const u = mine(step.from.x, step.from.y);
+    return u && !u.done ? { i, step, unit: u, moved: false } : null;
+  }
+  return null;
 }
 
 export const TERRAIN_CHAR: Record<TerrainId, string> = { san: '.', tham: 't', gam: 'g', dodac: '#', nuoc: '~' };

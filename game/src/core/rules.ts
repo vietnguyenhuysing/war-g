@@ -44,6 +44,7 @@ export interface MapRules {
   loseIfLostLon?: boolean; // mất hết nhà lớn là thua (màn thủ)
   timeoutLoser?: Side; // hết giới hạn lượt thì phe này thua, không tính hoà (màn câu đố, màn 7)
   winAt?: { x: number; y: number }; // chiếm được nhà ở ô này là thắng (ổ trùm, nhà ở cửa sổ)
+  killAll?: boolean; // hạ hết quân địch (kể cả quân chưa vào trận) là thắng (màn 1, D-159)
 }
 export interface Reserve { sp: string; side: Side; x: number; y: number; ai?: AiMode; from: number; cargo?: string }
 
@@ -313,6 +314,7 @@ export function attack(s: State, att: Unit, def: Unit, rng: Rng = Math.random): 
   for (const k of killed) { leaveCapture(s, k); if (k.cargo) log(s, `${sp(k.cargo).name} trên ${sp(k).name} cũng mất theo`); }
   s.units = s.units.filter(u => u.hp > 0);
   log(s, `${sp(att).name} đánh ${sp(def).name}: -${h.dmg}${h.dodged ? ' (né)' : ''}${back ? `, bị trả -${back.dmg}${back.dodged ? ' (né)' : ''}` : ''}`);
+  if (killed.length) checkKillAll(s); // màn "hạ hết quân địch là thắng" (D-159); không gọi checkWin vì đánh không đổi chủ nhà
   return { hit: h, back, killed };
 }
 
@@ -434,7 +436,16 @@ export function checkWin(s: State) {
   if (s.winner) return;
   const r = s.rules, w = r?.winAt && buildingAt(s, r.winAt.x, r.winAt.y);
   if (w && w.owner === 'trong-nha') { s.winner = 'trong-nha'; log(s, `Chiếm được ${BUILDING[w.kind].name}: thắng!`); return; }
+  checkKillAll(s);
   if (r?.loseIfLostLon && !holdsLon(s, 'trong-nha')) { s.winner = 'ngoai-vuon'; log(s, 'Mất nhà lớn: thua'); }
+}
+
+/** Màn có luật killAll (D-159): phe Ngoài vườn hết quân, kể cả quân chưa vào trận, thì phe Trong nhà thắng. */
+export function checkKillAll(s: State) {
+  if (s.winner || !s.rules?.killAll) return;
+  if (s.units.some(u => u.side === 'ngoai-vuon') || s.reserve?.some(q => q.side === 'ngoai-vuon')) return;
+  s.winner = 'trong-nha';
+  log(s, 'Hạ hết quân địch: thắng!');
 }
 
 export const clone = (s: State): State => structuredClone(s);

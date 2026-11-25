@@ -140,6 +140,24 @@ describe('màn 3: Dấu chân trên thảm', () => {
   });
 });
 
+describe('dắt tay màn 1 (D-159)', () => {
+  it('vòng 1 làm theo 3 bước: mỗi kiến tới được ô chỉ định, 3 đòn không né hạ chuột, hạ hết quân địch là thắng', async () => {
+    const { guideNow } = await import('../src/core/mapdef');
+    const { moveUnit, reachable } = await import('../src/core/rules');
+    const s = newGame(man1);
+    for (let i = 0; i < 3; i++) {
+      const g = guideNow(man1, s)!;
+      expect(g.i).toBe(i);
+      expect(reachable(s, g.unit).has(`${g.step.to.x},${g.step.to.y}`), `bước ${i}`).toBe(true);
+      moveUnit(s, g.unit, g.step.to.x, g.step.to.y);
+      const foe = s.units.find(u => u.side === 'ngoai-vuon')!;
+      attack(s, g.unit, foe, noDodge);
+    }
+    expect(s.winner).toBe('trong-nha');
+    expect(guideNow(man1, s)).toBeNull();
+  });
+});
+
 describe('câu nhắc của màn (D-140)', () => {
   it('màn 3: vòng 1 và 2 nhắc gọi chó cho người chơi; đã có chó, sang vòng 3 hay là phe máy thì không nhắc', () => {
     const s = newGame(man3);
