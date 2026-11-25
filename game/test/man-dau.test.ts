@@ -140,6 +140,38 @@ describe('màn 3: Dấu chân trên thảm', () => {
   });
 });
 
+describe('quân vào trận đi vào từ mép bản đồ (D-161)', () => {
+  it('sóc màn 3: đường bắt đầu một ô ngoài mép, mỗi bước sang ô kề, qua ô sóc đi được, dừng ở chỗ đứng', async () => {
+    const { entryPath, moveCost } = await import('../src/core/rules');
+    const s = newGame(man3);
+    s.round = 3;
+    const [soc] = arrive(s);
+    expect(soc.sp).toBe('soc');
+    const p = entryPath(s, soc);
+    const first = p[0], last = p[p.length - 1];
+    expect(first.x < 0 || first.y < 0 || first.x >= s.w || first.y >= s.h, 'bắt đầu ngoài bản đồ').toBe(true);
+    expect(last).toEqual({ x: soc.x, y: soc.y });
+    for (let i = 1; i < p.length; i++) {
+      expect(Math.abs(p[i].x - p[i - 1].x) + Math.abs(p[i].y - p[i - 1].y)).toBe(1);
+      expect(moveCost(s, speciesById('soc').kieuDi, p[i].x, p[i].y), `ô (${p[i].x},${p[i].y})`).not.toBeNull();
+    }
+    expect(p.length).toBe(4); // sóc ở hàng 2: vào từ mép trên, đi 3 ô
+  });
+
+  it('mọi quân vào trận muộn ở 10 màn đều có đường vào hợp lệ', async () => {
+    const { entryPath } = await import('../src/core/rules');
+    for (const m of STAGES) {
+      const s = newGame(m);
+      s.round = 99;
+      for (const u of arrive(s)) {
+        const p = entryPath(s, u);
+        expect(p[p.length - 1], `${m.id} ${u.sp}`).toEqual({ x: u.x, y: u.y });
+        for (let i = 1; i < p.length; i++) expect(Math.abs(p[i].x - p[i - 1].x) + Math.abs(p[i].y - p[i - 1].y), `${m.id} ${u.sp}`).toBe(1);
+      }
+    }
+  });
+});
+
 describe('dắt tay màn 1 (D-159)', () => {
   it('vòng 1 làm theo 3 bước: mỗi kiến tới được ô chỉ định, 3 đòn không né hạ chuột, hạ hết quân địch là thắng', async () => {
     const { guideNow } = await import('../src/core/mapdef');

@@ -6,7 +6,7 @@ import { BUILDING, RULES, SIDE_NAME, Side, TERRAIN, other, speciesById } from '.
 import { DEFAULT_MAP, STAGES, newGame, nextStage, rememberStage } from '../core/maps';
 import { MapDef, fogOf, guideNow, hintOf } from '../core/mapdef';
 import {
-  Approach, Building, State, Unit, approachTiles, attack, attackTargets, buildable, buildingAt, buy, canCapture, capture, clone, endTurn,
+  Approach, Building, State, Unit, approachTiles, attack, attackTargets, buildable, buildingAt, buy, canCapture, capture, clone, endTurn, entryPath,
   canBoard, canHit, canSee, dropCargo, dropTiles, forecast, key, maxHp, moveUnit, pathTo, reachable, roundsLeft, sightOf, soCon, sp, threatOf, thuOf, unitAt, wait,
 } from '../core/rules';
 
@@ -35,6 +35,8 @@ const MODE_KEY = 'bay-thu-che-do'; // 'may' hoặc 'hai-nguoi': lần chọn g�
 const IDLE_MS = 600; // không có thao tác quá lâu chừng này thì vòng vẽ nghỉ (I-641)
 const SLIDE_STEP_MS = 90; // quân trượt qua một ô mất chừng này (I-668)
 const SLIDE_MAX_MS = 600; // đường dài thì đi nhanh hơn để tổng thời gian không quá chừng này
+const ARRIVE_STEP_MS = 170; // quân mới tới đi vào từ mép bản đồ chậm hơn để người chơi kịp thấy (D-161)
+const ARRIVE_MAX_MS = 1800;
 const PT_MIN = 34, PT_START = 48, PT_MAX = 72; // cỡ ô nhỏ nhất, lúc vào trận, lớn nhất (điểm trên màn hình)
 const FONT = '"Segoe UI", Roboto, "Noto Sans", sans-serif';
 const EMOJI = '"Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif';
@@ -168,6 +170,18 @@ export class BattleScene extends Phaser.Scene {
   arrivalNote(logFrom: number) {
     const a = this.s.log.slice(logFrom).filter(l => l.includes('xuất hiện'));
     return a.length ? ` ${a.join('. ')}!` : '';
+  }
+
+  /** Quân vừa vào trận (có trong ván, không có trong before) đi từ ngoài mép bản đồ tới chỗ đứng, lần lượt từng con, khung nhìn đi theo (D-161). Chạm màn hình thì tới nơi ngay. */
+  playArrivals(before: Set<number>, then: () => void) {
+    const list = this.s.units.filter(u => !before.has(u.uid) && this.seenNow(u)); // quân địch trong sương mù thì không lộ
+    const next = (i: number): void => {
+      if (i >= list.length) return then();
+      const u = list[i];
+      if (!this.s.units.includes(u)) return next(i + 1);
+      this.startSlide(u, entryPath(this.s, u), { x: u.x, y: u.y }, () => { this.redraw(); next(i + 1); }, true, ARRIVE_STEP_MS, ARRIVE_MAX_MS);
+    };
+    next(0);
   }
 
   // ---- chỉ vẽ khi có thay đổi (I-641) ----
@@ -316,9 +330,9 @@ export class BattleScene extends Phaser.Scene {
    * Cho quân trượt dọc đường path (từng ô), xong thì gọi done. Luật không biết gì về hiệu ứng: chỉ là hình vẽ dời theo thời gian.
    * base là ô mà quân đang được vẽ ở đó. Tắt hiệu ứng (?anim=0), đường chỉ có một ô thì gọi done ngay.
    */
-  startSlide(u: Unit, path: { x: number; y: number }[] | null, base: { x: number; y: number }, done: () => void, follow = false) {
+  startSlide(u: Unit, path: { x: number; y: number }[] | null, base: { x: number; y: number }, done: () => void, follow = false, stepMs = SLIDE_STEP_MS, maxMs = SLIDE_MAX_MS) {
     if (!BattleScene.animOn || !path || path.length < 2) return done();
-    const k = BattleScene.slideScale, per = Math.min(SLIDE_STEP_MS * k, (SLIDE_MAX_MS * k) / (path.length - 1));
+    const k = BattleScene.slideScale, per = Math.min(stepMs * k, (maxMs * k) / (path.length - 1));
     const sl = { uid: u.uid, path, base, t0: performance.now(), per, follow, done };
     this.slide = sl;
     this.wake();
@@ -427,6 +441,7 @@ export class BattleScene extends Phaser.Scene {
     const s = this.s, t = this.aiTally;
     this.aiToken++;
     const logFrom = s.log.length;
+    const before = new Set(s.units.map(u => u.uid));
     endTurn(s);
     const parts: string[] = [];
     if (t.att) parts.push(`${t.att} đòn đánh`);
@@ -439,6 +454,7 @@ export class BattleScene extends Phaser.Scene {
     this.focusHome();
     this.setMode({ k: 'idle' });
     this.saveGame();
+    this.playArrivals(before, () => undefined); // hiện dòng báo trước, rồi quân mới tới đi vào từ mép bản đồ (D-161)
   }
 
   /** Số đo bố cục, cho bài thử giao diện tự động (game/e2e) tính chỗ chạm. */
@@ -1277,18 +1293,19 @@ export class BattleScene extends Phaser.Scene {
     this.undo = [];
     this.pendingUndo = null;
     const logFrom = this.s.log.length;
+    const before = new Set(this.s.units.map(u => u.uid));
     endTurn(this.s);
     this.info = (this.hintNote() + this.arrivalNote(logFrom)).trim();
     if (this.aiSide) { // chơi với máy: không cần màn chuyền máy; tới lượt máy thì máy chạy
       if (this.s.side !== this.aiSide) this.focusHome();
       this.setMode({ k: 'idle' });
       this.saveGame();
-      this.maybeRunAi();
+      this.playArrivals(before, () => this.maybeRunAi()); // quân mới tới đi vào trước rồi máy mới chơi (D-161)
       return;
     }
     this.focusHome();
-    this.setMode({ k: 'handoff' });
     this.saveGame();
+    this.playArrivals(before, () => this.setMode({ k: 'handoff' }));
   }
   confirmEnd = false;
 

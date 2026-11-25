@@ -378,6 +378,40 @@ export function loadNew(s: State, t: Unit, id: string): Unit | null {
 }
 
 /** Quân chờ sẵn tới vòng của nó thì vào trận ở ô đặt (D-135); ô đang có quân đứng thì chờ tới lượt sau. Trả về các quân vừa vào. */
+/**
+ * Đường vào trận của quân mới tới (D-161): từ ngoài mép bản đồ một ô, qua ô mép gần nhất, đi theo ô loài đó đi được tới chỗ đứng.
+ * Chỉ để vẽ cảnh quân đi vào (không tốn bước, bỏ qua quân khác). Ô mép gần nhất tính theo số ô phải đi; không có đường thì vào thẳng từ mép gần nhất.
+ */
+export function entryPath(s: State, u: Unit): { x: number; y: number }[] {
+  const kieu = sp(u).kieuDi;
+  const edge = (x: number, y: number) => x === 0 || y === 0 || x === s.w - 1 || y === s.h - 1;
+  const prev = new Map<string, string | null>([[key(u.x, u.y), null]]);
+  const q: [number, number][] = [[u.x, u.y]];
+  let end: [number, number] | null = edge(u.x, u.y) ? [u.x, u.y] : null;
+  for (let i = 0; i < q.length && !end; i++) {
+    const [x, y] = q[i];
+    for (const [dx, dy] of [[0, -1], [1, 0], [0, 1], [-1, 0]]) {
+      const nx = x + dx, ny = y + dy, k = key(nx, ny);
+      if (!inside(s, nx, ny) || prev.has(k) || moveCost(s, kieu, nx, ny) === null) continue;
+      prev.set(k, key(x, y));
+      if (edge(nx, ny)) { end = [nx, ny]; break; }
+      q.push([nx, ny]);
+    }
+  }
+  if (!end) { // bị vây kín: vào thẳng từ mép gần nhất
+    const d = [[u.y, 0, -1], [s.w - 1 - u.x, 1, 0], [s.h - 1 - u.y, 0, 1], [u.x, -1, 0]].sort((a, b) => a[0] - b[0])[0];
+    end = [u.x + d[1] * d[0], u.y + d[2] * d[0]];
+  }
+  const path: { x: number; y: number }[] = [];
+  for (let k: string | null | undefined = key(end[0], end[1]); k; k = prev.get(k)) { const [x, y] = k.split(',').map(Number); path.push({ x, y }); }
+  if (path[path.length - 1].x !== u.x || path[path.length - 1].y !== u.y) { // nhánh bị vây kín: nối thẳng tới chỗ đứng
+    for (let p = path[path.length - 1]; p.x !== u.x || p.y !== u.y;) { p = { x: p.x + Math.sign(u.x - p.x), y: p.y + Math.sign(u.y - p.y) }; path.push(p); }
+  }
+  const [ex, ey] = end, out = { x: ex, y: ey };
+  if (ex === 0) out.x = -1; else if (ex === s.w - 1) out.x = s.w; else if (ey === 0) out.y = -1; else out.y = s.h; // một ô ngoài mép
+  return [out, ...path];
+}
+
 export function arrive(s: State): Unit[] {
   const out: Unit[] = [];
   if (!s.reserve?.length) return out;
