@@ -216,6 +216,7 @@ Số đơn vị ghi theo đội đủ quân. "Gọi được" là binh chủng m
 | Thắng | Chiếm hết 3 nhà trong 8 lượt; quá 8 lượt là thua |
 | Giới hạn lượt | 8 (quá 8 lượt là thua) |
 | Dạy | Màn câu đố: đúng đơn vị đánh đúng mục tiêu, đúng thứ tự (xe tăng đánh xe jeep, trực thăng đánh xe tăng, xe jeep đánh trực thăng), và để kiến sống sót đi chiếm |
+| Lời giải (I-684) | Tính bằng bộ giải game/scripts/giai-man-7.ts (mỗi lượt thử 40 cách đi, mỗi cách đánh thử 10 lần tới hết ván): thắng 19/20 ván, gần như đều xong đúng ở vòng 8, nên màn rất sát giờ. Thứ tự: vòng 1 chó lao lên đánh sóc trước, mèo tiến sát nhà nhỏ giữa (6,10); vòng 2 mèo đánh nốt sóc, một đội kiến vào nhà (6,10) chiếm (xong vòng 3); vòng 3 và 4 vẹt nhỏ và mèo dồn đánh gấu mèo, vẹt sang đánh chim sẻ, kiến đánh chuột; vòng 5 và 6 kiến chiếm nhà (2,6); vòng 7 và 8 kiến chiếm nhà (4,2) sau khi mèo đánh chuột giữ nhà đó. Toạ độ đếm từ 1 như dòng thông tin trong game. Câu nhắc vòng 1 hiện ghi "chó đánh chim sẻ", khác lời giải (chó đánh sóc trước) |
 | Ghi chú thiết kế | Có một lời giải gọn đã tính trước; hoàn tác nước đi (I-043) giúp thử lại không bực. Lời giải phải tính lại theo số mới: mèo không thắng nổi gấu mèo đủ quân, nên gấu mèo phải do vẹt nhỏ lo (I-515) |
 
 ### Màn 8: Bồn tắm chia đôi
