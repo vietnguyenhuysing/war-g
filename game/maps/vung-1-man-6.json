@@ -25,40 +25,90 @@
   "buildings": [
     {
       "kind": "to",
+      "x": 1,
+      "y": 8,
+      "owner": null
+    },
+    {
+      "kind": "to",
+      "x": 8,
+      "y": 8,
+      "owner": null
+    },
+    {
+      "kind": "xang",
+      "x": 2,
+      "y": 5,
+      "owner": null
+    },
+    {
+      "kind": "xang",
+      "x": 7,
+      "y": 6,
+      "owner": null
+    },
+    {
+      "kind": "xang",
+      "x": 2,
+      "y": 7,
+      "owner": null
+    },
+    {
+      "kind": "lon",
       "x": 4,
       "y": 0,
       "owner": "ngoai-vuon"
     },
     {
-      "kind": "nho",
+      "kind": "lon",
+      "x": 4,
+      "y": 12,
+      "owner": "trong-nha"
+    },
+    {
+      "kind": "to",
+      "x": 0,
+      "y": 7,
+      "owner": null
+    },
+    {
+      "kind": "to",
+      "x": 9,
+      "y": 4,
+      "owner": null
+    },
+    {
+      "kind": "to",
       "x": 1,
       "y": 11,
       "owner": "trong-nha"
     },
     {
-      "kind": "nho",
+      "kind": "to",
       "x": 8,
       "y": 11,
       "owner": "trong-nha"
     },
     {
       "kind": "lon",
-      "x": 5,
-      "y": 12,
-      "owner": "trong-nha"
+      "x": 1,
+      "y": 3,
+      "owner": "ngoai-vuon"
+    },
+    {
+      "kind": "lon",
+      "x": 8,
+      "y": 3,
+      "owner": "ngoai-vuon"
+    },
+    {
+      "kind": "xang",
+      "x": 7,
+      "y": 4,
+      "owner": "ngoai-vuon"
     }
   ],
   "units": [
-    {
-      "sp": "chuot-cong",
-      "x": 3,
-      "y": 1
-    },
-    {
-      "sp": "soc",
-      "x": 6,
-      "y": 1
-    },
     {
       "sp": "chim-se",
       "x": 2,
@@ -72,8 +122,14 @@
       "from": 3
     },
     {
-      "sp": "chuot-cong",
-      "x": 5,
+      "sp": "chim-se",
+      "x": 3,
+      "y": 0,
+      "from": 5
+    },
+    {
+      "sp": "chim-se",
+      "x": 6,
       "y": 0,
       "from": 5
     },
@@ -88,7 +144,27 @@
       "y": 10
     },
     {
-      "sp": "cho",
+      "sp": "chuot-cong",
+      "x": 3,
+      "y": 1
+    },
+    {
+      "sp": "chuot-cong",
+      "x": 6,
+      "y": 1
+    },
+    {
+      "sp": "soc",
+      "x": 2,
+      "y": 1
+    },
+    {
+      "sp": "soc",
+      "x": 7,
+      "y": 1
+    },
+    {
+      "sp": "meo",
       "x": 4,
       "y": 10
     },
@@ -96,6 +172,26 @@
       "sp": "meo",
       "x": 5,
       "y": 10
+    },
+    {
+      "sp": "cho",
+      "x": 0,
+      "y": 11
+    },
+    {
+      "sp": "cho",
+      "x": 9,
+      "y": 11
+    },
+    {
+      "sp": "gau-meo",
+      "x": 4,
+      "y": 2
+    },
+    {
+      "sp": "gau-meo",
+      "x": 5,
+      "y": 2
     }
   ],
   "startFood": {
@@ -129,12 +225,15 @@
     "winAt": {
       "x": 4,
       "y": 0
+    },
+    "enemyBuildFrom": {
+      "Trực thăng": 3
     }
   },
   "hints": [
     {
       "round": 1,
-      "text": "Giữ nhà lớn qua 10 lượt là thắng, mất nhà lớn là thua. Chiếm nhà to ở cửa sổ thì thắng sớm."
+      "text": "Giữ nhà lớn qua 10 lượt là thắng, mất nhà lớn là thua. Chiếm nhà lớn ở cửa sổ thì thắng sớm."
     },
     {
       "round": 2,
@@ -142,8 +241,8 @@
     },
     {
       "round": 4,
-      "text": "Vòng sau thêm một đội chuột vào từ cửa sổ."
+      "text": "Vòng sau thêm 2 đội chim sẻ bay vào từ cửa sổ."
     }
   ],
-  "note": "Màn phòng thủ đầu tiên (vung-1.md màn 6, D-146). Địch tới từng đợt: chuột và sóc từ đầu, 2 chim sẻ vòng 3, thêm chuột vòng 5. Máy không gọi quân."
+  "note": "Màn phòng thủ đầu tiên (vung-1.md màn 6, D-146). Địch tới từng đợt: chuột và sóc từ đầu, 2 chim sẻ vòng 3, thêm 2 chim sẻ vòng 5 (D-169). Máy gọi quân; chỉ gọi được chim sẻ từ vòng 3, sau khi đợt chim sẻ đầu bay vào (D-169)."
 }

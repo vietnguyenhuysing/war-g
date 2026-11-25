@@ -45,6 +45,7 @@ export interface MapRules {
   timeoutLoser?: Side; // hết giới hạn lượt thì phe này thua, không tính hoà (màn câu đố, màn 7)
   winAt?: { x: number; y: number }; // chiếm được nhà ở ô này là thắng (ổ trùm, nhà ở cửa sổ)
   killAll?: boolean; // hạ hết quân địch (kể cả quân chưa vào trận) là thắng (màn 1, D-159)
+  enemyBuildFrom?: Record<string, number>; // binh chủng -> vòng: phe Ngoài vườn chỉ gọi được binh chủng này từ vòng đó (màn 6: chim sẻ sau khi viện quân chim sẻ bay vào, D-169)
 }
 export interface Reserve { sp: string; side: Side; x: number; y: number; ai?: AiMode; from: number; cargo?: string }
 
@@ -351,7 +352,8 @@ export function wait(s: State, u: Unit) { if (u.side === s.side) u.done = true; 
 // ---------- Gọi quân ----------
 export function buildable(s: State, b: Building): Species[] {
   if (!BUILDING[b.kind].build || b.owner !== s.side || unitAt(s, b.x, b.y)) return [];
-  return SPECIES.filter(x => x.side === s.side && !x.boss && s.canBuild[s.side].includes(x.kind) && !RULES.khongGoi.includes(x.kind));
+  const from = s.side === 'ngoai-vuon' ? s.rules?.enemyBuildFrom : undefined; // D-169
+  return SPECIES.filter(x => x.side === s.side && !x.boss && s.canBuild[s.side].includes(x.kind) && !RULES.khongGoi.includes(x.kind) && (from?.[x.kind] ?? 0) <= s.round);
 }
 
 export function buy(s: State, b: Building, id: string): Unit | null {

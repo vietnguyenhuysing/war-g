@@ -209,3 +209,23 @@ describe('máy hiểu luật riêng của màn (D-167)', () => {
     expect(s.winner).toBe('ngoai-vuon');
   });
 });
+
+describe('máy chỉ gọi được binh chủng từ vòng ghi trong luật màn (D-169)', () => {
+  it('màn 6: nhà lớn của máy chưa gọi được chim sẻ ở vòng 1, 2; từ vòng 3 thì gọi được', () => {
+    const s = newGame(man6);
+    s.side = 'ngoai-vuon';
+    const b = s.buildings.find(x => x.kind === 'lon' && x.owner === 'ngoai-vuon' && !unitAt(s, x.x, x.y))!;
+    expect(b, 'có nhà lớn trống của máy').toBeTruthy();
+    for (const r of [1, 2]) { s.round = r; expect(buildable(s, b).map(x => x.id), `vòng ${r}`).not.toContain('chim-se'); }
+    s.round = 3;
+    expect(buildable(s, b).map(x => x.id)).toContain('chim-se');
+    expect(buildable(s, b).map(x => x.id)).toContain('chuot-cong');
+  });
+
+  it('màn 6: đợt vòng 5 là 2 đội chim sẻ; bảng luật báo máy gọi chim sẻ từ vòng 3', async () => {
+    const { rulesBrief } = await import('../src/core/mapdef');
+    const late = man6.units.filter(u => u.from === 5);
+    expect(late.map(u => u.sp)).toEqual(['chim-se', 'chim-se']);
+    expect(rulesBrief(man6, newGame(man6))!.waves.join(' ')).toMatch(/Từ vòng 3 địch gọi thêm được chim sẻ/);
+  });
+});

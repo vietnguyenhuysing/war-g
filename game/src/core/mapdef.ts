@@ -1,6 +1,6 @@
 // Định dạng file bản đồ (D-114). Công cụ vẽ bản đồ (editor.html) ghi file này vào game/maps/,
 // game đọc file này để dựng trận. Một file là một màn (hoặc một bản riêng của màn, ví dụ bản Khó).
-import { AiMode, BUILDING, BuildingKind, RULES, SIDES, Side, TerrainId, speciesById } from './data';
+import { AiMode, BUILDING, BuildingKind, RULES, SIDES, SPECIES, Side, TerrainId, speciesById } from './data';
 import { MapRules, State, Unit, loadNew, spawn, startTurn } from './rules';
 
 export interface MapDef {
@@ -86,6 +86,10 @@ export function rulesBrief(m: MapDef, s: State): { title: string; win: string[];
   }
   for (const [round, g] of [...byRound].sort((a, b) => a[0] - b[0])) {
     waves.push(`Vòng ${round}: ` + [...g].map(([id, n]) => `${n} ${speciesById(id).name.toLowerCase()}`).join(', '));
+  }
+  for (const [kind, round] of Object.entries(r.enemyBuildFrom ?? {}).sort((a, b) => a[1] - b[1])) { // D-169
+    const names = SPECIES.filter(x => x.side === 'ngoai-vuon' && x.kind === kind).map(x => x.name.toLowerCase()).join(', ');
+    waves.push(`Từ vòng ${round} địch gọi thêm được ${names || kind.toLowerCase()}.`);
   }
   return { title: m.stage ? `Màn ${m.stage}: ${m.name}` : m.name, win, lose, waves };
 }
