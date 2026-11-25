@@ -133,6 +133,7 @@ Số đơn vị ghi theo đội đủ quân. "Gọi được" là binh chủng m
 | Lương thực đầu màn | Lượt 1 nhận 3.000 (nhà lớn), địch cũng vậy (D-073) |
 | Thắng | Chiếm hết nhà |
 | Giới hạn lượt | 99 |
+| Câu nhắc | Vòng 1 đến 4 nhắc gọi quân: chạm nhà lớn để gọi kiến, chiếm nhà to, nhà có quân đứng thì không gọi được, còn lương thực thì gọi (D-158) |
 | Dạy | Gọi quân bằng lương thực: nhà nào cho bao nhiêu lương thực, gọi quân ở nhà lớn và nhà to. Lấy nhanh nhà gần để có thêm lương thực, rồi tranh nhà ở giữa |
 | Ghi chú thiết kế | Màn đầu tiên hai bên bắt đầu ngang nhau, như một ván đấu thật. Kiến rẻ (giá 1.000) và chiếm nhanh (trừ 30 máu nhà mỗi lượt, chuột 15) nên người chơi lấy nhà giữa trước nếu chịu đi sớm. Chuột đắt hơn nhưng một đội chuột hạ được hai đội kiến, nên vẫn phải bu đông như màn 1. Nhà to ở giữa gọi được quân: ai giữ nó thì gọi quân sát tiền tuyến |
 

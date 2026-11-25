@@ -154,6 +154,15 @@ describe('câu nhắc của màn (D-140)', () => {
     expect(hintOf(man3, s, 'trong-nha')).toBeNull();
   });
 
+  it('màn 2: vòng 1 đến 4 nhắc gọi quân cho người chơi (D-158); phe máy và từ vòng 5 thì không nhắc', () => {
+    const s = newGame(man2);
+    expect(hintOf(man2, s, 'trong-nha')).toMatch(/gọi kiến/);
+    expect(hintOf(man2, s, 'ngoai-vuon')).toBeNull();
+    for (const r of [2, 3, 4]) { s.round = r; expect(hintOf(man2, s, 'trong-nha'), `vòng ${r}`).toMatch(/gọi quân/); }
+    s.round = 5;
+    expect(hintOf(man2, s, 'trong-nha')).toBeNull();
+  });
+
   it('màn không ghi câu nhắc thì không nhắc', () => {
     expect(hintOf(man4, newGame(man4), 'trong-nha')).toBeNull();
   });

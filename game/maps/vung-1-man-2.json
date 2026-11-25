@@ -117,5 +117,23 @@
   },
   "aiBuy": true,
   "win": "Chiếm hết nhà",
-  "note": "Dạy gọi quân (D-064): mình 3 đội kiến, địch 2 đội chuột (D-136), mỗi bên nhà lớn; nhà nhỏ sát mỗi bên còn trống, lấy nhanh để có thêm lương thực. Giữa là bàn ăn: ghế (đồ đạc) bao quanh, hai lối vào đối xứng, dưới gầm bàn có nhà to và 2 nhà nhỏ trung lập. Bản đồ đối xứng xoay quanh tâm (4,6)."
+  "note": "Dạy gọi quân (D-064): mình 3 đội kiến, địch 2 đội chuột (D-136), mỗi bên nhà lớn; nhà nhỏ sát mỗi bên còn trống, lấy nhanh để có thêm lương thực. Giữa là bàn ăn: ghế (đồ đạc) bao quanh, hai lối vào đối xứng, dưới gầm bàn có nhà to và 2 nhà nhỏ trung lập. Bản đồ đối xứng xoay quanh tâm (4,6). Câu nhắc gọi quân vòng 1 đến 4 (D-158).",
+  "hints": [
+    {
+      "round": 1,
+      "text": "Chạm nhà lớn của mình để gọi kiến (1.000 lương thực). Máy cũng gọi chuột mỗi lượt: đừng để quân mình ít hơn."
+    },
+    {
+      "round": 2,
+      "text": "Chiếm nhà to (🏡): thêm lương thực và thêm chỗ gọi quân."
+    },
+    {
+      "round": 3,
+      "text": "Nhà có quân đứng thì không gọi quân được: đi ra rồi mới gọi."
+    },
+    {
+      "round": 4,
+      "text": "Còn lương thực thì gọi quân. Bu 3 kiến vào 1 chuột là hạ chắc."
+    }
+  ]
 }
