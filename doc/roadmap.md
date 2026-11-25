@@ -48,7 +48,7 @@ Gộp phase 0 và phase 1: một ván trọn vẹn trên bản đồ màn 4 vùn
 | Tính theo nâng cấp đầy ở vùng 1 (D-156) | xong: 18/18 mục tiêu đạt; "2 kiến hạ 1 chuột" chỉ đúng ở bản Dễ hoặc Thường đã nâng đầy |
 | Giả lập màn 2, 3, 4 (npm run gia-lap); màn 3 cho máy gọi quân (D-157) | xong: gọi quân đều tay thắng cả ba màn, không gọi quân thì thua; chờ chủ dự án chơi thử màn 3 |
 | Câu nhắc gọi quân màn 2 (D-158) | xong: vòng 1 đến 4, đã xem trong game ở khung điện thoại hẹp; chờ chủ dự án chơi thử |
-| Dắt tay màn 1 (D-159) | xong: chơi thử trên trình duyệt, 97 bài thử qua; chưa có bài thử e2e cho dắt tay; chờ chủ dự án chơi thử |
+| Dắt tay màn 1 (D-159), khoá bản đồ màn 1 (D-160) | xong: chơi thử trên trình duyệt, bài thử luật và e2e (3 cỡ điện thoại) qua; thử lưu đè màn 1 bị từ chối; chờ chủ dự án chơi thử |
 | Sương mù chỉ ở một số màn, mặc định không có (D-125, thay D-124) | xong, bài thử đổi theo; màn 4 trở lại không có sương mù |
 | Mọi màn có sương mù trừ màn 1, 2 vùng 1 (D-124, đã bị D-125 thay) | xong, 1 bài luật và 1 bài giao diện x 3 cỡ điện thoại; Claude đã xem màn 4 mở lại ván dở có sương mù |
 | Sương mù (I-669 đến I-672, I-663, D-123) | xong, 7 bài luật, 2 bài cho máy và 6 bài giao diện x 3 cỡ điện thoại; Claude đã xem trong trình duyệt. Màn 4 chưa bật sương mù: bật ở công cụ vẽ bản đồ |

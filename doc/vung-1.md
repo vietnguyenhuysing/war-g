@@ -109,15 +109,16 @@ Số đơn vị ghi theo đội đủ quân. "Gọi được" là binh chủng m
 | Mục | Nội dung |
 |---|---|
 | Chuyện | Bát cơm của cả nhà sáng nào cũng trống trơn. Đàn kiến lần theo vụn cơm và gặp một đám chuột |
-| Bản đồ | Bếp: sàn, vài ô thảm chùi chân, gầm tủ bếp. Bản đồ nhỏ, hai bên cách nhau 5 hàng. Đã vẽ (D-134): 8 x 10, game/maps/vung-1-man-1.json |
-| Mình có sẵn | 3 đội kiến (D-065) |
+| Bản đồ | Bếp: sàn, vài ô thảm chùi chân, gầm tủ bếp. Bản đồ nhỏ, hai bên cách nhau 5 hàng. Đã vẽ (D-134): 8 x 10, game/maps/vung-1-man-1.json. Đã khoá, công cụ vẽ bản đồ không lưu đè được (D-160) |
+| Mình có sẵn | 3 đội kiến (D-065), đứng ở (4,6), (2,4), (6,4) để vòng 1 cả ba tới sát chuột (D-159) |
 | Gọi được | Không. Màn này chỉ có nhà nhỏ, nhà nhỏ không gọi được quân, nên không bên nào gọi thêm (D-064) |
 | Địch | 1 đội chuột đủ quân (15 cá thể) nấp trong nhà nhỏ, đứng giữ nhà, không xông ra (D-065) |
 | Nhà | 1 nhà nhỏ của địch (chuột đang giữ) (D-141; bản đầu thêm 2 nhà trống) |
 | Lương thực đầu màn | 0 |
-| Thắng | Chiếm hết nhà |
+| Thắng | Hạ hết quân địch (D-159) hoặc chiếm hết nhà |
 | Giới hạn lượt | 99 |
-| Dạy | Chạm đơn vị, chạm ô để đi, chạm địch để đánh, lệnh chiếm. Bu đông: ba đội kiến cùng đánh thì hạ được một đội chuột. Hướng dẫn ngay trong màn, mỗi lần một bước (I-162) |
+| Dắt tay | Vòng 1 bàn tay chỉ lần lượt 3 đội kiến: chọn kiến, chạm ô sát chuột, bấm Đánh, bấm Đánh!. Chạm chỗ khác không có tác dụng; Hoàn tác và Kết thúc lượt tắt; lúc dắt tay không ai né nên 3 đòn chắc chắn hạ chuột (D-159) |
+| Dạy | Chạm đơn vị, chạm ô để đi, chạm địch để đánh (lệnh chiếm chuyển sang màn 2 vì hạ chuột là thắng, D-159). Bu đông: ba đội kiến cùng đánh thì hạ được một đội chuột. Hướng dẫn ngay trong màn, mỗi lần một bước (I-162) |
 | Ghi chú thiết kế | Giả lập bằng tools/sim-man-1.js (I-499). 3 đội kiến áp sát và đánh trước: thắng 100%, không mất đội nào. Nếu người chơi đi lỡ vào tầm để chuột đánh trước: vẫn thắng 100% nhưng mất khoảng 1 đội kiến, tức là bị phạt mà không thua. Chỉ 2 đội kiến thì đánh trước vẫn thắng 100%, nhưng để chuột đánh trước chỉ thắng 70%: quá gắt cho màn đầu |
 
 ### Màn 2: Tranh bàn ăn

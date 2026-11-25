@@ -33,14 +33,13 @@ test('đổi màn rồi quay lại thì ván dở của màn cũ vẫn còn', as
   await openGame(page, '/?ai=1&aiMs=0');
   await pickStage(page, 0);
   await expectMode(page, 'idle');
-  // Một con kiến bất kỳ đi lên một ô (chỗ đứng do chủ dự án đặt, hay đổi): tìm ô trống ngay trên nó
-  const k = (await snap(page)).units.find(u => u.sp === 'kien' && u.y > 0)!;
-  const free = await page.evaluate(([x, y]) => { const s = (window as any).__game.scene.getScene('battle').s; return !s.units.some((u: any) => u.x === x && u.y === y) && s.terrain[y][x] === 'san'; }, [k.x, k.y - 1]);
-  expect(free, 'ô ngay trên con kiến đầu tiên phải trống').toBe(true);
-  await tapTile(page, k.x, k.y);
-  await tapTile(page, k.x, k.y - 1);
-  await tapRow(page, 0, 2); // Chờ
-  const moved = (u: { sp: string; x: number; y: number; done: boolean }) => u.sp === 'kien' && u.x === k.x && u.y === k.y - 1 && u.done;
+  // Màn 1 có dắt tay ở vòng 1 (D-159): làm theo bước đầu, đội kiến được chỉ đi tới sát chuột rồi đánh
+  const g = await page.evaluate(() => { const x = (window as any).__game.scene.getScene('battle').guide; return { fx: x.unit.x, fy: x.unit.y, tx: x.step.to.x, ty: x.step.to.y }; });
+  await tapTile(page, g.fx, g.fy);
+  await tapTile(page, g.tx, g.ty);
+  await tapRow(page, 0, 1); // Đánh
+  await tapRow(page, 0, 1); // Đánh!
+  const moved = (u: { sp: string; x: number; y: number; done: boolean }) => u.sp === 'kien' && u.x === g.tx && u.y === g.ty && u.done;
   expect((await snap(page)).units.some(moved)).toBe(true);
   await pickStage(page, 1); // màn 2
   await expectMode(page, 'idle');

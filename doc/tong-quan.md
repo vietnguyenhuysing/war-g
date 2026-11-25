@@ -161,7 +161,7 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Chốt | Mã |
 |---|---|
 | 20 vùng, tổng 247 màn; vùng 1 có 10 màn | D-046 |
-| Vùng 1: màn 1 đi, đánh, chiếm nhà (chỉ nhà nhỏ, không gọi quân); màn 2 gọi quân bằng lương thực (chỉ kiến, chuột); màn 3 xe jeep và xăng, máy địch gọi quân từ màn 2 (D-157); màn 2 có câu nhắc gọi quân (D-158) | D-064, D-157, D-158 |
+| Vùng 1: màn 1 dắt tay vòng 1, 3 đòn kiến hạ chuột là thắng, bản đồ đã khoá (D-159, D-160); màn 2 gọi quân bằng lương thực (chỉ kiến, chuột); màn 3 xe jeep và xăng, máy địch gọi quân từ màn 2 (D-157); màn 2 có câu nhắc gọi quân (D-158) | D-064, D-157, D-158, D-159, D-160 |
 | Vùng 1: nguồn xăng ra mắt ở màn 3, cùng lúc với xăng và xe jeep | D-074 |
 | Vùng 1 màn 1: 3 đội kiến đánh 1 đội chuột đủ quân nấp nhà nhỏ | D-065 |
 | Vùng 1 màn 4: người chơi có sẵn 2 xe tăng mèo để đánh dồn 1 gấu mèo đủ quân | D-069 |

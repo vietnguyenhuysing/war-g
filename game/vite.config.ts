@@ -26,7 +26,7 @@ function mapApi(): Plugin {
           const list = fs.readdirSync(MAPS).filter(f => f.endsWith('.json')).map(f => {
             try {
               const m = JSON.parse(fs.readFileSync(path.join(MAPS, f), 'utf8'));
-              return { id: f.slice(0, -5), name: m.name, region: m.region, stage: m.stage, variant: m.variant, w: m.w, h: m.h };
+              return { id: f.slice(0, -5), name: m.name, region: m.region, stage: m.stage, variant: m.variant, w: m.w, h: m.h, locked: !!m.locked };
             } catch { return { id: f.slice(0, -5), name: '(lỗi đọc file)' }; }
           });
           return send(200, list);
@@ -45,6 +45,10 @@ function mapApi(): Plugin {
               const m = JSON.parse(body);
               if (!m || typeof m.w !== 'number' || !Array.isArray(m.terrain)) return send(400, { error: 'File bản đồ không hợp lệ' });
               m.id = id;
+              // Màn đã khoá (D-160): file có "locked" thì không cho lưu đè; muốn thử thì lưu thành bản đồ khác tên
+              const old = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : null;
+              if (old?.locked) return send(423, { error: `Bản đồ ${id} đã khoá: ${old.locked}. Đổi tên bản đồ để lưu thành bản khác.` });
+              delete m.locked; // khoá chỉ đặt tay trong file, không lưu theo bản sao
               fs.writeFileSync(file, JSON.stringify(m, null, 2) + '\n');
               send(200, { ok: true, file: 'game/maps/' + id + '.json' });
             } catch (e) { send(400, { error: String(e) }); }

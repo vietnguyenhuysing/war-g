@@ -22,6 +22,7 @@ export interface MapDef {
   fog?: boolean; // sương mù (I-669); không ghi thì theo fogDefault (D-125: không có)
   rules?: MapRules; // luật thắng thua riêng của màn (D-146)
   hints?: MapHint[]; // câu nhắc cho người chơi (phe Trong nhà) đầu lượt của vòng ghi sẵn (D-140)
+  locked?: string; // bản đồ đã khoá, không cho công cụ vẽ bản đồ lưu đè; ghi lý do (D-160)
   guide?: GuideStep[]; // hướng dẫn dắt tay ở vòng 1 (D-159): lần lượt từng quân đi tới ô chỉ định rồi đánh
   win: string; // điều kiện thắng, ghi bằng lời (core game chỉ chạy "chiếm hết nhà")
   note: string;

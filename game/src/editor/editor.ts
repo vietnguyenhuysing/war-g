@@ -333,8 +333,8 @@ cv.addEventListener('pointercancel', stop);
 async function listMaps() {
   const sel = $<HTMLSelectElement>('bOpen');
   try {
-    const list = (await (await fetch('/api/maps')).json()) as { id: string; name: string; w: number; h: number }[];
-    sel.innerHTML = '<option value="">Mở bản đồ đã lưu…</option>' + list.map(m => `<option value="${m.id}">${m.id} · ${m.name} (${m.w} x ${m.h})</option>`).join('');
+    const list = (await (await fetch('/api/maps')).json()) as { id: string; name: string; w: number; h: number; locked?: boolean }[];
+    sel.innerHTML = '<option value="">Mở bản đồ đã lưu…</option>' + list.map(m => `<option value="${m.id}">${m.locked ? "🔒 " : ""}${m.id} · ${m.name} (${m.w} x ${m.h})</option>`).join('');
   } catch { sel.innerHTML = '<option value="">(cần chạy npm run dev)</option>'; }
 }
 
@@ -358,7 +358,11 @@ $<HTMLSelectElement>('bOpen').onchange = async e => {
   const id = (e.target as HTMLSelectElement).value;
   if (!id) return;
   const r = await fetch('/api/maps/' + id);
-  if (r.ok) { pushUndo(); map = normalize(await r.json()); changed(); msg('Đã mở ' + id); }
+  if (r.ok) {
+    pushUndo(); map = normalize(await r.json()); changed();
+    if (map.locked) msg(`🔒 ${id} đã khoá (${map.locked}). Xem được nhưng không lưu đè được; muốn thử thì đổi tên bản đồ rồi lưu thành bản khác.`, 'bad');
+    else msg('Đã mở ' + id);
+  }
   (e.target as HTMLSelectElement).value = '';
 };
 $('bExport').onclick = () => {
