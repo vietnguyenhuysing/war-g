@@ -20,6 +20,7 @@ export interface MapDef {
   canBuild: Record<Side, string[]>; // binh chủng gọi được
   aiBuy: boolean; // máy có được gọi thêm quân không (D-116); không ghi thì là có (D-163)
   fog?: boolean; // sương mù (I-669); không ghi thì theo fogDefault (D-125: không có)
+  aiAggro?: boolean; // máy hung hăng (D-180): không giới hạn gọi quân, gọi quân mạnh nhất; không ghi thì theo aggroDefault (từ màn 6 vùng 1)
   rules?: MapRules; // luật thắng thua riêng của màn (D-146)
   hints?: MapHint[]; // câu nhắc cho người chơi (phe Trong nhà) đầu lượt của vòng ghi sẵn (D-140)
   locked?: string; // bản đồ đã khoá, không cho công cụ vẽ bản đồ lưu đè; ghi lý do (D-160)
@@ -109,6 +110,10 @@ export function emptyMap(w: number, h: number): MapDef {
 
 /** Màn này mặc định có sương mù không (D-125): không; sương mù chỉ có ở màn đặc biệt hoặc bản khó, bật từng màn trong công cụ vẽ bản đồ. */
 export const fogDefault = (_m: Pick<MapDef, 'region' | 'stage'>): boolean => RULES.suongMuMacDinh;
+/** Máy hung hăng mặc định (D-180): từ màn 6 vùng 1 và mọi màn vùng sau; màn 2 đến 5 giữ giới hạn D-130 để người chơi kịp học gọi quân. */
+export const AGGRO_FROM_STAGE = 6;
+export const aggroDefault = (m: Pick<MapDef, 'region' | 'stage'>): boolean => (m.region ?? 1) > 1 || (m.stage ?? 0) >= AGGRO_FROM_STAGE;
+export const aggroOf = (m: MapDef): boolean => m.aiAggro ?? aggroDefault(m);
 /** Sương mù của bản đồ: theo file nếu file ghi, không thì theo mặc định của màn. */
 export const fogOf = (m: MapDef): boolean => m.fog ?? fogDefault(m);
 
@@ -116,7 +121,7 @@ export function stateFromMap(m: MapDef): State {
   const s: State = {
     w: m.w, h: m.h, terrain: [], buildings: [], units: [],
     side: SIDES[0], round: 1, food: { ...m.startFood }, fuel: { ...m.startFuel },
-    nextUid: 1, winner: null, log: [], turnLimit: m.turnLimit, canBuild: m.canBuild, aiBuy: m.aiBuy ?? true, fog: fogOf(m), name: m.name, ...(m.rules ? { rules: { ...m.rules } } : {}),
+    nextUid: 1, winner: null, log: [], turnLimit: m.turnLimit, canBuild: m.canBuild, aiBuy: m.aiBuy ?? true, aiAggro: aggroOf(m), fog: fogOf(m), name: m.name, ...(m.rules ? { rules: { ...m.rules } } : {}),
   };
   for (let y = 0; y < m.h; y++) {
     const row = m.terrain[y] ?? '';

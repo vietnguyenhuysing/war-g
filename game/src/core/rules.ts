@@ -33,6 +33,7 @@ export interface State {
   turnLimit: number; // giới hạn lượt của màn (D-102)
   canBuild: Record<Side, string[]>; // binh chủng gọi được ở màn này
   aiBuy: boolean; // máy có được gọi thêm quân không (D-116)
+  aiAggro?: boolean; // máy (phe Ngoài vườn) hung hăng: không giới hạn gọi quân, gọi quân mạnh nhất (D-179, D-180)
   fog?: boolean; // bản đồ có sương mù: mỗi phe chỉ thấy quanh quân và nhà của mình (I-669)
   name: string;
   reserve?: Reserve[]; // quân chưa vào trận, xuất hiện từ vòng from (D-135, như sóc tới từ lượt 3 ở màn 3)

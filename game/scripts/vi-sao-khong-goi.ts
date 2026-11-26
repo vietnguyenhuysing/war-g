@@ -35,11 +35,12 @@ for (const n of (list.length ? list : [2, 3, 4, 5, 6])) {
       const save = s.side; s.side = side;
       const free = s.buildings.filter(b => b.owner === side && BUILDING[b.kind].build && !unitAt(s, b.x, b.y) && buildable(s, b).some(x => x.gia <= food));
       s.side = save;
+      const C = s.aiAggro ? { ...AI_CONFIG, ...BASE, ...AI_CONFIG.aggro } : { ...AI_CONFIG, ...BASE }; // màn máy hung hăng dùng bộ số aggro (D-180)
       let r: string;
       if (!s.aiBuy) r = 'màn không cho máy gọi quân';
-      else if (mine.length >= AI_CONFIG.maxUnits) r = `đã đủ ${AI_CONFIG.maxUnits} quân (trần maxUnits)`;
-      else if (bought >= (attacker ? AI_CONFIG.attackerBuysPerTurn : BASE.buysPerTurn)) r = `đã gọi đủ ${attacker ? AI_CONFIG.attackerBuysPerTurn : BASE.buysPerTurn} quân trong lượt (D-130)`;
-      else if (!attacker && mine.length >= them.length + BASE.armyLead) r = 'đã đông hơn người chơi (D-130)';
+      else if (mine.length >= C.maxUnits) r = `đã đủ ${C.maxUnits} quân (trần maxUnits)`;
+      else if (bought >= (attacker ? C.attackerBuysPerTurn : C.buysPerTurn)) r = `đã gọi đủ ${attacker ? C.attackerBuysPerTurn : C.buysPerTurn} quân trong lượt (D-130)`;
+      else if (!attacker && mine.length >= them.length + C.armyLead) r = 'đã đông hơn người chơi (D-130)';
       else if (!free.length) r = 'không còn nhà gọi quân trống (có quân đứng)';
       else r = 'điểm thấp, không muốn gọi';
       why.set(r, (why.get(r) ?? 0) + 1);

@@ -317,7 +317,7 @@ describe('máy là phe tấn công ở màn thủ (D-172)', () => {
     expect(a.k === 'unit' && a.x === 6 && a.y === 14 && a.then.t === 'capture').toBe(true);
   });
 
-  it('màn thường (D-179, bỏ D-130): máy đã đông hơn người chơi vẫn gọi quân', () => {
+  it('màn 2 đến 5 giữ D-130 (máy đông hơn thì thôi gọi); màn máy hung hăng thì vẫn gọi (D-180)', () => {
     const s = empty();
     s.buildings = [
       { kind: 'lon', x: 5, y: 1, owner: 'ngoai-vuon', hp: 90, capBy: null },
@@ -326,7 +326,16 @@ describe('máy là phe tấn công ở màn thủ (D-172)', () => {
     s.side = 'ngoai-vuon'; s.aiBuy = true; s.food['ngoai-vuon'] = 99999;
     spawn(s, 'chuot-cong', 'ngoai-vuon', 2, 2); spawn(s, 'chuot-cong', 'ngoai-vuon', 3, 2);
     spawn(s, 'kien', 'trong-nha', 0, 14);
-    expect(runAiTurn(s, seeded(1)).filter(a => a.k === 'buy').length).toBe(1);
+    const t = structuredClone(s);
+    expect(runAiTurn(s, seeded(1)).filter(a => a.k === 'buy').length).toBe(0);
+    t.aiAggro = true;
+    expect(runAiTurn(t, seeded(1)).filter(a => a.k === 'buy').length).toBe(1);
+  });
+
+  it('máy hung hăng mặc định từ màn 6 (D-180)', async () => {
+    const { STAGES: all } = await import('../src/core/maps');
+    expect(all.slice(1, 5).map(m => newGame(m).aiAggro)).toEqual([false, false, false, false]);
+    expect(newGame(man6).aiAggro).toBe(true);
   });
 });
 

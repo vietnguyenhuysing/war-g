@@ -207,8 +207,9 @@ describe('gọi quân', () => {
     expect(act(s).k).toBe('end');
   }));
 
-  it('mặc định (D-179): máy giàu thì gọi ở mọi nhà gọi quân trống, dù đã đông hơn người chơi, và gọi quân đắt nhất hợp khắc chế', () => {
+  it('màn máy hung hăng (D-179, D-180): máy giàu thì gọi ở mọi nhà gọi quân trống, dù đã đông hơn người chơi, và gọi quân đắt hơn', () => {
     const s = buyState(true);
+    s.aiAggro = true;
     s.food['ngoai-vuon'] = 200000; s.fuel['ngoai-vuon'] = 2000;
     for (let i = 0; i < 4; i++) spawn(s, 'chuot-cong', 'ngoai-vuon', i, 15); // máy đã đông hơn người chơi
     const free = s.buildings.filter(b => b.owner === 'ngoai-vuon' && BUILDING[b.kind].build && !unitAt(s, b.x, b.y)).length;
