@@ -191,16 +191,16 @@ Số đơn vị ghi theo đội đủ quân. "Gọi được" là binh chủng m
 | Mục | Nội dung |
 |---|---|
 | Chuyện | Chim sẻ bay vào qua cửa sổ phòng ngủ, cùng chuột và sóc tràn vào. Giữ phòng tới khi trời sáng |
-| Bản đồ | Phòng ngủ: giường lớn (đồ đạc) ở giữa, gầm giường, thảm. Địch vào từ cửa sổ phía trên. Bản chủ dự án vẽ lại ngày 2026-11-26: thay giường bằng hai khối đồ đạc nhỏ hai bên, giữa là lối đi thẳng; thêm thảm; 2 nguồn xăng trống ở giữa bản đồ. Lần 3 (D-174): giữa phòng trống, chỉ còn 2 ô đồ đạc ở (4, 8) và (7, 8), thảm hai bên; không còn nhà trống |
+| Bản đồ | Phòng ngủ: giường lớn (đồ đạc) ở giữa, gầm giường, thảm. Địch vào từ cửa sổ phía trên. Bản chủ dự án vẽ lại ngày 2026-11-26: thay giường bằng hai khối đồ đạc nhỏ hai bên, giữa là lối đi thẳng; thêm thảm; 2 nguồn xăng trống ở giữa bản đồ. Lần 3 (D-174): giữa phòng trống, chỉ còn 2 ô đồ đạc ở (4, 8) và (7, 8), thảm hai bên; không còn nhà trống; sau thêm 2 nhà to trống ở (3, 8) và (8, 8) (D-175) |
 | Mình có sẵn | 2 đội kiến, 1 xe jeep chó, 1 xe tăng mèo, nhà lớn, 2 nhà nhỏ |
 | Gọi được | Bộ binh, xe jeep, xe tăng, trực thăng |
-| Địch | Từng đợt: chuột và sóc lượt 1, 2 trực thăng chim sẻ lượt 3, thêm 2 chuột lượt 5 vào từ hai bên tường, ô (1, 7) và (10, 7) (D-174; trước là 2 chim sẻ, D-169, và trước nữa là 1 chuột). Máy gọi quân, chỉ gọi được chim sẻ từ lượt 3 (D-169). Máy đánh như phe tấn công (D-172): chuột đi thẳng tới nhà phải giữ, chiếm nhà gọi quân gần đó rồi gọi chuột ra, mỗi lượt gọi tối đa 2 quân. Giả lập bản vẽ lại lần 3 (D-174), 200 ván: không gọi quân thua 64%, gọi dè dặt thua 10%, gọi đều tay thắng 100%. Bản chủ dự án sửa ngày 2026-11-26 (lần 2: nhà của mình ở ô (5, 13) thành nhà to, D-170): địch có 3 nhà lớn và 2 gấu mèo, mình 1 nhà lớn và 2 nhà to, 2 kiến, 2 chó, 2 mèo |
+| Địch | Từng đợt: chuột và sóc lượt 1, 2 trực thăng chim sẻ lượt 3, thêm 2 chuột lượt 5 vào từ hai bên tường, ô (1, 7) và (10, 7) (D-174; trước là 2 chim sẻ, D-169, và trước nữa là 1 chuột). Máy gọi quân, chỉ gọi được chim sẻ từ lượt 3 (D-169). Máy đánh như phe tấn công (D-172): chuột đi thẳng tới nhà phải giữ, chiếm nhà gọi quân gần đó rồi gọi chuột ra, mỗi lượt gọi tối đa 2 quân. Giả lập bản D-175, 200 ván: không gọi quân thua 69%, gọi dè dặt thua 12%, gọi đều tay thua 2%. Bản chủ dự án sửa ngày 2026-11-26 (lần 2: nhà của mình ở ô (5, 13) thành nhà to, D-170): địch có 3 nhà lớn và 2 gấu mèo, mình 1 nhà lớn và 2 nhà to, 2 kiến, 2 chó, 2 mèo |
 | Nhà | 9 (D-174): mình 3 nhà to (nhà phải giữ ở ô (5, 13)); địch 2 nhà lớn ở cửa sổ, 2 nhà to, 2 nguồn xăng |
 | Lương thực đầu màn | Lượt 1 nhận 5.000 lương thực và 10 xăng (nhà lớn, 2 nhà nhỏ; D-073) |
-| Thắng | Giữ nhà to ở ô (5, 13) qua 10 lượt (D-170; trước là giữ nhà lớn), hoặc chiếm nhà lớn ở cửa sổ. Mất nhà to đó là thua |
+| Thắng | Giữ nhà to ở ô (5, 13) qua 10 lượt (D-170; trước là giữ nhà lớn), hoặc chiếm hết nhà (D-175; trước là chiếm nhà lớn ở cửa sổ). Mất nhà to đó là thua |
 | Giới hạn lượt | 99 |
 | Dạy | Xe jeep bắn trực thăng có lời (chó đánh chim sẻ 72%, chim sẻ đánh chó chỉ 15%); trực thăng của mình lao vào xe jeep địch thì lỗ (vẹt đánh sóc 29%, sóc đánh vẹt 45%) |
-| Ghi chú thiết kế | Đây là màn phòng thủ đầu tiên (I-122). Có thêm đường thắng sớm (chiếm nhà ở cửa sổ) cho người chơi thích tấn công |
+| Ghi chú thiết kế | Đây là màn phòng thủ đầu tiên (I-122). Có thêm đường thắng sớm (chiếm nhà ở cửa sổ) cho người chơi thích tấn công. Từ D-175 bỏ đường này: chỉ chiếm hết nhà mới thắng sớm |
 
 ### Màn 7: Đêm mất điện
 

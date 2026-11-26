@@ -96,7 +96,7 @@ describe('luật thắng thua riêng của màn (D-146)', () => {
     expect(s.winner).toBe('trong-nha');
   });
 
-  it('màn 6: mất nhà phải giữ là thua, mất nhà to khác thì chưa; chiếm nhà ở cửa sổ là thắng (D-170)', () => {
+  it('màn 6: mất nhà phải giữ là thua, mất nhà to khác thì chưa; chiếm một nhà ở cửa sổ chưa thắng, chiếm hết nhà mới thắng (D-170, D-175)', () => {
     const c = newGame(man6);
     buildingAt(c, 1, 11)!.owner = 'ngoai-vuon'; // nhà to khác của mình
     checkWin(c);
@@ -111,6 +111,9 @@ describe('luật thắng thua riêng của màn (D-146)', () => {
     expect(z.winner, 'hết vòng 10 mà không còn giữ nhà đó thì không thắng').not.toBe('trong-nha');
     const b = newGame(man6);
     b.buildings.find(x => x.x === 4 && x.y === 0)!.owner = 'trong-nha';
+    checkWin(b);
+    expect(b.winner).toBeNull();
+    for (const x of b.buildings) x.owner = 'trong-nha';
     checkWin(b);
     expect(b.winner).toBe('trong-nha');
   });

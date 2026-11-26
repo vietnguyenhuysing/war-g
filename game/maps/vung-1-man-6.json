@@ -76,6 +76,18 @@
       "x": 6,
       "y": 3,
       "owner": "ngoai-vuon"
+    },
+    {
+      "kind": "to",
+      "x": 2,
+      "y": 7,
+      "owner": null
+    },
+    {
+      "kind": "to",
+      "x": 7,
+      "y": 7,
+      "owner": null
     }
   ],
   "units": [
@@ -188,13 +200,9 @@
     ]
   },
   "aiBuy": true,
-  "win": "Giữ nhà to ở ô (5, 13) qua 10 lượt, hoặc chiếm nhà lớn ở cửa sổ",
+  "win": "Giữ nhà to ở ô (5, 13) qua 10 lượt, hoặc chiếm hết nhà",
   "rules": {
     "surviveRounds": 10,
-    "winAt": {
-      "x": 4,
-      "y": 0
-    },
     "holdAt": {
       "x": 4,
       "y": 12
@@ -206,7 +214,7 @@
   "hints": [
     {
       "round": 1,
-      "text": "Giữ nhà to ở giữa phía dưới qua 10 lượt là thắng, mất nó là thua. Chiếm nhà lớn ở cửa sổ thì thắng sớm."
+      "text": "Giữ nhà to ở giữa phía dưới qua 10 lượt là thắng, mất nó là thua. Chiếm hết nhà của địch thì thắng sớm."
     },
     {
       "round": 2,
@@ -217,5 +225,5 @@
       "text": "Vòng sau thêm 2 đội chuột lẻn vào từ hai bên tường, sát nhà mình."
     }
   ],
-  "note": "Màn phòng thủ đầu tiên (vung-1.md màn 6, D-146). Phải giữ nhà to ở (5, 13) (D-170). Địch tới từng đợt: chuột và sóc từ đầu, 2 chim sẻ vòng 3, thêm 2 chuột vòng 5 vào từ hai bên tường, ô (1, 7) và (10, 7) (D-174; trước là 2 chim sẻ, D-169). Máy gọi quân; chỉ gọi được chim sẻ từ vòng 3, sau khi đợt chim sẻ đầu bay vào (D-169). Máy đánh như phe tấn công (D-172, D-173)."
+  "note": "Màn phòng thủ đầu tiên (vung-1.md màn 6, D-146). Phải giữ nhà to ở (5, 13) (D-170). Địch tới từng đợt: chuột và sóc từ đầu, 2 chim sẻ vòng 3, thêm 2 chuột vòng 5 vào từ hai bên tường, ô (1, 7) và (10, 7) (D-174; trước là 2 chim sẻ, D-169). Máy gọi quân; chỉ gọi được chim sẻ từ vòng 3, sau khi đợt chim sẻ đầu bay vào (D-169). Máy đánh như phe tấn công (D-172, D-173). Không còn thắng sớm bằng chiếm một nhà ở cửa sổ, phải chiếm hết nhà (D-175)."
 }
