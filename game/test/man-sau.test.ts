@@ -236,6 +236,46 @@ describe('máy hiểu luật riêng của màn (D-167)', () => {
   });
 });
 
+describe('máy là phe tấn công ở màn thủ (D-172)', () => {
+  it('chuột đi thẳng tới nhà phải giữ, không dừng chiếm nhà dọc đường', () => {
+    const s = empty();
+    s.rules = { holdAt: { x: 6, y: 14 } };
+    s.buildings = [
+      { kind: 'to', x: 6, y: 14, owner: 'trong-nha', hp: 60, capBy: null },
+      { kind: 'nho', x: 5, y: 4, owner: null, hp: 45, capBy: null },
+      { kind: 'lon', x: 5, y: 1, owner: 'ngoai-vuon', hp: 90, capBy: null },
+    ];
+    s.side = 'ngoai-vuon'; s.aiBuy = false;
+    const c = spawn(s, 'chuot-cong', 'ngoai-vuon', 5, 4);
+    spawn(s, 'kien', 'trong-nha', 0, 14);
+    const d0 = Math.abs(c.x - 6) + Math.abs(c.y - 14);
+    const a = nextAction(s, seeded(1));
+    expect(a.k === 'unit' && a.then.t === 'capture', 'không chiếm nhà nhỏ dọc đường').toBe(false);
+    expect(a.k === 'unit' && Math.abs(a.x - 6) + Math.abs(a.y - 14) < d0, 'đi gần nhà phải giữ hơn').toBe(true);
+  });
+
+  it('màn 6: máy gọi quân dù đã đông hơn người chơi (bỏ giới hạn D-130), gọi chuột trước, tối đa 2 con một lượt', () => {
+    const s = newGame(man6);
+    s.units = s.units.filter(u => !(u.side === 'trong-nha' && u.sp === 'kien')); // người chơi còn 4 quân, máy 6 quân
+    endTurn(s); // sang lượt máy, nhận lương thực
+    const buys = runAiTurn(s, seeded(1)).filter(a => a.k === 'buy');
+    expect(buys.length).toBe(2);
+    expect(buys[0].k === 'buy' && buys[0].sp).toBe('chuot-cong');
+  });
+
+  it('màn thường không đổi: máy vẫn giữ giới hạn D-130', () => {
+    const s = empty();
+    s.buildings = [
+      { kind: 'lon', x: 5, y: 1, owner: 'ngoai-vuon', hp: 90, capBy: null },
+      { kind: 'lon', x: 6, y: 14, owner: 'trong-nha', hp: 90, capBy: null },
+    ];
+    s.side = 'ngoai-vuon'; s.aiBuy = true; s.food['ngoai-vuon'] = 99999;
+    spawn(s, 'chuot-cong', 'ngoai-vuon', 2, 2); spawn(s, 'chuot-cong', 'ngoai-vuon', 3, 2);
+    spawn(s, 'kien', 'trong-nha', 0, 14);
+    expect(runAiTurn(s, seeded(1)).filter(a => a.k === 'buy').length).toBe(0);
+  });
+});
+
 describe('máy chỉ gọi được binh chủng từ vòng ghi trong luật màn (D-169)', () => {
   it('màn 6: nhà lớn của máy chưa gọi được chim sẻ ở vòng 1, 2; từ vòng 3 thì gọi được', () => {
     const s = newGame(man6);

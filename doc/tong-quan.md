@@ -106,12 +106,13 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Sương mù bật theo từng bản đồ: chỉ thấy quanh quân và nhà mình, địch nấp dưới gầm, đi vào địch ẩn thì bị chặn, máy cũng không thấy hết | D-123 |
 | Sương mù chỉ ở một số màn (màn đặc biệt, bản khó); mặc định không có, bật từng màn trong công cụ vẽ bản đồ; chưa chốt màn nào | D-125 |
 | Màn 4: máy gọi thêm quân; máy nhường nhà gọi quân | D-126 |
-| Máy gọi quân chậm lại: mỗi lượt tối đa 1 quân, không hơn quân người chơi quá 1 con | D-130 |
+| Máy gọi quân chậm lại: mỗi lượt tối đa 1 quân, không hơn quân người chơi quá 1 con (trừ màn thủ, D-172) | D-130 |
 | Mèo: 4 x 80 máu, Công 50, Thủ 25 (gấu mèo giữ nguyên) | D-131, D-133 |
 | Màn 1, 2, 3 vùng 1 chơi được; menu ⋯ có "Chọn màn", mỗi màn một ván lưu, thắng thì sang màn sau | D-134 |
 | Quân vào trận muộn (ví dụ sóc tới từ vòng 3 ở màn 3), đặt bằng công cụ vẽ bản đồ | D-135 |
 | Màn thủ giữ một nhà chỉ định (màn 6: nhà to ở ô (5, 13)); máy chỉ gọi chim sẻ từ vòng 3 ở màn 6 | D-169, D-170 |
 | Công cụ vẽ bản đồ hỏi trước khi lưu đè bản đồ đã bị sửa ở chỗ khác | D-171 |
+| Màn thủ: máy đánh như phe tấn công, chuột đi thẳng tới nhà phải giữ, chiếm nhà gọi quân gần đó, gọi tối đa 2 quân mỗi lượt | D-172 |
 | Quân có sẵn của màn 1 đến 4 theo bản đồ chủ dự án sửa: màn 2 có 3 kiến đấu 2 chuột, màn 3 có 3 kiến (chó phải gọi) đấu 2 chuột và sóc, màn 4 địch còn 1 sóc | D-136, D-137, D-139 |
 | Bản đồ thu nhỏ mặc định ẩn, bật trong menu ⋯ | D-138 |
 | Câu nhắc theo vòng của màn (màn 3 nhắc gọi chó) | D-140 |
