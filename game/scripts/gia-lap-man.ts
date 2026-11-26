@@ -1,7 +1,7 @@
 // Giả lập máy đấu máy trên các màn: máy chơi thay người chơi (cùng bộ não máy địch), đếm tỉ lệ thắng.
 //   cd game && npx vite-node scripts/gia-lap-man.ts -- 2 3 4      (số màn; mặc định 2 3 4; thêm --van=100 để đổi số ván)
 // Mặc định phe người chơi gọi quân thoải mái như người thật (không chịu giới hạn D-130 của máy địch).
-// Thêm --gioi-han thì phe người chơi gọi quân y như máy địch (mỗi lượt 1 con, không hơn quân địch quá 1 con).
+// Thêm --gioi-han thì phe người chơi gọi quân dè dặt: mỗi lượt 1 con, không hơn quân địch quá 1 con (như máy địch trước D-179).
 // Thêm --khong-goi thì phe người chơi không gọi quân, chỉ đánh bằng quân có sẵn.
 import { AI_CONFIG, runAiTurn, seeded } from '../src/core/ai';
 import { STAGES, newGame } from '../src/core/maps';
@@ -34,8 +34,8 @@ for (const n of list) {
     for (let i = 0; i < 2 * 120 && !s.winner; i++) {
       const me = s.side === 'trong-nha';
       s.aiBuy = me ? !noBuy : enemyBuy;
-      AI_CONFIG.armyLead = (me && !lim) || (!me && freeAi) ? 99 : BASE.armyLead; // --may-khong-gioi-han: bỏ giới hạn D-130 'không hơn quân người chơi quá 1 con' cho máy địch
-      AI_CONFIG.buysPerTurn = me && !lim ? 99 : BASE.buysPerTurn;
+      AI_CONFIG.armyLead = me ? (lim ? 1 : 99) : freeAi ? 99 : BASE.armyLead; // --may-khong-gioi-han: bỏ giới hạn D-130 'không hơn quân người chơi quá 1 con' cho máy địch
+      AI_CONFIG.buysPerTurn = me ? (lim ? 1 : 99) : BASE.buysPerTurn;
       const f0 = s.food['ngoai-vuon'];
       const bought = runAiTurn(s, rng).filter(a => a.k === 'buy').length;
       if (s.side === 'ngoai-vuon' && !s.winner) earnFood += Math.max(0, s.food['ngoai-vuon'] - f0); // vừa sang lượt máy: phần nhận đầu lượt

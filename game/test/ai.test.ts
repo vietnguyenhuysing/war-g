@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { AI_CONFIG, applyAction, nextAction, runAiTurn, seeded } from '../src/core/ai';
-import { speciesById } from '../src/core/data';
+import { BUILDING, SPECIES, speciesById } from '../src/core/data';
 import { newGame } from '../src/core/maps';
 import { testGame } from './ban-do-bai-thu';
-import { State, Unit, buildingAt, endTurn, spawn } from '../src/core/rules';
+import { State, Unit, buildingAt, endTurn, spawn, unitAt } from '../src/core/rules';
 
 // Bản đồ màn 4 (12 x 16). Ô dùng trong bài thử: sàn ở (5,5), (5,6), (4,5), (2,6), (10,1), (10,2); nguồn xăng trung lập ở (2,7) và (9,8)
 const aiTurn = (): State => {
@@ -176,14 +176,20 @@ describe('gọi quân', () => {
     }
   });
 
-  it('không vượt trần số quân', () => {
+  // D-179 bỏ các giới hạn gọi quân (để 99); các bài dưới đặt tạm số nhỏ để thử cơ chế vẫn chạy khi muốn bật lại
+  const withCfg = (cfg: Partial<typeof AI_CONFIG>, fn: () => void) => {
+    const keep = { ...AI_CONFIG }; Object.assign(AI_CONFIG, cfg);
+    try { fn(); } finally { Object.assign(AI_CONFIG, keep); }
+  };
+
+  it('không vượt trần số quân (khi đặt trần)', () => withCfg({ maxUnits: 4 }, () => {
     const s = buyState(true);
     for (let i = 0; i < AI_CONFIG.maxUnits; i++) spawn(s, 'chuot-cong', 'ngoai-vuon', i % 12, 15 - Math.floor(i / 12));
     for (const u of s.units) { u.done = true; }
     expect(act(s).k).toBe('end');
-  });
+  }));
 
-  it('mỗi lượt chỉ gọi tối đa buysPerTurn quân, dù còn tiền (D-130)', () => {
+  it('mỗi lượt chỉ gọi tối đa buysPerTurn quân, dù còn tiền (khi đặt giới hạn, D-130)', () => withCfg({ buysPerTurn: 1 }, () => {
     const s = buyState(true);
     s.food['ngoai-vuon'] = 60000;
     s.fuel['ngoai-vuon'] = 500;
@@ -192,13 +198,25 @@ describe('gọi quân', () => {
     const acts = runAiTurn(s, seeded(2));
     expect(acts.filter(a => a.k === 'buy').length).toBe(AI_CONFIG.buysPerTurn);
     expect(s.units.filter(u => u.side === 'ngoai-vuon').length).toBe(before + AI_CONFIG.buysPerTurn);
-  });
+  }));
 
-  it('không gọi thêm khi quân máy đã hơn quân người chơi quá armyLead con (D-130)', () => {
+  it('không gọi thêm khi quân máy đã hơn quân người chơi quá armyLead con (khi đặt giới hạn, D-130)', () => withCfg({ armyLead: 1 }, () => {
     const s = buyState(true); // người chơi có 1 quân
     for (let i = 0; i < AI_CONFIG.armyLead + 1; i++) spawn(s, 'chuot-cong', 'ngoai-vuon', i, 15);
     for (const u of s.units) u.done = true;
     expect(act(s).k).toBe('end');
+  }));
+
+  it('mặc định (D-179): máy giàu thì gọi ở mọi nhà gọi quân trống, dù đã đông hơn người chơi, và gọi quân đắt nhất hợp khắc chế', () => {
+    const s = buyState(true);
+    s.food['ngoai-vuon'] = 200000; s.fuel['ngoai-vuon'] = 2000;
+    for (let i = 0; i < 4; i++) spawn(s, 'chuot-cong', 'ngoai-vuon', i, 15); // máy đã đông hơn người chơi
+    const free = s.buildings.filter(b => b.owner === 'ngoai-vuon' && BUILDING[b.kind].build && !unitAt(s, b.x, b.y)).length;
+    const buys = runAiTurn(s, seeded(2)).filter(a => a.k === 'buy');
+    expect(free, "bản đồ thử có nhà gọi quân trống").toBeGreaterThan(0);
+    expect(buys.length).toBeGreaterThanOrEqual(free);
+    const cheapest = Math.min(...SPECIES.filter(x => x.side === 'ngoai-vuon' && !x.boss).map(x => x.gia));
+    expect(buys.some(a => a.k === 'buy' && speciesById(a.sp).gia > cheapest), 'có gọi quân đắt hơn loại rẻ nhất').toBe(true);
   });
 });
 

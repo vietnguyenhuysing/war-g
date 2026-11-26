@@ -317,7 +317,7 @@ describe('máy là phe tấn công ở màn thủ (D-172)', () => {
     expect(a.k === 'unit' && a.x === 6 && a.y === 14 && a.then.t === 'capture').toBe(true);
   });
 
-  it('màn thường không đổi: máy vẫn giữ giới hạn D-130', () => {
+  it('màn thường (D-179, bỏ D-130): máy đã đông hơn người chơi vẫn gọi quân', () => {
     const s = empty();
     s.buildings = [
       { kind: 'lon', x: 5, y: 1, owner: 'ngoai-vuon', hp: 90, capBy: null },
@@ -326,7 +326,7 @@ describe('máy là phe tấn công ở màn thủ (D-172)', () => {
     s.side = 'ngoai-vuon'; s.aiBuy = true; s.food['ngoai-vuon'] = 99999;
     spawn(s, 'chuot-cong', 'ngoai-vuon', 2, 2); spawn(s, 'chuot-cong', 'ngoai-vuon', 3, 2);
     spawn(s, 'kien', 'trong-nha', 0, 14);
-    expect(runAiTurn(s, seeded(1)).filter(a => a.k === 'buy').length).toBe(0);
+    expect(runAiTurn(s, seeded(1)).filter(a => a.k === 'buy').length).toBe(1);
   });
 });
 

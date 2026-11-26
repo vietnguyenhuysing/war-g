@@ -28,19 +28,21 @@ export const AI_CONFIG = {
   buildingBase: 3000, // giá nhà = số này + lương thực và xăng nhà cho mỗi lượt
   leash: 3, // quân giữ chỗ không rời ô nhà quá chừng này ô
   dropWeight: 0.6, // máy bay vận chuyển thả quân sát nhà chưa của mình: thưởng chừng này phần giá nhà, giảm theo khoảng cách (D-144)
-  maxUnits: 14, // trần số quân của máy khi được gọi thêm
-  buysPerTurn: 1, // mỗi lượt máy gọi tối đa chừng này quân (D-130): không dồn tiền gọi cả đàn xe tăng cùng lúc
-  armyLead: 1, // máy chỉ gọi thêm khi số quân của nó chưa hơn quân người chơi quá chừng này con (D-130): người chơi ít quân thì máy cũng không ào ào
+  maxUnits: 99, // trần số quân của máy khi được gọi thêm. D-179: bỏ trần (trước là 14), chỉ để chặn lỗi; muốn máy hiền lại thì hạ số này
+  buysPerTurn: 99, // mỗi lượt máy gọi tối đa chừng này quân. D-179: bỏ giới hạn, nhà gọi quân nào trống và đủ tiền là gọi (D-130 trước là 1)
+  armyLead: 99, // máy chỉ gọi thêm khi quân của nó chưa hơn quân người chơi quá chừng này con. D-179: bỏ giới hạn (D-130 trước là 1)
   winBonus: 1_000_000, // chiếm nốt nhà cuối cùng là thắng
   moveCost: 30, // mỗi lần đổi ô tốn chừng này điểm: không có lý do thì đứng yên, khỏi nhích qua nhích lại (lớn hơn nhiễu)
   blockFactoryCost: 400, // đứng yên trên nhà gọi quân của mình thì bị trừ chừng này khi màn cho máy gọi quân: nhường chỗ để gọi quân mới (nhà có quân đứng thì không gọi được, I-509)
   guardIdleCost: 1500, // quân giữ chỗ đổi ô mà không để đánh, chiếm hay quay về nhà thì bị trừ chừng này: đứng vững ở vị trí, không trốn qua lại
   jitter: 25, // nhiễu nhỏ để máy không đi y hệt mỗi ván và để phá thế hoà điểm
+  buyCheap: 0, // gọi quân: thưởng cho quân rẻ (trước D-179 là 0.4)
+  buyStrong: 0.6, // gọi quân: thưởng cho quân đắt, mạnh (D-179): đủ tiền thì gọi quân mạnh nhất hợp khắc chế
   buyMinScore: 0.05, // điểm tối thiểu để chịu gọi một quân
   patienceFromRound: 8, // từ vòng này, máy bớt sợ rủi ro dần để không đứng nhìn nhau tới hết 99 lượt
   patienceStep: 0.07,
   // Phe tấn công ở màn thủ (D-172): máy là phe Ngoài vườn, người chơi phải giữ nhà (holdAt hoặc nhà lớn)
-  attackerBuysPerTurn: 2, // mỗi lượt gọi tối đa chừng này quân; không bị giới hạn armyLead (D-130)
+  attackerBuysPerTurn: 99, // màn thủ: mỗi lượt gọi tối đa chừng này quân. D-179: bỏ giới hạn (D-172 trước là 2)
   forwardRange: 6, // nhà gọi quân chưa của mình cách nhà phải chiếm không quá chừng này ô: cử chuột đi chiếm để gọi quân gần
   detourCapture: 0.1, // chiếm nhà không phải mục tiêu của mình thì chỉ tính chừng này phần: đi thẳng, không dừng dọc đường
   attackerCapturers: 4, // còn ít quân chiếm nhà hơn số này thì gọi quân chiếm nhà trước
@@ -373,7 +375,7 @@ function bestBuy(ctx: Ctx): AiAction | null {
   const targets = s.buildings.filter(b => b.owner !== side).length;
   const capN = mine.filter(u => sp(u).chiemNha).length;
   const need = Math.max(0, targets - capN); // còn thiếu bao nhiêu quân chiếm nhà
-  const maxGia = Math.max(...SPECIES.map(x => x.gia));
+  const maxGia = Math.max(...SPECIES.filter(x => !x.boss).map(x => x.gia));
   let wsum = 0;
   for (const e of enemies) wsum += value(sp(e)) * hpFrac(e);
   let best: { score: number; b: Building; S: Species } | null = null;
@@ -389,7 +391,7 @@ function bestBuy(ctx: Ctx): AiAction | null {
     }
     let front = 0;
     if (enemies.length) front = Math.min(...enemies.map(e => dist(b.x, b.y, e.x, e.y)));
-    let score = fit + (S.chiemNha ? Math.min(1, need) * 0.6 + (need > 1 ? 0.2 : 0) : 0) + 0.4 * (1 - S.gia / maxGia) - 0.01 * front + ctx.rng() * 0.02;
+    let score = fit + (S.chiemNha ? Math.min(1, need) * 0.6 + (need > 1 ? 0.2 : 0) : 0) + AI_CONFIG.buyCheap * (1 - S.gia / maxGia) + AI_CONFIG.buyStrong * Math.min(1, S.gia / maxGia) - 0.01 * front + ctx.rng() * 0.02;
     if (attacker) { // gọi chuột trước khi thiếu quân chiếm nhà, gọi ở nhà gần nhà phải chiếm (D-172)
       if (S.chiemNha && capN < AI_CONFIG.attackerCapturers) score += 0.6;
       score -= AI_CONFIG.attackerFront * Math.min(...ctx.keys.map(k => dist(b.x, b.y, k.x, k.y)));
