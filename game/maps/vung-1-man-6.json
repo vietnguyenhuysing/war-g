@@ -11,12 +11,12 @@
     "..........",
     "..tt..tt..",
     "..........",
-    "..######..",
-    "..#gggg#..",
-    "..#gggg#..",
-    "..######..",
-    "..........",
+    "..##..##..",
     "..tt..tt..",
+    "..tt..tt..",
+    "..##..##..",
+    "..........",
+    ".ttt..ttt.",
     "..........",
     "..........",
     "..........",
@@ -33,24 +33,6 @@
       "kind": "to",
       "x": 8,
       "y": 8,
-      "owner": null
-    },
-    {
-      "kind": "xang",
-      "x": 2,
-      "y": 5,
-      "owner": null
-    },
-    {
-      "kind": "xang",
-      "x": 7,
-      "y": 6,
-      "owner": null
-    },
-    {
-      "kind": "xang",
-      "x": 2,
-      "y": 7,
       "owner": null
     },
     {
@@ -97,9 +79,15 @@
     },
     {
       "kind": "xang",
-      "x": 7,
-      "y": 4,
-      "owner": "ngoai-vuon"
+      "x": 4,
+      "y": 5,
+      "owner": null
+    },
+    {
+      "kind": "xang",
+      "x": 5,
+      "y": 5,
+      "owner": null
     },
     {
       "kind": "to",
@@ -218,7 +206,7 @@
     ]
   },
   "aiBuy": true,
-  "win": "Giữ nhà lớn qua 10 lượt, hoặc chiếm nhà to ở cửa sổ",
+  "win": "Giữ nhà to ở ô (5, 13) qua 10 lượt, hoặc chiếm nhà lớn ở cửa sổ",
   "rules": {
     "surviveRounds": 10,
     "winAt": {
@@ -247,5 +235,5 @@
       "text": "Vòng sau thêm 2 đội chim sẻ bay vào từ cửa sổ."
     }
   ],
-  "note": "Màn phòng thủ đầu tiên (vung-1.md màn 6, D-146). Phải giữ nhà to ở (5, 13) (D-170). Địch tới từng đợt: chuột và sóc từ đầu, 2 chim sẻ vòng 3, thêm 2 chim sẻ vòng 5 (D-169). Máy gọi quân; chỉ gọi được chim sẻ từ vòng 3, sau khi đợt chim sẻ đầu bay vào (D-169)."
+  "note": "Màn phòng thủ đầu tiên (vung-1.md màn 6, D-146). Phải giữ nhà to ở (5, 13) (D-170). Địch tới từng đợt: chuột và sóc từ đầu, 2 chim sẻ vòng 3, thêm 2 chim sẻ vòng 5 (D-169). Máy gọi quân; chỉ gọi được chim sẻ từ vòng 3, sau khi đợt chim sẻ đầu bay vào (D-169). Máy đánh như phe tấn công (D-172, D-173)."
 }

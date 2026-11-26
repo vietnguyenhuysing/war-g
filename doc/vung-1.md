@@ -191,10 +191,10 @@ Số đơn vị ghi theo đội đủ quân. "Gọi được" là binh chủng m
 | Mục | Nội dung |
 |---|---|
 | Chuyện | Chim sẻ bay vào qua cửa sổ phòng ngủ, cùng chuột và sóc tràn vào. Giữ phòng tới khi trời sáng |
-| Bản đồ | Phòng ngủ: giường lớn (đồ đạc) ở giữa, gầm giường, thảm. Địch vào từ cửa sổ phía trên |
+| Bản đồ | Phòng ngủ: giường lớn (đồ đạc) ở giữa, gầm giường, thảm. Địch vào từ cửa sổ phía trên. Bản chủ dự án vẽ lại ngày 2026-11-26: thay giường bằng hai khối đồ đạc nhỏ hai bên, giữa là lối đi thẳng; thêm thảm; 2 nguồn xăng trống ở giữa bản đồ |
 | Mình có sẵn | 2 đội kiến, 1 xe jeep chó, 1 xe tăng mèo, nhà lớn, 2 nhà nhỏ |
 | Gọi được | Bộ binh, xe jeep, xe tăng, trực thăng |
-| Địch | Từng đợt: chuột và sóc lượt 1, 2 trực thăng chim sẻ lượt 3, thêm 2 chim sẻ lượt 5 (D-169; trước là 1 chuột). Máy gọi quân, chỉ gọi được chim sẻ từ lượt 3 (D-169). Máy đánh như phe tấn công (D-172): chuột đi thẳng tới nhà phải giữ, chiếm nhà gọi quân gần đó rồi gọi chuột ra, mỗi lượt gọi tối đa 2 quân. Giả lập: không gọi quân thì thua 67%, phải gọi quân để thủ. Bản chủ dự án sửa ngày 2026-11-26 (lần 2: nhà của mình ở ô (5, 13) thành nhà to, D-170): địch có 3 nhà lớn và 2 gấu mèo, mình 1 nhà lớn và 2 nhà to, 2 kiến, 2 chó, 2 mèo |
+| Địch | Từng đợt: chuột và sóc lượt 1, 2 trực thăng chim sẻ lượt 3, thêm 2 chim sẻ lượt 5 (D-169; trước là 1 chuột). Máy gọi quân, chỉ gọi được chim sẻ từ lượt 3 (D-169). Máy đánh như phe tấn công (D-172): chuột đi thẳng tới nhà phải giữ, chiếm nhà gọi quân gần đó rồi gọi chuột ra, mỗi lượt gọi tối đa 2 quân. Giả lập bản vẽ lại (D-173), 200 ván: không gọi quân thua 70%, gọi dè dặt thua 12%, gọi đều tay thua 3%. Bản chủ dự án sửa ngày 2026-11-26 (lần 2: nhà của mình ở ô (5, 13) thành nhà to, D-170): địch có 3 nhà lớn và 2 gấu mèo, mình 1 nhà lớn và 2 nhà to, 2 kiến, 2 chó, 2 mèo |
 | Nhà | 4: 3 nhà của mình, 1 nhà to của địch ở cửa sổ |
 | Lương thực đầu màn | Lượt 1 nhận 5.000 lương thực và 10 xăng (nhà lớn, 2 nhà nhỏ; D-073) |
 | Thắng | Giữ nhà to ở ô (5, 13) qua 10 lượt (D-170; trước là giữ nhà lớn), hoặc chiếm nhà lớn ở cửa sổ. Mất nhà to đó là thua |

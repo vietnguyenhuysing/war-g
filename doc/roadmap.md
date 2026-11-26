@@ -60,6 +60,7 @@ Gộp phase 0 và phase 1: một ván trọn vẹn trên bản đồ màn 4 vùn
 | Màn 6: nhà phải giữ là nhà to ô (5, 13), luật holdAt (D-170); công cụ vẽ không lưu đè bản mới hơn (D-171) | xong; giả lập vẫn thủ 100%, chờ chủ dự án chọn cách làm khó tiếp (I-701) |
 | Máy đánh màn thủ như phe tấn công (D-172, I-704) | xong; màn 6 không gọi quân thì thua 67%; chờ chủ dự án chơi thử |
 | Máy không đứng chắn nhà chuột cần chiếm (D-173) | xong; chờ chủ dự án chơi thử |
+| Màn 6 bản chủ dự án vẽ lại (hai khối đồ đạc); khôi phục nhà to phải giữ, 2 chim sẻ vòng 5, chim sẻ từ vòng 3 sau khi bản nháp cũ đè lần 2 | xong; giả lập: không gọi quân thua 70%, gọi đều tay thua 3% |
 | Sương mù chỉ ở một số màn, mặc định không có (D-125, thay D-124) | xong, bài thử đổi theo; màn 4 trở lại không có sương mù |
 | Mọi màn có sương mù trừ màn 1, 2 vùng 1 (D-124, đã bị D-125 thay) | xong, 1 bài luật và 1 bài giao diện x 3 cỡ điện thoại; Claude đã xem màn 4 mở lại ván dở có sương mù |
 | Sương mù (I-669 đến I-672, I-663, D-123) | xong, 7 bài luật, 2 bài cho máy và 6 bài giao diện x 3 cỡ điện thoại; Claude đã xem trong trình duyệt. Màn 4 chưa bật sương mù: bật ở công cụ vẽ bản đồ |
