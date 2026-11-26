@@ -70,6 +70,7 @@ Gộp phase 0 và phase 1: một ván trọn vẹn trên bản đồ màn 4 vùn
 | Máy hung hăng chỉ từ màn 6, màn 2 đến 5 giữ D-130; nút "Máy hung hăng" trong công cụ vẽ (D-180) | xong; chờ chủ dự án chơi thử |
 | Độ khó Thường, Khó, Siêu khó với bản đồ riêng, mở khoá theo bản trước (D-183) | xong phần game và công cụ vẽ; chờ chủ dự án vẽ bản đồ Khó, Siêu khó |
 | Sao theo độ khó (D-184); Siêu khó mặc định máy hung hăng (D-185) | xong |
+| Mục tiêu độ khó theo tỉ lệ thắng và bảng độ khó tự động, trang Độ khó (D-186) | xong công cụ; chỉnh từng màn cho đạt mục tiêu là việc tiếp theo |
 | Sương mù chỉ ở một số màn, mặc định không có (D-125, thay D-124) | xong, bài thử đổi theo; màn 4 trở lại không có sương mù |
 | Mọi màn có sương mù trừ màn 1, 2 vùng 1 (D-124, đã bị D-125 thay) | xong, 1 bài luật và 1 bài giao diện x 3 cỡ điện thoại; Claude đã xem màn 4 mở lại ván dở có sương mù |
 | Sương mù (I-669 đến I-672, I-663, D-123) | xong, 7 bài luật, 2 bài cho máy và 6 bài giao diện x 3 cỡ điện thoại; Claude đã xem trong trình duyệt. Màn 4 chưa bật sương mù: bật ở công cụ vẽ bản đồ |

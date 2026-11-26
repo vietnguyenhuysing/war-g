@@ -1,0 +1,78 @@
+// Bảng độ khó (D-186): giả lập từng màn, từng bản (Thường, Khó, Siêu khó) với "người chơi chuẩn", so với tỉ lệ thắng mục tiêu,
+// ghi bảng vào doc/do-kho.md giữa hai dấu <!--ket-qua--> và <!--/ket-qua-->.
+//   cd game && npm run do-kho                  (mặc định màn 2 đến 10, 40 ván mỗi bản)
+//   cd game && npm run do-kho -- 4 5 --van=60   (chỉ chạy vài màn: các màn khác giữ dòng cũ trong bảng)
+// Người chơi chuẩn: máy chơi thay người, chưa nâng cấp (người vừa tới màn), mỗi lượt gọi tối đa 1 quân, không giới hạn tổng số quân.
+// (Thêm giới hạn "không đông hơn địch quá N con" thì hai bên máy ghìm nhau tới hết 99 vòng, không giống người thật.)
+// Đây là ước lượng: người thật chơi khác máy, nên số chính xác vẫn phải chơi thử.
+import fs from 'node:fs';
+import path from 'node:path';
+import { AI_CONFIG, runAiTurn, seeded } from '../src/core/ai';
+import { STAGES, TIERS, TIER_NAME, Tier, hasTiers, isStandIn, newGame, stageTier } from '../src/core/maps';
+
+/** Tỉ lệ thắng mục tiêu của từng bản (D-186), tính theo phần trăm. */
+export const TARGET: Record<Tier, { aim: number; lo: number; hi: number }> = {
+  thuong: { aim: 90, lo: 85, hi: 95 },
+  kho: { aim: 80, lo: 75, hi: 85 },
+  'sieu-kho': { aim: 50, lo: 40, hi: 60 },
+};
+const PLAYER = { buysPerTurn: 1, armyLead: 99 }; // người chơi chuẩn
+
+const args = process.argv.slice(2).filter(a => a !== '--');
+const van = Number(args.find(a => a.startsWith('--van='))?.slice(6) ?? 40);
+const only = args.filter(a => /^\d+$/.test(a)).map(Number);
+const stages = only.length ? only : [2, 3, 4, 5, 6, 7, 8, 9, 10];
+const BASE = { armyLead: AI_CONFIG.armyLead, buysPerTurn: AI_CONFIG.buysPerTurn };
+
+type Row = { key: string; line: string };
+const rows: Row[] = [];
+for (const n of stages) {
+  const base = STAGES[n - 1];
+  for (const tier of TIERS) {
+    if (tier !== 'thuong' && !hasTiers(base)) continue;
+    const m = stageTier(base, tier);
+    let win = 0, lose = 0, draw = 0, rounds = 0;
+    const t0 = Date.now();
+    for (let g = 0; g < van; g++) {
+      const s = newGame(m);
+      const rng = seeded(5000 + g);
+      for (let i = 0; i < 2 * 120 && !s.winner; i++) {
+        const me = s.side === 'trong-nha';
+        Object.assign(AI_CONFIG, me ? PLAYER : BASE);
+        runAiTurn(s, rng);
+      }
+      rounds += s.round;
+      if (s.winner === 'trong-nha') win++; else if (s.winner === 'ngoai-vuon') lose++; else draw++;
+    }
+    Object.assign(AI_CONFIG, BASE);
+    const pc = (x: number) => Math.round((x / van) * 100);
+    const T = TARGET[tier], w = pc(win);
+    const verdict = w > T.hi ? 'dễ quá' : w < T.lo ? 'khó quá' : 'đạt';
+    const mapNote = tier === 'thuong' ? 'bản đồ thường' : isStandIn(m) ? 'tạm dùng bản đồ thường' : 'bản đồ riêng';
+    const line = `| ${n} | ${TIER_NAME[tier]} | ${mapNote} | ${w}% | ${pc(lose)}% | ${pc(draw)}% | ${(rounds / van).toFixed(1)} | ${T.aim}% (${T.lo} đến ${T.hi}%) | ${verdict === 'đạt' ? '✓' : `✗ ${verdict}`} |`;
+    rows.push({ key: `${n}|${tier}`, line });
+    console.log(`Màn ${n} ${TIER_NAME[tier]} (${mapNote}): thắng ${w}%, thua ${pc(lose)}%, hoà ${pc(draw)}%, ${verdict} [${((Date.now() - t0) / 1000).toFixed(0)}s]`);
+  }
+}
+
+// Ghi vào trang: chạy vài màn thì giữ dòng cũ của các màn khác
+const DOC = path.resolve(__dirname, '../../doc/do-kho.md');
+const doc = fs.readFileSync(DOC, 'utf8').replace(/\r\n/g, '\n');
+const a = doc.indexOf('<!--ket-qua-->'), b = doc.indexOf('<!--/ket-qua-->');
+if (a < 0 || b < 0) throw new Error('doc/do-kho.md thiếu dấu <!--ket-qua-->');
+const old = new Map<string, string>();
+for (const l of doc.slice(a, b).split('\n')) { const c = l.match(/^\| (\d+) \| ([^|]+) \|/); if (c) { const t = TIERS.find(x => TIER_NAME[x] === c[2].trim()); if (t) old.set(`${c[1]}|${t}`, l); } }
+for (const r of rows) old.set(r.key, r.line);
+const order = (k: string) => { const [n, t] = k.split('|'); return Number(n) * 10 + TIERS.indexOf(t as Tier); };
+const lines = [...old].sort((x, y) => order(x[0]) - order(y[0])).map(x => x[1]);
+const ok = lines.filter(l => l.includes('| ✓ |')).length;
+const today = new Date().toISOString().slice(0, 10);
+const table = [
+  '<!--ket-qua-->', '',
+  `Lần chạy gần nhất: ${today}, ${van} ván mỗi bản. **${ok}/${lines.length} bản đạt mục tiêu.**`, '',
+  '| Màn | Bản | Bản đồ | Thắng | Thua | Hoà (hết lượt) | Vòng trung bình | Mục tiêu thắng | Đạt |',
+  '|---|---|---|---|---|---|---|---|---|',
+  ...lines, '',
+].join('\n');
+fs.writeFileSync(DOC, doc.slice(0, a) + table + doc.slice(b));
+console.log(`Đã ghi ${DOC}: ${ok}/${lines.length} bản đạt`);
