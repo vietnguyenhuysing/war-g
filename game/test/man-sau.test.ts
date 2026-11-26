@@ -263,6 +263,22 @@ describe('máy là phe tấn công ở màn thủ (D-172)', () => {
     expect(buys[0].k === 'buy' && buys[0].sp).toBe('chuot-cong');
   });
 
+  it('quân không chiếm nhà đang đứng trên nhà phải chiếm thì bước ra cho chuột vào (D-173)', () => {
+    const s = empty();
+    s.rules = { holdAt: { x: 6, y: 14 } };
+    s.buildings = [
+      { kind: 'lon', x: 6, y: 14, owner: 'trong-nha', hp: 90, capBy: null },
+      { kind: 'lon', x: 5, y: 1, owner: 'ngoai-vuon', hp: 90, capBy: null },
+    ];
+    s.side = 'ngoai-vuon'; s.aiBuy = false;
+    spawn(s, 'soc', 'ngoai-vuon', 6, 14);
+    spawn(s, 'chuot-cong', 'ngoai-vuon', 6, 12);
+    spawn(s, 'kien', 'trong-nha', 0, 3);
+    runAiTurn(s, seeded(1));
+    const on = unitAt(s, 6, 14);
+    expect(on?.sp, 'chuột đứng lên nhà để chiếm').toBe('chuot-cong');
+  });
+
   it('màn thường không đổi: máy vẫn giữ giới hạn D-130', () => {
     const s = empty();
     s.buildings = [

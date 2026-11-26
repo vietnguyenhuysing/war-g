@@ -45,6 +45,7 @@ export const AI_CONFIG = {
   detourCapture: 0.1, // chiếm nhà không phải mục tiêu của mình thì chỉ tính chừng này phần: đi thẳng, không dừng dọc đường
   attackerCapturers: 4, // còn ít quân chiếm nhà hơn số này thì gọi quân chiếm nhà trước
   attackerFront: 0.03, // gọi quân ở nhà gần nhà phải chiếm: trừ chừng này điểm cho mỗi ô xa
+  blockClaimCost: 100_000, // quân dừng trên nhà mà quân chiếm nhà của mình đang nhắm tới (mà không chiếm) thì bị trừ chừng này: không đứng chắn đường chuột (D-173)
   patienceFloor: 0.3,
 };
 
@@ -86,6 +87,7 @@ interface Ctx {
   goals: Map<number, { x: number; y: number } | null>; // ô mục tiêu đi tới của từng quân mình
   patience: number; // hệ số nhân lên mức sợ rủi ro
   keys: Building[]; // màn thủ, máy là phe tấn công (D-172): nhà của người chơi mà chiếm được là thắng; rỗng là màn thường
+  claim: Set<string>; // ô nhà mà quân chiếm nhà của mình đang nhắm tới, và nhà phải chiếm: quân khác không dừng ở đó (D-173)
 }
 
 function makeCtx(s: State, rng: Rng): Ctx {
@@ -98,8 +100,13 @@ function makeCtx(s: State, rng: Rng): Ctx {
   for (const e of enemies) attackable.set(e.uid, threatOf(s, e));
   const patience = Math.max(AI_CONFIG.patienceFloor, 1 - Math.max(0, s.round - AI_CONFIG.patienceFromRound) * AI_CONFIG.patienceStep);
   const keys = side === 'ngoai-vuon' ? s.buildings.filter(b => b.owner !== side && isKeyBuilding(s, side, b)) : [];
-  const ctx: Ctx = { s, side, rng, mine, ready: mine.filter(u => !u.done && !u.fresh), enemies, attackable, fields: new Map(), goals: new Map(), patience, keys };
+  const ctx: Ctx = { s, side, rng, mine, ready: mine.filter(u => !u.done && !u.fresh), enemies, attackable, fields: new Map(), goals: new Map(), patience, keys, claim: new Set() };
   assignGoals(ctx);
+  for (const k of keys) ctx.claim.add(key(k.x, k.y));
+  for (const u of mine) {
+    const g = sp(u).chiemNha ? ctx.goals.get(u.uid) : null;
+    if (g && s.buildings.some(b => b.x === g.x && b.y === g.y && b.owner !== side)) ctx.claim.add(key(g.x, g.y));
+  }
   return ctx;
 }
 
@@ -229,7 +236,14 @@ function assignAttackerCapturers(ctx: Ctx, capturers: Unit[], targets: Building[
     if (!free.has(p.u) || usedB.has(p.b) || p.d === Infinity) continue;
     free.delete(p.u); usedB.add(p.b); ctx.goals.set(p.u.uid, { x: p.b.x, y: p.b.y });
   }
-  for (const u of free) ctx.goals.set(u.uid, nearestTarget(ctx, u, ctx.keys) ?? { x: u.x, y: u.y });
+  // chuột còn thừa: chiếm nhà gần nhất chưa ai nhận (cắt thu nhập người chơi), hết nhà thì làm quân dự bị ở nhà phải chiếm (D-173)
+  const rest = targets.filter(b => !ctx.keys.includes(b) && !usedB.has(b));
+  for (const u of free) {
+    const g = nearestTarget(ctx, u, rest) ?? nearestTarget(ctx, u, ctx.keys) ?? { x: u.x, y: u.y };
+    const b = rest.find(x => x.x === g.x && x.y === g.y);
+    if (b) rest.splice(rest.indexOf(b), 1);
+    ctx.goals.set(u.uid, g);
+  }
 }
 
 function pickEnemyGoal(ctx: Ctx, u: Unit): { x: number; y: number } | null {
@@ -319,6 +333,7 @@ function evalUnit(ctx: Ctx, u: Unit): Cand | null {
         const tenth = maxHp(S) / 10, n = Math.min(BUILDING[b.kind].heal, Math.ceil((maxHp(S) - hpAfter) / tenth - 1e-9));
         if (s.food[side] >= n * S.gia * 0.1) score += ((n * tenth) / maxHp(S)) * value(S) * AI_CONFIG.healWeight;
       }
+      if (ctx.claim.has(k) && opt.then.t !== 'capture') score -= AI_CONFIG.blockClaimCost; // không đứng chắn nhà chuột cần chiếm (D-173)
       const dt = fld?.get(k);
       if (d0 !== undefined && dt !== undefined) score += AI_CONFIG.progressPerStep * (d0 - dt);
       const moved = tx !== ox || ty !== oy;
