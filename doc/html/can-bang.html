@@ -149,45 +149,45 @@ a.dl-code{white-space:nowrap;text-decoration:none;border-bottom:1px dotted curre
 <h2 id="cach-kiem"><a class="anchor" href="#cach-kiem">#</a>Cách kiểm</h2>
 <ul><li>Đánh thử trên sàn trơn (không Thủ từ ô), mọi đội đủ quân, có né (né cộng dồn, <a class="code" href="decisions.html#D-019">D-019</a>), đánh trả theo sức phản đòn.</li><li>&quot;Đánh trước thì thắng&quot;: hai đội đánh qua lại tới khi một bên hết quân, bên được nêu đánh trước, giả lập 2.000 lần với số ngẫu nhiên cố định (chạy lại ra y hệt).</li><li>&quot;Hạ trong 1 lượt&quot;: các đội lần lượt đánh cùng một đội địch trong một lượt, tính tỉ lệ địch hết quân.</li><li>Mục tiêu và cách kiểm nằm ở game/test/can-bang.ts. Bài thử game/test/can-bang.test.ts chạy cùng mọi bài thử khác.</li><li>Cập nhật bảng dưới: trong thư mục game chạy <code>npm run can-bang</code>, rồi chạy <code>node tools/gen-doc-html.js</code> ở thư mục gốc.</li></ul>
 <h2 id="bang-muc-tieu"><a class="anchor" href="#bang-muc-tieu">#</a>Bảng mục tiêu</h2>
-<p>Kết quả với chỉ số hiện tại: <strong>18/18 mục tiêu đạt</strong>.</p>
+<p>Kết quả với chỉ số hiện tại: <strong>17/18 mục tiêu đạt</strong>, 1 mục tiêu vỡ (đánh dấu ✗).</p>
 <div class="tw wide"><table><thead><tr><th>Nhóm</th><th>Mục tiêu</th><th>Ngưỡng</th><th>Hiện tại</th><th>Đạt</th></tr></thead><tbody>
 <tr><td>Vòng khắc chế</td><td>Xe tăng (mèo, gấu mèo) đánh trước thì thắng xe jeep (chó, sóc)</td><td>mọi trận từ 95%</td><td>thấp nhất 100% (Mèo đánh Chó)</td><td>✓</td></tr>
 <tr><td>Vòng khắc chế</td><td>Xe jeep (chó, sóc) đánh trước thì thắng trực thăng (vẹt nhỏ, chim sẻ)</td><td>mọi trận từ 90%</td><td>thấp nhất 98% (Sóc đánh Vẹt nhỏ)</td><td>✓</td></tr>
 <tr><td>Vòng khắc chế</td><td>Trực thăng (vẹt nhỏ, chim sẻ) đánh trước thì thắng xe tăng (mèo, gấu mèo), vì xe tăng không bắn được quân bay</td><td>mọi trận từ 95%</td><td>thấp nhất 100% (Vẹt nhỏ đánh Mèo)</td><td>✓</td></tr>
 <tr><td>Vòng khắc chế</td><td>Xe jeep (chó, sóc) đánh trước thì thắng bộ binh (kiến, chuột)</td><td>mọi trận từ 95%</td><td>thấp nhất 100% (Chó đánh Kiến)</td><td>✓</td></tr>
-<tr><td>Vòng khắc chế</td><td>Bộ binh (kiến, chuột) một đội đánh trước cũng không thắng nổi xe (xe jeep, xe tăng)</td><td>mọi trận tới 10%</td><td>cao nhất 0% (Kiến đánh Chó)</td><td>✓</td></tr>
-<tr><td>Trong cặp</td><td>Chó đánh trước thì thắng sóc (chó là con nặng)</td><td>từ 90%</td><td>93%</td><td>✓</td></tr>
+<tr><td>Vòng khắc chế</td><td>Bộ binh (kiến, chuột) một đội đánh trước cũng không thắng nổi xe (xe jeep, xe tăng)</td><td>mọi trận tới 10%</td><td>cao nhất 0% (Chuột đánh Sóc)</td><td>✓</td></tr>
+<tr><td>Trong cặp</td><td>Chó đánh trước thì thắng sóc (chó là con nặng)</td><td>từ 90%</td><td>100%</td><td>✓</td></tr>
 <tr><td>Trong cặp</td><td>Vẹt nhỏ đánh trước thì thắng chim sẻ (vẹt nhỏ là con nặng)</td><td>từ 90%</td><td>100%</td><td>✓</td></tr>
-<tr><td>Trong cặp</td><td>Gấu mèo đánh trước thì thắng mèo (gấu mèo là con nặng)</td><td>từ 70%</td><td>82%</td><td>✓</td></tr>
-<tr><td>Trong cặp</td><td>Kiến và chuột: bên nào đánh trước thì thắng (<a class="code" href="decisions.html#D-151">D-151</a>)</td><td>cả hai chiều từ 85%</td><td>kiến trước 95%, chuột trước 94%</td><td>✓</td></tr>
+<tr><td>Trong cặp</td><td>Gấu mèo đánh trước thì thắng mèo (gấu mèo là con nặng)</td><td>từ 70%</td><td>99%</td><td>✓</td></tr>
+<tr><td>Trong cặp</td><td>Kiến và chuột: bên nào đánh trước thì thắng (<a class="code" href="decisions.html#D-151">D-151</a>)</td><td>cả hai chiều từ 85%</td><td>kiến trước 96%, chuột trước 94%</td><td>✓</td></tr>
 <tr><td>Bu đông</td><td>2 đội kiến đủ quân hạ được 1 đội chuột đủ quân đứng trên sàn trong 1 lượt (<a class="code" href="decisions.html#D-151">D-151</a>)</td><td>từ 85% (phần thiếu là chuột né)</td><td>89%</td><td>✓</td></tr>
 <tr><td>Bu đông</td><td>3 đội kiến hạ được 1 đội chuột trong 1 lượt (màn 1)</td><td>từ 95%</td><td>100%</td><td>✓</td></tr>
 <tr><td>Bu đông</td><td>2 đội mèo hạ được 1 gấu mèo trong 2 lượt của mèo (màn 4, <a class="code" href="decisions.html#D-069">D-069</a>)</td><td>từ 95%</td><td>100%</td><td>✓</td></tr>
-<tr><td>Bu đông</td><td>1 đội mèo không hạ nổi gấu mèo một mình trong 2 lượt (con nhẹ phải đánh dồn)</td><td>tới 10%</td><td>8%</td><td>✓</td></tr>
+<tr><td>Bu đông</td><td>1 đội mèo không hạ nổi gấu mèo một mình trong 2 lượt (con nhẹ phải đánh dồn)</td><td>tới 10%</td><td>0%</td><td>✓</td></tr>
 <tr><td>Sau nâng cấp</td><td>Kiến nâng tối đa (+37% máu và Công, Thủ +5) đánh trước vẫn không thắng xe tăng (mèo, gấu mèo) chưa nâng cấp</td><td>mọi trận tới 10%</td><td>cao nhất 0% (Kiến đánh Mèo)</td><td>✓</td></tr>
-<tr><td>Sau nâng cấp</td><td>Kiến nâng tối đa đánh trước vẫn không thắng chó chưa nâng cấp</td><td>tới 10%</td><td>cao nhất 2% (Kiến đánh Chó)</td><td>✓</td></tr>
-<tr><td>Sau nâng cấp</td><td>Kiến nâng đầy ở vùng 1 (+8% máu và Công, Thủ +5) đánh trước vẫn không thắng xe jeep, xe tăng bản Dễ</td><td>mọi trận tới 10%</td><td>cao nhất 0% (Kiến đánh Chó)</td><td>✓</td></tr>
-<tr><td>Giới hạn</td><td>Không đòn nào (đủ quân, không né, trên sàn) hạ trọn một đội đầy máu</td><td>đòn đau nhất dưới 100%</td><td>81% (Chim sẻ đánh Bồ câu)</td><td>✓</td></tr>
+<tr><td>Sau nâng cấp</td><td>Kiến nâng tối đa đánh trước vẫn không thắng chó chưa nâng cấp</td><td>tới 10%</td><td>cao nhất 9% (Kiến đánh Chó)</td><td>✓</td></tr>
+<tr><td>Sau nâng cấp</td><td>Kiến nâng đầy ở vùng 1 (+8% máu và Công, Thủ +5) đánh trước vẫn không thắng xe jeep, xe tăng bản Dễ</td><td>mọi trận tới 10%</td><td>cao nhất 0% (Kiến đánh Sóc)</td><td>✓</td></tr>
+<tr><td>Giới hạn</td><td>Không đòn nào (đủ quân, không né, trên sàn) hạ trọn một đội đầy máu</td><td>đòn đau nhất dưới 100%</td><td>100% (Mèo đánh Sóc)</td><td>✗</td></tr>
 <tr><td>Giá</td><td>Trong mỗi cặp, con nhẹ rẻ hơn con nặng</td><td>cả 5 cặp</td><td>đúng cả 5 cặp</td><td>✓</td></tr>
 </tbody></table></div>
 <h3 id="tham-khao-kien-o-vung-1-theo-do-kho"><a class="anchor" href="#tham-khao-kien-o-vung-1-theo-do-kho">#</a>Tham khảo: kiến ở vùng 1 theo độ khó</h3>
 <p>Kiến không cày và kiến nâng đầy ở vùng 1 đánh địch theo độ khó (Dễ cấp 1, Thường cấp 3 tức +6% máu và Công, Khó cấp 5 tức +12%). Mỗi ô: 1 đội kiến đánh trước thắng tay đôi / 2 đội kiến hạ được trong 1 lượt / 3 đội kiến hạ được trong 1 lượt.</p>
 <div class="tw wide"><table><thead><tr><th>Kiến</th><th>Địch</th><th>Chuột</th><th>Chó</th><th>Sóc</th><th>Mèo</th><th>Gấu mèo</th></tr></thead><tbody>
-<tr><td>Không cày</td><td>Dễ</td><td>95% / 89% / 100%</td><td>0% / 0% / 0%</td><td>0% / 0% / 0%</td><td>0% / 0% / 0%</td><td>0% / 0% / 0%</td></tr>
-<tr><td>Không cày</td><td>Thường</td><td>16% / 0% / 99%</td><td>0% / 0% / 0%</td><td>0% / 0% / 0%</td><td>0% / 0% / 0%</td><td>0% / 0% / 0%</td></tr>
-<tr><td>Không cày</td><td>Khó</td><td>14% / 0% / 99%</td><td>0% / 0% / 0%</td><td>0% / 0% / 0%</td><td>0% / 0% / 0%</td><td>0% / 0% / 0%</td></tr>
-<tr><td>Nâng đầy vùng 1 (+8%, Thủ +5)</td><td>Dễ</td><td>96% / 89% / 100%</td><td>0% / 0% / 0%</td><td>0% / 0% / 0%</td><td>0% / 0% / 0%</td><td>0% / 0% / 0%</td></tr>
+<tr><td>Không cày</td><td>Dễ</td><td>96% / 89% / 100%</td><td>0% / 0% / 0%</td><td>0% / 0% / 0%</td><td>0% / 0% / 0%</td><td>0% / 0% / 0%</td></tr>
+<tr><td>Không cày</td><td>Thường</td><td>96% / 89% / 100%</td><td>0% / 0% / 0%</td><td>0% / 0% / 0%</td><td>0% / 0% / 0%</td><td>0% / 0% / 0%</td></tr>
+<tr><td>Không cày</td><td>Khó</td><td>17% / 89% / 100%</td><td>0% / 0% / 0%</td><td>0% / 0% / 0%</td><td>0% / 0% / 0%</td><td>0% / 0% / 0%</td></tr>
+<tr><td>Nâng đầy vùng 1 (+8%, Thủ +5)</td><td>Dễ</td><td>96% / 100% / 100%</td><td>0% / 0% / 0%</td><td>0% / 0% / 0%</td><td>0% / 0% / 0%</td><td>0% / 0% / 0%</td></tr>
 <tr><td>Nâng đầy vùng 1 (+8%, Thủ +5)</td><td>Thường</td><td>96% / 89% / 100%</td><td>0% / 0% / 0%</td><td>0% / 0% / 0%</td><td>0% / 0% / 0%</td><td>0% / 0% / 0%</td></tr>
-<tr><td>Nâng đầy vùng 1 (+8%, Thủ +5)</td><td>Khó</td><td>80% / 0% / 99%</td><td>0% / 0% / 0%</td><td>0% / 0% / 0%</td><td>0% / 0% / 0%</td><td>0% / 0% / 0%</td></tr>
+<tr><td>Nâng đầy vùng 1 (+8%, Thủ +5)</td><td>Khó</td><td>96% / 89% / 100%</td><td>0% / 0% / 0%</td><td>0% / 0% / 0%</td><td>0% / 0% / 0%</td><td>0% / 0% / 0%</td></tr>
 </tbody></table></div>
 <h3 id="tham-khao-kien-nang-cap-toi-dau-thi-ha-duoc-xe-cac-vung-sau"><a class="anchor" href="#tham-khao-kien-nang-cap-toi-dau-thi-ha-duoc-xe-cac-vung-sau">#</a>Tham khảo: kiến nâng cấp tới đâu thì hạ được xe (các vùng sau)</h3>
 <p>Kiến ở từng mức nâng cấp đánh xe chưa nâng cấp. Mỗi ô ghi hai số: một đội kiến đánh trước thắng tay đôi bao nhiêu / 4 đội kiến bu quanh (tối đa 4 ô sát) hạ được xe trong 1 lượt bao nhiêu. Bảng này không phải mục tiêu, chỉ để xem.</p>
 <div class="tw wide"><table><thead><tr><th>Kiến</th><th>Chó</th><th>Sóc</th><th>Mèo</th><th>Gấu mèo</th></tr></thead><tbody>
-<tr><td>Chưa nâng</td><td>0% / 0%</td><td>0% / 0%</td><td>0% / 0%</td><td>0% / 0%</td></tr>
-<tr><td>Giữa game (+12%, Thủ +2)</td><td>0% / 0%</td><td>0% / 22%</td><td>0% / 0%</td><td>0% / 0%</td></tr>
-<tr><td>Cấp binh chủng tối đa (+27%)</td><td>0% / 65%</td><td>4% / 76%</td><td>0% / 0%</td><td>0% / 0%</td></tr>
-<tr><td>Tối đa (+37%, Thủ +5)</td><td>2% / 97%</td><td>42% / 76%</td><td>0% / 0%</td><td>0% / 0%</td></tr>
-<tr><td>Tối đa và nhánh Lì (+37%, Thủ +10)</td><td>8% / 97%</td><td>51% / 76%</td><td>0% / 0%</td><td>0% / 0%</td></tr>
+<tr><td>Chưa nâng</td><td>0% / 65%</td><td>0% / 76%</td><td>0% / 0%</td><td>0% / 0%</td></tr>
+<tr><td>Giữa game (+12%, Thủ +2)</td><td>0% / 97%</td><td>1% / 97%</td><td>0% / 0%</td><td>0% / 0%</td></tr>
+<tr><td>Cấp binh chủng tối đa (+27%)</td><td>0% / 100%</td><td>18% / 97%</td><td>0% / 0%</td><td>0% / 0%</td></tr>
+<tr><td>Tối đa (+37%, Thủ +5)</td><td>9% / 100%</td><td>82% / 100%</td><td>0% / 0%</td><td>0% / 0%</td></tr>
+<tr><td>Tối đa và nhánh Lì (+37%, Thủ +10)</td><td>13% / 100%</td><td>83% / 100%</td><td>0% / 0%</td><td>0% / 0%</td></tr>
 </tbody></table></div>
 <p>Chỉ số dùng để tính: Kiến 30x10, Công 6, Thủ 10; Chuột 20x15, Công 10, Thủ 14; Chó 4x70, Công 45, Thủ 15; Sóc 6x45, Công 25, Thủ 10; Mèo 4x80, Công 50, Thủ 25; Gấu mèo 4x100, Công 40, Thủ 30; Vẹt nhỏ 3x80, Công 80, Thủ 15; Chim sẻ 10x20, Công 18, Thủ 10; Bồ câu 2x100, Công 0, Thủ 0; Ngỗng 2x150, Công 0, Thủ 20.</p>
 <h2 id="muon-doi-muc-tieu"><a class="anchor" href="#muon-doi-muc-tieu">#</a>Muốn đổi mục tiêu</h2>
