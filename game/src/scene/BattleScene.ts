@@ -689,8 +689,9 @@ export class BattleScene extends Phaser.Scene {
     if (this.mode.k === 'ai') this.add2(this.add.text(46, 56, '🤖 Máy đang chơi…', { ...txt(28, '#ffd33d', true), fontFamily: `${FONT}, ${EMOJI}` }));
     else this.add2(this.add.text(46, 56, `Còn ${left} lượt${s.fog ? ' · có sương mù' : ''}`, txt(28, left <= 10 ? '#ff8a80' : '#c9d1d9'))); // biểu tượng sương mù không có trong phông emoji của nhiều máy nên ghi chữ
     const rx = W - BX - 88 - 14;
-    this.add2(this.add.text(rx, 12, `🌾 ${s.food[side].toLocaleString('vi-VN')}`, { ...txt(32, '#ffe08a', true), fontFamily: EMOJI }).setOrigin(1, 0));
-    this.add2(this.add.text(rx, 56, `⛽ ${s.fuel[side]}/${RULES.khoXangMax}`, { ...txt(28, '#c9d1d9'), fontFamily: EMOJI }).setOrigin(1, 0));
+    const own = this.viewer; // tài nguyên luôn là của người chơi; chơi với máy thì không bao giờ hiện của máy (D-181)
+    this.add2(this.add.text(rx, 12, `🌾 ${s.food[own].toLocaleString('vi-VN')}`, { ...txt(32, '#ffe08a', true), fontFamily: EMOJI }).setOrigin(1, 0));
+    this.add2(this.add.text(rx, 56, `⛽ ${s.fuel[own]}/${RULES.khoXangMax}`, { ...txt(28, '#c9d1d9'), fontFamily: EMOJI }).setOrigin(1, 0));
     // Việc ít dùng (ván mới, bản đồ thu nhỏ) gom vào menu ⋯, không để cạnh nút chính
     this.button(W - BX - 88, 8, 88, 88, '⋯', () => { if (this.mode.k === 'action' || this.mode.k === 'target') this.cancelMove(); this.setMode({ k: 'menu' }); }, { size: 40, enabled: this.mode.k !== 'handoff' && this.mode.k !== 'ai' && !this.s.winner });
   }
