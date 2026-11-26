@@ -11,6 +11,7 @@ const van = Number(args.find(a => a.startsWith('--van='))?.slice(6) ?? 100);
 const mans = args.filter(a => /^\d+$/.test(a)).map(Number);
 const list = mans.length ? mans : [2, 3, 4];
 const lim = args.includes('--gioi-han'), noBuy = args.includes('--khong-goi');
+const freeAi = args.includes('--may-khong-gioi-han');
 import { BUILDING } from '../src/core/data';
 const startHp = (ks: { kind: keyof typeof BUILDING }[]) => Math.min(...ks.map(b => BUILDING[b.kind].hp));
 const BASE = { armyLead: AI_CONFIG.armyLead, buysPerTurn: AI_CONFIG.buysPerTurn };
@@ -32,7 +33,7 @@ for (const n of list) {
     for (let i = 0; i < 2 * 120 && !s.winner; i++) {
       const me = s.side === 'trong-nha';
       s.aiBuy = me ? !noBuy : enemyBuy;
-      AI_CONFIG.armyLead = me && !lim ? 99 : BASE.armyLead;
+      AI_CONFIG.armyLead = (me && !lim) || (!me && freeAi) ? 99 : BASE.armyLead; // --may-khong-gioi-han: bỏ giới hạn D-130 'không hơn quân người chơi quá 1 con' cho máy địch
       AI_CONFIG.buysPerTurn = me && !lim ? 99 : BASE.buysPerTurn;
       const bought = runAiTurn(s, rng).filter(a => a.k === 'buy').length;
       if (me) buyMe += bought; else buyAi += bought;
