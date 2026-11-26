@@ -352,7 +352,7 @@ describe('máy chỉ gọi được binh chủng từ vòng ghi trong luật mà
   it('màn 6: bảng luật ghi nhà phải giữ (D-170)', async () => {
     const { rulesBrief } = await import('../src/core/mapdef');
     const b = rulesBrief(man6, newGame(man6))!;
-    expect(b.win[0]).toBe('Giữ được nhà lớn ở ô (6, 7) tới hết vòng 10.');
-    expect(b.lose).toEqual(['Mất nhà lớn ở ô (6, 7).']);
+    expect(b.win[0]).toBe('Giữ được nhà to ở ô (6, 7) tới hết vòng 10.');
+    expect(b.lose).toEqual(['Mất nhà to ở ô (6, 7).']);
   });
 });
