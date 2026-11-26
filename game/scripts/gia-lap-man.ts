@@ -20,6 +20,7 @@ for (const n of list) {
   const m = STAGES[n - 1];
   let win = 0, lose = 0, draw = 0, roundsWin = 0, buyMe = 0, buyAi = 0;
   const reasons = new Map<string, number>();
+  let leftFood = 0, leftFuel = 0, earnFood = 0, maxLeft = 0; // lương thực, xăng máy địch còn dư cuối ván; tổng lương thực máy nhận cả ván
   let hit = 0, sumMinHp = 0, sumNear = 0, keyed = 0; // màn thủ: nhà phải giữ bị chiếm dở bao nhiêu ván, máu thấp nhất, địch tới gần nhất
   const t0 = Date.now();
   for (let g = 0; g < van; g++) {
@@ -35,11 +36,14 @@ for (const n of list) {
       s.aiBuy = me ? !noBuy : enemyBuy;
       AI_CONFIG.armyLead = (me && !lim) || (!me && freeAi) ? 99 : BASE.armyLead; // --may-khong-gioi-han: bỏ giới hạn D-130 'không hơn quân người chơi quá 1 con' cho máy địch
       AI_CONFIG.buysPerTurn = me && !lim ? 99 : BASE.buysPerTurn;
+      const f0 = s.food['ngoai-vuon'];
       const bought = runAiTurn(s, rng).filter(a => a.k === 'buy').length;
+      if (s.side === 'ngoai-vuon' && !s.winner) earnFood += Math.max(0, s.food['ngoai-vuon'] - f0); // vừa sang lượt máy: phần nhận đầu lượt
       if (me) buyMe += bought; else buyAi += bought;
       watch();
     }
     if (keys.length) { keyed++; if (minHp < startHp(keys)) hit++; sumMinHp += minHp; sumNear += near; }
+    leftFood += s.food['ngoai-vuon']; leftFuel += s.fuel['ngoai-vuon']; maxLeft = Math.max(maxLeft, s.food['ngoai-vuon']);
     if (s.winner === 'trong-nha') { win++; roundsWin += s.round; } else if (s.winner === 'ngoai-vuon') lose++; else draw++;
     const why = `${s.winner === 'trong-nha' ? 'thắng' : s.winner === 'ngoai-vuon' ? 'thua' : 'hoà'}: ${s.log[s.log.length - 1] ?? ''}`; // lý do kết thúc ván (thủ đủ lượt, chiếm nhà, mất nhà lớn...)
     reasons.set(why, (reasons.get(why) ?? 0) + 1);
@@ -50,5 +54,6 @@ for (const n of list) {
     (win ? `; ván thắng xong ở vòng ${(roundsWin / win).toFixed(1)}` : '') +
     `; mỗi ván gọi thêm: người chơi ${(buyMe / van).toFixed(1)}, máy ${(buyAi / van).toFixed(1)} [${((Date.now() - t0) / 1000).toFixed(0)}s]`);
   for (const [why, k] of [...reasons].sort((a, b) => b[1] - a[1])) console.log(`    ${pc(k)} ${why}`);
+  console.log(`    máy địch cuối ván còn dư: lương thực ${Math.round(leftFood / van)} (nhiều nhất ${maxLeft}), xăng ${Math.round(leftFuel / van)}; cả ván nhận khoảng ${Math.round(earnFood / van)} lương thực`);
   if (keyed) console.log(`    nhà phải giữ: bị chiếm dở ${pc(hit)} số ván, máu thấp nhất trung bình ${(sumMinHp / keyed).toFixed(0)}, quân địch tới gần nhất trung bình ${(sumNear / keyed).toFixed(1)} ô`);
 }
