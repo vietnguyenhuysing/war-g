@@ -112,7 +112,7 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Quân vào trận muộn (ví dụ sóc tới từ vòng 3 ở màn 3), đặt bằng công cụ vẽ bản đồ | D-135 |
 | Màn thủ giữ một nhà chỉ định (màn 6: nhà to ở ô (5, 13)); máy chỉ gọi chim sẻ từ vòng 3 ở màn 6 | D-169, D-170 |
 | Công cụ vẽ bản đồ hỏi trước khi lưu đè bản đồ đã bị sửa ở chỗ khác | D-171 |
-| Màn thủ: máy đánh như phe tấn công, chuột đi thẳng tới nhà phải giữ, chiếm nhà gọi quân gần đó, gọi tối đa 2 quân mỗi lượt | D-172 |
+| Màn thủ: máy đánh như phe tấn công, chuột đi thẳng tới nhà phải giữ, chiếm nhà gọi quân gần đó, gọi tối đa 2 quân mỗi lượt; tấn công liên tục, bảo vệ chuột, đứng lên nhà người chơi để chặn gọi quân | D-172, D-176 |
 | Quân có sẵn của màn 1 đến 4 theo bản đồ chủ dự án sửa: màn 2 có 3 kiến đấu 2 chuột, màn 3 có 3 kiến (chó phải gọi) đấu 2 chuột và sóc, màn 4 địch còn 1 sóc | D-136, D-137, D-139 |
 | Bản đồ thu nhỏ mặc định ẩn, bật trong menu ⋯ | D-138 |
 | Câu nhắc theo vòng của màn (màn 3 nhắc gọi chó) | D-140 |

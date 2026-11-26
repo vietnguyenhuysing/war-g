@@ -282,6 +282,36 @@ describe('máy là phe tấn công ở màn thủ (D-172)', () => {
     expect(on?.sp, 'chuột đứng lên nhà để chiếm').toBe('chuot-cong');
   });
 
+  it('quân đánh rảnh tay thì đứng lên nhà gọi quân của người chơi để chặn (D-176)', () => {
+    const s = empty();
+    s.rules = { holdAt: { x: 6, y: 14 } };
+    s.buildings = [
+      { kind: 'to', x: 6, y: 14, owner: 'trong-nha', hp: 60, capBy: null },
+      { kind: 'to', x: 2, y: 12, owner: 'trong-nha', hp: 60, capBy: null },
+      { kind: 'lon', x: 5, y: 1, owner: 'ngoai-vuon', hp: 90, capBy: null },
+    ];
+    s.side = 'ngoai-vuon'; s.aiBuy = false;
+    spawn(s, 'chuot-cong', 'ngoai-vuon', 6, 10);
+    spawn(s, 'gau-meo', 'ngoai-vuon', 2, 10);
+    runAiTurn(s, seeded(1));
+    expect(unitAt(s, 2, 12)?.sp, 'gấu mèo đứng trên nhà to của người chơi').toBe('gau-meo');
+    expect(unitAt(s, 6, 14)?.sp, 'không đứng lên nhà chuột đang nhắm').not.toBe('gau-meo');
+  });
+
+  it('chuột đứng lên được nhà phải chiếm thì chiếm ngay dù bị chó bắn (D-176)', () => {
+    const s = empty();
+    s.rules = { holdAt: { x: 6, y: 14 } };
+    s.buildings = [
+      { kind: 'to', x: 6, y: 14, owner: 'trong-nha', hp: 60, capBy: null },
+      { kind: 'lon', x: 5, y: 1, owner: 'ngoai-vuon', hp: 90, capBy: null },
+    ];
+    s.side = 'ngoai-vuon'; s.aiBuy = false;
+    spawn(s, 'chuot-cong', 'ngoai-vuon', 6, 12);
+    spawn(s, 'cho', 'trong-nha', 7, 13);
+    const a = nextAction(s, seeded(1));
+    expect(a.k === 'unit' && a.x === 6 && a.y === 14 && a.then.t === 'capture').toBe(true);
+  });
+
   it('màn thường không đổi: máy vẫn giữ giới hạn D-130', () => {
     const s = empty();
     s.buildings = [
