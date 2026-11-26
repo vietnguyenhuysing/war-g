@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { newGame } from '../src/core/maps';
 import { testGame } from './ban-do-bai-thu';
-import { approachTiles, attack, buildingAt, buy, capture, endTurn, forecast, moveCost, moveUnit, pathTo, reachable, sightOf, canSee, sp, soCon, spawn, State, threatOf, unitAt } from '../src/core/rules';
+import { approachTiles, attack, buildingAt, buy, capture, checkWin, endTurn, forecast, moveCost, moveUnit, pathTo, reachable, sightOf, canSee, sp, soCon, spawn, State, threatOf, unitAt } from '../src/core/rules';
 
 const noDodge = () => 0.999;
 const blank = (): State => {
@@ -320,5 +320,41 @@ describe('màn nào có sương mù (D-125)', () => {
     expect(newGame().fog, 'màn 4 vùng 1 chưa bật').toBe(false);
     const m = { ...(await import('../src/core/maps')).DEFAULT_MAP, fog: true };
     expect(fogOf(m), 'file ghi bật thì bật').toBe(true);
+  });
+});
+
+describe('hết đường gỡ là thua (D-182, thay D-018)', () => {
+  const base = () => {
+    const s = testGame(); s.units = []; s.reserve = [];
+    s.buildings = [
+      { kind: 'lon', x: 6, y: 14, owner: 'trong-nha', hp: 90, capBy: null },
+      { kind: 'to', x: 2, y: 2, owner: null, hp: 60, capBy: null }, // nhà trống còn lại
+      { kind: 'nho', x: 8, y: 2, owner: 'ngoai-vuon', hp: 45, capBy: null }, // nhà nhỏ không gọi quân được
+    ];
+    spawn(s, 'kien', 'trong-nha', 3, 3);
+    return s;
+  };
+  it('địch hết quân, không còn nhà gọi quân thì mình thắng dù còn nhà trống', () => {
+    const s = base(); checkWin(s);
+    expect(s.winner).toBe('trong-nha');
+  });
+  it('địch còn nhà gọi quân, hoặc còn quân chờ vào trận, thì chưa thắng', () => {
+    const a = base(); a.buildings[2].kind = 'to'; checkWin(a);
+    expect(a.winner).toBeNull();
+    const b = base(); b.reserve = [{ sp: 'chuot-cong', side: 'ngoai-vuon', x: 0, y: 0, from: 9 }]; checkWin(b);
+    expect(b.winner).toBeNull();
+  });
+  it('hạ con quân cuối cùng của địch là thắng ngay', () => {
+    const s = base();
+    const e = spawn(s, 'chuot-cong', 'ngoai-vuon', 3, 4); e.hp = 1;
+    const k = s.units.find(u => u.side === 'trong-nha')!;
+    attack(s, k, e, () => 0.99);
+    expect(s.winner).toBe('trong-nha');
+  });
+  it('mình hết quân, hết nhà gọi quân thì thua', () => {
+    const s = base(); s.units = []; s.buildings[0].owner = 'ngoai-vuon'; s.buildings[2].kind = 'to';
+    spawn(s, 'chuot-cong', 'ngoai-vuon', 1, 1);
+    checkWin(s);
+    expect(s.winner).toBe('ngoai-vuon');
   });
 });

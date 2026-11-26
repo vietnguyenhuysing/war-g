@@ -325,7 +325,7 @@ export function attack(s: State, att: Unit, def: Unit, rng: Rng = Math.random): 
   for (const k of killed) { leaveCapture(s, k); if (k.cargo) log(s, `${sp(k.cargo).name} trên ${sp(k).name} cũng mất theo`); }
   s.units = s.units.filter(u => u.hp > 0);
   log(s, `${sp(att).name} đánh ${sp(def).name}: -${h.dmg}${h.dodged ? ' (né)' : ''}${back ? `, bị trả -${back.dmg}${back.dodged ? ' (né)' : ''}` : ''}`);
-  if (killed.length) checkKillAll(s); // màn "hạ hết quân địch là thắng" (D-159); không gọi checkWin vì đánh không đổi chủ nhà
+  if (killed.length) { checkKillAll(s); checkRout(s); } // màn "hạ hết quân địch là thắng" (D-159); bên kia hết đường gỡ (D-182); không gọi checkWin vì đánh không đổi chủ nhà
   return { hit: h, back, killed };
 }
 
@@ -479,13 +479,15 @@ const holdsLon = (s: State, side: Side) => s.buildings.some(b => b.kind === 'lon
 const holdsKey = (s: State) => { const h = s.rules?.holdAt; return h ? buildingAt(s, h.x, h.y)?.owner === 'trong-nha' : holdsLon(s, 'trong-nha'); };
 const keyName = (s: State) => { const h = s.rules?.holdAt, b = h && buildingAt(s, h.x, h.y); return b ? BUILDING[b.kind].name.toLowerCase() : 'nhà lớn'; };
 
-/** Thắng khi chiếm hết nhà (D-017); không kết thúc sớm (D-018). Màn có luật riêng (D-146): chiếm được nhà ở winAt là thắng, mất hết nhà lớn là thua. */
+/** Thắng khi chiếm hết nhà (D-017), hoặc khi bên kia hết đường gỡ (D-182, thay D-018). Màn có luật riêng (D-146): chiếm được nhà ở winAt là thắng, mất hết nhà lớn là thua. */
 export function checkWin(s: State) {
   for (const side of SIDES) if (s.buildings.every(b => b.owner === side)) { s.winner = side; log(s, 'Thắng!'); }
   if (s.winner) return;
   const r = s.rules, w = r?.winAt && buildingAt(s, r.winAt.x, r.winAt.y);
   if (w && w.owner === 'trong-nha') { s.winner = 'trong-nha'; log(s, `Chiếm được ${BUILDING[w.kind].name}: thắng!`); return; }
   checkKillAll(s);
+  checkRout(s);
+  if (s.winner) return;
   if ((r?.loseIfLostLon || r?.holdAt) && !holdsKey(s)) { s.winner = 'ngoai-vuon'; log(s, `Mất ${keyName(s)}: thua`); }
 }
 
@@ -495,6 +497,21 @@ export function checkKillAll(s: State) {
   if (s.units.some(u => u.side === 'ngoai-vuon') || s.reserve?.some(q => q.side === 'ngoai-vuon')) return;
   s.winner = 'trong-nha';
   log(s, 'Hạ hết quân địch: thắng!');
+}
+
+/**
+ * Hết đường gỡ (D-182, thay D-018): một bên không còn quân trên bản đồ, không còn quân chờ vào trận và không còn nhà gọi quân
+ * thì bên kia thắng luôn, khỏi phải đi chiếm nốt các nhà trống còn lại.
+ */
+export function checkRout(s: State) {
+  if (s.winner) return;
+  for (const side of SIDES) {
+    if (s.units.some(u => u.side === side) || s.reserve?.some(q => q.side === side)) continue;
+    if (s.buildings.some(b => b.owner === side && BUILDING[b.kind].build)) continue;
+    s.winner = other(side);
+    log(s, `${other(side) === 'trong-nha' ? 'Địch' : 'Mình'} hết quân, hết nhà gọi quân: ${other(side) === 'trong-nha' ? 'thắng' : 'thua'}!`);
+    return;
+  }
 }
 
 export const clone = (s: State): State => structuredClone(s);
