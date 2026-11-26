@@ -48,6 +48,19 @@ function loadDraft(): MapDef | null {
   try { const s = localStorage.getItem(DRAFT); return s ? normalize(JSON.parse(s) as MapDef) : null; } catch { return null; }
 }
 function saveDraft() { try { localStorage.setItem(DRAFT, JSON.stringify(map)); } catch { /* bỏ qua */ } }
+/**
+ * Bản gốc (D-171): bản đồ đúng như file trong game/maps lúc mở hoặc lưu lần cuối. So với file hiện tại để biết file đã bị sửa
+ * ở chỗ khác (Claude sửa, tab khác lưu) trong lúc mình vẽ, tránh bản nháp cũ lưu đè mất thay đổi đó.
+ */
+const BASE = 've-ban-do-goc';
+function setBase(m: MapDef) { try { localStorage.setItem(BASE, JSON.stringify({ id: m.id, json: JSON.stringify(m) })); } catch { /* bỏ qua */ } }
+function baseOf(id: string): string | null {
+  try { const b = JSON.parse(localStorage.getItem(BASE) ?? 'null') as { id: string; json: string } | null; return b && b.id === id ? b.json : null; } catch { return null; }
+}
+/** File của bản đồ id trong game/maps, dạng chuỗi để so; chưa có file thì null. */
+async function diskJson(id: string): Promise<{ json: string; m: MapDef } | null> {
+  try { const r = await fetch('/api/maps/' + id); if (!r.ok) return null; const m = normalize(await r.json()); return { json: JSON.stringify(m), m }; } catch { return null; }
+}
 function msg(text: string, cls = '') { const m = $('sMsg'); m.textContent = text; m.className = cls; }
 
 // ---------- sửa bản đồ ----------
@@ -353,10 +366,16 @@ function syncOpen() {
 
 async function saveToGame(): Promise<boolean> {
   const id = map.id || 'ban-do-moi';
+  const disk = savedIds.has(id) ? await diskJson(id) : null;
+  if (disk && disk.json !== snapshot() && disk.json !== baseOf(id) &&
+    !confirm(`Bản đồ ${id} trong game đã bị sửa ở chỗ khác từ lúc bạn mở (ví dụ Claude vừa sửa). Lưu bây giờ sẽ đè mất các thay đổi đó.\n\nVẫn lưu đè? Chọn Huỷ rồi mở lại ${id} từ danh sách để lấy bản mới nhất.`)) {
+    msg('Chưa lưu. Mở lại ' + id + ' từ danh sách để lấy bản mới nhất rồi sửa tiếp.', 'bad'); return false;
+  }
   try {
     const r = await fetch('/api/maps/' + id, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(map) });
     const j = await r.json();
     if (!r.ok) { msg('Chưa lưu được: ' + j.error, 'bad'); return false; }
+    setBase(map);
     msg(`Đã lưu ${j.file}. Muốn đưa vào game thì nhắn: "áp dụng bản đồ ${id} vào màn X vùng Y".`, 'ok');
     listMaps();
     return true;
@@ -372,7 +391,7 @@ $<HTMLSelectElement>('bOpen').onchange = async e => {
   if (!id) return;
   const r = await fetch('/api/maps/' + id);
   if (r.ok) {
-    pushUndo(); map = normalize(await r.json()); changed();
+    pushUndo(); map = normalize(await r.json()); setBase(map); changed();
     if (map.locked) msg(`🔒 ${id} đã khoá (${map.locked}). Xem được nhưng không lưu đè được; muốn thử thì đổi tên bản đồ rồi lưu thành bản khác.`, 'bad');
     else msg('Đã mở ' + id);
   }
@@ -422,5 +441,14 @@ $('nOk').onclick = () => {
 };
 
 changed();
-listMaps();
 msg(hadDraft ? 'Mở lại bản đang vẽ dở.' : 'Chọn một thứ ở cột trái rồi vẽ lên bản đồ.');
+listMaps().then(checkDraftFresh);
+
+/** Mở lại bản nháp mà file trong game đã đổi (D-171): chưa sửa gì thì lấy luôn bản mới, có sửa dở thì báo. */
+async function checkDraftFresh() {
+  if (!hadDraft || !savedIds.has(map.id)) return;
+  const disk = await diskJson(map.id), base = baseOf(map.id);
+  if (!disk || disk.json === snapshot() || disk.json === base) return;
+  if (base !== null && base === snapshot()) { map = disk.m; setBase(map); changed(); msg(`Đã mở bản mới nhất của ${map.id} (file trong game vừa được sửa).`, 'ok'); return; }
+  msg(`Chú ý: ${map.id} trong game đã được sửa ở chỗ khác, bản đang xem là bản cũ. Mở lại ${map.id} từ danh sách để lấy bản mới nhất (bản đang xem sẽ mất phần sửa dở).`, 'bad');
+}

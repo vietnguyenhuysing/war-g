@@ -11,17 +11,24 @@ const van = Number(args.find(a => a.startsWith('--van='))?.slice(6) ?? 100);
 const mans = args.filter(a => /^\d+$/.test(a)).map(Number);
 const list = mans.length ? mans : [2, 3, 4];
 const lim = args.includes('--gioi-han'), noBuy = args.includes('--khong-goi');
+import { BUILDING } from '../src/core/data';
+const startHp = (ks: { kind: keyof typeof BUILDING }[]) => Math.min(...ks.map(b => BUILDING[b.kind].hp));
 const BASE = { armyLead: AI_CONFIG.armyLead, buysPerTurn: AI_CONFIG.buysPerTurn };
 
 for (const n of list) {
   const m = STAGES[n - 1];
   let win = 0, lose = 0, draw = 0, roundsWin = 0, buyMe = 0, buyAi = 0;
   const reasons = new Map<string, number>();
+  let hit = 0, sumMinHp = 0, sumNear = 0, keyed = 0; // màn thủ: nhà phải giữ bị chiếm dở bao nhiêu ván, máu thấp nhất, địch tới gần nhất
   const t0 = Date.now();
   for (let g = 0; g < van; g++) {
     const s = newGame(m);
     const enemyBuy = !args.includes('--may-khong-goi') && (s.aiBuy || args.includes('--may-goi')); // --may-goi: thử cho máy địch gọi quân dù màn không cho; --may-khong-goi: thử cấm
     const rng = seeded(1000 + g);
+    const h = s.rules?.holdAt;
+    const keys = h ? s.buildings.filter(b => b.x === h.x && b.y === h.y) : s.rules?.loseIfLostLon ? s.buildings.filter(b => b.kind === 'lon' && b.owner === 'trong-nha') : [];
+    let minHp = Infinity, near = Infinity;
+    const watch = () => { for (const b of keys) { minHp = Math.min(minHp, b.owner === 'trong-nha' ? b.hp : 0); for (const u of s.units) if (u.side === 'ngoai-vuon') near = Math.min(near, Math.abs(u.x - b.x) + Math.abs(u.y - b.y)); } };
     for (let i = 0; i < 2 * 120 && !s.winner; i++) {
       const me = s.side === 'trong-nha';
       s.aiBuy = me ? !noBuy : enemyBuy;
@@ -29,7 +36,9 @@ for (const n of list) {
       AI_CONFIG.buysPerTurn = me && !lim ? 99 : BASE.buysPerTurn;
       const bought = runAiTurn(s, rng).filter(a => a.k === 'buy').length;
       if (me) buyMe += bought; else buyAi += bought;
+      watch();
     }
+    if (keys.length) { keyed++; if (minHp < startHp(keys)) hit++; sumMinHp += minHp; sumNear += near; }
     if (s.winner === 'trong-nha') { win++; roundsWin += s.round; } else if (s.winner === 'ngoai-vuon') lose++; else draw++;
     const why = `${s.winner === 'trong-nha' ? 'thắng' : s.winner === 'ngoai-vuon' ? 'thua' : 'hoà'}: ${s.log[s.log.length - 1] ?? ''}`; // lý do kết thúc ván (thủ đủ lượt, chiếm nhà, mất nhà lớn...)
     reasons.set(why, (reasons.get(why) ?? 0) + 1);
@@ -40,4 +49,5 @@ for (const n of list) {
     (win ? `; ván thắng xong ở vòng ${(roundsWin / win).toFixed(1)}` : '') +
     `; mỗi ván gọi thêm: người chơi ${(buyMe / van).toFixed(1)}, máy ${(buyAi / van).toFixed(1)} [${((Date.now() - t0) / 1000).toFixed(0)}s]`);
   for (const [why, k] of [...reasons].sort((a, b) => b[1] - a[1])) console.log(`    ${pc(k)} ${why}`);
+  if (keyed) console.log(`    nhà phải giữ: bị chiếm dở ${pc(hit)} số ván, máu thấp nhất trung bình ${(sumMinHp / keyed).toFixed(0)}, quân địch tới gần nhất trung bình ${(sumNear / keyed).toFixed(1)} ô`);
 }

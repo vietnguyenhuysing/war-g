@@ -194,10 +194,10 @@ Số đơn vị ghi theo đội đủ quân. "Gọi được" là binh chủng m
 | Bản đồ | Phòng ngủ: giường lớn (đồ đạc) ở giữa, gầm giường, thảm. Địch vào từ cửa sổ phía trên |
 | Mình có sẵn | 2 đội kiến, 1 xe jeep chó, 1 xe tăng mèo, nhà lớn, 2 nhà nhỏ |
 | Gọi được | Bộ binh, xe jeep, xe tăng, trực thăng |
-| Địch | Từng đợt: chuột và sóc lượt 1, 2 trực thăng chim sẻ lượt 3, thêm 2 chim sẻ lượt 5 (D-169; trước là 1 chuột). Máy gọi quân, chỉ gọi được chim sẻ từ lượt 3 (D-169). Bản chủ dự án sửa ngày 2026-11-26: địch có 3 nhà lớn và 2 gấu mèo, mình 1 nhà lớn và 2 nhà to, 2 kiến, 2 chó, 2 mèo |
+| Địch | Từng đợt: chuột và sóc lượt 1, 2 trực thăng chim sẻ lượt 3, thêm 2 chim sẻ lượt 5 (D-169; trước là 1 chuột). Máy gọi quân, chỉ gọi được chim sẻ từ lượt 3 (D-169). Bản chủ dự án sửa ngày 2026-11-26 (lần 2: nhà của mình ở ô (5, 13) thành nhà to, D-170): địch có 3 nhà lớn và 2 gấu mèo, mình 1 nhà lớn và 2 nhà to, 2 kiến, 2 chó, 2 mèo |
 | Nhà | 4: 3 nhà của mình, 1 nhà to của địch ở cửa sổ |
 | Lương thực đầu màn | Lượt 1 nhận 5.000 lương thực và 10 xăng (nhà lớn, 2 nhà nhỏ; D-073) |
-| Thắng | Giữ nhà lớn qua 10 lượt, hoặc chiếm nhà to ở cửa sổ |
+| Thắng | Giữ nhà to ở ô (5, 13) qua 10 lượt (D-170; trước là giữ nhà lớn), hoặc chiếm nhà lớn ở cửa sổ. Mất nhà to đó là thua |
 | Giới hạn lượt | 99 |
 | Dạy | Xe jeep bắn trực thăng có lời (chó đánh chim sẻ 72%, chim sẻ đánh chó chỉ 15%); trực thăng của mình lao vào xe jeep địch thì lỗ (vẹt đánh sóc 29%, sóc đánh vẹt 45%) |
 | Ghi chú thiết kế | Đây là màn phòng thủ đầu tiên (I-122). Có thêm đường thắng sớm (chiếm nhà ở cửa sổ) cho người chơi thích tấn công |

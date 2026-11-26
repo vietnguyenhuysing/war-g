@@ -89,18 +89,26 @@ describe('trùm gấu mèo đầu đàn (màn 10)', () => {
 });
 
 describe('luật thắng thua riêng của màn (D-146)', () => {
-  it('màn 6: giữ nhà lớn qua 10 lượt là thắng', () => {
+  it('màn 6: giữ nhà to ở (5, 13) qua 10 lượt là thắng (D-170)', () => {
     const s = newGame(man6);
     s.round = 10; s.side = 'ngoai-vuon';
     endTurn(s);
     expect(s.winner).toBe('trong-nha');
   });
 
-  it('màn 6: mất hết nhà lớn là thua; chiếm nhà ở cửa sổ là thắng', () => {
+  it('màn 6: mất nhà phải giữ là thua, mất nhà to khác thì chưa; chiếm nhà ở cửa sổ là thắng (D-170)', () => {
+    const c = newGame(man6);
+    buildingAt(c, 1, 11)!.owner = 'ngoai-vuon'; // nhà to khác của mình
+    checkWin(c);
+    expect(c.winner).toBeNull();
     const a = newGame(man6);
-    for (const b of a.buildings) if (b.kind === 'lon' && b.owner === 'trong-nha') b.owner = 'ngoai-vuon'; // mất hết nhà lớn của mình
+    buildingAt(a, 4, 12)!.owner = 'ngoai-vuon'; // nhà phải giữ
     checkWin(a);
     expect(a.winner).toBe('ngoai-vuon');
+    const z = newGame(man6);
+    z.round = 10; z.side = 'ngoai-vuon'; buildingAt(z, 4, 12)!.owner = null;
+    endTurn(z);
+    expect(z.winner, 'hết vòng 10 mà không còn giữ nhà đó thì không thắng').not.toBe('trong-nha');
     const b = newGame(man6);
     b.buildings.find(x => x.x === 4 && x.y === 0)!.owner = 'trong-nha';
     checkWin(b);
@@ -208,6 +216,24 @@ describe('máy hiểu luật riêng của màn (D-167)', () => {
     checkWin(s);
     expect(s.winner).toBe('ngoai-vuon');
   });
+
+  it('màn giữ một nhà (D-170): chuột của máy đứng trên nhà phải giữ thì chiếm ngay, dù người chơi còn nhà khác', () => {
+    const s = empty();
+    s.rules = { holdAt: { x: 6, y: 14 } };
+    s.buildings = [
+      { kind: 'to', x: 6, y: 14, owner: 'trong-nha', hp: 10, capBy: null },
+      { kind: 'to', x: 2, y: 14, owner: 'trong-nha', hp: 60, capBy: null },
+      { kind: 'lon', x: 5, y: 1, owner: 'ngoai-vuon', hp: 90, capBy: null },
+    ];
+    s.side = 'ngoai-vuon';
+    spawn(s, 'chuot-cong', 'ngoai-vuon', 6, 14);
+    spawn(s, 'kien', 'trong-nha', 3, 3);
+    const a = nextAction(s, seeded(1));
+    expect(a.k === 'unit' && a.then.t === 'capture').toBe(true);
+    runAiTurn(s, seeded(1));
+    checkWin(s);
+    expect(s.winner).toBe('ngoai-vuon');
+  });
 });
 
 describe('máy chỉ gọi được binh chủng từ vòng ghi trong luật màn (D-169)', () => {
@@ -227,5 +253,12 @@ describe('máy chỉ gọi được binh chủng từ vòng ghi trong luật mà
     const late = man6.units.filter(u => u.from === 5);
     expect(late.map(u => u.sp)).toEqual(['chim-se', 'chim-se']);
     expect(rulesBrief(man6, newGame(man6))!.waves.join(' ')).toMatch(/Từ vòng 3 địch gọi thêm được chim sẻ/);
+  });
+
+  it('màn 6: bảng luật ghi nhà phải giữ (D-170)', async () => {
+    const { rulesBrief } = await import('../src/core/mapdef');
+    const b = rulesBrief(man6, newGame(man6))!;
+    expect(b.win[0]).toBe('Giữ được nhà to ở ô (5, 13) tới hết vòng 10.');
+    expect(b.lose).toEqual(['Mất nhà to ở ô (5, 13).']);
   });
 });

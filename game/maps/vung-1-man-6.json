@@ -60,12 +60,6 @@
       "owner": "ngoai-vuon"
     },
     {
-      "kind": "lon",
-      "x": 4,
-      "y": 12,
-      "owner": "trong-nha"
-    },
-    {
       "kind": "to",
       "x": 0,
       "y": 7,
@@ -106,6 +100,12 @@
       "x": 7,
       "y": 4,
       "owner": "ngoai-vuon"
+    },
+    {
+      "kind": "to",
+      "x": 4,
+      "y": 12,
+      "owner": "trong-nha"
     }
   ],
   "units": [
@@ -221,10 +221,13 @@
   "win": "Giữ nhà lớn qua 10 lượt, hoặc chiếm nhà to ở cửa sổ",
   "rules": {
     "surviveRounds": 10,
-    "loseIfLostLon": true,
     "winAt": {
       "x": 4,
       "y": 0
+    },
+    "holdAt": {
+      "x": 4,
+      "y": 12
     },
     "enemyBuildFrom": {
       "Trực thăng": 3
@@ -233,7 +236,7 @@
   "hints": [
     {
       "round": 1,
-      "text": "Giữ nhà lớn qua 10 lượt là thắng, mất nhà lớn là thua. Chiếm nhà lớn ở cửa sổ thì thắng sớm."
+      "text": "Giữ nhà to ở giữa phía dưới qua 10 lượt là thắng, mất nó là thua. Chiếm nhà lớn ở cửa sổ thì thắng sớm."
     },
     {
       "round": 2,
@@ -244,5 +247,5 @@
       "text": "Vòng sau thêm 2 đội chim sẻ bay vào từ cửa sổ."
     }
   ],
-  "note": "Màn phòng thủ đầu tiên (vung-1.md màn 6, D-146). Địch tới từng đợt: chuột và sóc từ đầu, 2 chim sẻ vòng 3, thêm 2 chim sẻ vòng 5 (D-169). Máy gọi quân; chỉ gọi được chim sẻ từ vòng 3, sau khi đợt chim sẻ đầu bay vào (D-169)."
+  "note": "Màn phòng thủ đầu tiên (vung-1.md màn 6, D-146). Phải giữ nhà to ở (5, 13) (D-170). Địch tới từng đợt: chuột và sóc từ đầu, 2 chim sẻ vòng 3, thêm 2 chim sẻ vòng 5 (D-169). Máy gọi quân; chỉ gọi được chim sẻ từ vòng 3, sau khi đợt chim sẻ đầu bay vào (D-169)."
 }

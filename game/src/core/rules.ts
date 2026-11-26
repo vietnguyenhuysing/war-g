@@ -42,6 +42,7 @@ export interface State {
 export interface MapRules {
   surviveRounds?: number; // giữ được nhà lớn tới hết vòng này là thắng (màn thủ, màn 6)
   loseIfLostLon?: boolean; // mất hết nhà lớn là thua (màn thủ)
+  holdAt?: { x: number; y: number }; // nhà phải giữ (màn thủ, D-170): mất nhà này là thua; có surviveRounds thì giữ nhà này tới hết vòng là thắng
   timeoutLoser?: Side; // hết giới hạn lượt thì phe này thua, không tính hoà (màn câu đố, màn 7)
   winAt?: { x: number; y: number }; // chiếm được nhà ở ô này là thắng (ổ trùm, nhà ở cửa sổ)
   killAll?: boolean; // hạ hết quân địch (kể cả quân chưa vào trận) là thắng (màn 1, D-159)
@@ -462,7 +463,7 @@ export function endTurn(s: State) {
   if (s.side === SIDES[0]) {
     s.round++;
     const r = s.rules;
-    if (r?.surviveRounds && s.round > r.surviveRounds && holdsLon(s, 'trong-nha')) { s.winner = 'trong-nha'; log(s, `Giữ được nhà lớn qua ${r.surviveRounds} lượt: thắng!`); return; } // màn thủ (D-146)
+    if (r?.surviveRounds && s.round > r.surviveRounds && holdsKey(s)) { s.winner = 'trong-nha'; log(s, `Giữ được ${keyName(s)} qua ${r.surviveRounds} lượt: thắng!`); return; } // màn thủ (D-146, D-170)
     if (s.round > s.turnLimit) { // D-102; hai người chơi thì tính hoà
       s.winner = r?.timeoutLoser ? other(r.timeoutLoser) : 'hoa';
       log(s, r?.timeoutLoser ? 'Hết lượt mà chưa xong việc: thua' : 'Hết lượt');
@@ -473,6 +474,9 @@ export function endTurn(s: State) {
 }
 
 const holdsLon = (s: State, side: Side) => s.buildings.some(b => b.kind === 'lon' && b.owner === side);
+/** Màn thủ: phe Trong nhà còn giữ nhà phải giữ không. Có holdAt thì là nhà ở ô đó (D-170), không thì còn ít nhất một nhà lớn (D-146). */
+const holdsKey = (s: State) => { const h = s.rules?.holdAt; return h ? buildingAt(s, h.x, h.y)?.owner === 'trong-nha' : holdsLon(s, 'trong-nha'); };
+const keyName = (s: State) => { const h = s.rules?.holdAt, b = h && buildingAt(s, h.x, h.y); return b ? BUILDING[b.kind].name.toLowerCase() : 'nhà lớn'; };
 
 /** Thắng khi chiếm hết nhà (D-017); không kết thúc sớm (D-018). Màn có luật riêng (D-146): chiếm được nhà ở winAt là thắng, mất hết nhà lớn là thua. */
 export function checkWin(s: State) {
@@ -481,7 +485,7 @@ export function checkWin(s: State) {
   const r = s.rules, w = r?.winAt && buildingAt(s, r.winAt.x, r.winAt.y);
   if (w && w.owner === 'trong-nha') { s.winner = 'trong-nha'; log(s, `Chiếm được ${BUILDING[w.kind].name}: thắng!`); return; }
   checkKillAll(s);
-  if (r?.loseIfLostLon && !holdsLon(s, 'trong-nha')) { s.winner = 'ngoai-vuon'; log(s, 'Mất nhà lớn: thua'); }
+  if ((r?.loseIfLostLon || r?.holdAt) && !holdsKey(s)) { s.winner = 'ngoai-vuon'; log(s, `Mất ${keyName(s)}: thua`); }
 }
 
 /** Màn có luật killAll (D-159): phe Ngoài vườn hết quân, kể cả quân chưa vào trận, thì phe Trong nhà thắng. */

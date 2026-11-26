@@ -149,6 +149,7 @@ function winsByCapture(s: State, side: Side, b: Building): boolean {
   const r = s.rules;
   if (!r) return false;
   if (side === 'ngoai-vuon' && r.loseIfLostLon && b.kind === 'lon' && b.owner === 'trong-nha' && !s.buildings.some(x => x !== b && x.kind === 'lon' && x.owner === 'trong-nha')) return true;
+  if (side === 'ngoai-vuon' && r.holdAt && r.holdAt.x === b.x && r.holdAt.y === b.y && b.owner === 'trong-nha') return true; // D-170
   if (side === 'trong-nha' && r.winAt && r.winAt.x === b.x && r.winAt.y === b.y) return true;
   return false;
 }
@@ -158,6 +159,7 @@ function isKeyBuilding(s: State, side: Side, b: Building): boolean {
   const r = s.rules;
   if (!r) return false;
   if (side === 'ngoai-vuon' && r.loseIfLostLon && b.kind === 'lon' && b.owner === 'trong-nha') return true;
+  if (side === 'ngoai-vuon' && r.holdAt && r.holdAt.x === b.x && r.holdAt.y === b.y && b.owner === 'trong-nha') return true; // D-170
   return side === 'trong-nha' && !!r.winAt && r.winAt.x === b.x && r.winAt.y === b.y;
 }
 

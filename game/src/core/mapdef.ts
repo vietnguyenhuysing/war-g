@@ -68,14 +68,13 @@ export function rulesBrief(m: MapDef, s: State): { title: string; win: string[];
   const r = m.rules;
   if (!r || !Object.keys(r).length || m.guide?.length) return null;
   const win: string[] = [], lose: string[] = [], waves: string[] = [];
-  if (r.surviveRounds) win.push(`Giữ được ít nhất một nhà lớn tới hết vòng ${r.surviveRounds}.`);
-  if (r.winAt) {
-    const b = s.buildings.find(x => x.x === r.winAt!.x && x.y === r.winAt!.y);
-    win.push(`Chiếm được ${b ? BUILDING[b.kind].name.toLowerCase() : 'nhà'} ở ô (${r.winAt.x + 1}, ${r.winAt.y + 1}): thắng ngay.`);
-  }
+  const at = (p: { x: number; y: number }) => { const b = s.buildings.find(x => x.x === p.x && x.y === p.y); return `${b ? BUILDING[b.kind].name.toLowerCase() : 'nhà'} ở ô (${p.x + 1}, ${p.y + 1})`; };
+  if (r.surviveRounds) win.push(r.holdAt ? `Giữ được ${at(r.holdAt)} tới hết vòng ${r.surviveRounds}.` : `Giữ được ít nhất một nhà lớn tới hết vòng ${r.surviveRounds}.`);
+  if (r.winAt) win.push(`Chiếm được ${at(r.winAt)}: thắng ngay.`);
   if (r.killAll) win.push('Hạ hết quân địch.');
   win.push(win.length ? 'Hoặc chiếm hết nhà trên bản đồ.' : 'Chiếm hết nhà trên bản đồ.');
-  if (r.loseIfLostLon) lose.push('Mất hết nhà lớn của mình.');
+  if (r.holdAt) lose.push(`Mất ${at(r.holdAt)}.`); // D-170
+  else if (r.loseIfLostLon) lose.push('Mất hết nhà lớn của mình.');
   if (r.timeoutLoser === 'trong-nha') lose.push(`Hết ${m.turnLimit} lượt mà chưa thắng.`);
   const byRound = new Map<number, Map<string, number>>();
   for (const q of s.reserve ?? []) {
