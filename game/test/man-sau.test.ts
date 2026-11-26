@@ -304,10 +304,10 @@ describe('máy chỉ gọi được binh chủng từ vòng ghi trong luật mà
     expect(buildable(s, b).map(x => x.id)).toContain('chuot-cong');
   });
 
-  it('màn 6: đợt vòng 5 là 2 đội chim sẻ; bảng luật báo máy gọi chim sẻ từ vòng 3', async () => {
+  it('màn 6: đợt vòng 5 là 2 đội chuột vào từ hai bên tường (D-174); bảng luật báo máy gọi chim sẻ từ vòng 3', async () => {
     const { rulesBrief } = await import('../src/core/mapdef');
     const late = man6.units.filter(u => u.from === 5);
-    expect(late.map(u => u.sp)).toEqual(['chim-se', 'chim-se']);
+    expect(late.map(u => [u.sp, u.x, u.y])).toEqual([['chuot-cong', 0, 6], ['chuot-cong', 9, 6]]);
     expect(rulesBrief(man6, newGame(man6))!.waves.join(' ')).toMatch(/Từ vòng 3 địch gọi thêm được chim sẻ/);
   });
 
