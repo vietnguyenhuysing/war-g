@@ -114,7 +114,7 @@ export const fogDefault = (_m: Pick<MapDef, 'region' | 'stage'>): boolean => RUL
 /** Máy hung hăng mặc định (D-180): từ màn 6 vùng 1 và mọi màn vùng sau; màn 2 đến 5 giữ giới hạn D-130 để người chơi kịp học gọi quân. */
 export const AGGRO_FROM_STAGE = 6;
 export const aggroDefault = (m: Pick<MapDef, 'region' | 'stage'> & { variant?: MapDef['variant'] }): boolean =>
-  m.variant === 'kho' || m.variant === 'sieu-kho' || (m.region ?? 1) > 1 || (m.stage ?? 0) >= AGGRO_FROM_STAGE; // bản Khó, Siêu khó luôn hung hăng (D-183)
+  m.variant === 'sieu-kho' || (m.region ?? 1) > 1 || (m.stage ?? 0) >= AGGRO_FROM_STAGE; // bản Siêu khó luôn hung hăng; bản Khó theo màn như bản thường (D-185)
 /** Tên bản độ khó của bản đồ để ghi cạnh tên màn (D-183): bản Thường thì rỗng. */
 export const tierLabel = (m: Pick<MapDef, 'variant'>): string => (m.variant === 'kho' ? 'Khó' : m.variant === 'sieu-kho' ? 'Siêu khó' : '');
 export const aggroOf = (m: MapDef): boolean => m.aiAggro ?? aggroDefault(m);

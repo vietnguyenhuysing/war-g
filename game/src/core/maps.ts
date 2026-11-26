@@ -45,6 +45,12 @@ export function tierOpen(base: MapDef, t: Tier, won: Set<string>): boolean {
   if (!hasTiers(base)) return false;
   return won.has(stageTier(base, t === 'kho' ? 'thuong' : 'kho').id);
 }
+/** Sao của màn (D-184): mỗi màn tối đa 3 sao; thắng bản Thường 1 sao, thắng Khó thêm 1, thắng Siêu khó thêm 1. Màn làm quen (1 đến 3) thắng một lần được luôn 3 sao (D-095). */
+export function starsOf(base: MapDef, won: Set<string>): number {
+  if (!hasTiers(base)) return won.has(base.id) ? 3 : 0;
+  return TIERS.filter(t => won.has(stageTier(base, t).id)).length;
+}
+export const starText = (n: number): string => '⭐'.repeat(n) + '☆'.repeat(3 - n); // sao đã có màu vàng, sao chưa có viền rỗng: nhìn nhỏ trên điện thoại vẫn phân biệt được
 const WON_KEY = 'bay-thu-da-thang'; // id các bản đồ đã thắng (chơi với máy)
 export function wonSet(): Set<string> { try { return new Set(JSON.parse(localStorage.getItem(WON_KEY) ?? '[]') as string[]); } catch { return new Set(); } }
 export function markWon(m: MapDef) { try { const w = wonSet(); w.add(m.id); localStorage.setItem(WON_KEY, JSON.stringify([...w])); } catch { /* bỏ qua */ } }

@@ -51,3 +51,24 @@ describe('độ khó của màn (D-183)', () => {
     expect(rulesBrief(stageTier(man6, 'sieu-kho'), newGame(stageTier(man6, 'sieu-kho')))!.title).toMatch(/^Màn 6 \(Siêu khó\): /);
   });
 });
+
+describe('sao theo độ khó (D-184)', async () => {
+  const { starsOf } = await import('../src/core/maps');
+  it('thắng Thường 1 sao, thắng Khó thêm 1, thắng Siêu khó thêm 1; màn làm quen thắng một lần được 3 sao', () => {
+    expect(starsOf(man5, new Set())).toBe(0);
+    expect(starsOf(man5, new Set([man5.id]))).toBe(1);
+    expect(starsOf(man5, new Set([man5.id, stageTier(man5, 'kho').id]))).toBe(2);
+    expect(starsOf(man5, new Set([man5.id, stageTier(man5, 'kho').id, stageTier(man5, 'sieu-kho').id]))).toBe(3);
+    expect(starsOf(man1, new Set([man1.id]))).toBe(3);
+    expect(starsOf(man1, new Set())).toBe(0);
+  });
+});
+
+describe('máy hung hăng mặc định ở bản Siêu khó (D-185)', async () => {
+  const { aggroDefault } = await import('../src/core/mapdef');
+  it('bản đồ Siêu khó luôn hung hăng; bản đồ Khó theo màn (màn 4, 5 không, từ màn 6 có)', () => {
+    expect(aggroDefault({ region: 1, stage: 4, variant: 'sieu-kho' })).toBe(true);
+    expect(aggroDefault({ region: 1, stage: 4, variant: 'kho' })).toBe(false);
+    expect(aggroDefault({ region: 1, stage: 6, variant: 'kho' })).toBe(true);
+  });
+});

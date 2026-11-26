@@ -3,7 +3,7 @@
 import Phaser from 'phaser';
 import { AiAction, applyAction, nextAction } from '../core/ai';
 import { BUILDING, RULES, SIDE_NAME, Side, TERRAIN, other, speciesById } from '../core/data';
-import { DEFAULT_MAP, STAGES, TIERS, TIER_NAME, Tier, baseOf, hasTiers, isStandIn, markWon, newGame, nextStage, rememberStage, stageTier, tierOf, tierOpen, wonSet } from '../core/maps';
+import { DEFAULT_MAP, STAGES, TIERS, TIER_NAME, Tier, baseOf, hasTiers, isStandIn, markWon, newGame, nextStage, rememberStage, stageTier, starText, starsOf, tierOf, tierOpen, wonSet } from '../core/maps';
 import { MapDef, fogOf, guideNow, hintOf, rulesBrief } from '../core/mapdef';
 import {
   Approach, Building, State, Unit, approachTiles, attack, attackTargets, buildable, buildingAt, buy, canCapture, capture, clone, endTurn, entryPath,
@@ -928,7 +928,8 @@ export class BattleScene extends Phaser.Scene {
     const tab = this.stageTab ?? tierOf(BattleScene.startMap ?? DEFAULT_MAP), won = wonSet();
     const tabH = 76;
     this.add2(this.add.rectangle(BX, top - 70 - tabH - gap, VW, (rows + 1) * (BTN_H + gap) + 78 + tabH + gap, 0x22272e).setOrigin(0).setStrokeStyle(2, 0x56606b).setInteractive());
-    this.add2(this.add.text(W / 2, top - 56 - tabH - gap, 'Vùng 1 · Bí ẩn trong khu phố', txt(28, '#c9d1d9', true)).setOrigin(0.5, 0));
+    const total = STAGES.reduce((n, b) => n + starsOf(b, won), 0); // sao của vùng (D-184)
+    this.add2(this.add.text(W / 2, top - 56 - tabH - gap, `Vùng 1 · Bí ẩn trong khu phố · ⭐ ${total}/${STAGES.length * 3}`, { ...txt(28, '#c9d1d9', true), fontFamily: `${FONT}, ${EMOJI}` }).setOrigin(0.5, 0));
     // Ba bản độ khó (D-183): chọn bản rồi chọn màn; bản chưa mở thì có khoá
     const tw = (VW - 32 - 2 * gap) / 3;
     TIERS.forEach((t, i) => this.button(BX + 16 + i * (tw + gap), top - 14 - tabH, tw, tabH, TIER_NAME[t], () => { this.stageTab = t; this.redraw(); }, { color: t === tab ? 0x1f6feb : 0x30363d, size: 26 }));
@@ -937,7 +938,7 @@ export class BattleScene extends Phaser.Scene {
       const x = BX + 16 + (i % 2) * (bw + gap), y = top + Math.floor(i / 2) * (BTN_H + gap);
       this.stageRects.push({ x, y, w: bw, h: BTN_H });
       const m = stageTier(base, tab), open = tierOpen(base, tab, won), only = tab !== 'thuong' && !hasTiers(base);
-      const label = `${m.id === cur ? '▶ ' : ''}Màn ${base.stage}${only ? '' : open ? '' : ' 🔒'}\n${only ? 'chỉ có bản Thường' : open ? base.name : `thắng bản ${TIER_NAME[tab === 'kho' ? 'thuong' : 'kho']} để mở`}`;
+      const label = `${m.id === cur ? '▶ ' : ''}Màn ${base.stage} ${starText(starsOf(base, won))}${only ? '' : open ? '' : ' 🔒'}\n${only ? 'chỉ có bản Thường' : open ? base.name : `thắng bản ${TIER_NAME[tab === 'kho' ? 'thuong' : 'kho']} để mở`}`;
       this.button(x, y, bw, BTN_H, label, () => (m.id === cur ? this.setMode({ k: 'idle' }) : this.switchMap(m)), { color: m.id === cur ? 0x238636 : 0x30363d, size: 22, enabled: open || m.id === cur });
     });
     this.button(BX + 16, top + rows * (BTN_H + gap), VW - 32, BTN_H, 'Đóng', () => { this.stageTab = null; this.setMode({ k: 'idle' }); }, { color: 0x30363d, size: 28 });
