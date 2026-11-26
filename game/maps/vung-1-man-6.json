@@ -4,60 +4,30 @@
   "region": 1,
   "stage": 6,
   "variant": "chung",
-  "w": 10,
+  "w": 11,
   "h": 14,
   "terrain": [
-    "..........",
-    "..........",
-    "..tt..tt..",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "...#..#...",
-    "..tt..tt..",
-    ".ttt..ttt.",
-    "..........",
-    "..........",
-    "..........",
-    ".........."
+    "...........",
+    "...........",
+    "...........",
+    "...........",
+    "..ttt..tt..",
+    "...........",
+    "...........",
+    "...........",
+    "..tt..ttt..",
+    "...........",
+    "...........",
+    "...........",
+    "...........",
+    "..........."
   ],
   "buildings": [
     {
       "kind": "lon",
-      "x": 4,
-      "y": 0,
-      "owner": "ngoai-vuon"
-    },
-    {
-      "kind": "to",
-      "x": 1,
-      "y": 11,
+      "x": 5,
+      "y": 6,
       "owner": "trong-nha"
-    },
-    {
-      "kind": "to",
-      "x": 8,
-      "y": 11,
-      "owner": "trong-nha"
-    },
-    {
-      "kind": "to",
-      "x": 4,
-      "y": 12,
-      "owner": "trong-nha"
-    },
-    {
-      "kind": "to",
-      "x": 1,
-      "y": 2,
-      "owner": "ngoai-vuon"
-    },
-    {
-      "kind": "to",
-      "x": 8,
-      "y": 2,
-      "owner": "ngoai-vuon"
     },
     {
       "kind": "lon",
@@ -66,52 +36,58 @@
       "owner": "ngoai-vuon"
     },
     {
-      "kind": "xang",
-      "x": 3,
-      "y": 3,
-      "owner": "ngoai-vuon"
-    },
-    {
-      "kind": "xang",
-      "x": 6,
-      "y": 3,
+      "kind": "lon",
+      "x": 5,
+      "y": 13,
       "owner": "ngoai-vuon"
     },
     {
       "kind": "to",
       "x": 2,
-      "y": 7,
+      "y": 5,
       "owner": null
     },
     {
       "kind": "to",
-      "x": 7,
+      "x": 8,
       "y": 7,
+      "owner": null
+    },
+    {
+      "kind": "xang",
+      "x": 4,
+      "y": 0,
+      "owner": "ngoai-vuon"
+    },
+    {
+      "kind": "xang",
+      "x": 6,
+      "y": 13,
+      "owner": "ngoai-vuon"
+    },
+    {
+      "kind": "to",
+      "x": 2,
+      "y": 9,
+      "owner": null
+    },
+    {
+      "kind": "to",
+      "x": 8,
+      "y": 3,
       "owner": null
     }
   ],
   "units": [
     {
-      "sp": "chim-se",
+      "sp": "chuot-cong",
       "x": 2,
-      "y": 0,
-      "from": 3
+      "y": 11
     },
     {
-      "sp": "chim-se",
-      "x": 7,
-      "y": 0,
-      "from": 3
-    },
-    {
-      "sp": "kien",
-      "x": 2,
-      "y": 10
-    },
-    {
-      "sp": "kien",
-      "x": 7,
-      "y": 10
+      "sp": "chuot-cong",
+      "x": 8,
+      "y": 11
     },
     {
       "sp": "chuot-cong",
@@ -120,59 +96,81 @@
     },
     {
       "sp": "chuot-cong",
-      "x": 6,
-      "y": 1
-    },
-    {
-      "sp": "soc",
-      "x": 2,
-      "y": 1
-    },
-    {
-      "sp": "soc",
       "x": 7,
       "y": 1
     },
     {
+      "sp": "cho",
+      "x": 3,
+      "y": 6
+    },
+    {
+      "sp": "cho",
+      "x": 7,
+      "y": 6
+    },
+    {
+      "sp": "meo",
+      "x": 6,
+      "y": 5
+    },
+    {
       "sp": "meo",
       "x": 4,
-      "y": 10
+      "y": 7
     },
     {
-      "sp": "meo",
-      "x": 5,
-      "y": 10
+      "sp": "kien",
+      "x": 4,
+      "y": 5
     },
     {
-      "sp": "cho",
-      "x": 0,
-      "y": 11
+      "sp": "kien",
+      "x": 6,
+      "y": 7
     },
     {
-      "sp": "cho",
-      "x": 9,
-      "y": 11
+      "sp": "soc",
+      "x": 4,
+      "y": 1
+    },
+    {
+      "sp": "soc",
+      "x": 6,
+      "y": 1
     },
     {
       "sp": "gau-meo",
       "x": 4,
-      "y": 2
+      "y": 12
     },
     {
       "sp": "gau-meo",
-      "x": 5,
-      "y": 2
+      "x": 6,
+      "y": 12
+    },
+    {
+      "sp": "chim-se",
+      "x": 8,
+      "y": 0,
+      "from": 3
+    },
+    {
+      "sp": "chim-se",
+      "x": 3,
+      "y": 13,
+      "from": 3
     },
     {
       "sp": "chuot-cong",
       "x": 0,
-      "y": 6,
+      "y": 4,
       "from": 5
     },
     {
       "sp": "chuot-cong",
-      "x": 9,
-      "y": 6,
+      "x": 10,
+      "y": 7,
       "from": 5
     }
   ],
@@ -200,12 +198,12 @@
     ]
   },
   "aiBuy": true,
-  "win": "Giữ nhà to ở ô (5, 13) qua 10 lượt, hoặc chiếm hết nhà",
+  "win": "Giữ nhà lớn giữa phòng, ô (6, 7), qua 10 lượt, hoặc chiếm hết nhà",
   "rules": {
     "surviveRounds": 10,
     "holdAt": {
-      "x": 4,
-      "y": 12
+      "x": 5,
+      "y": 6
     },
     "enemyBuildFrom": {
       "Trực thăng": 3
@@ -214,16 +212,16 @@
   "hints": [
     {
       "round": 1,
-      "text": "Giữ nhà to ở giữa phía dưới qua 10 lượt là thắng, mất nó là thua. Chiếm hết nhà của địch thì thắng sớm."
+      "text": "Giữ nhà lớn giữa phòng qua 10 lượt là thắng, mất nó là thua. Địch đánh từ cả hai phía. Chiếm hết nhà của địch thì thắng sớm."
     },
     {
       "round": 2,
-      "text": "Vòng sau chim sẻ bay vào: chó bắn trực thăng rất đau. Đừng cho vẹt lao vào sóc."
+      "text": "Vòng sau 2 đội chim sẻ bay vào, một từ trên, một từ dưới: chó bắn trực thăng rất đau. Đừng cho vẹt lao vào sóc."
     },
     {
       "round": 4,
       "text": "Vòng sau thêm 2 đội chuột lẻn vào từ hai bên tường, sát nhà mình."
     }
   ],
-  "note": "Màn phòng thủ đầu tiên (vung-1.md màn 6, D-146). Phải giữ nhà to ở (5, 13) (D-170). Địch tới từng đợt: chuột và sóc từ đầu, 2 chim sẻ vòng 3, thêm 2 chuột vòng 5 vào từ hai bên tường, ô (1, 7) và (10, 7) (D-174; trước là 2 chim sẻ, D-169). Máy gọi quân; chỉ gọi được chim sẻ từ vòng 3, sau khi đợt chim sẻ đầu bay vào (D-169). Máy đánh như phe tấn công (D-172, D-173). Không còn thắng sớm bằng chiếm một nhà ở cửa sổ, phải chiếm hết nhà (D-175)."
+  "note": "Màn phòng thủ đầu tiên (vung-1.md màn 6, D-146). Bản chủ dự án vẽ lại (D-177): nhà lớn của người chơi ở giữa phòng, ô (6, 7), phải giữ; địch có nhà lớn ở cả phía trên và phía dưới, đánh từ hai phía. Địch tới thêm: 2 chim sẻ vòng 3, ô (9, 1) phía trên và (4, 14) phía dưới; 2 chuột vòng 5 vào từ hai bên tường, ô (1, 5) và (11, 8) (D-174, D-177). Máy gọi quân; chỉ gọi được chim sẻ từ vòng 3 (D-169). Máy đánh như phe tấn công (D-172, D-173, D-176). Chiếm hết nhà thì thắng sớm (D-175)."
 }

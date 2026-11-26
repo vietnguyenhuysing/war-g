@@ -89,7 +89,7 @@ describe('trùm gấu mèo đầu đàn (màn 10)', () => {
 });
 
 describe('luật thắng thua riêng của màn (D-146)', () => {
-  it('màn 6: giữ nhà to ở (5, 13) qua 10 lượt là thắng (D-170)', () => {
+  it('màn 6: giữ nhà phải giữ qua 10 lượt là thắng (D-170)', () => {
     const s = newGame(man6);
     s.round = 10; s.side = 'ngoai-vuon';
     endTurn(s);
@@ -97,20 +97,21 @@ describe('luật thắng thua riêng của màn (D-146)', () => {
   });
 
   it('màn 6: mất nhà phải giữ là thua, mất nhà to khác thì chưa; chiếm một nhà ở cửa sổ chưa thắng, chiếm hết nhà mới thắng (D-170, D-175)', () => {
+    const H = man6.rules!.holdAt!; // đọc theo bản đồ, chủ dự án vẽ lại thì bài thử không hỏng
     const c = newGame(man6);
-    buildingAt(c, 1, 11)!.owner = 'ngoai-vuon'; // nhà to khác của mình
+    c.buildings.find(x => x.owner === null)!.owner = 'ngoai-vuon'; // mất một nhà khác
     checkWin(c);
     expect(c.winner).toBeNull();
     const a = newGame(man6);
-    buildingAt(a, 4, 12)!.owner = 'ngoai-vuon'; // nhà phải giữ
+    buildingAt(a, H.x, H.y)!.owner = 'ngoai-vuon'; // nhà phải giữ
     checkWin(a);
     expect(a.winner).toBe('ngoai-vuon');
     const z = newGame(man6);
-    z.round = 10; z.side = 'ngoai-vuon'; buildingAt(z, 4, 12)!.owner = null;
+    z.round = 10; z.side = 'ngoai-vuon'; buildingAt(z, H.x, H.y)!.owner = null;
     endTurn(z);
     expect(z.winner, 'hết vòng 10 mà không còn giữ nhà đó thì không thắng').not.toBe('trong-nha');
     const b = newGame(man6);
-    b.buildings.find(x => x.x === 4 && x.y === 0)!.owner = 'trong-nha';
+    b.buildings.find(x => x.kind === 'lon' && x.owner === 'ngoai-vuon')!.owner = 'trong-nha'; // chiếm một nhà lớn của địch
     checkWin(b);
     expect(b.winner).toBeNull();
     for (const x of b.buildings) x.owner = 'trong-nha';
@@ -259,8 +260,12 @@ describe('máy là phe tấn công ở màn thủ (D-172)', () => {
 
   it('màn 6: máy gọi quân dù đã đông hơn người chơi (bỏ giới hạn D-130), gọi chuột trước, tối đa 2 con một lượt', () => {
     const s = newGame(man6);
-    s.units = s.units.filter(u => !(u.side === 'trong-nha' && u.sp === 'kien')); // người chơi còn 4 quân, máy 6 quân
-    endTurn(s); // sang lượt máy, nhận lương thực
+    s.units = s.units.filter(u => !(u.side === 'trong-nha' && u.sp === 'kien')); // người chơi bớt quân
+    const rats = s.units.filter(u => u.side === 'ngoai-vuon' && u.sp === 'chuot-cong');
+    s.units = s.units.filter(u => !rats.slice(2).includes(u)); // máy còn 2 chuột: thiếu quân chiếm nhà
+    expect(s.units.filter(u => u.side === 'ngoai-vuon').length, 'máy vẫn đông hơn người chơi quá 1 con').toBeGreaterThan(s.units.filter(u => u.side === 'trong-nha').length + 1);
+    endTurn(s); // sang lượt máy
+    s.food['ngoai-vuon'] = 99_999;
     const buys = runAiTurn(s, seeded(1)).filter(a => a.k === 'buy');
     expect(buys.length).toBe(2);
     expect(buys[0].k === 'buy' && buys[0].sp).toBe('chuot-cong');
@@ -337,17 +342,17 @@ describe('máy chỉ gọi được binh chủng từ vòng ghi trong luật mà
     expect(buildable(s, b).map(x => x.id)).toContain('chuot-cong');
   });
 
-  it('màn 6: đợt vòng 5 là 2 đội chuột vào từ hai bên tường (D-174); bảng luật báo máy gọi chim sẻ từ vòng 3', async () => {
+  it('màn 6: đợt vòng 5 là 2 đội chuột vào từ hai bên tường (D-174, D-177); bảng luật báo máy gọi chim sẻ từ vòng 3', async () => {
     const { rulesBrief } = await import('../src/core/mapdef');
     const late = man6.units.filter(u => u.from === 5);
-    expect(late.map(u => [u.sp, u.x, u.y])).toEqual([['chuot-cong', 0, 6], ['chuot-cong', 9, 6]]);
+    expect(late.map(u => [u.sp, u.x])).toEqual([['chuot-cong', 0], ['chuot-cong', man6.w - 1]]); // sát hai bên tường
     expect(rulesBrief(man6, newGame(man6))!.waves.join(' ')).toMatch(/Từ vòng 3 địch gọi thêm được chim sẻ/);
   });
 
   it('màn 6: bảng luật ghi nhà phải giữ (D-170)', async () => {
     const { rulesBrief } = await import('../src/core/mapdef');
     const b = rulesBrief(man6, newGame(man6))!;
-    expect(b.win[0]).toBe('Giữ được nhà to ở ô (5, 13) tới hết vòng 10.');
-    expect(b.lose).toEqual(['Mất nhà to ở ô (5, 13).']);
+    expect(b.win[0]).toBe('Giữ được nhà lớn ở ô (6, 7) tới hết vòng 10.');
+    expect(b.lose).toEqual(['Mất nhà lớn ở ô (6, 7).']);
   });
 });
