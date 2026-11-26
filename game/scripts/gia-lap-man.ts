@@ -1,10 +1,10 @@
 // Giả lập máy đấu máy trên các màn: máy chơi thay người chơi (cùng bộ não máy địch), đếm tỉ lệ thắng.
-//   cd game && npx vite-node scripts/gia-lap-man.ts -- 2 3 4      (số màn; mặc định 2 3 4; thêm --van=100 để đổi số ván)
+//   cd game && npx vite-node scripts/gia-lap-man.ts -- 2 3 4      (số màn; mặc định 2 3 4; thêm --van=100 để đổi số ván; --ban=kho hoặc --ban=sieu-kho để giả lập bản Khó, Siêu khó)
 // Mặc định phe người chơi gọi quân thoải mái như người thật (không chịu giới hạn D-130 của máy địch).
 // Thêm --gioi-han thì phe người chơi gọi quân dè dặt: mỗi lượt 1 con, không hơn quân địch quá 1 con (như máy địch trước D-179).
 // Thêm --khong-goi thì phe người chơi không gọi quân, chỉ đánh bằng quân có sẵn.
 import { AI_CONFIG, runAiTurn, seeded } from '../src/core/ai';
-import { STAGES, newGame } from '../src/core/maps';
+import { STAGES, TIER_NAME, Tier, isStandIn, newGame, stageTier } from '../src/core/maps';
 
 const args = process.argv.slice(2).filter(a => a !== '--');
 const van = Number(args.find(a => a.startsWith('--van='))?.slice(6) ?? 100);
@@ -17,7 +17,8 @@ const startHp = (ks: { kind: keyof typeof BUILDING }[]) => Math.min(...ks.map(b 
 const BASE = { armyLead: AI_CONFIG.armyLead, buysPerTurn: AI_CONFIG.buysPerTurn };
 
 for (const n of list) {
-  const m = STAGES[n - 1];
+  const tier = (args.find(a => a.startsWith('--ban='))?.slice(6) ?? 'thuong') as Tier; // --ban=kho, --ban=sieu-kho: giả lập bản Khó, Siêu khó (D-183)
+  const m = stageTier(STAGES[n - 1], tier);
   let win = 0, lose = 0, draw = 0, roundsWin = 0, buyMe = 0, buyAi = 0;
   const reasons = new Map<string, number>();
   let leftFood = 0, leftFuel = 0, earnFood = 0, maxLeft = 0; // lương thực, xăng máy địch còn dư cuối ván; tổng lương thực máy nhận cả ván
@@ -50,7 +51,7 @@ for (const n of list) {
   }
   Object.assign(AI_CONFIG, BASE);
   const pc = (x: number) => `${Math.round((x / van) * 100)}%`;
-  console.log(`Màn ${n} (${m.name}): ${van} ván, người chơi thắng ${pc(win)}, thua ${pc(lose)}, hết lượt ${pc(draw)}` +
+  console.log(`Màn ${n}${tier === 'thuong' ? '' : ` ${TIER_NAME[tier]}${isStandIn(m) ? ' (tạm dùng bản đồ thường)' : ''}`} (${m.name}): ${van} ván, người chơi thắng ${pc(win)}, thua ${pc(lose)}, hết lượt ${pc(draw)}` +
     (win ? `; ván thắng xong ở vòng ${(roundsWin / win).toFixed(1)}` : '') +
     `; mỗi ván gọi thêm: người chơi ${(buyMe / van).toFixed(1)}, máy ${(buyAi / van).toFixed(1)} [${((Date.now() - t0) / 1000).toFixed(0)}s]`);
   for (const [why, k] of [...reasons].sort((a, b) => b[1] - a[1])) console.log(`    ${pc(k)} ${why}`);
