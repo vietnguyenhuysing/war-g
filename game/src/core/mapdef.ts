@@ -8,7 +8,7 @@ export interface MapDef {
   name: string; // tên màn
   region: number | null; // vùng
   stage: number | null; // màn
-  variant: 'chung' | 'de' | 'thuong' | 'kho'; // bản đồ dùng cho độ khó nào
+  variant: 'chung' | 'de' | 'thuong' | 'kho' | 'sieu-kho'; // bản đồ dùng cho độ khó nào: chung là bản Thường; kho, sieu-kho là bản đồ riêng của bản Khó, Siêu khó (D-183)
   w: number;
   h: number;
   terrain: string[]; // mỗi hàng một chuỗi, mỗi ký tự một ô (TERRAIN_CHAR)
@@ -91,7 +91,8 @@ export function rulesBrief(m: MapDef, s: State): { title: string; win: string[];
     const names = SPECIES.filter(x => x.side === 'ngoai-vuon' && x.kind === kind).map(x => x.name.toLowerCase()).join(', ');
     waves.push(`Từ vòng ${round} địch gọi thêm được ${names || kind.toLowerCase()}.`);
   }
-  return { title: m.stage ? `Màn ${m.stage}: ${m.name}` : m.name, win, lose, waves };
+  const t = tierLabel(m);
+  return { title: (m.stage ? `Màn ${m.stage}${t ? ` (${t})` : ''}: ${m.name}` : m.name), win, lose, waves };
 }
 
 export const TERRAIN_CHAR: Record<TerrainId, string> = { san: '.', tham: 't', gam: 'g', dodac: '#', nuoc: '~' };
@@ -112,7 +113,10 @@ export function emptyMap(w: number, h: number): MapDef {
 export const fogDefault = (_m: Pick<MapDef, 'region' | 'stage'>): boolean => RULES.suongMuMacDinh;
 /** Máy hung hăng mặc định (D-180): từ màn 6 vùng 1 và mọi màn vùng sau; màn 2 đến 5 giữ giới hạn D-130 để người chơi kịp học gọi quân. */
 export const AGGRO_FROM_STAGE = 6;
-export const aggroDefault = (m: Pick<MapDef, 'region' | 'stage'>): boolean => (m.region ?? 1) > 1 || (m.stage ?? 0) >= AGGRO_FROM_STAGE;
+export const aggroDefault = (m: Pick<MapDef, 'region' | 'stage'> & { variant?: MapDef['variant'] }): boolean =>
+  m.variant === 'kho' || m.variant === 'sieu-kho' || (m.region ?? 1) > 1 || (m.stage ?? 0) >= AGGRO_FROM_STAGE; // bản Khó, Siêu khó luôn hung hăng (D-183)
+/** Tên bản độ khó của bản đồ để ghi cạnh tên màn (D-183): bản Thường thì rỗng. */
+export const tierLabel = (m: Pick<MapDef, 'variant'>): string => (m.variant === 'kho' ? 'Khó' : m.variant === 'sieu-kho' ? 'Siêu khó' : '');
 export const aggroOf = (m: MapDef): boolean => m.aiAggro ?? aggroDefault(m);
 /** Sương mù của bản đồ: theo file nếu file ghi, không thì theo mặc định của màn. */
 export const fogOf = (m: MapDef): boolean => m.fog ?? fogDefault(m);

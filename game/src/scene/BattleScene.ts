@@ -3,7 +3,7 @@
 import Phaser from 'phaser';
 import { AiAction, applyAction, nextAction } from '../core/ai';
 import { BUILDING, RULES, SIDE_NAME, Side, TERRAIN, other, speciesById } from '../core/data';
-import { DEFAULT_MAP, STAGES, newGame, nextStage, rememberStage } from '../core/maps';
+import { DEFAULT_MAP, STAGES, TIERS, TIER_NAME, Tier, baseOf, hasTiers, isStandIn, markWon, newGame, nextStage, rememberStage, stageTier, tierOf, tierOpen, wonSet } from '../core/maps';
 import { MapDef, fogOf, guideNow, hintOf, rulesBrief } from '../core/mapdef';
 import {
   Approach, Building, State, Unit, approachTiles, attack, attackTargets, buildable, buildingAt, buy, canCapture, capture, clone, endTurn, entryPath,
@@ -124,7 +124,8 @@ export class BattleScene extends Phaser.Scene {
   /** Dòng thông tin khi vào một màn: tên màn, ván dở hay ván mới, sương mù. */
   openNote(saved: boolean) {
     const m = BattleScene.startMap ?? DEFAULT_MAP;
-    const title = m.stage ? `Màn ${m.stage}: ${m.name}.` : `${m.name}.`;
+    const t = tierOf(m) === 'thuong' ? '' : ` (${TIER_NAME[tierOf(m)]}${isStandIn(m) ? ', tạm dùng bản đồ thường' : ''})`; // D-183
+    const title = m.stage ? `Màn ${m.stage}${t}: ${m.name}.` : `${m.name}.`;
     const hint = this.hintNote();
     if (saved) return hint ? `${title} Đã mở lại ván dở. ${hint}` : `${title} Đã mở lại ván đang chơi dở. Muốn chơi lại từ đầu thì vào ⋯ chọn Ván mới.`;
     if (hint) return `${title} ${hint}`;
@@ -916,6 +917,7 @@ export class BattleScene extends Phaser.Scene {
 
   /** Danh sách màn (D-134): màn đang chơi tô sáng; chọn màn khác thì ván dở của màn này vẫn được lưu. */
   stageRects: { x: number; y: number; w: number; h: number }[] = []; // chỗ từng nút màn trên màn hình, cho bài thử
+  stageTab: Tier | null = null; // độ khó đang xem ở danh sách màn (D-183); null là theo bản đang chơi
 
   drawStages() {
     this.add2(this.add.rectangle(0, 0, W, H, 0x000000, 0.6).setOrigin(0).setInteractive().on('pointerup', () => this.setMode({ k: 'idle' })));
@@ -923,15 +925,22 @@ export class BattleScene extends Phaser.Scene {
     // Hai cột (D-145): 10 màn một cột thì không vừa màn hình điện thoại
     const gap = 12, bw = (VW - 32 - gap) / 2, rows = Math.ceil(STAGES.length / 2);
     const top = H - BTN_H - GAP - (rows + 1) * (BTN_H + gap) - 40;
-    this.add2(this.add.rectangle(BX, top - 70, VW, (rows + 1) * (BTN_H + gap) + 78, 0x22272e).setOrigin(0).setStrokeStyle(2, 0x56606b).setInteractive());
-    this.add2(this.add.text(W / 2, top - 56, 'Vùng 1 · Bí ẩn trong khu phố', txt(28, '#c9d1d9', true)).setOrigin(0.5, 0));
+    const tab = this.stageTab ?? tierOf(BattleScene.startMap ?? DEFAULT_MAP), won = wonSet();
+    const tabH = 76;
+    this.add2(this.add.rectangle(BX, top - 70 - tabH - gap, VW, (rows + 1) * (BTN_H + gap) + 78 + tabH + gap, 0x22272e).setOrigin(0).setStrokeStyle(2, 0x56606b).setInteractive());
+    this.add2(this.add.text(W / 2, top - 56 - tabH - gap, 'Vùng 1 · Bí ẩn trong khu phố', txt(28, '#c9d1d9', true)).setOrigin(0.5, 0));
+    // Ba bản độ khó (D-183): chọn bản rồi chọn màn; bản chưa mở thì có khoá
+    const tw = (VW - 32 - 2 * gap) / 3;
+    TIERS.forEach((t, i) => this.button(BX + 16 + i * (tw + gap), top - 14 - tabH, tw, tabH, TIER_NAME[t], () => { this.stageTab = t; this.redraw(); }, { color: t === tab ? 0x1f6feb : 0x30363d, size: 26 }));
     this.stageRects = [];
-    STAGES.forEach((m, i) => {
+    STAGES.forEach((base, i) => {
       const x = BX + 16 + (i % 2) * (bw + gap), y = top + Math.floor(i / 2) * (BTN_H + gap);
       this.stageRects.push({ x, y, w: bw, h: BTN_H });
-      this.button(x, y, bw, BTN_H, `${m.id === cur ? '▶ ' : ''}Màn ${m.stage}\n${m.name}`, () => (m.id === cur ? this.setMode({ k: 'idle' }) : this.switchMap(m)), { color: m.id === cur ? 0x238636 : 0x30363d, size: 22 });
+      const m = stageTier(base, tab), open = tierOpen(base, tab, won), only = tab !== 'thuong' && !hasTiers(base);
+      const label = `${m.id === cur ? '▶ ' : ''}Màn ${base.stage}${only ? '' : open ? '' : ' 🔒'}\n${only ? 'chỉ có bản Thường' : open ? base.name : `thắng bản ${TIER_NAME[tab === 'kho' ? 'thuong' : 'kho']} để mở`}`;
+      this.button(x, y, bw, BTN_H, label, () => (m.id === cur ? this.setMode({ k: 'idle' }) : this.switchMap(m)), { color: m.id === cur ? 0x238636 : 0x30363d, size: 22, enabled: open || m.id === cur });
     });
-    this.button(BX + 16, top + rows * (BTN_H + gap), VW - 32, BTN_H, 'Đóng', () => this.setMode({ k: 'idle' }), { color: 0x30363d, size: 28 });
+    this.button(BX + 16, top + rows * (BTN_H + gap), VW - 32, BTN_H, 'Đóng', () => { this.stageTab = null; this.setMode({ k: 'idle' }); }, { color: 0x30363d, size: 28 });
   }
 
   drawBuyMenu(b: Building) {
@@ -1002,6 +1011,12 @@ export class BattleScene extends Phaser.Scene {
     // Thắng màn này (chơi với máy: người thắng; hai người: ai thắng cũng được) thì mời sang màn sau (D-134)
     const next = nextStage(BattleScene.startMap);
     const won = s.winner !== 'hoa' && (!this.aiSide || s.winner !== this.aiSide);
+    const cm = BattleScene.startMap ?? DEFAULT_MAP;
+    if (won && this.aiSide) { // ghi thắng để mở bản khó hơn của màn này (D-183)
+      if (!wonSet().has(cm.id)) markWon(cm);
+      const t = tierOf(cm), up: Tier | null = t === 'thuong' ? 'kho' : t === 'kho' ? 'sieu-kho' : null;
+      if (up && hasTiers(baseOf(cm))) this.add2(this.add.text(W / 2, H / 2 + 90, `🔓 Đã mở bản ${TIER_NAME[up]} của màn ${cm.stage}`, txt(30, '#ffd33d', true)).setOrigin(0.5, 0));
+    }
     if (next && won) {
       this.button(W / 2 - 300, H - BTN_H - GAP - 40, 280, BTN_H, '↺ Chơi lại', () => this.newGame(), { color: 0x30363d, size: 30 });
       this.button(W / 2 + 20, H - BTN_H - GAP - 40, 280, BTN_H, `▶ Màn ${next.stage}`, () => this.switchMap(next), { color: 0x238636, size: 30 });

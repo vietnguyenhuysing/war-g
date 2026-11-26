@@ -19,12 +19,50 @@ export const DEFAULT_MAP = man4 as MapDef;
 export const STAGES: MapDef[] = [man1, man2, man3, man4, man5, man6, man7, man8, man9, man10] as MapDef[];
 export const newGame = (m: MapDef = DEFAULT_MAP): State => stateFromMap(m);
 
+// ---------- độ khó (D-183): mỗi màn từ màn 4 có bản Thường, Khó, Siêu khó; Khó và Siêu khó có bản đồ riêng ----------
+export type Tier = 'thuong' | 'kho' | 'sieu-kho';
+export const TIERS: Tier[] = ['thuong', 'kho', 'sieu-kho'];
+export const TIER_NAME: Record<Tier, string> = { thuong: 'Thường', kho: 'Khó', 'sieu-kho': 'Siêu khó' };
+/** Bản đồ riêng của bản Khó, Siêu khó: file game/maps/vung-Y-man-X-kho.json, ...-sieu-kho.json vẽ bằng công cụ (mục "Dùng cho"). */
+const FILES = import.meta.glob('../../maps/*.json', { eager: true, import: 'default' }) as Record<string, MapDef>;
+export const VARIANTS: MapDef[] = Object.values(FILES).filter(m => m.variant === 'kho' || m.variant === 'sieu-kho');
+/** Màn 1, 2, 3 là màn làm quen, chỉ có một bản (D-095). */
+export const hasTiers = (m: MapDef): boolean => (m.stage ?? 0) > 3;
+export const tierOf = (m: MapDef): Tier => (m.variant === 'kho' || m.variant === 'sieu-kho' ? m.variant : 'thuong');
+/** Bản Thường của màn chứa bản đồ m. */
+export const baseOf = (m: MapDef): MapDef => STAGES.find(x => x.region === m.region && x.stage === m.stage) ?? m;
+/** Bản đồ của màn base ở độ khó t. Chưa vẽ bản riêng thì dùng tạm bản thường, chỉ khác máy hung hăng (D-183). */
+export function stageTier(base: MapDef, t: Tier): MapDef {
+  if (t === 'thuong') return base;
+  const own = VARIANTS.find(v => v.region === base.region && v.stage === base.stage && v.variant === t);
+  return own ?? { ...base, id: `${base.id}-${t}`, variant: t, aiAggro: true };
+}
+/** Bản độ khó này đang dùng tạm bản đồ thường (chưa vẽ bản riêng). */
+export const isStandIn = (m: MapDef): boolean => tierOf(m) !== 'thuong' && !VARIANTS.includes(m);
+/** Mở khoá (D-183): bản Thường luôn mở; thắng Thường thì mở Khó; thắng Khó thì mở Siêu khó. won: id các bản đồ đã thắng. */
+export function tierOpen(base: MapDef, t: Tier, won: Set<string>): boolean {
+  if (t === 'thuong') return true;
+  if (!hasTiers(base)) return false;
+  return won.has(stageTier(base, t === 'kho' ? 'thuong' : 'kho').id);
+}
+const WON_KEY = 'bay-thu-da-thang'; // id các bản đồ đã thắng (chơi với máy)
+export function wonSet(): Set<string> { try { return new Set(JSON.parse(localStorage.getItem(WON_KEY) ?? '[]') as string[]); } catch { return new Set(); } }
+export function markWon(m: MapDef) { try { const w = wonSet(); w.add(m.id); localStorage.setItem(WON_KEY, JSON.stringify([...w])); } catch { /* bỏ qua */ } }
+/** Tìm bản đồ theo id: màn thường, bản đồ riêng của bản Khó, Siêu khó, hoặc bản dùng tạm. */
+export function findMap(id: string | null): MapDef | null {
+  if (!id) return null;
+  const m = STAGES.find(x => x.id === id) ?? VARIANTS.find(x => x.id === id);
+  if (m) return m;
+  for (const b of STAGES) for (const t of ['kho', 'sieu-kho'] as Tier[]) if (id === `${b.id}-${t}`) return stageTier(b, t);
+  return null;
+}
+
 const STAGE_KEY = 'bay-thu-man-dang-chon'; // id màn chọn gần nhất ở menu ⋯
 /** Màn mở khi vào game: màn chọn lần trước, chưa chọn bao giờ thì màn 1. */
 export function lastStage(): MapDef {
-  try { const id = localStorage.getItem(STAGE_KEY); const m = STAGES.find(x => x.id === id); if (m) return m; } catch { /* không đọc được thì màn 1 */ }
+  try { const m = findMap(localStorage.getItem(STAGE_KEY)); if (m) return m; } catch { /* không đọc được thì màn 1 */ }
   return STAGES[0];
 }
 export function rememberStage(m: MapDef) { try { localStorage.setItem(STAGE_KEY, m.id); } catch { /* bỏ qua */ } }
 /** Màn kế tiếp trong danh sách, hết thì null. */
-export const nextStage = (m: MapDef | undefined): MapDef | null => { const i = STAGES.findIndex(x => x.id === m?.id); return i >= 0 && i + 1 < STAGES.length ? STAGES[i + 1] : null; };
+export const nextStage = (m: MapDef | undefined): MapDef | null => { const i = m ? STAGES.indexOf(baseOf(m)) : -1; return i >= 0 && i + 1 < STAGES.length ? STAGES[i + 1] : null; }; // từ bản Khó, Siêu khó cũng sang bản Thường của màn sau

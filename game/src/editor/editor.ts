@@ -235,7 +235,7 @@ function renderRight() {
     <h2>Thông tin màn</h2>
     <div class="row"><label>Tên màn</label><input id="mName" style="flex:1" value="${m.name.replace(/"/g, '&quot;')}" /></div>
     <div class="row"><label>Vùng, màn</label><input id="mRegion" type="number" min="1" value="${num(m.region)}" /> <input id="mStage" type="number" min="1" value="${num(m.stage)}" /></div>
-    <div class="row"><label>Dùng cho</label><select id="mVariant"><option value="chung">Mọi độ khó</option><option value="de">Bản Dễ</option><option value="thuong">Bản Thường</option><option value="kho">Bản Khó</option></select></div>
+    <div class="row"><label>Dùng cho</label><select id="mVariant"><option value="chung">Bản Thường</option><option value="kho">Bản Khó (bản đồ riêng)</option><option value="sieu-kho">Bản Siêu khó (bản đồ riêng)</option></select></div>
     <div class="row"><label>Tên file</label><input id="mId" style="flex:1" value="${m.id}" /></div>
     <div class="row"><label>Cỡ</label><input id="mW" type="number" min="5" max="60" value="${m.w}" /> x <input id="mH" type="number" min="5" max="60" value="${m.h}" /></div>
     <div class="row"><label>Giới hạn lượt</label><input id="mTurns" type="number" min="1" max="99" value="${m.turnLimit}" /></div>
