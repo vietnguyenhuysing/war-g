@@ -9,9 +9,11 @@
 //  - Ba hành vi cho từng quân (AiMode): tấn công, giữ chỗ (quanh nhà mình), đứng yên (như trùm, D-066).
 import { AiMode, BUILDING, KieuDi, SPECIES, Side, Species } from './data';
 import {
-  Building, Rng, State, Unit, attack, buildable, buildingAt, buy, canHit, capture, counterPct, endTurn, forecast, inside, key,
+  AiTune, Building, Rng, State, Unit, attack, buildable, buildingAt, buy, canHit, capture, counterPct, endTurn, forecast, inside, key,
   canSee, dropCargo, dropTiles, maxHp, moveCost, moveUnit, passCost, rawDamage, reachable, sightOf, soCon, sp, threatOf, unitAt, wait,
 } from './rules';
+
+type LevelCfg = { maxUnits: number; buysPerTurn: number; armyLead: number; attackerBuysPerTurn: number; buyCheap: number; buyStrong: number };
 
 /** Mọi số của máy ở một chỗ để chỉnh sau khi chơi thử (D-032). */
 export const AI_CONFIG = {
@@ -41,8 +43,11 @@ export const AI_CONFIG = {
   buyMinScore: 0.05, // điểm tối thiểu để chịu gọi một quân
   patienceFromRound: 8, // từ vòng này, máy bớt sợ rủi ro dần để không đứng nhìn nhau tới hết 99 lượt
   patienceStep: 0.07,
-  // Màn máy hung hăng (D-179, D-180; mặc định từ màn 6 vùng 1, bật tắt từng màn trong công cụ vẽ): phe Ngoài vườn dùng các số này thay số ở trên
-  aggro: { maxUnits: 99, buysPerTurn: 99, armyLead: 99, attackerBuysPerTurn: 99, buyCheap: 0, buyStrong: 0.6 }, // bỏ giới hạn gọi quân, gọi quân mạnh nhất hợp khắc chế
+  // Mức máy (D-187, I-719): phe Ngoài vườn gọi quân theo mức của bản đồ (chọn trong công cụ vẽ). Mức 1 dùng các số ở trên (giới hạn D-130); mức 2, 3 dùng các số này thay vào
+  levels: {
+    2: { maxUnits: 20, buysPerTurn: 2, armyLead: 3, attackerBuysPerTurn: 3, buyCheap: 0.2, buyStrong: 0.3 }, // nấc giữa: mỗi lượt gọi 2 quân, đông hơn người chơi tối đa 3 con, quân rẻ quân mạnh lẫn lộn
+    3: { maxUnits: 99, buysPerTurn: 99, armyLead: 99, attackerBuysPerTurn: 99, buyCheap: 0, buyStrong: 0.6 }, // máy hung hăng (D-179, D-180): bỏ giới hạn gọi quân, gọi quân mạnh nhất hợp khắc chế
+  } as Record<number, LevelCfg>,
   // Phe tấn công ở màn thủ (D-172): máy là phe Ngoài vườn, người chơi phải giữ nhà (holdAt hoặc nhà lớn)
   attackerBuysPerTurn: 2, // màn thủ: mỗi lượt gọi tối đa chừng này quân; không bị giới hạn armyLead (D-172)
   forwardRange: 6, // nhà gọi quân chưa của mình cách nhà phải chiếm không quá chừng này ô: cử chuột đi chiếm để gọi quân gần
@@ -367,10 +372,19 @@ function evalUnit(ctx: Ctx, u: Unit): Cand | null {
   return best;
 }
 
+/** Bộ số gọi quân theo mức máy (D-187): mức 1 (hoặc không ghi) là AI_CONFIG, mức 2, 3 thay các số trong AI_CONFIG.levels;
+ *  bản đồ chỉnh tay (aiTune) thì đè tiếp lên trên. Số quân gọi mỗi lượt chỉnh tay dùng cho cả màn thủ. */
+export function levelConfig(level?: number, tune?: AiTune) {
+  const C = { ...AI_CONFIG, ...(AI_CONFIG.levels[level ?? 1] ?? {}) };
+  if (tune?.buysPerTurn !== undefined) C.buysPerTurn = C.attackerBuysPerTurn = tune.buysPerTurn;
+  if (tune?.armyLead !== undefined) C.armyLead = tune.armyLead;
+  return C;
+}
+
 /** Gọi thêm quân: chọn loài hợp khắc chế với quân địch đang có, đủ quân chiếm nhà, rẻ thì cộng nhẹ. */
 function bestBuy(ctx: Ctx): AiAction | null {
   const { s, side, mine, enemies } = ctx;
-  const C = s.aiAggro && side === 'ngoai-vuon' ? { ...AI_CONFIG, ...AI_CONFIG.aggro } : AI_CONFIG; // màn máy hung hăng (D-180)
+  const C = side === 'ngoai-vuon' ? levelConfig(s.aiLevel, s.aiTune) : AI_CONFIG; // mức máy của màn (D-187)
   if (!s.aiBuy || mine.length >= C.maxUnits) return null;
   const attacker = ctx.keys.length > 0; // màn thủ, máy là phe tấn công (D-172): dồn quân, không giới hạn theo quân người chơi
   if (mine.filter(u => u.fresh).length >= (attacker ? C.attackerBuysPerTurn : C.buysPerTurn)) return null;

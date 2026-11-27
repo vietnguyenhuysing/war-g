@@ -209,7 +209,7 @@ describe('gọi quân', () => {
 
   it('màn máy hung hăng (D-179, D-180): máy giàu thì gọi ở mọi nhà gọi quân trống, dù đã đông hơn người chơi, và gọi quân đắt hơn', () => {
     const s = buyState(true);
-    s.aiAggro = true;
+    s.aiLevel = 3;
     s.food['ngoai-vuon'] = 200000; s.fuel['ngoai-vuon'] = 2000;
     for (let i = 0; i < 4; i++) spawn(s, 'chuot-cong', 'ngoai-vuon', i, 15); // máy đã đông hơn người chơi
     const free = s.buildings.filter(b => b.owner === 'ngoai-vuon' && BUILDING[b.kind].build && !unitAt(s, b.x, b.y)).length;
@@ -218,6 +218,26 @@ describe('gọi quân', () => {
     expect(buys.length).toBeGreaterThanOrEqual(free);
     const cheapest = Math.min(...SPECIES.filter(x => x.side === 'ngoai-vuon' && !x.boss).map(x => x.gia));
     expect(buys.some(a => a.k === 'buy' && speciesById(a.sp).gia > cheapest), 'có gọi quân đắt hơn loại rẻ nhất').toBe(true);
+  });
+
+  it('mức máy 2 (D-187): mỗi lượt gọi tối đa 2 quân, ngừng gọi khi đã đông hơn người chơi 3 con', () => {
+    const rich = (n: number) => {
+      const s = buyState(true);
+      s.aiLevel = 2;
+      s.food['ngoai-vuon'] = 200000; s.fuel['ngoai-vuon'] = 2000;
+      for (let i = 0; i < n; i++) spawn(s, 'chuot-cong', 'ngoai-vuon', i, 15);
+      return s;
+    };
+    const s = rich(1); // người chơi 1 con, máy 1 con: còn gọi được
+    const free = s.buildings.filter(b => b.owner === 'ngoai-vuon' && BUILDING[b.kind].build && !unitAt(s, b.x, b.y)).length;
+    const buys = runAiTurn(s, seeded(2)).filter(a => a.k === 'buy').length;
+    expect(buys).toBeLessThanOrEqual(2);
+    expect(buys).toBeGreaterThanOrEqual(Math.min(2, free));
+    expect(runAiTurn(rich(4), seeded(2)).filter(a => a.k === 'buy').length).toBe(0); // máy 4 con, người chơi 1 con
+    const one = rich(1); one.aiTune = { buysPerTurn: 1 }; // chỉnh tay đè lên mức máy
+    expect(runAiTurn(one, seeded(2)).filter(a => a.k === 'buy').length).toBe(1);
+    const none = rich(1); none.aiTune = { armyLead: 0 }; // máy đã bằng quân người chơi
+    expect(runAiTurn(none, seeded(2)).filter(a => a.k === 'buy').length).toBe(0);
   });
 });
 

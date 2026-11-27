@@ -19,8 +19,9 @@ describe('độ khó của màn (D-183)', () => {
     expect(isStandIn(k)).toBe(true);
     expect(k.id).toBe(`${man4.id}-kho`);
     expect(k.terrain).toEqual(man4.terrain);
-    expect(newGame(k).aiAggro).toBe(true);
-    expect(newGame(man4).aiAggro).toBe(false); // bản Thường màn 4 vẫn giữ D-130
+    expect(newGame(k).aiLevel).toBe(2); // bản Khó tạm: cao hơn bản thường một mức (D-187)
+    expect(newGame(stageTier(man4, 'sieu-kho')).aiLevel).toBe(3);
+    expect(newGame(man4).aiLevel).toBe(1); // bản Thường màn 4 vẫn giữ D-130
     expect(findMap(k.id)?.id).toBe(k.id);
     expect(tierOf(k)).toBe('kho');
     expect(baseOf(k)).toBe(man4);
@@ -64,11 +65,16 @@ describe('sao theo độ khó (D-184)', async () => {
   });
 });
 
-describe('máy hung hăng mặc định ở bản Siêu khó (D-185)', async () => {
-  const { aggroDefault } = await import('../src/core/mapdef');
-  it('bản đồ Siêu khó luôn hung hăng; bản đồ Khó theo màn (màn 4, 5 không, từ màn 6 có)', () => {
-    expect(aggroDefault({ region: 1, stage: 4, variant: 'sieu-kho' })).toBe(true);
-    expect(aggroDefault({ region: 1, stage: 4, variant: 'kho' })).toBe(false);
-    expect(aggroDefault({ region: 1, stage: 6, variant: 'kho' })).toBe(true);
+describe('mức máy (D-185, D-187)', async () => {
+  const { levelDefault, levelOf } = await import('../src/core/mapdef');
+  it('bản đồ Siêu khó luôn mức 3; bản đồ Khó theo màn (màn 4, 5 mức 1, từ màn 6 mức 3)', () => {
+    expect(levelDefault({ region: 1, stage: 4, variant: 'sieu-kho' })).toBe(3);
+    expect(levelDefault({ region: 1, stage: 4, variant: 'kho' })).toBe(1);
+    expect(levelDefault({ region: 1, stage: 6, variant: 'kho' })).toBe(3);
+  });
+  it('file ghi aiLevel thì theo file; file cũ ghi aiAggro thì true là mức 3, false là mức 1', () => {
+    expect(levelOf({ ...man4, aiLevel: 2 })).toBe(2);
+    expect(levelOf({ ...man4, aiLevel: undefined, aiAggro: true })).toBe(3);
+    expect(levelOf({ ...man6, aiLevel: undefined, aiAggro: false })).toBe(1);
   });
 });

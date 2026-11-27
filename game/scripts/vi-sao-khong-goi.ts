@@ -35,7 +35,7 @@ for (const n of (list.length ? list : [2, 3, 4, 5, 6])) {
       const save = s.side; s.side = side;
       const free = s.buildings.filter(b => b.owner === side && BUILDING[b.kind].build && !unitAt(s, b.x, b.y) && buildable(s, b).some(x => x.gia <= food));
       s.side = save;
-      const C = s.aiAggro ? { ...AI_CONFIG, ...BASE, ...AI_CONFIG.aggro } : { ...AI_CONFIG, ...BASE }; // màn máy hung hăng dùng bộ số aggro (D-180)
+      const C = { ...AI_CONFIG, ...BASE, ...(AI_CONFIG.levels[s.aiLevel ?? 1] ?? {}) }; // bộ số theo mức máy của màn (D-187)
       let r: string;
       if (!s.aiBuy) r = 'màn không cho máy gọi quân';
       else if (mine.length >= C.maxUnits) r = `đã đủ ${C.maxUnits} quân (trần maxUnits)`;

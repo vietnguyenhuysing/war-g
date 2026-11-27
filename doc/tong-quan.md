@@ -116,8 +116,9 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Một bên hết quân, hết quân chờ vào trận và hết nhà gọi quân thì bên kia thắng luôn (thay D-018) | D-182 |
 | Độ khó: từ màn 4 có bản Thường, Khó, Siêu khó; Khó và Siêu khó có bản đồ riêng (chưa vẽ thì dùng tạm bản thường, máy hung hăng); thắng bản trước mở bản sau; chọn ở menu ⋯, Chọn màn | D-183 |
 | Sao: mỗi màn tối đa 3; thắng Thường 1 sao, Khó thêm 1, Siêu khó thêm 1; màn 1 đến 3 thắng một lần được 3 sao | D-184 |
-| Bản Siêu khó luôn mặc định máy hung hăng; bản Khó theo màn | D-185 |
+| Bản Siêu khó luôn mặc định máy hung hăng; bản Khó theo màn (nay là mức máy, D-187) | D-185 |
 | Mục tiêu độ khó: thắng Thường khoảng 90%, Khó 80%, Siêu khó 50% (người nâng cấp vừa phải); đo ở trang Độ khó bằng npm run do-kho | D-186 |
+| Mức máy 1 đến 3 cho từng bản đồ (thay ô Máy hung hăng), cộng chỉnh tay số quân máy gọi mỗi lượt và độ đông hơn người chơi; màn 4, 5 đã chỉnh theo bảng độ khó | D-187 |
 | Màn thủ: máy đánh như phe tấn công, chuột đi thẳng tới nhà phải giữ, chiếm nhà gọi quân gần đó, gọi tối đa 2 quân mỗi lượt; tấn công liên tục, bảo vệ chuột, đứng lên nhà người chơi để chặn gọi quân | D-172, D-176 |
 | Quân có sẵn của màn 1 đến 4 theo bản đồ chủ dự án sửa: màn 2 có 3 kiến đấu 2 chuột, màn 3 có 3 kiến (chó phải gọi) đấu 2 chuột và sóc, màn 4 địch còn 1 sóc | D-136, D-137, D-139 |
 | Bản đồ thu nhỏ mặc định ẩn, bật trong menu ⋯ | D-138 |

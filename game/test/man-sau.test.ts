@@ -328,14 +328,16 @@ describe('máy là phe tấn công ở màn thủ (D-172)', () => {
     spawn(s, 'kien', 'trong-nha', 0, 14);
     const t = structuredClone(s);
     expect(runAiTurn(s, seeded(1)).filter(a => a.k === 'buy').length).toBe(0);
-    t.aiAggro = true;
+    t.aiLevel = 3;
     expect(runAiTurn(t, seeded(1)).filter(a => a.k === 'buy').length).toBe(1);
   });
 
-  it('máy hung hăng mặc định từ màn 6 (D-180)', async () => {
+  it('máy hung hăng mặc định từ màn 6 (D-180, D-187); bản đồ ghi mức máy thì theo bản đồ', async () => {
     const { STAGES: all } = await import('../src/core/maps');
-    expect(all.slice(1, 5).map(m => newGame(m).aiAggro)).toEqual([false, false, false, false]);
-    expect(newGame(man6).aiAggro).toBe(true);
+    const { levelDefault } = await import('../src/core/mapdef');
+    expect(all.slice(1, 5).map(levelDefault)).toEqual([1, 1, 1, 1]);
+    for (const m of all) expect(newGame(m).aiLevel).toBe(m.aiLevel ?? levelDefault(m));
+    expect(newGame(man6).aiLevel).toBe(3);
   });
 });
 

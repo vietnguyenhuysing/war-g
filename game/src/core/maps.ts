@@ -10,7 +10,7 @@ import man7 from '../../maps/vung-1-man-7.json';
 import man8 from '../../maps/vung-1-man-8.json';
 import man9 from '../../maps/vung-1-man-9.json';
 import man10 from '../../maps/vung-1-man-10.json';
-import { MapDef, stateFromMap } from './mapdef';
+import { MapDef, levelOf, stateFromMap } from './mapdef';
 import { State } from './rules';
 
 /** Màn mẫu của công cụ vẽ bản đồ và bài thử: màn 4 vùng 1. */
@@ -31,11 +31,11 @@ export const hasTiers = (m: MapDef): boolean => (m.stage ?? 0) > 3;
 export const tierOf = (m: MapDef): Tier => (m.variant === 'kho' || m.variant === 'sieu-kho' ? m.variant : 'thuong');
 /** Bản Thường của màn chứa bản đồ m. */
 export const baseOf = (m: MapDef): MapDef => STAGES.find(x => x.region === m.region && x.stage === m.stage) ?? m;
-/** Bản đồ của màn base ở độ khó t. Chưa vẽ bản riêng thì dùng tạm bản thường, chỉ khác máy hung hăng (D-183). */
+/** Bản đồ của màn base ở độ khó t. Chưa vẽ bản riêng thì dùng tạm bản thường, chỉ khác mức máy (D-183, D-187): Khó cao hơn bản thường một mức, Siêu khó mức 3. */
 export function stageTier(base: MapDef, t: Tier): MapDef {
   if (t === 'thuong') return base;
   const own = VARIANTS.find(v => v.region === base.region && v.stage === base.stage && v.variant === t);
-  return own ?? { ...base, id: `${base.id}-${t}`, variant: t, aiAggro: true };
+  return own ?? { ...base, id: `${base.id}-${t}`, variant: t, aiLevel: t === 'kho' ? (Math.min(3, levelOf(base) + 1) as 2 | 3) : 3 };
 }
 /** Bản độ khó này đang dùng tạm bản đồ thường (chưa vẽ bản riêng). */
 export const isStandIn = (m: MapDef): boolean => tierOf(m) !== 'thuong' && !VARIANTS.includes(m);

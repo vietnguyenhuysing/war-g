@@ -1,7 +1,8 @@
 // Công cụ vẽ bản đồ (D-114). Chạy cùng máy chủ dev của game: npm run dev --prefix game, mở /editor.html.
 // Lưu thẳng vào game/maps/<id>.json; game chơi thử bằng /?map=<id>.
 import { AI_MODES, AI_MODE_NAME, AiMode, BUILDING, BuildingKind, SPECIES, SIDE_NAME, SIDES, Side, Species, TERRAIN, TerrainId, other, speciesById } from '../core/data';
-import { ALL_KINDS, CHAR_TERRAIN, MapDef, TERRAIN_CHAR, aggroDefault, aggroOf, emptyMap, fogDefault, fogOf } from '../core/mapdef';
+import { levelConfig } from '../core/ai';
+import { ALL_KINDS, CHAR_TERRAIN, MapDef, TERRAIN_CHAR, LEVEL_NAME, emptyMap, levelDefault, levelOf, fogDefault, fogOf } from '../core/mapdef';
 import { SIZE_GROUPS } from './sizes';
 import { DEFAULT_MAP } from '../core/maps';
 
@@ -241,7 +242,8 @@ function renderRight() {
     <div class="row"><label>Giới hạn lượt</label><input id="mTurns" type="number" min="1" max="99" value="${m.turnLimit}" /></div>
     <div class="row"><label>Thắng khi</label><input id="mWin" style="flex:1" value="${m.win.replace(/"/g, '&quot;')}" /></div>
     <div class="row"><label>Máy gọi quân</label><label style="min-width:0;color:var(--text);display:inline-flex;gap:4px"><input type="checkbox" id="mAiBuy" ${m.aiBuy ? 'checked' : ''}/> Cho máy gọi thêm quân (cần nhà gọi quân, lương thực, xăng)</label></div>
-    <div class="row"><label>Máy hung hăng</label><label style="min-width:0;color:var(--text);display:inline-flex;gap:4px"><input type="checkbox" id="mAggro" ${aggroOf(m) ? 'checked' : ''}/> Máy gọi quân không giới hạn, gọi quân mạnh nhất (mặc định từ màn 6, D-180)</label></div>
+    <div class="row"><label>Mức máy</label><select id="mLevel" style="flex:1">${([1, 2, 3] as const).map(l => `<option value="${l}">${LEVEL_NAME[l]}${l === levelDefault(m) ? ' (mặc định)' : ''}</option>`).join('')}</select></div>
+    <div class="row"><label>Chỉnh tay</label><span>Gọi mỗi lượt tối đa <input id="mTuneBuy" type="number" min="1" max="99" style="width:56px" placeholder="${levelConfig(levelOf(m)).buysPerTurn}" value="${m.aiTune?.buysPerTurn ?? ''}" /> quân, đông hơn người chơi tối đa <input id="mTuneLead" type="number" min="0" max="99" style="width:56px" placeholder="${levelConfig(levelOf(m)).armyLead}" value="${m.aiTune?.armyLead ?? ''}" /> con (để trống là theo mức máy)</span></div>
     <div class="row"><label>Sương mù</label><label style="min-width:0;color:var(--text);display:inline-flex;gap:4px"><input type="checkbox" id="mFog" ${fogOf(m) ? 'checked' : ''}/> Mỗi phe chỉ thấy quanh quân và nhà của mình (chỉ bật ở màn đặc biệt hoặc bản khó, D-125)</label></div>
     ${SIDES.map(s => `
     <h2>${SIDE_NAME[s]}</h2>
@@ -251,6 +253,7 @@ function renderRight() {
     <h2>Ghi chú</h2><textarea id="mNote">${m.note}</textarea>
     <h2>Kiểm tra</h2><div id="check"></div>`;
   ($('mVariant') as HTMLSelectElement).value = m.variant;
+  ($('mLevel') as HTMLSelectElement).value = String(levelOf(m));
   const bind = (id: string, fn: (v: string) => void, structural = false) => {
     const el = $<HTMLInputElement>(id);
     el.onchange = () => { pushUndo(); fn(el.value); if (structural) changed(); else { saveDraft(); renderCheck(); syncOpen(); } };
@@ -259,7 +262,7 @@ function renderRight() {
   bind('mName', v => { m.name = v; });
   bind('mRegion', v => { m.region = v ? +v : null; autoId(); }, true); // vẽ lại để ô Sương mù theo mặc định của màn mới
   bind('mStage', v => { m.stage = v ? +v : null; autoId(); }, true);
-  bind('mVariant', v => { m.variant = v as MapDef['variant']; autoId(); });
+  bind('mVariant', v => { m.variant = v as MapDef['variant']; autoId(); }, true); // vẽ lại để ô Mức máy theo mặc định của bản mới
   bind('mId', v => { m.id = slug(v) || 'ban-do-moi'; });
   bind('mW', v => resize(Math.max(5, Math.min(60, +v || m.w)), m.h), true);
   bind('mH', v => resize(m.w, Math.max(5, Math.min(60, +v || m.h))), true);
@@ -267,8 +270,18 @@ function renderRight() {
   bind('mWin', v => { m.win = v; });
   const aiBuyBox = $<HTMLInputElement>('mAiBuy');
   aiBuyBox.onchange = () => { pushUndo(); m.aiBuy = aiBuyBox.checked; saveDraft(); renderCheck(); };
-  const aggroBox = $<HTMLInputElement>('mAggro');
-  aggroBox.onchange = () => { pushUndo(); if (aggroBox.checked === aggroDefault(m)) delete m.aiAggro; else m.aiAggro = aggroBox.checked; saveDraft(); renderCheck(); }; // giống mặc định của màn thì không ghi vào file
+  const levelSel = $('mLevel') as HTMLSelectElement;
+  levelSel.onchange = () => { pushUndo(); const l = +levelSel.value as 1 | 2 | 3; delete m.aiAggro; if (l === levelDefault(m)) delete m.aiLevel; else m.aiLevel = l; changed(); }; // giống mặc định của màn thì không ghi vào file (D-187); vẽ lại để ô chỉnh tay hiện số của mức mới
+  for (const [id, key] of [['mTuneBuy', 'buysPerTurn'], ['mTuneLead', 'armyLead']] as const) {
+    const el = $<HTMLInputElement>(id);
+    el.onchange = () => {
+      pushUndo();
+      const t = { ...m.aiTune };
+      if (el.value === '') delete t[key]; else t[key] = Math.max(0, Math.min(99, Math.round(+el.value)));
+      if (Object.keys(t).length) m.aiTune = t; else delete m.aiTune;
+      saveDraft(); renderCheck();
+    };
+  }
   const fogBox = $<HTMLInputElement>('mFog');
   fogBox.onchange = () => { pushUndo(); if (fogBox.checked === fogDefault(m)) delete m.fog; else m.fog = fogBox.checked; saveDraft(); renderCheck(); }; // giống mặc định của màn thì không ghi vào file, đổi vùng hay màn sau này vẫn theo mặc định mới
   const note = $<HTMLTextAreaElement>('mNote');
