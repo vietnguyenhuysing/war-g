@@ -260,6 +260,7 @@ describe('máy là phe tấn công ở màn thủ (D-172)', () => {
 
   it('màn 6: máy gọi quân dù đã đông hơn người chơi (bỏ giới hạn D-130), gọi chuột trước, tối đa 2 con một lượt', () => {
     const s = newGame(man6);
+    s.aiLevel = 3; delete s.aiTune; s.rules = { ...s.rules, enemyBuildFrom: { 'Trực thăng': 3 } }; // thử luật màn thủ với số mặc định, không theo số đã chỉnh của bản đồ (D-188)
     s.units = s.units.filter(u => !(u.side === 'trong-nha' && u.sp === 'kien')); // người chơi bớt quân
     const rats = s.units.filter(u => u.side === 'ngoai-vuon' && u.sp === 'chuot-cong');
     s.units = s.units.filter(u => !rats.slice(2).includes(u)); // máy còn 2 chuột: thiếu quân chiếm nhà
@@ -337,7 +338,7 @@ describe('máy là phe tấn công ở màn thủ (D-172)', () => {
     const { levelDefault } = await import('../src/core/mapdef');
     expect(all.slice(1, 5).map(levelDefault)).toEqual([1, 1, 1, 1]);
     for (const m of all) expect(newGame(m).aiLevel).toBe(m.aiLevel ?? levelDefault(m));
-    expect(newGame(man6).aiLevel).toBe(3);
+    expect(levelDefault(man6)).toBe(3);
   });
 });
 

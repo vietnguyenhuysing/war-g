@@ -1,0 +1,251 @@
+{
+  "id": "vung-1-man-8-kho",
+  "name": "Bồn tắm chia đôi",
+  "region": 1,
+  "stage": 8,
+  "variant": "kho",
+  "w": 10,
+  "h": 14,
+  "terrain": [
+    "..........",
+    "..........",
+    "..t....t..",
+    "..........",
+    "..........",
+    "ttttt.....",
+    "~~~~~~~~~~",
+    "~~~~~~~~~~",
+    ".....ttttt",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+  ],
+  "buildings": [
+    {
+      "kind": "to",
+      "x": 4,
+      "y": 1,
+      "owner": "ngoai-vuon"
+    },
+    {
+      "kind": "nho",
+      "x": 1,
+      "y": 3,
+      "owner": "ngoai-vuon"
+    },
+    {
+      "kind": "nho",
+      "x": 8,
+      "y": 3,
+      "owner": "ngoai-vuon"
+    },
+    {
+      "kind": "lon",
+      "x": 4,
+      "y": 12,
+      "owner": "trong-nha"
+    },
+    {
+      "kind": "to",
+      "x": 2,
+      "y": 10,
+      "owner": null
+    },
+    {
+      "kind": "to",
+      "x": 8,
+      "y": 10,
+      "owner": null
+    },
+    {
+      "kind": "xang",
+      "x": 3,
+      "y": 4,
+      "owner": null
+    },
+    {
+      "kind": "xang",
+      "x": 6,
+      "y": 4,
+      "owner": null
+    },
+    {
+      "kind": "xang",
+      "x": 3,
+      "y": 9,
+      "owner": null
+    },
+    {
+      "kind": "xang",
+      "x": 6,
+      "y": 9,
+      "owner": null
+    },
+    {
+      "kind": "lon",
+      "x": 0,
+      "y": 5,
+      "owner": null
+    },
+    {
+      "kind": "lon",
+      "x": 9,
+      "y": 8,
+      "owner": null
+    },
+    {
+      "kind": "to",
+      "x": 0,
+      "y": 8,
+      "owner": null
+    },
+    {
+      "kind": "to",
+      "x": 9,
+      "y": 5,
+      "owner": null
+    },
+    {
+      "kind": "lon",
+      "x": 5,
+      "y": 12,
+      "owner": null
+    },
+    {
+      "kind": "nho",
+      "x": 0,
+      "y": 11,
+      "owner": null
+    },
+    {
+      "kind": "nho",
+      "x": 9,
+      "y": 11,
+      "owner": null
+    }
+  ],
+  "units": [
+    {
+      "sp": "soc",
+      "x": 5,
+      "y": 3
+    },
+    {
+      "sp": "kien",
+      "x": 3,
+      "y": 11
+    },
+    {
+      "sp": "kien",
+      "x": 5,
+      "y": 11
+    },
+    {
+      "sp": "cho",
+      "x": 6,
+      "y": 10
+    },
+    {
+      "sp": "bo-cau",
+      "x": 2,
+      "y": 12
+    },
+    {
+      "sp": "bo-cau",
+      "x": 7,
+      "y": 12
+    },
+    {
+      "sp": "cho",
+      "x": 3,
+      "y": 10
+    },
+    {
+      "sp": "kien",
+      "x": 4,
+      "y": 11
+    },
+    {
+      "sp": "kien",
+      "x": 6,
+      "y": 11
+    },
+    {
+      "sp": "chuot-cong",
+      "x": 4,
+      "y": 2
+    },
+    {
+      "sp": "chuot-cong",
+      "x": 5,
+      "y": 2
+    },
+    {
+      "sp": "chim-se",
+      "x": 2,
+      "y": 1
+    },
+    {
+      "sp": "chim-se",
+      "x": 7,
+      "y": 1
+    },
+    {
+      "sp": "vet",
+      "x": 3,
+      "y": 12
+    },
+    {
+      "sp": "vet",
+      "x": 6,
+      "y": 12
+    },
+    {
+      "sp": "gau-meo",
+      "x": 1,
+      "y": 3
+    },
+    {
+      "sp": "gau-meo",
+      "x": 8,
+      "y": 3
+    },
+    {
+      "sp": "soc",
+      "x": 4,
+      "y": 3
+    }
+  ],
+  "startFood": {
+    "trong-nha": 0,
+    "ngoai-vuon": 0
+  },
+  "startFuel": {
+    "trong-nha": 0,
+    "ngoai-vuon": 0
+  },
+  "turnLimit": 99,
+  "canBuild": {
+    "trong-nha": [
+      "Bộ binh",
+      "Xe jeep",
+      "Xe tăng",
+      "Trực thăng"
+    ],
+    "ngoai-vuon": [
+      "Bộ binh",
+      "Xe jeep"
+    ]
+  },
+  "aiBuy": true,
+  "win": "Chiếm hết nhà",
+  "hints": [
+    {
+      "round": 1,
+      "text": "Bản Khó: không gọi thêm được bồ câu. Mất cả 2 con thì chỉ còn cách lội nước, mỗi lượt 1 ô. Thả quân xa chỗ sóc và chim sẻ với tới."
+    }
+  ],
+  "note": "Bản Khó (D-100, D-101, thiết kế 2026-11-27): không gọi thêm được máy bay vận chuyển; chỉ có 2 bồ câu sẵn có, phải giữ chúng sống."
+}

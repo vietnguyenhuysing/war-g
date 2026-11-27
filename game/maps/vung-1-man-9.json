@@ -137,6 +137,10 @@
     ]
   },
   "aiBuy": true,
+  "aiLevel": 2,
+  "aiTune": {
+    "armyLead": 2
+  },
   "win": "Chiếm hết nhà",
   "hints": [
     {

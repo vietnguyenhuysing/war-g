@@ -57,6 +57,8 @@ Mục tiêu (D-094): bản Dễ qua được khi không cày, bản Thường kh
 - **Cấp chỉ có tác dụng ở trận ngang ngửa** (bộ binh đụng bộ binh, xe jeep đụng xe jeep): bản Khó không cày gần như thua (14%, 4%), cày đầy thì thắng khoảng 3 phần 4.
 - Vì vậy **cái khó thật của bản Khó vùng 1 nằm ở điều kiện riêng**, không ở cấp. Đúng ý bản Khó buộc đổi cách đánh (D-083).
 
+**Ba bản Thường, Khó, Siêu khó (D-183, thay bản Dễ):** bản Khó, Siêu khó có bản đồ riêng. Thiết kế bản đầu cho màn 6 đến 9 và số máy từng bản: xem trang [Độ khó](do-kho.md) (D-188). Bảng dưới là điều kiện bản Khó cũ, dùng làm gốc khi thiết kế.
+
 **Bảng độ khó từng màn:**
 
 | Màn | Dễ và Thường | Điều kiện riêng của bản Khó (I-587) | Vì sao |

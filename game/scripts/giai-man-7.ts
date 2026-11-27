@@ -1,14 +1,16 @@
 // Tìm lời giải màn 7 (màn câu đố, I-684): mỗi lượt của người chơi, thử nhiều cách đi (máy đánh với độ nhiễu khác nhau),
 // mỗi cách đánh tiếp tới hết ván nhiều lần với số ngẫu nhiên khác nhau, chọn cách thắng nhiều nhất. Né ngẫu nhiên lúc chọn
 // và lúc đi thật là khác nhau, nên không "chọn may".
-//   cd game && npx vite-node scripts/giai-man-7.ts -- [số ván=10] [số cách mỗi lượt=40] [số lần đánh thử=8]
+//   cd game && npx vite-node scripts/giai-man-7.ts -- [số ván=10] [số cách mỗi lượt=40] [số lần đánh thử=8] [--ban=kho|sieu-kho]
 import { AI_CONFIG, AiAction, applyAction, nextAction, seeded } from '../src/core/ai';
-import { STAGES, newGame } from '../src/core/maps';
+import { STAGES, Tier, newGame, stageTier } from '../src/core/maps';
 import { Rng, State, clone, endTurn, sp } from '../src/core/rules';
 
 const num = process.argv.slice(2).filter(a => /^\d+$/.test(a)).map(Number);
 const [GAMES = 10, K = 40, R = 8] = num;
-const m = STAGES.find(x => x.stage === 7)!;
+const ban = (process.argv.find(a => a.startsWith('--ban='))?.slice(6) ?? 'thuong') as Tier;
+const m = stageTier(STAGES.find(x => x.stage === 7)!, ban); // bản Khó, Siêu khó: bản đồ riêng nếu có
+console.log(`Bản đồ: ${m.id}`);
 const ME = 'trong-nha';
 const JITTERS = [25, 120, 300, 700, 1500];
 

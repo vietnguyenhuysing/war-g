@@ -4,6 +4,7 @@
 //   cd game && npm run do-kho -- 4 5 --van=60   (chỉ chạy vài màn: các màn khác giữ dòng cũ trong bảng)
 //   cd game && npm run do-kho -- 4 5 --muc=2    (thử mọi bản ở một mức máy (D-187), chỉ in ra, không ghi vào trang)
 //   cd game && npm run do-kho -- 4 5 --muc=2 --so=armyLead:2,buysPerTurn:1   (thử đổi số của mức đó, chỉ in ra)
+//   cd game && npm run do-kho -- 6 --tu=5        (thử cho máy chỉ gọi quân từ vòng 5, chỉ in ra)
 // Người chơi chuẩn: máy chơi thay người, chưa nâng cấp (người vừa tới màn), mỗi lượt gọi tối đa 1 quân, không giới hạn tổng số quân.
 // (Thêm giới hạn "không đông hơn địch quá N con" thì hai bên máy ghìm nhau tới hết 99 vòng, không giống người thật.)
 // Đây là ước lượng: người thật chơi khác máy, nên số chính xác vẫn phải chơi thử.
@@ -25,7 +26,8 @@ const args = process.argv.slice(2).filter(a => a !== '--');
 const van = Number(args.find(a => a.startsWith('--van='))?.slice(6) ?? 40);
 const muc = Number(args.find(a => a.startsWith('--muc='))?.slice(6) ?? 0) as 0 | 1 | 2 | 3;
 const so = args.find(a => a.startsWith('--so='))?.slice(5);
-if (so && muc > 1) for (const kv of so.split(',')) { const [k, v] = kv.split(':'); (AI_CONFIG.levels[muc] as Record<string, number>)[k] = Number(v); }
+if (so && muc) for (const kv of so.split(",")) { const [k, v] = kv.split(":"); ((AI_CONFIG.levels[muc] ??= {} as never) as Record<string, number>)[k] = Number(v); }
+const tu = Number(args.find(a => a.startsWith('--tu='))?.slice(5) ?? 0); // thử: máy chỉ gọi quân từ vòng này
 const only = args.filter(a => /^\d+$/.test(a)).map(Number);
 const stages = only.length ? only : [2, 3, 4, 5, 6, 7, 8, 9, 10];
 const BASE = { armyLead: AI_CONFIG.armyLead, buysPerTurn: AI_CONFIG.buysPerTurn };
@@ -37,7 +39,12 @@ for (const n of stages) {
   for (const tier of TIERS) {
     if (tier !== 'thuong' && !hasTiers(base)) continue;
     const m0 = stageTier(base, tier);
-    const m = muc ? { ...m0, aiLevel: muc, aiTune: undefined } : m0; // thử mức máy: bỏ chỉnh tay của bản đồ, để --so có tác dụng
+    let m = muc ? { ...m0, aiLevel: muc, aiTune: undefined } : m0; // thử mức máy: bỏ chỉnh tay của bản đồ, để --so có tác dụng
+    if (tu) { // thử cho máy chỉ gọi quân từ vòng tu (mọi binh chủng)
+      const from = { ...(m.rules?.enemyBuildFrom ?? {}) };
+      for (const k of m.canBuild['ngoai-vuon']) from[k] = Math.max(from[k] ?? 1, tu);
+      m = { ...m, rules: { ...m.rules, enemyBuildFrom: from } };
+    }
     let win = 0, lose = 0, draw = 0, rounds = 0;
     const t0 = Date.now();
     for (let g = 0; g < van; g++) {
@@ -62,7 +69,7 @@ for (const n of stages) {
   }
 }
 
-if (muc) process.exit(0); // thử mức máy: không ghi vào trang
+if (muc || tu) process.exit(0); // thử mức máy: không ghi vào trang
 // Ghi vào trang: chạy vài màn thì giữ dòng cũ của các màn khác
 const DOC = path.resolve(__dirname, '../../doc/do-kho.md');
 const doc = fs.readFileSync(DOC, 'utf8').replace(/\r\n/g, '\n');

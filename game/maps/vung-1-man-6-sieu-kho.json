@@ -1,0 +1,274 @@
+{
+  "id": "vung-1-man-6-sieu-kho",
+  "name": "Chim sẻ ngoài cửa sổ",
+  "region": 1,
+  "stage": 6,
+  "variant": "sieu-kho",
+  "w": 11,
+  "h": 14,
+  "terrain": [
+    "...........",
+    "...........",
+    "...........",
+    "...........",
+    "..ttt..tt..",
+    "...........",
+    "...........",
+    "...........",
+    "..tt..ttt..",
+    "...........",
+    "...........",
+    "...........",
+    "...........",
+    "..........."
+  ],
+  "buildings": [
+    {
+      "kind": "lon",
+      "x": 5,
+      "y": 0,
+      "owner": "ngoai-vuon"
+    },
+    {
+      "kind": "lon",
+      "x": 5,
+      "y": 13,
+      "owner": "ngoai-vuon"
+    },
+    {
+      "kind": "to",
+      "x": 2,
+      "y": 5,
+      "owner": null
+    },
+    {
+      "kind": "to",
+      "x": 8,
+      "y": 7,
+      "owner": null
+    },
+    {
+      "kind": "xang",
+      "x": 4,
+      "y": 0,
+      "owner": "ngoai-vuon"
+    },
+    {
+      "kind": "xang",
+      "x": 6,
+      "y": 13,
+      "owner": "ngoai-vuon"
+    },
+    {
+      "kind": "to",
+      "x": 2,
+      "y": 9,
+      "owner": "ngoai-vuon"
+    },
+    {
+      "kind": "to",
+      "x": 8,
+      "y": 3,
+      "owner": "ngoai-vuon"
+    },
+    {
+      "kind": "xang",
+      "x": 2,
+      "y": 7,
+      "owner": null
+    },
+    {
+      "kind": "xang",
+      "x": 8,
+      "y": 5,
+      "owner": null
+    },
+    {
+      "kind": "to",
+      "x": 2,
+      "y": 3,
+      "owner": "ngoai-vuon"
+    },
+    {
+      "kind": "to",
+      "x": 8,
+      "y": 9,
+      "owner": "ngoai-vuon"
+    },
+    {
+      "kind": "to",
+      "x": 5,
+      "y": 6,
+      "owner": "trong-nha"
+    }
+  ],
+  "units": [
+    {
+      "sp": "chuot-cong",
+      "x": 2,
+      "y": 11
+    },
+    {
+      "sp": "chuot-cong",
+      "x": 8,
+      "y": 11
+    },
+    {
+      "sp": "chuot-cong",
+      "x": 3,
+      "y": 1
+    },
+    {
+      "sp": "chuot-cong",
+      "x": 7,
+      "y": 1
+    },
+    {
+      "sp": "cho",
+      "x": 3,
+      "y": 6
+    },
+    {
+      "sp": "cho",
+      "x": 7,
+      "y": 6
+    },
+    {
+      "sp": "meo",
+      "x": 6,
+      "y": 5
+    },
+    {
+      "sp": "meo",
+      "x": 4,
+      "y": 7
+    },
+    {
+      "sp": "kien",
+      "x": 4,
+      "y": 5
+    },
+    {
+      "sp": "kien",
+      "x": 6,
+      "y": 7
+    },
+    {
+      "sp": "soc",
+      "x": 4,
+      "y": 1
+    },
+    {
+      "sp": "soc",
+      "x": 6,
+      "y": 1
+    },
+    {
+      "sp": "gau-meo",
+      "x": 4,
+      "y": 12
+    },
+    {
+      "sp": "gau-meo",
+      "x": 6,
+      "y": 12
+    },
+    {
+      "sp": "chim-se",
+      "x": 8,
+      "y": 0,
+      "from": 3
+    },
+    {
+      "sp": "chim-se",
+      "x": 3,
+      "y": 13,
+      "from": 3
+    },
+    {
+      "sp": "chuot-cong",
+      "x": 0,
+      "y": 4,
+      "from": 5
+    },
+    {
+      "sp": "chuot-cong",
+      "x": 10,
+      "y": 7,
+      "from": 5
+    },
+    {
+      "sp": "soc",
+      "x": 0,
+      "y": 9,
+      "from": 7
+    },
+    {
+      "sp": "soc",
+      "x": 10,
+      "y": 3,
+      "from": 7
+    }
+  ],
+  "startFood": {
+    "trong-nha": 0,
+    "ngoai-vuon": 0
+  },
+  "startFuel": {
+    "trong-nha": 0,
+    "ngoai-vuon": 0
+  },
+  "turnLimit": 99,
+  "canBuild": {
+    "trong-nha": [
+      "Bộ binh",
+      "Xe jeep",
+      "Xe tăng",
+      "Trực thăng"
+    ],
+    "ngoai-vuon": [
+      "Bộ binh",
+      "Xe jeep",
+      "Xe tăng",
+      "Trực thăng"
+    ]
+  },
+  "aiBuy": true,
+  "aiLevel": 2,
+  "aiTune": {
+    "buysPerTurn": 1
+  },
+  "win": "Giữ nhà to giữa phòng, ô (6, 7), qua 12 lượt, hoặc chiếm hết nhà",
+  "rules": {
+    "surviveRounds": 12,
+    "holdAt": {
+      "x": 5,
+      "y": 6
+    },
+    "enemyBuildFrom": {
+      "Trực thăng": 3,
+      "Bộ binh": 3,
+      "Xe jeep": 3,
+      "Xe tăng": 3
+    }
+  },
+  "hints": [
+    {
+      "round": 1,
+      "text": "Giữ nhà to giữa phòng qua 12 lượt. Địch đã chiếm sẵn 4 nhà to quanh phòng và gọi quân ngay sát bạn: chiếm lại nhà nào thì bớt một chỗ địch gọi quân."
+    },
+    {
+      "round": 2,
+      "text": "Vòng sau 2 đội chim sẻ bay vào, một từ trên, một từ dưới: chó bắn trực thăng rất đau. Đừng cho vẹt lao vào sóc."
+    },
+    {
+      "round": 4,
+      "text": "Vòng sau thêm 2 đội chuột lẻn vào từ hai bên tường, sát nhà mình."
+    },
+    {
+      "round": 6,
+      "text": "Vòng sau 2 xe jeep sóc lao vào từ hai bên tường: để mèo đón sóc, đừng để sóc bắn vẹt."
+    }
+  ],
+  "note": "Bản Siêu khó (thiết kế 2026-11-27): địch đóng sẵn cả 4 nhà to quanh phòng (3, 4), (9, 4), (3, 10), (9, 10); giữ 12 lượt thay vì 10; thêm đợt 2 sóc vòng 7 vào từ hai bên tường, ô (1, 10) và (11, 4)."
+}

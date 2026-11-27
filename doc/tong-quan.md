@@ -119,6 +119,7 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Bản Siêu khó luôn mặc định máy hung hăng; bản Khó theo màn (nay là mức máy, D-187) | D-185 |
 | Mục tiêu độ khó: thắng Thường khoảng 90%, Khó 80%, Siêu khó 50% (người nâng cấp vừa phải); đo ở trang Độ khó bằng npm run do-kho | D-186 |
 | Mức máy 1 đến 3 cho từng bản đồ (thay ô Máy hung hăng), cộng chỉnh tay số quân máy gọi mỗi lượt và độ đông hơn người chơi; màn 4, 5 đã chỉnh theo bảng độ khó | D-187 |
+| Bản Khó, Siêu khó màn 6 đến 9 (bản đầu, chờ chơi thử): mỗi bản thêm một khúc mắc, số máy chỉnh theo bảng độ khó; xem trang Độ khó | D-188 |
 | Màn thủ: máy đánh như phe tấn công, chuột đi thẳng tới nhà phải giữ, chiếm nhà gọi quân gần đó, gọi tối đa 2 quân mỗi lượt; tấn công liên tục, bảo vệ chuột, đứng lên nhà người chơi để chặn gọi quân | D-172, D-176 |
 | Quân có sẵn của màn 1 đến 4 theo bản đồ chủ dự án sửa: màn 2 có 3 kiến đấu 2 chuột, màn 3 có 3 kiến (chó phải gọi) đấu 2 chuột và sóc, màn 4 địch còn 1 sóc | D-136, D-137, D-139 |
 | Bản đồ thu nhỏ mặc định ẩn, bật trong menu ⋯ | D-138 |

@@ -72,6 +72,7 @@ Gộp phase 0 và phase 1: một ván trọn vẹn trên bản đồ màn 4 vùn
 | Sao theo độ khó (D-184); Siêu khó mặc định máy hung hăng (D-185) | xong |
 | Mục tiêu độ khó theo tỉ lệ thắng và bảng độ khó tự động, trang Độ khó (D-186) | xong công cụ; chỉnh từng màn cho đạt mục tiêu là việc tiếp theo |
 | Mức máy 1 đến 3 cộng chỉnh tay (D-187); chỉnh màn 4, 5 cho đạt mục tiêu | xong; màn 3 và màn 6 đến 10 còn lại (cần sửa bản đồ hoặc chơi thử) |
+| Bản Khó, Siêu khó màn 6 đến 9, chỉnh số máy màn 6, 9 (D-188) | xong bản đầu; màn 8 và màn 7, 9 cần chủ dự án chơi thử |
 | Sương mù chỉ ở một số màn, mặc định không có (D-125, thay D-124) | xong, bài thử đổi theo; màn 4 trở lại không có sương mù |
 | Mọi màn có sương mù trừ màn 1, 2 vùng 1 (D-124, đã bị D-125 thay) | xong, 1 bài luật và 1 bài giao diện x 3 cỡ điện thoại; Claude đã xem màn 4 mở lại ván dở có sương mù |
 | Sương mù (I-669 đến I-672, I-663, D-123) | xong, 7 bài luật, 2 bài cho máy và 6 bài giao diện x 3 cỡ điện thoại; Claude đã xem trong trình duyệt. Màn 4 chưa bật sương mù: bật ở công cụ vẽ bản đồ |

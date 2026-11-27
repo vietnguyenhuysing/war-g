@@ -1,0 +1,123 @@
+{
+  "id": "vung-1-man-7-kho",
+  "name": "Đêm mất điện",
+  "region": 1,
+  "stage": 7,
+  "variant": "kho",
+  "w": 7,
+  "h": 15,
+  "terrain": [
+    "#.....#",
+    "#.....#",
+    "g.....g",
+    "#.....#",
+    "#..#..#",
+    "g.....g",
+    "#.....#",
+    "#.#...#",
+    "g.....g",
+    "#.....#",
+    "#...#.#",
+    "g.....g",
+    "#.....#",
+    "#.....#",
+    "g.....g"
+  ],
+  "buildings": [
+    {
+      "kind": "nho",
+      "x": 3,
+      "y": 1,
+      "owner": "ngoai-vuon"
+    },
+    {
+      "kind": "nho",
+      "x": 1,
+      "y": 5,
+      "owner": "ngoai-vuon"
+    },
+    {
+      "kind": "nho",
+      "x": 5,
+      "y": 9,
+      "owner": "ngoai-vuon"
+    }
+  ],
+  "units": [
+    {
+      "sp": "chuot-cong",
+      "x": 3,
+      "y": 1,
+      "ai": "giu-cho"
+    },
+    {
+      "sp": "chuot-cong",
+      "x": 1,
+      "y": 5,
+      "ai": "giu-cho"
+    },
+    {
+      "sp": "soc",
+      "x": 4,
+      "y": 8,
+      "ai": "giu-cho"
+    },
+    {
+      "sp": "gau-meo",
+      "x": 3,
+      "y": 6,
+      "ai": "giu-cho"
+    },
+    {
+      "sp": "chim-se",
+      "x": 2,
+      "y": 3,
+      "ai": "giu-cho"
+    },
+    {
+      "sp": "kien",
+      "x": 3,
+      "y": 13
+    },
+    {
+      "sp": "cho",
+      "x": 2,
+      "y": 12
+    },
+    {
+      "sp": "meo",
+      "x": 4,
+      "y": 12
+    },
+    {
+      "sp": "vet",
+      "x": 3,
+      "y": 14
+    }
+  ],
+  "startFood": {
+    "trong-nha": 0,
+    "ngoai-vuon": 0
+  },
+  "startFuel": {
+    "trong-nha": 0,
+    "ngoai-vuon": 0
+  },
+  "turnLimit": 8,
+  "canBuild": {
+    "trong-nha": [],
+    "ngoai-vuon": []
+  },
+  "aiBuy": true,
+  "win": "Chiếm hết 3 nhà trong 8 lượt; quá 8 lượt là thua",
+  "rules": {
+    "timeoutLoser": "trong-nha"
+  },
+  "hints": [
+    {
+      "round": 1,
+      "text": "Chỉ có 1 đội kiến để chiếm cả 3 nhà trong 8 lượt. Giữ kiến thật đủ quân: kiến mất quân thì chiếm chậm. Các con khác dọn đường trước cho kiến."
+    }
+  ],
+  "note": "Bản Khó (D-099, thiết kế 2026-11-27): chỉ 1 đội kiến, vẫn 8 lượt. Kiến phải chiếm lần lượt cả 3 nhà, nên các quân khác phải dọn đường đúng thứ tự và không để kiến bị đánh."
+}

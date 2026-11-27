@@ -1,0 +1,164 @@
+{
+  "id": "vung-1-man-9-sieu-kho",
+  "name": "Cửa sau bỏ ngỏ",
+  "region": 1,
+  "stage": 9,
+  "variant": "sieu-kho",
+  "w": 12,
+  "h": 14,
+  "terrain": [
+    "............",
+    "......#.....",
+    "..~.........",
+    "........#...",
+    "...#........",
+    "......~~....",
+    "....#.......",
+    "............",
+    ".......#....",
+    "...~~.......",
+    "........#...",
+    "....#.......",
+    "............",
+    "............"
+  ],
+  "buildings": [
+    {
+      "kind": "lon",
+      "x": 2,
+      "y": 12,
+      "owner": "trong-nha"
+    },
+    {
+      "kind": "to",
+      "x": 2,
+      "y": 1,
+      "owner": "trong-nha"
+    },
+    {
+      "kind": "lon",
+      "x": 10,
+      "y": 6,
+      "owner": "ngoai-vuon"
+    },
+    {
+      "kind": "nho",
+      "x": 9,
+      "y": 3,
+      "owner": "ngoai-vuon"
+    },
+    {
+      "kind": "nho",
+      "x": 9,
+      "y": 10,
+      "owner": "ngoai-vuon"
+    },
+    {
+      "kind": "nho",
+      "x": 5,
+      "y": 4,
+      "owner": "ngoai-vuon"
+    },
+    {
+      "kind": "nho",
+      "x": 6,
+      "y": 9,
+      "owner": null
+    }
+  ],
+  "units": [
+    {
+      "sp": "chuot-cong",
+      "x": 9,
+      "y": 5
+    },
+    {
+      "sp": "soc",
+      "x": 9,
+      "y": 7
+    },
+    {
+      "sp": "gau-meo",
+      "x": 8,
+      "y": 6,
+      "ai": "giu-cho"
+    },
+    {
+      "sp": "chim-se",
+      "x": 10,
+      "y": 4
+    },
+    {
+      "sp": "ngong",
+      "x": 8,
+      "y": 0,
+      "from": 2,
+      "cargo": "chuot-cong"
+    },
+    {
+      "sp": "kien",
+      "x": 3,
+      "y": 11
+    },
+    {
+      "sp": "cho",
+      "x": 1,
+      "y": 11
+    },
+    {
+      "sp": "meo",
+      "x": 3,
+      "y": 12
+    },
+    {
+      "sp": "ngong",
+      "x": 11,
+      "y": 13,
+      "from": 4,
+      "cargo": "chuot-cong"
+    }
+  ],
+  "startFood": {
+    "trong-nha": 0,
+    "ngoai-vuon": 0
+  },
+  "startFuel": {
+    "trong-nha": 0,
+    "ngoai-vuon": 0
+  },
+  "turnLimit": 99,
+  "canBuild": {
+    "trong-nha": [
+      "Bộ binh",
+      "Xe jeep",
+      "Xe tăng",
+      "Trực thăng",
+      "Máy bay vận chuyển"
+    ],
+    "ngoai-vuon": [
+      "Bộ binh",
+      "Xe jeep",
+      "Xe tăng",
+      "Trực thăng",
+      "Máy bay vận chuyển"
+    ]
+  },
+  "aiBuy": true,
+  "aiLevel": 2,
+  "aiTune": {
+    "buysPerTurn": 3,
+    "armyLead": 4
+  },
+  "win": "Chiếm hết nhà",
+  "hints": [
+    {
+      "round": 1,
+      "text": "Hai ngỗng chở chuột sẽ đánh sau lưng: một con vòng 2 nhắm nhà to góc trên, một con vòng 4 từ góc dưới bên phải nhắm nhà lớn. Chia quân canh cả hai nhà."
+    },
+    {
+      "round": 3,
+      "text": "Vòng sau ngỗng thứ hai bay vào từ góc dưới bên phải."
+    }
+  ],
+  "note": "Bản Siêu khó (thiết kế 2026-11-27): ngỗng thứ nhất tới vòng 2; thêm ngỗng thứ hai chở chuột vòng 4 từ ô (12, 14) nhắm nhà lớn; địch giữ sẵn nhà nhỏ ô (6, 5)."
+}

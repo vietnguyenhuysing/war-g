@@ -142,7 +142,7 @@ a.dl-code{white-space:nowrap;text-decoration:none;border-bottom:1px dotted curre
 </style><div class="dl-bar"><nav class="dl-nav" aria-label="Các trang tài liệu"><span class="g">Bắt đầu</span><a href="brainstorm.html" class="home st-dung">★ Brainstorm</a><a href="tong-quan.html" class="st-dung">Tổng quan</a><span class="g">Thiết kế</span><a href="chi-so-dot-dau.html" class="st-dung">Chỉ số đơn vị</a><a href="can-bang.html" class="st-dung">Mục tiêu cân bằng</a><a href="do-kho.html" class="on st-dung" aria-current="page">Độ khó</a><a href="vung-1.html" class="st-dung">Vùng 1</a><a href="cong-trinh.html" class="st-dung">Công trình</a><a href="nang-cap.html" class="st-nhap">Nâng cấp</a><a href="regions.html" class="st-mot-phan">20 vùng</a><a href="animals.html" class="st-mot-phan">Con vật</a><a href="game-design.html" class="st-mot-phan">Thiết kế tổng</a><a href="units.html" class="st-mot-phan">Binh chủng (kho)</a><a href="gameplay.html" class="st-cu">Gameplay</a><span class="g">Sổ sách</span><a href="ideas.html" class="st-dung">Ý tưởng</a><a href="decisions.html" class="st-dung">Quyết định</a><span class="g">Cách làm</span><a href="roadmap.html" class="st-nhap">Lịch phase</a><a href="design-principles.html" class="st-nhap">Tiêu chí game hay</a><a href="quy-tac.html" class="st-dung">Quy tắc làm việc</a><a href="tham-khao-mobile.html" class="st-dung">Game mobile</a><a href="toi-uu-mobile.html" class="st-nhap">Tối ưu điện thoại</a><a href="reference.html" class="st-dung">Tham khảo</a></nav><div class="dl-find"><input id="dl-q" type="search" placeholder="Tìm mọi trang…" autocomplete="off" aria-label="Tìm trong mọi trang"><div class="dl-res" id="dl-res" role="listbox"></div></div></div><div class="dl-st st-dung"><b>Đang dùng</b><span>Tỉ lệ thắng mục tiêu của bản Thường, Khó, Siêu khó và kết quả giả lập từng màn (D-186). Đã chốt gì và tìm ở đâu: <a href="tong-quan.html">Tổng quan</a>.</span></div><!--/dl-nav-->
 <main>
 <h1>Độ khó từng màn</h1>
-<details class="toc" open><summary>Các phần trong trang</summary><ul><li class="l2"><a href="#cach-do">Cách đo</a></li><li class="l2"><a href="#cach-chinh-mot-ban-lech-muc-tieu">Cách chỉnh một bản lệch mục tiêu</a></li><li class="l2"><a href="#ket-qua">Kết quả</a></li></ul></details>
+<details class="toc" open><summary>Các phần trong trang</summary><ul><li class="l2"><a href="#cach-do">Cách đo</a></li><li class="l2"><a href="#cach-chinh-mot-ban-lech-muc-tieu">Cách chỉnh một bản lệch mục tiêu</a></li><li class="l2"><a href="#thiet-ke-ban-kho-sieu-kho-man-6-den-9-ban-dau-d-188">Thiết kế bản Khó, Siêu khó màn 6 đến 9 (bản đầu, D-188)</a></li><li class="l2"><a href="#ket-qua">Kết quả</a></li></ul></details>
 
 <p>Tỉ lệ thắng mục tiêu của từng bản (<a class="code" href="decisions.html#D-186">D-186</a>), cho người chơi nâng cấp vừa phải theo tiến độ, tức là vừa tới màn đã vào chơi bản khó ngay:</p>
 <div class="tw"><table><thead><tr><th>Bản</th><th>Thắng khoảng</th><th>Khoảng chấp nhận</th></tr></thead><tbody>
@@ -161,15 +161,33 @@ a.dl-code{white-space:nowrap;text-decoration:none;border-bottom:1px dotted curre
 <tr><td>2, vừa</td><td>2 quân</td><td>3 con</td><td>rẻ và mạnh lẫn lộn</td></tr>
 <tr><td>3, hung hăng (<a class="code" href="decisions.html#D-179">D-179</a>)</td><td>không giới hạn</td><td>không giới hạn</td><td>quân mạnh nhất</td></tr>
 </tbody></table></div>
-<p>Chỉnh tay ghi đè hai cột giữa. Đo thử trước khi ghi vào bản đồ: <code>npm run do-kho -- 5 --muc=2 --so=armyLead:1</code> (mức 2 nhưng chỉ đông hơn 1 con), chỉ in ra, không ghi vào trang.</p>
-<p>Mức đã chọn cho màn 4, 5 (ngày 2026-11-27):</p>
+<p>Chỉnh tay ghi đè hai cột giữa. Ở màn thủ (màn 6, máy là phe tấn công) không có giới hạn đông hơn; núm chỉnh là số quân gọi mỗi lượt và vòng bắt đầu được gọi quân (luật màn enemyBuildFrom).</p>
+<p>Đo thử trước khi ghi vào bản đồ (chỉ in ra, không ghi vào trang):</p>
+<ul><li><code>npm run do-kho -- 5 --muc=2 --so=armyLead:1</code>: mức 2 nhưng chỉ đông hơn 1 con.</li><li><code>npm run do-kho -- 6 --muc=2 --so=attackerBuysPerTurn:1 --tu=3</code>: màn thủ, máy gọi 1 quân mỗi lượt, chỉ từ vòng 3.</li></ul>
+<p>Số máy đã chọn (ngày 2026-11-27):</p>
 <div class="tw"><table><thead><tr><th>Màn</th><th>Thường</th><th>Khó</th><th>Siêu khó</th></tr></thead><tbody>
 <tr><td>4</td><td>mức 2</td><td>mức 2</td><td>mức 1, đông hơn tối đa 3 con</td></tr>
 <tr><td>5</td><td>mức 2, đông hơn tối đa 1 con</td><td>mức 1, gọi 2 quân mỗi lượt</td><td>mức 2, đông hơn tối đa 1 con</td></tr>
+<tr><td>6</td><td>mức 2, gọi 1 quân mỗi lượt, từ vòng 2</td><td>mức 1, gọi 1 quân mỗi lượt, từ vòng 2</td><td>mức 2, gọi 1 quân mỗi lượt, từ vòng 3</td></tr>
+<tr><td>7</td><td>máy không gọi quân</td><td>máy không gọi quân</td><td>máy không gọi quân</td></tr>
+<tr><td>8</td><td>mặc định (mức 3)</td><td>mặc định (mức 3)</td><td>mặc định (mức 3)</td></tr>
+<tr><td>9</td><td>mức 2, đông hơn tối đa 2 con</td><td>mức 2, gọi quân từ vòng 3</td><td>mức 2, gọi 3 quân mỗi lượt, đông hơn tối đa 4 con</td></tr>
 </tbody></table></div>
 <p>Màn 3 thắng 100% ở cả ba mức (máy gần như không gọi quân), nên muốn khó hơn thì phải sửa bản đồ.</p>
+<h2 id="thiet-ke-ban-kho-sieu-kho-man-6-den-9-ban-dau-d-188"><a class="anchor" href="#thiet-ke-ban-kho-sieu-kho-man-6-den-9-ban-dau-d-188">#</a>Thiết kế bản Khó, Siêu khó màn 6 đến 9 (bản đầu, <a class="code" href="decisions.html#D-188">D-188</a>)</h2>
+<p>Màn 4, 5: bản Khó, Siêu khó do chủ dự án vẽ. Màn 6 đến 9: bản đầu, chờ chơi thử.</p>
+<p>Tiêu chí:</p>
+<ol><li><strong>Giữ đúng bài học của màn</strong> (cột &quot;Dạy&quot; ở trang Vùng 1): bản khó là đề thi khó hơn của cùng một bài, không dạy bài mới.</li><li><strong>Mỗi bản thêm một khúc mắc buộc đổi cách đánh</strong>, không tăng chỉ số quân (chỉ số theo cấp địch là chuyện riêng, <a class="code" href="decisions.html#D-082">D-082</a>, chưa làm). Siêu khó là khúc mắc của Khó cộng thêm một.</li><li><strong>Bám điều kiện bản Khó đã chốt</strong> (<a class="code" href="decisions.html#D-096">D-096</a> đến <a class="code" href="decisions.html#D-104">D-104</a>) và cách game gốc làm bản khó: đổi bố trí, địch có sẵn nhiều quân, nhiều nhà hơn.</li><li><strong>Người chơi hiểu vì sao thua</strong>: khúc mắc nhìn thấy trên bản đồ và được báo ở câu nhắc vòng 1.</li><li><strong>Thắng được, và đạt mục tiêu 90/80/50</strong> nhờ chỉnh số máy. Chỉ dùng những gì công cụ vẽ có, để chủ dự án sửa tiếp được.</li></ol>
+<div class="tw"><table><thead><tr><th>Màn</th><th>Bài học</th><th>Bản Khó</th><th>Bản Siêu khó</th></tr></thead><tbody>
+<tr><td>6</td><td>Phòng thủ; chó bắn chim sẻ</td><td>Địch chiếm sẵn 2 nhà to sát phòng, ô (3, 4) và (9, 10), gọi quân ngay cạnh: giữ nhà hay đánh ra chiếm lại</td><td>Chiếm sẵn cả 4 nhà to quanh phòng; giữ 12 lượt; thêm 2 sóc vòng 7 vào từ hai bên tường</td></tr>
+<tr><td>7</td><td>Câu đố: đúng con đánh đúng con, đúng thứ tự</td><td>Chỉ 1 đội kiến (<a class="code" href="decisions.html#D-099">D-099</a>): kiến không được mất quân</td><td>Thêm 1 sóc giữ đường giữa, ô (3, 10)</td></tr>
+<tr><td>8</td><td>Chở quân qua nước bằng bồ câu</td><td>Không gọi thêm bồ câu (<a class="code" href="decisions.html#D-100">D-100</a>): mất bồ câu là chỉ còn lội nước</td><td>Chỉ 1 bồ câu; địch giữ sẵn 2 nhà sát mép nước bờ bên kia</td></tr>
+<tr><td>9</td><td>Canh sau lưng, bắn rơi ngỗng</td><td>Ngỗng tới vòng 2 thay vì vòng 4 (<a class="code" href="decisions.html#D-103">D-103</a>)</td><td>Thêm ngỗng thứ hai vòng 4 từ góc dưới bên phải nhắm nhà lớn; địch giữ sẵn nhà nhỏ giữa sân</td></tr>
+</tbody></table></div>
+<p>Đo được:</p>
+<ul><li>Màn 6, 9: bảng độ khó (bảng dưới).</li><li>Màn 7: bộ giải câu đố (<code>npx vite-node scripts/giai-man-7.ts -- 10 40 8 --ban=kho</code>), chơi như người giỏi: Thường thắng 17/20, Khó 7/10, Siêu khó khoảng 5/9. Đều còn lời giải trong 8 lượt.</li><li>Màn 8: chưa đo được, máy chơi thay không biết chở quân (ván nào cũng hoà). Cần chơi thử.</li><li>Màn 9: khúc mắc (ngỗng) gần như không làm máy chơi thay thua thêm, nên độ khó màn 9 hiện chủ yếu nhờ số máy. Cần chơi thử xem người thật có thấy khác không.</li></ul>
 <h2 id="ket-qua"><a class="anchor" href="#ket-qua">#</a>Kết quả</h2>
-<p>Lần chạy gần nhất: 2026-11-27, 40 ván mỗi bản. <strong>6/23 bản đạt mục tiêu.</strong></p>
+<p>Lần chạy gần nhất: 2026-11-27, 40 ván mỗi bản. <strong>11/23 bản đạt mục tiêu.</strong></p>
 <div class="tw wide"><table><thead><tr><th>Màn</th><th>Bản</th><th>Bản đồ</th><th>Mức máy</th><th>Thắng</th><th>Thua</th><th>Hoà (hết lượt)</th><th>Vòng trung bình</th><th>Mục tiêu thắng</th><th>Đạt</th></tr></thead><tbody>
 <tr><td>2</td><td>Thường</td><td>bản đồ thường</td><td>1</td><td>95%</td><td>0%</td><td>5%</td><td>32.8</td><td>90% (85 đến 95%)</td><td>✓</td></tr>
 <tr><td>3</td><td>Thường</td><td>bản đồ thường</td><td>1</td><td>100%</td><td>0%</td><td>0%</td><td>18.6</td><td>90% (85 đến 95%)</td><td>✗ dễ quá</td></tr>
@@ -179,18 +197,18 @@ a.dl-code{white-space:nowrap;text-decoration:none;border-bottom:1px dotted curre
 <tr><td>5</td><td>Thường</td><td>bản đồ thường</td><td>2</td><td>88%</td><td>0%</td><td>13%</td><td>42.5</td><td>90% (85 đến 95%)</td><td>✓</td></tr>
 <tr><td>5</td><td>Khó</td><td>bản đồ riêng</td><td>1</td><td>74%</td><td>0%</td><td>26%</td><td>66.8</td><td>80% (75 đến 85%)</td><td>✗ khó quá</td></tr>
 <tr><td>5</td><td>Siêu khó</td><td>bản đồ riêng</td><td>2</td><td>36%</td><td>0%</td><td>64%</td><td>89.1</td><td>50% (40 đến 60%)</td><td>✗ khó quá</td></tr>
-<tr><td>6</td><td>Thường</td><td>bản đồ thường</td><td>3</td><td>55%</td><td>45%</td><td>0%</td><td>10.2</td><td>90% (85 đến 95%)</td><td>✗ khó quá</td></tr>
-<tr><td>6</td><td>Khó</td><td>tạm dùng bản đồ thường</td><td>3</td><td>55%</td><td>45%</td><td>0%</td><td>10.2</td><td>80% (75 đến 85%)</td><td>✗ khó quá</td></tr>
-<tr><td>6</td><td>Siêu khó</td><td>tạm dùng bản đồ thường</td><td>3</td><td>55%</td><td>45%</td><td>0%</td><td>10.2</td><td>50% (40 đến 60%)</td><td>✓</td></tr>
+<tr><td>6</td><td>Thường</td><td>bản đồ thường</td><td>2</td><td>94%</td><td>6%</td><td>0%</td><td>10.9</td><td>90% (85 đến 95%)</td><td>✓</td></tr>
+<tr><td>6</td><td>Khó</td><td>bản đồ riêng</td><td>1</td><td>84%</td><td>16%</td><td>0%</td><td>10.7</td><td>80% (75 đến 85%)</td><td>✓</td></tr>
+<tr><td>6</td><td>Siêu khó</td><td>bản đồ riêng</td><td>2</td><td>44%</td><td>56%</td><td>0%</td><td>11.7</td><td>50% (40 đến 60%)</td><td>✓</td></tr>
 <tr><td>7</td><td>Thường</td><td>bản đồ thường</td><td>3</td><td>38%</td><td>63%</td><td>0%</td><td>8.3</td><td>90% (85 đến 95%)</td><td>✗ khó quá</td></tr>
-<tr><td>7</td><td>Khó</td><td>tạm dùng bản đồ thường</td><td>3</td><td>38%</td><td>63%</td><td>0%</td><td>8.3</td><td>80% (75 đến 85%)</td><td>✗ khó quá</td></tr>
-<tr><td>7</td><td>Siêu khó</td><td>tạm dùng bản đồ thường</td><td>3</td><td>38%</td><td>63%</td><td>0%</td><td>8.3</td><td>50% (40 đến 60%)</td><td>✗ khó quá</td></tr>
+<tr><td>7</td><td>Khó</td><td>bản đồ riêng</td><td>3</td><td>50%</td><td>50%</td><td>0%</td><td>8.0</td><td>80% (75 đến 85%)</td><td>✗ khó quá</td></tr>
+<tr><td>7</td><td>Siêu khó</td><td>bản đồ riêng</td><td>3</td><td>3%</td><td>98%</td><td>0%</td><td>9.0</td><td>50% (40 đến 60%)</td><td>✗ khó quá</td></tr>
 <tr><td>8</td><td>Thường</td><td>bản đồ thường</td><td>3</td><td>0%</td><td>0%</td><td>100%</td><td>100.0</td><td>90% (85 đến 95%)</td><td>✗ khó quá</td></tr>
-<tr><td>8</td><td>Khó</td><td>tạm dùng bản đồ thường</td><td>3</td><td>0%</td><td>0%</td><td>100%</td><td>100.0</td><td>80% (75 đến 85%)</td><td>✗ khó quá</td></tr>
-<tr><td>8</td><td>Siêu khó</td><td>tạm dùng bản đồ thường</td><td>3</td><td>0%</td><td>0%</td><td>100%</td><td>100.0</td><td>50% (40 đến 60%)</td><td>✗ khó quá</td></tr>
-<tr><td>9</td><td>Thường</td><td>bản đồ thường</td><td>3</td><td>3%</td><td>98%</td><td>0%</td><td>36.7</td><td>90% (85 đến 95%)</td><td>✗ khó quá</td></tr>
-<tr><td>9</td><td>Khó</td><td>tạm dùng bản đồ thường</td><td>3</td><td>3%</td><td>98%</td><td>0%</td><td>36.7</td><td>80% (75 đến 85%)</td><td>✗ khó quá</td></tr>
-<tr><td>9</td><td>Siêu khó</td><td>tạm dùng bản đồ thường</td><td>3</td><td>3%</td><td>98%</td><td>0%</td><td>36.7</td><td>50% (40 đến 60%)</td><td>✗ khó quá</td></tr>
+<tr><td>8</td><td>Khó</td><td>bản đồ riêng</td><td>3</td><td>0%</td><td>0%</td><td>100%</td><td>100.0</td><td>80% (75 đến 85%)</td><td>✗ khó quá</td></tr>
+<tr><td>8</td><td>Siêu khó</td><td>bản đồ riêng</td><td>3</td><td>0%</td><td>0%</td><td>100%</td><td>100.0</td><td>50% (40 đến 60%)</td><td>✗ khó quá</td></tr>
+<tr><td>9</td><td>Thường</td><td>bản đồ thường</td><td>2</td><td>89%</td><td>1%</td><td>10%</td><td>47.5</td><td>90% (85 đến 95%)</td><td>✓</td></tr>
+<tr><td>9</td><td>Khó</td><td>bản đồ riêng</td><td>2</td><td>81%</td><td>1%</td><td>18%</td><td>51.2</td><td>80% (75 đến 85%)</td><td>✓</td></tr>
+<tr><td>9</td><td>Siêu khó</td><td>bản đồ riêng</td><td>2</td><td>51%</td><td>11%</td><td>38%</td><td>67.8</td><td>50% (40 đến 60%)</td><td>✓</td></tr>
 <tr><td>10</td><td>Thường</td><td>bản đồ thường</td><td>3</td><td>0%</td><td>100%</td><td>0%</td><td>31.3</td><td>90% (85 đến 95%)</td><td>✗ khó quá</td></tr>
 <tr><td>10</td><td>Khó</td><td>tạm dùng bản đồ thường</td><td>3</td><td>0%</td><td>100%</td><td>0%</td><td>31.3</td><td>80% (75 đến 85%)</td><td>✗ khó quá</td></tr>
 <tr><td>10</td><td>Siêu khó</td><td>tạm dùng bản đồ thường</td><td>3</td><td>0%</td><td>100%</td><td>0%</td><td>31.3</td><td>50% (40 đến 60%)</td><td>✗ khó quá</td></tr>

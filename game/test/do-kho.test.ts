@@ -78,3 +78,25 @@ describe('mức máy (D-185, D-187)', async () => {
     expect(levelOf({ ...man6, aiLevel: undefined, aiAggro: false })).toBe(1);
   });
 });
+
+describe('bản đồ Khó, Siêu khó hợp lệ (D-183, D-188)', async () => {
+  const { TERRAIN, speciesById } = await import('../src/core/data');
+  const { CHAR_TERRAIN } = await import('../src/core/mapdef');
+  it('cùng cỡ với bản Thường; quân đứng được trên ô của mình, không trùng ô, loài đã có ở màn đó; vào trận được', () => {
+    expect(VARIANTS.length).toBeGreaterThan(0);
+    for (const v of VARIANTS) {
+      const b = baseOf(v);
+      expect([v.w, v.h], v.id).toEqual([b.w, b.h]);
+      const seen = new Set<string>();
+      for (const u of v.units) {
+        const S = speciesById(u.sp);
+        expect(TERRAIN[CHAR_TERRAIN[v.terrain[u.y][u.x]]].cost[S.kieuDi], `${v.id}: ${S.name} ở ô (${u.x}, ${u.y})`).not.toBeNull();
+        expect(S.coTuMan, `${v.id}: ${S.name} chưa có ở màn ${v.stage}`).toBeLessThanOrEqual(v.stage!);
+        const k = `${u.x},${u.y},${u.from ?? 0}`;
+        expect(seen.has(k), `${v.id}: hai quân cùng ô (${u.x}, ${u.y})`).toBe(false);
+        seen.add(k);
+      }
+      expect(newGame(v).units.length, v.id).toBeGreaterThan(0);
+    }
+  });
+});
