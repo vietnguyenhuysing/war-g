@@ -33,6 +33,7 @@
 | [reference/README.md](reference/README.md) | [reference.html](html/reference.html) | Tham khảo hình ảnh từ game gốc: chỉ có link tới trang ảnh chụp, không chứa file hình |
 | [tham-khao-mobile.md](tham-khao-mobile.md) | [tham-khao-mobile.html](html/tham-khao-mobile.html) | Tham khảo game mobile: các hướng nâng cấp quân, cách làm địch mạnh dần, cách cho cày mà không cày quá tay (Fire Emblem Heroes, Langrisser Mobile, Arknights, Kingdom Rush, AFK Arena, Epic Seven, Blue Archive) và gợi ý cho game mình |
 | [toi-uu-mobile.md](toi-uu-mobile.md) | [toi-uu-mobile.html](html/toi-uu-mobile.html) | Kế hoạch tối ưu để game chạy mát, ít hao pin (số đo hiện tại, việc theo mức ưu tiên, cách đo trên điện thoại thật) và danh sách kiểm tra một game mobile tốt kèm tình trạng hiện tại |
+| [hinh-anh-vung-1.md](hinh-anh-vung-1.md) | [hinh-anh-vung-1.html](html/hinh-anh-vung-1.html) | Hình ảnh vùng 1 (bản đầu): mỗi màn một phòng (sàn, thảm, gầm, đồ đạc, nước, ánh sáng), hình 4 loại nhà và 11 quân; bản thử trong game sinh bằng tools/gen-art-vung-1.js |
 | [prompt-hinh-quan.md](prompt-hinh-quan.md) | [prompt-hinh-quan.html](html/prompt-hinh-quan.html) | Prompt tạo hình quân bằng AI: prompt đầy đủ cho 11 quân (mười loài và trùm vùng 1), câu thay cho các tư thế, bảng nhân vật cả bộ, ô sàn gạch bông và nhà |
 | [../CLAUDE.md](../CLAUDE.md) | [quy-tac.html](html/quy-tac.html) | Quy tắc làm việc của dự án |
 
@@ -64,6 +65,7 @@
 | `tinh-xu.js` | Tính nhánh xu của trang Nâng cấp: xu kiếm được qua từng vùng so với xu cần để năm binh chủng chạm trần, và phải chơi lại bao nhiêu lần, cho ba kiểu người chơi (I-571) |
 | `sim-vung-1.js` | Giả lập các trận đụng độ chính của vùng 1 ở ba độ khó và ba mức nâng cấp của người chơi, kèm điều kiện thử cho bản Khó (I-587) |
 | `duong-cap-dich.js` | Tính sức mạnh ba kiểu người chơi ở đầu mỗi vùng và đề xuất cấp địch ba độ khó qua 20 vùng (I-607) |
+| `gen-art-vung-1.js` | Sinh hình thử SVG cho năm loại ô của 9 phòng vùng 1 vào game/public/art/<phong>/ (doc/hinh-anh-vung-1.md) |
 | `gen-game-data.js` | Sinh dữ liệu loài và bảng khắc chế cho game (`game/src/data/units.json`) từ trang Chỉ số đơn vị (D-111) |
 | `game/editor.html` | Công cụ vẽ bản đồ (D-114): chạy `npm run dev --prefix game` rồi mở http://localhost:5173/editor.html; lưu vào `game/maps/` |
 | `serve-doc.js` | Mở thư mục doc qua http://localhost:8737 để xem thử |

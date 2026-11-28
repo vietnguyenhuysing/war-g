@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Gara (màn 4): tham (sinh bằng tools/gen-art-vung-1.js) -->
+  <rect width="100" height="100" fill="#3f4246"/>
+  <g fill="#2c2e31"><rect y="8" width="100" height="8"/><rect y="24" width="100" height="8"/><rect y="40" width="100" height="8"/><rect y="56" width="100" height="8"/><rect y="72" width="100" height="8"/><rect y="88" width="100" height="8"/></g>
+</svg>

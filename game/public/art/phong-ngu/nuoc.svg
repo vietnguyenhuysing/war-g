@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Phòng ngủ (màn 6): nuoc (sinh bằng tools/gen-art-vung-1.js) -->
+  <rect width="100" height="100" fill="#efd9b6"/>
+  <rect y="33.3" width="100" height="33.4" fill="#e8cfa8"/>
+  <g fill="none" stroke="#d9bb8d" stroke-width="1.4" stroke-linecap="round" opacity="0.8">
+    <path d="M8 12 Q40 9 70 13"/><path d="M30 24 Q60 27 92 23"/><path d="M5 45 Q35 49 62 45"/><path d="M50 58 Q75 55 96 58"/><path d="M10 78 Q45 75 80 79"/><path d="M20 90 Q50 93 88 90"/>
+    <ellipse cx="78" cy="47" rx="4" ry="2"/>
+  </g>
+  <g stroke="#c9a876" stroke-width="2"><path d="M0 33.3 H100 M0 66.6 H100"/><path d="M32 0 V33.3 M74 33.3 V66.6 M46 66.6 V100"/></g>
+  
+  <rect x="0.75" y="0.75" width="98.5" height="98.5" fill="none" stroke="#c9a876" stroke-width="1.5"/>
+  <path d="M10 30 Q8 8 34 10 Q52 2 70 12 Q96 10 92 36 Q102 58 88 74 Q86 96 60 90 Q40 100 24 88 Q2 84 8 62 Q-2 46 10 30Z" fill="#8cc4e4" stroke="#5b9cc4" stroke-width="2.5"/>
+  <path d="M26 30 Q36 20 50 24" fill="none" stroke="#e6f4fb" stroke-width="5" stroke-linecap="round" opacity="0.9"/>
+  <circle cx="64" cy="64" r="4" fill="#e6f4fb" opacity="0.9"/>
+</svg>

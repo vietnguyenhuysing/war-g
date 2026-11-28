@@ -5,6 +5,7 @@ import { AiAction, applyAction, nextAction } from '../core/ai';
 import { BUILDING, RULES, SIDE_NAME, Side, TERRAIN, other, speciesById } from '../core/data';
 import { DEFAULT_MAP, STAGES, TIERS, TIER_NAME, Tier, baseOf, hasTiers, isStandIn, markWon, newGame, nextStage, rememberStage, stageTier, starText, starsOf, tierOf, tierOpen, wonSet } from '../core/maps';
 import { MapDef, fogOf, guideNow, hintOf, rulesBrief } from '../core/mapdef';
+import { ART_FILES, ROOMS, TERRAIN_ART, lightOf, roomOf } from './art';
 import {
   Approach, Building, State, Unit, approachTiles, attack, attackTargets, buildable, buildingAt, buy, canCapture, capture, clone, endTurn, entryPath,
   canBoard, canHit, canSee, dropCargo, dropTiles, forecast, key, maxHp, moveUnit, pathTo, reachable, roundsLeft, sightOf, soCon, sp, threatOf, thuOf, unitAt, wait,
@@ -29,10 +30,7 @@ const MINI_KEY = 'bay-thu-goc-ban-do-nho'; // góc người chơi kéo bản đ�
 const MINI_SHOW_KEY = 'bay-thu-hien-ban-do-nho'; // '1' khi người chơi bật bản đồ thu nhỏ trong menu ⋯ (mặc định ẩn, D-138)
 const MINI_HOLD_MS = 350;
 const TIP_HOLD_MS = 1000; // giữ ngón tay trên một ô chừng này thì hiện bảng thông tin của ô đó (D-142; chủ dự án chọn 1 giây) // giữ ngón tay trên bản đồ thu nhỏ chừng này thì nắm được để kéo đi
-const ART_KEY = 'bay-thu-hinh-thu'; // '0' khi người chơi tắt hình thử trong menu ⋯ (mặc định bật)
-// Hình thử (I-723 đến I-730): file SVG trong game/public/art/, tên file theo mã địa hình, mã nhà (nha-<kind>) và mã loài.
-// Thiếu hình nào thì chỗ đó vẽ như cũ (ô màu, emoji). Hoạ sĩ thay hình thì chỉ cần thay file cùng tên.
-const ART_FILES = ['san', 'tham', 'gam', 'dodac', 'nuoc', 'nha-nho', 'kien', 'chuot-cong'];
+const ART_KEY = 'bay-thu-hinh-thu'; // '0' khi người chơi tắt hình thử trong menu ⋯ (mặc định bật). Danh sách hình: scene/art.ts
 const THREAT_KEY = 'bay-thu-vung-nguy-hiem'; // '1' khi người chơi bật hiện vùng nguy hiểm của địch (I-660)
 const SAVE_VERSION = 2; // tăng số này khi đổi dạng dữ liệu của trận, để ván lưu cũ không làm game hỏng
 const MODE_KEY = 'bay-thu-che-do'; // 'may' hoặc 'hai-nguoi': lần chọn gần nhất ở menu ⋯
@@ -98,8 +96,32 @@ export class BattleScene extends Phaser.Scene {
   artOn = true; // vẽ bằng hình thử; tắt trong menu ⋯ để so với hình khối cũ
 
   preload() {
-    // Nạp gấp đôi cỡ ô để phóng to vẫn nét
-    for (const f of ART_FILES) this.load.svg('art-' + f, `${import.meta.env.BASE_URL}art/${f}.svg`, { width: TILE * 2, height: TILE * 2 });
+    this.load.maxParallelDownloads = 64; // nạp một lượt, không phải chờ vòng vẽ (vòng vẽ nghỉ khi app chạy ngầm)
+    for (const f of ART_FILES) this.queueArt('art-' + f, f);
+    this.queueRoom(roomOf(BattleScene.startMap ?? DEFAULT_MAP)); // chỉ nạp phòng của màn đang chơi; đổi màn thì nạp thêm (loadRoom)
+  }
+
+  /** Nạp gấp đôi cỡ ô để phóng to vẫn nét. */
+  queueArt(key: string, file: string) {
+    if (!this.textures.exists(key)) this.load.svg(key, `${import.meta.env.BASE_URL}art/${file}.svg`, { width: TILE * 2, height: TILE * 2 });
+  }
+
+  queueRoom(room: string | null) {
+    if (room && ROOMS.includes(room)) for (const t of TERRAIN_ART) this.queueArt(`art-${room}-${t}`, `${room}/${t}`);
+  }
+
+  /** Đổi sang màn ở phòng chưa nạp: vẽ tạm bằng hình bếp, nạp xong thì vẽ lại. */
+  loadRoom(room: string | null) {
+    this.queueRoom(room);
+    if (!this.load.list.size) return;
+    this.load.once(Phaser.Loader.Events.COMPLETE, () => this.redraw());
+    this.load.start();
+  }
+
+  /** Khoá hình của ô địa hình theo phòng của màn đang chơi; phòng chưa có hình ô này thì dùng hình bếp. */
+  terrainArt(t: string) {
+    const room = roomOf(BattleScene.startMap ?? DEFAULT_MAP);
+    return (room && this.art(`${room}-${t}`)) || this.art(t);
   }
 
   /** Có hình thử cho mã này (đang bật hình thử và file đã nạp được) thì trả về khoá hình, không thì null. */
@@ -156,6 +178,7 @@ export class BattleScene extends Phaser.Scene {
     this.aiResume = null;
     BattleScene.startMap = m;
     rememberStage(m);
+    this.loadRoom(roomOf(m));
     const saved = this.loadGame();
     this.s = saved ?? newGame(m);
     this.undo = []; this.pendingUndo = null; this.tip = null;
@@ -735,6 +758,7 @@ export class BattleScene extends Phaser.Scene {
     const targets = m.k === 'target' ? m.targets : m.k === 'select' ? attackTargets(s, m.u) : [];
     // Nền vùng bản đồ: khe giữa các ô thành đường kẻ ô; ngoài vùng này mới là nền game (trắng khi chạy dev, I-634)
     this.addB(this.add.rectangle(0, 0, s.w * TILE, s.h * TILE, 0xcfc4ab).setOrigin(0));
+    const light = this.artOn ? lightOf(roomOf(BattleScene.startMap ?? DEFAULT_MAP)) : null;
     for (let y = 0; y < s.h; y++) for (let x = 0; x < s.w; x++) {
       const { px, py } = this.tileXY(x, y);
       const t = s.terrain[y][x], b = buildingAt(s, x, y);
@@ -744,7 +768,7 @@ export class BattleScene extends Phaser.Scene {
       r.setInteractive()
         .on('pointerdown', () => this.startHold(x, y))
         .on('pointerup', () => { if (this.holdShown) { this.holdShown = false; return; } if (!this.dragged) this.onTile(x, y); });
-      const tArt = this.art(t), bArt = b ? this.art('nha-' + b.kind) : null;
+      const tArt = this.terrainArt(t), bArt = b ? this.art('nha-' + b.kind) : null;
       if (tArt && (!b || bArt)) this.addB(this.add.image(px, py, tArt).setOrigin(0).setDisplaySize(TILE, TILE)); // nhà chưa có hình thì giữ ô màu như cũ
       if (!tArt && t === 'tham' && !b) this.addB(this.add.rectangle(px + 8, py + 8, TILE - 18, TILE - 18).setOrigin(0).setStrokeStyle(2, 0xb8776c));
       if (!tArt && t === 'gam' && !b) this.addB(this.add.text(px + TILE / 2, py + TILE / 2, '📦', { fontFamily: EMOJI, fontSize: '34px', resolution: 2 }).setOrigin(0.5).setAlpha(0.8));
@@ -772,12 +796,19 @@ export class BattleScene extends Phaser.Scene {
           this.addB(this.add.rectangle(px + 4, py + TILE - 12, (TILE - 10) * (b.hp / full), 7, 0xff9800).setOrigin(0));
         }
       }
+      if (light) this.addB(this.add.rectangle(px, py, TILE, TILE, light.color, light.alpha).setOrigin(0)); // ánh sáng của phòng: phủ nền, quân vẽ sau nên vẫn rõ
       if (m.k === 'drop' && m.tiles.some(p => p.x === x && p.y === y)) this.addB(this.add.rectangle(px, py, TILE - 2, TILE - 2, 0x3fb950, 0.45).setOrigin(0).setStrokeStyle(4, 0x1a7f37)); // ô thả quân
       if (reach?.has(key(x, y))) this.addB(this.add.rectangle(px, py, TILE - 2, TILE - 2, 0x2f81f7, 0.35).setOrigin(0));
       else if (enemyReach?.has(key(x, y))) this.addB(this.add.rectangle(px, py, TILE - 2, TILE - 2, 0xe5534b, 0.25).setOrigin(0));
       const th = threat?.get(key(x, y));
       if (th) this.addB(this.add.rectangle(px, py, TILE - 2, TILE - 2, 0xd1242f, th >= 3 ? 0.46 : th === 2 ? 0.34 : 0.22).setOrigin(0)); // vùng nguy hiểm, đậm dần theo số quân địch
       if (this.sight && !this.sight.has(key(x, y))) this.addB(this.add.rectangle(px - 1, py - 1, TILE, TILE, 0x1b1f24, 0.55).setOrigin(0)); // sương mù (I-669)
+    }
+    if (light?.torch) for (const u of s.units) { // mất điện: quầng đèn pin quanh quân của người chơi (I-729)
+      if (u.side !== this.viewer) continue;
+      const { px, py } = this.tileXY(u.x, u.y);
+      for (const [r, a] of [[TILE * 1.3, 0.07], [TILE * 0.85, 0.09]] as const) // nhạt thôi: nhiều quân đứng gần nhau thì quầng cộng dồn
+        this.addB(this.add.circle(px + TILE / 2, py + TILE / 2, r, 0xffe2a0, a).setBlendMode(Phaser.BlendModes.ADD));
     }
     for (const u of s.units) if (this.seen(u)) this.drawUnit(u, targets.includes(u), m.k === 'target' && m.pick === u);
     if (m.k === 'select') { // viền cam: địch ở xa, chạm vào thì quân tự đi tới đánh (I-666)
@@ -818,10 +849,14 @@ export class BattleScene extends Phaser.Scene {
     const uArt = this.art(S.id);
     if (uArt) { // hình thử: đế màu phe dưới chân (tròn là Trong nhà, vuông là Ngoài vườn, I-629), con vật kiểu nhãn dán đứng trên (I-725)
       const by = py + TILE - 26;
-      if (u.side === 'trong-nha') g.add(this.add.ellipse(cx, by, 70, 28, COLOR[u.side], 0.9).setStrokeStyle(3, 0xffffff));
-      else g.add(this.add.graphics().fillStyle(COLOR[u.side], 0.9).fillRoundedRect(cx - 33, by - 13, 66, 26, 6).lineStyle(3, 0xffffff, 1).strokeRoundedRect(cx - 33, by - 13, 66, 26, 6));
-      // Đứng trên nhà có hình thì nhỏ lại, lệch xuống dưới trái để vẫn thấy nóc thùng và cờ
-      const onHouse = !!this.art('nha-' + (buildingAt(this.s, u.x, u.y)?.kind ?? ''));
+      // Viền tối ngoài viền trắng: đế nổi trên mọi nền, kể cả đế xanh lá trên cỏ (màn 10)
+      if (u.side === 'trong-nha') {
+        g.add(this.add.ellipse(cx, by, 76, 34).setStrokeStyle(3, 0x1f2328, 0.7));
+        g.add(this.add.ellipse(cx, by, 70, 28, COLOR[u.side], 0.95).setStrokeStyle(3, 0xffffff));
+      } else g.add(this.add.graphics().lineStyle(3, 0x1f2328, 0.7).strokeRoundedRect(cx - 36, by - 16, 72, 32, 8)
+        .fillStyle(COLOR[u.side], 0.95).fillRoundedRect(cx - 33, by - 13, 66, 26, 6).lineStyle(3, 0xffffff, 1).strokeRoundedRect(cx - 33, by - 13, 66, 26, 6));
+      // Đứng trên nhà có hình thì nhỏ lại, lệch xuống dưới trái để vẫn thấy nóc thùng và cờ; trùm thì luôn to cho oai
+      const onHouse = !S.boss && !!this.art('nha-' + (buildingAt(this.s, u.x, u.y)?.kind ?? ''));
       if (onHouse) g.add(this.add.image(cx - 8, cy + 8, uArt).setDisplaySize(64, 64));
       else g.add(this.add.image(cx, cy - 6, uArt).setDisplaySize(82, 82));
     } else {
@@ -833,7 +868,7 @@ export class BattleScene extends Phaser.Scene {
     const frac = u.hp / maxHp(S);
     g.add(this.add.rectangle(px + 8, py + TILE - 12, (TILE - 18) * frac, 8, frac > 0.5 ? 0x3fb950 : frac > 0.25 ? 0xd29922 : 0xf85149).setOrigin(0));
     g.add(this.add.text(px + TILE - 4, py + TILE - 10, `${soCon(u)}`, txt(26, '#ffffff', true)).setOrigin(1, 1).setStroke('#000000', 5));
-    if (S.boss) g.add(this.add.text(cx, py - 6, '👑', { fontFamily: EMOJI, fontSize: '30px', resolution: 2 }).setOrigin(0.5, 0)); // trùm có vương miện, khác gấu mèo thường (I-676)
+    if (S.boss && !uArt) g.add(this.add.text(cx, py - 6, '👑', { fontFamily: EMOJI, fontSize: '30px', resolution: 2 }).setOrigin(0.5, 0)); // trùm có vương miện, khác gấu mèo thường (I-676)
     if (u.cargo) { // máy bay đang chở quân: hình quân được chở ở góc trên trái (D-144)
       g.add(this.add.circle(px + 18, py + 18, 16, COLOR[u.side]).setStrokeStyle(2, 0xffffff));
       g.add(this.add.text(px + 18, py + 18, sp(u.cargo).icon, { fontFamily: EMOJI, fontSize: '20px', resolution: 2 }).setOrigin(0.5));

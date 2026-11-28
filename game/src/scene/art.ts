@@ -1,0 +1,31 @@
+// Hình thử (doc/hinh-anh-vung-1.md): file SVG trong game/public/art/.
+// Tên file theo mã địa hình, mã nhà (nha-<kind>) và mã loài. Hoạ sĩ thay hình thì chỉ cần thay file cùng tên.
+// Thiếu hình nào thì chỗ đó vẽ như cũ (ô màu, emoji).
+import type { MapDef } from '../core/mapdef';
+
+export const TERRAIN_ART = ['san', 'tham', 'gam', 'dodac', 'nuoc'];
+/** Hình dùng chung: địa hình phòng bếp (ở thẳng art/), nhà, quân. */
+export const ART_FILES = [
+  ...TERRAIN_ART,
+  'nha-nho', 'nha-to', 'nha-lon', 'nha-xang',
+  'kien', 'chuot-cong', 'cho', 'soc', 'meo', 'gau-meo', 'vet', 'chim-se', 'bo-cau', 'ngong', 'gau-meo-dau-dan',
+];
+
+/** Phòng của từng màn vùng 1 (doc/hinh-anh-vung-1.md phần 2). Mỗi phòng một thư mục art/<phong>/ có đủ năm ô địa hình; bếp dùng art/. */
+const ROOM_BY_STAGE: Record<number, string> = {
+  2: 'phong-an', 3: 'phong-khach', 4: 'gara', 5: 'gac-mai', 6: 'phong-ngu', 7: 'hanh-lang', 8: 'phong-tam', 9: 'hien-sau', 10: 'goc-vuon',
+};
+export const ROOMS = Object.values(ROOM_BY_STAGE);
+
+/** Phòng của bản đồ; bản Khó, Siêu khó dùng chung phòng với bản Thường. Không thuộc vùng 1 hoặc màn 1 thì là bếp (null). */
+export function roomOf(m: Pick<MapDef, 'region' | 'stage'>): string | null {
+  return (m.region ?? 1) === 1 && m.stage ? ROOM_BY_STAGE[m.stage] ?? null : null;
+}
+
+/** Ánh sáng của phòng: lớp tối phủ lên nền (dưới quân), và có quầng đèn pin quanh quân mình hay không (I-729). */
+export function lightOf(room: string | null): { color: number; alpha: number; torch: boolean } | null {
+  if (room === 'phong-ngu') return { color: 0x1a2a5a, alpha: 0.22, torch: false }; // đêm, giữ phòng tới khi trời sáng
+  if (room === 'hanh-lang') return { color: 0x0b0d16, alpha: 0.5, torch: true }; // mất điện
+  if (room === 'gac-mai') return { color: 0x2a1a0a, alpha: 0.12, torch: false }; // gác mái hơi tối
+  return null;
+}

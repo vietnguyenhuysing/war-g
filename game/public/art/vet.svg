@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- Vẹt nhỏ (Trong nhà, trực thăng): trực thăng quạt bàn xanh dương, cánh quạt trắng, súng máy đồ chơi;
+       vẹt yến phụng xanh lá mặt vàng, tai nghe xanh dương. Bóng tách xa dưới đất: đang bay (I-737). -->
+  <defs>
+    <filter id="vien" x="-15%" y="-15%" width="130%" height="130%">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="5" result="d"/>
+      <feFlood flood-color="#ffffff"/><feComposite in2="d" operator="in" result="w"/>
+      <feMerge><feMergeNode in="w"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <ellipse cx="62" cy="120" rx="26" ry="5" fill="#000" opacity="0.2"/>
+  <g filter="url(#vien)">
+    <rect x="80" y="70" width="34" height="9" rx="4" fill="#3d7be0" stroke="#1d3f7a" stroke-width="2.5"/>
+    <circle cx="114" cy="74" r="8" fill="#ffffff" stroke="#6b7480" stroke-width="2"/><path d="M108 74 H120 M114 68 V80" stroke="#6b7480" stroke-width="2"/>
+    <path d="M38 104 H86 M46 92 L44 104 M76 92 L78 104" stroke="#6b7480" stroke-width="4" stroke-linecap="round"/>
+    <ellipse cx="60" cy="76" rx="32" ry="22" fill="#3d7be0" stroke="#1d3f7a" stroke-width="3"/>
+    <circle cx="60" cy="80" r="15" fill="#cfe0fa" stroke="#1d3f7a" stroke-width="2.5"/>
+    <g stroke="#1d3f7a" stroke-width="1.5"><path d="M45 80 H75 M60 65 V95 M49 69 L71 91 M71 69 L49 91"/></g>
+    <circle cx="60" cy="80" r="4" fill="#1d3f7a"/>
+    <rect x="18" y="86" width="20" height="7" rx="3" fill="#5f656e" stroke="#3a3d42" stroke-width="2"/>
+    <rect x="12" y="87.5" width="8" height="4" rx="1.5" fill="#ff8a3d"/>
+    <ellipse cx="60" cy="54" rx="13" ry="14" fill="#49c24a" stroke="#1f6b22" stroke-width="3"/>
+    <path d="M54 56 q6 4 12 0" stroke="#1f6b22" stroke-width="1.8" fill="none"/>
+    <circle cx="60" cy="36" r="13" fill="#f2d64b" stroke="#8a7410" stroke-width="3"/>
+    <path d="M66 26 q4 3 3 7 M70 30 q3 3 2 6" stroke="#1b1b1b" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M50 37 Q44 38 45 45 Q49 44 52 42Z" fill="#f0e6c8" stroke="#8a7a50" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M50 40 Q46 44 48 48 Q52 46 53 43Z" fill="#e8d9b0" stroke="#8a7a50" stroke-width="1.6" stroke-linejoin="round"/>
+    <circle cx="57" cy="33" r="3.2" fill="#1b1b1b"/><circle cx="58" cy="32" r="1.1" fill="#fff"/>
+    <path d="M48 30 Q60 18 72 30" fill="none" stroke="#3d7be0" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="71" cy="34" r="5" fill="#3d7be0" stroke="#1d3f7a" stroke-width="2"/>
+    <path d="M60 54 V20" stroke="#6b7480" stroke-width="4"/>
+    <ellipse cx="60" cy="16" rx="50" ry="5.5" fill="#ffffff" stroke="#8a939e" stroke-width="2"/>
+    <circle cx="60" cy="16" r="4" fill="#6b7480"/>
+  </g>
+  <g fill="none" stroke="#c0c6cf" stroke-width="2" stroke-linecap="round"><path d="M6 12 Q2 16 6 20"/><path d="M122 12 Q126 16 122 20"/></g>
+</svg>

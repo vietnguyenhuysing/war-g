@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- Bồ câu (Trong nhà, máy bay vận chuyển): máy bay xốp trắng đầu cánh xanh dương, cánh quạt đỏ, ghế chở phía sau;
+       bồ câu xám cổ ánh tím xanh, kính phi công, khăn xanh dương (D-144). Bóng tách xa dưới đất: đang bay (I-737). -->
+  <defs>
+    <filter id="vien" x="-15%" y="-15%" width="130%" height="130%">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="5" result="d"/>
+      <feFlood flood-color="#ffffff"/><feComposite in2="d" operator="in" result="w"/>
+      <feMerge><feMergeNode in="w"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <ellipse cx="64" cy="122" rx="30" ry="5" fill="#000" opacity="0.2"/>
+  <g filter="url(#vien)">
+    <path d="M52 22 L64 8 L76 22Z" fill="#f7f7f7" stroke="#7a8089" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M60 14 L64 8 L68 14Z" fill="#3d7be0"/>
+    <rect x="34" y="22" width="60" height="10" rx="5" fill="#f7f7f7" stroke="#7a8089" stroke-width="2.5"/>
+    <rect x="6" y="64" width="116" height="18" rx="9" fill="#f7f7f7" stroke="#7a8089" stroke-width="3"/>
+    <rect x="6" y="64" width="20" height="18" rx="9" fill="#3d7be0" stroke="#1d3f7a" stroke-width="2.5"/>
+    <rect x="102" y="64" width="20" height="18" rx="9" fill="#3d7be0" stroke="#1d3f7a" stroke-width="2.5"/>
+    <ellipse cx="64" cy="66" rx="17" ry="38" fill="#f7f7f7" stroke="#7a8089" stroke-width="3"/>
+    <rect x="54" y="34" width="20" height="14" rx="3" fill="#3d7be0" stroke="#1d3f7a" stroke-width="2"/>
+    <path d="M54 41 H74" stroke="#cfe0fa" stroke-width="2"/>
+    <ellipse cx="64" cy="106" rx="20" ry="4.5" fill="#e74c3c" stroke="#7a1f16" stroke-width="2"/>
+    <circle cx="64" cy="105" r="4" fill="#7a1f16"/>
+    <ellipse cx="64" cy="80" rx="14" ry="11" fill="#9aa3b0" stroke="#4d5560" stroke-width="2.5"/>
+    <path d="M52 80 q6 3 12 0 M64 80 q6 3 12 0" stroke="#2b2d31" stroke-width="2.5" fill="none"/>
+    <path d="M78 66 Q94 60 100 70 Q92 70 86 74Z" fill="#3d7be0" stroke="#1d3f7a" stroke-width="2"/>
+    <ellipse cx="64" cy="68" rx="12" ry="6" fill="#7a5fa8"/><ellipse cx="62" cy="68" rx="7" ry="4" fill="#4fa37a"/>
+    <path d="M52 70 Q64 76 76 70" fill="none" stroke="#3d7be0" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="64" cy="56" r="12" fill="#a9b1bd" stroke="#4d5560" stroke-width="2.5"/>
+    <path d="M60 62 L64 70 L68 62Z" fill="#6b7480" stroke="#3a3d42" stroke-width="1.5"/>
+    <ellipse cx="64" cy="61.5" rx="3" ry="1.8" fill="#f4f4f4"/>
+    <circle cx="58" cy="56" r="3.2" fill="#ff8c3a"/><circle cx="70" cy="56" r="3.2" fill="#ff8c3a"/>
+    <circle cx="58.6" cy="56.4" r="1.6" fill="#111"/><circle cx="70.6" cy="56.4" r="1.6" fill="#111"/>
+    <circle cx="58" cy="47" r="5" fill="#d9a15f" stroke="#4a2a12" stroke-width="2"/><circle cx="70" cy="47" r="5" fill="#d9a15f" stroke="#4a2a12" stroke-width="2"/>
+    <path d="M52 47 H76" stroke="#6e4a25" stroke-width="2.5"/>
+  </g>
+</svg>

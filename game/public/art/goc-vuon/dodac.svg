@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Góc vườn (màn 10): dodac (sinh bằng tools/gen-art-vung-1.js) -->
+  <rect width="100" height="100" fill="#a9cf7e"/>
+  <g fill="#bbdb92" opacity="0.6"><ellipse cx="30" cy="30" rx="18" ry="10"/><ellipse cx="74" cy="70" rx="20" ry="11"/></g>
+  <g fill="none" stroke="#6f9f45" stroke-width="2" stroke-linecap="round"><path d="M12 23 L14 16 M16 23 L16 14 M20 23 L18 16"/><path d="M60 17 L62 10 M64 17 L64 8 M68 17 L66 10"/><path d="M34 49 L36 42 M38 49 L38 40 M42 49 L40 42"/><path d="M80 47 L82 40 M84 47 L84 38 M88 47 L86 40"/><path d="M8 75 L10 68 M12 75 L12 66 M16 75 L14 68"/><path d="M52 81 L54 74 M56 81 L56 72 M60 81 L58 74"/><path d="M82 91 L84 84 M86 91 L86 82 M90 91 L88 84"/><path d="M26 95 L28 88 M30 95 L30 86 M34 95 L32 88"/></g>
+  <circle cx="48" cy="22" r="2.4" fill="#fff6c8"/><circle cx="48" cy="22" r="1" fill="#f2c94c"/>
+  <ellipse cx="50" cy="90" rx="34" ry="7" fill="#000" opacity="0.18"/>
+  <path d="M20 54 L80 54 L72 92 L28 92Z" fill="#c0663c" stroke="#6e3418" stroke-width="2.5" stroke-linejoin="round"/>
+  <rect x="16" y="48" width="68" height="10" rx="3" fill="#d2774a" stroke="#6e3418" stroke-width="2.5"/>
+  <g stroke="#2f6b1f" stroke-width="2" stroke-linejoin="round">
+    <ellipse cx="34" cy="34" rx="16" ry="10" fill="#5aa845" transform="rotate(-30 34 34)"/>
+    <ellipse cx="66" cy="34" rx="16" ry="10" fill="#5aa845" transform="rotate(30 66 34)"/>
+    <ellipse cx="50" cy="24" rx="10" ry="18" fill="#6cbf55"/>
+  </g>
+  <path d="M50 44 V14" stroke="#2f6b1f" stroke-width="1.5"/>
+</svg>

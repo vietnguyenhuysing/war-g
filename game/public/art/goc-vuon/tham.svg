@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Góc vườn (màn 10): tham (sinh bằng tools/gen-art-vung-1.js) -->
+  <rect width="100" height="100" fill="#8a6440"/>
+  <g fill="#a37a50"><rect y="8" width="100" height="14" rx="7"/><rect y="42" width="100" height="14" rx="7"/><rect y="76" width="100" height="14" rx="7"/></g>
+  <g fill="#6ab04c" stroke="#2f6b1f" stroke-width="1.2">
+    <path d="M22 12 q-6 -8 -1 -12 q4 4 1 12Z"/><path d="M22 12 q6 -8 1 -12"/><path d="M62 46 q-6 -8 -1 -12 q4 4 1 12Z"/><path d="M80 80 q-6 -8 -1 -12 q4 4 1 12Z"/><path d="M40 80 q6 -8 1 -12 q-4 4 -1 12Z"/>
+  </g>
+</svg>

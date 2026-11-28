@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Phòng khách (màn 3): dodac (sinh bằng tools/gen-art-vung-1.js) -->
+  <rect width="100" height="100" fill="#7b5236"/>
+  <rect width="100" height="5" fill="#946545"/>
+  <g fill="none" stroke="#65412a" stroke-width="2" stroke-linecap="round"><path d="M4 20 Q30 14 52 21 T98 18"/><path d="M2 38 Q24 44 50 37 T96 40"/><path d="M6 56 Q34 50 60 57 T98 54"/></g>
+  <rect y="70" width="100" height="30" fill="#5a3a24"/><rect y="70" width="100" height="3" fill="#3d2717"/>
+  <circle cx="50" cy="86" r="4.5" fill="#d9b77a" stroke="#3d2717" stroke-width="1.5"/>
+  
+</svg>

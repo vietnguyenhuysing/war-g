@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Hành lang (màn 7): gam (sinh bằng tools/gen-art-vung-1.js) -->
+  <defs><linearGradient id="bong" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d1a17"/><stop offset="1" stop-color="#7d776b"/></linearGradient></defs>
+  <rect width="100" height="100" fill="url(#bong)"/>
+  <rect width="100" height="13" fill="#8a6a4a"/><rect y="13" width="100" height="4" fill="#5a4430"/>
+  <rect x="6" y="17" width="10" height="16" rx="2" fill="#5a4430"/><rect x="84" y="17" width="10" height="16" rx="2" fill="#5a4430"/>
+  <g fill="#d8d0c0" opacity="0.35"><circle cx="34" cy="74" r="2"/><circle cx="66" cy="82" r="1.6"/><circle cx="58" cy="48" r="1.4"/></g>
+</svg>

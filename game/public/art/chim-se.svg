@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 128 128">
+  <!-- Chim sẻ (Ngoài vườn, trực thăng): ba con trên tàu lượn gấp từ giấy báo, cánh dán băng keo, cánh quạt ống hút;
+       mỗi con một khăn lá. Ba con vì chim sẻ đông (10 con). Bóng tách xa dưới đất: đang bay (I-737). -->
+  <defs>
+    <filter id="vien" x="-15%" y="-15%" width="130%" height="130%">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="5" result="d"/>
+      <feFlood flood-color="#ffffff"/><feComposite in2="d" operator="in" result="w"/>
+      <feMerge><feMergeNode in="w"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <g id="se">
+      <ellipse cx="0" cy="6" rx="12" ry="10" fill="#9a6b42" stroke="#3b2614" stroke-width="2.5"/>
+      <path d="M-8 4 q4 -3 8 0 M-6 9 q4 -3 8 0" stroke="#5a3a1e" stroke-width="2" fill="none"/>
+      <path d="M-7 12 L7 12 L0 19Z" fill="#4f9d47" stroke="#2a5a26" stroke-width="1.6"/>
+      <circle cx="0" cy="-6" r="10" fill="#8a5a32" stroke="#3b2614" stroke-width="2.5"/>
+      <path d="M-9 -8 Q0 -16 9 -8 Q4 -11 0 -11 Q-4 -11 -9 -8Z" fill="#6b4022"/>
+      <ellipse cx="-5" cy="-3" rx="4" ry="3" fill="#f4efe6"/><ellipse cx="5" cy="-3" rx="4" ry="3" fill="#f4efe6"/>
+      <path d="M-3 0 Q0 5 3 0Z" fill="#1b1b1b"/>
+      <path d="M-2.5 -4 L0 1 L2.5 -4Z" fill="#7d8690" stroke="#3a3d42" stroke-width="1"/>
+      <circle cx="-4" cy="-7" r="2.2" fill="#111"/><circle cx="4" cy="-7" r="2.2" fill="#111"/>
+    </g>
+  </defs>
+  <ellipse cx="64" cy="122" rx="28" ry="5" fill="#000" opacity="0.2"/>
+  <g filter="url(#vien)">
+    <polygon points="4,64 124,64 64,98" fill="#e2dfd5" stroke="#4d5560" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M64 64 V98" stroke="#a9a59a" stroke-width="2"/>
+    <g stroke="#a9a59a" stroke-width="2" stroke-linecap="round"><path d="M14 70 H40 M18 76 H46 M26 82 H52"/><path d="M88 70 H114 M82 76 H110 M76 82 H102"/></g>
+    <rect x="28" y="62" width="10" height="16" fill="#c4c4c4" opacity="0.9" transform="rotate(-20 33 70)"/>
+    <rect x="92" y="62" width="10" height="16" fill="#c4c4c4" opacity="0.9" transform="rotate(20 97 70)"/>
+    <path d="M64 98 V108" stroke="#4d5560" stroke-width="3"/>
+    <rect x="48" y="106" width="32" height="5" rx="2.5" fill="#e74c3c" stroke="#7a1f16" stroke-width="1.5"/>
+    <path d="M54 106 v5 M62 106 v5 M70 106 v5" stroke="#ffffff" stroke-width="3"/>
+    <use xlink:href="#se" href="#se" transform="translate(38 52)"/>
+    <use xlink:href="#se" href="#se" transform="translate(90 52)"/>
+    <use xlink:href="#se" href="#se" transform="translate(64 62) scale(1.2)"/>
+    <ellipse cx="51" cy="44" rx="4" ry="3" fill="#e8c78f" stroke="#8a6a32" stroke-width="1.5"/>
+  </g>
+  <g fill="#9a6b42"><ellipse cx="20" cy="38" rx="4" ry="2" transform="rotate(-30 20 38)"/><ellipse cx="110" cy="34" rx="4" ry="2" transform="rotate(30 110 34)"/></g>
+</svg>

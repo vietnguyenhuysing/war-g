@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hình ảnh vùng 1: Bí ẩn trong khu phố</title>
+<!-- Sinh từ doc/hinh-anh-vung-1.md bằng: node tools/gen-doc-html.js. Đừng sửa tay. -->
+<style>
+:root{--bg:#f6f3ea;--ink:#23211c;--muted:#6a6558;--line:#d6cfbc;--panel:#fffdf7;--head:#efe9d9;--link:#1c5cab;--hl:#fff3b0;
+--p-new:#dbe9fb;--p-new-i:#1c4f8f;--p-review:#fde7c2;--p-review-i:#8a5300;--p-fixed:#cfeccf;--p-fixed-i:#1f6a1f;--p-done:#a9dba9;--p-done-i:#174f17;
+--p-hold:#e6e2d8;--p-hold-i:#5c574b;--p-drop:#f6d0d0;--p-drop-i:#8c2020;--p-draft:#e4dcf9;--p-draft-i:#4b3290;--p-ask:#ffe27a;--p-ask-i:#5a4600;
+--h1:#dbe9fb;--h2:#a9cbf3;--h3:#6fa5e8;--h4:#2a78d6;--h5:#1c5cab;--h0:#f2efe6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1e22;--ink:#ecebe6;--muted:#a5a39b;--line:#3c3e46;--panel:#26282e;--head:#2e3037;--link:#86b6ef;--hl:#4a4320;
+--p-new:#1d3557;--p-new-i:#b9d4f7;--p-review:#4a3713;--p-review-i:#f5d08a;--p-fixed:#1f3d22;--p-fixed-i:#a8dfa8;--p-done:#2b5a2b;--p-done-i:#d4f2d4;
+--p-hold:#36363a;--p-hold-i:#c4c1b8;--p-drop:#4a2222;--p-drop-i:#f2b3b3;--p-draft:#33295a;--p-draft-i:#d2c6f7;--p-ask:#5a4a10;--p-ask-i:#ffe9a0;
+--h1:#1d3557;--h2:#1c4f8f;--h3:#2a78d6;--h4:#5598e7;--h5:#a9cbf3;--h0:#2a2b30}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:90%;margin:0 auto;padding:16px 16px 48px}
+h1{font-size:28px;line-height:1.25;margin:16px 0 8px}
+h2{font-size:22px;margin:36px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+h3{font-size:18px;margin:26px 0 8px}h4{font-size:16px;margin:20px 0 6px}
+h2,h3,h4,tr{scroll-margin-top:100px}
+.anchor{opacity:0;margin-left:-18px;width:18px;display:inline-block;color:var(--muted);text-decoration:none}
+h2:hover .anchor,h3:hover .anchor,h4:hover .anchor{opacity:1}
+a{color:var(--link)}a.code{font-variant-numeric:tabular-nums;white-space:nowrap;text-decoration:none;border-bottom:1px dotted var(--link)}
+code{background:var(--head);padding:1px 5px;border-radius:4px;font-size:.9em}
+pre{background:var(--panel);border:1px solid var(--line);padding:12px;border-radius:8px;overflow-x:auto}
+pre code{background:none;padding:0}
+blockquote{margin:12px 0;padding:4px 14px;border-left:4px solid var(--line);color:var(--muted)}
+hr{border:0;border-top:1px dashed var(--line);margin:32px 0}
+ul,ol{padding-left:24px}li{margin:3px 0}
+.tw{overflow-x:auto;margin:12px 0 18px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:15px}
+th,td{padding:7px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{position:sticky;top:0;background:var(--head);font-weight:700;z-index:1}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:color-mix(in srgb,var(--head) 60%,transparent)}
+tr:target td{background:var(--hl)!important}
+.tw.wide table{min-width:760px}
+td.c-code{white-space:nowrap;font-weight:600}td.c-code a{text-decoration:none}
+td.c-date{white-space:nowrap;font-variant-numeric:tabular-nums}
+td.c-none{color:var(--muted);text-align:center}
+.pill{display:inline-block;padding:1px 9px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+.p-new{background:var(--p-new);color:var(--p-new-i)}.p-review{background:var(--p-review);color:var(--p-review-i)}
+.p-fixed{background:var(--p-fixed);color:var(--p-fixed-i)}.p-done{background:var(--p-done);color:var(--p-done-i)}
+.p-hold{background:var(--p-hold);color:var(--p-hold-i)}.p-drop{background:var(--p-drop);color:var(--p-drop-i)}
+.p-draft{background:var(--p-draft);color:var(--p-draft-i)}.p-ask{background:var(--p-ask);color:var(--p-ask-i)}
+table.matrix td,table.matrix th{text-align:center}table.matrix td:first-child,table.matrix th:first-child{text-align:left}
+td.heat{font-weight:700;font-variant-numeric:tabular-nums}
+.h0{background:var(--h0)}.h1{background:var(--h1)}.h2{background:var(--h2)}.h3{background:var(--h3);color:#fff}.h4{background:var(--h4);color:#fff}.h5{background:var(--h5);color:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .h4,:root:not([data-theme="light"]) .h5{color:#0b0b0b}}
+details.toc{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:12px 0}
+details.toc summary{cursor:pointer;font-weight:700}
+details.toc ul{list-style:none;padding-left:0;margin:8px 0;columns:2 280px}
+details.toc li{break-inside:avoid}details.toc li.l3{padding-left:16px;font-size:14px}
+details.toc a{text-decoration:none}
+.filter{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0;position:sticky;top:50px;z-index:4;background:var(--bg);padding:6px 0}
+.filter input,.filter select{font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}
+.filter input{flex:1;min-width:180px}.filter .n{color:var(--muted);font-size:14px}
+.hide{display:none}
+footer{max-width:90%;margin:0 auto;padding:0 16px 32px;color:var(--muted);font-size:13px}
+@media (max-width:700px){main,footer{max-width:none}}
+@media (max-width:600px){body{font-size:15px}h1{font-size:24px}h2{font-size:20px}table{font-size:14px}th,td{padding:6px 8px}}
+
+.lc-wrap{--lc-in:#2a78d6;--lc-out:#3f8a3a;--lc-up:#1f6a1f;--lc-up-bg:#e3f4e1;--lc-down:#a12d2d;--lc-down-bg:#fbe5e3;--lc-bar:#5b7fae}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .lc-wrap{--lc-in:#5598e7;--lc-out:#6dbb66;--lc-up:#9fdc98;--lc-up-bg:#1f3d22;--lc-down:#f2a7a7;--lc-down-bg:#4a2222;--lc-bar:#7fa3d1}}
+:root[data-theme="dark"] .lc-wrap{--lc-in:#5598e7;--lc-out:#6dbb66;--lc-up:#9fdc98;--lc-up-bg:#1f3d22;--lc-down:#f2a7a7;--lc-down-bg:#4a2222;--lc-bar:#7fa3d1}
+.lc-jump{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.lc-jump a{display:inline-flex;gap:5px;align-items:center;padding:3px 10px;border:1px solid var(--line);border-radius:999px;background:var(--panel);text-decoration:none;font-size:14px;color:var(--ink)}
+.lc-pair{margin:18px 0}.lc-pair-h{font-weight:700;color:var(--muted);font-size:14px;text-transform:uppercase;letter-spacing:.04em;margin:0 0 6px}
+.lc-pair-g{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lc-card{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-top:4px solid var(--lc-side);border-radius:10px;padding:12px 14px;scroll-margin-top:100px;min-width:0;text-align:left}
+.lc-card:target{box-shadow:0 0 0 3px var(--hl,#ffd84d)}
+.lc-trong-nha{--lc-side:var(--lc-in)}.lc-ngoai-vuon{--lc-side:var(--lc-out)}
+.lc-card header{display:flex;gap:10px;align-items:center}
+.lc-ic{font-size:34px;line-height:1}
+.lc-card h4{margin:0;font-size:20px;line-height:1.3}
+.lc-sub{font-size:13px;color:var(--muted)}
+.lc-trait{margin:8px 0 4px;font-style:italic}
+.lc-pm{margin:4px 0 10px;display:flex;flex-wrap:wrap;gap:6px;font-size:14px}
+.lc-pm span{padding:1px 8px;border-radius:999px;font-weight:600}
+.lc-up{color:var(--lc-up)}.lc-down{color:var(--lc-down)}
+.lc-pm .lc-up{background:var(--lc-up-bg)}.lc-pm .lc-down{background:var(--lc-down-bg)}
+.lc-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}
+.lc-tile{border:1px solid var(--line);border-radius:8px;padding:5px 8px;background:var(--bg);min-width:0}
+.lc-tile span{display:block;font-size:12px;color:var(--muted)}
+.lc-tile b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.lc-tile small{display:block;font-size:12px;color:var(--muted)}
+.lc-tile.lc-up{background:var(--lc-up-bg);border-color:var(--lc-up)}.lc-tile.lc-down{background:var(--lc-down-bg);border-color:var(--lc-down)}
+.lc-bars{display:grid;gap:7px;margin:0 0 12px}
+.lc-bar{display:grid;grid-template-columns:7.2em 1fr auto;align-items:center;column-gap:8px;font-size:14px}
+.lc-bl{color:var(--muted)}
+.lc-track{position:relative;height:10px;border-radius:999px;background:var(--bg);border:1px solid var(--line);overflow:hidden}
+.lc-track i{position:absolute;left:0;top:0;bottom:0;background:var(--lc-bar);border-radius:999px}
+.lc-track em{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--ink);opacity:.6}
+.lc-bar b{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.lc-bar small{grid-column:2/4;font-size:12px;color:var(--muted);line-height:1.3}
+.lc-bar.lc-up i{background:var(--lc-up)}.lc-bar.lc-down i{background:var(--lc-down)}
+.lc-bar.lc-up b{color:var(--lc-up)}.lc-bar.lc-down b{color:var(--lc-down)}
+.lc-kv{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;column-gap:16px;font-size:14px}
+.lc-kv li{display:flex;flex-wrap:wrap;gap:0 8px;justify-content:space-between;border-bottom:1px dotted var(--line);padding:3px 0;margin:0}
+.lc-kv li span{color:var(--muted)}.lc-kv li small{flex-basis:100%;color:var(--muted);font-size:12px}
+.lc-embed{border:1px solid var(--line);border-left:4px solid var(--lc-side);border-radius:8px;padding:10px 12px;margin:12px 0;background:var(--panel)}
+.lc-embed-h{margin:0 0 6px;font-size:14px}
+@media (max-width:760px){.lc-pair-g{grid-template-columns:1fr}}
+@media (max-width:420px){.lc-kv{grid-template-columns:1fr}.lc-tiles{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<!--dl-nav--><style>
+.dl-bar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:6px;padding:6px 10px;
+  background:var(--panel,#fffdf7);border-bottom:1px solid var(--line,#d6cfbc);font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink,#23211c)}
+.dl-nav{display:flex;gap:2px;align-items:center;overflow-x:auto;scrollbar-width:thin;flex:1;min-width:0}
+.dl-nav .g{flex:none;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted,#6a6558);margin:0 2px 0 10px}
+.dl-nav .g:first-child{margin-left:0}
+.dl-nav a{flex:none;padding:4px 9px;border-radius:999px;text-decoration:none;color:var(--ink,#23211c);white-space:nowrap}
+.dl-nav a:hover{background:var(--line-soft,#e4ddca)}
+.dl-nav a.on{background:var(--ink,#23211c);color:var(--panel,#fffdf7);font-weight:700}
+.dl-nav a.home{font-weight:700}
+.dl-nav a.st-cu,.dl-nav a.st-mot-phan{opacity:.8}
+.dl-find{position:relative;flex:none}
+.dl-find input{font:inherit;width:190px;padding:5px 10px;border:1px solid var(--line,#d6cfbc);border-radius:999px;background:var(--bg,#f6f3ea);color:var(--ink,#23211c)}
+.dl-res{position:absolute;right:0;top:calc(100% + 6px);width:min(560px,calc(100vw - 20px));max-height:70vh;overflow:auto;background:var(--panel,#fffdf7);
+  border:1px solid var(--line,#d6cfbc);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.18);padding:6px;display:none}
+.dl-res.open{display:block}
+.dl-res a{display:block;padding:7px 9px;border-radius:8px;text-decoration:none;color:var(--ink,#23211c)}
+.dl-res a:hover,.dl-res a.sel{background:var(--line-soft,#e4ddca)}
+.dl-res .p{font-size:12px;font-weight:700;color:var(--muted,#6a6558)}
+.dl-res .x{font-size:14px}
+.dl-res mark{background:#ffe27a;color:#23211c;border-radius:3px}
+.dl-res .none{padding:8px;color:var(--muted,#6a6558)}
+.dl-st{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;padding:6px 14px;font:13px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;border-bottom:1px solid var(--line,#d6cfbc)}
+.dl-st b{padding:1px 8px;border-radius:999px;font-size:12px;white-space:nowrap}
+.dl-st.st-dung{background:#e3f3e3;color:#1f4d1f}.dl-st.st-dung b{background:#a9dba9}
+.dl-st.st-mot-phan{background:#fdf0d5;color:#5c3c00}.dl-st.st-mot-phan b{background:#f5d08a}
+.dl-st.st-cu{background:#f8dddd;color:#6b1a1a}.dl-st.st-cu b{background:#f0a9a9}
+.dl-st.st-nhap{background:#ece6fb;color:#3a2a75}.dl-st.st-nhap b{background:#d2c6f7}
+.dl-st a{color:inherit}
+a.dl-code{white-space:nowrap;text-decoration:none;border-bottom:1px dotted currentColor;color:inherit}
+@media (max-width:640px){.dl-find input{width:110px}.dl-find input:focus{width:170px}}
+</style><div class="dl-bar"><nav class="dl-nav" aria-label="Các trang tài liệu"><span class="g">Bắt đầu</span><a href="brainstorm.html" class="home st-dung">★ Brainstorm</a><a href="tong-quan.html" class="st-dung">Tổng quan</a><span class="g">Thiết kế</span><a href="chi-so-dot-dau.html" class="st-dung">Chỉ số đơn vị</a><a href="can-bang.html" class="st-dung">Mục tiêu cân bằng</a><a href="do-kho.html" class="st-dung">Độ khó</a><a href="vung-1.html" class="st-dung">Vùng 1</a><a href="cong-trinh.html" class="st-dung">Công trình</a><a href="nang-cap.html" class="st-nhap">Nâng cấp</a><a href="regions.html" class="st-mot-phan">20 vùng</a><a href="animals.html" class="st-mot-phan">Con vật</a><a href="game-design.html" class="st-mot-phan">Thiết kế tổng</a><a href="units.html" class="st-mot-phan">Binh chủng (kho)</a><a href="gameplay.html" class="st-cu">Gameplay</a><span class="g">Sổ sách</span><a href="ideas.html" class="st-dung">Ý tưởng</a><a href="decisions.html" class="st-dung">Quyết định</a><span class="g">Cách làm</span><a href="roadmap.html" class="st-nhap">Lịch phase</a><a href="design-principles.html" class="st-nhap">Tiêu chí game hay</a><a href="quy-tac.html" class="st-dung">Quy tắc làm việc</a><a href="tham-khao-mobile.html" class="st-dung">Game mobile</a><a href="toi-uu-mobile.html" class="st-nhap">Tối ưu điện thoại</a><a href="hinh-anh-vung-1.html" class="on st-nhap" aria-current="page">Hình ảnh vùng 1</a><a href="prompt-hinh-quan.html" class="st-nhap">Prompt hình quân</a><a href="reference.html" class="st-dung">Tham khảo</a></nav><div class="dl-find"><input id="dl-q" type="search" placeholder="Tìm mọi trang…" autocomplete="off" aria-label="Tìm trong mọi trang"><div class="dl-res" id="dl-res" role="listbox"></div></div></div><div class="dl-st st-nhap"><b>Bản nháp</b><span>Bản đầu, chờ chơi thử: phòng, sàn, đồ đạc, ánh sáng của 10 màn, hình nhà và quân; có bản thử trong game (I-741 đến I-747). Đã chốt gì và tìm ở đâu: <a href="tong-quan.html">Tổng quan</a>.</span></div><!--/dl-nav-->
+<main>
+<h1>Hình ảnh vùng 1: Bí ẩn trong khu phố</h1>
+<details class="toc" open><summary>Các phần trong trang</summary><ul><li class="l2"><a href="#1-nguyen-tac-cho-ca-vung">1. Nguyên tắc cho cả vùng</a></li><li class="l2"><a href="#2-tung-man">2. Từng màn</a></li><li class="l2"><a href="#3-nha">3. Nhà</a></li><li class="l2"><a href="#4-quan">4. Quân</a></li><li class="l2"><a href="#5-con-bo-ngo">5. Còn bỏ ngỏ</a></li></ul></details>
+
+<p>Thiết kế hình ảnh cho 10 màn của vùng 1 (bản đầu, chờ chủ dự án chơi thử). Theo hướng ở các ý <a class="code" href="ideas.html#I-722">I-722</a> đến <a class="code" href="ideas.html#I-747">I-747</a> trong <a href="ideas.html">Sổ ý tưởng</a>; prompt tạo hình quân bằng AI ở trang <a href="prompt-hinh-quan.html">Prompt hình quân</a>.</p>
+<p>Đã có bản thử trong game cho cả 10 màn: sàn và đồ đạc theo từng phòng, đủ 4 loại nhà, đủ 11 quân. Hình đều là SVG vẽ bằng code, nằm ở <code>game/public/art/</code>. Bật tắt ở menu ⋯, mục &quot;Hình thử&quot;.</p>
+<h2 id="1-nguyen-tac-cho-ca-vung"><a class="anchor" href="#1-nguyen-tac-cho-ca-vung">#</a>1. Nguyên tắc cho cả vùng</h2>
+<ol><li><strong>Đọc được bàn cờ trước, đẹp sau (<a class="code" href="ideas.html#I-722">I-722</a>).</strong> Sàn luôn nhạt màu, ít tương phản; quân luôn đậm và có viền trắng nhãn dán. Đổi phòng là đổi màu sàn, không đổi độ đậm.</li><li><strong>Năm loại ô giữ nguyên cách nhận ra ở mọi phòng</strong>, chỉ đổi đồ vật:<ul><li>Sàn: nền phẳng, nhạt.</li><li>Thảm: có hoa văn hoặc sọc, màu đậm hơn sàn một chút, các ô liền nhau ghép thành một tấm. Không bao giờ màu xanh lam, để không lẫn với nước (<a class="code" href="ideas.html#I-744">I-744</a>).</li><li>Gầm (chỗ nấp): luôn tối, có mép đồ đạc chắn ở trên. Không dùng thùng các-tông cho gầm vì nhà nhỏ đã là thùng các-tông.</li><li>Đồ đạc (chỗ cao, xe không qua): luôn có mặt trên và mặt trước, nhìn là thấy khối nổi lên.</li><li>Nước: xanh lam, có gợn sóng hoặc viền vũng.</li></ul></li><li><strong>Thế giới tí hon (<a class="code" href="ideas.html#I-723">I-723</a>).</strong> Mọi thứ là đồ thật trong nhà nhìn từ tầm con kiến: nhà là thùng, hộp, nồi; đồ đạc là chân bàn, kệ, chậu cây.</li><li><strong>Mỗi phòng một bảng màu, nối thành dải màu của vùng (<a class="code" href="ideas.html#I-734">I-734</a>):</strong> bếp vàng kem, phòng ăn xanh ngọc, phòng khách gỗ mật ong, gara xám, gác mái nâu tối, phòng ngủ gỗ sáng dưới ánh đêm, hành lang tối mất điện, phòng tắm trắng xanh, hiên sau đỏ gạch tàu, góc vườn xanh cỏ. Từ trong nhà đi dần ra ngoài vườn, màu cũng đi từ ấm sạch sang xanh đất.</li><li><strong>Ánh sáng kể chuyện:</strong> màn 6 (giữ phòng tới khi trời sáng) phủ ánh đêm xanh nhạt; màn 7 (mất điện) phủ tối, quanh quân mình có quầng đèn pin (<a class="code" href="ideas.html#I-729">I-729</a>). Quân luôn vẽ trên lớp tối nên vẫn rõ.</li></ol>
+<h2 id="2-tung-man"><a class="anchor" href="#2-tung-man">#</a>2. Từng màn</h2>
+<div class="tw wide"><table><thead><tr><th>Màn</th><th>Phòng</th><th>Sàn</th><th>Thảm</th><th>Gầm</th><th>Đồ đạc</th><th>Nước</th><th>Ánh sáng</th></tr></thead><tbody>
+<tr><td>1. Bát cơm trống trơn</td><td>Bếp</td><td>Gạch bông kem, hoa xanh ngọc</td><td>Thảm hoa văn thoi đỏ</td><td>Gầm tủ bếp gỗ</td><td>Mặt tủ bếp gỗ, có núm</td><td>Vũng nước trên gạch</td><td>Ban ngày</td></tr>
+<tr><td>2. Tranh bàn ăn</td><td>Phòng ăn</td><td>Gạch bông xanh ngọc nhạt</td><td>Thảm xanh rêu viền vàng</td><td>Gầm bàn ăn</td><td>Bàn phủ khăn ca-rô đỏ</td><td>Vũng nước trên gạch</td><td>Ban ngày</td></tr>
+<tr><td>3. Dấu chân trên thảm</td><td>Phòng khách</td><td>Sàn gỗ màu mật ong</td><td>Thảm đỏ hoa văn</td><td>Gầm sofa vải xanh rêu</td><td>Kệ gỗ óc chó</td><td>Vũng nước trên gỗ</td><td>Ban ngày</td></tr>
+<tr><td>4. Tiếng gầm trong gara</td><td>Gara</td><td>Xi măng xám, vết dầu</td><td>Thảm cao su gân</td><td>Gầm kệ sắt</td><td>Kệ sắt có lon sơn, hộp đồ nghề</td><td>Vũng nước trên xi măng</td><td>Ban ngày</td></tr>
+<tr><td>5. Bóng lạ trên gác</td><td>Gác mái</td><td>Ván gỗ thô sẫm, đinh</td><td>Chăn cũ chắp vá</td><td>Gầm đồ cũ</td><td>Rương cũ có đai</td><td>Vũng nước trên ván</td><td>Ban ngày, hơi tối</td></tr>
+<tr><td>6. Chim sẻ ngoài cửa sổ</td><td>Phòng ngủ</td><td>Sàn gỗ sáng</td><td>Thảm lông hồng chấm bi</td><td>Gầm giường, mép chăn</td><td>Tủ đầu giường sơn trắng</td><td>Vũng nước trên gỗ</td><td>Đêm, xanh nhạt</td></tr>
+<tr><td>7. Đêm mất điện</td><td>Hành lang</td><td>Gạch ca-rô hai màu</td><td>Thảm chạy dài đỏ sẫm có sọc</td><td>Gầm tủ giày</td><td>Tủ giày có đôi dép trên nóc</td><td>Vũng nước trên gạch</td><td>Mất điện, quầng đèn pin quanh quân mình</td></tr>
+<tr><td>8. Bồn tắm chia đôi</td><td>Phòng tắm</td><td>Gạch men ô nhỏ trắng xanh</td><td>Thảm chùi chân xanh lá, sóng</td><td>Gầm tủ lavabo</td><td>Tủ lavabo trắng</td><td>Nước tràn, gợn sóng phủ kín ô</td><td>Ban ngày</td></tr>
+<tr><td>9. Cửa sau bỏ ngỏ</td><td>Hiên sau</td><td>Gạch tàu đỏ</td><td>Thảm chùi chân xơ dừa</td><td>Gầm ghế gỗ</td><td>Chậu cây</td><td>Vũng nước mưa</td><td>Ban ngày</td></tr>
+<tr><td>10. Ổ gấu mèo</td><td>Góc vườn</td><td>Cỏ</td><td>Luống đất có mầm</td><td>Gầm bụi rậm</td><td>Chậu cây</td><td>Vũng nước bùn</td><td>Ban ngày</td></tr>
+</tbody></table></div>
+<p>Bản Khó, Siêu khó của một màn dùng chung phòng với bản Thường. Màn nào không có trong bảng (bản đồ thử, bản đồ mới) dùng phòng bếp.</p>
+<h2 id="3-nha"><a class="anchor" href="#3-nha">#</a>3. Nhà</h2>
+<p>Nhà giống nhau ở mọi vùng, chỉ đổi hình (<a class="code" href="decisions.html#D-055">D-055</a>). Ở vùng 1, nhà là đồ dùng trong bếp và trong nhà. Hình nhà không mang màu phe; chủ nhà hiện bằng cờ que kem màu phe và viền ô (<a class="code" href="ideas.html#I-730">I-730</a>).</p>
+<div class="tw"><table><thead><tr><th>Nhà</th><th>Hình</th><th>Vì sao</th></tr></thead><tbody>
+<tr><td>Nhà nhỏ</td><td>Thùng các-tông khoét cửa</td><td>Đồ dễ kiếm nhất, nhỏ nhất</td></tr>
+<tr><td>Nhà to</td><td>Hộp giày nắp đỏ cam, có cửa và hai cửa sổ khoét</td><td>To hơn thùng, dài, gọi được quân</td></tr>
+<tr><td>Nhà lớn</td><td>Nồi cơm điện</td><td>Kho cơm của cả nhà: hợp chuyện &quot;bát cơm trống trơn&quot; của màn 1, và là thứ hai phe tranh nhau</td></tr>
+<tr><td>Nguồn xăng</td><td>Chai dầu ăn có vòi nhỏ giọt</td><td>&quot;Xăng&quot; của đồ chơi máy móc là dầu ăn trong bếp</td></tr>
+</tbody></table></div>
+<h2 id="4-quan"><a class="anchor" href="#4-quan">#</a>4. Quân</h2>
+<p>Mỗi quân một hình nhãn dán viền trắng, đứng trên đế màu phe (tròn là Trong nhà, vuông là Ngoài vườn, <a class="code" href="ideas.html#I-629">I-629</a>). Nhân dạng từng con giống với prompt ở trang <a href="prompt-hinh-quan.html">Prompt hình quân</a>, để hình vẽ bằng code và hình tạo bằng AI khớp nhau.</p>
+<div class="tw"><table><thead><tr><th>Quân</th><th>Hình</th></tr></thead><tbody>
+<tr><td>Kiến</td><td>Ba con xếp hàng, mũ nắp chai xanh, súng đồ chơi</td></tr>
+<tr><td>Chuột cống</td><td>Một con lì, mũ lon có lá, khăn lá, ná cao su</td></tr>
+<tr><td>Chó</td><td>Ngồi xe máy đồ chơi xanh dương gắn súng bắn nước, kính bảo hộ trên trán</td></tr>
+<tr><td>Sóc</td><td>Lái scooter xanh lá bạc màu dán băng keo, đuôi to cong, giỏ hạt dẻ</td></tr>
+<tr><td>Mèo</td><td>Mèo mướp cam nằm trên robot hút bụi xanh dương gắn pháo, cầm tay cầm game</td></tr>
+<tr><td>Gấu mèo</td><td>Ngồi trong xe tăng thùng rác, bánh xích dây thun, pháo lõi giấy</td></tr>
+<tr><td>Vẹt nhỏ</td><td>Lái trực thăng quạt bàn xanh dương, đeo tai nghe</td></tr>
+<tr><td>Chim sẻ</td><td>Ba con trên tàu lượn giấy báo, cánh quạt ống hút</td></tr>
+<tr><td>Bồ câu</td><td>Lái máy bay xốp trắng đầu cánh xanh, có ghế chở phía sau</td></tr>
+<tr><td>Ngỗng</td><td>Lái máy bay thùng các-tông, cổ vươn ra kêu, thùng hàng buộc dây</td></tr>
+<tr><td>Gấu mèo đầu đàn</td><td>Vương miện lon cá ngừ, áo choàng túi ni-lông, ngồi ngai xe tăng làm từ thùng rác và ghế văn phòng, cầm đùi gà</td></tr>
+</tbody></table></div>
+<p>Quân bay có bóng nhỏ tách xa dưới đất để biết là đang bay (<a class="code" href="ideas.html#I-737">I-737</a>). Trùm có vương miện vẽ sẵn trong hình nên không cần thêm biểu tượng 👑 khi bật hình thử.</p>
+<h2 id="5-con-bo-ngo"><a class="anchor" href="#5-con-bo-ngo">#</a>5. Còn bỏ ngỏ</h2>
+<ul><li>Hình hiện là SVG vẽ bằng code để thử bố cục và độ dễ đọc. Hình cuối do hoạ sĩ vẽ hoặc tạo bằng AI (<a class="code" href="ideas.html#I-738">I-738</a>, <a class="code" href="ideas.html#I-740">I-740</a>), giữ cùng tên file.</li><li>Phòng gắn theo số màn trong code. Nếu muốn chọn phòng trong công cụ vẽ bản đồ thì thêm sau.</li><li>Chưa có hình riêng cho ổ trùm ở màn 10: ổ đang dùng hình nhà lớn.</li><li>Chưa có hiệu ứng động (quân đi, đánh, bị hạ); xem <a class="code" href="ideas.html#I-382">I-382</a>, <a class="code" href="ideas.html#I-383">I-383</a>, <a class="code" href="ideas.html#I-731">I-731</a>.</li></ul>
+</main>
+<footer>Trang này sinh tự động từ doc/hinh-anh-vung-1.md. Nội dung chỉ sửa ở file gốc rồi chạy lại <code>node tools/gen-doc-html.js</code>.</footer>
+
+<!--dl-codes--><script>(function(){var cur="hinh-anh-vung-1.html";
+var re=/\b([ID])-(\d{3})\b/g,skip={A:1,SCRIPT:1,STYLE:1,TEXTAREA:1,INPUT:1,SELECT:1,OPTION:1};
+var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+for(var p=n.parentNode;p&&p!==document.body;p=p.parentNode){if(skip[p.nodeName]||(p.classList&&p.classList.contains('dl-bar')))return NodeFilter.FILTER_REJECT;}
+re.lastIndex=0;return re.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP;}});
+var list=[];while(w.nextNode())list.push(w.currentNode);
+list.forEach(function(n){var s=n.nodeValue,f=document.createDocumentFragment(),last=0,m;re.lastIndex=0;
+while((m=re.exec(s))){f.appendChild(document.createTextNode(s.slice(last,m.index)));
+var page=m[1]==='I'?'ideas.html':'decisions.html',a=document.createElement('a');
+a.href=(page===cur?'':page)+'#'+m[0];a.className='dl-code';a.textContent=m[0];f.appendChild(a);last=re.lastIndex;}
+f.appendChild(document.createTextNode(s.slice(last)));n.parentNode.replaceChild(f,n);});
+// Tìm mọi trang
+var q=document.getElementById('dl-q'),box=document.getElementById('dl-res');if(!q)return;
+var norm=function(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase();};
+var esc=function(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+var idx=null,loading=false,sel=-1,waiting=[];
+function load(cb){if(idx)return cb();waiting.push(cb);if(loading)return;loading=true;var sc=document.createElement('script');sc.src='search-index.js';
+sc.onload=function(){idx=(window.DOC_INDEX||[]).map(function(r){return{p:r[0],t:r[1],h:r[2],a:r[3],x:r[4],n:norm(r[1]+' '+r[2]+' '+r[4])};});var w=waiting;waiting=[];w.forEach(function(f){f();});};
+sc.onerror=function(){box.innerHTML='<div class="none">Chưa có dữ liệu tìm kiếm. Chạy node tools/gen-doc-html.js.</div>';box.classList.add('open');};document.head.appendChild(sc);}
+// norm từng ký tự để vị trí trong chữ không dấu khớp với chữ gốc
+function normEach(text){var out='';for(var i=0;i<text.length;i++){var c=norm(text[i]);out+=c.length===1?c:(c[0]||' ');}return out;}
+function mark(text,words){var nt=normEach(text),on=new Array(text.length).fill(false);
+words.forEach(function(w){var i=nt.indexOf(w);while(i>=0){for(var k=i;k<i+w.length;k++)on[k]=true;i=nt.indexOf(w,i+w.length);}});
+var out='',open=false;for(var i=0;i<text.length;i++){if(on[i]&&!open){out+='<mark>';open=true;}if(!on[i]&&open){out+='</mark>';open=false;}out+=esc(text[i]);}
+return out+(open?'</mark>':'');}
+function snip(x,w){var i=normEach(x).indexOf(w[0]);var a=Math.max(0,i-60);return(a>0?'…':'')+x.slice(a,a+200)+(x.length>a+200?'…':'');}
+function run(){var v=norm(q.value.trim());if(v.length<2){box.classList.remove('open');return;}
+load(function(){var words=v.split(/\s+/).filter(Boolean);var res=[];
+for(var i=0;i<idx.length&&res.length<40;i++){var r=idx[i],ok=true;for(var j=0;j<words.length;j++){if(r.n.indexOf(words[j])<0){ok=false;break;}}if(ok)res.push(r);}
+sel=-1;box.innerHTML=res.length?res.map(function(r){var s=snip(r.x,words);
+return '<a href="'+r.p+(r.a?'#'+r.a:'')+'"><div class="p">'+esc(r.t)+(r.h?' · '+esc(r.h):'')+'</div><div class="x">'+mark(s,words)+'</div></a>';}).join('')
+:'<div class="none">Không thấy. Thử gõ ít chữ hơn.</div>';box.classList.add('open');});}
+q.addEventListener('input',run);q.addEventListener('focus',function(){load(function(){});if(q.value)run();});
+q.addEventListener('keydown',function(e){var items=box.querySelectorAll('a');if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();
+sel=Math.max(0,Math.min(items.length-1,sel+(e.key==='ArrowDown'?1:-1)));items.forEach(function(a,i){a.classList.toggle('sel',i===sel);});if(items[sel])items[sel].scrollIntoView({block:'nearest'});}
+else if(e.key==='Enter'&&items.length){(items[sel>=0?sel:0]).click();}else if(e.key==='Escape'){box.classList.remove('open');q.blur();}});
+document.addEventListener('click',function(e){if(!e.target.closest('.dl-find'))box.classList.remove('open');});
+document.addEventListener('keydown',function(e){if(e.key==='/'&&document.activeElement.tagName!=='INPUT'&&document.activeElement.tagName!=='TEXTAREA'){e.preventDefault();q.focus();}});
+})();</script><!--/dl-codes-->
+</body>
+</html>

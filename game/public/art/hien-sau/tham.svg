@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Hiên sau (màn 9): tham (sinh bằng tools/gen-art-vung-1.js) -->
+  <rect width="100" height="100" fill="#b88a4e"/>
+  <g fill="#a37840"><rect y="5" width="100" height="5"/><rect y="15" width="100" height="5"/><rect y="25" width="100" height="5"/><rect y="35" width="100" height="5"/><rect y="45" width="100" height="5"/><rect y="55" width="100" height="5"/><rect y="65" width="100" height="5"/><rect y="75" width="100" height="5"/><rect y="85" width="100" height="5"/><rect y="95" width="100" height="5"/></g>
+  <rect x="4" y="0" width="5" height="100" fill="#7a5428"/><rect x="91" y="0" width="5" height="100" fill="#7a5428"/>
+</svg>

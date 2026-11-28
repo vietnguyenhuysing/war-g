@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- Gấu mèo (Ngoài vườn, xe tăng): xe tăng thùng rác móp vá sơn xanh lá, bánh xích dây thun trên bánh nắp chai,
+       pháo lõi giấy, vỏ chuối dính bên hông; gấu mèo kính hàn trên trán, khăn lá, cờ lê (doc/prompt-hinh-quan.md). -->
+  <defs>
+    <filter id="vien" x="-15%" y="-15%" width="130%" height="130%">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="5" result="d"/>
+      <feFlood flood-color="#ffffff"/><feComposite in2="d" operator="in" result="w"/>
+      <feMerge><feMergeNode in="w"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <ellipse cx="64" cy="116" rx="54" ry="8" fill="#000" opacity="0.2"/>
+  <g filter="url(#vien)">
+    <rect x="12" y="92" width="104" height="20" rx="10" fill="#3a3d42" stroke="#1b1d20" stroke-width="3"/>
+    <g stroke="#1b1d20" stroke-width="2"><circle cx="28" cy="102" r="7" fill="#c0392b"/><circle cx="50" cy="102" r="7" fill="#b8bec6"/><circle cx="72" cy="102" r="7" fill="#c0392b"/><circle cx="94" cy="102" r="7" fill="#b8bec6"/></g>
+    <path d="M14 96 H114" stroke="#d6a5a5" stroke-width="2" stroke-dasharray="6 5"/>
+    <rect x="0" y="58" width="30" height="13" rx="3" fill="#c9a27a" stroke="#6e4a25" stroke-width="3"/>
+    <path d="M8 58 V71 M16 58 V71" stroke="#a5805a" stroke-width="2"/>
+    <ellipse cx="2" cy="64.5" rx="3" ry="6.5" fill="#5c3e1f"/>
+    <path d="M22 50 H106 L102 94 H26Z" fill="#9aa3ad" stroke="#3a3d42" stroke-width="3" stroke-linejoin="round"/>
+    <g stroke="#7d8690" stroke-width="2.5"><path d="M25 62 H103 M26 76 H102"/></g>
+    <path d="M60 64 q6 4 2 10" fill="none" stroke="#6f7882" stroke-width="2"/>
+    <rect x="72" y="64" width="20" height="16" rx="2" fill="#4f9d47" stroke="#2a5a26" stroke-width="2" transform="rotate(-6 82 72)"/>
+    <path d="M32 66 L46 82 M46 66 L32 82" stroke="#c4c4c4" stroke-width="5" stroke-linecap="round"/>
+    <path d="M104 70 q10 -2 12 6 q-6 -2 -9 2 q2 6 -4 8Z" fill="#f4d03f" stroke="#9a7a0f" stroke-width="2" stroke-linejoin="round"/>
+    <ellipse cx="64" cy="50" rx="44" ry="10" fill="#b7bec6" stroke="#3a3d42" stroke-width="3"/>
+    <ellipse cx="64" cy="50" rx="38" ry="6.5" fill="#4a4f57"/>
+    <path d="M48 50 L80 50 L64 58Z" fill="#4f9d47" stroke="#2a5a26" stroke-width="2"/>
+    <path d="M84 44 L98 32" stroke="#4d5560" stroke-width="9" stroke-linecap="round"/>
+    <path d="M84 44 L98 32" stroke="#8e949b" stroke-width="5" stroke-linecap="round"/>
+    <path d="M96 26 l8 0 l-2 5 l-4 2 l-4 -2Z" fill="#c9ced4" stroke="#4d5560" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M100 34 L106 28" stroke="#c9ced4" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="46" cy="18" r="7" fill="#8e949b" stroke="#3a3d42" stroke-width="2.5"/><circle cx="46" cy="18" r="3.5" fill="#2b2d31"/>
+    <circle cx="82" cy="18" r="7" fill="#8e949b" stroke="#3a3d42" stroke-width="2.5"/><circle cx="82" cy="18" r="3.5" fill="#2b2d31"/>
+    <ellipse cx="64" cy="34" rx="20" ry="17" fill="#8e949b" stroke="#3a3d42" stroke-width="3"/>
+    <path d="M44 32 Q54 24 64 32 Q74 24 84 32 Q80 42 70 40 L64 36 L58 40 Q48 42 44 32Z" fill="#232427"/>
+    <ellipse cx="64" cy="42" rx="9" ry="7" fill="#f1f1f1"/>
+    <ellipse cx="64" cy="38.5" rx="3.5" ry="2.5" fill="#1b1b1b"/>
+    <circle cx="56" cy="33" r="3.6" fill="#fff"/><circle cx="72" cy="33" r="3.6" fill="#fff"/>
+    <circle cx="57" cy="33.5" r="1.9" fill="#111"/><circle cx="73" cy="33.5" r="1.9" fill="#111"/>
+    <path d="M58 44 Q64 49 70 44" stroke="#3a3d42" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <rect x="48" y="18" width="32" height="7" rx="3.5" fill="#6e4a25"/>
+    <circle cx="56" cy="21" r="5" fill="#d9a15f" stroke="#4a2a12" stroke-width="2"/><circle cx="72" cy="21" r="5" fill="#d9a15f" stroke="#4a2a12" stroke-width="2"/>
+  </g>
+</svg>

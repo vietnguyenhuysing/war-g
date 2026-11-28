@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Nguồn xăng: chai dầu ăn có vòi nhỏ giọt vào nắp chai (doc/hinh-anh-vung-1.md phần 3). Cờ chủ nhà vẽ bằng code (I-730). -->
+  <ellipse cx="46" cy="91" rx="34" ry="6" fill="#000" opacity="0.18"/>
+  <rect x="38" y="10" width="20" height="10" rx="2" fill="#c0392b" stroke="#6b1a12" stroke-width="2.5"/>
+  <path d="M41 20 H55 L58 30 H38Z" fill="#f2cf5b" stroke="#9a7a0f" stroke-width="2.5" stroke-linejoin="round"/>
+  <rect x="26" y="30" width="44" height="60" rx="10" fill="#f5d86a" stroke="#9a7a0f" stroke-width="3"/>
+  <rect x="26" y="52" width="44" height="18" fill="#e67e22"/>
+  <path d="M34 61 h28" stroke="#fff2c4" stroke-width="3" stroke-linecap="round"/>
+  <rect x="32" y="36" width="7" height="44" rx="3.5" fill="#fff7d0" opacity="0.7"/>
+  <path d="M70 76 H80 Q84 76 84 80 V82" fill="none" stroke="#7d8690" stroke-width="5" stroke-linecap="round"/>
+  <path d="M84 85 q-3 4 0 6 q3 -2 0 -6Z" fill="#f2c94c" stroke="#9a7a0f" stroke-width="1"/>
+  <ellipse cx="84" cy="93" rx="9" ry="3.5" fill="#bdc3c9" stroke="#5f636a" stroke-width="1.5"/>
+  <ellipse cx="84" cy="92.5" rx="5" ry="1.6" fill="#f2c94c"/>
+</svg>

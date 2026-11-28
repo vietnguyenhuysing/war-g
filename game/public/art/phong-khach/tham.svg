@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Phòng khách (màn 3): tham (sinh bằng tools/gen-art-vung-1.js) -->
+  <rect width="100" height="100" fill="#b4695e"/>
+  <polygon points="50,2 98,50 50,98 2,50" fill="#a65c52" stroke="#d6ae6c" stroke-width="3"/>
+  <polygon points="50,24 76,50 50,76 24,50" fill="#c48a5c"/>
+  <polygon points="50,38 62,50 50,62 38,50" fill="#a65c52"/>
+  <g fill="#d6ae6c"><circle cx="12" cy="12" r="3"/><circle cx="88" cy="12" r="3"/><circle cx="12" cy="88" r="3"/><circle cx="88" cy="88" r="3"/></g>
+</svg>
