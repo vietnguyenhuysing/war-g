@@ -33,6 +33,7 @@
 | [reference/README.md](reference/README.md) | [reference.html](html/reference.html) | Tham khảo hình ảnh từ game gốc: chỉ có link tới trang ảnh chụp, không chứa file hình |
 | [tham-khao-mobile.md](tham-khao-mobile.md) | [tham-khao-mobile.html](html/tham-khao-mobile.html) | Tham khảo game mobile: các hướng nâng cấp quân, cách làm địch mạnh dần, cách cho cày mà không cày quá tay (Fire Emblem Heroes, Langrisser Mobile, Arknights, Kingdom Rush, AFK Arena, Epic Seven, Blue Archive) và gợi ý cho game mình |
 | [toi-uu-mobile.md](toi-uu-mobile.md) | [toi-uu-mobile.html](html/toi-uu-mobile.html) | Kế hoạch tối ưu để game chạy mát, ít hao pin (số đo hiện tại, việc theo mức ưu tiên, cách đo trên điện thoại thật) và danh sách kiểm tra một game mobile tốt kèm tình trạng hiện tại |
+| [prompt-hinh-quan.md](prompt-hinh-quan.md) | [prompt-hinh-quan.html](html/prompt-hinh-quan.html) | Prompt tạo hình quân bằng AI (bản đầu): phần phong cách chung, phần tránh, mười loài đợt đầu, bảng nhân vật cả bộ, ô sàn gạch bông và nhà |
 | [../CLAUDE.md](../CLAUDE.md) | [quy-tac.html](html/quy-tac.html) | Quy tắc làm việc của dự án |
 
 ## Trang HTML không có file md

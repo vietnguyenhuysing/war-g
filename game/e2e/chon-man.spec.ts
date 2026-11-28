@@ -8,7 +8,7 @@ const mapName = (page: Page) => page.evaluate(() => (window as any).__game.scene
 async function pickStage(page: Page, i: number) {
   await tapMore(page);
   await expectMode(page, 'menu');
-  await tapMenu(page, 2, 5); // "Chọn màn"
+  await tapMenu(page, 2, 6); // "Chọn màn"
   await expectMode(page, 'stages');
   await settle(page);
   // danh sách 10 màn xếp hai cột (D-145): chạm giữa nút thứ i theo chỗ game ghi lại
@@ -70,7 +70,7 @@ test('thắng màn 1 thì có nút sang màn 2', async ({ page }) => {
 test('danh sách màn có đủ 10 màn, nút nằm trong màn hình; chọn được màn 10', async ({ page }) => {
   await openGame(page, '/?ai=1&aiMs=0');
   await tapMore(page);
-  await tapMenu(page, 2, 5);
+  await tapMenu(page, 2, 6);
   await expectMode(page, 'stages');
   const rs = await page.evaluate(() => { const sc = (window as any).__game.scene.getScene('battle'); return { rs: sc.stageRects, L: sc.layoutInfo() }; });
   expect(rs.rs).toHaveLength(10);

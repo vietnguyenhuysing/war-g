@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Nhà nhỏ: thùng carton khoét cửa (thế giới tí hon, I-723). Cờ chủ nhà vẽ bằng code (I-730). -->
+  <ellipse cx="50" cy="90" rx="38" ry="7" fill="#000" opacity="0.18"/>
+  <polygon points="22,30 12,20 30,14 36,26" fill="#d8a96f" stroke="#6e4a25" stroke-width="2.5" stroke-linejoin="round"/>
+  <polygon points="78,30 88,20 70,14 64,26" fill="#d8a96f" stroke="#6e4a25" stroke-width="2.5" stroke-linejoin="round"/>
+  <polygon points="22,30 78,30 70,22 30,22" fill="#5a3b1d" stroke="#6e4a25" stroke-width="2.5" stroke-linejoin="round"/>
+  <rect x="18" y="30" width="64" height="58" fill="#c8955a" stroke="#6e4a25" stroke-width="3" stroke-linejoin="round"/>
+  <rect x="18" y="30" width="64" height="6" fill="#b5834b"/>
+  <rect x="45" y="30" width="10" height="20" fill="#e6d3a8" opacity="0.85"/>
+  <path d="M38 88 V66 Q38 56 50 56 Q62 56 62 66 V88Z" fill="#3e2714" stroke="#6e4a25" stroke-width="2.5"/>
+  <g stroke="#8a6236" stroke-width="2" fill="none" stroke-linecap="round">
+    <path d="M26 46 v8 M23 49 l3 -3 l3 3"/>
+    <path d="M74 46 v8 M71 49 l3 -3 l3 3"/>
+  </g>
+</svg>

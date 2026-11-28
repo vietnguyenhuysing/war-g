@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Đồ đạc: mặt tủ gỗ nhìn từ trên, mặt trước có núm. Nhiều ô liền nhau thành một dãy tủ. -->
+  <rect width="100" height="100" fill="#b07f52"/>
+  <rect width="100" height="5" fill="#c99868"/>
+  <g fill="none" stroke="#97683f" stroke-width="2" stroke-linecap="round">
+    <path d="M4 20 Q30 14 52 21 T98 18"/>
+    <path d="M2 38 Q24 44 50 37 T96 40"/>
+    <path d="M6 56 Q34 50 60 57 T98 54"/>
+    <ellipse cx="70" cy="30" rx="7" ry="3"/>
+  </g>
+  <rect y="70" width="100" height="30" fill="#84592f"/>
+  <rect y="70" width="100" height="3" fill="#5f3e1f"/>
+  <circle cx="50" cy="86" r="4.5" fill="#e3c38c" stroke="#5f3e1f" stroke-width="1.5"/>
+</svg>

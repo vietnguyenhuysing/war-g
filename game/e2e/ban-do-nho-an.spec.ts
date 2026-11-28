@@ -12,7 +12,7 @@ test('mặc định không có bản đồ thu nhỏ; bật trong menu ⋯ thì 
   expect(await shown(page), 'mặc định ẩn').toBe(false);
   await tapMore(page);
   await expectMode(page, 'menu');
-  await tapMenu(page, 0, 5); // "Hiện bản đồ thu nhỏ"
+  await tapMenu(page, 0, 6); // "Hiện bản đồ thu nhỏ"
   await expectMode(page, 'idle');
   expect(await shown(page), 'bật trong menu').toBe(true);
   await page.reload();
@@ -24,7 +24,7 @@ test('mặc định không có bản đồ thu nhỏ; bật trong menu ⋯ thì 
   await expect.poll(() => shown(page), { message: 'tải lại vẫn nhớ' }).toBe(true);
   await tapMore(page);
   await expectMode(page, 'menu');
-  await tapMenu(page, 0, 5); // "Ẩn bản đồ thu nhỏ"
+  await tapMenu(page, 0, 6); // "Ẩn bản đồ thu nhỏ"
   await expectMode(page, 'idle');
   await expect.poll(() => shown(page), { message: 'tắt thì ẩn' }).toBe(false);
 });

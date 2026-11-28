@@ -38,6 +38,7 @@ const PAGES = [
   ['reference/README.md', 'reference.html'],
   ['tham-khao-mobile.md', 'tham-khao-mobile.html'],
   ['toi-uu-mobile.md', 'toi-uu-mobile.html'],
+  ['prompt-hinh-quan.md', 'prompt-hinh-quan.html'],
 ];
 
 const STATUS = {
