@@ -37,7 +37,7 @@ const GROUPS = [
     ['quy-tac.html', 'Quy tắc làm việc', 'dung', ''],
     ['tham-khao-mobile.html', 'Game mobile', 'dung', 'Tra ngày 2026-11-15: nâng cấp, độ khó, cày ở các game mobile; phần gợi ý là đề xuất.'],
     ['toi-uu-mobile.html', 'Tối ưu điện thoại', 'nhap', 'Kế hoạch tối ưu chống nóng máy và danh sách kiểm tra game mobile; việc ưu tiên 1 đã làm (D-115), còn lại là kế hoạch.'],
-    ['prompt-hinh-quan.html', 'Prompt hình quân', 'nhap', 'Bản đầu: prompt tạo hình mười loài đợt đầu bằng AI, theo hướng nhãn dán (I-725, I-726).'],
+    ['prompt-hinh-quan.html', 'Prompt hình quân', 'nhap', 'Prompt đầy đủ tạo hình bằng AI cho 11 quân đang có (mười loài và trùm vùng 1), thêm câu thay cho các tư thế; theo hướng nhãn dán (I-725, I-726).'],
     ['reference.html', 'Tham khảo', 'dung', 'Link ảnh chụp và số liệu của game gốc: quân, sát thương, công trình.'],
   ]],
 ];

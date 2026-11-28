@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Prompt tạo hình quân (bản đầu)</title>
+<title>Prompt tạo hình quân</title>
 <!-- Sinh từ doc/prompt-hinh-quan.md bằng: node tools/gen-doc-html.js. Đừng sửa tay. -->
 <style>
 :root{--bg:#f6f3ea;--ink:#23211c;--muted:#6a6558;--line:#d6cfbc;--panel:#fffdf7;--head:#efe9d9;--link:#1c5cab;--hl:#fff3b0;
@@ -139,89 +139,229 @@ footer{max-width:90%;margin:0 auto;padding:0 16px 32px;color:var(--muted);font-s
 .dl-st a{color:inherit}
 a.dl-code{white-space:nowrap;text-decoration:none;border-bottom:1px dotted currentColor;color:inherit}
 @media (max-width:640px){.dl-find input{width:110px}.dl-find input:focus{width:170px}}
-</style><div class="dl-bar"><nav class="dl-nav" aria-label="Các trang tài liệu"><span class="g">Bắt đầu</span><a href="brainstorm.html" class="home st-dung">★ Brainstorm</a><a href="tong-quan.html" class="st-dung">Tổng quan</a><span class="g">Thiết kế</span><a href="chi-so-dot-dau.html" class="st-dung">Chỉ số đơn vị</a><a href="can-bang.html" class="st-dung">Mục tiêu cân bằng</a><a href="do-kho.html" class="st-dung">Độ khó</a><a href="vung-1.html" class="st-dung">Vùng 1</a><a href="cong-trinh.html" class="st-dung">Công trình</a><a href="nang-cap.html" class="st-nhap">Nâng cấp</a><a href="regions.html" class="st-mot-phan">20 vùng</a><a href="animals.html" class="st-mot-phan">Con vật</a><a href="game-design.html" class="st-mot-phan">Thiết kế tổng</a><a href="units.html" class="st-mot-phan">Binh chủng (kho)</a><a href="gameplay.html" class="st-cu">Gameplay</a><span class="g">Sổ sách</span><a href="ideas.html" class="st-dung">Ý tưởng</a><a href="decisions.html" class="st-dung">Quyết định</a><span class="g">Cách làm</span><a href="roadmap.html" class="st-nhap">Lịch phase</a><a href="design-principles.html" class="st-nhap">Tiêu chí game hay</a><a href="quy-tac.html" class="st-dung">Quy tắc làm việc</a><a href="tham-khao-mobile.html" class="st-dung">Game mobile</a><a href="toi-uu-mobile.html" class="st-nhap">Tối ưu điện thoại</a><a href="prompt-hinh-quan.html" class="on st-nhap" aria-current="page">Prompt hình quân</a><a href="reference.html" class="st-dung">Tham khảo</a></nav><div class="dl-find"><input id="dl-q" type="search" placeholder="Tìm mọi trang…" autocomplete="off" aria-label="Tìm trong mọi trang"><div class="dl-res" id="dl-res" role="listbox"></div></div></div><div class="dl-st st-nhap"><b>Bản nháp</b><span>Bản đầu: prompt tạo hình mười loài đợt đầu bằng AI, theo hướng nhãn dán (I-725, I-726). Đã chốt gì và tìm ở đâu: <a href="tong-quan.html">Tổng quan</a>.</span></div><!--/dl-nav-->
+</style><div class="dl-bar"><nav class="dl-nav" aria-label="Các trang tài liệu"><span class="g">Bắt đầu</span><a href="brainstorm.html" class="home st-dung">★ Brainstorm</a><a href="tong-quan.html" class="st-dung">Tổng quan</a><span class="g">Thiết kế</span><a href="chi-so-dot-dau.html" class="st-dung">Chỉ số đơn vị</a><a href="can-bang.html" class="st-dung">Mục tiêu cân bằng</a><a href="do-kho.html" class="st-dung">Độ khó</a><a href="vung-1.html" class="st-dung">Vùng 1</a><a href="cong-trinh.html" class="st-dung">Công trình</a><a href="nang-cap.html" class="st-nhap">Nâng cấp</a><a href="regions.html" class="st-mot-phan">20 vùng</a><a href="animals.html" class="st-mot-phan">Con vật</a><a href="game-design.html" class="st-mot-phan">Thiết kế tổng</a><a href="units.html" class="st-mot-phan">Binh chủng (kho)</a><a href="gameplay.html" class="st-cu">Gameplay</a><span class="g">Sổ sách</span><a href="ideas.html" class="st-dung">Ý tưởng</a><a href="decisions.html" class="st-dung">Quyết định</a><span class="g">Cách làm</span><a href="roadmap.html" class="st-nhap">Lịch phase</a><a href="design-principles.html" class="st-nhap">Tiêu chí game hay</a><a href="quy-tac.html" class="st-dung">Quy tắc làm việc</a><a href="tham-khao-mobile.html" class="st-dung">Game mobile</a><a href="toi-uu-mobile.html" class="st-nhap">Tối ưu điện thoại</a><a href="prompt-hinh-quan.html" class="on st-nhap" aria-current="page">Prompt hình quân</a><a href="reference.html" class="st-dung">Tham khảo</a></nav><div class="dl-find"><input id="dl-q" type="search" placeholder="Tìm mọi trang…" autocomplete="off" aria-label="Tìm trong mọi trang"><div class="dl-res" id="dl-res" role="listbox"></div></div></div><div class="dl-st st-nhap"><b>Bản nháp</b><span>Prompt đầy đủ tạo hình bằng AI cho 11 quân đang có (mười loài và trùm vùng 1), thêm câu thay cho các tư thế; theo hướng nhãn dán (I-725, I-726). Đã chốt gì và tìm ở đâu: <a href="tong-quan.html">Tổng quan</a>.</span></div><!--/dl-nav-->
 <main>
-<h1>Prompt tạo hình quân (bản đầu)</h1>
-<details class="toc" open><summary>Các phần trong trang</summary><ul><li class="l2"><a href="#1-cach-dung">1. Cách dùng</a></li><li class="l2"><a href="#2-phan-phong-cach-chung-dan-vao-dau-moi-prompt">2. Phần phong cách chung (dán vào đầu mọi prompt)</a></li><li class="l2"><a href="#3-nhung-thu-can-tranh-negative-prompt">3. Những thứ cần tránh (negative prompt)</a></li><li class="l2"><a href="#4-phan-con-vat">4. Phần con vật</a></li><li class="l3"><a href="#kien-trong-nha-bo-binh">Kiến (Trong nhà, bộ binh)</a></li><li class="l3"><a href="#chuot-cong-ngoai-vuon-bo-binh">Chuột cống (Ngoài vườn, bộ binh)</a></li><li class="l3"><a href="#cho-trong-nha-xe-jeep">Chó (Trong nhà, xe jeep)</a></li><li class="l3"><a href="#soc-ngoai-vuon-xe-jeep">Sóc (Ngoài vườn, xe jeep)</a></li><li class="l3"><a href="#meo-trong-nha-xe-tang">Mèo (Trong nhà, xe tăng)</a></li><li class="l3"><a href="#gau-meo-ngoai-vuon-xe-tang">Gấu mèo (Ngoài vườn, xe tăng)</a></li><li class="l3"><a href="#vet-nho-trong-nha-truc-thang">Vẹt nhỏ (Trong nhà, trực thăng)</a></li><li class="l3"><a href="#chim-se-ngoai-vuon-truc-thang">Chim sẻ (Ngoài vườn, trực thăng)</a></li><li class="l3"><a href="#bo-cau-trong-nha-may-bay-van-chuyen">Bồ câu (Trong nhà, máy bay vận chuyển)</a></li><li class="l3"><a href="#ngong-ngoai-vuon-may-bay-van-chuyen">Ngỗng (Ngoài vườn, máy bay vận chuyển)</a></li><li class="l2"><a href="#5-prompt-lam-ca-bo-mot-lan-bang-nhan-vat">5. Prompt làm cả bộ một lần (bảng nhân vật)</a></li><li class="l2"><a href="#6-o-san-va-nha-them-neu-can">6. Ô sàn và nhà (thêm, nếu cần)</a></li></ul></details>
+<h1>Prompt tạo hình quân</h1>
+<details class="toc" open><summary>Các phần trong trang</summary><ul><li class="l2"><a href="#1-cach-dung">1. Cách dùng</a></li><li class="l2"><a href="#2-phan-phong-cach-chung">2. Phần phong cách chung</a></li><li class="l2"><a href="#3-nhung-thu-can-tranh">3. Những thứ cần tránh</a></li><li class="l2"><a href="#4-prompt-day-du-tung-quan">4. Prompt đầy đủ từng quân</a></li><li class="l3"><a href="#kien-kien-trong-nha-bo-binh">Kiến · <code>kien</code> · Trong nhà, bộ binh</a></li><li class="l3"><a href="#chuot-cong-chuot-cong-ngoai-vuon-bo-binh">Chuột cống · <code>chuot-cong</code> · Ngoài vườn, bộ binh</a></li><li class="l3"><a href="#cho-cho-trong-nha-xe-jeep">Chó · <code>cho</code> · Trong nhà, xe jeep</a></li><li class="l3"><a href="#soc-soc-ngoai-vuon-xe-jeep">Sóc · <code>soc</code> · Ngoài vườn, xe jeep</a></li><li class="l3"><a href="#meo-meo-trong-nha-xe-tang">Mèo · <code>meo</code> · Trong nhà, xe tăng</a></li><li class="l3"><a href="#gau-meo-gau-meo-ngoai-vuon-xe-tang">Gấu mèo · <code>gau-meo</code> · Ngoài vườn, xe tăng</a></li><li class="l3"><a href="#vet-nho-vet-trong-nha-truc-thang">Vẹt nhỏ · <code>vet</code> · Trong nhà, trực thăng</a></li><li class="l3"><a href="#chim-se-chim-se-ngoai-vuon-truc-thang">Chim sẻ · <code>chim-se</code> · Ngoài vườn, trực thăng</a></li><li class="l3"><a href="#bo-cau-bo-cau-trong-nha-may-bay-van-chuyen">Bồ câu · <code>bo-cau</code> · Trong nhà, máy bay vận chuyển</a></li><li class="l3"><a href="#ngong-ngong-ngoai-vuon-may-bay-van-chuyen">Ngỗng · <code>ngong</code> · Ngoài vườn, máy bay vận chuyển</a></li><li class="l3"><a href="#gau-meo-dau-dan-gau-meo-dau-dan-ngoai-vuon-trum-vung-1">Gấu mèo đầu đàn · <code>gau-meo-dau-dan</code> · Ngoài vườn, trùm vùng 1</a></li><li class="l2"><a href="#5-tu-the-khac">5. Tư thế khác</a></li><li class="l2"><a href="#6-prompt-lam-ca-bo-mot-lan-bang-nhan-vat">6. Prompt làm cả bộ một lần (bảng nhân vật)</a></li><li class="l2"><a href="#7-o-san-va-nha-them-neu-can">7. Ô sàn và nhà (thêm, nếu cần)</a></li></ul></details>
 
-<p>Bộ prompt để đưa vào công cụ tạo hình bằng AI (Midjourney, DALL·E, Stable Diffusion, Gemini, ...), lấy hình ban đầu cho mười loài của đợt đầu (<a class="code" href="decisions.html#D-042">D-042</a>). Hình làm ra dùng để thử cảm giác và làm khuôn cho hoạ sĩ, chưa phải hình cuối.</p>
+<p>Bộ prompt để đưa vào công cụ tạo hình bằng AI (Midjourney, DALL·E, Stable Diffusion, Gemini, ...), lấy hình ban đầu cho mọi quân đang có trong game: mười loài đợt đầu (<a class="code" href="decisions.html#D-042">D-042</a>) và trùm vùng 1. Hình làm ra dùng để thử cảm giác và làm khuôn cho hoạ sĩ, chưa phải hình cuối.</p>
 <p>Prompt viết bằng tiếng Anh vì các công cụ tạo hình hiểu tiếng Anh tốt nhất. Mỗi prompt có lời giải thích tiếng Việt ở trên.</p>
-<p>Hướng hình ảnh theo các ý <a class="code" href="ideas.html#I-722">I-722</a> đến <a class="code" href="ideas.html#I-737">I-737</a> trong <a href="ideas.html">Sổ ý tưởng</a>: quân kiểu nhãn dán có viền trắng dày (<a class="code" href="ideas.html#I-725">I-725</a>), hình phẳng nét viền đậm (<a class="code" href="ideas.html#I-726">I-726</a>), hai phe khác nhau cả màu lẫn dáng (<a class="code" href="ideas.html#I-727">I-727</a>), đồ nghề làm từ đồ gia dụng (<a class="code" href="ideas.html#I-205">I-205</a>, <a class="code" href="ideas.html#I-378">I-378</a>).</p>
+<p>Hướng hình ảnh theo các ý <a class="code" href="ideas.html#I-722">I-722</a> đến <a class="code" href="ideas.html#I-739">I-739</a> trong <a href="ideas.html">Sổ ý tưởng</a>: quân kiểu nhãn dán có viền trắng dày (<a class="code" href="ideas.html#I-725">I-725</a>), hình phẳng nét viền đậm (<a class="code" href="ideas.html#I-726">I-726</a>), hai phe khác nhau cả màu lẫn dáng (<a class="code" href="ideas.html#I-727">I-727</a>), đồ nghề làm từ đồ gia dụng (<a class="code" href="ideas.html#I-205">I-205</a>, <a class="code" href="ideas.html#I-378">I-378</a>), bị hạ không chết thảm (<a class="code" href="ideas.html#I-383">I-383</a>).</p>
 <h2 id="1-cach-dung"><a class="anchor" href="#1-cach-dung">#</a>1. Cách dùng</h2>
-<ol><li>Ghép <strong>phần phong cách chung</strong> (mục 2) với <strong>phần con vật</strong> (mục 4). Phần chung giữ nguyên ở mọi hình để các con trông như cùng một bộ.</li><li>Công cụ nào có ô &quot;negative prompt&quot; thì dán mục 3 vào đó. Công cụ không có ô này (DALL·E, Gemini) thì thêm câu &quot;Avoid: ...&quot; ở cuối prompt.</li><li>Tạo xong con đầu tiên mà ưng thì giữ lại seed, hoặc đưa hình đó vào làm hình mẫu (Midjourney: <code>--sref</code> hoặc <code>--cref</code>), rồi mới tạo các con sau.</li><li>Thử độ dễ đọc: thu hình về cỡ 48 x 48 điểm ảnh (cỡ một ô trên điện thoại) rồi chuyển sang đen trắng. Vẫn nhận ra con gì, phe nào thì giữ (<a class="code" href="ideas.html#I-722">I-722</a>).</li><li>Màu phe nằm ở khăn quàng, mũ nắp chai và đế tròn. Nên tạo mỗi con một bản, để màu phe dễ tô lại bằng code. Lúc đầu chỉ cần một bản màu, sau này đổi màu sau.</li></ol>
-<h2 id="2-phan-phong-cach-chung-dan-vao-dau-moi-prompt"><a class="anchor" href="#2-phan-phong-cach-chung-dan-vao-dau-moi-prompt">#</a>2. Phần phong cách chung (dán vào đầu mọi prompt)</h2>
+<ol><li>Mục 4 là <strong>prompt đầy đủ</strong>: mỗi quân một khối, chép nguyên khối dán vào công cụ là dùng được. Các khối đã gồm sẵn phần phong cách chung, phần phe và phần cần tránh.</li><li>Công cụ nào có ô &quot;negative prompt&quot; (Stable Diffusion, Leonardo) thì cắt câu &quot;Avoid: ...&quot; ở cuối khối sang ô đó. Midjourney thì đổi câu đó thành <code>--no</code> rồi thêm <code>--ar 1:1</code> ở cuối.</li><li>Tạo xong con đầu tiên mà ưng thì giữ lại seed, hoặc đưa hình đó vào làm hình mẫu (Midjourney: <code>--sref</code> và <code>--cref</code>; ChatGPT, Gemini: gửi kèm hình và nói &quot;same style as this image&quot;), rồi mới tạo các con sau. Nên làm Kiến trước vì đó là quân người chơi gặp đầu tiên.</li><li>Thử độ dễ đọc: thu hình về cỡ 48 x 48 điểm ảnh (cỡ một ô trên điện thoại) rồi chuyển sang đen trắng. Vẫn nhận ra con gì, phe nào thì giữ (<a class="code" href="ideas.html#I-722">I-722</a>).</li><li>Muốn thêm tư thế (đánh, né, bị hạ, ngủ gật) thì xem mục 5.</li><li>Hình ưng thì gửi mình, đặt tên theo mã loài (ghi ở đầu mỗi khối, ví dụ <code>kien</code>, <code>chuot-cong</code>). Mình gắn vào game thay cho hình thử trong <code>game/public/art/</code>.</li></ol>
+<h2 id="2-phan-phong-cach-chung"><a class="anchor" href="#2-phan-phong-cach-chung">#</a>2. Phần phong cách chung</h2>
+<p>Đã có sẵn trong mọi khối ở mục 4. Để riêng ở đây cho dễ sửa: muốn đổi nét vẽ thì sửa đoạn này rồi thay vào cả bộ.</p>
 <pre><code>Cute funny cartoon game unit sticker, flat vector illustration, bold dark outline,
 thick white sticker border around the whole character, simple cel shading with one shadow tone,
 3/4 top-down view seen from slightly above, character centered and filling the frame,
 chunky readable silhouette, big expressive face, slightly goofy and mischievous,
 tiny soldier made from household items, plain transparent background, no text,
-mobile strategy game asset, consistent style, high contrast</code></pre>
-<p>Muốn trông Trong nhà hay Ngoài vườn thì thêm một trong hai đoạn sau.</p>
-<p><strong>Phe Trong nhà:</strong> đồ gia dụng mới, bóng, gọn gàng, dáng tròn; màu ấm.</p>
-<pre><code>clean shiny new household gear, neat rounded shapes, warm cozy colors, blue bandana</code></pre>
-<p><strong>Phe Ngoài vườn:</strong> đồ nhặt về, chắp vá bằng dây thun, băng keo; dáng lởm chởm; màu đất và lá.</p>
-<pre><code>scavenged patched-up gear held together with rubber bands and duct tape, scrappy jagged shapes,
-earthy brown and leaf green colors, green leaf bandana</code></pre>
-<h2 id="3-nhung-thu-can-tranh-negative-prompt"><a class="anchor" href="#3-nhung-thu-can-tranh-negative-prompt">#</a>3. Những thứ cần tránh (negative prompt)</h2>
-<pre><code>realistic, photo, 3d render, gore, blood, scary, text, letters, watermark, logo,
-busy background, scenery, multiple characters, cropped, blurry, thin lines, tiny details</code></pre>
+mobile strategy game asset, consistent style, high contrast.</code></pre>
+<p><strong>Phe Trong nhà:</strong> đồ gia dụng mới, bóng, gọn gàng, dáng tròn; màu ấm; màu phe là xanh dương (#3d7be0, như trong game).</p>
+<pre><code>Indoor team: clean shiny new household gear, neat rounded shapes, warm cozy colors,
+royal blue team color on the helmet or bandana.</code></pre>
+<p><strong>Phe Ngoài vườn:</strong> đồ nhặt về, chắp vá bằng dây thun, băng keo; dáng lởm chởm; màu đất và lá; màu phe là xanh lá (#4f9d47).</p>
+<pre><code>Garden team: scavenged patched-up gear held together with rubber bands and duct tape,
+scrappy jagged shapes, earthy brown and leaf green colors, leaf green team color on a bandana.</code></pre>
+<h2 id="3-nhung-thu-can-tranh"><a class="anchor" href="#3-nhung-thu-can-tranh">#</a>3. Những thứ cần tránh</h2>
+<pre><code>Avoid: realistic, photo, 3d render, gore, blood, scary, text, letters, watermark, logo,
+busy background, scenery, cropped, blurry, thin lines, tiny details.</code></pre>
+<p>Quân vẽ một con thì thêm <code>multiple characters</code> vào danh sách tránh. Quân vẽ thành nhóm (kiến, chim sẻ) thì không thêm.</p>
 <p>Không ghi tên game khác hay tên hoạ sĩ vào prompt: hình phải là của mình (<a class="code" href="decisions.html#D-008">D-008</a>).</p>
-<h2 id="4-phan-con-vat"><a class="anchor" href="#4-phan-con-vat">#</a>4. Phần con vật</h2>
-<h3 id="kien-trong-nha-bo-binh"><a class="anchor" href="#kien-trong-nha-bo-binh">#</a>Kiến (Trong nhà, bộ binh)</h3>
-<p>Chăm chỉ, kỷ luật. Đội đông, nên hình là một nhóm 3 con xếp hàng, con đầu to nhất.</p>
-<pre><code>a squad of three tiny ants marching in a line, disciplined and serious, wearing bottle-cap helmets,
-carrying little backpacks and toy rifles, the front ant saluting</code></pre>
-<h3 id="chuot-cong-ngoai-vuon-bo-binh"><a class="anchor" href="#chuot-cong-ngoai-vuon-bo-binh">#</a>Chuột cống (Ngoài vườn, bộ binh)</h3>
-<p>Ranh mãnh, nhanh, ít con mà đánh mạnh. Một con to, trông lì.</p>
-<pre><code>a sly street rat with a crooked grin, wearing a torn sock as a scarf and a tin-can helmet,
-holding a slingshot loaded with a bottle cap, crouching ready to pounce</code></pre>
-<h3 id="cho-trong-nha-xe-jeep"><a class="anchor" href="#cho-trong-nha-xe-jeep">#</a>Chó (Trong nhà, xe jeep)</h3>
-<p>Trung thành, nóng tính. Xe trinh sát là xe máy đồ chơi gắn súng bắn nước (<a class="code" href="ideas.html#I-378">I-378</a>).</p>
-<pre><code>an excited small dog riding a shiny red toy motorbike with a water squirt gun mounted on the front,
-ears flapping in the wind, barking happily</code></pre>
-<h3 id="soc-ngoai-vuon-xe-jeep"><a class="anchor" href="#soc-ngoai-vuon-xe-jeep">#</a>Sóc (Ngoài vườn, xe jeep)</h3>
-<p>Nhanh nhảu, hay quên. Xe nhặt về, bắn hạt dẻ.</p>
-<pre><code>a hyperactive squirrel driving an old patched toy scooter held together with tape,
-with a slingshot turret that shoots acorns, cheeks stuffed with nuts</code></pre>
-<h3 id="meo-trong-nha-xe-tang"><a class="anchor" href="#meo-trong-nha-xe-tang">#</a>Mèo (Trong nhà, xe tăng)</h3>
-<p>Kiêu, lười. Ngồi chễm chệ trên robot hút bụi gắn pháo (<a class="code" href="decisions.html#D-013">D-013</a>).</p>
-<pre><code>a smug lazy cat sitting on top of a round robot vacuum cleaner that has a small cannon attached,
-paw on a game controller, half-closed bored eyes</code></pre>
-<h3 id="gau-meo-ngoai-vuon-xe-tang"><a class="anchor" href="#gau-meo-ngoai-vuon-xe-tang">#</a>Gấu mèo (Ngoài vườn, xe tăng)</h3>
-<p>Khéo tay, mê lục thùng rác. Xe tăng chắp vá từ rác, nặng và trâu.</p>
-<pre><code>a crafty raccoon in a junk tank built from a dented trash can on rubber wheels,
-with a paper-towel-tube cannon, goggles on its head, wrench in hand</code></pre>
-<h3 id="vet-nho-trong-nha-truc-thang"><a class="anchor" href="#vet-nho-trong-nha-truc-thang">#</a>Vẹt nhỏ (Trong nhà, trực thăng)</h3>
-<p>Lắm mồm, nhại lời chỉ huy, bắn liên thanh.</p>
-<pre><code>a chatty little parakeet flying a toy helicopter made from a small desk fan,
-squawking with its beak wide open, tiny propeller spinning</code></pre>
-<h3 id="chim-se-ngoai-vuon-truc-thang"><a class="anchor" href="#chim-se-ngoai-vuon-truc-thang">#</a>Chim sẻ (Ngoài vườn, trực thăng)</h3>
-<p>Ồn ào, đông như chợ, lái máy bay giấy. Hình là nhóm 3 con chen nhau.</p>
-<pre><code>three noisy sparrows squeezed together on a folded newspaper glider with a bent straw propeller,
-squabbling over a breadcrumb</code></pre>
-<h3 id="bo-cau-trong-nha-may-bay-van-chuyen"><a class="anchor" href="#bo-cau-trong-nha-may-bay-van-chuyen">#</a>Bồ câu (Trong nhà, máy bay vận chuyển)</h3>
-<p>Tò mò, mê tin đồn. Máy bay đồ chơi bằng xốp, có chỗ chở một đội kiến (<a class="code" href="decisions.html#D-144">D-144</a>).</p>
-<pre><code>a gossipy pigeon wearing pilot goggles flying a white foam toy airplane,
-with a small cargo seat in the back, looking around curiously</code></pre>
-<h3 id="ngong-ngoai-vuon-may-bay-van-chuyen"><a class="anchor" href="#ngong-ngoai-vuon-may-bay-van-chuyen">#</a>Ngỗng (Ngoài vườn, máy bay vận chuyển)</h3>
-<p>Hung dữ, không sợ ai. Máy bay chắp vá.</p>
-<pre><code>an angry fierce goose flying a patched-up cardboard airplane with tape on the wings,
-honking aggressively, neck stretched forward</code></pre>
-<h2 id="5-prompt-lam-ca-bo-mot-lan-bang-nhan-vat"><a class="anchor" href="#5-prompt-lam-ca-bo-mot-lan-bang-nhan-vat">#</a>5. Prompt làm cả bộ một lần (bảng nhân vật)</h2>
-<p>Dùng khi muốn mười con cùng nét vẽ ngay từ đầu. Hình ra sẽ nhỏ hơn, hợp để chọn hướng chứ chưa dùng được ngay.</p>
+<h2 id="4-prompt-day-du-tung-quan"><a class="anchor" href="#4-prompt-day-du-tung-quan">#</a>4. Prompt đầy đủ từng quân</h2>
+<p>Mỗi quân trên bản đồ hiện 1 đến 3 con đại diện, không vẽ đủ số con (<a class="code" href="ideas.html#I-226">I-226</a>). Quân đông thì vẽ nhóm 3 con, quân ít con thì vẽ 1 con.</p>
+<h3 id="kien-kien-trong-nha-bo-binh"><a class="anchor" href="#kien-kien-trong-nha-bo-binh">#</a>Kiến · <code>kien</code> · Trong nhà, bộ binh</h3>
+<p>30 con mỗi đội, rẻ, chiếm nhà nhanh, yếu khi đánh tay đôi (<a class="code" href="decisions.html#D-053">D-053</a>). Chăm chỉ, kỷ luật, đi đâu cũng xếp hàng. Vẽ nhóm 3 con xếp hàng, con đầu to nhất và đang chào. Mũ nắp chai màu phe, ba lô, súng đồ chơi.</p>
+<pre><code>Cute funny cartoon game unit sticker, flat vector illustration, bold dark outline,
+thick white sticker border around the whole group, simple cel shading with one shadow tone,
+3/4 top-down view seen from slightly above, group centered and filling the frame,
+chunky readable silhouette, big expressive faces, slightly goofy, plain transparent background, no text,
+mobile strategy game asset, consistent style, high contrast.
+Indoor team: clean shiny new household gear, neat rounded shapes, warm cozy colors,
+royal blue team color on the helmets.
+Subject: a squad of three tiny dark red-brown ants marching in a tight line, disciplined and serious,
+each wearing a royal blue bottle-cap helmet with crimped edges, carrying a little backpack
+and an orange-tipped toy rifle; the front ant is bigger, standing proudly and saluting,
+antennae poking out through holes in the helmet, big round white eyes.
+Avoid: realistic, photo, 3d render, gore, blood, scary, text, letters, watermark, logo,
+busy background, scenery, cropped, blurry, thin lines, tiny details.</code></pre>
+<h3 id="chuot-cong-chuot-cong-ngoai-vuon-bo-binh"><a class="anchor" href="#chuot-cong-chuot-cong-ngoai-vuon-bo-binh">#</a>Chuột cống · <code>chuot-cong</code> · Ngoài vườn, bộ binh</h3>
+<p>20 con, đắt hơn kiến, đánh mạnh: một đội chuột hạ được hai đội kiến (<a class="code" href="decisions.html#D-053">D-053</a>). Ranh mãnh, nhanh, thuộc mọi đường cống. Vẽ 1 con to, trông lì, cười nhếch mép.</p>
+<pre><code>Cute funny cartoon game unit sticker, flat vector illustration, bold dark outline,
+thick white sticker border around the whole character, simple cel shading with one shadow tone,
+3/4 top-down view seen from slightly above, character centered and filling the frame,
+chunky readable silhouette, big expressive face, slightly goofy and mischievous,
+plain transparent background, no text, mobile strategy game asset, consistent style, high contrast.
+Garden team: scavenged patched-up gear held together with rubber bands and duct tape,
+scrappy jagged shapes, earthy brown and leaf green colors, leaf green team color on a bandana.
+Subject: a sly chunky grey street rat with a crooked toothy grin and one raised eyebrow,
+big round pink ears, long pink tail curling behind, a leaf green bandana tied around its neck,
+a dented tin-can helmet with a leaf stuck on top, holding a wooden slingshot
+loaded with a bottle cap, crouching low and ready to pounce, tough street-fighter attitude.
+Avoid: realistic, photo, 3d render, gore, blood, scary, text, letters, watermark, logo,
+busy background, scenery, multiple characters, cropped, blurry, thin lines, tiny details.</code></pre>
+<h3 id="cho-cho-trong-nha-xe-jeep"><a class="anchor" href="#cho-cho-trong-nha-xe-jeep">#</a>Chó · <code>cho</code> · Trong nhà, xe jeep</h3>
+<p>Xe trinh sát, có 4 con. Trung thành, nóng tính, thấy gì lạ là sủa. Xe là xe máy đồ chơi gắn súng bắn nước (<a class="code" href="ideas.html#I-378">I-378</a>).</p>
+<pre><code>Cute funny cartoon game unit sticker, flat vector illustration, bold dark outline,
+thick white sticker border around the whole vehicle and rider, simple cel shading with one shadow tone,
+3/4 top-down view seen from slightly above, vehicle centered and filling the frame,
+chunky readable silhouette, big expressive face, slightly goofy,
+plain transparent background, no text, mobile strategy game asset, consistent style, high contrast.
+Indoor team: clean shiny new household gear, neat rounded shapes, warm cozy colors,
+royal blue team color on the bandana and the motorbike.
+Subject: an excited small tan dog with floppy ears riding a shiny royal blue plastic toy motorbike
+with chunky wheels, a big water squirt gun mounted on the handlebars, a royal blue bandana around its neck,
+ears flapping in the wind, mouth open barking happily, tongue out, leaning forward at speed.
+Avoid: realistic, photo, 3d render, gore, blood, scary, text, letters, watermark, logo,
+busy background, scenery, multiple characters, cropped, blurry, thin lines, tiny details.</code></pre>
+<h3 id="soc-soc-ngoai-vuon-xe-jeep"><a class="anchor" href="#soc-soc-ngoai-vuon-xe-jeep">#</a>Sóc · <code>soc</code> · Ngoài vườn, xe jeep</h3>
+<p>Xe trinh sát của phe vườn, nhẹ và nhanh, có 6 con. Nhanh nhảu, hay quên chỗ giấu hạt. Xe nhặt về, chắp vá, bắn hạt dẻ.</p>
+<pre><code>Cute funny cartoon game unit sticker, flat vector illustration, bold dark outline,
+thick white sticker border around the whole vehicle and rider, simple cel shading with one shadow tone,
+3/4 top-down view seen from slightly above, vehicle centered and filling the frame,
+chunky readable silhouette, big expressive face, slightly goofy and mischievous,
+plain transparent background, no text, mobile strategy game asset, consistent style, high contrast.
+Garden team: scavenged patched-up gear held together with rubber bands and duct tape,
+scrappy jagged shapes, earthy brown and leaf green colors, leaf green team color on a bandana.
+Subject: a hyperactive orange-brown squirrel with a huge fluffy tail, cheeks stuffed with nuts,
+driving an old scratched toy scooter patched with duct tape and rubber bands,
+a slingshot turret on the front loaded with an acorn, a leaf green bandana,
+wide excited eyes, one paw waving, a few acorns bouncing out of a basket on the back.
+Avoid: realistic, photo, 3d render, gore, blood, scary, text, letters, watermark, logo,
+busy background, scenery, multiple characters, cropped, blurry, thin lines, tiny details.</code></pre>
+<h3 id="meo-meo-trong-nha-xe-tang"><a class="anchor" href="#meo-meo-trong-nha-xe-tang">#</a>Mèo · <code>meo</code> · Trong nhà, xe tăng</h3>
+<p>Xe tăng nhanh và mạnh, bước 4, giá 5.000 (<a class="code" href="decisions.html#D-070">D-070</a>). Kiêu, lười, nhưng đã chạy thì không ai theo kịp. Hình đã chốt từ đầu: mèo ngồi robot hút bụi gắn pháo (<a class="code" href="decisions.html#D-013">D-013</a>).</p>
+<pre><code>Cute funny cartoon game unit sticker, flat vector illustration, bold dark outline,
+thick white sticker border around the whole vehicle and rider, simple cel shading with one shadow tone,
+3/4 top-down view seen from slightly above, vehicle centered and filling the frame,
+chunky readable silhouette, big expressive face, slightly goofy,
+plain transparent background, no text, mobile strategy game asset, consistent style, high contrast.
+Indoor team: clean shiny new household gear, neat rounded shapes, warm cozy colors,
+royal blue team color on the robot vacuum shell.
+Subject: a smug lazy orange tabby cat lounging on top of a shiny round royal blue robot vacuum cleaner,
+a small chunky cannon mounted on the front of the vacuum, the cat holds a game controller in one paw,
+half-closed bored eyes and a little smirk, tail hanging over the side,
+the vacuum's brushes spinning and a small dust cloud behind it.
+Avoid: realistic, photo, 3d render, gore, blood, scary, text, letters, watermark, logo,
+busy background, scenery, multiple characters, cropped, blurry, thin lines, tiny details.</code></pre>
+<h3 id="gau-meo-gau-meo-ngoai-vuon-xe-tang"><a class="anchor" href="#gau-meo-gau-meo-ngoai-vuon-xe-tang">#</a>Gấu mèo · <code>gau-meo</code> · Ngoài vườn, xe tăng</h3>
+<p>Xe tăng trâu, chậm, bước 3, giá 6.000 (<a class="code" href="decisions.html#D-070">D-070</a>). Khéo tay, mê lục thùng rác, chế được mọi thứ. Xe tăng chắp vá từ rác, nhìn nặng nề hơn xe của mèo.</p>
+<pre><code>Cute funny cartoon game unit sticker, flat vector illustration, bold dark outline,
+thick white sticker border around the whole vehicle and rider, simple cel shading with one shadow tone,
+3/4 top-down view seen from slightly above, vehicle centered and filling the frame,
+chunky heavy readable silhouette, big expressive face, slightly goofy and mischievous,
+plain transparent background, no text, mobile strategy game asset, consistent style, high contrast.
+Garden team: scavenged patched-up gear held together with rubber bands and duct tape,
+scrappy jagged shapes, earthy brown and leaf green colors, leaf green team color on a bandana.
+Subject: a crafty raccoon with a black eye mask sitting in a heavy junk tank built from a dented metal trash can
+on mismatched bottle-cap wheels and a rubber-band track, a paper-towel-tube cannon on top,
+patches of duct tape and a banana peel stuck on the side, the raccoon wears welding goggles
+pushed up on its head and a leaf green bandana, holding a wrench, proud inventor grin.
+Avoid: realistic, photo, 3d render, gore, blood, scary, text, letters, watermark, logo,
+busy background, scenery, multiple characters, cropped, blurry, thin lines, tiny details.</code></pre>
+<h3 id="vet-nho-vet-trong-nha-truc-thang"><a class="anchor" href="#vet-nho-vet-trong-nha-truc-thang">#</a>Vẹt nhỏ · <code>vet</code> · Trong nhà, trực thăng</h3>
+<p>Trực thăng: bay qua mọi địa hình, có 3 con. Lắm mồm, thích nhại lại lời chỉ huy; nói liên thanh, bắn cũng liên thanh.</p>
+<pre><code>Cute funny cartoon game unit sticker, flat vector illustration, bold dark outline,
+thick white sticker border around the whole aircraft and rider, simple cel shading with one shadow tone,
+3/4 top-down view seen from slightly above, aircraft centered and filling the frame,
+chunky readable silhouette, big expressive face, slightly goofy,
+plain transparent background, no text, mobile strategy game asset, consistent style, high contrast.
+Indoor team: clean shiny new household gear, neat rounded shapes, warm cozy colors,
+royal blue team color on the helicopter body.
+Subject: a chatty little green parakeet piloting a toy helicopter made from a small royal blue desk fan,
+the fan blades spinning on top as the rotor, a tiny toy machine gun under the nose,
+the parakeet squawking with its beak wide open, a small pilot headset on its head,
+motion lines around the rotor, a soft shadow on the ground far below to show it is flying.
+Avoid: realistic, photo, 3d render, gore, blood, scary, text, letters, watermark, logo,
+busy background, scenery, multiple characters, cropped, blurry, thin lines, tiny details.</code></pre>
+<h3 id="chim-se-chim-se-ngoai-vuon-truc-thang"><a class="anchor" href="#chim-se-chim-se-ngoai-vuon-truc-thang">#</a>Chim sẻ · <code>chim-se</code> · Ngoài vườn, trực thăng</h3>
+<p>Trực thăng của phe vườn, 10 con, đông như chợ. Ồn ào, lanh lợi, thích tranh ăn, lái máy bay giấy. Vẽ nhóm 3 con chen nhau.</p>
+<pre><code>Cute funny cartoon game unit sticker, flat vector illustration, bold dark outline,
+thick white sticker border around the whole group and aircraft, simple cel shading with one shadow tone,
+3/4 top-down view seen from slightly above, group centered and filling the frame,
+chunky readable silhouette, big expressive faces, slightly goofy and mischievous,
+plain transparent background, no text, mobile strategy game asset, consistent style, high contrast.
+Garden team: scavenged patched-up gear held together with rubber bands and duct tape,
+scrappy jagged shapes, earthy brown and leaf green colors, leaf green team color on bandanas.
+Subject: three noisy little brown sparrows squeezed together on a folded newspaper glider
+with a bent drinking-straw propeller and taped wings, each with a tiny leaf green bandana,
+two of them squabbling over a breadcrumb while the third steers, feathers flying,
+a soft shadow on the ground far below to show they are flying.
+Avoid: realistic, photo, 3d render, gore, blood, scary, text, letters, watermark, logo,
+busy background, scenery, cropped, blurry, thin lines, tiny details.</code></pre>
+<h3 id="bo-cau-bo-cau-trong-nha-may-bay-van-chuyen"><a class="anchor" href="#bo-cau-bo-cau-trong-nha-may-bay-van-chuyen">#</a>Bồ câu · <code>bo-cau</code> · Trong nhà, máy bay vận chuyển</h3>
+<p>Máy bay vận chuyển: không đánh, chở 1 đội bộ binh (<a class="code" href="decisions.html#D-144">D-144</a>), có 2 con. Tò mò, mê tin đồn, thuộc mọi mái nhà trong phố. Máy bay đồ chơi bằng xốp có ghế chở phía sau.</p>
+<pre><code>Cute funny cartoon game unit sticker, flat vector illustration, bold dark outline,
+thick white sticker border around the whole aircraft and rider, simple cel shading with one shadow tone,
+3/4 top-down view seen from slightly above, aircraft centered and filling the frame,
+chunky readable silhouette, big expressive face, slightly goofy,
+plain transparent background, no text, mobile strategy game asset, consistent style, high contrast.
+Indoor team: clean shiny new household gear, neat rounded shapes, warm cozy colors,
+royal blue team color on the airplane wings.
+Subject: a plump grey pigeon with iridescent neck feathers wearing round pilot goggles and a royal blue scarf,
+flying a white foam toy airplane with royal blue wing tips and a red plastic propeller,
+an empty little cargo seat with a seatbelt in the back, the pigeon looking sideways with a curious
+gossipy expression, a soft shadow on the ground far below to show it is flying.
+Avoid: realistic, photo, 3d render, gore, blood, scary, text, letters, watermark, logo,
+busy background, scenery, multiple characters, cropped, blurry, thin lines, tiny details.</code></pre>
+<h3 id="ngong-ngong-ngoai-vuon-may-bay-van-chuyen"><a class="anchor" href="#ngong-ngong-ngoai-vuon-may-bay-van-chuyen">#</a>Ngỗng · <code>ngong</code> · Ngoài vườn, máy bay vận chuyển</h3>
+<p>Máy bay vận chuyển của phe vườn, có 2 con. Hung dữ, không sợ ai, đuổi được cả chó; con vật hung dữ nhất công viên. Máy bay bìa các-tông chắp vá.</p>
+<pre><code>Cute funny cartoon game unit sticker, flat vector illustration, bold dark outline,
+thick white sticker border around the whole aircraft and rider, simple cel shading with one shadow tone,
+3/4 top-down view seen from slightly above, aircraft centered and filling the frame,
+chunky readable silhouette, big expressive face, slightly goofy,
+plain transparent background, no text, mobile strategy game asset, consistent style, high contrast.
+Garden team: scavenged patched-up gear held together with rubber bands and duct tape,
+scrappy jagged shapes, earthy brown and leaf green colors, leaf green team color on a bandana.
+Subject: an angry fierce white goose with an orange beak, neck stretched forward honking aggressively,
+angry eyebrows, a leaf green bandana, flying a patched-up cardboard box airplane with
+duct tape on the wings and a bottle-cap propeller, an empty cargo crate tied on the back with string,
+a soft shadow on the ground far below to show it is flying.
+Avoid: realistic, photo, 3d render, gore, blood, scary, text, letters, watermark, logo,
+busy background, scenery, multiple characters, cropped, blurry, thin lines, tiny details.</code></pre>
+<h3 id="gau-meo-dau-dan-gau-meo-dau-dan-ngoai-vuon-trum-vung-1"><a class="anchor" href="#gau-meo-dau-dan-gau-meo-dau-dan-ngoai-vuon-trum-vung-1">#</a>Gấu mèo đầu đàn · <code>gau-meo-dau-dan</code> · Ngoài vườn, trùm vùng 1</h3>
+<p>Trùm ở màn 10: đứng yên trong ổ, máu rất dày (<a class="code" href="decisions.html#D-066">D-066</a>). Trong game có vương miện để khác gấu mèo thường (<a class="code" href="ideas.html#I-676">I-676</a>). Vẽ to và oai hơn gấu mèo thường, xe tăng rác thành ngai vàng.</p>
+<pre><code>Cute funny cartoon game boss sticker, flat vector illustration, bold dark outline,
+thick white sticker border around the whole vehicle and rider, simple cel shading with one shadow tone,
+3/4 top-down view seen from slightly above, boss centered and filling the frame,
+big heavy imposing readable silhouette, big expressive face, funny rather than scary,
+plain transparent background, no text, mobile strategy game asset, consistent style, high contrast.
+Garden team: scavenged patched-up gear held together with rubber bands and duct tape,
+scrappy jagged shapes, earthy brown and leaf green colors, leaf green team color on a cape.
+Subject: a big fat raccoon king with a black eye mask, wearing a crown made from a golden tuna can
+and a leaf green cape made from a torn plastic bag, lounging on a junk throne-tank
+built from a stack of trash cans and an old office chair on rubber wheels, two paper-towel-tube cannons,
+a chicken drumstick in one paw like a scepter, smug lazy grin, a pile of shiny bottle caps as treasure.
+Avoid: realistic, photo, 3d render, gore, blood, scary, text, letters, watermark, logo,
+busy background, scenery, multiple characters, cropped, blurry, thin lines, tiny details.</code></pre>
+<h2 id="5-tu-the-khac"><a class="anchor" href="#5-tu-the-khac">#</a>5. Tư thế khác</h2>
+<p>Có hình đứng yên ưng rồi thì tạo thêm tư thế: dùng chính hình đó làm hình mẫu (mục 1, bước 3), lấy lại khối prompt của con đó, thay câu cuối của phần &quot;Subject&quot; bằng một trong các câu sau.</p>
+<div class="tw"><table><thead><tr><th>Tư thế</th><th>Dùng khi</th><th>Câu thay vào</th></tr></thead><tbody>
+<tr><td>Đánh</td><td>Khung đánh nhau ngắn (<a class="code" href="ideas.html#I-226">I-226</a>, <a class="code" href="ideas.html#I-731">I-731</a>)</td><td><code>in an attack pose, firing its weapon, recoil, small cartoon muzzle flash and motion lines</code></td></tr>
+<tr><td>Bị đánh</td><td>Bên nhận đòn</td><td><code>getting hit, flinching with squeezed eyes, a few stars and a puff of dust around it</code></td></tr>
+<tr><td>Né</td><td>Né được một phần (<a class="code" href="ideas.html#I-219">I-219</a>)</td><td><code>dodging dramatically, leaning far back in slow motion, wide surprised eyes</code></td></tr>
+<tr><td>Bị hạ, bộ binh</td><td>Đội bị diệt (<a class="code" href="ideas.html#I-383">I-383</a>)</td><td><code>running away in panic waving a tiny white flag, comic sweat drops, no injury</code></td></tr>
+<tr><td>Bị hạ, xe</td><td>Xe bị diệt (<a class="code" href="ideas.html#I-383">I-383</a>)</td><td><code>the vehicle falls apart with wheels popping off, the animal jumps out and runs away, no injury</code></td></tr>
+<tr><td>Bị hạ, máy bay</td><td>Máy bay bị diệt (<a class="code" href="ideas.html#I-383">I-383</a>)</td><td><code>the aircraft spins down trailing cartoon smoke while the animal floats away under a tiny parachute, no injury</code></td></tr>
+<tr><td>Ngủ gật</td><td>Quân đã đi trong lượt (<a class="code" href="ideas.html#I-728">I-728</a>)</td><td><code>sitting down and dozing off, eyes closed, a big cartoon &quot;zzz&quot; bubble drawn without letters, relaxed</code></td></tr>
+<tr><td>Thắng</td><td>Màn hình thắng</td><td><code>celebrating victory, jumping with arms up, confetti made of paper scraps</code></td></tr>
+</tbody></table></div>
+<p>Câu &quot;Avoid&quot; giữ nguyên. Riêng tư thế ngủ gật có bong bóng &quot;zzz&quot;, nên nếu công cụ cứ vẽ chữ thì bỏ bong bóng đi, game tự vẽ chữ z.</p>
+<h2 id="6-prompt-lam-ca-bo-mot-lan-bang-nhan-vat"><a class="anchor" href="#6-prompt-lam-ca-bo-mot-lan-bang-nhan-vat">#</a>6. Prompt làm cả bộ một lần (bảng nhân vật)</h2>
+<p>Dùng khi muốn mười con cùng nét ngay từ đầu. Hình ra sẽ nhỏ hơn, hợp để chọn hướng chứ chưa dùng được ngay.</p>
 <pre><code>Character sheet of 10 cute funny cartoon animal soldiers for a mobile strategy game,
 flat vector, bold outline, thick white sticker border on each, 3/4 top-down view,
 arranged in a 5x2 grid on a plain light background, no text.
-Top row (indoor team, shiny household gear, blue bandanas): ant squad with bottle-cap helmets,
+Top row (indoor team, shiny household gear, royal blue team color): ant squad with bottle-cap helmets,
 dog on a toy motorbike with squirt gun, cat on a robot vacuum with cannon,
 parakeet in a desk-fan helicopter, pigeon in a foam toy airplane.
-Bottom row (garden team, scavenged taped gear, green leaf bandanas): street rat with slingshot,
+Bottom row (garden team, scavenged taped gear, leaf green bandanas): street rat with slingshot,
 squirrel on a taped scooter with acorn launcher, raccoon in a trash-can tank,
 sparrows on a newspaper glider, goose in a cardboard plane.</code></pre>
-<h2 id="6-o-san-va-nha-them-neu-can"><a class="anchor" href="#6-o-san-va-nha-them-neu-can">#</a>6. Ô sàn và nhà (thêm, nếu cần)</h2>
+<h2 id="7-o-san-va-nha-them-neu-can"><a class="anchor" href="#7-o-san-va-nha-them-neu-can">#</a>7. Ô sàn và nhà (thêm, nếu cần)</h2>
 <p>Sàn phải nhạt màu, ít tương phản để quân nổi lên trên (<a class="code" href="ideas.html#I-722">I-722</a>).</p>
 <pre><code>seamless square floor tile, traditional Vietnamese encaustic cement tile pattern,
-muted faded cream and terracotta colors, low contrast, flat vector, top-down view, no text</code></pre>
+muted faded cream and pale terracotta colors, low contrast, flat vector, top-down view, no text</code></pre>
 <pre><code>small cardboard box house with a door cut into the side and a popsicle-stick flag on top,
 cute cartoon game building, flat vector, bold outline, 3/4 top-down view, transparent background</code></pre>
 </main>
