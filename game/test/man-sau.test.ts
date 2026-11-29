@@ -381,3 +381,24 @@ describe('câu nhắc không báo trước địch tới (D-193)', () => {
     for (const m of [man6, man9]) for (const h of m.hints ?? []) if (h.round > 1) expect(late(m).has(h.round), `${m.id} vòng ${h.round}`).toBe(true);
   });
 });
+
+describe('quân vào trận muộn chờ vòng sau mới đi và đánh (D-194)', () => {
+  it('màn 6: chim sẻ tới ở vòng 3 thì đứng yên lượt đó, kể cả khi máy chơi; vòng 4 mới đi được', () => {
+    const s = newGame(man6);
+    s.round = 3; s.side = 'ngoai-vuon';
+    startTurn(s);
+    const birds = s.units.filter(u => u.sp === 'chim-se');
+    expect(birds).toHaveLength(2);
+    expect(birds.every(u => u.done), 'vừa tới thì đã hết lượt').toBe(true);
+    s.units = s.units.filter(u => u.side === 'trong-nha' || birds.includes(u)); // chỉ còn hai con vừa tới bên địch
+    s.food['ngoai-vuon'] = 0; // máy không gọi thêm quân
+    const at = birds.map(u => [u.x, u.y]), hp = s.units.filter(u => u.side === 'trong-nha').map(u => u.hp);
+    runAiTurn(s, seeded(1));
+    const ids = birds.map(u => u.uid), after = s.units.filter(u => ids.includes(u.uid)); // máy có thể gọi thêm chim sẻ mới: chỉ xét hai con vừa tới
+    expect(after.map(u => [u.x, u.y]), 'máy không dời chim sẻ vừa tới').toEqual(at);
+    expect(s.units.filter(u => u.side === 'trong-nha').map(u => u.hp), 'chim sẻ vừa tới không đánh ai').toEqual(hp);
+    startTurn(s); endTurn(s); startTurn(s); // máy đã hết lượt (runAiTurn): lượt người chơi vòng 4, rồi lượt máy vòng 4
+    expect(s.round).toBe(4);
+    expect(s.units.filter(u => ids.includes(u.uid)).every(u => !u.done && !u.fresh), 'vòng 4 chim sẻ đi được').toBe(true);
+  });
+});

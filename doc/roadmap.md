@@ -85,6 +85,7 @@ Gộp phase 0 và phase 1: một ván trọn vẹn trên bản đồ màn 4 vùn
 | Sảnh khi mở game, bản gọn (D-191; I-749, I-750, I-754): chủ dự án chọn làm ngay tuần này | xong: 6 bài giao diện x 3 cỡ điện thoại; Claude đã xem trên khung 375 x 812 và 320 x 568 (màn 1, 2, 4, 6, 7, 10, danh sách màn, cài đặt, tắt hình thử); chờ chủ dự án chơi thử |
 | Bảng luật bỏ phần Địch tới thêm (D-192) | xong: bài kiểm tra luật sửa theo; Claude đã đọc bảng luật màn 6 trong trình duyệt |
 | Câu nhắc thôi báo trước địch tới, trừ màn 3 (D-193): màn 6, 9 cả ba bản | xong: bài kiểm tra mới; Claude đã chạy màn 6 tới vòng 4, câu nhắc hiện khi chim sẻ vừa bay vào; chờ chủ dự án chơi thử |
+| Quân vào trận muộn chờ vòng sau mới đi và đánh (D-194) | xong: bài kiểm tra mới; bảng độ khó màn 6, 9 vẫn đạt; Claude đã chạy màn 6 thấy chim sẻ vừa tới đứng yên tới vòng 4; chờ chủ dự án chơi thử |
 | Chủ dự án chơi thử, trả lời "đánh nhau có vui không, ván có nhịp không" | chờ |
 
 Cách chạy: `npm install --prefix game` (lần đầu), rồi `npm run dev --prefix game` và mở http://localhost:5173. Vẽ bản đồ: mở http://localhost:5173/editor.html; chơi thử một bản đồ đã lưu: http://localhost:5173/?map=<tên file>. Kiểm tra luật: `npm test --prefix game`. Thử giao diện tự động: `npm run e2e --prefix game` (lần đầu cần `npx playwright install chromium` trong thư mục game). Đổi số ở trang Chỉ số đơn vị thì chạy `node tools/gen-game-data.js`.

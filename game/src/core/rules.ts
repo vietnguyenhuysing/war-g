@@ -443,7 +443,7 @@ export function arrive(s: State): Unit[] {
 
 export function startTurn(s: State) {
   const side = s.side;
-  arrive(s);
+  const came = arrive(s);
   let food = 0, fuel = 0;
   for (const b of s.buildings) if (b.owner === side) { food += BUILDING[b.kind].food; fuel += BUILDING[b.kind].fuel; }
   s.food[side] += food;
@@ -458,6 +458,7 @@ export function startTurn(s: State) {
     while (n > 0 && s.food[side] < n * cost) n--;
     if (n > 0) { s.food[side] -= n * cost; u.hp = Math.min(M, u.hp + n * tenth); }
   }
+  for (const u of came) u.done = true; // quân vừa vào trận đã dùng lượt này để đi vào chỗ đứng, vòng sau mới đi và đánh (D-194)
   log(s, `Vòng ${s.round}: ${side === 'trong-nha' ? 'Trong nhà' : 'Ngoài vườn'} +${food} lương thực, +${fuel} xăng`);
 }
 
