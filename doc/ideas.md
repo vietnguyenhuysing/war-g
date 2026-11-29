@@ -465,6 +465,13 @@ Tìm gợi ý và vẽ wireframe cho lobby. Ba sơ đồ hình khối nằm tron
 | I-311 | 2026-11-14 | Trong vùng: đường màn chơi nằm trên một cảnh rộng hơn màn hình, kéo ngang; mở ra ở màn kế tiếp; màn bị cắt ở mép phải và một thanh cuộn nhỏ báo là còn kéo được | mới | Cụ thể hoá I-308. Vùng 7 màn kéo khoảng hai màn hình, vùng 15 màn khoảng bốn |
 | I-312 | 2026-11-14 | Khi chưa có hình, thẻ vùng dùng khối màu và tên vùng; 20 hình hoặc ảnh động tượng trưng làm ở phase hình ảnh | mới | Ảnh động cho 20 vùng là khối lượng vẽ đáng kể; có thể làm hình tĩnh trước, thêm chuyển động nhẹ sau |
 | I-313 | 2026-11-14 | Nhảy nhanh giữa các vùng: chạm vào số "3 / 20" dưới slideshow thì hiện danh sách vùng để chọn | mới | Kéo từng thẻ qua 20 vùng thì lâu. Chỉ cần khi game đã có nhiều vùng |
+| I-748 | 2026-11-29 | Màn mở game "hạ máy xuống tầm con kiến": thấy căn bếp bình thường từ tầm người, rồi hạ dần xuống sàn, thấy đội kiến đứng nghiêm cạnh bát cơm trống trơn; dài khoảng 2 giây, chạm là bỏ qua; chỉ chạy lần đầu, lần sau vào thẳng sảnh | mới | Giới thiệu phong cách thế giới tí hon (D-190) mà không cần chữ. Nối I-723 |
+| I-749 | 2026-11-29 | Nền sảnh là phòng của màn kế tiếp (bếp, phòng ăn, phòng khách, ... góc vườn): chơi tới đâu sảnh đổi tới đó | mới | Cho thấy tiến trình mà không cần vẽ thêm, dùng lại hình phòng sẵn có. Nối I-741, I-307 |
+| I-750 | 2026-11-29 | Nút "Chơi tiếp" kèm khung nhỏ cho biết sắp vào đâu: tên màn, phòng, mặt quân địch chính hoặc trùm ló ra; đang có ván dở thì nút đổi thành "Đánh tiếp: màn 4, vòng 6" | mới | Ván tự lưu (D-115) nên sảnh phải cho vào lại ván dở trong một lần bấm. Kế thừa I-299, I-309 |
+| I-751 | 2026-11-29 | Quân của mình đứng quanh nút chơi trên sảnh; để lâu không bấm thì ngủ gật (zzz) như quân đã đi; chạm vào thì con vật phản ứng bựa (kiến chào kiểu nhà binh, mèo lườm, chó vẫy đuôi) | mới | Đứng yên, chỉ động khi chạm, để tiết kiệm điện (D-115). Nối I-728, I-304, I-736 |
+| I-752 | 2026-11-29 | Tên game trên sảnh ghép bằng đồ vật tí hon: hạt gạo, sợi mì, nắp chai, que kem | mới | Chờ chọn tên game (I-101). Nối I-723 |
+| I-753 | 2026-11-29 | Sảnh theo giờ thật: mở game buổi tối thì sảnh phủ ánh đêm như màn 6 | mới | Dùng lại lớp ánh sáng sẵn có (I-742). Vui nhưng không cần |
+| I-754 | 2026-11-29 | Sảnh bản đầu, gọn nhất: tên game, nút Chơi tiếp (hoặc Đánh tiếp ván dở), nút Chọn màn (10 màn vùng 1, mỗi màn chọn Thường, Khó, Siêu khó), nút cài đặt; chuyển phần chọn màn và bật tắt hình thử ra khỏi menu ⋯ trong trận | mới | Bước đầu của I-300 (sảnh lớn dần theo phase). Slideshow các vùng (I-307) để tới khi có vùng 2. Hiện game mở là vào thẳng trận |
 
 ### Màn hình danh sách và chi tiết binh chủng (vẽ ngày 2026-11-14)
 
