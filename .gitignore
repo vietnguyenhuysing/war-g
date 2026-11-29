@@ -2,3 +2,7 @@ node_modules/
 dist/
 game/e2e-out/
 playwright-report/
+
+# File nén do chủ dự án tự tạo để gửi tài liệu, không đưa vào git
+*.rar
+*.zip
