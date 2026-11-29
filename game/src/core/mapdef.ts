@@ -1,7 +1,7 @@
 // Định dạng file bản đồ (D-114). Công cụ vẽ bản đồ (editor.html) ghi file này vào game/maps/,
 // game đọc file này để dựng trận. Một file là một màn (hoặc một bản riêng của màn, ví dụ bản Khó).
 import { AiMode, BUILDING, BuildingKind, RULES, SIDES, Side, TerrainId, speciesById } from './data';
-import { AiTune, MapRules, State, Unit, loadNew, spawn, startTurn } from './rules';
+import { AiKhon, AiTune, MapRules, State, Unit, loadNew, spawn, startTurn } from './rules';
 
 export interface MapDef {
   id: string; // tên file, ví dụ "vung-1-man-4" hoặc "vung-1-man-4-kho"
@@ -23,6 +23,7 @@ export interface MapDef {
   aiLevel?: 1 | 2 | 3; // mức máy (D-187): 1 giới hạn D-130, 2 nấc giữa, 3 hung hăng; không ghi thì theo levelDefault
   aiAggro?: boolean; // cách ghi cũ (D-180), thay bởi aiLevel: true là mức 3, false là mức 1
   aiTune?: AiTune; // chỉnh tay (D-187): số quân máy gọi mỗi lượt, số con máy được đông hơn người chơi; không ghi thì theo mức máy
+  aiKhon?: Partial<AiKhon>; // máy khôn (D-198, I-767): ghi đè từng hành vi; không ghi thì theo khonDefault (Khó dồn đòn, Siêu khó dồn đòn và nhử)
   rules?: MapRules; // luật thắng thua riêng của màn (D-146)
   hints?: MapHint[]; // câu nhắc cho người chơi (phe Trong nhà) đầu lượt của vòng ghi sẵn (D-140)
   locked?: string; // bản đồ đã khoá, không cho công cụ vẽ bản đồ lưu đè; ghi lý do (D-160)
@@ -112,6 +113,16 @@ export const LEVEL_NAME: Record<1 | 2 | 3, string> = {
 /** Tên bản độ khó của bản đồ để ghi cạnh tên màn (D-183): bản Thường thì rỗng. */
 export const tierLabel = (m: Pick<MapDef, 'variant'>): string => (m.variant === 'kho' ? 'Khó' : m.variant === 'sieu-kho' ? 'Siêu khó' : '');
 export const levelOf = (m: MapDef): 1 | 2 | 3 => m.aiLevel ?? (m.aiAggro === undefined ? levelDefault(m) : m.aiAggro ? 3 : 1);
+/** Máy khôn mặc định (D-198): bản Khó dồn đòn; bản Siêu khó dồn đòn và nhử; rút về tắt (chưa chốt). */
+export const khonDefault = (m: Pick<MapDef, 'variant'>): AiKhon => ({ donDon: m.variant === 'kho' || m.variant === 'sieu-kho', rutVe: false, nhu: m.variant === 'sieu-kho' });
+/** Máy khôn của bản đồ: từng hành vi theo file nếu file ghi, không thì theo mặc định. */
+export const khonOf = (m: MapDef): AiKhon => ({ ...khonDefault(m), ...m.aiKhon });
+/** Tên các hành vi máy khôn để hiện trong công cụ vẽ. */
+export const KHON_NAME: Record<keyof AiKhon, string> = {
+  donDon: 'Dồn đòn: nhiều quân cùng đánh để hạ gọn một quân',
+  nhu: 'Nhử: quân rẻ đứng làm mồi chỗ có quân mình canh sẵn',
+  rutVe: 'Rút về: quân sắp chết đang bị doạ thì về nhà hồi máu',
+};
 /** Sương mù của bản đồ: theo file nếu file ghi, không thì theo mặc định của màn. */
 export const fogOf = (m: MapDef): boolean => m.fog ?? fogDefault(m);
 
@@ -119,7 +130,7 @@ export function stateFromMap(m: MapDef): State {
   const s: State = {
     w: m.w, h: m.h, terrain: [], buildings: [], units: [],
     side: SIDES[0], round: 1, food: { ...m.startFood }, fuel: { ...m.startFuel },
-    nextUid: 1, winner: null, log: [], turnLimit: m.turnLimit, canBuild: m.canBuild, aiBuy: m.aiBuy ?? true, aiLevel: levelOf(m), ...(m.aiTune ? { aiTune: { ...m.aiTune } } : {}), fog: fogOf(m), name: m.name, ...(m.rules ? { rules: { ...m.rules } } : {}),
+    nextUid: 1, winner: null, log: [], turnLimit: m.turnLimit, canBuild: m.canBuild, aiBuy: m.aiBuy ?? true, aiLevel: levelOf(m), ...(m.aiTune ? { aiTune: { ...m.aiTune } } : {}), ...(Object.values(khonOf(m)).some(Boolean) ? { aiKhon: khonOf(m) } : {}), fog: fogOf(m), name: m.name, ...(m.rules ? { rules: { ...m.rules } } : {}),
   };
   for (let y = 0; y < m.h; y++) {
     const row = m.terrain[y] ?? '';

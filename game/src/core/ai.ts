@@ -9,7 +9,7 @@
 //  - Ba hành vi cho từng quân (AiMode): tấn công, giữ chỗ (quanh nhà mình), đứng yên (như trùm, D-066).
 import { AiMode, BUILDING, KieuDi, SPECIES, Side, Species } from './data';
 import {
-  AiTune, Building, Rng, State, Unit, attack, buildable, buildingAt, buy, canHit, capture, counterPct, endTurn, forecast, inside, key,
+  AiKhon, AiTune, Building, Rng, State, Unit, attack, buildable, buildingAt, buy, canHit, capture, counterPct, endTurn, forecast, inside, key,
   canSee, dropCargo, dropTiles, maxHp, moveCost, moveUnit, passCost, rawDamage, reachable, sightOf, soCon, sp, threatOf, unitAt, wait,
 } from './rules';
 
@@ -61,6 +61,15 @@ export const AI_CONFIG = {
   blockFactoryBonus: 2500, // màn thủ: quân đánh đứng lên nhà gọi quân của người chơi (không phải nhà chuột đang nhắm) để chặn họ gọi quân (D-176)
   blockClaimCost: 100_000, // quân dừng trên nhà mà quân chiếm nhà của mình đang nhắm tới (mà không chiếm) thì bị trừ chừng này: không đứng chắn đường chuột (D-173)
   patienceFloor: 0.3,
+  // Máy khôn (D-198, I-767): chỉ phe Ngoài vườn, từng hành vi bật theo bản đồ (mặc định Khó dồn đòn, Siêu khó dồn đòn và nhử)
+  khon: {
+    focusWounded: 0.6, // dồn đòn: đánh kẻ đã mất máu thì điểm nhân thêm tới chừng này phần (kẻ còn 0% máu được nhân 1 + 0.6)
+    focusSetup: 0.25, // dồn đòn: đòn này chưa hạ được nhưng quân mình chưa đi còn đủ sức hạ nốt ngay trong lượt thì thưởng chừng này phần giá kẻ đó
+    retreatHp: 0.3, // rút về: quân còn từ chừng này phần máu trở xuống thì ưu tiên đứng lên nhà mình để hồi máu
+    retreatWeight: 1.2, // ... thưởng chừng này phần giá quân khi tới được nhà mình
+    baitWeight: 0.5, // nhử: đứng chỗ địch đánh tới được mà mọi ô địch phải đứng để đánh đều bị quân mình canh thì thưởng chừng này phần giá con địch bị nhử
+    baitCover: 2, // ... mỗi ô đó phải có từ chừng này quân mình đánh tới được ở lượt sau
+  },
 };
 
 type Then = { t: 'wait' } | { t: 'capture' } | { t: 'attack'; target: number } | { t: 'drop'; x: number; y: number }; // drop: máy bay vận chuyển thả quân xuống ô (x, y) (D-144)
@@ -102,6 +111,9 @@ interface Ctx {
   patience: number; // hệ số nhân lên mức sợ rủi ro
   keys: Building[]; // màn thủ, máy là phe tấn công (D-172): nhà của người chơi mà chiếm được là thắng; rỗng là màn thường
   claim: Set<string>; // ô nhà mà quân chiếm nhà của mình đang nhắm tới, và nhà phải chiếm: quân khác không dừng ở đó (D-173)
+  khon: AiKhon; // máy khôn (D-198): hành vi nào đang bật; chỉ phe Ngoài vườn, phe người chơi luôn tắt cả
+  reachOf: Map<number, Map<string, number>>; // nhớ ô đi tới được của quân mình chưa đi (dồn đòn)
+  coverOf: Map<number, Set<string>> | null; // ô mỗi quân mình đánh tới được ở lượt sau (nhử), tính khi cần
 }
 
 function makeCtx(s: State, rng: Rng): Ctx {
@@ -114,7 +126,7 @@ function makeCtx(s: State, rng: Rng): Ctx {
   for (const e of enemies) attackable.set(e.uid, threatOf(s, e));
   const patience = Math.max(AI_CONFIG.patienceFloor, 1 - Math.max(0, s.round - AI_CONFIG.patienceFromRound) * AI_CONFIG.patienceStep);
   const keys = side === 'ngoai-vuon' ? s.buildings.filter(b => b.owner !== side && isKeyBuilding(s, side, b)) : [];
-  const ctx: Ctx = { s, side, rng, mine, ready: mine.filter(u => !u.done && !u.fresh), enemies, attackable, fields: new Map(), goals: new Map(), patience, keys, claim: new Set() };
+  const ctx: Ctx = { s, side, rng, mine, ready: mine.filter(u => !u.done && !u.fresh), enemies, attackable, fields: new Map(), goals: new Map(), patience, keys, claim: new Set(), khon: side === 'ngoai-vuon' && s.aiKhon ? s.aiKhon : KHON_OFF, reachOf: new Map(), coverOf: null };
   assignGoals(ctx);
   return ctx;
 }
@@ -299,6 +311,53 @@ function captureGain(ctx: Ctx, u: Unit, b: Building): number {
 
 interface Cand { u: Unit; x: number; y: number; then: Then; score: number }
 
+const K = AI_CONFIG.khon;
+const KHON_OFF: AiKhon = { donDon: false, rutVe: false, nhu: false };
+
+/** Máy khôn, dồn đòn (D-198): sau đòn của u, kẻ e còn left máu; các quân mình chưa đi (trừ u) có hạ nốt được ngay trong lượt này không. */
+function canFinish(ctx: Ctx, u: Unit, e: Unit, left: number): boolean {
+  let sum = 0;
+  for (const c of ctx.ready) {
+    if (c === u || !canHit(c, e)) continue;
+    let r = ctx.reachOf.get(c.uid);
+    if (!r) { r = reachable(ctx.s, c); ctx.reachOf.set(c.uid, r); }
+    const spot = DIRS.some(([dx, dy]) => {
+      const o = unitAt(ctx.s, e.x + dx, e.y + dy);
+      return r!.has(key(e.x + dx, e.y + dy)) && (!o || o === c);
+    });
+    if (!spot) continue;
+    sum += rawDamage(ctx.s, c, e);
+    if (sum >= left) return true;
+  }
+  return false;
+}
+
+/**
+ * Máy khôn, nhử (D-198): u (đã đặt tạm vào ô đang xét) đứng chỗ một kẻ địch đắt hơn nó đánh tới được, mà mọi ô kẻ đó
+ * phải đứng để đánh u đều có từ baitCover quân mình (còn khoẻ) đánh tới ở lượt sau. Trả về điểm thưởng, 0 là không nhử được.
+ */
+function baitGain(ctx: Ctx, u: Unit, enemyReach: Map<number, Map<string, number>>): number {
+  const { s } = ctx;
+  if (sp(u).chiemNha) return 0; // quân chiếm nhà còn việc chính là đi chiếm, không làm mồi
+  if (!ctx.coverOf) { ctx.coverOf = new Map(); for (const c of ctx.mine) ctx.coverOf.set(c.uid, threatOf(s, c)); }
+  const k = key(u.x, u.y);
+  let best = 0;
+  for (const e of ctx.enemies) {
+    if (value(sp(e)) <= value(sp(u)) || !canHit(e, u) || !ctx.attackable.get(e.uid)!.has(k)) continue;
+    let r = enemyReach.get(e.uid);
+    if (!r) { r = reachable(s, e); enemyReach.set(e.uid, r); }
+    const spots = DIRS.map(([dx, dy]) => [u.x + dx, u.y + dy]).filter(([x, y]) => r!.has(key(x, y)));
+    if (!spots.length) continue;
+    const guarded = spots.every(([x, y]) => {
+      let n = 0;
+      for (const c of ctx.mine) if (c !== u && canHit(c, e) && hpFrac(c) > K.retreatHp && ctx.coverOf!.get(c.uid)?.has(key(x, y))) n++;
+      return n >= K.baitCover;
+    });
+    if (guarded) best = Math.max(best, value(sp(e)));
+  }
+  return best * K.baitWeight;
+}
+
 function evalUnit(ctx: Ctx, u: Unit): Cand | null {
   const { s, side } = ctx, S = sp(u), m = modeOf(u), ox = u.x, oy = u.y;
   const reach = reachable(s, u);
@@ -308,6 +367,12 @@ function evalUnit(ctx: Ctx, u: Unit): Cand | null {
   const hx = u.hx ?? ox, hy = u.hy ?? oy;
   const riskW = AI_CONFIG.riskWeight[m] * ctx.patience * (ctx.keys.length ? (S.chiemNha ? AI_CONFIG.attackerCapturerRisk : AI_CONFIG.attackerRisk) : 1); // màn thủ: tấn công liên tục (D-176)
   const escorted = ctx.keys.length ? ctx.mine.filter(c => c !== u && sp(c).chiemNha) : [];
+  // Máy khôn, rút về (D-198): quân sắp chết mà trong tầm đi có nhà mình thì về nhà hồi máu, thôi tiến lên
+  const ownAt = (k: string) => { const [x, y] = k.split(',').map(Number); const ob = buildingAt(s, x, y); return !!ob && ob.owner === side; };
+  // chỉ rút khi đang đứng chỗ bị đánh tới: không ai doạ thì cứ đánh tiếp, khỏi phí lượt
+  const retreat = ctx.khon.rutVe && m !== 'dung-yen' && hpFrac(u) <= K.retreatHp && [...reach.keys()].some(ownAt) && riskAt(ctx, u, u.hp) > 0;
+  const bait = ctx.khon.nhu && m === 'tan-cong' && !retreat && !S.chiemNha; // mồi nhử không phải quân chiếm nhà (xem baitGain)
+  const enemyReach = new Map<number, Map<string, number>>();
   let best: Cand | null = null;
   try {
     for (const k of reach.keys()) {
@@ -340,6 +405,10 @@ function evalUnit(ctx: Ctx, u: Unit): Cand | null {
           const cv = Math.max(...guarded.map(c => value(sp(c)) * hpFrac(c)));
           gain += cv * AI_CONFIG.escortWeight * (f.kill ? 1 : f.dmg / mh(e));
         }
+        if (ctx.khon.donDon) { // dồn đòn (D-198): ưu tiên kẻ đã mất máu; đòn mở đường cho quân sau hạ nốt cũng đáng
+          gain *= 1 + K.focusWounded * (1 - hpFrac(e));
+          if (!f.kill && canFinish(ctx, u, e, e.hp - f.dmg)) gain += K.focusSetup * value(sp(e));
+        }
         const net = gain - (f.back / mh(u)) * value(S) * AI_CONFIG.lossWeight;
         if (net > opt.net) opt = { then: { t: 'attack', target: e.uid }, net, back: f.back };
       }
@@ -358,8 +427,10 @@ function evalUnit(ctx: Ctx, u: Unit): Cand | null {
       }
       if (ctx.claim.has(k) && opt.then.t !== 'capture') score -= AI_CONFIG.blockClaimCost; // không đứng chắn nhà chuột cần chiếm (D-173)
       else if (ctx.keys.length && b && b.owner && b.owner !== side && BUILDING[b.kind].build && opt.then.t !== 'capture') score += AI_CONFIG.blockFactoryBonus; // đứng lên nhà gọi quân của người chơi để chặn (D-176)
+      if (retreat && b && b.owner === side) score += value(S) * K.retreatWeight; // rút về nhà hồi máu (D-198)
+      if (bait && opt.then.t !== 'capture') score += baitGain(ctx, u, enemyReach); // nhử (D-198)
       const dt = fld?.get(k);
-      if (d0 !== undefined && dt !== undefined) score += AI_CONFIG.progressPerStep * (d0 - dt);
+      if (!retreat && d0 !== undefined && dt !== undefined) score += AI_CONFIG.progressPerStep * (d0 - dt);
       const moved = tx !== ox || ty !== oy;
       if (moved) score -= AI_CONFIG.moveCost;
       if (s.aiBuy && opt.then.t === 'wait' && isFactory(ctx, tx, ty)) score -= AI_CONFIG.blockFactoryCost;
@@ -416,6 +487,13 @@ function bestBuy(ctx: Ctx): AiAction | null {
     if (!best || score > best.score) best = { score, b, S };
   }
   return best && best.score > AI_CONFIG.buyMinScore ? { k: 'buy', x: best.b.x, y: best.b.y, sp: best.S.id, score: best.score } : null;
+}
+
+/** Điểm nhử (D-198) nếu quân uid của phe đang đi đứng ở ô (x, y); dùng cho bài thử và để xem máy nghĩ gì. */
+export function baitScoreAt(s: State, uid: number, x: number, y: number): number {
+  const ctx = makeCtx(s, () => 0), u = s.units.find(v => v.uid === uid)!, ox = u.x, oy = u.y;
+  u.x = x; u.y = y;
+  try { return baitGain(ctx, u, new Map()); } finally { u.x = ox; u.y = oy; }
 }
 
 /** Nước kế tiếp của phe đang đi: quân tốt nhất đi và làm một việc; hết quân thì gọi thêm quân; hết việc thì kết thúc lượt. */

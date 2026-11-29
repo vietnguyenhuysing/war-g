@@ -2,8 +2,9 @@
 // Lưu thẳng vào game/maps/<id>.json; game chơi thử bằng /?map=<id>.
 import { AI_MODES, AI_MODE_NAME, AiMode, BUILDING, BuildingKind, SPECIES, SIDE_NAME, SIDES, Side, Species, TERRAIN, TerrainId, other, speciesById } from '../core/data';
 import { levelConfig } from '../core/ai';
-import { ALL_KINDS, CHAR_TERRAIN, MapDef, TERRAIN_CHAR, LEVEL_NAME, emptyMap, levelDefault, levelOf, fogDefault, fogOf } from '../core/mapdef';
+import { ALL_KINDS, CHAR_TERRAIN, MapDef, TERRAIN_CHAR, LEVEL_NAME, emptyMap, levelDefault, levelOf, fogDefault, fogOf, khonDefault, khonOf, KHON_NAME } from '../core/mapdef';
 import { SIZE_GROUPS } from './sizes';
+import type { AiKhon } from '../core/rules';
 import { DEFAULT_MAP } from '../core/maps';
 
 // ---------- trạng thái ----------
@@ -244,6 +245,7 @@ function renderRight() {
     <div class="row"><label>Máy gọi quân</label><label style="min-width:0;color:var(--text);display:inline-flex;gap:4px"><input type="checkbox" id="mAiBuy" ${m.aiBuy ? 'checked' : ''}/> Cho máy gọi thêm quân (cần nhà gọi quân, lương thực, xăng)</label></div>
     <div class="row"><label>Mức máy</label><select id="mLevel" style="flex:1">${([1, 2, 3] as const).map(l => `<option value="${l}">${LEVEL_NAME[l]}${l === levelDefault(m) ? ' (mặc định)' : ''}</option>`).join('')}</select></div>
     <div class="row"><label>Chỉnh tay</label><span>Gọi mỗi lượt tối đa <input id="mTuneBuy" type="number" min="1" max="99" style="width:56px" placeholder="${levelConfig(levelOf(m)).buysPerTurn}" value="${m.aiTune?.buysPerTurn ?? ''}" /> quân, đông hơn người chơi tối đa <input id="mTuneLead" type="number" min="0" max="99" style="width:56px" placeholder="${levelConfig(levelOf(m)).armyLead}" value="${m.aiTune?.armyLead ?? ''}" /> con (để trống là theo mức máy)</span></div>
+    <div class="row"><label>Máy khôn</label><span>${(Object.keys(KHON_NAME) as (keyof AiKhon)[]).map(k => `<label style="min-width:0;color:var(--text);display:flex;gap:4px"><input type="checkbox" data-khon="${k}" ${khonOf(m)[k] ? 'checked' : ''}/> ${KHON_NAME[k]}${khonDefault(m)[k] ? ' (mặc định bật)' : ''}</label>`).join('')}<span style="color:var(--muted)">Mặc định: bản Khó dồn đòn, bản Siêu khó dồn đòn và nhử (D-198)</span></span></div>
     <div class="row"><label>Sương mù</label><label style="min-width:0;color:var(--text);display:inline-flex;gap:4px"><input type="checkbox" id="mFog" ${fogOf(m) ? 'checked' : ''}/> Mỗi phe chỉ thấy quanh quân và nhà của mình (chỉ bật ở màn đặc biệt hoặc bản khó, D-125)</label></div>
     ${SIDES.map(s => `
     <h2>${SIDE_NAME[s]}</h2>
@@ -282,6 +284,13 @@ function renderRight() {
       saveDraft(); renderCheck();
     };
   }
+  $('right').querySelectorAll<HTMLInputElement>('[data-khon]').forEach(el => el.onchange = () => { // giống mặc định thì không ghi vào file
+    pushUndo();
+    const k = el.dataset.khon as keyof AiKhon, t = { ...m.aiKhon };
+    if (el.checked === khonDefault(m)[k]) delete t[k]; else t[k] = el.checked;
+    if (Object.keys(t).length) m.aiKhon = t; else delete m.aiKhon;
+    saveDraft(); renderCheck();
+  });
   const fogBox = $<HTMLInputElement>('mFog');
   fogBox.onchange = () => { pushUndo(); if (fogBox.checked === fogDefault(m)) delete m.fog; else m.fog = fogBox.checked; saveDraft(); renderCheck(); }; // giống mặc định của màn thì không ghi vào file, đổi vùng hay màn sau này vẫn theo mặc định mới
   const note = $<HTMLTextAreaElement>('mNote');

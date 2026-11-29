@@ -35,6 +35,7 @@ Hai cách, nên làm theo thứ tự:
 
 1. **Bản đồ** (bạn vẽ): nhà, quân địch đóng ở đâu, quân dự bị ra lúc nào. Đây là cái làm các bản khác nhau thật sự.
 2. **Mức máy** (D-187, trong công cụ vẽ, mục Mức máy và Chỉnh tay): máy gọi quân nhiều hay ít. Để tinh chỉnh tỉ lệ thắng.
+3. **Máy khôn** (D-198, mục Máy khôn trong công cụ vẽ, ba ô riêng): dồn đòn, nhử, rút về. Mặc định bản Khó dồn đòn, bản Siêu khó dồn đòn và nhử. Dồn đòn làm khó hơn mà không thêm quân. Nhử tuỳ bản đồ: màn 4 Khó khó hơn hẳn, màn 5, 9 lại dễ đi. Rút về đo được làm máy yếu đi nên đang tắt.
 
 | Mức máy | Mỗi lượt gọi tối đa | Đông hơn người chơi tối đa | Chọn quân |
 |---|---|---|---|
@@ -91,31 +92,31 @@ Tiêu chí:
 
 <!--ket-qua-->
 
-Lần chạy gần nhất: 2026-11-29, 80 ván mỗi bản. **3/23 bản đạt mục tiêu.**
+Lần chạy gần nhất: 2026-11-29, 80 ván mỗi bản. **2/23 bản đạt mục tiêu.**
 
 | Màn | Bản | Bản đồ | Mức máy | Thắng | Thua | Hoà (hết lượt) | Vòng ngã ngũ | Vòng khi thắng | Đạt |
 |---|---|---|---|---|---|---|---|---|---|
 | 2 | Thường | bản đồ thường | 1 | 100% | 0% | 0% | 6.5 | 15.5 | ✗ dễ quá |
 | 3 | Thường | bản đồ thường | 1 | 100% | 0% | 0% | 10.7 | 18.0 | ✗ dễ quá |
 | 4 | Thường | bản đồ thường | 2 | 98% | 0% | 3% | 10.9 | 30.5 | ✗ dễ quá, dài quá |
-| 4 | Khó | bản đồ riêng | 2 | 96% | 0% | 4% | 11.7 | 32.8 | ✗ dễ quá, dài quá |
-| 4 | Siêu khó | bản đồ riêng | 1 | 40% | 36% | 24% | 31.0 | 41.7 | ✗ hoà nhiều, dài quá |
+| 4 | Khó | bản đồ riêng | 2 | 95% | 1% | 4% | 11.1 | 32.5 | ✗ dễ quá, dài quá |
+| 4 | Siêu khó | bản đồ riêng | 1 | 44% | 33% | 24% | 32.1 | 39.3 | ✗ hoà nhiều, dài quá |
 | 5 | Thường | bản đồ thường | 2 | 90% | 0% | 10% | 15.7 | 38.3 | ✗ dài quá |
-| 5 | Khó | bản đồ riêng | 1 | 69% | 0% | 31% | 32.6 | 50.1 | ✗ khó quá, hoà nhiều, dài quá |
-| 5 | Siêu khó | bản đồ riêng | 2 | 49% | 0% | 51% | 41.4 | 63.7 | ✗ hoà nhiều, dài quá |
+| 5 | Khó | bản đồ riêng | 1 | 68% | 0% | 33% | 29.2 | 49.5 | ✗ khó quá, hoà nhiều, dài quá |
+| 5 | Siêu khó | bản đồ riêng | 2 | 68% | 0% | 33% | 33.3 | 54.4 | ✗ dễ quá, hoà nhiều, dài quá |
 | 6 | Thường | bản đồ thường | 2 | 94% | 6% | 0% | - | 11.0 | ✓ |
-| 6 | Khó | bản đồ riêng | 1 | 84% | 16% | 0% | - | 11.0 | ✓ |
-| 6 | Siêu khó | bản đồ riêng | 2 | 44% | 56% | 0% | - | 13.0 | ✓ |
+| 6 | Khó | bản đồ riêng | 1 | 81% | 19% | 0% | - | 11.0 | ✓ |
+| 6 | Siêu khó | bản đồ riêng | 2 | 64% | 36% | 0% | - | 13.0 | ✗ dễ quá |
 | 7 | Thường | bản đồ thường | 3 | 29% | 71% | 0% | - | 7.2 | ✗ khó quá |
-| 7 | Khó | bản đồ riêng | 3 | 45% | 55% | 0% | - | 6.8 | ✗ khó quá |
-| 7 | Siêu khó | bản đồ riêng | 3 | 5% | 95% | 0% | - | 8.0 | ✗ khó quá |
+| 7 | Khó | bản đồ riêng | 3 | 39% | 61% | 0% | - | 6.9 | ✗ khó quá |
+| 7 | Siêu khó | bản đồ riêng | 3 | 4% | 96% | 0% | - | 8.0 | ✗ khó quá |
 | 8 | Thường | bản đồ thường | 3 | 0% | 0% | 100% | - | - | ✗ khó quá, hoà nhiều |
 | 8 | Khó | bản đồ riêng | 3 | 0% | 0% | 100% | - | - | ✗ khó quá, hoà nhiều |
 | 8 | Siêu khó | bản đồ riêng | 3 | 0% | 0% | 100% | - | - | ✗ khó quá, hoà nhiều |
 | 9 | Thường | bản đồ thường | 2 | 90% | 1% | 9% | 31.8 | 40.7 | ✗ dài quá |
-| 9 | Khó | bản đồ riêng | 2 | 83% | 1% | 16% | 32.3 | 40.2 | ✗ hoà nhiều, dài quá |
-| 9 | Siêu khó | bản đồ riêng | 2 | 51% | 11% | 38% | 39.1 | 48.1 | ✗ hoà nhiều, dài quá |
+| 9 | Khó | bản đồ riêng | 2 | 76% | 3% | 21% | 33.8 | 41.9 | ✗ hoà nhiều, dài quá |
+| 9 | Siêu khó | bản đồ riêng | 2 | 79% | 5% | 16% | 27.5 | 39.2 | ✗ dễ quá, hoà nhiều, dài quá |
 | 10 | Thường | bản đồ thường | 3 | 0% | 100% | 0% | - | - | ✗ khó quá |
-| 10 | Khó | tạm dùng bản đồ thường | 3 | 0% | 100% | 0% | - | - | ✗ khó quá |
-| 10 | Siêu khó | tạm dùng bản đồ thường | 3 | 0% | 100% | 0% | - | - | ✗ khó quá |
+| 10 | Khó | tạm dùng bản đồ thường | 3 | 0% | 96% | 4% | - | - | ✗ khó quá |
+| 10 | Siêu khó | tạm dùng bản đồ thường | 3 | 0% | 96% | 4% | - | - | ✗ khó quá |
 <!--/ket-qua-->

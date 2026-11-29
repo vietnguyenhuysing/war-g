@@ -35,6 +35,7 @@ export interface State {
   aiBuy: boolean; // máy có được gọi thêm quân không (D-116)
   aiLevel?: number; // mức máy của phe Ngoài vườn (D-187): 1 giới hạn D-130, 2 nấc giữa, 3 hung hăng (D-179, D-180); không ghi là 1
   aiTune?: AiTune; // chỉnh tay số gọi quân của máy trên nền mức máy (D-187)
+  aiKhon?: AiKhon; // máy khôn của phe Ngoài vườn (D-198, I-767): hành vi nào đang bật
   fog?: boolean; // bản đồ có sương mù: mỗi phe chỉ thấy quanh quân và nhà của mình (I-669)
   name: string;
   reserve?: Reserve[]; // quân chưa vào trận, xuất hiện từ vòng from (D-135, như sóc tới từ lượt 3 ở màn 3)
@@ -54,6 +55,8 @@ export interface Reserve { sp: string; side: Side; x: number; y: number; ai?: Ai
 
 /** Chỉnh tay cách máy gọi quân của một bản đồ, đè lên số của mức máy (D-187). */
 export type AiTune = { buysPerTurn?: number; armyLead?: number };
+/** Máy khôn (D-198): dồn đòn hạ gọn một quân; quân sắp chết rút về nhà hồi máu; nhử người chơi vào tầm đánh. */
+export type AiKhon = { donDon: boolean; rutVe: boolean; nhu: boolean };
 export type Rng = () => number;
 
 export const sp = (u: Unit): Species => speciesById(u.sp);

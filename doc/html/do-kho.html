@@ -159,7 +159,7 @@ a.dl-code{white-space:nowrap;text-decoration:none;border-bottom:1px dotted curre
 <ul><li>Máy chơi thay người chơi với kiểu &quot;người chơi chuẩn&quot;: chưa nâng cấp, mỗi lượt gọi tối đa 1 quân, không giới hạn tổng số quân. Từ khi thắng thế (giữ từ 3/4 số nhà) thì gọi thả cửa, như người thật dồn quân kết thúc ván (<a class="code" href="decisions.html#D-197">D-197</a>). Kiểu này giống người vừa tới màn; thử kiểu gọi 2 quân mỗi lượt thì màn 2, 4 đều thắng 100%, không phân biệt được màn dễ màn khó.</li><li>Máy địch chơi đúng như trong game: theo mức máy và chỉnh tay của từng bản đồ (<a class="code" href="decisions.html#D-187">D-187</a>), cột &quot;Mức máy&quot; trong bảng.</li><li>Bản Khó, Siêu khó chưa vẽ bản đồ riêng thì đo trên bản tạm (bản đồ thường, mức máy cao hơn).</li><li>Đây là ước lượng: người thật chơi khác máy. Bản nào lệch mục tiêu thì chơi thử để xác nhận trước khi sửa.</li><li>Số vòng là của máy chơi thay, người thật có thể nhanh hơn, nên &quot;dài quá&quot; cần chơi thử để xác nhận.</li><li>Chạy lại: trong thư mục game, <code>npm run do-kho</code> (cả vùng 1) hoặc <code>npm run do-kho -- 4 5</code> (vài màn), rồi chạy <code>node tools/gen-doc-html.js</code> ở thư mục gốc.</li></ul>
 <h2 id="cach-chinh-mot-ban-lech-muc-tieu"><a class="anchor" href="#cach-chinh-mot-ban-lech-muc-tieu">#</a>Cách chỉnh một bản lệch mục tiêu</h2>
 <p>Hai cách, nên làm theo thứ tự:</p>
-<ol><li><strong>Bản đồ</strong> (bạn vẽ): nhà, quân địch đóng ở đâu, quân dự bị ra lúc nào. Đây là cái làm các bản khác nhau thật sự.</li><li><strong>Mức máy</strong> (<a class="code" href="decisions.html#D-187">D-187</a>, trong công cụ vẽ, mục Mức máy và Chỉnh tay): máy gọi quân nhiều hay ít. Để tinh chỉnh tỉ lệ thắng.</li></ol>
+<ol><li><strong>Bản đồ</strong> (bạn vẽ): nhà, quân địch đóng ở đâu, quân dự bị ra lúc nào. Đây là cái làm các bản khác nhau thật sự.</li><li><strong>Mức máy</strong> (<a class="code" href="decisions.html#D-187">D-187</a>, trong công cụ vẽ, mục Mức máy và Chỉnh tay): máy gọi quân nhiều hay ít. Để tinh chỉnh tỉ lệ thắng.</li><li><strong>Máy khôn</strong> (<a class="code" href="decisions.html#D-198">D-198</a>, mục Máy khôn trong công cụ vẽ, ba ô riêng): dồn đòn, nhử, rút về. Mặc định bản Khó dồn đòn, bản Siêu khó dồn đòn và nhử. Dồn đòn làm khó hơn mà không thêm quân. Nhử tuỳ bản đồ: màn 4 Khó khó hơn hẳn, màn 5, 9 lại dễ đi. Rút về đo được làm máy yếu đi nên đang tắt.</li></ol>
 <div class="tw"><table><thead><tr><th>Mức máy</th><th>Mỗi lượt gọi tối đa</th><th>Đông hơn người chơi tối đa</th><th>Chọn quân</th></tr></thead><tbody>
 <tr><td>1, hiền (<a class="code" href="decisions.html#D-130">D-130</a>)</td><td>1 quân</td><td>1 con</td><td>ưu tiên quân rẻ</td></tr>
 <tr><td>2, vừa</td><td>2 quân</td><td>3 con</td><td>rẻ và mạnh lẫn lộn</td></tr>
@@ -191,31 +191,31 @@ a.dl-code{white-space:nowrap;text-decoration:none;border-bottom:1px dotted curre
 <p>Đo được:</p>
 <ul><li>Màn 6, 9: bảng độ khó (bảng dưới).</li><li>Màn 7: bộ giải câu đố (<code>npx vite-node scripts/giai-man-7.ts -- 10 40 8 --ban=kho</code>), chơi như người giỏi: Thường thắng 17/20, Khó 7/10, Siêu khó khoảng 5/9. Đều còn lời giải trong 8 lượt.</li><li>Màn 8: chưa đo được, máy chơi thay không biết chở quân (ván nào cũng hoà). Cần chơi thử.</li><li>Màn 9: khúc mắc (ngỗng) gần như không làm máy chơi thay thua thêm, nên độ khó màn 9 hiện chủ yếu nhờ số máy. Cần chơi thử xem người thật có thấy khác không.</li></ul>
 <h2 id="ket-qua"><a class="anchor" href="#ket-qua">#</a>Kết quả</h2>
-<p>Lần chạy gần nhất: 2026-11-29, 80 ván mỗi bản. <strong>3/23 bản đạt mục tiêu.</strong></p>
+<p>Lần chạy gần nhất: 2026-11-29, 80 ván mỗi bản. <strong>2/23 bản đạt mục tiêu.</strong></p>
 <div class="tw wide"><table><thead><tr><th>Màn</th><th>Bản</th><th>Bản đồ</th><th>Mức máy</th><th>Thắng</th><th>Thua</th><th>Hoà (hết lượt)</th><th>Vòng ngã ngũ</th><th>Vòng khi thắng</th><th>Đạt</th></tr></thead><tbody>
 <tr><td>2</td><td>Thường</td><td>bản đồ thường</td><td>1</td><td>100%</td><td>0%</td><td>0%</td><td>6.5</td><td>15.5</td><td>✗ dễ quá</td></tr>
 <tr><td>3</td><td>Thường</td><td>bản đồ thường</td><td>1</td><td>100%</td><td>0%</td><td>0%</td><td>10.7</td><td>18.0</td><td>✗ dễ quá</td></tr>
 <tr><td>4</td><td>Thường</td><td>bản đồ thường</td><td>2</td><td>98%</td><td>0%</td><td>3%</td><td>10.9</td><td>30.5</td><td>✗ dễ quá, dài quá</td></tr>
-<tr><td>4</td><td>Khó</td><td>bản đồ riêng</td><td>2</td><td>96%</td><td>0%</td><td>4%</td><td>11.7</td><td>32.8</td><td>✗ dễ quá, dài quá</td></tr>
-<tr><td>4</td><td>Siêu khó</td><td>bản đồ riêng</td><td>1</td><td>40%</td><td>36%</td><td>24%</td><td>31.0</td><td>41.7</td><td>✗ hoà nhiều, dài quá</td></tr>
+<tr><td>4</td><td>Khó</td><td>bản đồ riêng</td><td>2</td><td>95%</td><td>1%</td><td>4%</td><td>11.1</td><td>32.5</td><td>✗ dễ quá, dài quá</td></tr>
+<tr><td>4</td><td>Siêu khó</td><td>bản đồ riêng</td><td>1</td><td>44%</td><td>33%</td><td>24%</td><td>32.1</td><td>39.3</td><td>✗ hoà nhiều, dài quá</td></tr>
 <tr><td>5</td><td>Thường</td><td>bản đồ thường</td><td>2</td><td>90%</td><td>0%</td><td>10%</td><td>15.7</td><td>38.3</td><td>✗ dài quá</td></tr>
-<tr><td>5</td><td>Khó</td><td>bản đồ riêng</td><td>1</td><td>69%</td><td>0%</td><td>31%</td><td>32.6</td><td>50.1</td><td>✗ khó quá, hoà nhiều, dài quá</td></tr>
-<tr><td>5</td><td>Siêu khó</td><td>bản đồ riêng</td><td>2</td><td>49%</td><td>0%</td><td>51%</td><td>41.4</td><td>63.7</td><td>✗ hoà nhiều, dài quá</td></tr>
+<tr><td>5</td><td>Khó</td><td>bản đồ riêng</td><td>1</td><td>68%</td><td>0%</td><td>33%</td><td>29.2</td><td>49.5</td><td>✗ khó quá, hoà nhiều, dài quá</td></tr>
+<tr><td>5</td><td>Siêu khó</td><td>bản đồ riêng</td><td>2</td><td>68%</td><td>0%</td><td>33%</td><td>33.3</td><td>54.4</td><td>✗ dễ quá, hoà nhiều, dài quá</td></tr>
 <tr><td>6</td><td>Thường</td><td>bản đồ thường</td><td>2</td><td>94%</td><td>6%</td><td>0%</td><td class="c-none">–</td><td>11.0</td><td>✓</td></tr>
-<tr><td>6</td><td>Khó</td><td>bản đồ riêng</td><td>1</td><td>84%</td><td>16%</td><td>0%</td><td class="c-none">–</td><td>11.0</td><td>✓</td></tr>
-<tr><td>6</td><td>Siêu khó</td><td>bản đồ riêng</td><td>2</td><td>44%</td><td>56%</td><td>0%</td><td class="c-none">–</td><td>13.0</td><td>✓</td></tr>
+<tr><td>6</td><td>Khó</td><td>bản đồ riêng</td><td>1</td><td>81%</td><td>19%</td><td>0%</td><td class="c-none">–</td><td>11.0</td><td>✓</td></tr>
+<tr><td>6</td><td>Siêu khó</td><td>bản đồ riêng</td><td>2</td><td>64%</td><td>36%</td><td>0%</td><td class="c-none">–</td><td>13.0</td><td>✗ dễ quá</td></tr>
 <tr><td>7</td><td>Thường</td><td>bản đồ thường</td><td>3</td><td>29%</td><td>71%</td><td>0%</td><td class="c-none">–</td><td>7.2</td><td>✗ khó quá</td></tr>
-<tr><td>7</td><td>Khó</td><td>bản đồ riêng</td><td>3</td><td>45%</td><td>55%</td><td>0%</td><td class="c-none">–</td><td>6.8</td><td>✗ khó quá</td></tr>
-<tr><td>7</td><td>Siêu khó</td><td>bản đồ riêng</td><td>3</td><td>5%</td><td>95%</td><td>0%</td><td class="c-none">–</td><td>8.0</td><td>✗ khó quá</td></tr>
+<tr><td>7</td><td>Khó</td><td>bản đồ riêng</td><td>3</td><td>39%</td><td>61%</td><td>0%</td><td class="c-none">–</td><td>6.9</td><td>✗ khó quá</td></tr>
+<tr><td>7</td><td>Siêu khó</td><td>bản đồ riêng</td><td>3</td><td>4%</td><td>96%</td><td>0%</td><td class="c-none">–</td><td>8.0</td><td>✗ khó quá</td></tr>
 <tr><td>8</td><td>Thường</td><td>bản đồ thường</td><td>3</td><td>0%</td><td>0%</td><td>100%</td><td class="c-none">–</td><td class="c-none">–</td><td>✗ khó quá, hoà nhiều</td></tr>
 <tr><td>8</td><td>Khó</td><td>bản đồ riêng</td><td>3</td><td>0%</td><td>0%</td><td>100%</td><td class="c-none">–</td><td class="c-none">–</td><td>✗ khó quá, hoà nhiều</td></tr>
 <tr><td>8</td><td>Siêu khó</td><td>bản đồ riêng</td><td>3</td><td>0%</td><td>0%</td><td>100%</td><td class="c-none">–</td><td class="c-none">–</td><td>✗ khó quá, hoà nhiều</td></tr>
 <tr><td>9</td><td>Thường</td><td>bản đồ thường</td><td>2</td><td>90%</td><td>1%</td><td>9%</td><td>31.8</td><td>40.7</td><td>✗ dài quá</td></tr>
-<tr><td>9</td><td>Khó</td><td>bản đồ riêng</td><td>2</td><td>83%</td><td>1%</td><td>16%</td><td>32.3</td><td>40.2</td><td>✗ hoà nhiều, dài quá</td></tr>
-<tr><td>9</td><td>Siêu khó</td><td>bản đồ riêng</td><td>2</td><td>51%</td><td>11%</td><td>38%</td><td>39.1</td><td>48.1</td><td>✗ hoà nhiều, dài quá</td></tr>
+<tr><td>9</td><td>Khó</td><td>bản đồ riêng</td><td>2</td><td>76%</td><td>3%</td><td>21%</td><td>33.8</td><td>41.9</td><td>✗ hoà nhiều, dài quá</td></tr>
+<tr><td>9</td><td>Siêu khó</td><td>bản đồ riêng</td><td>2</td><td>79%</td><td>5%</td><td>16%</td><td>27.5</td><td>39.2</td><td>✗ dễ quá, hoà nhiều, dài quá</td></tr>
 <tr><td>10</td><td>Thường</td><td>bản đồ thường</td><td>3</td><td>0%</td><td>100%</td><td>0%</td><td class="c-none">–</td><td class="c-none">–</td><td>✗ khó quá</td></tr>
-<tr><td>10</td><td>Khó</td><td>tạm dùng bản đồ thường</td><td>3</td><td>0%</td><td>100%</td><td>0%</td><td class="c-none">–</td><td class="c-none">–</td><td>✗ khó quá</td></tr>
-<tr><td>10</td><td>Siêu khó</td><td>tạm dùng bản đồ thường</td><td>3</td><td>0%</td><td>100%</td><td>0%</td><td class="c-none">–</td><td class="c-none">–</td><td>✗ khó quá</td></tr>
+<tr><td>10</td><td>Khó</td><td>tạm dùng bản đồ thường</td><td>3</td><td>0%</td><td>96%</td><td>4%</td><td class="c-none">–</td><td class="c-none">–</td><td>✗ khó quá</td></tr>
+<tr><td>10</td><td>Siêu khó</td><td>tạm dùng bản đồ thường</td><td>3</td><td>0%</td><td>96%</td><td>4%</td><td class="c-none">–</td><td class="c-none">–</td><td>✗ khó quá</td></tr>
 </tbody></table></div>
 </main>
 <footer>Trang này sinh tự động từ doc/do-kho.md. Nội dung chỉ sửa ở file gốc rồi chạy lại <code>node tools/gen-doc-html.js</code>.</footer>

@@ -121,6 +121,7 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Sao: mỗi màn tối đa 3; thắng Thường 1 sao, Khó thêm 1, Siêu khó thêm 1; màn 1 đến 3 thắng một lần được 3 sao | D-184 |
 | Bản Siêu khó luôn mặc định máy hung hăng; bản Khó theo màn (nay là mức máy, D-187) | D-185 |
 | Mục tiêu độ khó: thắng Thường khoảng 90%, Khó 80%, Siêu khó 50% (người nâng cấp vừa phải); hoà không quá 10%; ván thắng không quá 20, 25, 30 vòng; có cột vòng ngã ngũ để thấy đuôi ván; đo ở trang Độ khó bằng npm run do-kho | D-186, D-195, D-196 |
+| Máy khôn: bản Khó dồn đòn hạ gọn một quân; bản Siêu khó thêm nhử người chơi vào tầm đánh; rút về hồi máu có sẵn nhưng tắt; bật tắt từng hành vi cho từng bản đồ trong công cụ vẽ | D-198 |
 | Mức máy 1 đến 3 cho từng bản đồ (thay ô Máy hung hăng), cộng chỉnh tay số quân máy gọi mỗi lượt và độ đông hơn người chơi; màn 4, 5 đã chỉnh theo bảng độ khó | D-187 |
 | Bản Khó, Siêu khó màn 6 đến 9 (bản đầu, chờ chơi thử): mỗi bản thêm một khúc mắc, số máy chỉnh theo bảng độ khó; xem trang Độ khó | D-188 |
 | Màn thủ: máy đánh như phe tấn công, chuột đi thẳng tới nhà phải giữ, chiếm nhà gọi quân gần đó, gọi tối đa 2 quân mỗi lượt; tấn công liên tục, bảo vệ chuột, đứng lên nhà người chơi để chặn gọi quân | D-172, D-176 |

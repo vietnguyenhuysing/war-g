@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { AI_CONFIG, applyAction, nextAction, runAiTurn, seeded } from '../src/core/ai';
+import { AI_CONFIG, applyAction, baitScoreAt, nextAction, runAiTurn, seeded } from '../src/core/ai';
 import { BUILDING, SPECIES, speciesById } from '../src/core/data';
-import { newGame } from '../src/core/maps';
+import { STAGES, newGame, stageTier } from '../src/core/maps';
 import { testGame } from './ban-do-bai-thu';
 import { State, Unit, buildingAt, endTurn, spawn, unitAt } from '../src/core/rules';
 
@@ -352,5 +352,60 @@ describe('máy nhường chỗ ở nhà gọi quân', () => {
     const khong = mk(false);
     runAiTurn(khong, seeded(3));
     expect(khong.units.some(u => u.sp === 'gau-meo' && u.x === 10 && u.y === 0), 'không gọi quân thì giữ nguyên chỗ').toBe(true);
+  });
+});
+
+describe('máy khôn (D-198, I-767)', () => {
+  const ban = (khon: boolean): State => { const s = aiTurn(); s.aiBuy = false; if (khon) s.aiKhon = { donDon: true, rutVe: true, nhu: true }; return s; };
+
+  it('mặc định: bản Thường tắt, bản Khó dồn đòn, bản Siêu khó dồn đòn và nhử; rút về tắt', () => {
+    const man4 = STAGES[3];
+    expect(newGame(man4).aiKhon).toBeUndefined();
+    expect(newGame(stageTier(man4, 'kho')).aiKhon).toEqual({ donDon: true, rutVe: false, nhu: false });
+    expect(newGame(stageTier(man4, 'sieu-kho')).aiKhon).toEqual({ donDon: true, rutVe: false, nhu: true });
+    expect(newGame({ ...stageTier(man4, 'kho'), aiKhon: { rutVe: true } }).aiKhon, 'bản đồ ghi đè từng hành vi').toEqual({ donDon: true, rutVe: true, nhu: false });
+  });
+
+  it('dồn đòn: hai mèo cùng đánh một con chó cho chết hẳn, máy thường thì đánh mỗi con một ít', () => {
+    const run = (khon: boolean) => {
+      const s = ban(khon);
+      spawn(s, 'meo', 'ngoai-vuon', 5, 5); spawn(s, 'meo', 'ngoai-vuon', 7, 7);
+      spawn(s, 'cho', 'trong-nha', 6, 5); spawn(s, 'cho', 'trong-nha', 6, 7);
+      runAiTurn(s, seeded(3));
+      return s.units.filter(u => u.side === 'trong-nha');
+    };
+    const thuong = run(false), khon = run(true);
+    expect(thuong.length).toBe(2);
+    expect(khon.length, 'máy khôn hạ được một con').toBe(1);
+    expect(khon[0].hp, 'con còn lại chưa bị đánh').toBe(280);
+  });
+
+  it('rút về: mèo còn ít máu về nhà lớn hồi máu thay vì lao lên', () => {
+    const run = (khon: boolean) => {
+      const s = ban(khon);
+      const meo = spawn(s, 'meo', 'ngoai-vuon', 5, 4); meo.hp = 60;
+      spawn(s, 'kien', 'trong-nha', 5, 8);
+      runAiTurn(s, seeded(3));
+      return meo;
+    };
+    expect(buildingAt(testGame(), 5, 1)?.owner).toBe('ngoai-vuon');
+    const k = run(true);
+    expect([k.x, k.y]).toEqual([5, 1]);
+    const t = run(false);
+    expect([t.x, t.y]).not.toEqual([5, 1]);
+  });
+
+  it('nhử: sóc đứng chỗ chó đánh tới được khi mọi ô chó phải đứng để đánh đều có 2 mèo canh', () => {
+    const s = ban(true);
+    const soc = spawn(s, 'soc', 'ngoai-vuon', 5, 6); // mồi là sóc (rẻ hơn chó)
+    spawn(s, 'meo', 'ngoai-vuon', 4, 5); const meo2 = spawn(s, 'meo', 'ngoai-vuon', 6, 5);
+    spawn(s, 'cho', 'trong-nha', 5, 11);
+    expect(baitScoreAt(s, soc.uid, 4, 7)).toBeGreaterThan(0);
+    expect(baitScoreAt(s, soc.uid, 5, 10), 'đứng xa quân canh thì không phải nhử').toBe(0);
+    expect(baitScoreAt(s, meo2.uid, 4, 7), 'mồi đắt hơn chó thì không nhử').toBe(0);
+    const kien = spawn(s, 'kien', 'ngoai-vuon', 9, 1);
+    expect(baitScoreAt(s, kien.uid, 4, 7), 'kiến là quân chiếm nhà, không làm mồi').toBe(0);
+    s.units = s.units.filter(u => u !== meo2);
+    expect(baitScoreAt(s, soc.uid, 4, 7), 'chỉ còn một mèo canh thì không đủ').toBe(0);
   });
 });
