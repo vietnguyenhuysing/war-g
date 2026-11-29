@@ -1,4 +1,5 @@
-// Bảng độ khó (D-186): giả lập từng màn, từng bản (Thường, Khó, Siêu khó) với "người chơi chuẩn", so với tỉ lệ thắng mục tiêu,
+// Bảng độ khó (D-186, D-195): giả lập từng màn, từng bản (Thường, Khó, Siêu khó) với "người chơi chuẩn", so với tỉ lệ thắng mục tiêu,
+// tỉ lệ hoà tối đa và số vòng tối đa của ván thắng,
 // ghi bảng vào doc/do-kho.md giữa hai dấu <!--ket-qua--> và <!--/ket-qua-->.
 //   cd game && npm run do-kho                  (mặc định màn 2 đến 10, 40 ván mỗi bản)
 //   cd game && npm run do-kho -- 4 5 --van=60   (chỉ chạy vài màn: các màn khác giữ dòng cũ trong bảng)
@@ -6,6 +7,7 @@
 //   cd game && npm run do-kho -- 4 5 --muc=2 --so=armyLead:2,buysPerTurn:1   (thử đổi số của mức đó, chỉ in ra)
 //   cd game && npm run do-kho -- 6 --tu=5        (thử cho máy chỉ gọi quân từ vòng 5, chỉ in ra)
 // Người chơi chuẩn: máy chơi thay người, chưa nâng cấp (người vừa tới màn), mỗi lượt gọi tối đa 1 quân, không giới hạn tổng số quân.
+// Từ khi đã thắng thế (giữ từ 3/4 số nhà) thì gọi thả cửa, như người thật dồn quân kết thúc ván (D-197).
 // (Thêm giới hạn "không đông hơn địch quá N con" thì hai bên máy ghìm nhau tới hết 99 vòng, không giống người thật.)
 // Đây là ước lượng: người thật chơi khác máy, nên số chính xác vẫn phải chơi thử.
 import fs from 'node:fs';
@@ -20,7 +22,14 @@ export const TARGET: Record<Tier, { aim: number; lo: number; hi: number }> = {
   kho: { aim: 80, lo: 75, hi: 85 },
   'sieu-kho': { aim: 50, lo: 40, hi: 60 },
 };
+/** Hoà (hết lượt mà chưa ai thắng) tối đa, theo phần trăm (D-195, I-758): hoà nhiều là ván lê thê, không phải ván khó. */
+export const DRAW_MAX = 10;
+/** Số vòng trung bình tối đa của ván thắng, từng bản (D-195, I-759). Bản khó được dài hơn một chút, không được lê thê. */
+export const ROUNDS_MAX: Record<Tier, number> = { thuong: 20, kho: 25, 'sieu-kho': 30 };
+/** Vòng ngã ngũ (D-196, I-763): vòng đầu tiên bên mình giữ từ chừng này phần số nhà trở lên. Chỉ đo, không chấm đạt hay không. */
+export const DECIDED_SHARE = 0.75;
 const PLAYER = { buysPerTurn: 1, armyLead: 99 }; // người chơi chuẩn
+const PLAYER_AHEAD = { buysPerTurn: 99, armyLead: 99 }; // người chơi chuẩn đã thắng thế (giữ từ DECIDED_SHARE số nhà): gọi thả cửa như người thật (D-197)
 
 const args = process.argv.slice(2).filter(a => a !== '--');
 const van = Number(args.find(a => a.startsWith('--van='))?.slice(6) ?? 40);
@@ -45,27 +54,35 @@ for (const n of stages) {
       for (const k of m.canBuild['ngoai-vuon']) from[k] = Math.max(from[k] ?? 1, tu);
       m = { ...m, rules: { ...m.rules, enemyBuildFrom: from } };
     }
-    let win = 0, lose = 0, draw = 0, rounds = 0;
+    let win = 0, lose = 0, draw = 0, winRounds = 0, decided = 0, decidedN = 0;
     const t0 = Date.now();
     for (let g = 0; g < van; g++) {
       const s = newGame(m);
       const rng = seeded(5000 + g);
+      let firm = 0; // vòng ngã ngũ (D-196, I-763): vòng đầu tiên bên mình giữ từ DECIDED_SHARE số nhà trở lên
       for (let i = 0; i < 2 * 120 && !s.winner; i++) {
         const me = s.side === 'trong-nha';
-        Object.assign(AI_CONFIG, me ? PLAYER : BASE);
+        Object.assign(AI_CONFIG, me ? (firm ? PLAYER_AHEAD : PLAYER) : BASE);
         runAiTurn(s, rng);
+        if (!firm && s.buildings.length && s.buildings.filter(b => b.owner === 'trong-nha').length >= DECIDED_SHARE * s.buildings.length) firm = s.round;
       }
-      rounds += s.round;
-      if (s.winner === 'trong-nha') win++; else if (s.winner === 'ngoai-vuon') lose++; else draw++;
+      if (s.winner === 'trong-nha') {
+        win++; winRounds += s.round;
+        if (firm) { decided += firm; decidedN++; }
+      } else if (s.winner === 'ngoai-vuon') lose++; else draw++;
     }
     Object.assign(AI_CONFIG, BASE);
     const pc = (x: number) => Math.round((x / van) * 100);
-    const T = TARGET[tier], w = pc(win);
-    const verdict = w > T.hi ? 'dễ quá' : w < T.lo ? 'khó quá' : 'đạt';
+    const T = TARGET[tier], w = pc(win), d = pc(draw), len = win ? winRounds / win : NaN;
+    // Ba tiêu chí (D-186, D-195): tỉ lệ thắng trong khoảng, hoà không quá DRAW_MAX, ván thắng không dài quá ROUNDS_MAX
+    const miss = [w > T.hi ? 'dễ quá' : w < T.lo ? 'khó quá' : '', d > DRAW_MAX ? 'hoà nhiều' : '', len > ROUNDS_MAX[tier] ? 'dài quá' : ''].filter(Boolean);
+    const verdict = miss.length ? miss.join(', ') : 'đạt';
     const mapNote = tier === 'thuong' ? 'bản đồ thường' : isStandIn(m0) ? 'tạm dùng bản đồ thường' : 'bản đồ riêng';
-    const line = `| ${n} | ${TIER_NAME[tier]} | ${mapNote} | ${levelOf(m)} | ${w}% | ${pc(lose)}% | ${pc(draw)}% | ${(rounds / van).toFixed(1)} | ${T.aim}% (${T.lo} đến ${T.hi}%) | ${verdict === 'đạt' ? '✓' : `✗ ${verdict}`} |`;
+    // Ngã ngũ: trung bình trên các ván thắng có lúc giữ đủ nhà; quá nửa số ván thắng không tới mức đó (màn thủ, màn câu đố) thì để trống
+    const firmAvg = decidedN && decidedN * 2 >= win ? (decided / decidedN).toFixed(1) : '-';
+    const line = `| ${n} | ${TIER_NAME[tier]} | ${mapNote} | ${levelOf(m)} | ${w}% | ${pc(lose)}% | ${d}% | ${firmAvg} | ${win ? len.toFixed(1) : '-'} | ${miss.length ? `✗ ${verdict}` : '✓'} |`;
     rows.push({ key: `${n}|${tier}`, line });
-    console.log(`Màn ${n} ${TIER_NAME[tier]} (${mapNote}, mức máy ${levelOf(m)}): thắng ${w}%, thua ${pc(lose)}%, hoà ${pc(draw)}%, ${verdict} [${((Date.now() - t0) / 1000).toFixed(0)}s]`);
+    console.log(`Màn ${n} ${TIER_NAME[tier]} (${mapNote}, mức máy ${levelOf(m)}): thắng ${w}%, thua ${pc(lose)}%, hoà ${d}%, ngã ngũ vòng ${firmAvg}, ván thắng ${win ? len.toFixed(1) : '-'} vòng, ${verdict} [${((Date.now() - t0) / 1000).toFixed(0)}s]`);
   }
 }
 
@@ -76,7 +93,7 @@ const doc = fs.readFileSync(DOC, 'utf8').replace(/\r\n/g, '\n');
 const a = doc.indexOf('<!--ket-qua-->'), b = doc.indexOf('<!--/ket-qua-->');
 if (a < 0 || b < 0) throw new Error('doc/do-kho.md thiếu dấu <!--ket-qua-->');
 const old = new Map<string, string>();
-for (const l of doc.slice(a, b).split('\n')) { const c = l.match(/^\| (\d+) \| ([^|]+) \|/); if (c) { const t = TIERS.find(x => TIER_NAME[x] === c[2].trim()); if (t) old.set(`${c[1]}|${t}`, l); } }
+for (const l of doc.slice(a, b).split('\n')) { const c = l.match(/^\| (\d+) \| ([^|]+) \|/); if (c && l.split('|').length === 12) { /* dòng kiểu cũ (khác số cột) thì bỏ */ const t = TIERS.find(x => TIER_NAME[x] === c[2].trim()); if (t) old.set(`${c[1]}|${t}`, l); } }
 for (const r of rows) old.set(r.key, r.line);
 const order = (k: string) => { const [n, t] = k.split('|'); return Number(n) * 10 + TIERS.indexOf(t as Tier); };
 const lines = [...old].sort((x, y) => order(x[0]) - order(y[0])).map(x => x[1]);
@@ -85,7 +102,7 @@ const today = new Date().toISOString().slice(0, 10);
 const table = [
   '<!--ket-qua-->', '',
   `Lần chạy gần nhất: ${today}, ${van} ván mỗi bản. **${ok}/${lines.length} bản đạt mục tiêu.**`, '',
-  '| Màn | Bản | Bản đồ | Mức máy | Thắng | Thua | Hoà (hết lượt) | Vòng trung bình | Mục tiêu thắng | Đạt |',
+  '| Màn | Bản | Bản đồ | Mức máy | Thắng | Thua | Hoà (hết lượt) | Vòng ngã ngũ | Vòng khi thắng | Đạt |',
   '|---|---|---|---|---|---|---|---|---|---|',
   ...lines, '',
 ].join('\n');
