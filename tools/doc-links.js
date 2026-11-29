@@ -13,6 +13,7 @@ const GROUPS = [
   ['Bắt đầu', [
     ['brainstorm.html', '★ Brainstorm', 'dung', 'Trang gốc: ý tưởng đang bàn, theo chủ đề.'],
     ['tong-quan.html', 'Tổng quan', 'dung', 'Đã chốt những gì, muốn tìm gì thì mở trang nào.'],
+    ['choi-thu.html', 'Chơi thử', 'dung', 'Danh sách những gì đã làm xong mà chưa chơi thử, xếp theo thứ tự nên chơi; lập ngày 2026-11-29 cho tuần sau.'],
   ]],
   ['Thiết kế', [
     ['chi-so-dot-dau.html', 'Chỉ số đơn vị', 'dung', 'Số đang dùng cho năm binh chủng của đợt đầu; số là đề xuất, chưa chốt.'],
@@ -63,6 +64,7 @@ const MD = {
   'can-bang.md': 'can-bang.html',
   'do-kho.md': 'do-kho.html',
   'may-danh.md': 'may-danh.html',
+  'choi-thu.md': 'choi-thu.html',
   'vung-1.md': 'vung-1.html',
   'cong-trinh.md': 'cong-trinh.html',
   'nang-cap.md': 'nang-cap.html',

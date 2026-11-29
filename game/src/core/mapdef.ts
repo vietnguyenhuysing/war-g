@@ -23,7 +23,7 @@ export interface MapDef {
   aiLevel?: 1 | 2 | 3; // mức máy (D-187): 1 giới hạn D-130, 2 nấc giữa, 3 hung hăng; không ghi thì theo levelDefault
   aiAggro?: boolean; // cách ghi cũ (D-180), thay bởi aiLevel: true là mức 3, false là mức 1
   aiTune?: AiTune; // chỉnh tay (D-187): số quân máy gọi mỗi lượt, số con máy được đông hơn người chơi; không ghi thì theo mức máy
-  aiKhon?: Partial<AiKhon>; // máy khôn (D-198, I-767): ghi đè từng hành vi; không ghi thì theo khonDefault (Khó dồn đòn, Siêu khó dồn đòn và nhử)
+  aiKhon?: Partial<AiKhon>; // cách đánh của máy (D-198, D-200): ghi đè từng hành vi; không ghi thì theo khonDefault
   rules?: MapRules; // luật thắng thua riêng của màn (D-146)
   hints?: MapHint[]; // câu nhắc cho người chơi (phe Trong nhà) đầu lượt của vòng ghi sẵn (D-140)
   locked?: string; // bản đồ đã khoá, không cho công cụ vẽ bản đồ lưu đè; ghi lý do (D-160)
@@ -113,15 +113,25 @@ export const LEVEL_NAME: Record<1 | 2 | 3, string> = {
 /** Tên bản độ khó của bản đồ để ghi cạnh tên màn (D-183): bản Thường thì rỗng. */
 export const tierLabel = (m: Pick<MapDef, 'variant'>): string => (m.variant === 'kho' ? 'Khó' : m.variant === 'sieu-kho' ? 'Siêu khó' : '');
 export const levelOf = (m: MapDef): 1 | 2 | 3 => m.aiLevel ?? (m.aiAggro === undefined ? levelDefault(m) : m.aiAggro ? 3 : 1);
-/** Máy khôn mặc định (D-198): bản Khó dồn đòn; bản Siêu khó dồn đòn và nhử; rút về tắt (chưa chốt). */
-export const khonDefault = (m: Pick<MapDef, 'variant'>): AiKhon => ({ donDon: m.variant === 'kho' || m.variant === 'sieu-kho', rutVe: false, nhu: m.variant === 'sieu-kho' });
+/**
+ * Cách đánh mặc định (D-198, D-200): bản Thường từ màn 4 cận thị (màn 1 đến 3 giữ nguyên, có dắt tay và bài thử riêng);
+ * bản Khó dồn đòn; bản Siêu khó dồn đòn, nhử, đoán nước, bao vây, đổi quân. Rút về tắt ở mọi bản.
+ */
+export const khonDefault = (m: Pick<MapDef, 'variant' | 'stage'>): AiKhon => {
+  const kho = m.variant === 'kho' || m.variant === 'sieu-kho', sk = m.variant === 'sieu-kho';
+  return { donDon: kho, rutVe: false, nhu: sk, canThi: !kho && (m.stage ?? 0) > 3, doanNuoc: sk, baoVay: sk, doiQuan: sk };
+};
 /** Máy khôn của bản đồ: từng hành vi theo file nếu file ghi, không thì theo mặc định. */
 export const khonOf = (m: MapDef): AiKhon => ({ ...khonDefault(m), ...m.aiKhon });
 /** Tên các hành vi máy khôn để hiện trong công cụ vẽ. */
 export const KHON_NAME: Record<keyof AiKhon, string> = {
   donDon: 'Dồn đòn: nhiều quân cùng đánh để hạ gọn một quân',
   nhu: 'Nhử: quân rẻ đứng làm mồi chỗ có quân mình canh sẵn',
+  doanNuoc: 'Đoán nước: chỉ sợ những đòn người chơi thật sự sẽ đánh vào quân này ở lượt sau',
+  baoVay: 'Bao vây: đứng chặn quanh quân người chơi đang yếu hoặc đang chiếm nhà, không cho thoát',
+  doiQuan: 'Đổi quân: chịu bị đánh trả nặng để hạ chắc một quân đắt hoặc quân đang chiếm nhà',
   rutVe: 'Rút về: quân sắp chết đang bị doạ thì về nhà hồi máu',
+  canThi: 'Cận thị: ít tính rủi ro chỗ đứng, thỉnh thoảng đi nước dở cho người chơi phạt',
 };
 /** Sương mù của bản đồ: theo file nếu file ghi, không thì theo mặc định của màn. */
 export const fogOf = (m: MapDef): boolean => m.fog ?? fogDefault(m);

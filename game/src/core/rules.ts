@@ -55,8 +55,11 @@ export interface Reserve { sp: string; side: Side; x: number; y: number; ai?: Ai
 
 /** Chỉnh tay cách máy gọi quân của một bản đồ, đè lên số của mức máy (D-187). */
 export type AiTune = { buysPerTurn?: number; armyLead?: number };
-/** Máy khôn (D-198): dồn đòn hạ gọn một quân; quân sắp chết rút về nhà hồi máu; nhử người chơi vào tầm đánh. */
-export type AiKhon = { donDon: boolean; rutVe: boolean; nhu: boolean };
+/**
+ * Cách đánh của máy (D-198, D-200): dồn đòn hạ gọn một quân; quân sắp chết rút về nhà hồi máu; nhử người chơi vào tầm đánh;
+ * cận thị (bớt tính rủi ro, thỉnh thoảng đi nước dở); đoán nước người chơi; bao vây; đổi quân có tính toán.
+ */
+export type AiKhon = { donDon: boolean; rutVe: boolean; nhu: boolean; canThi: boolean; doanNuoc: boolean; baoVay: boolean; doiQuan: boolean };
 export type Rng = () => number;
 
 export const sp = (u: Unit): Species => speciesById(u.sp);

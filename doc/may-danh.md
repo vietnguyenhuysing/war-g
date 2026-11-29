@@ -2,7 +2,7 @@
 
 Máy đánh là bộ não điều khiển phe Ngoài vườn khi bạn chơi với máy. Bảng độ khó cũng dùng chính bộ não này để chơi thay người chơi. Code nằm ở `game/src/core/ai.ts`; mọi con số chỉnh được nằm trong `AI_CONFIG` ở đầu file.
 
-Liên quan: D-116 (máy đánh), D-130 (máy hiền), D-187 (mức máy), D-197 (máy chơi thay), D-198 (máy khôn). Kết quả đo ở trang [Độ khó](do-kho.md).
+Liên quan: D-116 (máy đánh), D-130 (máy hiền), D-187 (mức máy), D-197 (máy chơi thay), D-198 (máy khôn), D-200 (cận thị, đoán nước, bao vây, đổi quân). Kết quả đo ở trang [Độ khó](do-kho.md).
 
 ## Tóm tắt nhanh
 
@@ -10,8 +10,8 @@ Liên quan: D-116 (máy đánh), D-130 (máy hiền), D-187 (mức máy), D-197 
 |---|---|
 | Máy có ăn gian không? | Không. Máy đi đúng luật như người: không thêm lương thực, không nhìn xuyên sương mù, quân bạn nó không thấy thì nó không đánh |
 | Máy nghĩ mấy nước? | Một nước một lần. Mỗi lần nó chấm điểm mọi nước của mọi quân chưa đi, làm nước điểm cao nhất, rồi chấm lại từ đầu |
-| Máy khó hơn bằng cách nào? | Hai đường: **gọi quân** nhiều hơn, mạnh hơn (mức máy) và **đánh khôn hơn** (máy khôn) |
-| Chỉnh ở đâu? | Từng bản đồ: mục Mức máy, Chỉnh tay, Máy khôn trong công cụ vẽ. Chung cho mọi màn: `AI_CONFIG` |
+| Máy khó hơn bằng cách nào? | Hai đường: **gọi quân** nhiều hơn, mạnh hơn (mức máy) và **cách đánh** khôn hơn (bản Thường cận thị, bản Khó dồn đòn, bản Siêu khó thêm nhử, đoán nước, bao vây, đổi quân) |
+| Chỉnh ở đâu? | Từng bản đồ: mục Mức máy, Chỉnh tay, Cách đánh trong công cụ vẽ. Chung cho mọi màn: `AI_CONFIG` |
 
 ## Một lượt của máy
 
@@ -84,15 +84,21 @@ Cộng thêm một chút ngẫu nhiên (tối đa 25 điểm) để máy không 
 
 **Lương thực không phải nút chỉnh:** đo thử thấy cho máy thêm 2.000 hoặc 4.000 lương thực đầu màn không đổi gì, vì máy bị giới hạn ở số quân được gọi chứ không thiếu tiền.
 
-## Máy khôn (D-198)
+## Cách đánh theo bản (D-198, D-200)
 
-Ba hành vi, bật tắt riêng từng cái cho từng bản đồ (mục Máy khôn trong công cụ vẽ). Chỉ phe máy dùng; máy chơi thay người chơi không dùng.
+Bảy cách đánh, bật tắt riêng từng cái cho từng bản đồ (mục **Cách đánh** trong công cụ vẽ). Chỉ phe máy dùng; máy chơi thay người chơi không dùng. Màn 1 đến 3 (màn làm quen) tắt cả.
 
-| Bản | Dồn đòn | Nhử | Rút về |
+| Cách đánh | Thường (từ màn 4) | Khó | Siêu khó |
 |---|---|---|---|
-| Thường | tắt | tắt | tắt |
-| Khó | **bật** | tắt | tắt |
-| Siêu khó | **bật** | **bật** | tắt |
+| Cận thị | **bật** | tắt | tắt |
+| Dồn đòn | tắt | **bật** | **bật** |
+| Nhử | tắt | tắt | **bật** |
+| Đoán nước | tắt | tắt | **bật** |
+| Bao vây | tắt | tắt | **bật** |
+| Đổi quân | tắt | tắt | **bật** |
+| Rút về | tắt | tắt | tắt |
+
+Ý chung: bản Thường máy đánh **hớ hênh** để người chơi học cách phạt; bản Khó máy **dứt điểm** gọn; bản Siêu khó máy **tính toán**: gài bẫy, đoán trước, vây, và chịu đổi quân khi đáng.
 
 Bản Siêu khó màn 5, 6, 9 đã tăng số máy để bù phần nhử làm dễ đi (D-199): xem bảng "Số máy đã chọn" ở trang [Độ khó](do-kho.md).
 
@@ -131,6 +137,40 @@ Một ô được tính là nhử khi đủ ba điều:
 
 Đủ ba điều thì nước đó được cộng nửa giá con địch bị nhử.
 
+### Cận thị (bản Thường)
+
+Máy chỉ sợ rủi ro ở chỗ đứng bằng 35% so với bình thường, và cộng thêm phần ngẫu nhiên lớn (tới 600 điểm, trong khi một con quân giá 1.000 đến 7.000). Kết quả: phần lớn nước vẫn hợp lý, nhưng thỉnh thoảng máy đứng hớ hênh hoặc bỏ lỡ một đòn. Cùng một thế cờ, máy thường luôn đi đúng một nước; máy cận thị có lúc đánh, có lúc đứng chờ.
+
+### Đoán nước (bản Siêu khó)
+
+Máy thường sợ **mọi** quân bạn đánh tới được chỗ nó đứng, cộng dồn hết. Thực ra mỗi quân bạn chỉ đánh được một lần, và sẽ chọn miếng ngon nhất. Máy đoán nước chỉ sợ những quân bạn mà **nó là miếng ngon nhất** (hoặc gần ngon nhất, từ 80% trở lên).
+
+```
+. M .     M = mèo máy (giá 5.000), c = chuột máy (giá 2.000)
+. . c     C = chó của bạn
+. C .
+
+Chó đánh chuột lời hơn đánh mèo (xe jeep thắng bộ binh, thua xe tăng).
+Máy thường: mèo sợ chó, không dám đứng đó.
+Máy đoán nước: chó sẽ đánh chuột, mèo cứ đứng.
+```
+
+Nhờ vậy máy bớt sợ hão, tiến lên mạnh hơn, và chỉ dè chừng đúng chỗ quân mình là miếng ngon.
+
+### Bao vây (bản Siêu khó)
+
+Quân bạn còn từ nửa máu trở xuống, hoặc đang chiếm nhà của máy, thì máy được thưởng khi đứng sát chặn một lối của nó (15% giá con đó), thêm 30% nếu chặn nốt lối cuối, vây kín. Quân không đi xuyên qua quân địch, nên bị vây kín là không về nhà hồi máu được.
+
+```
+. s .     s = sóc máy
+s k s     k = kiến của bạn, còn ít máu
+. s .     Bốn lối đều chặn: kiến không thoát, không ai tới cứu được.
+```
+
+### Đổi quân (bản Siêu khó)
+
+Đòn hạ chắc được một quân **đắt hơn** quân máy, hoặc quân **đang chiếm nhà** của máy, thì được thưởng thêm 40% giá con đó, và rủi ro bị đánh ở chỗ đứng sau đòn chỉ tính 40%. Máy chịu đứng vào chỗ nguy hiểm để đổi một con chuột lấy một con chó của bạn.
+
 ### Rút về (đang tắt)
 
 ```
@@ -145,7 +185,7 @@ Quân máy chỉ rút khi đủ ba điều: còn từ 3/10 máu trở xuống; �
 
 Đang tắt vì đo được làm máy yếu đi: quân rút về bỏ trận vài lượt, bạn tranh thủ lấn tới. Rút về làm máy **trông** khôn hơn, chưa chắc làm máy **khó** hơn.
 
-## Đo từng hành vi
+## Đo dồn đòn, rút về, nhử (D-198)
 
 Tỉ lệ thắng của người chơi chuẩn, 40 ván mỗi ô, đo ngày 2026-11-29 (sau khi cấm quân chiếm nhà làm mồi và chỉ rút khi bị doạ). **Số càng nhỏ (ô càng nhạt) thì máy càng khó.**
 
@@ -179,7 +219,7 @@ Máy chơi thay dùng chung bộ não với máy địch nhưng **không** dùng
 
 | Chỗ yếu | Hậu quả | Ý tưởng |
 |---|---|---|
-| Không tính chuỗi nhiều nước, chỉ nhìn rủi ro ở ô đứng | Không có mưu nhiều bước | I-767 (đã làm một phần) |
+| Không tính chuỗi nhiều nước; đoán nước chỉ đoán người chơi đánh ai, chưa thử hết lượt người chơi | Không có mưu nhiều bước | I-767, I-770 (đã làm một phần) |
 | Tích lương thực không tiêu khi đang thua thế | Cuối ván địch có 40.000 đến 50.000 lương thực để không | I-765 |
 | Không biết cho quân lên máy bay vận chuyển | Màn 8 máy chơi thay ván nào cũng hoà | |
 | Chưa có tính cách riêng theo trùm, theo màn | Máy màn nào cũng đánh một kiểu | I-768 |

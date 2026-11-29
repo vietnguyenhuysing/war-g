@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { AI_CONFIG, applyAction, baitScoreAt, nextAction, runAiTurn, seeded } from '../src/core/ai';
+import { AI_CONFIG, applyAction, baitScoreAt, nextAction, riskScoresAt, runAiTurn, seeded, surroundScoreAt } from '../src/core/ai';
 import { BUILDING, SPECIES, speciesById } from '../src/core/data';
 import { STAGES, newGame, stageTier } from '../src/core/maps';
 import { testGame } from './ban-do-bai-thu';
-import { State, Unit, buildingAt, endTurn, spawn, unitAt } from '../src/core/rules';
+import { AiKhon, State, Unit, buildingAt, endTurn, spawn, unitAt } from '../src/core/rules';
 
 // Bản đồ màn 4 (12 x 16). Ô dùng trong bài thử: sàn ở (5,5), (5,6), (4,5), (2,6), (10,1), (10,2); nguồn xăng trung lập ở (2,7) và (9,8)
 const aiTurn = (): State => {
@@ -356,14 +356,18 @@ describe('máy nhường chỗ ở nhà gọi quân', () => {
 });
 
 describe('máy khôn (D-198, I-767)', () => {
-  const ban = (khon: boolean): State => { const s = aiTurn(); s.aiBuy = false; if (khon) s.aiKhon = { donDon: true, rutVe: true, nhu: true }; return s; };
+  const OFF: AiKhon = { donDon: false, rutVe: false, nhu: false, canThi: false, doanNuoc: false, baoVay: false, doiQuan: false };
+  const ban = (khon: boolean): State => { const s = aiTurn(); s.aiBuy = false; if (khon) s.aiKhon = { ...OFF, donDon: true, rutVe: true, nhu: true }; return s; };
 
-  it('mặc định: bản Thường tắt, bản Khó dồn đòn, bản Siêu khó dồn đòn và nhử; rút về tắt', () => {
+  it('mặc định: màn 1 đến 3 tắt cả; Thường từ màn 4 cận thị; Khó dồn đòn; Siêu khó dồn đòn, nhử, đoán nước, bao vây, đổi quân; rút về tắt', () => {
     const man4 = STAGES[3];
-    expect(newGame(man4).aiKhon).toBeUndefined();
-    expect(newGame(stageTier(man4, 'kho')).aiKhon).toEqual({ donDon: true, rutVe: false, nhu: false });
-    expect(newGame(stageTier(man4, 'sieu-kho')).aiKhon).toEqual({ donDon: true, rutVe: false, nhu: true });
-    expect(newGame({ ...stageTier(man4, 'kho'), aiKhon: { rutVe: true } }).aiKhon, 'bản đồ ghi đè từng hành vi').toEqual({ donDon: true, rutVe: true, nhu: false });
+    expect(newGame(STAGES[0]).aiKhon).toBeUndefined();
+    expect(newGame(STAGES[2]).aiKhon).toBeUndefined();
+    expect(newGame(man4).aiKhon).toEqual({ ...OFF, canThi: true });
+    expect(newGame(stageTier(man4, 'kho')).aiKhon).toEqual({ ...OFF, donDon: true });
+    expect(newGame({ ...stageTier(man4, 'sieu-kho'), aiKhon: undefined }).aiKhon, 'mặc định Siêu khó').toEqual({ ...OFF, donDon: true, nhu: true, doanNuoc: true, baoVay: true, doiQuan: true });
+    expect(newGame(stageTier(man4, 'sieu-kho')).aiKhon?.doanNuoc, 'Siêu khó màn 4 tắt riêng đoán nước (D-200)').toBe(false);
+    expect(newGame({ ...stageTier(man4, 'kho'), aiKhon: { rutVe: true } }).aiKhon, 'bản đồ ghi đè từng hành vi').toEqual({ ...OFF, donDon: true, rutVe: true });
   });
 
   it('dồn đòn: hai mèo cùng đánh một con chó cho chết hẳn, máy thường thì đánh mỗi con một ít', () => {
@@ -407,5 +411,61 @@ describe('máy khôn (D-198, I-767)', () => {
     expect(baitScoreAt(s, kien.uid, 4, 7), 'kiến là quân chiếm nhà, không làm mồi').toBe(0);
     s.units = s.units.filter(u => u !== meo2);
     expect(baitScoreAt(s, soc.uid, 4, 7), 'chỉ còn một mèo canh thì không đủ').toBe(0);
+  });
+});
+
+describe('cách đánh mới của máy (D-200)', () => {
+  const OFF: AiKhon = { donDon: false, rutVe: false, nhu: false, canThi: false, doanNuoc: false, baoVay: false, doiQuan: false };
+  const ban = (k: Partial<AiKhon> | null): State => { const s = aiTurn(); s.aiBuy = false; if (k) s.aiKhon = { ...OFF, ...k }; return s; };
+
+  it('cận thị (I-772): cùng thế cờ, máy thường luôn đi một nước, máy cận thị có lúc đi nước khác', () => {
+    const moves = (k: Partial<AiKhon> | null) => {
+      const out = new Set<string>();
+      for (let seed = 1; seed <= 20; seed++) {
+        const s = ban(k);
+        spawn(s, 'meo', 'ngoai-vuon', 5, 4); spawn(s, 'kien', 'trong-nha', 5, 9); spawn(s, 'cho', 'trong-nha', 7, 9);
+        const a = nextAction(s, seeded(seed));
+        out.add(JSON.stringify(a.k === 'unit' ? [a.x, a.y, a.then.t] : a.k));
+      }
+      return out.size;
+    };
+    expect(moves(null)).toBe(1);
+    expect(moves({ canThi: true })).toBeGreaterThan(1);
+  });
+
+  it('đoán nước (I-770): chó người sẽ đánh con chuột ngon hơn, nên mèo đứng cạnh chuột không bị tính rủi ro', () => {
+    const s = ban({ doanNuoc: true });
+    const meo = spawn(s, 'meo', 'ngoai-vuon', 5, 6); spawn(s, 'chuot-cong', 'ngoai-vuon', 7, 6);
+    spawn(s, 'cho', 'trong-nha', 6, 9);
+    const r = riskScoresAt(s, meo.uid, 5, 7);
+    expect(r.all).toBeGreaterThan(0);
+    expect(r.predicted).toBe(0);
+    const mot = ban({ doanNuoc: true }); const meo2 = spawn(mot, 'meo', 'ngoai-vuon', 5, 6); spawn(mot, 'cho', 'trong-nha', 6, 9);
+    const r2 = riskScoresAt(mot, meo2.uid, 5, 7);
+    expect(r2.predicted, 'không có mồi nào ngon hơn thì vẫn sợ đủ').toBe(r2.all);
+  });
+
+  it('bao vây (I-769): chặn lối quân người chơi đang yếu thì được thưởng, chặn nốt lối cuối thì thưởng thêm; quân khoẻ thì không', () => {
+    const s = ban({ baoVay: true });
+    const soc = spawn(s, 'soc', 'ngoai-vuon', 5, 5);
+    const kien = spawn(s, 'kien', 'trong-nha', 5, 8);
+    expect(surroundScoreAt(s, soc.uid, 5, 7), 'kiến đầy máu').toBe(0);
+    kien.hp = 100;
+    const mot = surroundScoreAt(s, soc.uid, 5, 7);
+    expect(mot).toBeGreaterThan(0);
+    spawn(s, 'soc', 'ngoai-vuon', 4, 8); spawn(s, 'soc', 'ngoai-vuon', 6, 8); spawn(s, 'soc', 'ngoai-vuon', 5, 9);
+    expect(surroundScoreAt(s, soc.uid, 5, 7), 'vây kín').toBeGreaterThan(mot);
+  });
+
+  it('đổi quân (I-773): hạ chắc con chó đắt hơn mình thì chịu đứng chỗ nguy hiểm, điểm nước đó cao hơn hẳn máy thường', () => {
+    const run = (k: Partial<AiKhon> | null) => {
+      const s = ban(k); spawn(s, 'chuot-cong', 'ngoai-vuon', 5, 5);
+      const cho = spawn(s, 'cho', 'trong-nha', 5, 7); cho.hp = 30;
+      spawn(s, 'meo', 'trong-nha', 3, 8); spawn(s, 'meo', 'trong-nha', 7, 8);
+      return { a: nextAction(s, seeded(1)), cho };
+    };
+    const t = run(null), d = run({ doiQuan: true });
+    expect(d.a.k === 'unit' && d.a.then).toEqual({ t: 'attack', target: d.cho.uid });
+    expect(d.a.k === 'unit' && t.a.k === 'unit' && d.a.score - t.a.score).toBeGreaterThan(0.4 * 4000);
   });
 });

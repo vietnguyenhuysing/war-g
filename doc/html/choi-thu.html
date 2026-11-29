@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Danh sách chơi thử</title>
+<!-- Sinh từ doc/choi-thu.md bằng: node tools/gen-doc-html.js. Đừng sửa tay. -->
+<style>
+:root{--bg:#f6f3ea;--ink:#23211c;--muted:#6a6558;--line:#d6cfbc;--panel:#fffdf7;--head:#efe9d9;--link:#1c5cab;--hl:#fff3b0;
+--p-new:#dbe9fb;--p-new-i:#1c4f8f;--p-review:#fde7c2;--p-review-i:#8a5300;--p-fixed:#cfeccf;--p-fixed-i:#1f6a1f;--p-done:#a9dba9;--p-done-i:#174f17;
+--p-hold:#e6e2d8;--p-hold-i:#5c574b;--p-drop:#f6d0d0;--p-drop-i:#8c2020;--p-draft:#e4dcf9;--p-draft-i:#4b3290;--p-ask:#ffe27a;--p-ask-i:#5a4600;
+--h1:#dbe9fb;--h2:#a9cbf3;--h3:#6fa5e8;--h4:#2a78d6;--h5:#1c5cab;--h0:#f2efe6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1e22;--ink:#ecebe6;--muted:#a5a39b;--line:#3c3e46;--panel:#26282e;--head:#2e3037;--link:#86b6ef;--hl:#4a4320;
+--p-new:#1d3557;--p-new-i:#b9d4f7;--p-review:#4a3713;--p-review-i:#f5d08a;--p-fixed:#1f3d22;--p-fixed-i:#a8dfa8;--p-done:#2b5a2b;--p-done-i:#d4f2d4;
+--p-hold:#36363a;--p-hold-i:#c4c1b8;--p-drop:#4a2222;--p-drop-i:#f2b3b3;--p-draft:#33295a;--p-draft-i:#d2c6f7;--p-ask:#5a4a10;--p-ask-i:#ffe9a0;
+--h1:#1d3557;--h2:#1c4f8f;--h3:#2a78d6;--h4:#5598e7;--h5:#a9cbf3;--h0:#2a2b30}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:90%;margin:0 auto;padding:16px 16px 48px}
+h1{font-size:28px;line-height:1.25;margin:16px 0 8px}
+h2{font-size:22px;margin:36px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+h3{font-size:18px;margin:26px 0 8px}h4{font-size:16px;margin:20px 0 6px}
+h2,h3,h4,tr{scroll-margin-top:100px}
+.anchor{opacity:0;margin-left:-18px;width:18px;display:inline-block;color:var(--muted);text-decoration:none}
+h2:hover .anchor,h3:hover .anchor,h4:hover .anchor{opacity:1}
+a{color:var(--link)}a.code{font-variant-numeric:tabular-nums;white-space:nowrap;text-decoration:none;border-bottom:1px dotted var(--link)}
+code{background:var(--head);padding:1px 5px;border-radius:4px;font-size:.9em}
+pre{background:var(--panel);border:1px solid var(--line);padding:12px;border-radius:8px;overflow-x:auto}
+pre code{background:none;padding:0}
+blockquote{margin:12px 0;padding:4px 14px;border-left:4px solid var(--line);color:var(--muted)}
+hr{border:0;border-top:1px dashed var(--line);margin:32px 0}
+ul,ol{padding-left:24px}li{margin:3px 0}
+.tw{overflow-x:auto;margin:12px 0 18px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:15px}
+th,td{padding:7px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{position:sticky;top:0;background:var(--head);font-weight:700;z-index:1}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:color-mix(in srgb,var(--head) 60%,transparent)}
+tr:target td{background:var(--hl)!important}
+.tw.wide table{min-width:760px}
+td.c-code{white-space:nowrap;font-weight:600}td.c-code a{text-decoration:none}
+td.c-date{white-space:nowrap;font-variant-numeric:tabular-nums}
+td.c-none{color:var(--muted);text-align:center}
+.pill{display:inline-block;padding:1px 9px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+.p-new{background:var(--p-new);color:var(--p-new-i)}.p-review{background:var(--p-review);color:var(--p-review-i)}
+.p-fixed{background:var(--p-fixed);color:var(--p-fixed-i)}.p-done{background:var(--p-done);color:var(--p-done-i)}
+.p-hold{background:var(--p-hold);color:var(--p-hold-i)}.p-drop{background:var(--p-drop);color:var(--p-drop-i)}
+.p-draft{background:var(--p-draft);color:var(--p-draft-i)}.p-ask{background:var(--p-ask);color:var(--p-ask-i)}
+table.matrix td,table.matrix th{text-align:center}table.matrix td:first-child,table.matrix th:first-child{text-align:left}
+td.heat{font-weight:700;font-variant-numeric:tabular-nums}
+.h0{background:var(--h0)}.h1{background:var(--h1)}.h2{background:var(--h2)}.h3{background:var(--h3);color:#fff}.h4{background:var(--h4);color:#fff}.h5{background:var(--h5);color:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .h4,:root:not([data-theme="light"]) .h5{color:#0b0b0b}}
+details.toc{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:12px 0}
+details.toc summary{cursor:pointer;font-weight:700}
+details.toc ul{list-style:none;padding-left:0;margin:8px 0;columns:2 280px}
+details.toc li{break-inside:avoid}details.toc li.l3{padding-left:16px;font-size:14px}
+details.toc a{text-decoration:none}
+.filter{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0;position:sticky;top:50px;z-index:4;background:var(--bg);padding:6px 0}
+.filter input,.filter select{font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}
+.filter input{flex:1;min-width:180px}.filter .n{color:var(--muted);font-size:14px}
+.hide{display:none}
+footer{max-width:90%;margin:0 auto;padding:0 16px 32px;color:var(--muted);font-size:13px}
+@media (max-width:700px){main,footer{max-width:none}}
+@media (max-width:600px){body{font-size:15px}h1{font-size:24px}h2{font-size:20px}table{font-size:14px}th,td{padding:6px 8px}}
+
+.lc-wrap{--lc-in:#2a78d6;--lc-out:#3f8a3a;--lc-up:#1f6a1f;--lc-up-bg:#e3f4e1;--lc-down:#a12d2d;--lc-down-bg:#fbe5e3;--lc-bar:#5b7fae}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .lc-wrap{--lc-in:#5598e7;--lc-out:#6dbb66;--lc-up:#9fdc98;--lc-up-bg:#1f3d22;--lc-down:#f2a7a7;--lc-down-bg:#4a2222;--lc-bar:#7fa3d1}}
+:root[data-theme="dark"] .lc-wrap{--lc-in:#5598e7;--lc-out:#6dbb66;--lc-up:#9fdc98;--lc-up-bg:#1f3d22;--lc-down:#f2a7a7;--lc-down-bg:#4a2222;--lc-bar:#7fa3d1}
+.lc-jump{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.lc-jump a{display:inline-flex;gap:5px;align-items:center;padding:3px 10px;border:1px solid var(--line);border-radius:999px;background:var(--panel);text-decoration:none;font-size:14px;color:var(--ink)}
+.lc-pair{margin:18px 0}.lc-pair-h{font-weight:700;color:var(--muted);font-size:14px;text-transform:uppercase;letter-spacing:.04em;margin:0 0 6px}
+.lc-pair-g{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lc-card{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-top:4px solid var(--lc-side);border-radius:10px;padding:12px 14px;scroll-margin-top:100px;min-width:0;text-align:left}
+.lc-card:target{box-shadow:0 0 0 3px var(--hl,#ffd84d)}
+.lc-trong-nha{--lc-side:var(--lc-in)}.lc-ngoai-vuon{--lc-side:var(--lc-out)}
+.lc-card header{display:flex;gap:10px;align-items:center}
+.lc-ic{font-size:34px;line-height:1}
+.lc-card h4{margin:0;font-size:20px;line-height:1.3}
+.lc-sub{font-size:13px;color:var(--muted)}
+.lc-trait{margin:8px 0 4px;font-style:italic}
+.lc-pm{margin:4px 0 10px;display:flex;flex-wrap:wrap;gap:6px;font-size:14px}
+.lc-pm span{padding:1px 8px;border-radius:999px;font-weight:600}
+.lc-up{color:var(--lc-up)}.lc-down{color:var(--lc-down)}
+.lc-pm .lc-up{background:var(--lc-up-bg)}.lc-pm .lc-down{background:var(--lc-down-bg)}
+.lc-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}
+.lc-tile{border:1px solid var(--line);border-radius:8px;padding:5px 8px;background:var(--bg);min-width:0}
+.lc-tile span{display:block;font-size:12px;color:var(--muted)}
+.lc-tile b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.lc-tile small{display:block;font-size:12px;color:var(--muted)}
+.lc-tile.lc-up{background:var(--lc-up-bg);border-color:var(--lc-up)}.lc-tile.lc-down{background:var(--lc-down-bg);border-color:var(--lc-down)}
+.lc-bars{display:grid;gap:7px;margin:0 0 12px}
+.lc-bar{display:grid;grid-template-columns:7.2em 1fr auto;align-items:center;column-gap:8px;font-size:14px}
+.lc-bl{color:var(--muted)}
+.lc-track{position:relative;height:10px;border-radius:999px;background:var(--bg);border:1px solid var(--line);overflow:hidden}
+.lc-track i{position:absolute;left:0;top:0;bottom:0;background:var(--lc-bar);border-radius:999px}
+.lc-track em{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--ink);opacity:.6}
+.lc-bar b{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.lc-bar small{grid-column:2/4;font-size:12px;color:var(--muted);line-height:1.3}
+.lc-bar.lc-up i{background:var(--lc-up)}.lc-bar.lc-down i{background:var(--lc-down)}
+.lc-bar.lc-up b{color:var(--lc-up)}.lc-bar.lc-down b{color:var(--lc-down)}
+.lc-kv{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;column-gap:16px;font-size:14px}
+.lc-kv li{display:flex;flex-wrap:wrap;gap:0 8px;justify-content:space-between;border-bottom:1px dotted var(--line);padding:3px 0;margin:0}
+.lc-kv li span{color:var(--muted)}.lc-kv li small{flex-basis:100%;color:var(--muted);font-size:12px}
+.lc-embed{border:1px solid var(--line);border-left:4px solid var(--lc-side);border-radius:8px;padding:10px 12px;margin:12px 0;background:var(--panel)}
+.lc-embed-h{margin:0 0 6px;font-size:14px}
+@media (max-width:760px){.lc-pair-g{grid-template-columns:1fr}}
+@media (max-width:420px){.lc-kv{grid-template-columns:1fr}.lc-tiles{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<!--dl-nav--><style>
+.dl-bar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:6px;padding:6px 10px;
+  background:var(--panel,#fffdf7);border-bottom:1px solid var(--line,#d6cfbc);font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink,#23211c)}
+.dl-nav{display:flex;gap:2px;align-items:center;overflow-x:auto;scrollbar-width:thin;flex:1;min-width:0}
+.dl-nav .g{flex:none;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted,#6a6558);margin:0 2px 0 10px}
+.dl-nav .g:first-child{margin-left:0}
+.dl-nav a{flex:none;padding:4px 9px;border-radius:999px;text-decoration:none;color:var(--ink,#23211c);white-space:nowrap}
+.dl-nav a:hover{background:var(--line-soft,#e4ddca)}
+.dl-nav a.on{background:var(--ink,#23211c);color:var(--panel,#fffdf7);font-weight:700}
+.dl-nav a.home{font-weight:700}
+.dl-nav a.st-cu,.dl-nav a.st-mot-phan{opacity:.8}
+.dl-find{position:relative;flex:none}
+.dl-find input{font:inherit;width:190px;padding:5px 10px;border:1px solid var(--line,#d6cfbc);border-radius:999px;background:var(--bg,#f6f3ea);color:var(--ink,#23211c)}
+.dl-res{position:absolute;right:0;top:calc(100% + 6px);width:min(560px,calc(100vw - 20px));max-height:70vh;overflow:auto;background:var(--panel,#fffdf7);
+  border:1px solid var(--line,#d6cfbc);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.18);padding:6px;display:none}
+.dl-res.open{display:block}
+.dl-res a{display:block;padding:7px 9px;border-radius:8px;text-decoration:none;color:var(--ink,#23211c)}
+.dl-res a:hover,.dl-res a.sel{background:var(--line-soft,#e4ddca)}
+.dl-res .p{font-size:12px;font-weight:700;color:var(--muted,#6a6558)}
+.dl-res .x{font-size:14px}
+.dl-res mark{background:#ffe27a;color:#23211c;border-radius:3px}
+.dl-res .none{padding:8px;color:var(--muted,#6a6558)}
+.dl-st{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;padding:6px 14px;font:13px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;border-bottom:1px solid var(--line,#d6cfbc)}
+.dl-st b{padding:1px 8px;border-radius:999px;font-size:12px;white-space:nowrap}
+.dl-st.st-dung{background:#e3f3e3;color:#1f4d1f}.dl-st.st-dung b{background:#a9dba9}
+.dl-st.st-mot-phan{background:#fdf0d5;color:#5c3c00}.dl-st.st-mot-phan b{background:#f5d08a}
+.dl-st.st-cu{background:#f8dddd;color:#6b1a1a}.dl-st.st-cu b{background:#f0a9a9}
+.dl-st.st-nhap{background:#ece6fb;color:#3a2a75}.dl-st.st-nhap b{background:#d2c6f7}
+.dl-st a{color:inherit}
+a.dl-code{white-space:nowrap;text-decoration:none;border-bottom:1px dotted currentColor;color:inherit}
+@media (max-width:640px){.dl-find input{width:110px}.dl-find input:focus{width:170px}}
+</style><div class="dl-bar"><nav class="dl-nav" aria-label="Các trang tài liệu"><span class="g">Bắt đầu</span><a href="brainstorm.html" class="home st-dung">★ Brainstorm</a><a href="tong-quan.html" class="st-dung">Tổng quan</a><a href="choi-thu.html" class="on st-dung" aria-current="page">Chơi thử</a><span class="g">Thiết kế</span><a href="chi-so-dot-dau.html" class="st-dung">Chỉ số đơn vị</a><a href="can-bang.html" class="st-dung">Mục tiêu cân bằng</a><a href="do-kho.html" class="st-dung">Độ khó</a><a href="may-danh.html" class="st-dung">Máy đánh</a><a href="vung-1.html" class="st-dung">Vùng 1</a><a href="cong-trinh.html" class="st-dung">Công trình</a><a href="nang-cap.html" class="st-nhap">Nâng cấp</a><a href="regions.html" class="st-mot-phan">20 vùng</a><a href="animals.html" class="st-mot-phan">Con vật</a><a href="game-design.html" class="st-mot-phan">Thiết kế tổng</a><a href="units.html" class="st-mot-phan">Binh chủng (kho)</a><a href="gameplay.html" class="st-cu">Gameplay</a><span class="g">Sổ sách</span><a href="ideas.html" class="st-dung">Ý tưởng</a><a href="decisions.html" class="st-dung">Quyết định</a><span class="g">Cách làm</span><a href="roadmap.html" class="st-nhap">Lịch phase</a><a href="design-principles.html" class="st-nhap">Tiêu chí game hay</a><a href="quy-tac.html" class="st-dung">Quy tắc làm việc</a><a href="tham-khao-mobile.html" class="st-dung">Game mobile</a><a href="toi-uu-mobile.html" class="st-nhap">Tối ưu điện thoại</a><a href="hinh-anh-vung-1.html" class="st-dung">Hình ảnh vùng 1</a><a href="prompt-hinh-quan.html" class="st-nhap">Prompt hình quân</a><a href="reference.html" class="st-dung">Tham khảo</a></nav><div class="dl-find"><input id="dl-q" type="search" placeholder="Tìm mọi trang…" autocomplete="off" aria-label="Tìm trong mọi trang"><div class="dl-res" id="dl-res" role="listbox"></div></div></div><div class="dl-st st-dung"><b>Đang dùng</b><span>Danh sách những gì đã làm xong mà chưa chơi thử, xếp theo thứ tự nên chơi; lập ngày 2026-11-29 cho tuần sau. Đã chốt gì và tìm ở đâu: <a href="tong-quan.html">Tổng quan</a>.</span></div><!--/dl-nav-->
+<main>
+<h1>Danh sách chơi thử</h1>
+<details class="toc" open><summary>Các phần trong trang</summary><ul><li class="l2"><a href="#cach-choi">Cách chơi</a></li><li class="l2"><a href="#1-sanh-khi-mo-game-d-191">1. Sảnh khi mở game (D-191)</a></li><li class="l2"><a href="#2-cach-danh-cua-may-theo-ban-d-198-d-200">2. Cách đánh của máy theo bản (D-198, D-200)</a></li><li class="l2"><a href="#3-dich-xuat-hien-bat-ngo-d-192-d-193-d-194">3. Địch xuất hiện bất ngờ (D-192, D-193, D-194)</a></li><li class="l2"><a href="#4-do-kho-va-do-dai-van">4. Độ khó và độ dài ván</a></li><li class="l2"><a href="#5-cac-viec-cu-con-cho-choi-thu">5. Các việc cũ còn chờ chơi thử</a></li><li class="l2"><a href="#sau-khi-choi">Sau khi chơi</a></li></ul></details>
+
+<p>Những gì đã làm xong trong game mà chưa được chủ dự án chơi thử, xếp theo thứ tự nên chơi. Lập ngày 2026-11-29 cho tuần bắt đầu 2026-11-30. Chơi xong mục nào thì ghi kết quả vào cột &quot;Bạn thấy&quot; (hoặc nhắn Claude), Claude sẽ ghi vào sổ ý tưởng và nhật ký quyết định.</p>
+<h2 id="cach-choi"><a class="anchor" href="#cach-choi">#</a>Cách chơi</h2>
+<ul><li>Mở game, ở sảnh bấm <strong>🏁 Chọn màn</strong>, chọn tab Thường, Khó hoặc Siêu khó rồi chọn màn. Bản Khó mở khi đã thắng bản Thường, Siêu khó mở khi đã thắng bản Khó.</li><li><strong>⚙ Cài đặt</strong> ở sảnh: bật &quot;Chơi với máy&quot; (mặc định đã bật), bật tắt hình thử.</li><li>Mỗi ván, nhớ hoặc ghi lại: <strong>thắng hay thua, ở vòng mấy, chơi mất khoảng bao nhiêu phút</strong>.</li><li>Sau mỗi ván tự hỏi ba câu (<a class="code" href="ideas.html#I-038">I-038</a>): có phải suy nghĩ không? Thua thì có hiểu vì sao thua không? Có muốn chơi tiếp không?</li></ul>
+<h2 id="1-sanh-khi-mo-game-d-191"><a class="anchor" href="#1-sanh-khi-mo-game-d-191">#</a>1. Sảnh khi mở game (<a class="code" href="decisions.html#D-191">D-191</a>)</h2>
+<div class="tw"><table><thead><tr><th>Cần xem</th><th>Bạn thấy</th></tr></thead><tbody>
+<tr><td>Thẻ màn sắp chơi: tên màn, phòng, địch đang chờ, ván dở</td><td></td></tr>
+<tr><td>Nút to: lần đầu &quot;Bắt đầu&quot;, có ván dở thì &quot;Đánh tiếp&quot;, còn lại &quot;Chơi tiếp&quot;</td><td></td></tr>
+<tr><td>Vào màn, chơi vài lượt, bấm ⋯ → Về sảnh, rồi vào lại: ván dở còn nguyên</td><td></td></tr>
+<tr><td>Thắng một màn: màn thắng có nút Về sảnh, sảnh chuyển sang màn kế</td><td></td></tr>
+</tbody></table></div>
+<h2 id="2-cach-danh-cua-may-theo-ban-d-198-d-200"><a class="anchor" href="#2-cach-danh-cua-may-theo-ban-d-198-d-200">#</a>2. Cách đánh của máy theo bản (<a class="code" href="decisions.html#D-198">D-198</a>, <a class="code" href="decisions.html#D-200">D-200</a>)</h2>
+<p>Đây là phần mới nhất, cần cảm nhận của người thật vì máy chơi thay không đo được hết. Chơi <strong>màn 4</strong> cả ba bản là thấy rõ nhất.</p>
+<div class="tw"><table><thead><tr><th>Bản</th><th>Máy đánh thế nào</th><th>Cần để ý</th><th>Bạn thấy</th></tr></thead><tbody>
+<tr><td>Thường (từ màn 4)</td><td><strong>Cận thị:</strong> ít tính chỗ đứng, thỉnh thoảng đi nước dở</td><td>Có thấy quân địch đứng hớ hênh cho mình phạt không? Có thấy máy ngu quá mức, mất vui không?</td><td></td></tr>
+<tr><td>Khó</td><td><strong>Dồn đòn:</strong> nhiều quân cùng đánh để hạ gọn một quân của bạn</td><td>Có thấy mất quân đột ngột vì bị hai ba con dồn vào không? Có thấy công bằng không?</td><td></td></tr>
+<tr><td>Siêu khó</td><td>Dồn đòn, <strong>nhử</strong>, <strong>đoán nước</strong>, <strong>bao vây</strong>, <strong>đổi quân</strong></td><td>Có gặp con địch đứng trơ trọi làm mồi, quanh đó có quân canh sẵn không? Có bị vây không thoát được không? Máy có liều mạng hạ quân đắt của bạn không?</td><td></td></tr>
+</tbody></table></div>
+<p>Cách đánh từng bản đồ bật tắt ở mục <strong>Cách đánh</strong> trong công cụ vẽ. Giải thích kèm hình ở trang <a href="may-danh.html">Máy đánh</a>.</p>
+<h2 id="3-dich-xuat-hien-bat-ngo-d-192-d-193-d-194"><a class="anchor" href="#3-dich-xuat-hien-bat-ngo-d-192-d-193-d-194">#</a>3. Địch xuất hiện bất ngờ (<a class="code" href="decisions.html#D-192">D-192</a>, <a class="code" href="decisions.html#D-193">D-193</a>, <a class="code" href="decisions.html#D-194">D-194</a>)</h2>
+<p>Chơi <strong>màn 6</strong> và <strong>màn 9</strong>.</p>
+<div class="tw"><table><thead><tr><th>Cần xem</th><th>Bạn thấy</th></tr></thead><tbody>
+<tr><td>Bảng luật khi vào màn chỉ còn Thắng khi, Thua khi, không báo trước địch tới thêm</td><td></td></tr>
+<tr><td>Màn 6 vòng 4: chim sẻ bay vào, câu nhắc hiện ngay lúc đó (không báo trước)</td><td></td></tr>
+<tr><td>Quân địch vừa tới đứng yên ở chỗ xuất hiện, sang vòng sau mới đánh: có đủ thời gian xoay xở không?</td><td></td></tr>
+<tr><td>Cảm giác bất ngờ có vui không, hay thấy bị ăn gian?</td><td></td></tr>
+<tr><td>Màn 3 vẫn có câu báo trước sóc tới (màn làm quen)</td><td></td></tr>
+</tbody></table></div>
+<h2 id="4-do-kho-va-do-dai-van"><a class="anchor" href="#4-do-kho-va-do-dai-van">#</a>4. Độ khó và độ dài ván</h2>
+<p>Số dưới đây là của máy chơi thay (&quot;người chơi chuẩn&quot;). Cần biết người thật có giống không. Bảng đầy đủ ở trang <a href="do-kho.html">Độ khó</a>.</p>
+<div class="tw"><table><thead><tr><th>Màn</th><th>Cần xem</th><th>Bạn thấy</th></tr></thead><tbody>
+<tr><td>4 Thường</td><td>Máy cận thị, máy chơi thay thắng 95%, ván thắng khoảng 32 vòng: có dài quá không?</td><td></td></tr>
+<tr><td>5 Siêu khó, 9 Siêu khó</td><td>Máy chơi thay hoà 40 đến 50% (hết lượt): hai bên kẹt ở đâu, vì bố trí nào?</td><td></td></tr>
+<tr><td>4 Siêu khó, 6 Siêu khó</td><td>Chỉnh sau khi thêm cách đánh mới (<a class="code" href="decisions.html#D-200">D-200</a>), máy chơi thay thắng gần 50%: có khó quá không? Màn 4 Siêu khó vẫn hoà nhiều</td><td></td></tr>
+<tr><td>7 cả ba bản</td><td>Màn câu đố: máy chơi thay thắng ít, bộ giải câu đố thì vẫn có lời giải. Người thật giải được không?</td><td></td></tr>
+<tr><td>8 cả ba bản</td><td>Máy chơi thay không biết chở quân bằng bồ câu, ván nào cũng hoà: chỉ đo được bằng người chơi</td><td></td></tr>
+<tr><td>10</td><td>Máy chơi thay thua 100% trước trùm: có thắng được không, khó vừa hay khó quá?</td><td></td></tr>
+<tr><td>Mọi màn</td><td>Ván thắng mất bao nhiêu vòng, bao nhiêu phút? Mục tiêu: Thường tối đa 20 vòng, Khó 25, Siêu khó 30 (<a class="code" href="decisions.html#D-195">D-195</a>)</td><td></td></tr>
+</tbody></table></div>
+<h2 id="5-cac-viec-cu-con-cho-choi-thu"><a class="anchor" href="#5-cac-viec-cu-con-cho-choi-thu">#</a>5. Các việc cũ còn chờ chơi thử</h2>
+<p>Đã làm từ trước, vẫn chưa được chơi thử. Không cần chơi riêng, chỉ để ý khi chơi các màn trên.</p>
+<div class="tw"><table><thead><tr><th>Việc</th><th>Ở đâu</th></tr></thead><tbody>
+<tr><td>Dắt tay màn 1, khoá bản đồ màn 1 (<a class="code" href="decisions.html#D-159">D-159</a>, <a class="code" href="decisions.html#D-160">D-160</a>)</td><td>Màn 1</td></tr>
+<tr><td>Câu nhắc gọi quân màn 2 (<a class="code" href="decisions.html#D-158">D-158</a>)</td><td>Màn 2</td></tr>
+<tr><td>Màn 3 không có chó sẵn, tự gọi chó (<a class="code" href="decisions.html#D-139">D-139</a>, <a class="code" href="decisions.html#D-189">D-189</a>)</td><td>Màn 3</td></tr>
+<tr><td>Quân vào trận đi vào từ mép bản đồ (<a class="code" href="decisions.html#D-161">D-161</a>)</td><td>Màn 3 (sóc vòng 3)</td></tr>
+<tr><td>Bộ binh vào đồ đạc, nước tốn 2 bước (<a class="code" href="decisions.html#D-162">D-162</a>)</td><td>Mọi màn</td></tr>
+<tr><td>Kiến Công 6, sóc Thủ 10, vẹt nhỏ Công 80, chim sẻ Công 18 (<a class="code" href="decisions.html#D-151">D-151</a> đến <a class="code" href="decisions.html#D-166">D-166</a>)</td><td>Mọi màn</td></tr>
+<tr><td>Máy đánh màn thủ: tấn công liên tục, bảo vệ chuột, chặn nhà gọi quân (<a class="code" href="decisions.html#D-172">D-172</a> đến <a class="code" href="decisions.html#D-178">D-178</a>)</td><td>Màn 6</td></tr>
+</tbody></table></div>
+<h2 id="sau-khi-choi"><a class="anchor" href="#sau-khi-choi">#</a>Sau khi chơi</h2>
+<p>Nhắn Claude những gì thấy được, kể cả cảm giác mơ hồ như &quot;màn này chán&quot;, &quot;chỗ này bực&quot;. Claude sẽ:</p>
+<ul><li>ghi mỗi góp ý thành ý tưởng trong sổ ý tưởng;</li><li>đề xuất cách sửa, kèm số đo trước và sau;</li><li>cập nhật trang này (mục nào đã chơi thì đánh dấu, mục nào cần chơi lại thì ghi rõ).</li></ul>
+</main>
+<footer>Trang này sinh tự động từ doc/choi-thu.md. Nội dung chỉ sửa ở file gốc rồi chạy lại <code>node tools/gen-doc-html.js</code>.</footer>
+
+<!--dl-codes--><script>(function(){var cur="choi-thu.html";
+var re=/\b([ID])-(\d{3})\b/g,skip={A:1,SCRIPT:1,STYLE:1,TEXTAREA:1,INPUT:1,SELECT:1,OPTION:1};
+var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+for(var p=n.parentNode;p&&p!==document.body;p=p.parentNode){if(skip[p.nodeName]||(p.classList&&p.classList.contains('dl-bar')))return NodeFilter.FILTER_REJECT;}
+re.lastIndex=0;return re.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP;}});
+var list=[];while(w.nextNode())list.push(w.currentNode);
+list.forEach(function(n){var s=n.nodeValue,f=document.createDocumentFragment(),last=0,m;re.lastIndex=0;
+while((m=re.exec(s))){f.appendChild(document.createTextNode(s.slice(last,m.index)));
+var page=m[1]==='I'?'ideas.html':'decisions.html',a=document.createElement('a');
+a.href=(page===cur?'':page)+'#'+m[0];a.className='dl-code';a.textContent=m[0];f.appendChild(a);last=re.lastIndex;}
+f.appendChild(document.createTextNode(s.slice(last)));n.parentNode.replaceChild(f,n);});
+// Tìm mọi trang
+var q=document.getElementById('dl-q'),box=document.getElementById('dl-res');if(!q)return;
+var norm=function(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase();};
+var esc=function(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+var idx=null,loading=false,sel=-1,waiting=[];
+function load(cb){if(idx)return cb();waiting.push(cb);if(loading)return;loading=true;var sc=document.createElement('script');sc.src='search-index.js';
+sc.onload=function(){idx=(window.DOC_INDEX||[]).map(function(r){return{p:r[0],t:r[1],h:r[2],a:r[3],x:r[4],n:norm(r[1]+' '+r[2]+' '+r[4])};});var w=waiting;waiting=[];w.forEach(function(f){f();});};
+sc.onerror=function(){box.innerHTML='<div class="none">Chưa có dữ liệu tìm kiếm. Chạy node tools/gen-doc-html.js.</div>';box.classList.add('open');};document.head.appendChild(sc);}
+// norm từng ký tự để vị trí trong chữ không dấu khớp với chữ gốc
+function normEach(text){var out='';for(var i=0;i<text.length;i++){var c=norm(text[i]);out+=c.length===1?c:(c[0]||' ');}return out;}
+function mark(text,words){var nt=normEach(text),on=new Array(text.length).fill(false);
+words.forEach(function(w){var i=nt.indexOf(w);while(i>=0){for(var k=i;k<i+w.length;k++)on[k]=true;i=nt.indexOf(w,i+w.length);}});
+var out='',open=false;for(var i=0;i<text.length;i++){if(on[i]&&!open){out+='<mark>';open=true;}if(!on[i]&&open){out+='</mark>';open=false;}out+=esc(text[i]);}
+return out+(open?'</mark>':'');}
+function snip(x,w){var i=normEach(x).indexOf(w[0]);var a=Math.max(0,i-60);return(a>0?'…':'')+x.slice(a,a+200)+(x.length>a+200?'…':'');}
+function run(){var v=norm(q.value.trim());if(v.length<2){box.classList.remove('open');return;}
+load(function(){var words=v.split(/\s+/).filter(Boolean);var res=[];
+for(var i=0;i<idx.length&&res.length<40;i++){var r=idx[i],ok=true;for(var j=0;j<words.length;j++){if(r.n.indexOf(words[j])<0){ok=false;break;}}if(ok)res.push(r);}
+sel=-1;box.innerHTML=res.length?res.map(function(r){var s=snip(r.x,words);
+return '<a href="'+r.p+(r.a?'#'+r.a:'')+'"><div class="p">'+esc(r.t)+(r.h?' · '+esc(r.h):'')+'</div><div class="x">'+mark(s,words)+'</div></a>';}).join('')
+:'<div class="none">Không thấy. Thử gõ ít chữ hơn.</div>';box.classList.add('open');});}
+q.addEventListener('input',run);q.addEventListener('focus',function(){load(function(){});if(q.value)run();});
+q.addEventListener('keydown',function(e){var items=box.querySelectorAll('a');if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();
+sel=Math.max(0,Math.min(items.length-1,sel+(e.key==='ArrowDown'?1:-1)));items.forEach(function(a,i){a.classList.toggle('sel',i===sel);});if(items[sel])items[sel].scrollIntoView({block:'nearest'});}
+else if(e.key==='Enter'&&items.length){(items[sel>=0?sel:0]).click();}else if(e.key==='Escape'){box.classList.remove('open');q.blur();}});
+document.addEventListener('click',function(e){if(!e.target.closest('.dl-find'))box.classList.remove('open');});
+document.addEventListener('keydown',function(e){if(e.key==='/'&&document.activeElement.tagName!=='INPUT'&&document.activeElement.tagName!=='TEXTAREA'){e.preventDefault();q.focus();}});
+})();</script><!--/dl-codes-->
+</body>
+</html>

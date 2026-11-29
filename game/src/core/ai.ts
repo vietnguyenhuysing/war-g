@@ -69,6 +69,14 @@ export const AI_CONFIG = {
     retreatWeight: 1.2, // ... thưởng chừng này phần giá quân khi tới được nhà mình
     baitWeight: 0.5, // nhử: đứng chỗ địch đánh tới được mà mọi ô địch phải đứng để đánh đều bị quân mình canh thì thưởng chừng này phần giá con địch bị nhử
     baitCover: 2, // ... mỗi ô đó phải có từ chừng này quân mình đánh tới được ở lượt sau
+    nearRisk: 0.35, // cận thị (D-200, I-772): chỉ sợ rủi ro ở ô đứng chừng này phần so với máy thường
+    nearJitter: 600, // cận thị: nhiễu lớn (giá quân 1.000 đến 7.000), thỉnh thoảng chọn nước kém hơn nước tốt nhất
+    predictSlack: 0.8, // đoán nước (D-200, I-770): kẻ địch được coi là sẽ đánh quân này nếu đòn vào nó đáng ít nhất chừng này phần đòn tốt nhất của kẻ đó
+    tradeKill: 0.4, // đổi quân (D-200, I-773): hạ được quân đắt hơn mình hoặc quân đang chiếm nhà thì thưởng thêm chừng này phần giá nó
+    tradeRisk: 0.4, // ... và rủi ro bị đánh ở ô đứng sau đòn đó chỉ tính chừng này phần
+    surroundHp: 0.5, // bao vây (D-200, I-769): quân người chơi còn từ chừng này phần máu trở xuống (hoặc đang chiếm nhà mình) thì đáng vây
+    surround: 0.15, // ... đứng sát chặn một lối thì thưởng chừng này phần giá nó
+    surroundFull: 0.3, // ... chặn nốt lối cuối (vây kín) thì thưởng thêm chừng này phần
   },
 };
 
@@ -312,7 +320,49 @@ function captureGain(ctx: Ctx, u: Unit, b: Building): number {
 interface Cand { u: Unit; x: number; y: number; then: Then; score: number }
 
 const K = AI_CONFIG.khon;
-const KHON_OFF: AiKhon = { donDon: false, rutVe: false, nhu: false };
+const KHON_OFF: AiKhon = { donDon: false, rutVe: false, nhu: false, canThi: false, doanNuoc: false, baoVay: false, doiQuan: false };
+
+/**
+ * Đoán nước (D-200, I-770): như riskAt, nhưng chỉ tính kẻ địch nào nhiều khả năng sẽ chọn đánh u ở lượt sau,
+ * tức là đòn vào u đáng ít nhất predictSlack phần đòn tốt nhất mà kẻ đó đánh được vào quân mình. Không còn cộng dồn
+ * mọi kẻ đánh tới được (mỗi kẻ chỉ đánh một lần), nên máy bớt sợ hão, và sợ đúng chỗ quân mình là miếng ngon nhất.
+ */
+function predictedRisk(ctx: Ctx, u: Unit, hpAfter: number): number {
+  const k = key(u.x, u.y);
+  let sum = 0;
+  for (const e of ctx.enemies) {
+    const th = ctx.attackable.get(e.uid)!;
+    if (!th.has(k) || !canHit(e, u)) continue;
+    const worth = (c: Unit) => (Math.min(c.hp, rawDamage(ctx.s, e, c)) / mh(c)) * value(sp(c));
+    const mineW = worth(u);
+    let bestW = mineW;
+    for (const c of ctx.mine) if (c !== u && canHit(e, c) && th.has(key(c.x, c.y))) bestW = Math.max(bestW, worth(c));
+    if (mineW >= K.predictSlack * bestW) sum += rawDamage(ctx.s, e, u);
+  }
+  return (Math.min(hpAfter, sum) / mh(u)) * value(sp(u));
+}
+
+/**
+ * Bao vây (D-200, I-769): u (đặt tạm ở ô đang xét) đứng sát kẻ địch e đang yếu hoặc đang chiếm nhà mình: thưởng vì chặn một lối;
+ * nếu mọi ô quanh e đều bị chặn (ngoài bản đồ, không đi được, hoặc có quân mình) thì thưởng thêm vì vây kín.
+ */
+function surroundGain(ctx: Ctx, u: Unit): number {
+  const { s } = ctx;
+  let g = 0;
+  for (const [dx, dy] of DIRS) {
+    const e = unitAt(s, u.x + dx, u.y + dy);
+    if (!e || e.side === ctx.side || !ctx.enemies.includes(e)) continue;
+    if (!(hpFrac(e) <= K.surroundHp || threatensMine(ctx, e))) continue;
+    const open = DIRS.filter(([ex, ey]) => {
+      const x = e.x + ex, y = e.y + ey;
+      if (!inside(s, x, y) || passCost(s, sp(e).kieuDi, x, y) === null) return false;
+      const o = unitAt(s, x, y);
+      return !o || o.side === e.side;
+    }).length;
+    g += value(sp(e)) * (K.surround + (open === 0 ? K.surroundFull : 0));
+  }
+  return g;
+}
 
 /** Máy khôn, dồn đòn (D-198): sau đòn của u, kẻ e còn left máu; các quân mình chưa đi (trừ u) có hạ nốt được ngay trong lượt này không. */
 function canFinish(ctx: Ctx, u: Unit, e: Unit, left: number): boolean {
@@ -365,7 +415,10 @@ function evalUnit(ctx: Ctx, u: Unit): Cand | null {
   const fld = goal ? field(ctx, S.kieuDi, [goal]) : null;
   const d0 = fld?.get(key(ox, oy));
   const hx = u.hx ?? ox, hy = u.hy ?? oy;
-  const riskW = AI_CONFIG.riskWeight[m] * ctx.patience * (ctx.keys.length ? (S.chiemNha ? AI_CONFIG.attackerCapturerRisk : AI_CONFIG.attackerRisk) : 1); // màn thủ: tấn công liên tục (D-176)
+  const riskW = AI_CONFIG.riskWeight[m] * ctx.patience * (ctx.keys.length ? (S.chiemNha ? AI_CONFIG.attackerCapturerRisk : AI_CONFIG.attackerRisk) : 1) // màn thủ: tấn công liên tục (D-176)
+    * (ctx.khon.canThi ? K.nearRisk : 1); // cận thị (D-200): ít tính rủi ro chỗ đứng
+  const risk = ctx.khon.doanNuoc ? predictedRisk : riskAt; // đoán nước (D-200): chỉ sợ đòn người chơi thật sự sẽ đánh
+  const jitter = ctx.khon.canThi ? K.nearJitter : AI_CONFIG.jitter;
   const escorted = ctx.keys.length ? ctx.mine.filter(c => c !== u && sp(c).chiemNha) : [];
   // Máy khôn, rút về (D-198): quân sắp chết mà trong tầm đi có nhà mình thì về nhà hồi máu, thôi tiến lên
   const ownAt = (k: string) => { const [x, y] = k.split(',').map(Number); const ob = buildingAt(s, x, y); return !!ob && ob.owner === side; };
@@ -382,7 +435,7 @@ function evalUnit(ctx: Ctx, u: Unit): Cand | null {
       const occ = unitAt(s, tx, ty);
       if (occ && occ !== u) continue; // ô có máy bay vận chuyển của mình: máy không cho quân lên máy bay (chưa dạy)
       u.x = tx; u.y = ty; // đặt tạm vào ô đang xét để luật Thủ theo ô và đánh trả tính đúng
-      let opt: { then: Then; net: number; back: number } = { then: { t: 'wait' }, net: 0, back: 0 };
+      let opt: { then: Then; net: number; back: number; trade?: boolean } = { then: { t: 'wait' }, net: 0, back: 0 };
       const b = buildingAt(s, tx, ty);
       if (b && S.chiemNha && b.owner !== side) {
         let g = captureGain(ctx, u, b);
@@ -409,8 +462,11 @@ function evalUnit(ctx: Ctx, u: Unit): Cand | null {
           gain *= 1 + K.focusWounded * (1 - hpFrac(e));
           if (!f.kill && canFinish(ctx, u, e, e.hp - f.dmg)) gain += K.focusSetup * value(sp(e));
         }
+        // đổi quân (D-200): hạ chắc được quân đắt hơn mình hoặc quân đang chiếm nhà mình thì đáng chịu rủi ro sau đòn
+        const trade = ctx.khon.doiQuan && f.kill && (value(sp(e)) >= value(S) || threatensMine(ctx, e));
+        if (trade) gain += K.tradeKill * value(sp(e));
         const net = gain - (f.back / mh(u)) * value(S) * AI_CONFIG.lossWeight;
-        if (net > opt.net) opt = { then: { t: 'attack', target: e.uid }, net, back: f.back };
+        if (net > opt.net) opt = { then: { t: 'attack', target: e.uid }, net, back: f.back, trade };
       }
       if (u.cargo) for (const p of dropTiles(s, u)) { // thả quân: gần nhà chưa của mình thì đáng (D-144)
         let near = Infinity, nb: Building | null = null;
@@ -420,7 +476,8 @@ function evalUnit(ctx: Ctx, u: Unit): Cand | null {
         if (net > opt.net) opt = { then: { t: 'drop', x: p.x, y: p.y }, net, back: 0 };
       }
       const hpAfter = u.hp - opt.back;
-      let score = opt.net - riskAt(ctx, u, hpAfter) * riskW;
+      let score = opt.net - risk(ctx, u, hpAfter) * riskW * (opt.trade ? K.tradeRisk : 1);
+      if (ctx.khon.baoVay) score += surroundGain(ctx, u); // bao vây (D-200)
       if (b && b.owner === side && hpAfter < maxHp(S)) { // hồi máu trên nhà mình vào đầu lượt sau
         const tenth = maxHp(S) / 10, n = Math.min(BUILDING[b.kind].heal, Math.ceil((maxHp(S) - hpAfter) / tenth - 1e-9));
         if (s.food[side] >= n * S.gia * 0.1) score += ((n * tenth) / maxHp(S)) * value(S) * AI_CONFIG.healWeight;
@@ -436,7 +493,7 @@ function evalUnit(ctx: Ctx, u: Unit): Cand | null {
       if (s.aiBuy && opt.then.t === 'wait' && isFactory(ctx, tx, ty)) score -= AI_CONFIG.blockFactoryCost;
       // quân giữ chỗ bước ra khỏi nhà gọi quân để nhường chỗ thì không tính là bỏ vị trí
       if (moved && m === 'giu-cho' && opt.then.t === 'wait' && dist(tx, ty, hx, hy) >= dist(ox, oy, hx, hy) && !(s.aiBuy && isFactory(ctx, ox, oy))) score -= AI_CONFIG.guardIdleCost;
-      score += ctx.rng() * AI_CONFIG.jitter;
+      score += ctx.rng() * jitter;
       if (!best || score > best.score) best = { u, x: tx, y: ty, then: opt.then, score };
     }
   } finally { u.x = ox; u.y = oy; }
@@ -494,6 +551,20 @@ export function baitScoreAt(s: State, uid: number, x: number, y: number): number
   const ctx = makeCtx(s, () => 0), u = s.units.find(v => v.uid === uid)!, ox = u.x, oy = u.y;
   u.x = x; u.y = y;
   try { return baitGain(ctx, u, new Map()); } finally { u.x = ox; u.y = oy; }
+}
+
+/** Rủi ro (tính bằng giá trị) nếu quân uid đứng ở (x, y): cách thường (mọi kẻ đánh tới được) và cách đoán nước (D-200). Cho bài thử. */
+export function riskScoresAt(s: State, uid: number, x: number, y: number): { all: number; predicted: number } {
+  const ctx = makeCtx(s, () => 0), u = s.units.find(v => v.uid === uid)!, ox = u.x, oy = u.y;
+  u.x = x; u.y = y;
+  try { return { all: riskAt(ctx, u, u.hp), predicted: predictedRisk(ctx, u, u.hp) }; } finally { u.x = ox; u.y = oy; }
+}
+
+/** Điểm bao vây (D-200) nếu quân uid đứng ở (x, y). Cho bài thử. */
+export function surroundScoreAt(s: State, uid: number, x: number, y: number): number {
+  const ctx = makeCtx(s, () => 0), u = s.units.find(v => v.uid === uid)!, ox = u.x, oy = u.y;
+  u.x = x; u.y = y;
+  try { return surroundGain(ctx, u); } finally { u.x = ox; u.y = oy; }
 }
 
 /** Nước kế tiếp của phe đang đi: quân tốt nhất đi và làm một việc; hết quân thì gọi thêm quân; hết việc thì kết thúc lượt. */

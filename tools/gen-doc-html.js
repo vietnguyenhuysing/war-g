@@ -33,6 +33,7 @@ const PAGES = [
   ['can-bang.md', 'can-bang.html'],
   ['do-kho.md', 'do-kho.html'],
   ['may-danh.md', 'may-danh.html'],
+  ['choi-thu.md', 'choi-thu.html'],
   ['vung-1.md', 'vung-1.html'],
   ['cong-trinh.md', 'cong-trinh.html'],
   ['nang-cap.md', 'nang-cap.html'],
