@@ -252,11 +252,14 @@ Cả hai bên đủ quân, bên bị đánh đứng trên sàn, không ai né. P
 
 Những điều bảng này cho thấy:
 
+- **Không đòn nào hạ gọn một đội đầy máu:** đòn nặng nhất là xe tăng đánh xe jeep (gây 194, 81% máu) và xe jeep đánh máy bay vận chuyển (gây 160, 80% máu). Một sai lầm không mất trắng một đội; muốn hạ gọn phải dồn hai đòn vào cùng một con (máy khôn ở bản Khó làm đúng việc này, D-198).
 - **Ai đánh trước rất lợi:** hai đội bộ binh đánh nhau, bên đánh trước mất 25%, bên kia mất 50%. Vị trí và thứ tự đi quân là lựa chọn đáng cân nhắc.
 - **Đánh sai mục tiêu thì bị phạt nặng:** xe jeep lao vào xe tăng mất 81% máu, chỉ gây được 5%.
 - **Trực thăng đánh xe jeep là lỗ** (gây 25%, mất 30%); ngược lại xe jeep đánh trực thăng thì lời (gây 43%, chỉ mất 13%).
 - **Sức phản đòn tạo hai kiểu quân:** bộ binh đánh xe jeep chỉ mất 41% (xe jeep trả 70% sức), nhưng xe jeep đánh bộ binh vẫn gây 59%. Xe jeep mạnh khi chủ động, yếu khi bị bắt.
-- **Nấp nhà thì sợ xe tăng:** đội chuột trong nhà (Thủ +20) bị xe jeep đánh mất 47%, bị xe tăng đánh vẫn mất 48% như đứng ngoài trống, vì xe tăng xuyên che chắn.
+- **Bộ binh không đấu tay đôi với quân cơ giới:** bộ binh đánh xe tăng chỉ gây 3% mà bị trả 48%; đánh xe jeep gây 23%, bị trả 41%. Bộ binh mạnh khi bu đông và đi chiếm nhà, không phải khi lao vào xe.
+- **Nấp nhà thì sợ xe tăng:** đội chuột trong nhà (Thủ +20) bị xe jeep đánh mất 47%, bị xe tăng đánh vẫn mất 48% như đứng ngoài trống, vì xe tăng xuyên che chắn. Nấp giúp bộ binh trước xe jeep, không giúp được trước xe tăng.
+- **Máy bay vận chuyển bất lực khi bị áp sát:** không trả đòn, bị xe jeep đánh mất 80%, bị trực thăng đánh mất 75% (bộ binh chỉ gây 23%). Chở quân phải có quân khác che chắn, vì vậy bản Khó màn 8 không cho gọi thêm bồ câu (D-100) là đòi người chơi hộ tống cẩn thận.
 
 ### So sánh lợi thế giữa các loài (số trên thẻ, 2026-11-15)
 
@@ -309,7 +312,7 @@ Lợi thế của từng binh chủng:
 - **Chó mạnh toàn diện** (I-519): đánh trước thắng 4 trên 5 loài địch; bị đánh trước thì chỉ thua gấu mèo. Sóc chỉ hơn chó ở 3 bước đi, mà giả lập này không có bản đồ nên chưa thấy được. Nếu chơi thử thấy chó quá dễ dùng thì xem lại.
 - **Vẹt nhỏ đắt và mỏng nhất theo giá** (I-520), nhưng là lời giải chính cho gấu mèo (đánh không bị trả, 100%). Giá 7.000 lương thực + 20 xăng làm người chơi phải cân nhắc trước khi gọi, giữ như vậy.
 - **Kiến thua cả chim sẻ** khi đánh tay đôi (6%): đúng ý, kiến mạnh nhờ đông và rẻ, không nhờ đánh tay đôi.
-- Vòng khắc chế vẫn đúng: xe tăng thắng xe jeep, xe jeep thắng trực thăng, trực thăng thắng xe tăng; xe jeep là sát thủ của bộ binh.
+- Vòng khắc chế vẫn đúng: xe tăng thắng xe jeep (gây 81%, chỉ bị trả 1%), xe jeep thắng trực thăng (gây 43%, bị trả 13%), trực thăng thắng xe tăng (gây 48%, không bị trả vì xe tăng không bắn được quân bay); xe jeep là sát thủ của bộ binh (gây 59%, nhiều nhất trong các loại đánh bộ binh).
 
 ## 8. Máy bay vận chuyển (I-430)
 
