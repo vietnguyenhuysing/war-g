@@ -49,16 +49,18 @@ Chỉnh tay ghi đè hai cột giữa. Ở màn thủ (màn 6, máy là phe tấ
 - `npm run do-kho -- 5 --muc=2 --so=armyLead:1`: mức 2 nhưng chỉ đông hơn 1 con.
 - `npm run do-kho -- 6 --muc=2 --so=attackerBuysPerTurn:1 --tu=3`: màn thủ, máy gọi 1 quân mỗi lượt, chỉ từ vòng 3.
 
-Số máy đã chọn (ngày 2026-11-27):
+Số máy đã chọn (ngày 2026-11-27; Siêu khó màn 5, 6, 9 sửa ngày 2026-11-29, D-199):
 
 | Màn | Thường | Khó | Siêu khó |
 |---|---|---|---|
 | 4 | mức 2 | mức 2 | mức 1, đông hơn tối đa 3 con |
-| 5 | mức 2, đông hơn tối đa 1 con | mức 1, gọi 2 quân mỗi lượt | mức 2, đông hơn tối đa 1 con |
-| 6 | mức 2, gọi 1 quân mỗi lượt, từ vòng 2 | mức 1, gọi 1 quân mỗi lượt, từ vòng 2 | mức 2, gọi 1 quân mỗi lượt, từ vòng 3 |
+| 5 | mức 2, đông hơn tối đa 1 con | mức 1, gọi 2 quân mỗi lượt | mức 2, đông hơn tối đa 2 con |
+| 6 | mức 2, gọi 1 quân mỗi lượt, từ vòng 2 | mức 1, gọi 1 quân mỗi lượt, từ vòng 2 | mức 2, gọi 1 quân mỗi lượt, chuột từ vòng 2, loài khác từ vòng 3 |
 | 7 | máy không gọi quân | máy không gọi quân | máy không gọi quân |
 | 8 | mặc định (mức 3) | mặc định (mức 3) | mặc định (mức 3) |
-| 9 | mức 2, đông hơn tối đa 2 con | mức 2, gọi quân từ vòng 3 | mức 2, gọi 3 quân mỗi lượt, đông hơn tối đa 4 con |
+| 9 | mức 2, đông hơn tối đa 2 con | mức 2, gọi quân từ vòng 3 | mức 3, gọi 1 quân mỗi lượt, đông hơn tối đa 4 con |
+
+Thêm lương thực đầu màn cho máy không làm khó hơn: máy bị giới hạn ở số quân gọi, không thiếu tiền (thử ở màn 6, 9 Siêu khó, D-199).
 
 Màn 3 thắng 100% ở cả ba mức (máy gần như không gọi quân), nên muốn khó hơn thì phải sửa bản đồ.
 
@@ -103,10 +105,10 @@ Lần chạy gần nhất: 2026-11-29, 80 ván mỗi bản. **2/23 bản đạt 
 | 4 | Siêu khó | bản đồ riêng | 1 | 44% | 33% | 24% | 32.1 | 39.3 | ✗ hoà nhiều, dài quá |
 | 5 | Thường | bản đồ thường | 2 | 90% | 0% | 10% | 15.7 | 38.3 | ✗ dài quá |
 | 5 | Khó | bản đồ riêng | 1 | 68% | 0% | 33% | 29.2 | 49.5 | ✗ khó quá, hoà nhiều, dài quá |
-| 5 | Siêu khó | bản đồ riêng | 2 | 68% | 0% | 33% | 33.3 | 54.4 | ✗ dễ quá, hoà nhiều, dài quá |
+| 5 | Siêu khó | bản đồ riêng | 2 | 49% | 0% | 51% | 38.9 | 61.1 | ✗ hoà nhiều, dài quá |
 | 6 | Thường | bản đồ thường | 2 | 94% | 6% | 0% | - | 11.0 | ✓ |
 | 6 | Khó | bản đồ riêng | 1 | 81% | 19% | 0% | - | 11.0 | ✓ |
-| 6 | Siêu khó | bản đồ riêng | 2 | 64% | 36% | 0% | - | 13.0 | ✗ dễ quá |
+| 6 | Siêu khó | bản đồ riêng | 2 | 39% | 61% | 0% | - | 13.0 | ✗ khó quá |
 | 7 | Thường | bản đồ thường | 3 | 29% | 71% | 0% | - | 7.2 | ✗ khó quá |
 | 7 | Khó | bản đồ riêng | 3 | 39% | 61% | 0% | - | 6.9 | ✗ khó quá |
 | 7 | Siêu khó | bản đồ riêng | 3 | 4% | 96% | 0% | - | 8.0 | ✗ khó quá |
@@ -115,7 +117,7 @@ Lần chạy gần nhất: 2026-11-29, 80 ván mỗi bản. **2/23 bản đạt 
 | 8 | Siêu khó | bản đồ riêng | 3 | 0% | 0% | 100% | - | - | ✗ khó quá, hoà nhiều |
 | 9 | Thường | bản đồ thường | 2 | 90% | 1% | 9% | 31.8 | 40.7 | ✗ dài quá |
 | 9 | Khó | bản đồ riêng | 2 | 76% | 3% | 21% | 33.8 | 41.9 | ✗ hoà nhiều, dài quá |
-| 9 | Siêu khó | bản đồ riêng | 2 | 79% | 5% | 16% | 27.5 | 39.2 | ✗ dễ quá, hoà nhiều, dài quá |
+| 9 | Siêu khó | bản đồ riêng | 3 | 59% | 1% | 40% | 33.4 | 48.3 | ✗ hoà nhiều, dài quá |
 | 10 | Thường | bản đồ thường | 3 | 0% | 100% | 0% | - | - | ✗ khó quá |
 | 10 | Khó | tạm dùng bản đồ thường | 3 | 0% | 96% | 4% | - | - | ✗ khó quá |
 | 10 | Siêu khó | tạm dùng bản đồ thường | 3 | 0% | 96% | 4% | - | - | ✗ khó quá |

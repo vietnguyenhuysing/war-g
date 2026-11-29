@@ -88,6 +88,7 @@ Gộp phase 0 và phase 1: một ván trọn vẹn trên bản đồ màn 4 vùn
 | Quân vào trận muộn chờ vòng sau mới đi và đánh (D-194) | xong: bài kiểm tra mới; bảng độ khó màn 6, 9 vẫn đạt; Claude đã chạy màn 6 thấy chim sẻ vừa tới đứng yên tới vòng 4; chờ chủ dự án chơi thử |
 | Bảng độ khó chấm thêm hoà và độ dài ván (D-195), thêm cột vòng ngã ngũ (D-196); máy đo gọi thả cửa khi thắng thế (D-197) | xong: đã chạy lại cả bảng 80 ván mỗi bản; chờ chủ dự án xem số mục tiêu |
 | Máy khôn (D-198): Khó dồn đòn, Siêu khó dồn đòn và nhử, rút về tắt | xong: 4 bài kiểm tra mới; Claude đã thử trên thế cờ nhỏ và chạy lại bảng độ khó; chờ chủ dự án chơi thử bản Khó |
+| Tăng số máy Siêu khó màn 5, 6, 9 (D-199) | xong: tỉ lệ thắng về khoảng 40 đến 60%; màn 5, 9 Siêu khó còn hoà nhiều, cần sửa bản đồ; chờ chủ dự án chơi thử |
 | Chủ dự án chơi thử, trả lời "đánh nhau có vui không, ván có nhịp không" | chờ |
 
 Cách chạy: `npm install --prefix game` (lần đầu), rồi `npm run dev --prefix game` và mở http://localhost:5173. Vẽ bản đồ: mở http://localhost:5173/editor.html; chơi thử một bản đồ đã lưu: http://localhost:5173/?map=<tên file>. Kiểm tra luật: `npm test --prefix game`. Thử giao diện tự động: `npm run e2e --prefix game` (lần đầu cần `npx playwright install chromium` trong thư mục game). Đổi số ở trang Chỉ số đơn vị thì chạy `node tools/gen-game-data.js`.

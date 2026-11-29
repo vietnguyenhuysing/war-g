@@ -94,6 +94,8 @@ Ba hành vi, bật tắt riêng từng cái cho từng bản đồ (mục Máy k
 | Khó | **bật** | tắt | tắt |
 | Siêu khó | **bật** | **bật** | tắt |
 
+Bản Siêu khó màn 5, 6, 9 đã tăng số máy để bù phần nhử làm dễ đi (D-199): xem bảng "Số máy đã chọn" ở trang [Độ khó](do-kho.md).
+
 ### Dồn đòn
 
 ```

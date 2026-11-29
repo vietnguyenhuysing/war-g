@@ -168,15 +168,16 @@ a.dl-code{white-space:nowrap;text-decoration:none;border-bottom:1px dotted curre
 <p>Chỉnh tay ghi đè hai cột giữa. Ở màn thủ (màn 6, máy là phe tấn công) không có giới hạn đông hơn; núm chỉnh là số quân gọi mỗi lượt và vòng bắt đầu được gọi quân (luật màn enemyBuildFrom).</p>
 <p>Đo thử trước khi ghi vào bản đồ (chỉ in ra, không ghi vào trang):</p>
 <ul><li><code>npm run do-kho -- 5 --muc=2 --so=armyLead:1</code>: mức 2 nhưng chỉ đông hơn 1 con.</li><li><code>npm run do-kho -- 6 --muc=2 --so=attackerBuysPerTurn:1 --tu=3</code>: màn thủ, máy gọi 1 quân mỗi lượt, chỉ từ vòng 3.</li></ul>
-<p>Số máy đã chọn (ngày 2026-11-27):</p>
+<p>Số máy đã chọn (ngày 2026-11-27; Siêu khó màn 5, 6, 9 sửa ngày 2026-11-29, <a class="code" href="decisions.html#D-199">D-199</a>):</p>
 <div class="tw"><table><thead><tr><th>Màn</th><th>Thường</th><th>Khó</th><th>Siêu khó</th></tr></thead><tbody>
 <tr><td>4</td><td>mức 2</td><td>mức 2</td><td>mức 1, đông hơn tối đa 3 con</td></tr>
-<tr><td>5</td><td>mức 2, đông hơn tối đa 1 con</td><td>mức 1, gọi 2 quân mỗi lượt</td><td>mức 2, đông hơn tối đa 1 con</td></tr>
-<tr><td>6</td><td>mức 2, gọi 1 quân mỗi lượt, từ vòng 2</td><td>mức 1, gọi 1 quân mỗi lượt, từ vòng 2</td><td>mức 2, gọi 1 quân mỗi lượt, từ vòng 3</td></tr>
+<tr><td>5</td><td>mức 2, đông hơn tối đa 1 con</td><td>mức 1, gọi 2 quân mỗi lượt</td><td>mức 2, đông hơn tối đa 2 con</td></tr>
+<tr><td>6</td><td>mức 2, gọi 1 quân mỗi lượt, từ vòng 2</td><td>mức 1, gọi 1 quân mỗi lượt, từ vòng 2</td><td>mức 2, gọi 1 quân mỗi lượt, chuột từ vòng 2, loài khác từ vòng 3</td></tr>
 <tr><td>7</td><td>máy không gọi quân</td><td>máy không gọi quân</td><td>máy không gọi quân</td></tr>
 <tr><td>8</td><td>mặc định (mức 3)</td><td>mặc định (mức 3)</td><td>mặc định (mức 3)</td></tr>
-<tr><td>9</td><td>mức 2, đông hơn tối đa 2 con</td><td>mức 2, gọi quân từ vòng 3</td><td>mức 2, gọi 3 quân mỗi lượt, đông hơn tối đa 4 con</td></tr>
+<tr><td>9</td><td>mức 2, đông hơn tối đa 2 con</td><td>mức 2, gọi quân từ vòng 3</td><td>mức 3, gọi 1 quân mỗi lượt, đông hơn tối đa 4 con</td></tr>
 </tbody></table></div>
+<p>Thêm lương thực đầu màn cho máy không làm khó hơn: máy bị giới hạn ở số quân gọi, không thiếu tiền (thử ở màn 6, 9 Siêu khó, <a class="code" href="decisions.html#D-199">D-199</a>).</p>
 <p>Màn 3 thắng 100% ở cả ba mức (máy gần như không gọi quân), nên muốn khó hơn thì phải sửa bản đồ.</p>
 <h2 id="thiet-ke-ban-kho-sieu-kho-man-6-den-9-ban-dau-d-188"><a class="anchor" href="#thiet-ke-ban-kho-sieu-kho-man-6-den-9-ban-dau-d-188">#</a>Thiết kế bản Khó, Siêu khó màn 6 đến 9 (bản đầu, <a class="code" href="decisions.html#D-188">D-188</a>)</h2>
 <p>Màn 4, 5: bản Khó, Siêu khó do chủ dự án vẽ. Màn 6 đến 9: bản đầu, chờ chơi thử.</p>
@@ -200,10 +201,10 @@ a.dl-code{white-space:nowrap;text-decoration:none;border-bottom:1px dotted curre
 <tr><td>4</td><td>Siêu khó</td><td>bản đồ riêng</td><td>1</td><td>44%</td><td>33%</td><td>24%</td><td>32.1</td><td>39.3</td><td>✗ hoà nhiều, dài quá</td></tr>
 <tr><td>5</td><td>Thường</td><td>bản đồ thường</td><td>2</td><td>90%</td><td>0%</td><td>10%</td><td>15.7</td><td>38.3</td><td>✗ dài quá</td></tr>
 <tr><td>5</td><td>Khó</td><td>bản đồ riêng</td><td>1</td><td>68%</td><td>0%</td><td>33%</td><td>29.2</td><td>49.5</td><td>✗ khó quá, hoà nhiều, dài quá</td></tr>
-<tr><td>5</td><td>Siêu khó</td><td>bản đồ riêng</td><td>2</td><td>68%</td><td>0%</td><td>33%</td><td>33.3</td><td>54.4</td><td>✗ dễ quá, hoà nhiều, dài quá</td></tr>
+<tr><td>5</td><td>Siêu khó</td><td>bản đồ riêng</td><td>2</td><td>49%</td><td>0%</td><td>51%</td><td>38.9</td><td>61.1</td><td>✗ hoà nhiều, dài quá</td></tr>
 <tr><td>6</td><td>Thường</td><td>bản đồ thường</td><td>2</td><td>94%</td><td>6%</td><td>0%</td><td class="c-none">–</td><td>11.0</td><td>✓</td></tr>
 <tr><td>6</td><td>Khó</td><td>bản đồ riêng</td><td>1</td><td>81%</td><td>19%</td><td>0%</td><td class="c-none">–</td><td>11.0</td><td>✓</td></tr>
-<tr><td>6</td><td>Siêu khó</td><td>bản đồ riêng</td><td>2</td><td>64%</td><td>36%</td><td>0%</td><td class="c-none">–</td><td>13.0</td><td>✗ dễ quá</td></tr>
+<tr><td>6</td><td>Siêu khó</td><td>bản đồ riêng</td><td>2</td><td>39%</td><td>61%</td><td>0%</td><td class="c-none">–</td><td>13.0</td><td>✗ khó quá</td></tr>
 <tr><td>7</td><td>Thường</td><td>bản đồ thường</td><td>3</td><td>29%</td><td>71%</td><td>0%</td><td class="c-none">–</td><td>7.2</td><td>✗ khó quá</td></tr>
 <tr><td>7</td><td>Khó</td><td>bản đồ riêng</td><td>3</td><td>39%</td><td>61%</td><td>0%</td><td class="c-none">–</td><td>6.9</td><td>✗ khó quá</td></tr>
 <tr><td>7</td><td>Siêu khó</td><td>bản đồ riêng</td><td>3</td><td>4%</td><td>96%</td><td>0%</td><td class="c-none">–</td><td>8.0</td><td>✗ khó quá</td></tr>
@@ -212,7 +213,7 @@ a.dl-code{white-space:nowrap;text-decoration:none;border-bottom:1px dotted curre
 <tr><td>8</td><td>Siêu khó</td><td>bản đồ riêng</td><td>3</td><td>0%</td><td>0%</td><td>100%</td><td class="c-none">–</td><td class="c-none">–</td><td>✗ khó quá, hoà nhiều</td></tr>
 <tr><td>9</td><td>Thường</td><td>bản đồ thường</td><td>2</td><td>90%</td><td>1%</td><td>9%</td><td>31.8</td><td>40.7</td><td>✗ dài quá</td></tr>
 <tr><td>9</td><td>Khó</td><td>bản đồ riêng</td><td>2</td><td>76%</td><td>3%</td><td>21%</td><td>33.8</td><td>41.9</td><td>✗ hoà nhiều, dài quá</td></tr>
-<tr><td>9</td><td>Siêu khó</td><td>bản đồ riêng</td><td>2</td><td>79%</td><td>5%</td><td>16%</td><td>27.5</td><td>39.2</td><td>✗ dễ quá, hoà nhiều, dài quá</td></tr>
+<tr><td>9</td><td>Siêu khó</td><td>bản đồ riêng</td><td>3</td><td>59%</td><td>1%</td><td>40%</td><td>33.4</td><td>48.3</td><td>✗ hoà nhiều, dài quá</td></tr>
 <tr><td>10</td><td>Thường</td><td>bản đồ thường</td><td>3</td><td>0%</td><td>100%</td><td>0%</td><td class="c-none">–</td><td class="c-none">–</td><td>✗ khó quá</td></tr>
 <tr><td>10</td><td>Khó</td><td>tạm dùng bản đồ thường</td><td>3</td><td>0%</td><td>96%</td><td>4%</td><td class="c-none">–</td><td class="c-none">–</td><td>✗ khó quá</td></tr>
 <tr><td>10</td><td>Siêu khó</td><td>tạm dùng bản đồ thường</td><td>3</td><td>0%</td><td>96%</td><td>4%</td><td class="c-none">–</td><td class="c-none">–</td><td>✗ khó quá</td></tr>
