@@ -22,6 +22,7 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Làm game theo thứ tự nào | [Lịch phase](roadmap.md) |
 | Thế nào là game hay (bộ tiêu chí để soát mọi ý) | [Tiêu chí game hay](design-principles.md) |
 | Số liệu game gốc: giá, bước, sát thương từng quân, cách tính sát thương, công trình, xăng | [Tham khảo](reference/README.md) |
+| Hình ảnh từng màn vùng 1 (phòng, sàn, đồ đạc, ánh sáng, hình nhà và quân); prompt tạo hình quân bằng AI | [Hình ảnh vùng 1](hinh-anh-vung-1.md), [Prompt hình quân](prompt-hinh-quan.md) |
 | Ý tưởng đang bàn, xem theo chủ đề có hình | [Brainstorm](html/brainstorm.html) |
 
 ## 2. Đã chốt: game là gì
@@ -181,6 +182,7 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Trùm vùng 1 bắn được quân bay bằng súng máy, sát thương một nửa đòn chính (khắc chế 50%) | D-068 |
 | Vùng 1 "Bí ẩn trong khu phố": phe trong nhà đấu phe ngoài vườn | D-042 |
 | Làm theo phase, mỗi phase kết thúc bằng thứ chơi thử được | D-015 |
+| Hình ảnh vùng 1: thế giới tí hon nhìn từ tầm con kiến, mỗi màn một phòng; quân nhãn dán viền trắng trên đế màu phe; nhà là đồ trong nhà, cờ que kem báo chủ nhà; hình hiện là bản tạm vẽ bằng code, bật tắt ở menu ⋯ | D-190 |
 
 Đang là đề xuất: nội dung 10 màn vùng 1, trùm gấu mèo đầu đàn, cách chấm sao ([Vùng 1](vung-1.md)); 19 vùng còn lại ([20 vùng](regions.md)); mười phase ([Lịch phase](roadmap.md)).
 
@@ -204,4 +206,6 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | [Binh chủng (kho)](units.md) | Kho cho các binh chủng về sau; với đợt đầu, phần 5 đến 8 đã thay bởi Chỉ số đơn vị |
 | [Con vật](animals/README.md) | Đang dùng; vai của 8 loài vùng 1 chưa sửa theo đội hình mới (D-042) |
 | [Gameplay](gameplay.md) | Phần lớn đã cũ; chỉ còn dùng vòng lặp một lượt và điều khiển trên điện thoại |
+| [Hình ảnh vùng 1](hinh-anh-vung-1.md) | Đang dùng; hướng đã chốt (D-190), hình trong game là bản tạm |
+| [Prompt hình quân](prompt-hinh-quan.md) | Bản nháp, vẫn dùng |
 | [Lịch phase](roadmap.md), [Tiêu chí game hay](design-principles.md) | Bản nháp, vẫn dùng |
