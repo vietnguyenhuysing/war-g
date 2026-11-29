@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import { BattleScene, H, W, setHeight } from './scene/BattleScene';
+import { LobbyScene } from './scene/LobbyScene';
 import { MapDef } from './core/mapdef';
 import { lastStage } from './core/maps';
 
@@ -34,7 +35,8 @@ async function start() {
     // Tiết kiệm điện (I-643): game theo lượt không cần 60 khung mỗi giây; xin card đồ hoạ chế độ tiết kiệm
     fps: { target: FPS, limit: FPS },
     render: { powerPreference: 'low-power' },
-    scene: [BattleScene],
+    // Mở game là vào sảnh (D-191); ?map=<id> (công cụ vẽ bản đồ, bài thử) thì vào thẳng trận. Cảnh nào đứng đầu thì chạy trước.
+    scene: id ? [BattleScene, LobbyScene] : [LobbyScene, BattleScene],
   });
   // Xoay máy, thanh địa chỉ co giãn, đổi cỡ cửa sổ: tính lại bố cục (skill game-ui-ux: "reapply on resize")
   let t = 0;
@@ -45,7 +47,9 @@ async function start() {
       if (Math.abs(h - H) < 4) return;
       setHeight(h);
       game.scale.setGameSize(W, h);
-      (game.scene.getScene('battle') as BattleScene | null)?.relayout();
+      const b = game.scene.getScene('battle') as BattleScene | null;
+      if (b?.s) b.relayout();
+      (game.scene.getScene('lobby') as LobbyScene | null)?.draw();
     }, 150);
   });
   if (import.meta.env.DEV) (window as unknown as { __game: Phaser.Game }).__game = game; // để kiểm tra khi chạy dev

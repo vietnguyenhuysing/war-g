@@ -29,3 +29,10 @@ export function lightOf(room: string | null): { color: number; alpha: number; to
   if (room === 'gac-mai') return { color: 0x2a1a0a, alpha: 0.12, torch: false }; // gác mái hơi tối
   return null;
 }
+
+/** Tên phòng để hiện cho người chơi (thẻ màn ở sảnh). */
+const ROOM_NAME: Record<string, string> = {
+  bep: 'Bếp', 'phong-an': 'Phòng ăn', 'phong-khach': 'Phòng khách', gara: 'Gara', 'gac-mai': 'Gác mái',
+  'phong-ngu': 'Phòng ngủ', 'hanh-lang': 'Hành lang', 'phong-tam': 'Phòng tắm', 'hien-sau': 'Hiên sau', 'goc-vuon': 'Góc vườn',
+};
+export const roomName = (m: Pick<MapDef, 'region' | 'stage'>): string => ROOM_NAME[roomOf(m) ?? 'bep'];

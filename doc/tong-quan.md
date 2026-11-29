@@ -109,13 +109,14 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Màn 4: máy gọi thêm quân; máy nhường nhà gọi quân | D-126 |
 | Màn 2 đến 5: máy gọi quân chậm lại, mỗi lượt tối đa 1 quân, không hơn quân người chơi quá 1 con (D-130). Từ màn 6: máy hung hăng, gọi quân không giới hạn, ưu tiên quân mạnh nhất hợp khắc chế; bật tắt từng màn trong công cụ vẽ | D-130, D-179, D-180 |
 | Mèo: 4 x 80 máu, Công 50, Thủ 25 (gấu mèo giữ nguyên) | D-131, D-133 |
-| Màn 1, 2, 3 vùng 1 chơi được; menu ⋯ có "Chọn màn", mỗi màn một ván lưu, thắng thì sang màn sau | D-134 |
+| Mở game là vào sảnh: thẻ màn sắp chơi, nút to Chơi tiếp (có ván dở thì Đánh tiếp), Chọn màn, Cài đặt (hình thử, chơi với máy hay hai người); nền là phòng của màn sắp chơi; trong trận menu ⋯ có Về sảnh | D-191 |
+| Màn 1, 2, 3 vùng 1 chơi được; chọn màn ở sảnh (trước ở menu ⋯), mỗi màn một ván lưu, thắng thì sang màn sau | D-134, D-191 |
 | Quân vào trận muộn (ví dụ sóc tới từ vòng 3 ở màn 3), đặt bằng công cụ vẽ bản đồ | D-135 |
 | Màn thủ giữ một nhà chỉ định (màn 6: nhà to ở ô (5, 13)); máy chỉ gọi chim sẻ từ vòng 3 ở màn 6 | D-169, D-170 |
 | Công cụ vẽ bản đồ hỏi trước khi lưu đè bản đồ đã bị sửa ở chỗ khác | D-171 |
 | Thanh trên cùng luôn hiện tài nguyên của người chơi, không lộ tài nguyên của máy | D-181 |
 | Một bên hết quân, hết quân chờ vào trận và hết nhà gọi quân thì bên kia thắng luôn (thay D-018) | D-182 |
-| Độ khó: từ màn 4 có bản Thường, Khó, Siêu khó; Khó và Siêu khó có bản đồ riêng (chưa vẽ thì dùng tạm bản thường, máy hung hăng); thắng bản trước mở bản sau; chọn ở menu ⋯, Chọn màn | D-183 |
+| Độ khó: từ màn 4 có bản Thường, Khó, Siêu khó; Khó và Siêu khó có bản đồ riêng (chưa vẽ thì dùng tạm bản thường, máy hung hăng); thắng bản trước mở bản sau; chọn ở sảnh, Chọn màn | D-183 |
 | Sao: mỗi màn tối đa 3; thắng Thường 1 sao, Khó thêm 1, Siêu khó thêm 1; màn 1 đến 3 thắng một lần được 3 sao | D-184 |
 | Bản Siêu khó luôn mặc định máy hung hăng; bản Khó theo màn (nay là mức máy, D-187) | D-185 |
 | Mục tiêu độ khó: thắng Thường khoảng 90%, Khó 80%, Siêu khó 50% (người nâng cấp vừa phải); đo ở trang Độ khó bằng npm run do-kho | D-186 |
@@ -130,7 +131,7 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Màn 2 vẽ lại bàn ăn, còn 5 nhà | D-143 |
 | Màn 2: nhà sát mình là nhà to | D-147 |
 | Máy bay vận chuyển chở 1 đội bộ binh: đi vào ô máy bay để lên, nút Thả để xuống | D-144 |
-| Màn 5 đến 10 vùng 1 có bản đồ nháp, chọn được trong menu ⋯ (hai cột); trùm gấu mèo đầu đàn ở màn 10 | D-145 |
+| Màn 5 đến 10 vùng 1 có bản đồ nháp, chọn được ở sảnh (hai cột); trùm gấu mèo đầu đàn ở màn 10 | D-145 |
 | Luật thắng thua riêng: màn 6 giữ nhà lớn 10 lượt, màn 7 quá 8 lượt là thua, màn 10 chiếm ổ trùm là thắng | D-146 |
 | Chuột: 20 x 15 = 300 máu, Công 10, Thủ 14 | D-150 (thay D-148, D-149) |
 | Kiến: Công 6 (trước 5); 2 đội kiến hạ được 1 đội chuột trong 1 lượt | D-151 |
@@ -182,7 +183,7 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Trùm vùng 1 bắn được quân bay bằng súng máy, sát thương một nửa đòn chính (khắc chế 50%) | D-068 |
 | Vùng 1 "Bí ẩn trong khu phố": phe trong nhà đấu phe ngoài vườn | D-042 |
 | Làm theo phase, mỗi phase kết thúc bằng thứ chơi thử được | D-015 |
-| Hình ảnh vùng 1: thế giới tí hon nhìn từ tầm con kiến, mỗi màn một phòng; quân nhãn dán viền trắng trên đế màu phe; nhà là đồ trong nhà, cờ que kem báo chủ nhà; hình hiện là bản tạm vẽ bằng code, bật tắt ở menu ⋯ | D-190 |
+| Hình ảnh vùng 1: thế giới tí hon nhìn từ tầm con kiến, mỗi màn một phòng; quân nhãn dán viền trắng trên đế màu phe; nhà là đồ trong nhà, cờ que kem báo chủ nhà; hình hiện là bản tạm vẽ bằng code, bật tắt ở Cài đặt của sảnh | D-190 |
 
 Đang là đề xuất: nội dung 10 màn vùng 1, trùm gấu mèo đầu đàn, cách chấm sao ([Vùng 1](vung-1.md)); 19 vùng còn lại ([20 vùng](regions.md)); mười phase ([Lịch phase](roadmap.md)).
 

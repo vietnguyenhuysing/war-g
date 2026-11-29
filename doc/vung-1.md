@@ -98,7 +98,7 @@ Máy đấu máy trên màn 4 (30 ván mỗi kiểu, cùng bộ óc cho cả hai
 
 ## 3. Chi tiết từng màn
 
-Bản đồ của cả 10 màn nằm ở game/maps/vung-1-man-<số>.json (màn 1 đến 4: D-134 đến D-143; màn 5 đến 10: bản nháp D-145, luật thắng thua riêng D-146, chở quân D-144). Chọn màn trong game: menu ⋯ → Chọn màn.
+Bản đồ của cả 10 màn nằm ở game/maps/vung-1-man-<số>.json (màn 1 đến 4: D-134 đến D-143; màn 5 đến 10: bản nháp D-145, luật thắng thua riêng D-146, chở quân D-144). Chọn màn trong game: ở sảnh, nút Chọn màn (D-191).
 
 Số đơn vị ghi theo đội đủ quân. "Gọi được" là binh chủng mình gọi thêm được ở nhà lớn và nhà to.
 

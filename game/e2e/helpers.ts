@@ -172,3 +172,28 @@ export async function tapThreat(page: Page) {
   await page.mouse.click(p.x, p.y);
   await settle(page);
 }
+
+/** Mở game không ghi ?map: vào sảnh (D-191), chờ sảnh vẽ xong. */
+export async function openLobby(page: Page, url = '/?ai=1&aiMs=0&anim=0&fog=0') {
+  await page.goto(url);
+  await page.waitForFunction(() => {
+    const g = (window as any).__game;
+    return !!g && g.scene.isActive('lobby') && !!g.scene.getScene('lobby').rects.play;
+  });
+  await settle(page);
+}
+
+/** Chạm một nút của sảnh theo tên (play, stages, settings, close, art, ai, tab-kho, ...), hoặc nút màn thứ i trong danh sách màn. */
+export async function tapLobby(page: Page, name: string | number) {
+  const r = await page.evaluate((n) => {
+    const l = (window as any).__game.scene.getScene('lobby');
+    return typeof n === 'number' ? l.stageRects[n] : l.rects[n];
+  }, name);
+  if (!r) throw new Error('sảnh không có nút ' + name);
+  const p = await gameToPage(page, r.x + r.w / 2, r.y + r.h / 2);
+  await page.mouse.click(p.x, p.y);
+  await settle(page);
+}
+
+/** Cảnh đang chạy: 'lobby' hay 'battle'. */
+export const activeScene = (page: Page) => page.evaluate(() => ((window as any).__game.scene.isActive('lobby') ? 'lobby' : 'battle'));

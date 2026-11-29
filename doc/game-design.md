@@ -43,7 +43,7 @@ Nguyên tắc chung (D-032): mọi thứ đều tách nhánh và cấu hình đ�
 | Đề xuất | Trang bị và phương tiện làm từ đồ gia dụng: robot hút bụi là xe, nồi làm mũ, lon nước, bật lửa (I-205) | 4, 5 |
 | Đã chốt | Mỗi con vật một file chi tiết trong [animals/](animals/README.md) (D-036). Đề xuất đi kèm: khung xe và vũ khí chung (I-378), hoạt ảnh chuẩn chia phần chung và phần riêng (I-382), bị diệt không chết thảm (I-383) | 4, 5 |
 | ? | Vẽ bằng gì: pixel, vẽ tay, hay hình có sẵn? Ai vẽ? | 4 |
-| Đề xuất | Hướng hình ảnh I-722 đến I-739: đọc được bàn cờ trước, thế giới tí hon, sàn gạch bông, quân kiểu nhãn dán nét viền đậm, hai phe khác cả màu lẫn dáng. Có bản thử cho cả 10 màn vùng 1 (bật tắt ở menu ⋯, "Hình thử"), thiết kế từng màn ở [Hình ảnh vùng 1](hinh-anh-vung-1.md); prompt tạo hình bằng AI ở [Prompt hình quân](prompt-hinh-quan.md) | 4 |
+| Đề xuất | Hướng hình ảnh I-722 đến I-739: đọc được bàn cờ trước, thế giới tí hon, sàn gạch bông, quân kiểu nhãn dán nét viền đậm, hai phe khác cả màu lẫn dáng. Có bản thử cho cả 10 màn vùng 1 (bật tắt ở Cài đặt ở sảnh, "Hình thử"), thiết kế từng màn ở [Hình ảnh vùng 1](hinh-anh-vung-1.md); prompt tạo hình bằng AI ở [Prompt hình quân](prompt-hinh-quan.md) | 4 |
 
 ## 2. Loài và vùng đất
 
