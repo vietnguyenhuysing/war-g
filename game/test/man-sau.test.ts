@@ -191,14 +191,16 @@ describe('bảng luật của màn (D-168)', () => {
     expect(rulesBrief(STAGES[0], newGame(STAGES[0]))).toBeNull(); // màn 1: dắt tay
   });
 
-  it('đợt địch tới thêm được gom theo vòng', async () => {
+  it('bảng luật không báo trước địch tới thêm (D-192)', async () => {
     const { rulesBrief } = await import('../src/core/mapdef');
     const s = newGame(man7);
     s.reserve = [
       { sp: 'chim-se', side: 'ngoai-vuon', x: 0, y: 0, from: 3 }, { sp: 'chim-se', side: 'ngoai-vuon', x: 1, y: 0, from: 3 },
       { sp: 'chuot-cong', side: 'ngoai-vuon', x: 2, y: 0, from: 5 },
     ];
-    expect(rulesBrief(man7, s)!.waves).toEqual(['Vòng 3: 2 chim sẻ', 'Vòng 5: 1 chuột']);
+    const b = rulesBrief(man7, s)!;
+    expect(b).not.toHaveProperty('waves');
+    expect(JSON.stringify(b)).not.toMatch(/chim sẻ|chuột|gọi thêm/);
   });
 });
 
@@ -354,11 +356,11 @@ describe('máy chỉ gọi được binh chủng từ vòng ghi trong luật mà
     expect(buildable(s, b).map(x => x.id)).toContain('chuot-cong');
   });
 
-  it('màn 6: đợt vòng 5 là 2 đội chuột vào từ hai bên tường (D-174, D-177); bảng luật báo máy gọi chim sẻ từ vòng 3', async () => {
+  it('màn 6: đợt vòng 5 là 2 đội chuột vào từ hai bên tường (D-174, D-177); bảng luật không báo trước (D-192)', async () => {
     const { rulesBrief } = await import('../src/core/mapdef');
     const late = man6.units.filter(u => u.from === 5);
     expect(late.map(u => [u.sp, u.x])).toEqual([['chuot-cong', 0], ['chuot-cong', man6.w - 1]]); // sát hai bên tường
-    expect(rulesBrief(man6, newGame(man6))!.waves.join(' ')).toMatch(/Từ vòng 3 địch gọi thêm được chim sẻ/);
+    expect(JSON.stringify(rulesBrief(man6, newGame(man6)))).not.toMatch(/gọi thêm|Vòng 5/);
   });
 
   it('màn 6: bảng luật ghi nhà phải giữ (D-170)', async () => {

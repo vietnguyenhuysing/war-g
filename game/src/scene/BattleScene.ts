@@ -1021,7 +1021,7 @@ export class BattleScene extends Phaser.Scene {
     const close = () => { this.rulesCard = false; this.redraw(); };
     this.add2(this.add.rectangle(0, 0, W, H, 0x000000, 0.65).setOrigin(0).setInteractive().on('pointerup', close));
     const x0 = 40, w = W - 80, pad = 32;
-    const parts: [string, string, string[]][] = [['🏆 Thắng khi', '#7ee787', b.win], ['💀 Thua khi', '#ff8a80', b.lose], ['⚠️ Địch tới thêm', '#ffd33d', b.waves]];
+    const parts: [string, string, string[]][] = [['🏆 Thắng khi', '#7ee787', b.win], ['💀 Thua khi', '#ff8a80', b.lose]];
     const items: Phaser.GameObjects.Text[] = [];
     let y = 0;
     const add = (t: string, size: number, color: string, bold = false, gap = 10) => {

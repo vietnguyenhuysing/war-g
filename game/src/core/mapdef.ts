@@ -1,6 +1,6 @@
 // Định dạng file bản đồ (D-114). Công cụ vẽ bản đồ (editor.html) ghi file này vào game/maps/,
 // game đọc file này để dựng trận. Một file là một màn (hoặc một bản riêng của màn, ví dụ bản Khó).
-import { AiMode, BUILDING, BuildingKind, RULES, SIDES, SPECIES, Side, TerrainId, speciesById } from './data';
+import { AiMode, BUILDING, BuildingKind, RULES, SIDES, Side, TerrainId, speciesById } from './data';
 import { AiTune, MapRules, State, Unit, loadNew, spawn, startTurn } from './rules';
 
 export interface MapDef {
@@ -64,13 +64,13 @@ export function guideNow(m: MapDef, s: State): { i: number; step: GuideStep; uni
 }
 
 /**
- * Bảng luật của màn có luật riêng (D-168): cách thắng, cách thua, các đợt địch tới thêm. Màn không có luật riêng,
+ * Bảng luật của màn có luật riêng (D-168): cách thắng, cách thua. Không báo trước địch tới thêm, để quân địch xuất hiện bất ngờ (D-192). Màn không có luật riêng,
  * hoặc màn dắt tay (đã có bàn tay chỉ), thì null. Toạ độ ghi từ 1 như dòng thông tin trong game.
  */
-export function rulesBrief(m: MapDef, s: State): { title: string; win: string[]; lose: string[]; waves: string[] } | null {
+export function rulesBrief(m: MapDef, s: State): { title: string; win: string[]; lose: string[] } | null {
   const r = m.rules;
   if (!r || !Object.keys(r).length || m.guide?.length) return null;
-  const win: string[] = [], lose: string[] = [], waves: string[] = [];
+  const win: string[] = [], lose: string[] = [];
   const at = (p: { x: number; y: number }) => { const b = s.buildings.find(x => x.x === p.x && x.y === p.y); return `${b ? BUILDING[b.kind].name.toLowerCase() : 'nhà'} ở ô (${p.x + 1}, ${p.y + 1})`; };
   if (r.surviveRounds) win.push(r.holdAt ? `Giữ được ${at(r.holdAt)} tới hết vòng ${r.surviveRounds}.` : `Giữ được ít nhất một nhà lớn tới hết vòng ${r.surviveRounds}.`);
   if (r.winAt) win.push(`Chiếm được ${at(r.winAt)}: thắng ngay.`);
@@ -79,22 +79,8 @@ export function rulesBrief(m: MapDef, s: State): { title: string; win: string[];
   if (r.holdAt) lose.push(`Mất ${at(r.holdAt)}.`); // D-170
   else if (r.loseIfLostLon) lose.push('Mất hết nhà lớn của mình.');
   if (r.timeoutLoser === 'trong-nha') lose.push(`Hết ${m.turnLimit} lượt mà chưa thắng.`);
-  const byRound = new Map<number, Map<string, number>>();
-  for (const q of s.reserve ?? []) {
-    if (q.side !== 'ngoai-vuon') continue;
-    const g = byRound.get(q.from) ?? new Map<string, number>();
-    g.set(q.sp, (g.get(q.sp) ?? 0) + 1);
-    byRound.set(q.from, g);
-  }
-  for (const [round, g] of [...byRound].sort((a, b) => a[0] - b[0])) {
-    waves.push(`Vòng ${round}: ` + [...g].map(([id, n]) => `${n} ${speciesById(id).name.toLowerCase()}`).join(', '));
-  }
-  for (const [kind, round] of Object.entries(r.enemyBuildFrom ?? {}).sort((a, b) => a[1] - b[1])) { // D-169
-    const names = SPECIES.filter(x => x.side === 'ngoai-vuon' && x.kind === kind).map(x => x.name.toLowerCase()).join(', ');
-    waves.push(`Từ vòng ${round} địch gọi thêm được ${names || kind.toLowerCase()}.`);
-  }
   const t = tierLabel(m);
-  return { title: (m.stage ? `Màn ${m.stage}${t ? ` (${t})` : ''}: ${m.name}` : m.name), win, lose, waves };
+  return { title: (m.stage ? `Màn ${m.stage}${t ? ` (${t})` : ''}: ${m.name}` : m.name), win, lose };
 }
 
 export const TERRAIN_CHAR: Record<TerrainId, string> = { san: '.', tham: 't', gam: 'g', dodac: '#', nuoc: '~' };
