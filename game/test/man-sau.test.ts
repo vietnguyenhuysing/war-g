@@ -370,3 +370,14 @@ describe('máy chỉ gọi được binh chủng từ vòng ghi trong luật mà
     expect(b.lose).toEqual(['Mất nhà to ở ô (6, 7).']);
   });
 });
+
+describe('câu nhắc không báo trước địch tới (D-193)', () => {
+  it('từ màn 4 trở đi, mọi bản đồ không có câu nhắc báo trước đợt địch; câu nhắc về đợt địch hiện ngay sau khi địch xuất hiện', async () => {
+    const { VARIANTS } = await import('../src/core/maps');
+    for (const m of [...STAGES, ...VARIANTS].filter(x => (x.stage ?? 0) >= 4)) {
+      for (const h of m.hints ?? []) expect(h.text, `${m.id} vòng ${h.round}`).not.toMatch(/vòng sau|sẽ (tới|bay|đánh|lao)|vòng \d+ (nhắm|từ)/i);
+    }
+    const late = (m: typeof man6) => new Set(m.units.filter(u => u.from).map(u => u.from! + 1));
+    for (const m of [man6, man9]) for (const h of m.hints ?? []) if (h.round > 1) expect(late(m).has(h.round), `${m.id} vòng ${h.round}`).toBe(true);
+  });
+});

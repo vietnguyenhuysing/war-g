@@ -109,7 +109,7 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Màn 4: máy gọi thêm quân; máy nhường nhà gọi quân | D-126 |
 | Màn 2 đến 5: máy gọi quân chậm lại, mỗi lượt tối đa 1 quân, không hơn quân người chơi quá 1 con (D-130). Từ màn 6: máy hung hăng, gọi quân không giới hạn, ưu tiên quân mạnh nhất hợp khắc chế; bật tắt từng màn trong công cụ vẽ | D-130, D-179, D-180 |
 | Mèo: 4 x 80 máu, Công 50, Thủ 25 (gấu mèo giữ nguyên) | D-131, D-133 |
-| Bảng luật khi vào màn chỉ có Thắng khi, Thua khi; không báo trước địch tới thêm, để địch xuất hiện bất ngờ | D-192 (bỏ một phần D-168) |
+| Bảng luật khi vào màn chỉ có Thắng khi, Thua khi; không báo trước địch tới thêm, để địch xuất hiện bất ngờ. Câu nhắc đầu vòng cũng không báo trước (trừ màn 3), chỉ nhắc cách đối phó khi địch vừa tới | D-192 (bỏ một phần D-168), D-193 |
 | Mở game là vào sảnh: thẻ màn sắp chơi, nút to Chơi tiếp (có ván dở thì Đánh tiếp), Chọn màn, Cài đặt (hình thử, chơi với máy hay hai người); nền là phòng của màn sắp chơi; trong trận menu ⋯ có Về sảnh | D-191 |
 | Màn 1, 2, 3 vùng 1 chơi được; chọn màn ở sảnh (trước ở menu ⋯), mỗi màn một ván lưu, thắng thì sang màn sau | D-134, D-191 |
 | Quân vào trận muộn (ví dụ sóc tới từ vòng 3 ở màn 3), đặt bằng công cụ vẽ bản đồ | D-135 |

@@ -246,12 +246,12 @@
       "text": "Địch đã chiếm sẵn 2 nhà to sát phòng, góc trên bên trái và góc dưới bên phải: chúng gọi quân ngay cạnh bạn. Chiếm lại được thì địch hết chỗ gọi quân gần."
     },
     {
-      "round": 2,
-      "text": "Vòng sau 2 đội chim sẻ bay vào, một từ trên, một từ dưới: chó bắn trực thăng rất đau. Đừng cho vẹt lao vào sóc."
+      "round": 4,
+      "text": "Chim sẻ đã bay vào, một đội trên, một đội dưới: chó bắn trực thăng rất đau. Đừng cho vẹt lao vào sóc."
     },
     {
-      "round": 4,
-      "text": "Vòng sau thêm 2 đội chuột lẻn vào từ hai bên tường, sát nhà mình."
+      "round": 6,
+      "text": "Chuột đã lẻn vào từ hai bên tường, sát nhà mình: chặn ngay, đừng để chúng chiếm nhà."
     }
   ],
   "note": "Bản Khó (thiết kế 2026-11-27): như bản Thường, nhưng địch đóng sẵn 2 nhà to sát phòng ở ô (3, 4) và (9, 10), gọi quân ngay sát nhà phải giữ. Người chơi phải chọn: giữ nhà hay đánh ra chiếm lại 2 nhà đó."

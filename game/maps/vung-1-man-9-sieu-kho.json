@@ -153,11 +153,15 @@
   "hints": [
     {
       "round": 1,
-      "text": "Hai ngỗng chở chuột sẽ đánh sau lưng: một con vòng 2 nhắm nhà to góc trên, một con vòng 4 từ góc dưới bên phải nhắm nhà lớn. Chia quân canh cả hai nhà."
+      "text": "Nhà to ở góc trên cũng là của bạn, đừng bỏ trống."
     },
     {
       "round": 3,
-      "text": "Vòng sau ngỗng thứ hai bay vào từ góc dưới bên phải."
+      "text": "Ngỗng chở chuột đã bay tới sau lưng, gần nhà to góc trên: bắn rơi nó bằng chó hoặc vẹt."
+    },
+    {
+      "round": 5,
+      "text": "Ngỗng thứ hai bay vào từ góc dưới bên phải, nhắm nhà lớn: chia quân canh nhà lớn."
     }
   ],
   "note": "Bản Siêu khó (thiết kế 2026-11-27): ngỗng thứ nhất tới vòng 2; thêm ngỗng thứ hai chở chuột vòng 4 từ ô (12, 14) nhắm nhà lớn; địch giữ sẵn nhà nhỏ ô (6, 5)."

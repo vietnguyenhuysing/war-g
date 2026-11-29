@@ -151,7 +151,11 @@
   "hints": [
     {
       "round": 1,
-      "text": "Nhà to ở góc trên cũng là của bạn. Ngay vòng sau ngỗng chở chuột bay tới sau lưng: để sẵn chó hoặc gọi vẹt canh nhà to góc trên."
+      "text": "Nhà to ở góc trên cũng là của bạn, đừng bỏ trống."
+    },
+    {
+      "round": 3,
+      "text": "Ngỗng chở chuột đã bay tới sau lưng, gần nhà to góc trên: bắn rơi nó bằng chó hoặc vẹt."
     }
   ],
   "note": "Bản Khó (D-103, thiết kế 2026-11-27): ngỗng chở chuột tới từ vòng 2 thay vì vòng 4, phải canh sau lưng ngay từ đầu."

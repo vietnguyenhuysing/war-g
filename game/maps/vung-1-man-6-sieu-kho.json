@@ -258,16 +258,16 @@
       "text": "Giữ nhà to giữa phòng qua 12 lượt. Địch đã chiếm sẵn 4 nhà to quanh phòng và gọi quân ngay sát bạn: chiếm lại nhà nào thì bớt một chỗ địch gọi quân."
     },
     {
-      "round": 2,
-      "text": "Vòng sau 2 đội chim sẻ bay vào, một từ trên, một từ dưới: chó bắn trực thăng rất đau. Đừng cho vẹt lao vào sóc."
-    },
-    {
       "round": 4,
-      "text": "Vòng sau thêm 2 đội chuột lẻn vào từ hai bên tường, sát nhà mình."
+      "text": "Chim sẻ đã bay vào, một đội trên, một đội dưới: chó bắn trực thăng rất đau. Đừng cho vẹt lao vào sóc."
     },
     {
       "round": 6,
-      "text": "Vòng sau 2 xe jeep sóc lao vào từ hai bên tường: để mèo đón sóc, đừng để sóc bắn vẹt."
+      "text": "Chuột đã lẻn vào từ hai bên tường, sát nhà mình: chặn ngay, đừng để chúng chiếm nhà."
+    },
+    {
+      "round": 8,
+      "text": "Sóc lái xe jeep đã lao vào từ hai bên tường: để mèo đón sóc, đừng để sóc bắn vẹt."
     }
   ],
   "note": "Bản Siêu khó (thiết kế 2026-11-27): địch đóng sẵn cả 4 nhà to quanh phòng (3, 4), (9, 4), (3, 10), (9, 10); giữ 12 lượt thay vì 10; thêm đợt 2 sóc vòng 7 vào từ hai bên tường, ô (1, 10) và (11, 4)."
