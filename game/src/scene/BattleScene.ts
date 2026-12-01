@@ -630,6 +630,7 @@ export class BattleScene extends Phaser.Scene {
   update() {
     if (this.slide) { this.wake(); this.stepSlide(); }
     if (this.handTween) this.wake(); // bàn tay dắt tay đang nhún (D-159)
+    if (this.arrows.length) this.placeArrows(); // mũi tên chỉ quân chưa đi chạy theo khung nhìn (D-204)
     if (!this.input.activePointer.isDown && performance.now() - this.lastActive > IDLE_MS) this.game.loop.sleep();
     const m = this.mini, g = this.miniView;
     if (!m || !g || !this.miniBox) return;
@@ -900,7 +901,7 @@ export class BattleScene extends Phaser.Scene {
   /** Vẽ bàn tay chỉ vào quân, ô, hoặc nút của bước đang tới. */
   drawHand() {
     const g = this.guide, m = this.mode;
-    this.nudged = [];
+    this.nudged = []; this.arrows = [];
     if (!g) return this.drawNudge();
     const font = { fontFamily: EMOJI, fontSize: '72px', resolution: 2 };
     let hand: Phaser.GameObjects.Text, dy: number;
@@ -934,11 +935,48 @@ export class BattleScene extends Phaser.Scene {
       return this.addB(this.add.text(px + TILE * 0.36, py + TILE * 0.55, '👆', font).setOrigin(0.5, 0)); // lệch trái: không che số con ở góc phải dưới
     });
     this.nudged = list.map(u => u.uid);
+    // Quân nằm ngoài khung nhìn: mũi tên ở mép khung chỉ về phía nó, chạm vào thì khung nhìn tới quân đó (D-204)
+    this.arrows = list.map(u => {
+      const c = this.add2(this.add.container(0, 0));
+      c.add(this.add.circle(0, 0, 34, 0xffd33d, 0.95).setStrokeStyle(4, 0x1f2328));
+      c.add(this.add.graphics().fillStyle(0x1f2328, 1).fillTriangle(26, 0, 2, -17, 2, 17).fillRect(-22, -6, 26, 12)); // mũi tên có thân, chỉ theo trục x; xoay cả khối theo hướng quân
+      c.setSize(84, 84).setInteractive().on('pointerup', () => { if (!this.dragged) this.lookAt(u); });
+      return { uid: u.uid, u, c };
+    });
+    this.placeArrows();
+    // Bàn tay chọc lên xuống, đầu mũi tên chọc theo hướng nó chỉ, cùng nhịp
+    const y0 = hands.map(h => h.y), tips = this.arrows.map(a => a.c.list[1] as Phaser.GameObjects.Graphics), k = { v: 0 };
     const tw: Phaser.Tweens.Tween = this.tweens.add({
-      targets: hands, y: '+=14', duration: 280, yoyo: true, repeat: 2, ease: 'Sine.easeInOut',
+      targets: k, v: 1, duration: 280, yoyo: true, repeat: 2, ease: 'Sine.easeInOut',
+      onUpdate: () => { hands.forEach((h, i) => h.setY(y0[i] + 14 * k.v)); tips.forEach(t => t.setX(10 * k.v)); },
       onComplete: () => { if (this.handTween === tw) this.handTween = null; }, // chọc xong thì thôi giữ vòng vẽ thức
     });
     this.handTween = tw;
+  }
+
+  arrows: { uid: number; u: Unit; c: Phaser.GameObjects.Container }[] = []; // mũi tên chỉ quân chưa đi ở ngoài khung nhìn
+
+  /** Đặt lại mũi tên theo khung nhìn hiện tại (gọi mỗi khung hình, khung nhìn bị kéo hay thu phóng thì mũi tên chạy theo). */
+  placeArrows() {
+    const cx = BX + VW / 2, cy = BY + VH / 2, M = 48;
+    for (const a of this.arrows) {
+      if (!a.c.active) continue;
+      const { px, py, size } = this.screenXY(a.u.x, a.u.y);
+      const ux = px + size / 2, uy = py + size / 2;
+      const inView = ux > BX && ux < BX + VW && uy > BY && uy < BY + VH;
+      a.c.setVisible(!inView);
+      if (inView) continue;
+      const dx = ux - cx, dy = uy - cy;
+      const t = Math.min(dx ? (VW / 2 - M) / Math.abs(dx) : Infinity, dy ? (VH / 2 - M) / Math.abs(dy) : Infinity);
+      a.c.setPosition(cx + dx * t, cy + dy * t).setRotation(Math.atan2(dy, dx));
+    }
+  }
+
+  /** Đưa khung nhìn tới quân u (chạm mũi tên nhắc quân chưa đi). */
+  lookAt(u: Unit) {
+    this.cameras.main.centerOn(u.x * TILE + TILE / 2, u.y * TILE + TILE / 2);
+    this.wake();
+    this.placeArrows();
   }
 
   drawInfo() {

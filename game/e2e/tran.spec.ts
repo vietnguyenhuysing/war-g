@@ -261,6 +261,34 @@ test('kết thúc lượt khi còn quân chưa đi: bàn tay chọc vài lần l
   expect((await nudge()).uids).toEqual([]);
 });
 
+test('nhắc quân chưa đi: quân ngoài khung nhìn có mũi tên ở mép, chạm vào thì khung nhìn tới quân đó (D-204)', async ({ page }) => {
+  const arrows = () => page.evaluate((): { uid: number; shown: boolean; x: number; y: number }[] => {
+    const sc = (window as any).__game.scene.getScene('battle');
+    sc.placeArrows();
+    return sc.arrows.map((a: any) => ({ uid: a.uid, shown: a.c.visible, x: a.c.x, y: a.c.y }));
+  });
+  // Kéo khung nhìn lên góc trên trái: quân mình ở dưới đều ra ngoài khung nhìn
+  await page.evaluate(() => { const sc = (window as any).__game.scene.getScene('battle'); sc.cameras.main.setScroll(-9999, -9999); });
+  await tapEndTurn(page);
+  const a = await arrows();
+  const shown = a.filter(x => x.shown);
+  expect(shown.length, 'có mũi tên cho quân ngoài khung nhìn').toBeGreaterThan(0);
+  const L = await page.evaluate(() => (window as any).__game.scene.getScene('battle').layoutInfo());
+  for (const s of shown) { // mũi tên nằm trong khung bản đồ
+    expect(s.x).toBeGreaterThan(L.BX); expect(s.x).toBeLessThan(L.BX + L.VW);
+    expect(s.y).toBeGreaterThan(L.BY); expect(s.y).toBeLessThan(L.BY + L.VH);
+  }
+  // Chạm mũi tên: khung nhìn tới quân đó, mũi tên của nó ẩn, lời nhắc vẫn còn
+  const p = await gameToPage(page, shown[0].x, shown[0].y);
+  await page.mouse.click(p.x, p.y);
+  await expect.poll(async () => (await arrows()).find(x => x.uid === shown[0].uid)?.shown).toBe(false);
+  expect(await page.evaluate(() => (window as any).__game.scene.getScene('battle').confirmEnd)).toBe(true);
+  // Chọn quân thì mũi tên tắt
+  await tapTile(page, 5, 13);
+  await expectMode(page, 'select');
+  expect(await arrows()).toEqual([]);
+});
+
 test('không hở giao diện khi thu nhỏ, phóng to, cuộn tới bốn góc', async ({ page }) => {
   // Bản dev để nền trắng (I-634): đếm điểm trắng tinh trên toàn màn hình game, lấy mẫu cách 12 đơn vị
   const white = () => page.evaluate(() => new Promise<number>(done => {
