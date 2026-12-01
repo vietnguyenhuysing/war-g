@@ -900,7 +900,8 @@ export class BattleScene extends Phaser.Scene {
   /** Vẽ bàn tay chỉ vào quân, ô, hoặc nút của bước đang tới. */
   drawHand() {
     const g = this.guide, m = this.mode;
-    if (!g) return;
+    this.nudged = [];
+    if (!g) return this.drawNudge();
     const font = { fontFamily: EMOJI, fontSize: '72px', resolution: 2 };
     let hand: Phaser.GameObjects.Text, dy: number;
     if (m.k === 'action' || m.k === 'target') { // hàng nút chỉ còn một nút: chỉ xuống nút đó
@@ -915,6 +916,29 @@ export class BattleScene extends Phaser.Scene {
       dy = 16;
     }
     this.handTween = this.tweens.add({ targets: hand, y: hand.y + dy, duration: 450, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+  }
+
+  /** Quân của phe đang đi còn chưa hành động (không tính quân mới gọi). */
+  idleUnits() { return this.s.units.filter(u => u.side === this.s.side && !u.done && !u.fresh); }
+
+  nudged: number[] = []; // mã các quân đang có bàn tay nhắc (để bài thử đọc)
+
+  /** Bấm "Kết thúc lượt" mà còn quân chưa đi (D-203): bàn tay chọc ba lần lên từng quân đó rồi đứng yên, để vòng vẽ được nghỉ (D-115). */
+  drawNudge() {
+    if (!this.confirmEnd || this.mode.k !== 'idle' || this.s.winner) return;
+    const list = this.idleUnits();
+    if (!list.length) return;
+    const font = { fontFamily: EMOJI, fontSize: '64px', resolution: 2 };
+    const hands = list.map(u => {
+      const { px, py } = this.tileXY(u.x, u.y);
+      return this.addB(this.add.text(px + TILE * 0.36, py + TILE * 0.55, '👆', font).setOrigin(0.5, 0)); // lệch trái: không che số con ở góc phải dưới
+    });
+    this.nudged = list.map(u => u.uid);
+    const tw: Phaser.Tweens.Tween = this.tweens.add({
+      targets: hands, y: '+=14', duration: 280, yoyo: true, repeat: 2, ease: 'Sine.easeInOut',
+      onComplete: () => { if (this.handTween === tw) this.handTween = null; }, // chọc xong thì thôi giữ vòng vẽ thức
+    });
+    this.handTween = tw;
   }
 
   drawInfo() {
@@ -1153,7 +1177,7 @@ export class BattleScene extends Phaser.Scene {
   }
   peek: Unit | null = null;
 
-  setMode(m: Mode) { this.mode = m; if (m.k !== 'idle') { this.peek = null; this.tip = null; } this.redraw(); }
+  setMode(m: Mode) { this.mode = m; if (m.k !== 'idle') { this.peek = null; this.tip = null; this.confirmEnd = false; } this.redraw(); } // làm việc khác thì bỏ lời nhắc kết thúc lượt, bàn tay tắt
 
   holdToken = 0; // đổi mỗi lần nhấn hay nhả tay, để hẹn giờ của lần giữ cũ tự bỏ
   holdShown = false; // bảng vừa hiện nhờ giữ: lần nhả tay đó không tính là chạm ô
@@ -1377,6 +1401,7 @@ export class BattleScene extends Phaser.Scene {
 
   doUndo() {
     if (this.pendingUndo) return this.cancelMove();
+    this.confirmEnd = false;
     const prev = this.undo.pop();
     if (prev) { this.s = prev; this.info = 'Đã hoàn tác.'; }
     this.setMode({ k: 'idle' });
@@ -1393,7 +1418,7 @@ export class BattleScene extends Phaser.Scene {
 
   endTurn() {
     if (this.mode.k === 'action') this.cancelMove();
-    const idle = this.s.units.filter(u => u.side === this.s.side && !u.done && !u.fresh).length;
+    const idle = this.idleUnits().length;
     if (idle && !this.confirmEnd) {
       this.confirmEnd = true;
       this.info = `Còn ${idle} đơn vị chưa hành động. Bấm "Kết thúc lượt" lần nữa để chuyển lượt.`;

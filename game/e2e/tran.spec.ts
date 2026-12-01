@@ -231,6 +231,36 @@ test('kết thúc lượt: nhắc khi còn quân chưa đi, bấm lần nữa th
   expect((await snap(page)).side).toBe('ngoai-vuon');
 });
 
+test('kết thúc lượt khi còn quân chưa đi: bàn tay chọc vài lần lên từng quân đó rồi đứng yên, vòng vẽ được nghỉ (D-203)', async ({ page }) => {
+  const nudge = () => page.evaluate(() => {
+    const sc = (window as any).__game.scene.getScene('battle');
+    return { uids: [...sc.nudged] as number[], poking: !!sc.handTween, idle: sc.idleUnits().map((u: any) => u.uid) as number[] };
+  });
+  expect((await nudge()).uids, 'chưa bấm thì không có bàn tay').toEqual([]);
+  await tapEndTurn(page);
+  const n = await nudge();
+  expect(n.uids.length).toBeGreaterThan(0);
+  expect(n.uids.sort()).toEqual(n.idle.sort());
+  expect(n.poking).toBe(true);
+  // Chọc xong thì bàn tay đứng yên, vòng vẽ nghỉ để đỡ hao pin (D-115)
+  await expect.poll(async () => (await nudge()).poking, { timeout: 5000 }).toBe(false);
+  await expect.poll(() => page.evaluate(() => (window as any).__game.loop.running as boolean), { timeout: 5000 }).toBe(false);
+  expect((await nudge()).uids.length).toBe(n.uids.length);
+  // Chọn quân thì bàn tay tắt
+  await tapTile(page, 5, 13);
+  await expectMode(page, 'select');
+  expect((await nudge()).uids).toEqual([]);
+  // Bấm lại thì nhắc lại; bấm lần nữa thì bàn tay tắt và sang lượt
+  await tapTile(page, 5, 13); // đứng yên
+  await tapRow(page, 1, 2); // Huỷ
+  await expectMode(page, 'idle');
+  await tapEndTurn(page);
+  expect((await nudge()).uids.length).toBeGreaterThan(0);
+  await tapEndTurn(page);
+  await expectMode(page, 'handoff');
+  expect((await nudge()).uids).toEqual([]);
+});
+
 test('không hở giao diện khi thu nhỏ, phóng to, cuộn tới bốn góc', async ({ page }) => {
   // Bản dev để nền trắng (I-634): đếm điểm trắng tinh trên toàn màn hình game, lấy mẫu cách 12 đơn vị
   const white = () => page.evaluate(() => new Promise<number>(done => {
