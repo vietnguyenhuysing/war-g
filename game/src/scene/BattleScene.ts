@@ -261,6 +261,7 @@ export class BattleScene extends Phaser.Scene {
     this.ui = this.cameras.add(0, 0, W, H);
     // Kéo một ngón để cuộn bản đồ bốn hướng
     this.input.on('pointerdown', (p: Phaser.Input.Pointer) => {
+      this.cameras.main.panEffect.reset(); // chạm vào màn hình thì thôi lướt, không giành khung nhìn với ngón tay
       this.dragged = false;
       if (this.inMini(p)) {
         // Bản đồ thu nhỏ: chạm nhanh thì nhảy khung nhìn tới đó, kéo ngay thì lướt; giữ yên một lúc thì nắm được để kéo sang góc khác
@@ -630,6 +631,7 @@ export class BattleScene extends Phaser.Scene {
   update() {
     if (this.slide) { this.wake(); this.stepSlide(); }
     if (this.handTween) this.wake(); // bàn tay dắt tay đang nhún (D-159)
+    if (this.cameras.main.panEffect.isRunning) this.wake(); // khung nhìn đang lướt tới quân chưa đi (D-205)
     if (this.arrows.length) this.placeArrows(); // mũi tên chỉ quân chưa đi chạy theo khung nhìn (D-204)
     if (!this.input.activePointer.isDown && performance.now() - this.lastActive > IDLE_MS) this.game.loop.sleep();
     const m = this.mini, g = this.miniView;
@@ -935,6 +937,11 @@ export class BattleScene extends Phaser.Scene {
       return this.addB(this.add.text(px + TILE * 0.36, py + TILE * 0.55, '👆', font).setOrigin(0.5, 0)); // lệch trái: không che số con ở góc phải dưới
     });
     this.nudged = list.map(u => u.uid);
+    const at = list.find(u => u.uid === this.nudgeAt); // quân vừa lướt tới: khung vàng để biết đang xem con nào
+    if (at) {
+      const { px, py } = this.tileXY(at.x, at.y);
+      this.addB(this.add.rectangle(px + 2, py + 2, TILE - 6, TILE - 6).setOrigin(0).setStrokeStyle(6, 0xffd33d));
+    }
     // Quân nằm ngoài khung nhìn: mũi tên ở mép khung chỉ về phía nó, chạm vào thì khung nhìn tới quân đó (D-204)
     this.arrows = list.map(u => {
       const c = this.add2(this.add.container(0, 0));
@@ -972,17 +979,31 @@ export class BattleScene extends Phaser.Scene {
     }
   }
 
-  /** Đưa khung nhìn tới quân u (chạm mũi tên nhắc quân chưa đi). */
+  nudgeAt: number | null = null; // mã quân chưa đi đang được xem
+
+  /** Lướt khung nhìn tới quân u (chạm mũi tên hoặc câu nhắc). */
   lookAt(u: Unit) {
-    this.cameras.main.centerOn(u.x * TILE + TILE / 2, u.y * TILE + TILE / 2);
-    this.wake();
-    this.placeArrows();
+    this.nudgeAt = u.uid;
+    this.redraw();
+    const cam = this.cameras.main, x = u.x * TILE + TILE / 2, y = u.y * TILE + TILE / 2;
+    if (BattleScene.animOn) cam.pan(x, y, 250, 'Sine.easeInOut', true);
+    else cam.centerOn(x, y);
+  }
+
+  /** Chạm câu nhắc: tới quân chưa đi kế tiếp, hết vòng thì quay lại con đầu (D-205). Lần đầu ưu tiên quân đang khuất. */
+  lookNext() {
+    const list = this.idleUnits();
+    if (!list.length) return;
+    const i = list.findIndex(u => u.uid === this.nudgeAt);
+    const hidden = this.arrows.find(a => a.c.visible)?.u;
+    this.lookAt(i < 0 ? hidden ?? list[0] : list[(i + 1) % list.length]);
   }
 
   drawInfo() {
     const y0 = BY + VH + GAP;
     const g = this.guide;
-    this.add2(this.add.rectangle(BX, y0, VW, INFO_H, 0x2b3138).setOrigin(0));
+    const box = this.add2(this.add.rectangle(BX, y0, VW, INFO_H, 0x2b3138).setOrigin(0));
+    if (!g && this.confirmEnd && this.mode.k === 'idle' && !this.s.winner) box.setStrokeStyle(3, 0xffd33d).setInteractive().on('pointerup', () => { if (!this.dragged) this.lookNext(); }); // viền vàng: chạm được
     this.add2(this.add.text(BX + 14, y0 + 10, (g ? this.guideText(g) : '') || this.info ||'Chạm quân của mình để đi, chạm nhà gọi quân để gọi quân. Giữ ngón tay 1 giây trên ô để xem thông tin.', {
       ...txt(27, '#e6edf3'), wordWrap: { width: VW - 28 }, lineSpacing: 4, maxLines: 3,
     }));
@@ -1459,7 +1480,8 @@ export class BattleScene extends Phaser.Scene {
     const idle = this.idleUnits().length;
     if (idle && !this.confirmEnd) {
       this.confirmEnd = true;
-      this.info = `Còn ${idle} đơn vị chưa hành động. Bấm "Kết thúc lượt" lần nữa để chuyển lượt.`;
+      this.nudgeAt = null;
+      this.info = `Còn ${idle} đơn vị chưa hành động (chạm đây để xem). Bấm "Kết thúc lượt" lần nữa để chuyển lượt.`;
       return this.setMode({ k: 'idle' });
     }
     this.confirmEnd = false;

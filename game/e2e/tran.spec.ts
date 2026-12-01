@@ -283,10 +283,45 @@ test('nhắc quân chưa đi: quân ngoài khung nhìn có mũi tên ở mép, c
   await page.mouse.click(p.x, p.y);
   await expect.poll(async () => (await arrows()).find(x => x.uid === shown[0].uid)?.shown).toBe(false);
   expect(await page.evaluate(() => (window as any).__game.scene.getScene('battle').confirmEnd)).toBe(true);
+  await expect.poll(() => page.evaluate(() => (window as any).__game.scene.getScene('battle').cameras.main.panEffect.isRunning)).toBe(false); // chờ lướt xong
   // Chọn quân thì mũi tên tắt
   await tapTile(page, 5, 13);
   await expectMode(page, 'select');
   expect(await arrows()).toEqual([]);
+});
+
+test('chạm câu nhắc thì khung nhìn lướt lần lượt tới từng quân chưa đi (D-205)', async ({ page }) => {
+  const state = () => page.evaluate(() => {
+    const sc = (window as any).__game.scene.getScene('battle');
+    const c = sc.cameras.main, u = sc.s.units.find((o: any) => o.uid === sc.nudgeAt);
+    const p = u ? sc.screenXY(u.x, u.y) : null, L = sc.layoutInfo();
+    const seen = !!p && p.px + p.size / 2 > L.BX && p.px + p.size / 2 < L.BX + L.VW && p.py + p.size / 2 > L.BY && p.py + p.size / 2 < L.BY + L.VH;
+    return { at: sc.nudgeAt as number | null, seen, panning: c.panEffect.isRunning as boolean, confirm: sc.confirmEnd as boolean, idle: sc.idleUnits().length as number };
+  });
+  const tapInfo = async () => {
+    const L = await page.evaluate(() => (window as any).__game.scene.getScene('battle').layoutInfo());
+    const p = await gameToPage(page, L.W / 2, L.BY + L.VH + L.GAP + L.INFO_H / 2);
+    await page.mouse.click(p.x, p.y);
+    await settle(page);
+  };
+  await page.evaluate(() => { const sc = (window as any).__game.scene.getScene('battle'); sc.cameras.main.setScroll(-9999, -9999); });
+  await tapEndTurn(page);
+  const n = (await state()).idle;
+  expect(n).toBeGreaterThan(1);
+  const visited: number[] = [];
+  for (let i = 0; i < n; i++) {
+    const before = (await state()).at;
+    await tapInfo();
+    await expect.poll(async () => { const s = await state(); return s.at !== before && !s.panning && s.seen; }).toBe(true);
+    visited.push((await state()).at!);
+  }
+  expect(new Set(visited).size, 'mỗi lần chạm tới một quân khác').toBe(n);
+  await tapInfo(); // hết vòng thì quay lại con đầu
+  await expect.poll(async () => (await state()).at).toBe(visited[0]);
+  expect((await state()).confirm, 'lời nhắc vẫn còn').toBe(true);
+  await expect.poll(() => page.evaluate(() => (window as any).__game.loop.running as boolean), { timeout: 5000 }).toBe(false); // lướt, chọc xong thì vòng vẽ nghỉ
+  await tapEndTurn(page);
+  await expectMode(page, 'handoff');
 });
 
 test('không hở giao diện khi thu nhỏ, phóng to, cuộn tới bốn góc', async ({ page }) => {

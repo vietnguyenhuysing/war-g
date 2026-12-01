@@ -144,7 +144,7 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Màn 4 có thêm nhà to vô chủ ở (2,11) | D-128 |
 | Công cụ vẽ bản đồ ở http://localhost:5174 (nút "editor" trong khung trình duyệt) | D-129 |
 | Game chạy tiết kiệm điện: chỉ vẽ khi có thay đổi, tối đa 30 khung mỗi giây, tự lưu ván; mở lại vào đúng ván dở | D-115 |
-| Bấm "Kết thúc lượt" khi còn quân chưa đi: câu nhắc kèm bàn tay chọc vào từng quân đó, quân ngoài khung nhìn có mũi tên ở mép (chạm thì tới quân đó); bấm lần nữa thì sang lượt | D-203, D-204 |
+| Bấm "Kết thúc lượt" khi còn quân chưa đi: câu nhắc kèm bàn tay chọc vào từng quân đó, quân ngoài khung nhìn có mũi tên ở mép (chạm thì tới quân đó), chạm câu nhắc thì lướt lần lượt tới từng quân; bấm lần nữa thì sang lượt | D-203, D-204, D-205 |
 | Core game: một ván trọn vẹn trên bản đồ màn 4 vùng 1, hai người chơi chung máy | D-112 |
 | Bản đồ lớn hơn màn hình, kéo để cuộn; khung nhìn khoảng 8 x 11 ô; màn 4 core game là 12 x 16 | D-113 |
 | Công cụ vẽ bản đồ (game/editor.html); mỗi màn một file trong game/maps/ | D-114 |
