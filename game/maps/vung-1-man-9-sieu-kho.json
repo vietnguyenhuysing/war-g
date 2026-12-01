@@ -147,9 +147,18 @@
   "aiLevel": 3,
   "aiTune": {
     "buysPerTurn": 1,
-    "armyLead": 4
+    "armyLead": 5
   },
   "win": "Chiếm hết nhà",
+  "rules": {
+    "enemyBuildFrom": {
+      "Bộ binh": 3,
+      "Xe jeep": 3,
+      "Xe tăng": 3,
+      "Trực thăng": 3,
+      "Máy bay vận chuyển": 3
+    }
+  },
   "hints": [
     {
       "round": 1,

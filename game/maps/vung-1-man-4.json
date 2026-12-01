@@ -203,6 +203,9 @@
   },
   "aiBuy": true,
   "aiLevel": 2,
+  "aiTune": {
+    "armyLead": 4
+  },
   "win": "Chiếm hết nhà",
   "note": "Bản Dễ và Thường: hai nguồn xăng cách đều hai phe (D-096). Gấu mèo đứng giữ nhà to."
 }

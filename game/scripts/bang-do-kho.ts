@@ -37,6 +37,7 @@ const muc = Number(args.find(a => a.startsWith('--muc='))?.slice(6) ?? 0) as 0 |
 const so = args.find(a => a.startsWith('--so='))?.slice(5);
 if (so && muc) for (const kv of so.split(",")) { const [k, v] = kv.split(":"); ((AI_CONFIG.levels[muc] ??= {} as never) as Record<string, number>)[k] = Number(v); }
 const tu = Number(args.find(a => a.startsWith('--tu='))?.slice(5) ?? 0); // thử: máy chỉ gọi quân từ vòng này
+const banOnly = args.find(a => a.startsWith('--ban='))?.slice(6) as Tier | undefined; // thử: chỉ đo bản này
 const only = args.filter(a => /^\d+$/.test(a)).map(Number);
 const stages = only.length ? only : [2, 3, 4, 5, 6, 7, 8, 9, 10];
 const BASE = { armyLead: AI_CONFIG.armyLead, buysPerTurn: AI_CONFIG.buysPerTurn };
@@ -47,6 +48,7 @@ for (const n of stages) {
   const base = STAGES[n - 1];
   for (const tier of TIERS) {
     if (tier !== 'thuong' && !hasTiers(base)) continue;
+    if (banOnly && tier !== banOnly) continue; // --ban=kho: chỉ đo một bản
     const m0 = stageTier(base, tier);
     let m = muc ? { ...m0, aiLevel: muc, aiTune: undefined } : m0; // thử mức máy: bỏ chỉnh tay của bản đồ, để --so có tác dụng
     if (tu) { // thử cho máy chỉ gọi quân từ vòng tu (mọi binh chủng)

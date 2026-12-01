@@ -160,6 +160,7 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Chỉ bộ binh chiếm được nhà | D-026 (thay D-022) |
 | Chiếm theo game gốc: chiếm là lệnh riêng, mỗi lượt trừ máu nhà bằng số cá thể, rời đi thì nhà đầy lại | D-027 |
 | Máu nhà: nhỏ 35, to 50, lớn 70, nguồn xăng 35 | D-202 |
+| Chỉnh lại số máy màn 4, 5, 6, 9 sau khi giảm máu nhà; xem trang Độ khó | D-206 |
 | Nhà chiếm xong thì đổi chủ và đầy máu lại ngay; nhà đang bị chiếm dở vẫn cho tài nguyên | D-024, D-025 |
 | ~~Nhà nào gọi được quân là tuỳ cấu hình của nhà đó~~ (đã thay bởi D-056) | D-023 |
 | Đơn vị đứng trên nhà mình được hồi máu, tốn một phần giá đơn vị | D-028, D-029 |

@@ -234,7 +234,7 @@
     ]
   },
   "aiBuy": true,
-  "aiLevel": 2,
+  "aiLevel": 1,
   "aiTune": {
     "buysPerTurn": 1
   },
