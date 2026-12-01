@@ -21,6 +21,7 @@ const GROUPS = [
     ['do-kho.html', 'Độ khó', 'dung', 'Mục tiêu tỉ lệ thắng, hoà, độ dài ván của bản Thường, Khó, Siêu khó và kết quả giả lập từng màn (D-186, D-195).'],
     ['may-danh.html', 'Máy đánh', 'dung', 'Máy nghĩ một nước thế nào, chấm điểm ra sao, mức máy, máy khôn (D-198), máy chơi thay người chơi; kèm số đo từng hành vi.'],
     ['so-do-man-hinh.html', 'Sơ đồ màn hình', 'nhap', 'Mọi màn hình của app: cái nào đã có, cái nào để phase nào làm; chỉ là ý tưởng, chưa code (I-776 đến I-783).'],
+    ['mockup-app.html', 'Mock màn hình', 'nhap', 'Bộ mock 26 màn hình của app hoàn chỉnh, từ màn tải tới góp ý, dùng hình tạm của game; chưa code, chưa chốt (I-820).'],
     ['vung-1.html', 'Vùng 1', 'dung', 'Số màn đã chốt; cả 10 màn đã có bản đồ chơi được; màn 5 đến 10 là bản nháp, chưa chơi thử.'],
     ['cong-trinh.html', 'Công trình', 'dung', 'Luật chung đã chốt (D-055); số từng loại nhà là đề xuất.'],
     ['nang-cap.html', 'Nâng cấp', 'nhap', 'Hai nhánh sao và hạt giống, ba độ khó, trần cộng thêm, giá cấp tới 70, số xu, danh sách ô, thể lực, kỹ năng, đường cấp địch, thứ tự mở ô vùng 1 đã chốt (D-079 đến D-109).'],

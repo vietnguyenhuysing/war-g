@@ -1,0 +1,925 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mock màn hình app</title>
+<!--{{nguon}}-->
+<!-- Bản gốc viết tay. Hình quân, nhà, ô sàn lấy từ game/public/art/ (hình tạm, D-190), nhúng vào khi chạy node tools/gen-mockup-html.js. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ---------- Trang (giống các trang tài liệu khác) ---------- */
+:root{--bg:#f6f3ea;--ink:#23211c;--muted:#6a6558;--line:#d6cfbc;--panel:#fffdf7;--head:#efe9d9;--link:#1c5cab}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1e22;--ink:#ecebe6;--muted:#a5a39b;--line:#3c3e46;--panel:#26282e;--head:#2e3037;--link:#86b6ef}}
+:root[data-theme="dark"]{--bg:#1d1e22;--ink:#ecebe6;--muted:#a5a39b;--line:#3c3e46;--panel:#26282e;--head:#2e3037;--link:#86b6ef}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1440px;margin:0 auto;padding:16px 16px 48px}
+h1{font-size:28px;line-height:1.25;margin:16px 0 8px}
+h2{font-size:22px;margin:40px 0 6px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+a{color:var(--link)}
+.lead{max-width:860px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 16px;margin:14px 0;max-width:860px}
+.box ul{margin:6px 0;padding-left:22px}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.toc a{padding:3px 11px;border:1px solid var(--line);border-radius:999px;background:var(--panel);text-decoration:none;font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:30px 26px;margin:18px 0 8px}
+figure.m{margin:0;width:336px;flex:none}
+figcaption{margin-top:10px;font-size:14px;line-height:1.5}
+figcaption b{font-size:16px}
+figcaption p{margin:4px 0 0;color:var(--muted)}
+.moc{display:inline-block;margin-left:8px;padding:0 9px;border-radius:999px;font-size:12px;font-weight:700;vertical-align:2px;color:#fff}
+.k-co{background:#2f8f3a}.k-som{background:#2a78d6}.k-p4{background:#7b52c9}.k-p6{background:#b06e00}.k-p7{background:#11868f}.k-p8{background:#c23b3b}.k-v2{background:#7d786c}
+.ph{width:336px;border:8px solid #1d1b19;border-radius:42px;background:#1d1b19;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+@media (max-width:370px){figure.m{width:100%}.ph{transform:scale(.9);transform-origin:top left;margin-bottom:-70px}}
+
+/* ---------- Màn hình game (màu cố định, không theo sáng tối của trang) ---------- */
+.scr{--k:#2a1a10;--p:#fff8e7;--note:#fff2a8;--c:#f1dfbd;--gd:#f5b82e;--bl:#3d7be0;--gr:#4f9d47;--ok:#3fae4a;--rd:#e0523d;--or:#f08a24;--tin:#2f6db5;
+  position:relative;width:320px;height:690px;overflow:hidden;border-radius:34px;background:#d9c6a3;color:var(--k);
+  font:600 14px/1.15 'Baloo 2',ui-rounded,system-ui,sans-serif}
+.scr *{box-sizing:border-box}
+.sb{position:absolute;top:0;left:0;right:0;height:26px;display:flex;justify-content:space-between;align-items:center;padding:3px 24px 0;font:700 12px system-ui,sans-serif;color:#fff;z-index:40;text-shadow:0 1px 2px rgba(0,0,0,.55)}
+.sb.dk{color:var(--k);text-shadow:none}
+.hi{position:absolute;bottom:6px;left:50%;width:110px;height:4px;margin-left:-55px;border-radius:4px;background:rgba(0,0,0,.5);z-index:40}
+.a{position:absolute}.fill{position:absolute;inset:0}
+.art{display:block;background-size:contain;background-repeat:no-repeat;background-position:center}
+.tl{background-size:40px 40px;background-repeat:repeat}
+.cen{display:flex;align-items:center;justify-content:center;text-align:center}
+.chip{display:inline-flex;align-items:center;gap:3px;background:var(--p);border:2.5px solid var(--k);border-radius:999px;padding:0 8px 0 5px;height:27px;font-weight:800;font-size:13px;white-space:nowrap}
+.chip small{font-size:10px;font-weight:700;opacity:.7}
+.btn{display:flex;align-items:center;justify-content:center;gap:6px;border:3px solid var(--k);border-radius:14px;box-shadow:0 4px 0 var(--k);font-weight:800;font-size:16px;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.25);height:44px;padding:0 10px;background:var(--ok);white-space:nowrap;line-height:1}
+.btn.big{height:62px;font-size:25px;border-radius:18px;flex-direction:column;gap:0}
+.btn.big small{font-size:12px;font-weight:700;opacity:.9;text-shadow:none;margin-top:2px}
+.btn.y{background:var(--gd);color:var(--k);text-shadow:none}.btn.w{background:var(--p);color:var(--k);text-shadow:none}.btn.b{background:var(--bl)}.btn.r{background:var(--rd)}.btn.o{background:var(--or)}
+.btn.off{background:#d8ccb3;color:#8a7d64;text-shadow:none;box-shadow:0 4px 0 #9d9077;border-color:#9d9077}
+.btn.sm{height:32px;font-size:13px;border-radius:10px;box-shadow:0 3px 0 var(--k);padding:0 9px;border-width:2.5px}
+.cap{width:46px;height:46px;border-radius:50%;border:3px solid var(--k);background:var(--p);box-shadow:inset 0 -5px 0 rgba(0,0,0,.12),0 3px 0 var(--k);display:flex;align-items:center;justify-content:center;font-size:22px;position:relative}
+.pn{background:var(--p);border:3px solid var(--k);border-radius:18px;box-shadow:0 5px 0 rgba(42,26,16,.35)}
+.note{background:var(--note);border:2.5px solid var(--k);border-radius:4px 4px 14px 4px;box-shadow:0 4px 0 rgba(42,26,16,.3)}
+.note:not(.a){position:relative}
+.note::before{content:'';position:absolute;top:-9px;left:50%;width:60px;height:16px;margin-left:-30px;background:rgba(255,255,255,.55);border:1px solid rgba(42,26,16,.15);transform:rotate(-3deg)}
+.dim{position:absolute;inset:0;background:rgba(24,14,6,.6);z-index:15}
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:20;background:var(--p);border:3px solid var(--k);border-bottom:0;border-radius:24px 24px 0 0;padding:8px 14px 26px}
+.grab{width:44px;height:5px;border-radius:5px;background:#cbb894;margin:0 auto 8px}
+.h{font-weight:800;font-size:19px;line-height:1.1}
+.h.xl{font-size:26px}
+.sub{font-size:12px;color:#7a6a55;font-weight:600}
+.lbl{font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#8a7658;margin:9px 0 4px}
+.st{color:var(--gd);-webkit-text-stroke:1.6px var(--k);paint-order:stroke fill;font-size:18px;letter-spacing:-1px;font-family:system-ui,sans-serif}
+.st.e{color:#efe3c9}
+.dot{position:absolute;top:-5px;right:-5px;min-width:19px;height:19px;border-radius:10px;background:var(--rd);border:2px solid #fff;color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0 4px;line-height:1}
+.bar{height:12px;border-radius:7px;border:2px solid var(--k);background:#e9dcc2;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--gd)}
+.bar.g i{background:var(--ok)}.bar.b i{background:var(--bl)}
+.seg{display:flex;border:2.5px solid var(--k);border-radius:12px;overflow:hidden;background:#efe2c6}
+.seg>*{flex:1;padding:5px 4px;text-align:center;font-weight:800;font-size:13px}
+.seg>*+*{border-left:2.5px solid var(--k)}
+.seg .on{background:var(--gd)}
+.tabbar{position:absolute;left:0;right:0;bottom:0;height:80px;background:var(--p);border-top:3px solid var(--k);display:flex;padding:6px 6px 18px;z-index:12}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;font-size:11.5px;font-weight:800;color:#8a7658;position:relative;gap:2px}
+.tab .ic{font-size:22px;line-height:1;filter:grayscale(.7);opacity:.7}
+.tab.on{color:var(--k)}.tab.on .ic{filter:none;opacity:1;transform:translateY(-6px) scale(1.25)}
+.tab.on::before{content:'';position:absolute;top:-16px;left:50%;width:62px;margin-left:-31px;height:52px;border-radius:16px;background:var(--gd);border:3px solid var(--k);z-index:-1}
+.tab .dot{top:-6px;right:14px}
+.hdr{position:absolute;top:26px;left:0;right:0;height:52px;display:flex;align-items:center;gap:8px;padding:0 12px;z-index:10}
+.back{width:38px;height:38px;border-radius:50%;border:3px solid var(--k);background:var(--p);box-shadow:0 3px 0 var(--k);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800}
+.paper{background:#f7ecd3;background-image:radial-gradient(rgba(42,26,16,.06) 1px,transparent 1.4px);background-size:14px 14px}
+.row2{display:flex;gap:8px;align-items:center}
+.sp{flex:1}
+.mt{margin-top:8px}
+.tag{display:inline-block;padding:1px 8px;border-radius:999px;border:2px solid var(--k);background:#fff;font-size:11.5px;font-weight:800;margin:2px 3px 2px 0;white-space:nowrap}
+.tog{width:44px;height:26px;border-radius:13px;border:2.5px solid var(--k);background:var(--ok);position:relative;flex:none}
+.tog::after{content:'';position:absolute;top:2px;right:2px;width:17px;height:17px;border-radius:50%;background:#fff;border:2px solid var(--k)}
+.tog.no{background:#d8ccb3}.tog.no::after{right:auto;left:2px}
+.sld{flex:1;height:10px;border-radius:6px;border:2px solid var(--k);background:#e9dcc2;position:relative}
+.sld i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--bl)}
+.sld b{position:absolute;top:-7px;width:20px;height:20px;border-radius:50%;background:#fff;border:2.5px solid var(--k)}
+
+/* Quân và nhà trên bản đồ: quân là nhãn dán đứng trên đế màu phe (tròn Trong nhà, vuông Ngoài vườn, I-629) */
+.tok{position:absolute;width:40px;height:40px}
+.tok .bs{position:absolute;left:5px;right:5px;bottom:2px;height:12px;border-radius:50%;border:2px solid #fff;background:var(--bl);box-shadow:0 1px 0 rgba(0,0,0,.4)}
+.tok.out .bs{border-radius:3px;background:var(--gr);left:7px;right:7px;height:11px}
+.tok .art{position:absolute;left:2px;top:-3px;width:36px;height:36px}
+.tok .hp{position:absolute;right:-2px;bottom:-3px;min-width:17px;height:15px;padding:0 3px;border-radius:5px;background:#fff;border:1.5px solid var(--k);font:800 10px/12px system-ui,sans-serif;text-align:center}
+.tok.zz .art{filter:saturate(.35) brightness(.92)}
+.tok.zz::after{content:'z z';position:absolute;top:-7px;left:1px;font:800 10px system-ui,sans-serif;color:#fff;text-shadow:0 0 2px #000,0 0 2px #000}
+.house{position:absolute;width:40px;height:40px}.house .art{width:40px;height:40px}
+.fl{position:absolute;right:3px;top:-8px;width:3px;height:24px;background:#e6c48a;border:1px solid #8a6a3a;border-radius:1px}
+.fl::after{content:'';position:absolute;left:2px;top:0;width:13px;height:9px;background:var(--bl);border:1.5px solid var(--k);border-radius:1px}
+.fl.out::after{background:var(--gr)}
+.hl{position:absolute;width:40px;height:40px}
+.hl.mv{background:rgba(61,123,224,.4);box-shadow:inset 0 0 0 2px rgba(255,255,255,.75)}
+.hl.at{background:rgba(224,82,61,.5);box-shadow:inset 0 0 0 2px #fff}
+.hl.sel{box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 6px var(--gd);border-radius:4px}
+.hl.ai{box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 6px var(--or);border-radius:4px}
+.fx{position:absolute;width:40px;text-align:center;font:800 18px system-ui,sans-serif;color:#fff;-webkit-text-stroke:3px var(--rd);paint-order:stroke fill}
+.pd{position:absolute;width:9px;height:9px;border-radius:50%;border:1.5px solid #fff}
+.pd.in{background:var(--bl)}.pd.out{background:var(--gr);border-radius:2px}
+.board{position:absolute;left:0;overflow:hidden}
+.big .tok{transform:scale(1.7);transform-origin:50% 100%}
+
+/*{{art-css}}*/
+</style>
+</head>
+<body>
+<main>
+<h1>Mock màn hình app</h1>
+<p class="lead">Bộ mock cho bản app hoàn chỉnh, từ lúc mở app tới lúc có đủ các hệ thống của phase 6 đến 8. Đi theo đúng cây ở trang <a href="so-do-man-hinh.html">Sơ đồ màn hình</a>. Lập ngày 2026-12-01 (I-820). Đây là bản vẽ để bàn: chưa code, chưa chốt; chữ, số, tên món hàng trong mock là số minh hoạ, trừ chỗ ghi mã D-xxx.</p>
+
+<div class="box">
+<b>Cách đọc</b>
+<ul>
+<li>Mỗi khung là một màn hình điện thoại dọc 360 x 780 (vẽ ở cỡ 320 x 690). Dưới khung là tên, mốc sẽ làm (màu giống trang Sơ đồ màn hình) và ghi chú thiết kế.</li>
+<li>Hình quân, nhà, ô sàn là <b>hình tạm vẽ bằng code đang có trong game</b> (D-190), nên mock trông đúng như game sẽ trông nếu giữ hình này.</li>
+<li>Giao diện làm từ đồ trong nhà (I-733): bảng thông tin là giấy note dán băng keo, nút tròn là nắp chai, menu trong trận là hộp bánh thiếc, lương thực là bánh quy 🍪.</li>
+</ul>
+<b>Mock đã chọn tạm ở các chỗ còn để ngỏ</b> (đổi được, chỉ để vẽ ra cho dễ so):
+<ul>
+<li>Thanh tab có bốn tab: Bầy thú, Đi, Nhiệm vụ, Shop. Cài đặt là nút bánh răng ở góc trên, không có tab Thêm (I-780).</li>
+<li>Bảng sao nằm trong tab Bầy thú, cạnh danh sách loài (I-779).</li>
+<li>Có bảng trước trận (I-778). Có ván dở thì nút Đánh tiếp vẫn vào thẳng trận, bỏ qua bảng này (I-777).</li>
+<li>Độ khó theo bản hiện tại của game: Thường, Khó, Siêu khó, mỗi bản 1 sao (D-183, D-184).</li>
+</ul>
+</div>
+
+<nav class="toc">
+<a href="#mo-app">1. Mở app</a><a href="#sanh">2. Sảnh</a><a href="#tran">3. Trận</a><a href="#sau-tran">4. Sau trận</a><a href="#vung">5. Vùng và màn</a><a href="#bay-thu">6. Bầy thú và bảng sao</a><a href="#nhiem-vu">7. Nhiệm vụ, shop, quà</a><a href="#cai-dat">8. Cài đặt và góp ý</a>
+</nav>
+
+<!-- ============================================================ 1. MỞ APP -->
+<h2 id="mo-app">1. Mở app</h2>
+<div class="row">
+
+<figure class="m"><div class="ph"><div class="scr">
+  <div class="fill tl a-san"></div>
+  <div class="fill" style="background:radial-gradient(circle at 50% 36%,rgba(255,236,190,.12),rgba(36,18,6,.82) 75%)"></div>
+  <div class="sb"><span>9:41</span><span>▮▮▮ 82%</span></div>
+  <div class="a" style="left:0;right:0;top:150px;display:flex;justify-content:center;gap:6px">
+    <div class="cap" style="width:68px;height:68px;font-size:40px;background:#e0523d;color:#fff;transform:rotate(-8deg)">B</div>
+    <div class="cap" style="width:68px;height:68px;font-size:40px;background:#f5b82e;transform:translateY(-8px) rotate(5deg)">Ầ</div>
+    <div class="cap" style="width:68px;height:68px;font-size:40px;background:#3d7be0;color:#fff;transform:rotate(-3deg)">Y</div>
+  </div>
+  <div class="a" style="left:0;right:0;top:232px;display:flex;justify-content:center;gap:6px">
+    <div class="cap" style="width:68px;height:68px;font-size:40px;background:#4f9d47;color:#fff;transform:rotate(6deg)">T</div>
+    <div class="cap" style="width:68px;height:68px;font-size:40px;background:#fff8e7;transform:translateY(6px) rotate(-6deg)">H</div>
+    <div class="cap" style="width:68px;height:68px;font-size:40px;background:#f08a24;color:#fff;transform:rotate(4deg)">Ú</div>
+  </div>
+  <div class="a cen" style="left:0;right:0;top:322px;color:#fff2c8;font-size:15px;letter-spacing:.12em;font-weight:700">CHIẾN THUẬT TÍ HON</div>
+  <!-- thanh tải: hàng kiến khiêng hạt cơm -->
+  <div class="a" style="left:28px;right:28px;top:470px;height:24px;border-radius:13px;background:rgba(0,0,0,.4);border:3px solid #fff8e7;overflow:hidden">
+    <i style="display:block;width:62%;height:100%;background:repeating-linear-gradient(90deg,#f5b82e 0 14px,#f7c64f 14px 28px)"></i>
+  </div>
+  <i class="a art a-kien" style="left:122px;top:436px;width:34px;height:34px;transform:scaleX(-1)"></i>
+  <i class="a art a-kien" style="left:150px;top:438px;width:32px;height:32px;transform:scaleX(-1)"></i>
+  <i class="a art a-kien" style="left:176px;top:436px;width:34px;height:34px;transform:scaleX(-1)"></i>
+  <i class="a" style="left:206px;top:446px;width:9px;height:14px;border-radius:50%;background:#fff;border:1.5px solid #2a1a10;transform:rotate(30deg)"></i>
+  <i class="a" style="left:222px;top:452px;width:9px;height:14px;border-radius:50%;background:#fff;border:1.5px solid #2a1a10;transform:rotate(-20deg)"></i>
+  <div class="a cen" style="left:0;right:0;top:502px;color:#fff2c8;font-size:14px">Đang khiêng cơm vào kho… 62%</div>
+  <div class="a note" style="left:30px;right:30px;top:552px;padding:10px 12px;font-size:13.5px;transform:rotate(-1.5deg)"><b>Mẹo:</b> Mèo đè bẹp sóc, nhưng gặp vẹt trên trời thì chịu.</div>
+  <div class="a cen" style="left:0;right:0;top:652px;color:rgba(255,242,200,.6);font-size:11px">bản 0.1</div>
+  <div class="hi" style="background:rgba(255,255,255,.5)"></div>
+</div></div>
+<figcaption><b>1. Màn tải</b><span class="moc k-p4">phase 4</span>
+<p>Tên game ghép bằng nắp chai, mỗi chữ một màu (I-822, nối I-752; tên "Bầy thú" vẫn là tạm, I-101). Thanh tải là hàng kiến khiêng hạt cơm đi về phía bên phải. Mẹo dưới thanh lấy từ luật khắc chế thật, nên người chơi học được luật ngay trong lúc chờ (I-821).</p></figcaption></figure>
+
+<figure class="m"><div class="ph"><div class="scr">
+  <div class="fill" style="background:linear-gradient(#f3e4c6 0 44%,transparent 44%)"></div>
+  <div class="a tl a-san" style="left:0;right:0;top:300px;bottom:0"></div>
+  <div class="a" style="left:0;right:0;top:300px;height:24px;background:linear-gradient(rgba(42,26,16,.25),transparent)"></div>
+  <div class="sb dk"><span>9:41</span><span>▮▮▮ 82%</span></div>
+  <!-- cái bát khổng lồ -->
+  <div class="a" style="left:-70px;top:150px;width:300px;height:210px;border:5px solid #2a1a10;border-top:0;border-radius:0 0 150px 150px;background:linear-gradient(#fffaf0,#e9e2d3)"></div>
+  <div class="a" style="left:-70px;top:132px;width:300px;height:40px;border:5px solid #2a1a10;border-radius:50%;background:#f4efe6"></div>
+  <div class="a" style="left:-70px;top:236px;width:300px;height:14px;background:#5b8fd8;opacity:.85"></div>
+  <div class="a" style="left:-40px;top:142px;width:240px;height:20px;border-radius:50%;background:#e2dccd"></div>
+  <!-- đội kiến đứng nghiêm -->
+  <div class="a big" style="left:200px;top:440px"><span class="U" data-u="kien in"></span></div>
+  <div class="a big" style="left:250px;top:470px"><span class="U" data-u="kien in"></span></div>
+  <div class="a big" style="left:196px;top:520px"><span class="U" data-u="kien in"></span></div>
+  <div class="a note" style="left:150px;top:300px;width:150px;padding:8px 10px;font-size:15px;transform:rotate(2deg)">…Bát cơm.<br><b>Trống trơn.</b></div>
+  <div class="a chip" style="right:14px;top:36px">Chạm để bỏ qua ›</div>
+  <div class="a" style="left:16px;top:40px;display:flex;gap:5px"><i class="a" style="position:static;width:22px;height:5px;border-radius:3px;background:#2a1a10"></i><i style="width:22px;height:5px;border-radius:3px;background:#2a1a10"></i><i style="width:22px;height:5px;border-radius:3px;background:#2a1a10"></i></div>
+  <div class="hi"></div>
+</div></div>
+<figcaption><b>2. Cảnh mở đầu, lần đầu chơi</b><span class="moc k-p4">phase 4</span>
+<p>Khung cuối của cảnh hạ máy (I-748): khoảng 2 giây, bắt đầu từ tầm người nhìn căn bếp, hạ dần xuống sàn rồi dừng ở đội kiến đứng cạnh cái bát khổng lồ trống trơn. Chạm vào đâu cũng bỏ qua được. Cảnh này chỉ chạy lần đầu, các lần sau vào thẳng sảnh. Cảnh nối luôn vào màn 1 "Bát cơm trống trơn".</p></figcaption></figure>
+
+<figure class="m"><div class="ph"><div class="scr">
+  <div class="fill tl a-san"></div>
+  <div class="dim"></div>
+  <div class="sb"><span>9:41</span><span>▮▮▮ 82%</span></div>
+  <div class="a pn" style="left:18px;right:18px;top:170px;padding:16px;z-index:20">
+    <div class="h">Trước khi chơi</div>
+    <p style="margin:8px 0;font-size:14px;font-weight:600">Game có quảng cáo <b>tự nguyện</b>: chỉ hiện khi bạn bấm xem để nhận thưởng. Không có quảng cáo chen giữa các trận.</p>
+    <p style="margin:8px 0;font-size:13px;color:#7a6a55">Bạn muốn quảng cáo theo sở thích, hay chỉ quảng cáo chung?</p>
+    <div class="btn mt">Theo sở thích</div>
+    <div class="btn w mt" style="margin-top:12px">Chỉ quảng cáo chung</div>
+    <div class="cen mt" style="font-size:12px;text-decoration:underline;color:#7a6a55;margin-top:12px">Đọc chính sách quyền riêng tư</div>
+  </div>
+  <div class="hi" style="background:rgba(255,255,255,.5)"></div>
+</div></div>
+<figcaption><b>3. Hỏi đồng ý quảng cáo</b><span class="moc k-p8">phase 8</span>
+<p>Chỉ có ở bản có quảng cáo. Bảng này hiện sau cảnh mở đầu, không chặn ngay từ đầu, để thứ đầu tiên người chơi thấy là game (I-783). Câu chữ ở đây chỉ là nháp; nội dung thật phải theo quy định quảng cáo lúc làm. Hai nút cỡ bằng nhau, không dụ bấm một bên.</p></figcaption></figure>
+
+</div>
+
+<!-- ============================================================ 2. SẢNH -->
+<h2 id="sanh">2. Sảnh</h2>
+<div class="row">
+
+<figure class="m"><div class="ph"><div class="scr">
+  <div data-bg="lobby"></div>
+  <div class="sb"><span>9:41</span><span>▮▮▮ 82%</span></div>
+  <div class="a row2" style="left:10px;right:10px;top:32px">
+    <span class="chip">⚡ 86<small>/100</small></span><span class="chip">🪙 1.250</span><span class="chip">🌱 340</span><span class="sp"></span>
+    <span class="cap" style="width:36px;height:36px;font-size:18px">⚙</span>
+  </div>
+  <div class="a pn row2" style="left:10px;right:10px;top:74px;height:40px;padding:0 10px;border-radius:14px">
+    <b>Vùng 1 · Ngôi nhà</b><span class="st" style="font-size:15px">★</span><b>10/30</b><span class="sp"></span><span class="sub" style="font-weight:800">Các vùng ›</span>
+  </div>
+  <div class="a note" style="left:22px;right:22px;top:132px;padding:10px 12px 12px;transform:rotate(-.8deg)">
+    <div class="row2"><span class="lbl" style="margin:0">Màn 4 · bản Khó</span><span class="sp"></span><span class="st">★</span><span class="st e">★★</span></div>
+    <div class="h" style="margin-top:2px">Tiếng gầm trong gara</div>
+    <div class="sub">Gara · tốn ⚡10</div>
+    <div class="row2" style="margin-top:6px;height:42px">
+      <span class="sub" style="font-weight:800">Địch đang chờ:</span>
+      <span class="U" data-u="gau-meo out c3" style="position:relative"></span>
+      <span class="U" data-u="soc out c3" style="position:relative"></span>
+      <span class="U" data-u="chuot-cong out c3" style="position:relative"></span>
+    </div>
+  </div>
+  <div class="a big" style="left:58px;top:412px"><span class="U" data-u="kien in"></span></div>
+  <div class="a big" style="left:122px;top:398px"><span class="U" data-u="cho in"></span></div>
+  <div class="a big" style="left:186px;top:412px"><span class="U" data-u="meo in"></span></div>
+  <div class="a" style="right:10px;top:284px;display:flex;flex-direction:column;gap:14px;align-items:center">
+    <div class="cap" style="width:50px;height:50px;background:#e0523d">🎁<span class="dot">1</span></div>
+    <div class="cap" style="width:50px;height:50px;background:#f5b82e">📺</div>
+  </div>
+  <div class="a btn big" style="left:26px;right:26px;top:514px">▶ Chơi tiếp<small>Màn 4 · Tiếng gầm trong gara</small></div>
+  <div class="tabbar"><div class="tab"><span class="ic">🐾</span>Bầy thú<span class="dot">!</span></div><div class="tab on"><span class="ic">🗺️</span>Đi</div><div class="tab"><span class="ic">📋</span>Nhiệm vụ<span class="dot">2</span></div><div class="tab"><span class="ic">🛒</span>Shop</div></div>
+  <div class="hi"></div>
+</div></div>
+<figcaption><b>4. Sảnh, bản đầy đủ</b><span class="moc k-p6">phase 6</span><span class="moc k-p8">phase 8</span>
+<p>Mở từ sảnh đã có (D-191), nút Chơi tiếp vẫn ở chỗ cũ (I-300). Phase 6 thêm thanh trên (thể lực, xu, hạt giống) và thanh tab. Phase 8 thêm hai nắp chai bên phải là quà và quảng cáo; chúng không tự bật lên (I-303). Chấm đỏ chỉ có khi có thứ nhận được ngay. Nền là phòng của màn sắp chơi (I-749): ở đây là gara.</p></figcaption></figure>
+
+<figure class="m"><div class="ph"><div class="scr">
+  <div data-bg="lobby"></div>
+  <div class="sb"><span>9:41</span><span>▮▮▮ 82%</span></div>
+  <div class="a row2" style="left:10px;right:10px;top:32px">
+    <span class="chip">⚡ 86<small>/100</small></span><span class="chip">🪙 1.250</span><span class="chip">🌱 340</span><span class="sp"></span>
+    <span class="cap" style="width:36px;height:36px;font-size:18px">⚙</span>
+  </div>
+  <div class="a pn row2" style="left:10px;right:10px;top:74px;height:40px;padding:0 10px;border-radius:14px">
+    <b>Vùng 1 · Ngôi nhà</b><span class="st" style="font-size:15px">★</span><b>10/30</b><span class="sp"></span><span class="sub" style="font-weight:800">Các vùng ›</span>
+  </div>
+  <div class="a note" style="left:22px;right:22px;top:132px;padding:10px 12px 12px;transform:rotate(-.8deg)">
+    <div class="row2"><span class="lbl" style="margin:0">Ván dở · màn 4 · bản Thường</span><span class="sp"></span><span style="font-size:18px">⏸</span></div>
+    <div class="h" style="margin-top:2px">Tiếng gầm trong gara</div>
+    <div class="sub">Vòng 6 · lượt bạn · đang có 7 đội, địch 5 đội</div>
+    <div class="board" data-board="mini2" style="position:relative;margin-top:8px;width:252px;height:84px;border:2px solid #2a1a10;border-radius:6px"></div>
+  </div>
+  <div class="a big" style="left:58px;top:420px"><span class="U" data-u="kien in"></span></div>
+  <div class="a big" style="left:122px;top:406px"><span class="U" data-u="cho in"></span></div>
+  <div class="a big" style="left:186px;top:420px"><span class="U" data-u="meo in"></span></div>
+  <div class="a" style="right:10px;top:300px;display:flex;flex-direction:column;gap:14px;align-items:center">
+    <div class="cap" style="width:50px;height:50px;background:#e0523d">🎁</div>
+    <div class="cap" style="width:50px;height:50px;background:#f5b82e">📺</div>
+  </div>
+  <div class="a btn big b" style="left:26px;right:26px;top:514px">⚔ Đánh tiếp<small>Màn 4 · vòng 6</small></div>
+  <div class="tabbar"><div class="tab"><span class="ic">🐾</span>Bầy thú</div><div class="tab on"><span class="ic">🗺️</span>Đi</div><div class="tab"><span class="ic">📋</span>Nhiệm vụ</div><div class="tab"><span class="ic">🛒</span>Shop</div></div>
+  <div class="hi"></div>
+</div></div>
+<figcaption><b>5. Sảnh khi có ván dở</b><span class="moc k-co">đã có, bản gọn</span>
+<p>Nút đổi thành Đánh tiếp, màu xanh lam để khác nút Chơi tiếp. Chạm một lần là vào thẳng trận, không qua bảng trước trận (I-777). Thẻ màn có thêm hình chụp nhỏ thế cờ đang dở, để người chơi nhớ lại ván trước khi bấm (I-824).</p></figcaption></figure>
+
+<figure class="m"><div class="ph"><div class="scr">
+  <div data-bg="lobby"></div>
+  <div class="dim"></div>
+  <div class="sb"><span>9:41</span><span>▮▮▮ 82%</span></div>
+  <div class="sheet" style="top:96px">
+    <div class="grab"></div>
+    <div class="row2"><div><div class="lbl" style="margin:0">Màn 4 · Vùng 1</div><div class="h">Tiếng gầm trong gara</div></div><span class="sp"></span><span class="back" style="width:34px;height:34px;font-size:16px">✕</span></div>
+    <div class="row2 mt" style="align-items:flex-start;gap:10px">
+      <div class="board" data-board="mini" style="position:relative;width:112px;height:168px;border:2.5px solid #2a1a10;border-radius:6px;flex:none"></div>
+      <div style="font-size:13px">
+        <div class="lbl" style="margin-top:0">Thắng khi</div>
+        <div>Chiếm nồi cơm điện của địch, hoặc hạ hết quân địch.</div>
+        <div class="lbl">Luật màn</div>
+        <div>• Cả 2 nguồn xăng ở gần địch<br>• Địch gọi thêm quân mỗi lượt</div>
+      </div>
+    </div>
+    <div class="lbl">Độ khó</div>
+    <div class="seg"><div>Thường<br><span class="st" style="font-size:14px">★</span> ✓</div><div class="on">Khó<br><span class="st" style="font-size:14px">★</span></div><div style="color:#9d9077">Siêu khó<br>🔒</div></div>
+    <div class="lbl">Địch cấp 5</div>
+    <div class="row2" style="height:40px"><span class="U" data-u="gau-meo out 4" style="position:relative"></span><span class="U" data-u="soc out 6" style="position:relative"></span><span class="U" data-u="chuot-cong out 20" style="position:relative"></span><span class="sub">+ gọi thêm</span></div>
+    <div class="lbl">Kỹ năng mang theo</div>
+    <div class="row2"><div class="pn" style="flex:1;padding:4px 8px;border-radius:12px;box-shadow:none;font-size:13px"><b>⚡ Hành quân gấp</b><br><span class="sub">Chủ động · 1 lần mỗi trận</span></div><div style="flex:1;padding:4px 8px;border:2.5px dashed #9d9077;border-radius:12px;font-size:12px;color:#8a7d64;height:46px" class="cen">🔒 Ô thứ hai<br>mở ở cấp 15</div></div>
+    <div class="row2" style="margin-top:14px"><div class="btn off" style="flex:1;flex-direction:column;gap:0;height:56px">Quét nhanh<small style="font-size:10px">cần đủ 3 sao</small></div><div class="btn big" style="flex:1.6;height:56px;font-size:22px">Vào trận<small>tốn ⚡10</small></div></div>
+  </div>
+  <div class="hi"></div>
+</div></div>
+<figcaption><b>6. Bảng trước trận</b><span class="moc k-som">sớm</span><span class="moc k-p6">đủ ở phase 6</span>
+<p>Trượt từ dưới lên đè lên sảnh, đóng lại là về đúng chỗ cũ (I-302). Bản sớm chỉ có hình nhỏ bản đồ, mục tiêu, luật màn (dời bảng luật D-168 ra trước trận) và chọn độ khó. Phase 6 thêm cấp địch, kỹ năng mang theo (D-091, ô thứ hai mở ở cấp 15) và nút Quét nhanh, nút này chỉ sáng khi màn đã đủ 3 sao (I-778).</p></figcaption></figure>
+
+</div>
+
+<!-- ============================================================ 3. TRẬN -->
+<h2 id="tran">3. Trận</h2>
+<div class="row">
+
+<figure class="m"><div class="ph"><div class="scr">
+  <div class="board" data-board="main" style="top:72px;width:320px;height:480px"></div>
+  <div data-hud="top"></div>
+  <div class="a" style="left:0;right:0;top:552px;bottom:0;background:var(--p);border-top:3px solid var(--k);padding:8px 12px">
+    <div class="row2"><span class="U" data-u="meo in 4" style="position:relative;flex:none"></span><div><b>Mèo</b> <span class="sub">· Xe tăng · 4 con · đi 4 ô</span><div class="sub">Chạm ô xanh để đi, ô đỏ để đánh</div></div></div>
+    <div class="row2" style="margin-top:8px"><div class="btn w" style="width:110px">↶ Hoàn tác</div><div class="btn" style="flex:1">Kết thúc lượt ▶</div></div>
+  </div>
+  <div class="hi"></div>
+</div></div>
+<figcaption><b>7. Trận: chọn quân</b><span class="moc k-co">đã có</span><span class="moc k-p4">hình thật ở phase 4</span>
+<p>Bố cục giống bản đang chạy: thanh trên có vòng, lương thực, xăng và nút ⋯; bản đồ kéo được; dải dưới cùng có thông tin quân và hai nút. Phase 4 chỉ thay hình và đổi giao diện sang đồ trong nhà (I-733): lương thực là bánh quy, xăng là can nhựa. Quân đã đi trong lượt thì ngủ gật (I-728).</p></figcaption></figure>
+
+<figure class="m"><div class="ph"><div class="scr">
+  <div class="board" data-board="preview" style="top:72px;width:320px;height:480px"></div>
+  <div data-hud="top"></div>
+  <div class="a note" style="left:12px;right:12px;top:436px;padding:10px 12px;z-index:5">
+    <div class="row2"><span class="U" data-u="meo in 4" style="position:relative;flex:none"></span><b style="font-size:18px">⚔</b><span class="U" data-u="chuot-cong out 20" style="position:relative;flex:none"></span><div style="margin-left:4px"><b>Mèo đánh Chuột</b><div class="sub">Xe tăng đánh bộ binh: 80% sức</div></div></div>
+    <div class="row2 mt" style="font-size:13px"><span style="width:92px">Chuột còn</span><div class="bar" style="flex:1"><i style="width:35%;background:var(--gr)"></i></div><b style="width:62px;text-align:right">≈ 7 / 20</b></div>
+    <div class="row2" style="font-size:13px;margin-top:5px"><span style="width:92px">Mèo còn</span><div class="bar b" style="flex:1"><i style="width:100%"></i></div><b style="width:62px;text-align:right">4 / 4</b></div>
+  </div>
+  <div class="a" style="left:0;right:0;top:584px;bottom:0;background:var(--p);border-top:3px solid var(--k);padding:10px 12px">
+    <div class="row2"><div class="btn w" style="width:110px">✕ Huỷ</div><div class="btn r" style="flex:1">⚔ Đánh</div></div>
+  </div>
+  <div class="hi"></div>
+</div></div>
+<figcaption><b>8. Trận: xem trước đòn đánh</b><span class="moc k-co">đã có</span>
+<p>Trước khi đánh hiện luôn kết quả: địch còn khoảng bao nhiêu con, mình bị đánh trả mất bao nhiêu. Có thêm một dòng "xe tăng đánh bộ binh: 80% sức" lấy thẳng từ bảng khắc chế, để người chơi học vòng khắc chế qua từng đòn (I-828). Số trong mock là minh hoạ.</p></figcaption></figure>
+
+<figure class="m"><div class="ph"><div class="scr">
+  <div class="board" data-board="call" style="top:72px;width:320px;height:480px"></div>
+  <div data-hud="top"></div>
+  <div class="sheet" style="top:410px;padding-top:8px">
+    <div class="row2"><b>Gọi quân · nồi cơm</b><span class="sp"></span><span class="chip">🍪 4.000</span><span class="chip">⛽ 6</span></div>
+    <div class="row2 mt" style="gap:7px;align-items:stretch">
+      <div class="pn" style="flex:1;padding:4px 2px 6px;border-radius:12px;box-shadow:0 3px 0 var(--k);text-align:center"><i class="art a-kien" style="width:44px;height:44px;margin:0 auto"></i><b style="font-size:13px">Kiến</b><div style="font-size:11.5px;font-weight:800">🍪 1.000</div><div class="sub" style="font-size:10px">rẻ · chiếm nhà</div></div>
+      <div class="pn" style="flex:1;padding:4px 2px 6px;border-radius:12px;text-align:center;opacity:.5;box-shadow:none"><i class="art a-cho" style="width:44px;height:44px;margin:0 auto"></i><b style="font-size:13px">Chó</b><div style="font-size:11.5px;font-weight:800">🍪 4.000</div><div style="font-size:11px;font-weight:800;color:#e0523d">thiếu ⛽</div></div>
+      <div class="pn" style="flex:1;padding:4px 2px 6px;border-radius:12px;text-align:center;opacity:.5;box-shadow:none"><i class="art a-meo" style="width:44px;height:44px;margin:0 auto"></i><b style="font-size:13px">Mèo</b><div style="font-size:11.5px;font-weight:800">🍪 5.000</div><div style="font-size:11px;font-weight:800;color:#e0523d">thiếu 🍪</div></div>
+      <div style="flex:1;padding:4px 2px 6px;border-radius:12px;text-align:center;border:2.5px dashed #9d9077;color:#8a7d64"><div style="height:44px;font-size:24px" class="cen">🔒</div><b style="font-size:13px">Vẹt nhỏ</b><div style="font-size:11px">gặp ở màn 5</div></div>
+    </div>
+    <div class="sub cen mt">Chạm thẻ để gọi · đội mới gọi chờ tới lượt sau mới đi</div>
+  </div>
+  <div class="hi"></div>
+</div></div>
+<figcaption><b>9. Trận: gọi quân</b><span class="moc k-co">đã có</span><span class="moc k-p4">đổi kiểu ở phase 4</span>
+<p>Dải thẻ ngang trượt lên ở phía dưới, bản đồ phía trên vẫn nhìn thấy (I-289). Mỗi thẻ ghi một dòng vai trò ngắn ("rẻ · chiếm nhà"). Thẻ không đủ tiền thì mờ đi và ghi rõ thiếu thứ gì. Loài chưa gặp thì hiện ổ khoá và màn sẽ gặp, để người chơi biết mình sắp có gì (I-823).</p></figcaption></figure>
+
+<figure class="m"><div class="ph"><div class="scr">
+  <div class="board" data-board="ai" style="top:72px;width:320px;height:480px;box-shadow:inset 0 0 0 5px var(--or)"></div>
+  <div data-hud="ai"></div>
+  <div class="a" style="left:0;right:0;top:552px;bottom:0;background:#fff1e0;border-top:3px solid var(--k);padding:10px 12px">
+    <div class="row2"><span class="U" data-u="soc out 6" style="position:relative;flex:none"></span><div><b>Sóc đánh Kiến</b><div class="sub">Kiến mất 6 con, còn 18 · nước 3 trên 5</div></div></div>
+    <div class="row2" style="margin-top:8px"><div class="btn w" style="flex:1">⏩ Tua nhanh</div></div>
+  </div>
+  <div class="hi"></div>
+</div></div>
+<figcaption><b>10. Trận: lượt máy</b><span class="moc k-co">đã có</span>
+<p>Đang có: khung bản đồ viền cam, khung nhìn đi theo quân máy đang đi và có dòng tóm tắt. Mock thêm nút tua nhanh (I-154) và số nước "3 trên 5", để người chơi biết lượt máy còn dài bao lâu (I-829).</p></figcaption></figure>
+
+<figure class="m"><div class="ph"><div class="scr">
+  <div class="board" data-board="main" style="top:72px;width:320px;height:480px"></div>
+  <div data-hud="top"></div>
+  <div class="dim"></div>
+  <!-- menu là hộp bánh thiếc -->
+  <div class="a" style="left:20px;right:20px;top:120px;z-index:20;background:radial-gradient(circle at 50% 0,#4f8fd8,#2f6db5 70%);border:4px solid var(--k);border-radius:28px;padding:16px 16px 18px;box-shadow:0 6px 0 rgba(0,0,0,.4),inset 0 0 0 6px rgba(255,255,255,.18)">
+    <div class="cen" style="color:#fff;font-size:12px;letter-spacing:.12em;font-weight:800;opacity:.85">TẠM DỪNG</div>
+    <div class="cen h" style="color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.3)">Màn 4 · vòng 3</div>
+    <div class="btn mt" style="margin-top:12px">▶ Đánh tiếp</div>
+    <div class="btn w" style="margin-top:12px">📜 Xem lại luật màn</div>
+    <div class="row2" style="margin-top:12px"><div class="btn w" style="flex:1">🗺 Bản đồ nhỏ</div><div class="btn w" style="flex:1">🔊 Tiếng</div></div>
+    <div class="row2" style="margin-top:12px"><div class="btn w" style="flex:1">⚙ Cài đặt</div><div class="btn w" style="flex:1">🏠 Về sảnh</div></div>
+    <div class="cen" style="color:#dfeaff;font-size:12px;margin-top:10px">Về sảnh vẫn giữ ván, lúc nào cũng đánh tiếp được</div>
+    <div class="btn w" style="margin-top:12px;height:38px;font-size:14px;color:#c23b3b">↺ Bỏ ván này, chơi lại</div>
+  </div>
+  <div class="hi" style="background:rgba(255,255,255,.5)"></div>
+</div></div>
+<figcaption><b>11. Trận: menu ⋯</b><span class="moc k-co">đã có</span><span class="moc k-p4">hộp bánh thiếc ở phase 4</span>
+<p>Menu là nắp hộp bánh thiếc (I-733). Có thêm "Xem lại luật màn". Chọn chơi với máy hay hai người chuyển hẳn sang Cài đặt, vì đó không phải việc làm giữa ván (I-827). Bỏ ván để cuối cùng, chữ đỏ và nhỏ hơn các nút khác; khi bấm vẫn hỏi lại lần nữa như hiện nay.</p></figcaption></figure>
+
+</div>
+
+<!-- ============================================================ 4. SAU TRẬN -->
+<h2 id="sau-tran">4. Sau trận</h2>
+<div class="row">
+
+<figure class="m"><div class="ph"><div class="scr">
+  <div class="board" data-board="main" style="top:72px;width:320px;height:480px"></div>
+  <div class="fill" style="z-index:15;background:radial-gradient(circle at 50% 30%,rgba(255,214,110,.55),rgba(36,18,6,.78) 70%)"></div>
+  <div class="sb"><span>9:41</span><span>▮▮▮ 82%</span></div>
+  <div class="a cen" style="left:40px;right:40px;top:72px;height:56px;z-index:21;background:var(--gd);border:3px solid var(--k);border-radius:10px;font-size:34px;font-weight:800;box-shadow:0 5px 0 var(--k);transform:rotate(-2deg)">THẮNG!</div>
+  <div class="a pn" style="left:16px;right:16px;top:118px;padding:28px 14px 14px;z-index:20">
+    <div class="row2" style="justify-content:space-around;text-align:center">
+      <div><div class="st" style="font-size:40px;opacity:.55">★</div><div class="sub">Thường</div></div>
+      <div style="position:relative"><div class="st" style="font-size:58px;filter:drop-shadow(0 0 8px #ffd96a)">★</div><div style="font-weight:800;font-size:13px">Khó · mới!</div></div>
+      <div><div class="st e" style="font-size:40px">★</div><div class="sub">Siêu khó<br>🔓 vừa mở</div></div>
+    </div>
+    <div class="lbl">Nhận được</div>
+    <div class="row2"><span class="chip" style="font-size:15px;height:32px">🌱 +60</span><span class="chip" style="font-size:15px;height:32px">🪙 +200</span><span class="sp"></span><div class="btn o sm">📺 x2 xu</div></div>
+    <div class="lbl">Cấp bảng sao</div>
+    <div class="row2"><b>7</b><div class="bar" style="flex:1;height:16px"><i style="width:100%"></i></div><b>8</b></div>
+    <div class="cen" style="font-weight:800;margin-top:6px;color:#2f8f3a">Lên cấp 8! Thể lực hồi đầy ⚡ · mở 1 ô nâng</div>
+  </div>
+  <div class="a btn big" style="left:26px;right:26px;top:512px;z-index:20">Màn 5 ▶<small>Bóng lạ trên gác</small></div>
+  <div class="a row2" style="left:26px;right:26px;top:592px;z-index:20"><div class="btn w" style="flex:1">↺ Chơi lại</div><div class="btn w" style="flex:1">🏠 Về sảnh</div></div>
+  <div class="hi" style="background:rgba(255,255,255,.5)"></div>
+</div></div>
+<figcaption><b>12. Thắng</b><span class="moc k-co">đã có, bản gọn</span><span class="moc k-p6">phase 6</span><span class="moc k-p8">phase 8</span>
+<p>Đang có: câu thắng, mở bản khó hơn, các nút Màn sau, Chơi lại, Về sảnh. Phase 6 thêm phần thưởng và thanh cấp bảng sao. Sao mới bay vào đúng ô độ khó vừa thắng; ô của bản vừa mở hiện ổ khoá bung ra (I-825). Lên cấp bảng sao thì báo luôn là thể lực đã hồi đầy (D-090). Phase 8 thêm nút xem quảng cáo nhân đôi xu: nút nhỏ, không phải nút chính (I-586).</p></figcaption></figure>
+
+<figure class="m"><div class="ph"><div class="scr">
+  <div class="board" data-board="ai" style="top:72px;width:320px;height:480px"></div>
+  <div class="fill" style="z-index:15;background:rgba(30,22,30,.72)"></div>
+  <div class="sb"><span>9:41</span><span>▮▮▮ 82%</span></div>
+  <div class="a pn" style="left:16px;right:16px;top:70px;padding:14px;z-index:20">
+    <div class="h xl">Thua rồi…</div>
+    <div style="margin-top:4px">Gấu mèo chiếm nồi cơm điện ở vòng 9.</div>
+    <div class="row2 mt"><span class="chip">⚡ trả lại 9, mất 1</span></div>
+    <div class="note" style="margin-top:16px;padding:10px 10px 8px">
+      <b>Thua màn này 3 lần rồi. Thử một trong mấy cách:</b>
+      <div class="row2 mt"><i class="art a-meo" style="width:34px;height:34px;flex:none"></i><div style="flex:1;font-size:13px">Mèo đang cấp 2. Lên cấp 3 thì đỡ đòn gấu mèo hơn.</div><div class="btn sm">Nâng</div></div>
+      <div class="row2 mt"><i class="art a-phong-khach-san" style="width:34px;height:34px;flex:none;border:2px solid var(--k);border-radius:6px"></i><div style="flex:1;font-size:13px">Màn 3 cho nhiều hạt giống.</div><div class="btn sm y">Đi cày</div></div>
+      <div class="row2 mt"><span class="cap" style="width:34px;height:34px;font-size:16px;flex:none">⚡</span><div style="flex:1;font-size:13px">Mang Hành quân gấp: gọi xong đánh ngay.</div><div class="btn sm w">Mang</div></div>
+    </div>
+  </div>
+  <div class="a btn big" style="left:26px;right:26px;top:512px;z-index:20">↺ Đánh lại</div>
+  <div class="a btn w" style="left:26px;right:26px;top:594px;z-index:20">🏠 Về sảnh</div>
+  <div class="hi" style="background:rgba(255,255,255,.5)"></div>
+</div></div>
+<figcaption><b>13. Thua, có gợi ý khi kẹt</b><span class="moc k-co">đã có, bản gọn</span><span class="moc k-p6">phase 6</span>
+<p>Luôn có một câu nói vì sao thua; game đang có câu này, giữ lại. Báo rõ thể lực được trả lại, chỉ mất 1 (D-090), để người chơi không sợ thử. Thua 3 lần cùng một màn thì hiện gợi ý cứu trợ khi kẹt (D-093), mỗi gợi ý có nút đi thẳng tới chỗ làm được việc đó (I-830). Nút chính vẫn là Đánh lại.</p></figcaption></figure>
+
+<figure class="m"><div class="ph"><div class="scr">
+  <div data-bg="lobby"></div>
+  <div class="dim"></div>
+  <div class="sb"><span>9:41</span><span>▮▮▮ 82%</span></div>
+  <div class="a pn" style="left:22px;right:22px;top:190px;padding:16px;z-index:20">
+    <div class="lbl" style="margin-top:0">Quét nhanh · màn 3 · Siêu khó</div>
+    <div class="h">Dấu chân trên thảm</div>
+    <div class="sub" style="margin-top:4px">Không phải đánh, nhận như đã thắng.</div>
+    <div class="row2" style="margin-top:14px;justify-content:center;gap:12px">
+      <div class="cap" style="width:70px;height:70px;font-size:16px;flex-direction:column;line-height:1"><span style="font-size:26px">🌱</span>+45</div>
+      <div class="cap" style="width:70px;height:70px;font-size:16px;flex-direction:column;line-height:1"><span style="font-size:26px">🪙</span>+150</div>
+    </div>
+    <div class="cen sub" style="margin-top:10px">⚡ −10 · còn 76</div>
+    <div class="row2" style="margin-top:14px"><div class="btn y" style="flex:1">Quét tiếp ⚡10</div><div class="btn" style="flex:1">Xong</div></div>
+  </div>
+  <div class="hi" style="background:rgba(255,255,255,.5)"></div>
+</div></div>
+<figcaption><b>14. Kết quả quét nhanh</b><span class="moc k-p6">phase 6</span>
+<p>Bảng nhỏ, không vào trận. Chỉ màn đã đủ 3 sao mới quét được (I-550). Nút Quét tiếp để cày liền tay mà không phải đóng mở lại bảng trước trận.</p></figcaption></figure>
+
+</div>
+
+<!-- ============================================================ 5. VÙNG VÀ MÀN -->
+<h2 id="vung">5. Vùng và màn</h2>
+<div class="row">
+
+<figure class="m"><div class="ph"><div class="scr" style="background:#3b2a1f">
+  <div class="fill tl a-goc-vuon-san" style="opacity:.35"></div>
+  <div class="sb"><span>9:41</span><span>▮▮▮ 82%</span></div>
+  <div class="a row2" style="left:10px;right:10px;top:32px"><span class="chip">⚡ 86<small>/100</small></span><span class="chip">🪙 1.250</span><span class="chip">🌱 340</span><span class="sp"></span><span class="cap" style="width:36px;height:36px;font-size:18px">⚙</span></div>
+  <div class="a cen h" style="left:0;right:0;top:78px;color:#fff2c8">Chuyến đi · 20 vùng</div>
+  <div class="a pn" style="left:32px;width:256px;top:112px;height:380px;padding:10px;overflow:hidden">
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px;height:150px;border:2.5px solid var(--k);border-radius:10px;overflow:hidden;position:relative">
+      <i class="art a-san" style="background-size:cover"></i><i class="art a-phong-an-san" style="background-size:cover"></i><i class="art a-phong-khach-tham" style="background-size:cover"></i>
+      <i class="art a-gara-san" style="background-size:cover"></i><i class="art a-phong-tam-nuoc" style="background-size:cover"></i><i class="art a-goc-vuon-san" style="background-size:cover"></i>
+      <i class="a art a-nha-lon" style="left:88px;top:38px;width:72px;height:72px"></i>
+    </div>
+    <div class="lbl">Vùng 1</div>
+    <div class="h xl">Ngôi nhà</div>
+    <div class="sub">Từ bát cơm trong bếp ra tới ổ gấu mèo ngoài vườn</div>
+    <div class="row2 mt"><span class="st">★</span><b>10 / 30</b><span class="sp"></span><b>4 / 10 màn</b></div>
+    <div class="bar g mt"><i style="width:40%"></i></div>
+    <div class="row2 mt" style="height:42px"><span class="sub" style="font-weight:800">Gặp ở đây:</span><i class="art a-kien" style="width:34px;height:34px"></i><i class="art a-cho" style="width:34px;height:34px"></i><i class="art a-meo" style="width:34px;height:34px"></i><i class="art a-vet" style="width:34px;height:34px"></i></div>
+  </div>
+  <div class="a pn" style="left:300px;width:256px;top:112px;height:380px;padding:10px;overflow:hidden;filter:grayscale(.8) brightness(.75)">
+    <div style="height:150px;border:2.5px solid var(--k);border-radius:10px;background:#9bc58f" class="cen"><span style="font-size:44px">🔒</span></div>
+  </div>
+  <div class="a" style="left:0;right:0;top:504px;display:flex;justify-content:center;gap:7px"><i style="width:22px;height:8px;border-radius:4px;background:#f5b82e;border:2px solid #2a1a10"></i><i style="width:8px;height:8px;border-radius:4px;background:#fff8e7;opacity:.6"></i><i style="width:8px;height:8px;border-radius:4px;background:#fff8e7;opacity:.6"></i><i style="width:8px;height:8px;border-radius:4px;background:#fff8e7;opacity:.6"></i></div>
+  <div class="a btn big" style="left:26px;right:26px;top:528px">▶ Chơi tiếp<small>Màn 4 · vùng 1</small></div>
+  <div class="tabbar"><div class="tab"><span class="ic">🐾</span>Bầy thú</div><div class="tab on"><span class="ic">🗺️</span>Đi</div><div class="tab"><span class="ic">📋</span>Nhiệm vụ</div><div class="tab"><span class="ic">🛒</span>Shop</div></div>
+  <div class="hi"></div>
+</div></div>
+<figcaption><b>15. Các vùng</b><span class="moc k-v2">khi có vùng 2</span>
+<p>Mỗi vùng là một thẻ to, kéo ngang để xem vùng khác (I-307). Thẻ vùng 2 ló ra ở mép phải, chưa mở thì có ổ khoá (I-310). Nút Chơi tiếp luôn đưa về màn sắp chơi, dù đang xem vùng nào (I-309). Hình ghép trên thẻ là các phòng của vùng 1, lấy từ hình sẵn có nên không phải vẽ thêm (I-312).</p></figcaption></figure>
+
+<figure class="m"><div class="ph"><div class="scr">
+  <div data-bg="path"></div>
+  <div class="sb dk"><span>9:41</span><span>▮▮▮ 82%</span></div>
+  <div class="hdr" style="background:var(--p);border-bottom:3px solid var(--k);top:0;padding-top:26px;height:80px"><span class="back">‹</span><div><b>Vùng 1 · Ngôi nhà</b><div class="sub">kéo ngang để xem hết 10 màn</div></div><span class="sp"></span><span class="st">★</span><b>10/30</b></div>
+  <div class="a" style="left:20px;right:20px;top:470px;height:6px;border-radius:3px;background:rgba(0,0,0,.25)"><i style="display:block;width:38%;margin-left:22%;height:100%;border-radius:3px;background:#fff8e7"></i></div>
+  <div class="a note" style="left:16px;right:16px;top:494px;padding:10px 12px">
+    <div class="row2"><b>Màn 4 · Tiếng gầm trong gara</b><span class="sp"></span><span class="st" style="font-size:15px">★</span><span class="st e" style="font-size:15px">★★</span></div>
+    <div class="sub">Mới: Mèo (xe tăng). Địch: chuột, sóc, gấu mèo</div>
+  </div>
+  <div class="a btn big" style="left:26px;right:26px;top:580px;height:56px;font-size:22px">▶ Chơi màn 4</div>
+  <div class="hi"></div>
+</div></div>
+<figcaption><b>16. Trong một vùng</b><span class="moc k-v2">khi có vùng 2</span>
+<p>Đường màn chơi chạy ngang trên một cảnh rộng hơn màn hình (I-311). Mỗi chấm màn mang luôn ô sàn của phòng màn đó, nên đi dọc đường là đi qua từng phòng trong nhà (I-833). Chấm màn trùm ở cuối nằm khuất bên phải, phải kéo mới thấy, để người chơi tò mò. Chạm một chấm thì giấy note bên dưới đổi theo màn đó. Bây giờ chưa cần màn hình này, vì nút Chọn màn ở sảnh đang làm việc đó (D-191).</p></figcaption></figure>
+
+</div>
+
+<!-- ============================================================ 6. BẦY THÚ -->
+<h2 id="bay-thu">6. Bầy thú và bảng sao</h2>
+<div class="row">
+
+<figure class="m"><div class="ph"><div class="scr paper">
+  <div class="sb dk"><span>9:41</span><span>▮▮▮ 82%</span></div>
+  <div class="a row2" style="left:12px;right:12px;top:32px"><b class="h xl">Bầy thú</b><span class="sp"></span><span class="chip">🌱 340</span><span class="chip">⭐ 5</span></div>
+  <div class="a seg" style="left:12px;right:12px;top:76px"><div class="on">Loài</div><div>Bảng sao</div></div>
+  <div class="a row2" style="left:12px;right:12px;top:118px;gap:5px"><span class="tag" style="background:var(--gd)">Tất cả</span><span class="tag">Bộ binh</span><span class="tag">Giáp binh</span><span class="tag">Không binh</span></div>
+  <div class="a" style="left:12px;right:12px;top:152px;display:grid;grid-template-columns:repeat(3,1fr);gap:9px">
+    <div data-card="kien Kiến 3 up"></div><div data-card="cho Chó 2"></div><div data-card="meo Mèo 2 up"></div>
+    <div data-card="vet Vẹt nhỏ lock Màn 5"></div><div data-card="bo-cau Bồ câu lock Màn 8"></div><div data-card="? ??? lock Vùng 2"></div>
+    <div data-card="? ??? lock Vùng 2"></div><div data-card="? ??? lock Vùng 3"></div><div data-card="? ??? lock Vùng 4"></div>
+  </div>
+  <div class="tabbar"><div class="tab on"><span class="ic">🐾</span>Bầy thú</div><div class="tab"><span class="ic">🗺️</span>Đi</div><div class="tab"><span class="ic">📋</span>Nhiệm vụ</div><div class="tab"><span class="ic">🛒</span>Shop</div></div>
+  <div class="hi"></div>
+</div></div>
+<figcaption><b>17. Bầy thú: các loài</b><span class="moc k-p6">phase 6</span>
+<p>Lưới thẻ ba cột (I-314), có nút lọc theo binh chủng (I-315). Thẻ có mũi tên xanh là loài đang đủ hạt giống để nâng cấp; tab Bầy thú cũng hiện chấm "!" ở sảnh vì lý do đó (I-832). Loài chưa mở có ổ khoá và ghi chỗ sẽ gặp. Phía trên có thêm nút chuyển sang Bảng sao (I-779).</p></figcaption></figure>
+
+<figure class="m"><div class="ph"><div class="scr paper">
+  <div class="a tl a-phong-khach-tham" style="left:0;right:0;top:0;height:260px"></div>
+  <div class="a" style="left:0;right:0;top:180px;height:80px;background:linear-gradient(transparent,rgba(247,236,211,1))"></div>
+  <div class="sb"><span>9:41</span><span>▮▮▮ 82%</span></div>
+  <div class="hdr"><span class="back">‹</span><span class="sp"></span><span class="back">‹</span><span class="back">›</span></div>
+  <div class="a big" style="left:110px;top:120px;transform:scale(1.6);transform-origin:50% 100%"><span class="U" data-u="kien in"></span></div>
+  <div class="a" style="left:14px;right:14px;top:222px">
+    <div class="row2"><b class="h xl">Kiến</b><span class="tag">Bộ binh</span><span class="sp"></span><span class="tag" style="background:var(--gd)">Cấp 3</span></div>
+    <div style="font-style:italic;color:#7a6a55">"Đông, rẻ, và lúc nào cũng đói."</div>
+    <div class="seg mt"><div class="on">Chỉ số</div><div>Khắc chế</div><div>Cường hoá</div></div>
+    <div data-stats="Máu|30 con × 10|75;Công|6|20;Thủ|10|35;Bước|3|40;Tầm|1|20;Né|6%|30" class="mt"></div>
+    <div class="row2 mt" style="flex-wrap:wrap;gap:0"><span class="tag">🍪 1.000 · ⛽ 0</span><span class="tag">Chiếm được nhà</span><span class="tag">Trèo lên đồ đạc được</span></div>
+  </div>
+  <div class="a" style="left:0;right:0;bottom:0;height:92px;background:var(--p);border-top:3px solid var(--k);padding:10px 14px 20px" >
+    <div class="row2"><div style="flex:1"><b>Cấp 3 → 4</b><div class="sub">Cấp 4: thăng hạng, chọn một nhánh</div></div><div class="btn" style="flex-direction:column;gap:0;height:52px;padding:0 14px">Nâng<small style="font-size:11px">🌱 120</small></div></div>
+  </div>
+  <div class="hi"></div>
+</div></div>
+<figcaption><b>18. Chi tiết loài: chỉ số</b><span class="moc k-p6">phase 6</span>
+<p>Hình to ở trên; kéo ngang hoặc bấm mũi tên để sang loài khác (I-316). Có câu giới thiệu bựa một dòng (I-319). Số trong mock lấy từ chỉ số đang dùng trong game. Nút Nâng luôn ghim ở đáy, và báo trước là cấp 4 sẽ thăng hạng (D-077). Trong trận, nhấn giữ một quân thì mở đúng trang này (I-320).</p></figcaption></figure>
+
+<figure class="m"><div class="ph"><div class="scr paper">
+  <div class="a tl a-gara-san" style="left:0;right:0;top:0;height:200px"></div>
+  <div class="a" style="left:0;right:0;top:130px;height:70px;background:linear-gradient(transparent,rgba(247,236,211,1))"></div>
+  <div class="sb"><span>9:41</span><span>▮▮▮ 82%</span></div>
+  <div class="hdr"><span class="back">‹</span><span class="sp"></span><span class="back">‹</span><span class="back">›</span></div>
+  <div class="a big" style="left:110px;top:84px;transform:scale(1.3);transform-origin:50% 100%"><span class="U" data-u="meo in"></span></div>
+  <div class="a" style="left:14px;right:14px;top:172px">
+    <div class="row2"><b class="h xl">Mèo</b><span class="tag">Xe tăng</span><span class="sp"></span><span class="tag" style="background:var(--gd)">Cấp 2</span></div>
+    <div class="seg mt"><div>Chỉ số</div><div class="on">Khắc chế</div><div>Cường hoá</div></div>
+    <div class="lbl">Mèo đánh ai</div>
+    <div data-kc="soc|Xe jeep|120;gau-meo|Xe tăng|100;chuot-cong|Bộ binh|80;chim-se|Trực thăng|x"></div>
+    <div class="lbl">Ai đánh mèo</div>
+    <div data-def data-kc="chim-se|Trực thăng|130|ky;gau-meo|Xe tăng|100;soc|Xe jeep|15;chuot-cong|Bộ binh|10"></div>
+  </div>
+  <div class="hi"></div>
+</div></div>
+<figcaption><b>19. Chi tiết loài: khắc chế</b><span class="moc k-p6">phase 6</span>
+<p>Hai danh sách: mèo đánh ai mạnh, ai đánh mèo mạnh (I-318). Số là phần trăm sức đánh lấy thẳng từ bảng khắc chế đang dùng trong game. Loài kỵ nhất được khoanh đỏ, ở đây là chim sẻ (trực thăng). Hàng hiện mặt con vật thật của phe địch, không chỉ ghi tên binh chủng, để người chơi nhận ra ngay khi gặp trên bản đồ (I-834).</p></figcaption></figure>
+
+<figure class="m"><div class="ph"><div class="scr paper">
+  <div class="sb dk"><span>9:41</span><span>▮▮▮ 82%</span></div>
+  <div class="a row2" style="left:12px;right:12px;top:32px"><b class="h xl">Bầy thú</b><span class="sp"></span><span class="chip">🌱 340</span><span class="chip">⭐ 5</span></div>
+  <div class="a seg" style="left:12px;right:12px;top:76px"><div>Loài</div><div class="on">Bảng sao</div></div>
+  <div class="a note row2" style="left:12px;right:12px;top:122px;padding:10px 12px;gap:12px">
+    <div class="cap" style="width:58px;height:58px;font-size:26px;font-weight:800;background:var(--gd);flex:none">7</div>
+    <div style="flex:1"><b>Cấp bảng sao 7</b><div class="bar mt" style="height:14px"><i style="width:60%"></i></div><div class="sub" style="margin-top:3px">Đã kiếm ⭐10 · còn ⭐1 tới cấp 8</div></div>
+  </div>
+  <div class="a row2" style="left:12px;right:12px;top:218px;gap:5px"><span class="tag" style="background:var(--gd)">Binh chủng</span><span class="tag">Kinh tế</span><span class="tag">Hồi máu</span><span class="sp"></span><b>Túi ⭐5</b></div>
+  <div class="a" style="left:12px;right:12px;top:252px" data-up="🛡|Máu bộ binh|3|10|+3%|1;⚔|Công bộ binh|1|10|+1%|1;🛡|Máu xe jeep|0|10|0%|1;⚔|Công xe tăng|4|10|+4%|2;🍪|Lương thực gọi bộ binh|2|5|−4%|1;🔒|Thủ trực thăng|lock|cấp 9"></div>
+  <div class="a" style="left:12px;right:12px;top:536px"><div class="lbl" style="margin-top:0">Kỹ năng</div><div class="row2" style="flex-wrap:wrap;gap:0"><span class="tag" style="background:#dff2df">✓ Hành quân gấp</span><span class="tag" style="opacity:.6">🔒 Bác sĩ thú y · cấp 10</span><span class="tag" style="opacity:.6">🔒 Thổ địa · cấp 15</span></div></div>
+  <div class="tabbar"><div class="tab on"><span class="ic">🐾</span>Bầy thú</div><div class="tab"><span class="ic">🗺️</span>Đi</div><div class="tab"><span class="ic">📋</span>Nhiệm vụ</div><div class="tab"><span class="ic">🛒</span>Shop</div></div>
+  <div class="hi"></div>
+</div></div>
+<figcaption><b>20. Bảng sao</b><span class="moc k-p6">phase 6</span>
+<p>Cấp bảng sao, các ô nâng chia theo nhóm, và kỹ năng mở theo cấp. Tên ô, giá theo sao và mốc mở kỹ năng lấy theo trang Nâng cấp (D-084, D-087, D-091). Mỗi ô có chấm cho biết đã nâng mấy lần. Ô chưa mở ghi rõ cấp sẽ mở. Đặt chung tab với các loài, vì cả hai đều là "làm quân mạnh lên" (I-779).</p></figcaption></figure>
+
+</div>
+
+<!-- ============================================================ 7. NHIỆM VỤ, SHOP, QUÀ -->
+<h2 id="nhiem-vu">7. Nhiệm vụ, shop, quà, thể lực</h2>
+<div class="row">
+
+<figure class="m"><div class="ph"><div class="scr paper">
+  <div class="sb dk"><span>9:41</span><span>▮▮▮ 82%</span></div>
+  <div class="a row2" style="left:12px;right:12px;top:32px"><b class="h xl">Nhiệm vụ</b><span class="sp"></span><span class="sub">làm mới sau 6:12:40</span></div>
+  <div class="a seg" style="left:12px;right:12px;top:76px"><div class="on">Hôm nay</div><div>Tuần này</div></div>
+  <div class="a note" style="left:12px;right:12px;top:122px;padding:10px 12px 14px">
+    <div class="row2"><b>Điểm hôm nay</b><span class="sp"></span><b>60 / 100</b></div>
+    <div style="position:relative;margin-top:10px"><div class="bar" style="height:14px"><i style="width:60%"></i></div>
+      <span class="cap" style="position:absolute;left:14%;top:-12px;width:34px;height:34px;font-size:15px;background:#dff2df">✓</span>
+      <span class="cap" style="position:absolute;left:44%;top:-12px;width:34px;height:34px;font-size:15px">🎁<span class="dot">!</span></span>
+      <span class="cap" style="position:absolute;right:-4px;top:-14px;width:38px;height:38px;font-size:17px">🧰</span></div>
+  </div>
+  <div class="a" style="left:12px;right:12px;top:206px" data-quest="Thắng 2 trận|2|2|🪙 100|nhan;Chiếm 3 nhà|3|3|🌱 30|nhan;Gọi 5 đội kiến|3|5|🪙 60;Quét nhanh 1 lần|0|1|🌱 20;Mở game|1|1|⚡ 10|xong"></div>
+  <div class="tabbar"><div class="tab"><span class="ic">🐾</span>Bầy thú</div><div class="tab"><span class="ic">🗺️</span>Đi</div><div class="tab on"><span class="ic">📋</span>Nhiệm vụ<span class="dot">2</span></div><div class="tab"><span class="ic">🛒</span>Shop</div></div>
+  <div class="hi"></div>
+</div></div>
+<figcaption><b>21. Nhiệm vụ</b><span class="moc k-p6">phase 6</span>
+<p>Mỗi ngày vài việc nhỏ, việc nào cũng làm được khi chơi bình thường, không bắt chơi kiểu khác (I-189). Nhận thưởng ngay tại dòng đó. Điểm trong ngày mở các hộp quà trên thanh phía trên. Chấm đỏ trên tab chỉ đếm số việc đã xong mà chưa nhận.</p></figcaption></figure>
+
+<figure class="m"><div class="ph"><div class="scr paper">
+  <div class="sb dk"><span>9:41</span><span>▮▮▮ 82%</span></div>
+  <div class="a row2" style="left:12px;right:12px;top:32px"><b class="h xl">Shop</b><span class="sp"></span><span class="chip">🪙 1.250</span></div>
+  <div class="a note row2" style="left:12px;right:12px;top:78px;padding:8px 12px"><div><b>Hàng hôm nay</b><div class="sub">chỉ bán bằng xu kiếm trong game</div></div><span class="sp"></span><span class="sub">đổi sau 6:12:40</span></div>
+  <div class="a" style="left:12px;right:12px;top:130px;display:grid;grid-template-columns:1fr 1fr;gap:10px" data-shop="🌱|Túi hạt giống nhỏ|+50 hạt giống|300;🌱|Bao hạt giống|+200 hạt giống|1.000;🌶️|Ớt cay|một đội +Công trong 1 lượt|400;🍯|Hũ mật|hồi máu một đội|400;🧢|Mũ nắp chai đỏ|trang phục cho kiến|800|het"></div>
+  <div class="tabbar"><div class="tab"><span class="ic">🐾</span>Bầy thú</div><div class="tab"><span class="ic">🗺️</span>Đi</div><div class="tab"><span class="ic">📋</span>Nhiệm vụ</div><div class="tab on"><span class="ic">🛒</span>Shop</div></div>
+  <div class="hi"></div>
+</div></div>
+<figcaption><b>22. Shop</b><span class="moc k-p6">phase 6</span>
+<p>Mua bằng xu thắng trận (I-188, I-202). Món hàng ở đây chỉ là minh hoạ: ớt cay, hũ mật là item phụ trợ của phase 5 (I-171), mũ là đồ trang trí. Theo I-780, tab Shop chỉ xuất hiện khi đã có đủ hàng để bán. Không bán sức mạnh bằng tiền thật (I-203).</p></figcaption></figure>
+
+<figure class="m"><div class="ph"><div class="scr">
+  <div data-bg="lobby"></div>
+  <div class="dim"></div>
+  <div class="sb"><span>9:41</span><span>▮▮▮ 82%</span></div>
+  <div class="a pn" style="left:16px;right:16px;top:130px;padding:14px;z-index:20">
+    <div class="row2"><div class="h">Quà mỗi ngày</div><span class="sp"></span><span class="back" style="width:32px;height:32px;font-size:15px">✕</span></div>
+    <div class="sub">Lỡ một ngày cũng không mất chuỗi</div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:12px" data-gift="1|🌱|30|ok;2|🪙|200|ok;3|⚡|20|ok;4|🌱|50|nay;5|🪙|300;6|🌱|100;7|🎁|Rương|big"></div>
+    <div class="btn big mt" style="margin-top:16px;height:54px;font-size:22px">Nhận 🌱50</div>
+  </div>
+  <div class="hi" style="background:rgba(255,255,255,.5)"></div>
+</div></div>
+<figcaption><b>23. Quà mỗi ngày</b><span class="moc k-p8">phase 8</span>
+<p>Chỉ mở khi người chơi chạm nút 🎁 ở sảnh, không tự bật lên (I-303). Lỡ một ngày thì không mất chuỗi, lần sau nhận tiếp ô kế: không phạt người bận (I-826). Ô thứ 7 là quà to.</p></figcaption></figure>
+
+<figure class="m"><div class="ph"><div class="scr">
+  <div data-bg="lobby"></div>
+  <div class="dim"></div>
+  <div class="sb"><span>9:41</span><span>▮▮▮ 82%</span></div>
+  <div class="a pn" style="left:22px;right:22px;top:160px;padding:16px;z-index:20;text-align:center">
+    <div class="cap" style="width:84px;height:84px;font-size:40px;margin:-56px auto 6px;background:var(--gd)">⚡</div>
+    <div class="h">Hết thể lực</div>
+    <div style="margin-top:6px">Còn ⚡3, màn 4 bản Khó cần ⚡10.</div>
+    <div class="sub" style="margin-top:4px">Đầy lại sau 1 giờ 37 phút · cứ 6 phút hồi 1</div>
+    <div class="btn o" style="margin-top:16px;flex-direction:column;gap:0;height:54px">📺 Xem quảng cáo: +20 ⚡<small style="font-size:11px">còn 2 lần hôm nay</small></div>
+    <div class="btn w" style="margin-top:12px">Để sau</div>
+    <div class="note" style="margin-top:18px;padding:8px 10px;font-size:12.5px;text-align:left"><b>Mẹo:</b> thua hay bỏ giữa trận thì được trả lại thể lực, chỉ mất 1.</div>
+  </div>
+  <div class="hi" style="background:rgba(255,255,255,.5)"></div>
+</div></div>
+<figcaption><b>24. Hết thể lực</b><span class="moc k-p6">phase 6</span><span class="moc k-p8">nút quảng cáo ở phase 8</span>
+<p>Hiện khi bấm vào trận mà không đủ thể lực (D-089). Báo rõ khi nào đầy lại. Xem quảng cáo để hồi thể lực có giới hạn số lần mỗi ngày (I-583). Nhắc luật trả lại thể lực, để người chơi không giữ thể lực vì sợ thua. Số hồi theo D-090.</p></figcaption></figure>
+
+</div>
+
+<!-- ============================================================ 8. CÀI ĐẶT -->
+<h2 id="cai-dat">8. Cài đặt và góp ý</h2>
+<div class="row">
+
+<figure class="m"><div class="ph"><div class="scr paper">
+  <div class="sb dk"><span>9:41</span><span>▮▮▮ 82%</span></div>
+  <div class="hdr"><span class="back">‹</span><b class="h xl">Cài đặt</b></div>
+  <div class="a" style="left:12px;right:12px;top:86px">
+    <div class="pn" style="padding:8px 12px;box-shadow:none;border-radius:14px">
+      <div class="lbl" style="margin-top:0">Âm thanh</div>
+      <div class="row2" style="height:30px"><span style="width:52px">Nhạc</span><div class="sld"><i style="width:60%"></i><b style="left:56%"></b></div></div>
+      <div class="row2" style="height:30px"><span style="width:52px">Tiếng</span><div class="sld"><i style="width:80%"></i><b style="left:76%"></b></div></div>
+      <div class="row2" style="height:32px"><span>Rung khi đánh</span><span class="sp"></span><span class="tog"></span></div>
+    </div>
+    <div class="pn mt" style="padding:8px 12px;box-shadow:none;border-radius:14px;margin-top:10px">
+      <div class="lbl" style="margin-top:0">Hiển thị</div>
+      <div class="row2"><span style="width:60px">Cỡ chữ</span><div class="seg" style="flex:1"><div class="on">100%</div><div>125%</div><div>150%</div></div></div>
+      <div class="row2" style="height:34px;margin-top:4px"><span>Vùng nguy hiểm của địch</span><span class="sp"></span><span class="tog"></span></div>
+    </div>
+    <div class="pn mt" style="padding:8px 12px;box-shadow:none;border-radius:14px;margin-top:10px">
+      <div class="lbl" style="margin-top:0">Cách chơi</div>
+      <div class="row2"><span style="width:60px">Đấu với</span><div class="seg" style="flex:1"><div class="on">Máy</div><div>Hai người</div></div></div>
+    </div>
+    <div class="pn mt" style="padding:4px 12px;box-shadow:none;border-radius:14px;margin-top:10px">
+      <div class="row2" style="height:36px;border-bottom:2px dashed #e2d3b4"><span>💬 Góp ý</span><span class="sp"></span><b>›</b></div>
+      <div class="row2" style="height:36px;border-bottom:2px dashed #e2d3b4"><span>🌐 Ngôn ngữ</span><span class="sp"></span><span class="sub">Tiếng Việt</span><b>›</b></div>
+      <div class="row2" style="height:36px;border-bottom:2px dashed #e2d3b4"><span>☁️ Sao lưu tiến trình</span><span class="sp"></span><b>›</b></div>
+      <div class="row2" style="height:36px"><span>🔒 Quyền riêng tư</span><span class="sp"></span><b>›</b></div>
+    </div>
+    <div class="cen sub" style="margin-top:10px">Bầy thú (tên tạm) · bản 0.1</div>
+  </div>
+  <div class="hi"></div>
+</div></div>
+<figcaption><b>25. Cài đặt</b><span class="moc k-co">đã có một phần</span><span class="moc k-p4">phase 4</span>
+<p>Đang có: hình thử, chơi với máy hay hai người. Phase 4 thêm nhạc, tiếng, rung. Sau đó thêm cỡ chữ (I-633), ngôn ngữ và sao lưu. Nút bật tắt hình thử chỉ dùng trong lúc làm game, bản phát hành sẽ bỏ. Mock thêm nút bật tắt vùng nguy hiểm của địch (D-122) cho người chơi muốn tự tính (I-831).</p></figcaption></figure>
+
+<figure class="m"><div class="ph"><div class="scr paper">
+  <div class="sb dk"><span>9:41</span><span>▮▮▮ 82%</span></div>
+  <div class="hdr"><span class="back">‹</span><b class="h xl">Góp ý</b></div>
+  <div class="a" style="left:12px;right:12px;top:86px">
+    <div class="lbl" style="margin-top:0">Gửi kèm (bỏ tick nếu không muốn)</div>
+    <div class="pn" style="padding:8px 10px;box-shadow:none;border-radius:14px">
+      <div class="row2" style="height:30px"><b style="color:#2f8f3a">☑</b><span>Màn 4 · bản Thường · vòng 6</span></div>
+      <div class="row2" style="height:30px"><b style="color:#2f8f3a">☑</b><span>Ảnh chụp màn hình lúc mở góp ý</span></div>
+      <div class="board" data-board="mini3" style="position:relative;width:96px;height:72px;margin:4px 0 4px 26px;border:2px solid var(--k);border-radius:6px"></div>
+      <div class="row2" style="height:30px"><b style="color:#2f8f3a">☑</b><span>Loại máy, bản game</span></div>
+    </div>
+    <div class="lbl">Chuyện gì vậy?</div>
+    <div class="row2" style="flex-wrap:wrap;gap:0"><span class="tag" style="background:var(--gd)">🤔 Không hiểu luật</span><span class="tag">😤 Khó quá</span><span class="tag">😴 Chán</span><span class="tag">🐞 Lỗi</span><span class="tag">😍 Hay!</span></div>
+    <div class="pn mt" style="height:110px;padding:8px 10px;box-shadow:none;border-radius:14px;color:#a8977a">Viết thêm nếu muốn: chỗ nào khó hiểu, đoạn nào bực…</div>
+    <div class="btn big" style="margin-top:16px;height:54px;font-size:22px">Gửi góp ý</div>
+    <div class="cen sub" style="margin-top:8px">Chỉ có ở bản phát hành thử</div>
+  </div>
+  <div class="hi"></div>
+</div></div>
+<figcaption><b>26. Góp ý</b><span class="moc k-p7">phase 7</span>
+<p>Mở được từ Cài đặt và từ menu ⋯ trong trận, để người chơi gửi đúng lúc đang bực (I-782). Màn, vòng và ảnh chụp được gửi kèm tự động, nhưng người chơi bỏ tick được. Chọn nhanh một nhãn cảm xúc là gửi được ngay; ô chữ không bắt buộc, vì phần lớn người chơi lười gõ.</p></figcaption></figure>
+
+</div>
+</main>
+
+<script>
+(function () {
+  // ---------- Quân: <span class="U" data-u="loài phe số [zz]"> ----------
+  function tok(spec) {
+    const [a, s, hp, z] = spec.split(' ');
+    return `<span class="bs"></span><i class="art a-${a}"></i>${hp ? `<b class="hp">${hp}</b>` : ''}`;
+  }
+  document.querySelectorAll('.U').forEach(el => {
+    const p = el.dataset.u.split(' ');
+    el.classList.add('tok', p[1]);
+    if (p[3] === 'zz') el.classList.add('zz');
+    el.innerHTML = tok(el.dataset.u);
+  });
+
+  // ---------- Bản đồ ----------
+  const TYPE = { '.': 'san', t: 'tham', d: 'dodac', g: 'gam', n: 'nuoc' };
+  const GARA = ['dd..dddd', 'd......d', '..gg....', '..gg...t', '......tt', 'dd....tt', '........', '...tt...', '...tt.gg', '......gg', 'd.......', 'dd......'];
+  const HOUSES = [['nha-lon', 'out', 5, 1], ['nha-xang', 'out', 1, 2], ['nha-xang', null, 6, 2], ['nha-nho', null, 0, 6], ['nha-to', 'in', 6, 9], ['nha-lon', 'in', 2, 10]];
+  const ENEMY = [['gau-meo', 'out', 4, 3, 4], ['soc', 'out', 6, 4, 6], ['chuot-cong', 'out', 3, 5, 20], ['chuot-cong', 'out', 1, 2, 15]];
+  function diamond(c0, r0, n, rows, busy) {
+    const out = [];
+    for (let r = 0; r < rows.length; r++) for (let c = 0; c < 8; c++) {
+      const d = Math.abs(c - c0) + Math.abs(r - r0);
+      if (d && d <= n && rows[r][c] !== 'd' && !busy.has(c + ',' + r)) out.push(['mv', c, r]);
+    }
+    return out;
+  }
+  function make(kind) {
+    let units = ENEMY.slice(), hl = [], fx = [];
+    const mine = [['meo', 'in', 3, 7, 4], ['kien', 'in', 5, 8, 30, 'zz'], ['kien', 'in', 2, 9, 24], ['cho', 'in', 6, 9, 4, 'zz']];
+    if (kind === 'main') {
+      units = units.concat(mine);
+      const busy = new Set(units.map(u => u[2] + ',' + u[3]));
+      hl = diamond(3, 7, 3, GARA, busy).filter(h => !(h[1] === 3 && h[2] === 4));
+      hl.push(['at', 3, 5], ['sel', 3, 7]);
+    } else if (kind === 'preview') {
+      units = units.concat([['meo', 'in', 3, 6, 4]], mine.slice(1));
+      hl = [['at', 3, 5], ['sel', 3, 5], ['sel', 3, 6]];
+    } else if (kind === 'call') {
+      units = units.concat([['meo', 'in', 3, 6, 4, 'zz']], mine.slice(1));
+      hl = [['sel', 2, 10]];
+    } else if (kind === 'ai') {
+      units = ENEMY.filter(u => u[0] !== 'soc').concat([['soc', 'out', 5, 7, 6]], [['meo', 'in', 3, 6, 4]], [['kien', 'in', 5, 8, 18], ['kien', 'in', 2, 9, 24], ['cho', 'in', 6, 9, 4]]);
+      hl = [['ai', 5, 7]];
+      fx = [[5, 8, '−6']];
+    } else {
+      units = units.concat(mine);
+    }
+    return { rows: GARA, houses: HOUSES, units, hl, fx };
+  }
+  function board(spec, t, room) {
+    let h = '';
+    spec.rows.forEach((row, r) => [...row].forEach((ch, c) => {
+      h += `<i class="a art a-${room}-${TYPE[ch]}" style="left:${c * t}px;top:${r * t}px;width:${t}px;height:${t}px;background-size:100% 100%"></i>`;
+    }));
+    const big = t >= 30;
+    spec.hl.forEach(([k, c, r]) => { if (big) h += `<div class="hl ${k}" style="left:${c * t}px;top:${r * t}px"></div>`; });
+    spec.houses.forEach(([a, o, c, r]) => {
+      h += `<div class="house" style="left:${c * t}px;top:${r * t}px;width:${t}px;height:${t}px"><i class="art a-${a}" style="width:${t}px;height:${t}px"></i>${o && big ? `<i class="fl ${o}"></i>` : ''}</div>`;
+      if (o && !big) h += `<i class="pd ${o}" style="left:${c * t + t - 7}px;top:${r * t - 2}px;width:6px;height:6px;border-width:1px"></i>`;
+    });
+    spec.units.forEach(([a, s, c, r, hp, z]) => {
+      if (big) h += `<div class="tok ${s}${z ? ' zz' : ''}" style="left:${c * t}px;top:${r * t}px">${tok(a + ' ' + s + ' ' + hp)}</div>`;
+      else h += `<i class="pd ${s}" style="left:${c * t + t / 2 - 4.5}px;top:${r * t + t / 2 - 4.5}px"></i>`;
+    });
+    spec.fx.forEach(([c, r, txt]) => { h += `<div class="fx" style="left:${c * t}px;top:${r * t - 18}px">${txt}</div>`; });
+    return h;
+  }
+  const BOARDS = {
+    main: () => board(make('main'), 40, 'gara'),
+    preview: () => board(make('preview'), 40, 'gara'),
+    call: () => board(make('call'), 40, 'gara'),
+    ai: () => board(make('ai'), 40, 'gara'),
+    mini: () => board(make('plain'), 14, 'gara'),
+    mini2: () => { const s = make('plain'); s.rows = s.rows.slice(4, 8); s.houses = s.houses.map(h => [h[0], h[1], h[2], h[3] - 4]); s.units = s.units.map(u => [u[0], u[1], u[2], u[3] - 4]); return `<div style="transform:scale(.7875);transform-origin:0 0;width:320px;height:160px;position:relative">${board(s, 40, 'gara')}</div>`; },
+    mini3: () => board(make('main'), 12, 'gara'),
+  };
+  document.querySelectorAll('[data-board]').forEach(el => { el.innerHTML = BOARDS[el.dataset.board](); });
+
+  // ---------- Thanh trên của trận ----------
+  const HUD = {
+    top: `<div class="sb dk"><span>9:41</span><span>▮▮▮ 82%</span></div>
+      <div class="a row2" style="left:0;right:0;top:0;height:72px;padding:26px 10px 0;background:var(--p);border-bottom:3px solid var(--k);z-index:6">
+      <div style="line-height:1"><b style="font-size:17px">Vòng 3</b><div class="sub" style="color:#3d7be0;font-weight:800">Lượt bạn</div></div>
+      <span class="sp"></span><span class="chip">🍪 4.000</span><span class="chip">⛽ 6</span>
+      <span class="cap" style="width:38px;height:38px;font-size:20px;font-weight:800">⋯</span></div>`,
+    ai: `<div class="sb dk"><span>9:41</span><span>▮▮▮ 82%</span></div>
+      <div class="a row2" style="left:0;right:0;top:0;height:72px;padding:26px 10px 0;background:#ffe2c2;border-bottom:3px solid var(--k);z-index:6">
+      <div style="line-height:1"><b style="font-size:17px">Vòng 3</b><div class="sub" style="color:#c86a10;font-weight:800">Lượt máy · Ngoài vườn</div></div>
+      <span class="sp"></span><span class="chip">🍪 4.000</span><span class="chip">⛽ 6</span>
+      <span class="cap" style="width:38px;height:38px;font-size:20px;font-weight:800;opacity:.45">⋯</span></div>`,
+  };
+  document.querySelectorAll('[data-hud]').forEach(el => { el.outerHTML = HUD[el.dataset.hud]; });
+
+  // ---------- Nền sảnh và cảnh trong vùng ----------
+  const BG = {
+    lobby: `<div class="fill tl a-gara-san"></div>
+      <div class="a tl a-gara-dodac" style="left:0;right:0;top:0;height:120px"></div>
+      <div class="a" style="left:0;right:0;top:120px;height:16px;background:linear-gradient(rgba(42,26,16,.3),transparent)"></div>
+      <div class="a tl a-gara-tham" style="left:40px;width:200px;top:400px;height:120px;border-radius:10px;opacity:.95"></div>`,
+    path: (() => {
+      const rooms = [['phong-an', 2, 3, 340], ['phong-khach', 3, 3, 240], ['gara', 4, 1, 350], ['gac-mai', 5, 0, 240], ['phong-ngu', 6, 0, 340]];
+      const W = 90;
+      let h = '';
+      rooms.forEach(([room, n, stars, y], i) => {
+        const x = i * W;
+        h += `<div class="a tl a-${room}-san" style="left:${x}px;width:${W}px;top:0;bottom:0"></div>`;
+        h += `<div class="a tl a-${room}-dodac" style="left:${x}px;width:${W}px;top:80px;height:80px;opacity:.9"></div>`;
+      });
+      let pts = rooms.map(([, , , y], i) => `${i * W + W / 2},${y}`).join(' ');
+      h += `<svg class="a" style="left:0;top:0" width="320" height="690"><polyline points="${pts}" fill="none" stroke="#fff8e7" stroke-width="6" stroke-dasharray="2 12" stroke-linecap="round"/></svg>`;
+      rooms.forEach(([room, n, stars, y], i) => {
+        const x = i * W + W / 2, cur = n === 4, lock = n > 4;
+        h += `<div class="a cen" style="left:${x - 30}px;top:${y - 30}px;width:60px;height:60px;border-radius:50%;border:3px solid #2a1a10;background:${cur ? '#f5b82e' : lock ? '#d8ccb3' : '#fff8e7'};font-size:24px;font-weight:800;box-shadow:0 4px 0 #2a1a10${cur ? ',0 0 0 8px rgba(245,184,46,.45)' : ''}">${lock ? '🔒' : n}</div>`;
+        if (!lock) h += `<div class="a cen" style="left:${x - 40}px;top:${y + 34}px;width:80px"><span class="st" style="font-size:16px">${'★'.repeat(stars)}</span><span class="st e" style="font-size:16px">${'★'.repeat(3 - stars)}</span></div>`;
+        if (cur) h += `<div class="a" style="left:${x - 20}px;top:${y - 78}px"><span class="tok in" style="position:relative;display:block">${tok('kien in')}</span></div>`;
+      });
+      return h;
+    })(),
+  };
+  document.querySelectorAll('[data-bg]').forEach(el => { el.outerHTML = BG[el.dataset.bg]; });
+
+  // ---------- Thẻ loài ----------
+  document.querySelectorAll('[data-card]').forEach(el => {
+    const [a, name, lv, x] = el.dataset.card.split(' ').reduce((acc, w, i, arr) => {
+      if (i === 0) acc.push(w); else if (/^(\d+|lock)$/.test(w) && acc.length === 2) acc.push(w); else if (acc.length === 1) acc.push(w); else if (acc.length === 2) acc[1] += ' ' + w; else { acc[3] = (acc[3] ? acc[3] + ' ' : '') + w; }
+      return acc;
+    }, []);
+    const lock = lv === 'lock';
+    el.className = 'pn';
+    el.style.cssText = `padding:6px 4px 8px;border-radius:14px;text-align:center;position:relative;box-shadow:0 3px 0 rgba(42,26,16,.35);${lock ? 'background:#e7dcc4;border-style:dashed;border-color:#9d9077;box-shadow:none' : ''}`;
+    el.innerHTML = lock
+      ? `<div class="cen" style="height:56px;font-size:${a === '?' ? 30 : 26}px">${a === '?' ? '❔' : `<i class="art a-${a}" style="width:52px;height:52px;filter:brightness(0) opacity(.25)"></i>`}</div><b style="font-size:13px;color:#8a7d64">${name}</b><div style="font-size:11px;color:#8a7d64">🔒 ${x}</div>`
+      : `<i class="art a-${a}" style="width:56px;height:56px;margin:0 auto"></i><b style="font-size:13px">${name}</b><div style="font-size:11px;font-weight:800">Cấp ${lv}</div>${x === 'up' ? '<span class="dot" style="background:#3fae4a">▲</span>' : ''}`;
+  });
+
+  // ---------- Thanh chỉ số ----------
+  document.querySelectorAll('[data-stats]').forEach(el => {
+    el.innerHTML = el.dataset.stats.split(';').map(s => { const [n, v, w] = s.split('|');
+      return `<div class="row2" style="height:22px;font-size:13px"><span style="width:44px;font-weight:800">${n}</span><div class="bar b" style="flex:1;height:11px"><i style="width:${w}%"></i></div><b style="width:96px;text-align:right">${v}</b></div>`; }).join('');
+  });
+
+  // ---------- Khắc chế ----------
+  document.querySelectorAll('[data-kc]').forEach(el => {
+    const def = el.hasAttribute('data-def');
+    el.innerHTML = el.dataset.kc.split(';').map(s => { const [a, kind, v, ky] = s.split('|'); const no = v === 'x';
+      const col = no ? '#b9ad95' : +v >= 120 ? (def ? '#e0523d' : '#2f8f3a') : +v >= 80 ? '#c27a00' : '#9d9077';
+      return `<div class="row2" style="height:38px;${ky ? 'border:2.5px solid #e0523d;border-radius:10px;padding:0 4px;margin:0 -7px' : ''}"><span class="tok out" style="position:relative;flex:none;width:36px;height:36px;transform:scale(.9)">${tok(a + ' out')}</span>
+        <span style="width:74px;font-size:12.5px;font-weight:800">${kind}</span>
+        <div class="bar" style="flex:1;height:11px"><i style="width:${no ? 0 : Math.min(100, v / 1.3)}%;background:${col}"></i></div>
+        <b style="width:62px;text-align:right;font-size:12.5px;color:${ky ? '#e0523d' : 'inherit'}">${no ? 'không tới' : v + '%'}${ky ? ' · kỵ' : ''}</b></div>`; }).join('');
+  });
+
+  // ---------- Ô nâng ----------
+  document.querySelectorAll('[data-up]').forEach(el => {
+    el.innerHTML = el.dataset.up.split(';').map(s => { const [ic, n, lv, max, v, cost] = s.split('|');
+      if (lv === 'lock') return `<div class="row2" style="height:42px;padding:0 10px;margin-top:6px;border:2.5px dashed #9d9077;border-radius:12px;color:#8a7d64"><span>${ic}</span><b style="flex:1">${n}</b><span class="sub">mở ở ${max}</span></div>`;
+      const pips = Array.from({ length: +max }, (_, i) => `<i style="width:${max > 5 ? 8 : 14}px;height:8px;border-radius:3px;border:1.5px solid #2a1a10;background:${i < lv ? '#f5b82e' : '#efe3c9'}"></i>`).join('');
+      return `<div class="pn row2" style="height:42px;padding:0 6px 0 10px;margin-top:6px;border-radius:12px;box-shadow:0 2px 0 rgba(42,26,16,.3)"><span>${ic}</span><div style="flex:1;line-height:1.1"><b style="font-size:13px">${n}</b><div style="display:flex;gap:2px;margin-top:3px">${pips}</div></div><b style="font-size:12px;width:34px;text-align:right">${v}</b><div class="btn sm y" style="width:46px;padding:0">⭐${cost}</div></div>`; }).join('');
+  });
+
+  // ---------- Nhiệm vụ ----------
+  document.querySelectorAll('[data-quest]').forEach(el => {
+    el.innerHTML = el.dataset.quest.split(';').map(s => { const [n, a, b, rw, st] = s.split('|');
+      const btn = st === 'nhan' ? `<div class="btn sm" style="width:74px">Nhận</div>` : st === 'xong' ? `<span class="sub" style="width:74px;text-align:center">✓ đã nhận</span>` : `<div class="btn sm off" style="width:74px">${a}/${b}</div>`;
+      return `<div class="pn row2" style="padding:8px 8px 8px 12px;margin-top:8px;border-radius:12px;box-shadow:0 2px 0 rgba(42,26,16,.3);${st === 'xong' ? 'opacity:.6' : ''}"><div style="flex:1"><b>${n}</b><div class="row2" style="margin-top:4px"><div class="bar g" style="flex:1;height:9px"><i style="width:${a / b * 100}%"></i></div><span class="sub">${a}/${b}</span></div></div><span class="chip" style="height:24px;font-size:12px">${rw}</span>${btn}</div>`; }).join('');
+  });
+
+  // ---------- Shop ----------
+  document.querySelectorAll('[data-shop]').forEach(el => {
+    el.innerHTML = el.dataset.shop.split(';').map(s => { const [ic, n, d, p, het] = s.split('|');
+      return `<div class="pn" style="padding:8px;border-radius:14px;text-align:center;box-shadow:0 3px 0 rgba(42,26,16,.3);${het ? 'opacity:.55' : ''}"><div style="font-size:34px;line-height:1.2">${ic}</div><b style="font-size:13.5px">${n}</b><div class="sub" style="font-size:11px;height:26px">${d}</div><div class="btn sm ${het ? 'off' : 'y'}" style="margin-top:4px">${het ? 'Đã mua' : '🪙 ' + p}</div></div>`; }).join('');
+  });
+
+  // ---------- Quà mỗi ngày ----------
+  document.querySelectorAll('[data-gift]').forEach(el => {
+    el.innerHTML = el.dataset.gift.split(';').map(s => { const [d, ic, v, st] = s.split('|');
+      const big = st === 'big', now = st === 'nay', ok = st === 'ok';
+      return `<div style="${big ? 'grid-column:span 2;' : ''}border:2.5px solid #2a1a10;border-radius:12px;padding:4px 2px 6px;text-align:center;background:${now ? '#f5b82e' : ok ? '#e7dcc4' : '#fff'};${now ? 'box-shadow:0 0 0 4px rgba(245,184,46,.45),0 3px 0 #2a1a10;' : ''}position:relative"><div class="sub" style="font-weight:800">${now ? 'Hôm nay' : 'Ngày ' + d}</div><div style="font-size:${big ? 34 : 24}px;line-height:1.25;${ok ? 'opacity:.45' : ''}">${ic}</div><b style="font-size:12px">${v}</b>${ok ? '<b style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:28px;color:#2f8f3a">✓</b>' : ''}</div>`; }).join('');
+  });
+})();
+</script>
+</body>
+</html>

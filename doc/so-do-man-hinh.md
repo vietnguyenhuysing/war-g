@@ -2,6 +2,8 @@
 
 **Trạng thái: bản nháp, chỉ là ý tưởng, chưa code.** Lập ngày 2026-12-01. Gom mọi màn hình của app vào một chỗ: cái nào đã có trong game, cái nào để phase nào làm (theo [Lịch phase](roadmap.md)). Không có gì ở đây là đã chốt, trừ các phần ghi mã quyết định D-xxx. Ý tưởng mới nảy ra khi vẽ trang này: I-776 đến I-783.
 
+Mock từng màn hình trong khung điện thoại: trang [Mock màn hình](html/mockup-app.html) (I-820).
+
 Theo lịch thì phần lớn các màn hình ngoài trận chỉ làm từ phase 6, sau khi ván đấu đã được xác nhận là vui. Trang này để nhìn trước toàn cảnh, tránh làm sảnh và trận theo kiểu về sau phải đập đi.
 
 ## 1. Một lần chơi đi qua những đâu

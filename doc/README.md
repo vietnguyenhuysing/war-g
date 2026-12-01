@@ -44,6 +44,7 @@
 
 | Trang | Nội dung |
 |---|---|
+| [mockup-app.html](html/mockup-app.html) | Mock 26 màn hình của app hoàn chỉnh trong khung điện thoại (bản nháp). Bản gốc viết tay là `doc/mockup-app.html`; `node tools/gen-mockup-html.js` (gen-doc-html.js cũng gọi) nhúng hình tạm trong `game/public/art/` vào rồi ghi ra `doc/html/` |
 | [brainstorm.html](html/brainstorm.html) | **Trang gốc.** Bảng brainstorm, viết tay: 15 chủ đề thiết kế, từ "Thế nào là 1 game hay?" tới "Chỉ số của binh lính", có sơ đồ hình khối cho các màn hình |
 
 ## Script trong `tools/` (chỉ cần Node)

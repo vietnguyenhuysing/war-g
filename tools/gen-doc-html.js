@@ -411,6 +411,9 @@ if (fs.existsSync(bs)) {
   console.log('updated doc/html/brainstorm.html');
 }
 
+// Trang mock màn hình app: bản gốc viết tay doc/mockup-app.html, nhúng hình tạm của game (I-820)
+require('./gen-mockup-html.js');
+
 // ---------- Dữ liệu cho ô tìm kiếm chung (search-index.js) ----------
 // Cắt mỗi trang thành các đoạn (tiêu đề, đoạn văn, mục danh sách, dòng bảng), mỗi đoạn nhớ id gần nhất để nhảy tới.
 const ENT = { '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&#39;': "'", '&nbsp;': ' ' };

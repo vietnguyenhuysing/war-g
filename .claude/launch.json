@@ -7,6 +7,12 @@
       "port": 8737
     },
     {
+      "name": "doc-serve",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["tools/serve-doc.js", "8738"],
+      "port": 8738
+    },
+    {
       "name": "game",
       "runtimeExecutable": "npm",
       "runtimeArgs": ["run", "dev", "--prefix", "game"],

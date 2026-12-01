@@ -488,6 +488,28 @@ Các ý nảy ra khi gom mọi màn hình của app vào một cây, tô màu th
 | I-782 | 2026-12-01 | Nút Góp ý trong Cài đặt ở bản phát hành thử: gửi kèm màn, vòng, ảnh chụp màn hình | mới | Phase 7 cần biết người lạ khó hiểu chỗ nào; người chơi ít khi tự viết góp ý nếu phải mở app khác |
 | I-783 | 2026-12-01 | Bản có quảng cáo thì lần đầu mở game hỏi đồng ý quảng cáo và quyền riêng tư, đặt sau cảnh mở game chứ không chặn trước | mới | Phase 8. Nhiều nơi bắt buộc hỏi khi dùng quảng cáo; để sau cảnh mở game thì ấn tượng đầu tiên vẫn là game. Cần tra lại quy định lúc làm |
 
+### Mock màn hình app (vẽ ngày 2026-12-01)
+
+Các ý nảy ra khi vẽ bộ mock 26 màn hình cho app hoàn chỉnh. Trang: [Mock màn hình](html/mockup-app.html), bản gốc `doc/mockup-app.html`.
+
+| Mã | Ngày | Ý tưởng | Trạng thái | Ghi chú |
+|---|---|---|---|---|
+| I-820 | 2026-12-01 | Bộ mock màn hình app hoàn chỉnh, từ màn tải tới góp ý, vẽ bằng HTML trong khung điện thoại, dùng hình tạm đang có trong game | đã làm | Theo cây ở trang Sơ đồ màn hình (I-776). Mock chọn tạm: bốn tab, bảng sao trong tab Bầy thú, có bảng trước trận |
+| I-821 | 2026-12-01 | Màn tải: thanh tải là hàng kiến khiêng hạt cơm; dưới thanh là một mẹo lấy từ luật khắc chế thật ("Mèo đè bẹp sóc, nhưng gặp vẹt trên trời thì chịu") | mới | Lúc chờ cũng học được luật |
+| I-822 | 2026-12-01 | Tên game trên màn tải ghép bằng nắp chai, mỗi chữ một nắp một màu, xếp hơi xiêu vẹo | mới | Một cách làm cụ thể của I-752. Chờ chọn tên (I-101) |
+| I-823 | 2026-12-01 | Thẻ gọi quân ghi một dòng vai trò ("rẻ · chiếm nhà"); thẻ không đủ tiền thì mờ và ghi thiếu gì (thiếu bánh quy, thiếu xăng); loài chưa gặp hiện ổ khoá và màn sẽ gặp | mới | Người chơi biết ngay vì sao không gọi được, và biết mình sắp có gì |
+| I-824 | 2026-12-01 | Sảnh khi có ván dở: nút Đánh tiếp khác màu nút Chơi tiếp, thẻ màn có ảnh nhỏ thế cờ đang dở và số quân hai bên | mới | Nhớ lại ván trước khi bấm |
+| I-825 | 2026-12-01 | Bảng thắng: sao mới bay vào đúng ô độ khó vừa thắng, ô của bản vừa mở bung ổ khoá; lên cấp bảng sao thì báo luôn thể lực đã hồi đầy | mới | Cho thấy sao gắn với độ khó (D-184) mà không cần chữ |
+| I-826 | 2026-12-01 | Quà mỗi ngày: lỡ một ngày không mất chuỗi, lần sau nhận tiếp ô kế | mới | Không phạt người bận; nối I-186 |
+| I-827 | 2026-12-01 | Menu ⋯ trong trận thêm "Xem lại luật màn"; chọn chơi với máy hay hai người chuyển hẳn sang Cài đặt | mới | Đổi người chơi giữa ván không phải việc của menu tạm dừng |
+| I-828 | 2026-12-01 | Xem trước đòn đánh thêm một dòng "xe tăng đánh bộ binh: 80% sức" lấy từ bảng khắc chế | mới | Học vòng khắc chế qua từng đòn |
+| I-829 | 2026-12-01 | Lượt máy hiện số nước "3 trên 5" cạnh dòng tóm tắt | mới | Biết lượt máy còn dài bao lâu; đi cùng nút tua nhanh (I-154) |
+| I-830 | 2026-12-01 | Gợi ý khi kẹt (D-093): mỗi gợi ý có nút đi thẳng tới chỗ làm (Nâng, Đi cày, Mang kỹ năng) | mới | Gợi ý mà phải tự tìm đường thì ít ai làm theo |
+| I-831 | 2026-12-01 | Cài đặt có nút bật tắt vùng nguy hiểm của địch (D-122) | mới | Cho người muốn tự tính nước |
+| I-832 | 2026-12-01 | Thẻ loài có mũi tên xanh khi đủ hạt giống để nâng; tab Bầy thú hiện chấm "!" ở sảnh khi có loài nâng được | mới | Chấm báo chỉ khi có việc làm được ngay (I-303) |
+| I-833 | 2026-12-01 | Đường màn trong vùng: mỗi chấm màn mang ô sàn của phòng màn đó, đi dọc đường là đi qua từng phòng | mới | Dùng lại hình phòng sẵn có; nối I-311 |
+| I-834 | 2026-12-01 | Tab Khắc chế ở trang chi tiết loài hiện mặt con vật phe địch, không chỉ tên binh chủng; loài kỵ nhất khoanh đỏ | mới | Nhận ra ngay khi gặp trên bản đồ; nối I-318 |
+
 ### Màn hình danh sách và chi tiết binh chủng (vẽ ngày 2026-11-14)
 
 Thiết kế sơ bộ, cứ thoải mái đề xuất, sẽ sửa khi làm thật. Ba sơ đồ hình khối nằm trong [brainstorm.html](html/brainstorm.html), chủ đề 13. Số trong sơ đồ lấy từ bảng nháp bốn quân vùng 1 trong gameplay.md.
