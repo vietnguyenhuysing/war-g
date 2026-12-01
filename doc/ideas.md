@@ -509,6 +509,7 @@ Các ý nảy ra khi vẽ bộ mock 26 màn hình cho app hoàn chỉnh. Trang: 
 | I-832 | 2026-12-01 | Thẻ loài có mũi tên xanh khi đủ hạt giống để nâng; tab Bầy thú hiện chấm "!" ở sảnh khi có loài nâng được | mới | Chấm báo chỉ khi có việc làm được ngay (I-303) |
 | I-833 | 2026-12-01 | Đường màn trong vùng: mỗi chấm màn mang ô sàn của phòng màn đó, đi dọc đường là đi qua từng phòng | mới | Dùng lại hình phòng sẵn có; nối I-311 |
 | I-834 | 2026-12-01 | Tab Khắc chế ở trang chi tiết loài hiện mặt con vật phe địch, không chỉ tên binh chủng; loài kỵ nhất khoanh đỏ | mới | Nhận ra ngay khi gặp trên bản đồ; nối I-318 |
+| I-835 | 2026-12-02 | Mọi quân đi thêm 1 ô (trừ trùm) để ván ngắn lại | mới | Chủ dự án nêu. Giả lập 40 ván bản Thường, vòng khi thắng: màn 4 từ 29 xuống 23, màn 5 từ 27 xuống 22, màn 9 từ 33 xuống 24; thêm 2 ô thì màn 9 còn 15 nhưng màn 4, 5 không ngắn hơn +1. Chỉ cộng cho quân chậm (đi tối đa 4 ô) thì ngắn ít hơn (26, 24, 23). Tỉ lệ thắng tăng (màn 5, 9 lên 98%) nên phải chỉnh lại số máy; phải giải lại màn 7 (câu đố 8 lượt) và soát màn 1 dắt tay. Quân chậm được lợi nhiều hơn (gấu mèo 3 lên 4 là thêm một phần ba), khoảng cách nhanh chậm giữa các loài hẹp lại một chút. Đo bằng npm run do-kho -- 4 --buoc=1 |
 
 ### Màn hình danh sách và chi tiết binh chủng (vẽ ngày 2026-11-14)
 

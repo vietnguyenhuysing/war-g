@@ -13,6 +13,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { AI_CONFIG, runAiTurn, seeded } from '../src/core/ai';
+import { SPECIES } from '../src/core/data';
 import { STAGES, TIERS, TIER_NAME, Tier, hasTiers, isStandIn, newGame, stageTier } from '../src/core/maps';
 import { levelOf } from '../src/core/mapdef';
 
@@ -38,6 +39,8 @@ const so = args.find(a => a.startsWith('--so='))?.slice(5);
 if (so && muc) for (const kv of so.split(",")) { const [k, v] = kv.split(":"); ((AI_CONFIG.levels[muc] ??= {} as never) as Record<string, number>)[k] = Number(v); }
 const tu = Number(args.find(a => a.startsWith('--tu='))?.slice(5) ?? 0); // thử: máy chỉ gọi quân từ vòng này
 const banOnly = args.find(a => a.startsWith('--ban='))?.slice(6) as Tier | undefined; // thử: chỉ đo bản này
+const buoc = Number(args.find(a => a.startsWith('--buoc='))?.slice(7) ?? 0); // thử: mọi quân (trừ trùm) đi thêm chừng này ô, chỉ in ra
+if (buoc) for (const S of SPECIES) if (!S.boss && (!args.includes('--cham') || S.buoc <= 4)) S.buoc += buoc; // --cham: chỉ quân đi tối đa 4 ô
 const only = args.filter(a => /^\d+$/.test(a)).map(Number);
 const stages = only.length ? only : [2, 3, 4, 5, 6, 7, 8, 9, 10];
 const BASE = { armyLead: AI_CONFIG.armyLead, buysPerTurn: AI_CONFIG.buysPerTurn };
@@ -88,7 +91,7 @@ for (const n of stages) {
   }
 }
 
-if (muc || tu) process.exit(0); // thử mức máy: không ghi vào trang
+if (muc || tu || buoc) process.exit(0); // thử mức máy: không ghi vào trang
 // Ghi vào trang: chạy vài màn thì giữ dòng cũ của các màn khác
 const DOC = path.resolve(__dirname, '../../doc/do-kho.md');
 const doc = fs.readFileSync(DOC, 'utf8').replace(/\r\n/g, '\n');
