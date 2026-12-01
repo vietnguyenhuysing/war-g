@@ -246,10 +246,10 @@
       "y": 6
     },
     "enemyBuildFrom": {
-      "Trực thăng": 3,
-      "Bộ binh": 3,
-      "Xe jeep": 3,
-      "Xe tăng": 3
+      "Trực thăng": 5,
+      "Bộ binh": 5,
+      "Xe jeep": 5,
+      "Xe tăng": 5
     }
   },
   "hints": [

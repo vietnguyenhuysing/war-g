@@ -53,12 +53,12 @@ Số máy đã chọn (ngày 2026-11-27; Siêu khó màn 4, 5, 6, 9 sửa ngày 
 
 | Màn | Thường | Khó | Siêu khó |
 |---|---|---|---|
-| 4 | mức 2, đông hơn tối đa 4 con | mức 2 | mức 1, đông hơn tối đa 3 con; tắt đoán nước (D-200) |
-| 5 | mức 2, đông hơn tối đa 2 con | mức 1, gọi 2 quân mỗi lượt, từ vòng 4 | mức 2, gọi 3 quân mỗi lượt, đông hơn tối đa 3 con, từ vòng 3 |
-| 6 | mức 2, gọi 1 quân mỗi lượt, từ vòng 3 | mức 1, gọi 1 quân mỗi lượt, từ vòng 3 | mức 1, gọi 1 quân mỗi lượt, từ vòng 3 |
+| 4 | mức 2, đông hơn tối đa 4 con | mức 2, đông hơn tối đa 4 con | mức 1, đông hơn tối đa 3 con; tắt đoán nước (D-200) |
+| 5 | mức 2, đông hơn tối đa 3 con | mức 1, gọi 2 quân mỗi lượt, từ vòng 4 | mức 2, gọi 3 quân mỗi lượt, đông hơn tối đa 3 con, từ vòng 3 |
+| 6 | mức 2, gọi 1 quân mỗi lượt, từ vòng 3 | mức 1, gọi 1 quân mỗi lượt, từ vòng 4 | mức 1, gọi 1 quân mỗi lượt, từ vòng 5 |
 | 7 | máy không gọi quân | máy không gọi quân | máy không gọi quân |
 | 8 | mặc định (mức 3) | mặc định (mức 3) | mặc định (mức 3) |
-| 9 | mức 2, đông hơn tối đa 3 con, từ vòng 3 | mức 2, gọi quân từ vòng 3 | mức 3, gọi 1 quân mỗi lượt, đông hơn tối đa 5 con, từ vòng 3 |
+| 9 | mức 2, đông hơn tối đa 5 con, từ vòng 3 | mức 2, gọi quân từ vòng 3 | mức 3, gọi 1 quân mỗi lượt, đông hơn tối đa 5 con, từ vòng 3 |
 
 Thêm lương thực đầu màn cho máy không làm khó hơn: máy bị giới hạn ở số quân gọi, không thiếu tiền (thử ở màn 6, 9 Siêu khó, D-199).
 
@@ -79,14 +79,14 @@ Tiêu chí:
 | Màn | Bài học | Bản Khó | Bản Siêu khó |
 |---|---|---|---|
 | 6 | Phòng thủ; chó bắn chim sẻ | Địch chiếm sẵn 2 nhà to sát phòng, ô (3, 4) và (9, 10), gọi quân ngay cạnh: giữ nhà hay đánh ra chiếm lại | Chiếm sẵn cả 4 nhà to quanh phòng; giữ 12 lượt; thêm 2 sóc vòng 7 vào từ hai bên tường |
-| 7 | Câu đố: đúng con đánh đúng con, đúng thứ tự | Chỉ 1 đội kiến (D-099): kiến không được mất quân | Thêm 1 sóc giữ đường giữa, ô (3, 10) |
+| 7 | Câu đố: đúng con đánh đúng con, đúng thứ tự | Chỉ 1 đội kiến (D-099): kiến không được mất quân; 6 lượt (D-207) | 1 đội kiến, gấu mèo đứng giữ nhà nhỏ thứ ba ô (6, 10); 7 lượt (D-207; bản đầu là 1 sóc ở ô (3, 10), nhưng sóc lao lên chết sớm nên lại dễ hơn bản Khó) |
 | 8 | Chở quân qua nước bằng bồ câu | Không gọi thêm bồ câu (D-100): mất bồ câu là chỉ còn lội nước | Chỉ 1 bồ câu; địch giữ sẵn 2 nhà sát mép nước bờ bên kia |
 | 9 | Canh sau lưng, bắn rơi ngỗng | Ngỗng tới vòng 2 thay vì vòng 4 (D-103) | Thêm ngỗng thứ hai vòng 4 từ góc dưới bên phải nhắm nhà lớn; địch giữ sẵn nhà nhỏ giữa sân |
 
 Đo được:
 
 - Màn 6, 9: bảng độ khó (bảng dưới).
-- Màn 7: bộ giải câu đố (`npx vite-node scripts/giai-man-7.ts -- 10 40 8 --ban=kho`), chơi như người giỏi: Thường thắng 17/20, Khó 7/10, Siêu khó khoảng 5/9. Đều còn lời giải trong 8 lượt.
+- Màn 7: bộ giải câu đố (`npx vite-node scripts/giai-man-7.ts -- 20 40 8 --ban=kho`; thêm `--luot=6` để thử giới hạn lượt khác, `--them=gau-meo@5,9` để thử thêm quân), chơi như người giỏi. Từ D-207 (mọi quân đi thêm 1 ô): Thường 7 lượt thắng 90%, Khó 6 lượt 60%, Siêu khó 7 lượt 35%. Trước đó (8 lượt): 17/20, 7/10, khoảng 5/9. Máy chơi thay của bảng dưới chơi câu đố kém hơn bộ giải nhiều.
 - Màn 8: chưa đo được, máy chơi thay không biết chở quân (ván nào cũng hoà). Cần chơi thử.
 - Màn 9: khúc mắc (ngỗng) gần như không làm máy chơi thay thua thêm, nên độ khó màn 9 hiện chủ yếu nhờ số máy. Cần chơi thử xem người thật có thấy khác không.
 
@@ -94,30 +94,30 @@ Tiêu chí:
 
 <!--ket-qua-->
 
-Lần chạy gần nhất: 2026-12-01, 80 ván mỗi bản. **3/23 bản đạt mục tiêu.**
+Lần chạy gần nhất: 2026-12-01, 40 ván mỗi bản. **2/23 bản đạt mục tiêu.**
 
 | Màn | Bản | Bản đồ | Mức máy | Thắng | Thua | Hoà (hết lượt) | Vòng ngã ngũ | Vòng khi thắng | Đạt |
 |---|---|---|---|---|---|---|---|---|---|
-| 2 | Thường | bản đồ thường | 1 | 100% | 0% | 0% | 5.0 | 14.3 | ✗ dễ quá |
-| 3 | Thường | bản đồ thường | 1 | 100% | 0% | 0% | 11.2 | 18.6 | ✗ dễ quá |
-| 4 | Thường | bản đồ thường | 2 | 90% | 9% | 1% | 9.4 | 29.1 | ✗ dài quá |
-| 4 | Khó | bản đồ riêng | 2 | 74% | 14% | 13% | 13.2 | 33.8 | ✗ khó quá, hoà nhiều, dài quá |
-| 4 | Siêu khó | bản đồ riêng | 1 | 55% | 28% | 18% | 28.9 | 37.0 | ✗ hoà nhiều, dài quá |
-| 5 | Thường | bản đồ thường | 2 | 93% | 0% | 8% | 11.2 | 27.3 | ✗ dài quá |
-| 5 | Khó | bản đồ riêng | 1 | 81% | 0% | 19% | 12.3 | 35.1 | ✗ hoà nhiều, dài quá |
-| 5 | Siêu khó | bản đồ riêng | 2 | 51% | 3% | 46% | 13.3 | 39.8 | ✗ hoà nhiều, dài quá |
-| 6 | Thường | bản đồ thường | 2 | 86% | 14% | 0% | - | 11.0 | ✓ |
-| 6 | Khó | bản đồ riêng | 1 | 75% | 25% | 0% | - | 11.0 | ✓ |
-| 6 | Siêu khó | bản đồ riêng | 1 | 40% | 60% | 0% | - | 13.0 | ✓ |
-| 7 | Thường | bản đồ thường | 3 | 45% | 55% | 0% | - | 7.1 | ✗ khó quá |
-| 7 | Khó | bản đồ riêng | 3 | 38% | 63% | 0% | - | 7.1 | ✗ khó quá |
-| 7 | Siêu khó | bản đồ riêng | 3 | 8% | 93% | 0% | - | 6.7 | ✗ khó quá |
+| 2 | Thường | bản đồ thường | 1 | 100% | 0% | 0% | 7.6 | 14.9 | ✗ dễ quá |
+| 3 | Thường | bản đồ thường | 1 | 100% | 0% | 0% | 6.3 | 14.4 | ✗ dễ quá |
+| 4 | Thường | bản đồ thường | 2 | 85% | 14% | 1% | 9.6 | 24.9 | ✗ dài quá |
+| 4 | Khó | bản đồ riêng | 2 | 83% | 15% | 3% | 9.2 | 27.3 | ✗ dài quá |
+| 4 | Siêu khó | bản đồ riêng | 1 | 43% | 16% | 41% | 39.0 | 48.6 | ✗ hoà nhiều, dài quá |
+| 5 | Thường | bản đồ thường | 2 | 96% | 0% | 4% | 7.7 | 21.1 | ✗ dễ quá, dài quá |
+| 5 | Khó | bản đồ riêng | 1 | 81% | 0% | 19% | 13.8 | 30.7 | ✗ hoà nhiều, dài quá |
+| 5 | Siêu khó | bản đồ riêng | 2 | 63% | 3% | 35% | 11.3 | 36.0 | ✗ dễ quá, hoà nhiều, dài quá |
+| 6 | Thường | bản đồ thường | 2 | 90% | 10% | 0% | - | 11.0 | ✓ |
+| 6 | Khó | bản đồ riêng | 1 | 71% | 29% | 0% | - | 11.0 | ✗ khó quá |
+| 6 | Siêu khó | bản đồ riêng | 1 | 59% | 41% | 0% | - | 13.0 | ✓ |
+| 7 | Thường | bản đồ thường | 3 | 5% | 95% | 0% | - | 7.0 | ✗ khó quá |
+| 7 | Khó | bản đồ riêng | 3 | 25% | 75% | 0% | - | 6.0 | ✗ khó quá |
+| 7 | Siêu khó | bản đồ riêng | 3 | 0% | 100% | 0% | - | - | ✗ khó quá |
 | 8 | Thường | bản đồ thường | 3 | 0% | 0% | 100% | - | - | ✗ khó quá, hoà nhiều |
 | 8 | Khó | bản đồ riêng | 3 | 0% | 0% | 100% | - | - | ✗ khó quá, hoà nhiều |
 | 8 | Siêu khó | bản đồ riêng | 3 | 0% | 0% | 100% | - | - | ✗ khó quá, hoà nhiều |
-| 9 | Thường | bản đồ thường | 2 | 91% | 0% | 9% | 24.6 | 33.2 | ✗ dài quá |
-| 9 | Khó | bản đồ riêng | 2 | 71% | 5% | 24% | 30.3 | 39.1 | ✗ khó quá, hoà nhiều, dài quá |
-| 9 | Siêu khó | bản đồ riêng | 3 | 46% | 6% | 48% | 34.8 | 56.0 | ✗ hoà nhiều, dài quá |
+| 9 | Thường | bản đồ thường | 2 | 95% | 1% | 4% | 13.7 | 22.0 | ✗ dài quá |
+| 9 | Khó | bản đồ riêng | 2 | 88% | 3% | 10% | 19.5 | 31.4 | ✗ dễ quá, dài quá |
+| 9 | Siêu khó | bản đồ riêng | 3 | 56% | 11% | 33% | 19.4 | 39.2 | ✗ hoà nhiều, dài quá |
 | 10 | Thường | bản đồ thường | 3 | 0% | 100% | 0% | - | - | ✗ khó quá |
 | 10 | Khó | tạm dùng bản đồ thường | 3 | 0% | 100% | 0% | - | - | ✗ khó quá |
 | 10 | Siêu khó | tạm dùng bản đồ thường | 3 | 0% | 100% | 0% | - | - | ✗ khó quá |

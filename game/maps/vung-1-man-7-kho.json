@@ -103,21 +103,21 @@
     "trong-nha": 0,
     "ngoai-vuon": 0
   },
-  "turnLimit": 8,
+  "turnLimit": 6,
   "canBuild": {
     "trong-nha": [],
     "ngoai-vuon": []
   },
   "aiBuy": true,
-  "win": "Chiếm hết 3 nhà trong 8 lượt; quá 8 lượt là thua",
+  "win": "Chiếm hết 3 nhà trong 6 lượt; quá 6 lượt là thua",
   "rules": {
     "timeoutLoser": "trong-nha"
   },
   "hints": [
     {
       "round": 1,
-      "text": "Chỉ có 1 đội kiến để chiếm cả 3 nhà trong 8 lượt. Giữ kiến thật đủ quân: kiến mất quân thì chiếm chậm. Các con khác dọn đường trước cho kiến."
+      "text": "Chỉ có 1 đội kiến để chiếm cả 3 nhà trong 6 lượt. Giữ kiến thật đủ quân: kiến mất quân thì chiếm chậm. Các con khác dọn đường trước cho kiến."
     }
   ],
-  "note": "Bản Khó (D-099, thiết kế 2026-11-27): chỉ 1 đội kiến, vẫn 8 lượt. Kiến phải chiếm lần lượt cả 3 nhà, nên các quân khác phải dọn đường đúng thứ tự và không để kiến bị đánh."
+  "note": "Bản Khó (D-099, thiết kế 2026-11-27): chỉ 1 đội kiến, 6 lượt (8 lượt trước khi mọi quân đi thêm 1 ô, I-835). Kiến phải chiếm lần lượt cả 3 nhà, nên các quân khác phải dọn đường đúng thứ tự và không để kiến bị đánh."
 }

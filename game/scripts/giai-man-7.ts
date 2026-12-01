@@ -9,7 +9,13 @@ import { Rng, State, clone, endTurn, sp } from '../src/core/rules';
 const num = process.argv.slice(2).filter(a => /^\d+$/.test(a)).map(Number);
 const [GAMES = 10, K = 40, R = 8] = num;
 const ban = (process.argv.find(a => a.startsWith('--ban='))?.slice(6) ?? 'thuong') as Tier;
-const m = stageTier(STAGES.find(x => x.stage === 7)!, ban); // bản Khó, Siêu khó: bản đồ riêng nếu có
+const luot = Number(process.argv.find(a => a.startsWith("--luot="))?.slice(7) ?? 0); // thử giới hạn lượt khác
+const m0 = stageTier(STAGES.find(x => x.stage === 7)!, ban); // bản Khó, Siêu khó: bản đồ riêng nếu có
+const them = process.argv.find(a => a.startsWith("--them="))?.slice(7); // thử thêm quân địch giữ chỗ: loài@x,y;loài@x,y
+const bo = process.argv.find(a => a.startsWith("--bo="))?.slice(5); // thử bỏ quân ở ô: x,y;x,y
+let m = luot ? { ...m0, turnLimit: luot } : m0;
+if (bo) m = { ...m, units: m.units.filter(u => !bo.split(";").includes(`${u.x},${u.y}`)) };
+if (them) m = { ...m, units: [...m.units, ...them.split(";").map(t => { const [sp, xy] = t.split("@"); const [x, y] = xy.split(",").map(Number); return { sp, x, y, ai: "giu-cho" as const }; })] };
 console.log(`Bản đồ: ${m.id}`);
 const ME = 'trong-nha';
 const JITTERS = [25, 120, 300, 700, 1500];

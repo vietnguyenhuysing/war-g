@@ -113,25 +113,25 @@
     "trong-nha": 0,
     "ngoai-vuon": 0
   },
-  "turnLimit": 8,
+  "turnLimit": 7,
   "canBuild": {
     "trong-nha": [],
     "ngoai-vuon": []
   },
   "aiBuy": true,
-  "win": "Chiếm hết 3 nhà trong 8 lượt; quá 8 lượt là thua",
+  "win": "Chiếm hết 3 nhà trong 7 lượt; quá 7 lượt là thua",
   "rules": {
     "timeoutLoser": "trong-nha"
   },
   "hints": [
     {
       "round": 1,
-      "text": "Chiếm đủ 3 nhà trong 8 lượt. Mèo đánh sóc, vẹt đánh gấu mèo, chó đánh chim sẻ; giữ kiến sống để chiếm."
+      "text": "Chiếm đủ 3 nhà trong 7 lượt. Mèo đánh sóc, vẹt đánh gấu mèo, chó đánh chim sẻ; giữ kiến sống để chiếm."
     },
     {
-      "round": 6,
+      "round": 5,
       "text": "Còn 3 lượt: dồn kiến vào nhà, mỗi nhà nhỏ kiến đủ quân chiếm mất 2 lượt."
     }
   ],
-  "note": "Màn câu đố (vung-1.md màn 7, D-146): quá 8 lượt là thua. Chưa tính lời giải gọn; chỉnh sau khi chơi thử."
+  "note": "Màn câu đố (vung-1.md màn 7, D-146): quá 7 lượt là thua (8 lượt trước khi mọi quân đi thêm 1 ô, I-835). Chưa tính lời giải gọn; chỉnh sau khi chơi thử."
 }

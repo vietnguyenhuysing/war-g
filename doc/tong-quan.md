@@ -51,7 +51,7 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Đơn vị đầu game chỉ khác nhau ở chỉ số gốc, không có khả năng đặc biệt; số lượt chiếm nhà chỉ theo số con | D-052 |
 | Kiến và chuột khác nhau nhiều: kiến đông, rẻ, chiếm nhà nhanh; chuột ít con mà đánh mạnh, một đội chuột hạ được hai đội kiến | D-053 |
 | Mỗi cặp cùng binh chủng có một con nặng (thắng khi đụng mặt) và một con nhẹ (nhanh, rẻ hoặc đông), khác giá | D-054 |
-| Cặp xe tăng: mèo nhanh, mạnh, bước 4, giá 5.000; gấu mèo trâu, bước 3, giá 6.000 | D-070 |
+| Cặp xe tăng: mèo nhanh, mạnh, bước 5, giá 5.000; gấu mèo trâu, bước 4, giá 6.000 (bước cộng 1 ở D-207) | D-070 |
 | Mỗi loài một thẻ chỉ số với số cuối cùng; bảng binh chủng là số gốc | D-048 |
 | Chỉ số phần trăm vẽ thành thanh có mức tối đa; trang Con vật cũng có khối chỉ số | D-049 |
 | Mức tối đa: Thủ 60, né 40% (kể cả cộng dồn), giảm khi né 70%, sức phản đòn 100%; không đơn vị nào vượt qua | D-050 |
@@ -135,7 +135,7 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Màn 2: nhà sát mình là nhà to | D-147 |
 | Máy bay vận chuyển chở 1 đội bộ binh: đi vào ô máy bay để lên, nút Thả để xuống | D-144 |
 | Màn 5 đến 10 vùng 1 có bản đồ nháp, chọn được ở sảnh (hai cột); trùm gấu mèo đầu đàn ở màn 10 | D-145 |
-| Luật thắng thua riêng: màn 6 giữ nhà lớn 10 lượt, màn 7 quá 8 lượt là thua, màn 10 chiếm ổ trùm là thắng | D-146 |
+| Luật thắng thua riêng: màn 6 giữ nhà lớn 10 lượt, màn 7 quá giới hạn lượt là thua (Thường 7, Khó 6, Siêu khó 7; D-207), màn 10 chiếm ổ trùm là thắng | D-146 |
 | Chuột: 20 x 15 = 300 máu, Công 10, Thủ 14 | D-150 (thay D-148, D-149) |
 | Kiến: Công 6 (trước 5); 2 đội kiến hạ được 1 đội chuột trong 1 lượt | D-151 |
 | Sóc: Thủ gốc 10 (trước 0) | D-153 (thay D-152) |
@@ -160,6 +160,7 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Chỉ bộ binh chiếm được nhà | D-026 (thay D-022) |
 | Chiếm theo game gốc: chiếm là lệnh riêng, mỗi lượt trừ máu nhà bằng số cá thể, rời đi thì nhà đầy lại | D-027 |
 | Máu nhà: nhỏ 35, to 50, lớn 70, nguồn xăng 35 | D-202 |
+| Mọi quân đi thêm 1 ô (kiến 4, chuột 5, chó 6, sóc 9, mèo 5, gấu mèo 4, vẹt nhỏ 5, chim sẻ 8, bồ câu 9, ngỗng 6) để ván ngắn lại | D-207 |
 | Chỉnh lại số máy màn 4, 5, 6, 9 sau khi giảm máu nhà; xem trang Độ khó | D-206 |
 | Nhà chiếm xong thì đổi chủ và đầy máu lại ngay; nhà đang bị chiếm dở vẫn cho tài nguyên | D-024, D-025 |
 | ~~Nhà nào gọi được quân là tuỳ cấu hình của nhà đó~~ (đã thay bởi D-056) | D-023 |

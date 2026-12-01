@@ -227,15 +227,16 @@ describe('vùng đánh tới được của một quân (I-660)', () => {
     s.terrain = s.terrain.map(r => r.map(() => 'san' as const));
     return s;
   };
-  it('là các ô kề với mọi ô quân đó đi tới được: kiến bước 3 đánh tới cách 4 ô, không tới 5 ô', () => {
+  it('là các ô kề với mọi ô quân đó đi tới được: đánh tới cách (bước + 1) ô, không xa hơn', () => {
     const s = flat();
-    const kien = spawn(s, 'kien', 'ngoai-vuon', 5, 8);
+    const kien = spawn(s, 'kien', 'ngoai-vuon', 5, 9);
+    const r = sp(kien).buoc + 1; // kiến bước 4 (I-835): đánh tới cách 5 ô
     const t = threatOf(s, kien);
-    expect(t.has('5,4'), 'cách 4 ô').toBe(true);
-    expect(t.has('9,8'), 'cách 4 ô theo chiều ngang').toBe(true);
-    expect(t.has('5,3'), 'cách 5 ô thì không').toBe(false);
-    expect(t.has('7,6'), 'cách 4 ô theo đường chéo').toBe(true);
-    expect(t.has('8,6'), 'cách 5 ô theo đường chéo thì không').toBe(false);
+    expect(t.has(`5,${9 - r}`), `cách ${r} ô`).toBe(true);
+    expect(t.has(`${5 + r},9`), `cách ${r} ô theo chiều ngang`).toBe(true);
+    expect(t.has(`5,${8 - r}`), `cách ${r + 1} ô thì không`).toBe(false);
+    expect(t.has(`${5 + 2},${9 - (r - 2)}`), `cách ${r} ô theo đường chéo`).toBe(true);
+    expect(t.has(`${5 + 3},${9 - (r - 2)}`), `cách ${r + 1} ô theo đường chéo thì không`).toBe(false);
   });
   it('bị chặn kín thì chỉ đánh được các ô sát mình', () => {
     const s = flat();

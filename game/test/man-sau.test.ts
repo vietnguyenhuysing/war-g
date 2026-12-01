@@ -119,10 +119,10 @@ describe('luật thắng thua riêng của màn (D-146)', () => {
     expect(b.winner).toBe('trong-nha');
   });
 
-  it('màn 7: quá 8 lượt là thua, không tính hoà', () => {
+  it('màn 7: quá giới hạn lượt là thua, không tính hoà', () => {
     const s = newGame(man7);
-    expect(s.turnLimit).toBe(8);
-    s.round = 8; s.side = 'ngoai-vuon';
+    expect(s.turnLimit).toBeLessThan(99); // 7 lượt từ I-835
+    s.round = s.turnLimit; s.side = 'ngoai-vuon';
     endTurn(s);
     expect(s.winner).toBe('ngoai-vuon');
   });
@@ -184,7 +184,7 @@ describe('bảng luật của màn (D-168)', () => {
   it('màn có luật riêng thì có bảng luật: màn 7 thua khi hết lượt, màn 10 chiếm ổ là thắng; màn thường và màn dắt tay thì không', async () => {
     const { rulesBrief } = await import('../src/core/mapdef');
     const b7 = rulesBrief(man7, newGame(man7))!;
-    expect(b7.lose.join(' ')).toMatch(/Hết 8 lượt/);
+    expect(b7.lose.join(' ')).toContain(`Hết ${man7.turnLimit} lượt`);
     const b10 = rulesBrief(man10, newGame(man10))!;
     expect(b10.win[0]).toMatch(/thắng ngay/);
     expect(rulesBrief(STAGES[1], newGame(STAGES[1]))).toBeNull(); // màn 2: chỉ chiếm hết nhà

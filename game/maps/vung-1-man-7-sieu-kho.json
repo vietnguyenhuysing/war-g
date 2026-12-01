@@ -95,8 +95,8 @@
       "y": 14
     },
     {
-      "sp": "soc",
-      "x": 2,
+      "sp": "gau-meo",
+      "x": 5,
       "y": 9,
       "ai": "giu-cho"
     }
@@ -109,21 +109,21 @@
     "trong-nha": 0,
     "ngoai-vuon": 0
   },
-  "turnLimit": 8,
+  "turnLimit": 7,
   "canBuild": {
     "trong-nha": [],
     "ngoai-vuon": []
   },
   "aiBuy": true,
-  "win": "Chiếm hết 3 nhà trong 8 lượt; quá 8 lượt là thua",
+  "win": "Chiếm hết 3 nhà trong 7 lượt; quá 7 lượt là thua",
   "rules": {
     "timeoutLoser": "trong-nha"
   },
   "hints": [
     {
       "round": 1,
-      "text": "Chỉ có 1 đội kiến, địch thêm 1 sóc giữ đường. Tính kỹ thứ tự: con nào đánh con nào, để kiến đi chiếm mà không mất quân."
+      "text": "Chỉ có 1 đội kiến, và gấu mèo đứng giữ nhà nhỏ thứ ba: phải hạ nó trước kiến mới vào chiếm được. Tính kỹ thứ tự để kịp trong 7 lượt."
     }
   ],
-  "note": "Bản Siêu khó (thiết kế 2026-11-27): như bản Khó (1 đội kiến, 8 lượt), địch thêm 1 sóc giữ chỗ ở ô (3, 10)."
+  "note": "Bản Siêu khó (thiết kế 2026-11-27, sửa khi mọi quân đi thêm 1 ô, I-835): 1 đội kiến, 7 lượt, thêm gấu mèo giữ chỗ đứng trên nhà nhỏ ô (6, 10). Bản đầu thêm 1 sóc ở ô (3, 10) nhưng sóc lao lên chết sớm nên lại dễ hơn bản Khó."
 }

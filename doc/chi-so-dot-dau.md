@@ -45,7 +45,7 @@ Mỗi loài một thẻ, xếp theo cặp cùng binh chủng: bên trái là phe
 | Công mỗi cá thể | ▼ 6 (chuột 10) | ▲ 10 (kiến 6) | ▲ 45 (sóc 25) | ▼ 25 (chó 45) | ▲ 50 (gấu mèo 40) | ▼ 40 (mèo 50) | ▲ 80 (chim sẻ 18) | ▼ 18 (vẹt nhỏ 80) | 0 | 0 |
 | Sức đánh khi đủ quân | ▼ 180 (chuột 200) | ▲ 200 (kiến 180) | ▲ 180 (sóc 150) | ▼ 150 (chó 180) | ▲ 200 (gấu mèo 160) | ▼ 160 (mèo 200) | ▲ 240 (chim sẻ 180) | ▼ 180 (vẹt nhỏ 240) | 0 | 0 |
 | Thủ gốc | ▼ 10 (chuột 14) | ▲ 14 (kiến 10) | ▲ 15 (sóc 10) | ▼ 10 (chó 15) | ▼ 25 (gấu mèo 30) | ▲ 30 (mèo 25) | ▲ 15 (chim sẻ 10) | ▼ 10 (vẹt nhỏ 15) | ▼ 0 (ngỗng 20) | ▲ 20 (bồ câu 0) |
-| Bước đi | ▼ 3 (chuột 4) | ▲ 4 (kiến 3) | ▼ 5 (sóc 8) | ▲ 8 (chó 5) | ▲ 4 (gấu mèo 3) | ▼ 3 (mèo 4) | ▼ 4 (chim sẻ 7) | ▲ 7 (vẹt nhỏ 4) | ▲ 8 (ngỗng 5) | ▼ 5 (bồ câu 8) |
+| Bước đi | ▼ 4 (chuột 5) | ▲ 5 (kiến 4) | ▼ 6 (sóc 9) | ▲ 9 (chó 6) | ▲ 5 (gấu mèo 4) | ▼ 4 (mèo 5) | ▼ 5 (chim sẻ 8) | ▲ 8 (vẹt nhỏ 5) | ▲ 9 (ngỗng 6) | ▼ 6 (bồ câu 9) |
 | Né gốc | ▲ 6% (chuột 4%) | ▼ 4% (kiến 6%) | ▼ 4% (sóc 15%) | ▲ 15% (chó 4%) | ▲ 3% (gấu mèo 0%) | ▼ 0% (mèo 3%) | ▼ 3% (chim sẻ 12%) | ▲ 12% (vẹt nhỏ 3%) | ▲ 8% (ngỗng 0%) | ▼ 0% (bồ câu 8%) |
 | Giá: lương thực | ▲ 1.000 (chuột 2.000) | ▼ 2.000 (kiến 1.000) | ▼ 4.000 (sóc 3.000) | ▲ 3.000 (chó 4.000) | ▲ 5.000 (gấu mèo 6.000) | ▼ 6.000 (mèo 5.000) | ▼ 7.000 (chim sẻ 4.000) | ▲ 4.000 (vẹt nhỏ 7.000) | ▲ 3.000 (ngỗng 5.000) | ▼ 5.000 (bồ câu 3.000) |
 | Chiếm nhà | Có: đủ quân trừ 30 máu nhà mỗi lượt | Có: đủ quân trừ 20 máu nhà mỗi lượt | Không | Không | Không | Không | Không | Không | Không | Không |
@@ -115,7 +115,7 @@ Bảng dưới là bộ số chung của từng binh chủng, trước khi chỉ
 | Sức phản đòn | 100% | 70% | 100% | 80% | Không phản đòn |
 | Xuyên che chắn | 0 | 0 | 20 | 0 | 0 |
 | Tầm đánh | 1 | 1 | 1 | 1 | – |
-| Bước đi | 3 | 6 | 4 | 5 | 6 |
+| Bước đi | 4 | 7 | 5 | 6 | 7 |
 | Kiểu đi | Chân | Bánh | Xích | Bay | Bay |
 | Né gốc | 2% | 8% | 1% | 4% | 2% |
 | Giảm khi né | 50% | 50% | 30% | 50% | 50% |
@@ -287,14 +287,14 @@ Bảng trên dùng số gốc của binh chủng; phần này dùng số thật 
 
 | Loài | Giá | Máu hiệu dụng mỗi 1.000 lương thực | Đòn trung bình mỗi 1.000 lương thực | Bước |
 |---|---|---|---|---|
-| Kiến | 1.000 | 333 | 54 | 3 |
-| Chuột | 2.000 | 159 | 49 | 4 |
-| Sóc | 3.000 + 10 xăng | 90 | 37 | 8 |
-| Chó | 4.000 + 10 xăng | 82 | 32 | 5 |
-| Mèo | 5.000 + 20 xăng | 85 | 20 | 4 |
-| Gấu mèo | 6.000 + 20 xăng | 95 | 14 | 3 |
-| Chim sẻ | 4.000 + 20 xăng | 50 | 22 | 7 |
-| Vẹt nhỏ | 7.000 + 20 xăng | 38 | 18 | 4 |
+| Kiến | 1.000 | 333 | 54 | 4 |
+| Chuột | 2.000 | 159 | 49 | 5 |
+| Sóc | 3.000 + 10 xăng | 90 | 37 | 9 |
+| Chó | 4.000 + 10 xăng | 82 | 32 | 6 |
+| Mèo | 5.000 + 20 xăng | 85 | 20 | 5 |
+| Gấu mèo | 6.000 + 20 xăng | 95 | 14 | 4 |
+| Chim sẻ | 4.000 + 20 xăng | 50 | 22 | 8 |
+| Vẹt nhỏ | 7.000 + 20 xăng | 38 | 18 | 5 |
 
 Lợi thế của từng binh chủng:
 

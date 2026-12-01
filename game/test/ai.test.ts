@@ -392,18 +392,18 @@ describe('máy khôn (D-198, I-767)', () => {
       runAiTurn(s, seeded(3));
       return meo;
     };
-    expect(buildingAt(testGame(), 5, 1)?.owner).toBe('ngoai-vuon');
+    const home = (u: { x: number; y: number }) => buildingAt(testGame(), u.x, u.y)?.owner === 'ngoai-vuon'; // nhà mình: hồi máu được
     const k = run(true);
-    expect([k.x, k.y]).toEqual([5, 1]);
+    expect(home(k), `máy khôn về nhà hồi máu, đang ở (${k.x}, ${k.y})`).toBe(true); // nhà lớn (5, 1) hoặc nhà nhỏ (2, 2): từ I-835 mèo đi 5 ô tới được cả hai
     const t = run(false);
-    expect([t.x, t.y]).not.toEqual([5, 1]);
+    expect(home(t), `máy thường không rút về, đang ở (${t.x}, ${t.y})`).toBe(false);
   });
 
   it('nhử: sóc đứng chỗ chó đánh tới được khi mọi ô chó phải đứng để đánh đều có 2 mèo canh', () => {
     const s = ban(true);
     const soc = spawn(s, 'soc', 'ngoai-vuon', 5, 6); // mồi là sóc (rẻ hơn chó)
     spawn(s, 'meo', 'ngoai-vuon', 4, 5); const meo2 = spawn(s, 'meo', 'ngoai-vuon', 6, 5);
-    spawn(s, 'cho', 'trong-nha', 5, 11);
+    spawn(s, 'cho', 'trong-nha', 5, 12); // chó đi 6 ô (I-835): đứng xa hơn 1 ô để chỉ tới được ô có 2 mèo canh
     expect(baitScoreAt(s, soc.uid, 4, 7)).toBeGreaterThan(0);
     expect(baitScoreAt(s, soc.uid, 5, 10), 'đứng xa quân canh thì không phải nhử').toBe(0);
     expect(baitScoreAt(s, meo2.uid, 4, 7), 'mồi đắt hơn chó thì không nhử').toBe(0);
@@ -461,6 +461,7 @@ describe('cách đánh mới của máy (D-200)', () => {
     const run = (k: Partial<AiKhon> | null) => {
       const s = ban(k); spawn(s, 'chuot-cong', 'ngoai-vuon', 5, 5);
       const cho = spawn(s, 'cho', 'trong-nha', 5, 7); cho.hp = 30;
+      s.buildings.find(b => b.x === 2 && b.y === 7)!.owner = 'ngoai-vuon'; // chuột đi 5 ô (I-835) tới được nguồn xăng này: cho là của máy để chỉ so nước đánh chó
       spawn(s, 'meo', 'trong-nha', 3, 8); spawn(s, 'meo', 'trong-nha', 7, 8);
       return { a: nextAction(s, seeded(1)), cho };
     };
