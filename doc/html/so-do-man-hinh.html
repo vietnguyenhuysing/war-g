@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sơ đồ màn hình app</title>
+<!-- Sinh từ doc/so-do-man-hinh.md bằng: node tools/gen-doc-html.js. Đừng sửa tay. -->
+<style>
+:root{--bg:#f6f3ea;--ink:#23211c;--muted:#6a6558;--line:#d6cfbc;--panel:#fffdf7;--head:#efe9d9;--link:#1c5cab;--hl:#fff3b0;
+--p-new:#dbe9fb;--p-new-i:#1c4f8f;--p-review:#fde7c2;--p-review-i:#8a5300;--p-fixed:#cfeccf;--p-fixed-i:#1f6a1f;--p-done:#a9dba9;--p-done-i:#174f17;
+--p-hold:#e6e2d8;--p-hold-i:#5c574b;--p-drop:#f6d0d0;--p-drop-i:#8c2020;--p-draft:#e4dcf9;--p-draft-i:#4b3290;--p-ask:#ffe27a;--p-ask-i:#5a4600;
+--h1:#dbe9fb;--h2:#a9cbf3;--h3:#6fa5e8;--h4:#2a78d6;--h5:#1c5cab;--h0:#f2efe6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1e22;--ink:#ecebe6;--muted:#a5a39b;--line:#3c3e46;--panel:#26282e;--head:#2e3037;--link:#86b6ef;--hl:#4a4320;
+--p-new:#1d3557;--p-new-i:#b9d4f7;--p-review:#4a3713;--p-review-i:#f5d08a;--p-fixed:#1f3d22;--p-fixed-i:#a8dfa8;--p-done:#2b5a2b;--p-done-i:#d4f2d4;
+--p-hold:#36363a;--p-hold-i:#c4c1b8;--p-drop:#4a2222;--p-drop-i:#f2b3b3;--p-draft:#33295a;--p-draft-i:#d2c6f7;--p-ask:#5a4a10;--p-ask-i:#ffe9a0;
+--h1:#1d3557;--h2:#1c4f8f;--h3:#2a78d6;--h4:#5598e7;--h5:#a9cbf3;--h0:#2a2b30}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:90%;margin:0 auto;padding:16px 16px 48px}
+h1{font-size:28px;line-height:1.25;margin:16px 0 8px}
+h2{font-size:22px;margin:36px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+h3{font-size:18px;margin:26px 0 8px}h4{font-size:16px;margin:20px 0 6px}
+h2,h3,h4,tr{scroll-margin-top:100px}
+.anchor{opacity:0;margin-left:-18px;width:18px;display:inline-block;color:var(--muted);text-decoration:none}
+h2:hover .anchor,h3:hover .anchor,h4:hover .anchor{opacity:1}
+a{color:var(--link)}a.code{font-variant-numeric:tabular-nums;white-space:nowrap;text-decoration:none;border-bottom:1px dotted var(--link)}
+code{background:var(--head);padding:1px 5px;border-radius:4px;font-size:.9em}
+pre{background:var(--panel);border:1px solid var(--line);padding:12px;border-radius:8px;overflow-x:auto}
+pre code{background:none;padding:0}
+blockquote{margin:12px 0;padding:4px 14px;border-left:4px solid var(--line);color:var(--muted)}
+hr{border:0;border-top:1px dashed var(--line);margin:32px 0}
+ul,ol{padding-left:24px}li{margin:3px 0}
+.tw{overflow-x:auto;margin:12px 0 18px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:15px}
+th,td{padding:7px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{position:sticky;top:0;background:var(--head);font-weight:700;z-index:1}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:color-mix(in srgb,var(--head) 60%,transparent)}
+tr:target td{background:var(--hl)!important}
+.tw.wide table{min-width:760px}
+td.c-code{white-space:nowrap;font-weight:600}td.c-code a{text-decoration:none}
+td.c-date{white-space:nowrap;font-variant-numeric:tabular-nums}
+td.c-none{color:var(--muted);text-align:center}
+.pill{display:inline-block;padding:1px 9px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+.p-new{background:var(--p-new);color:var(--p-new-i)}.p-review{background:var(--p-review);color:var(--p-review-i)}
+.p-fixed{background:var(--p-fixed);color:var(--p-fixed-i)}.p-done{background:var(--p-done);color:var(--p-done-i)}
+.p-hold{background:var(--p-hold);color:var(--p-hold-i)}.p-drop{background:var(--p-drop);color:var(--p-drop-i)}
+.p-draft{background:var(--p-draft);color:var(--p-draft-i)}.p-ask{background:var(--p-ask);color:var(--p-ask-i)}
+table.matrix td,table.matrix th{text-align:center}table.matrix td:first-child,table.matrix th:first-child{text-align:left}
+td.heat{font-weight:700;font-variant-numeric:tabular-nums}
+.h0{background:var(--h0)}.h1{background:var(--h1)}.h2{background:var(--h2)}.h3{background:var(--h3);color:#fff}.h4{background:var(--h4);color:#fff}.h5{background:var(--h5);color:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .h4,:root:not([data-theme="light"]) .h5{color:#0b0b0b}}
+details.toc{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:12px 0}
+details.toc summary{cursor:pointer;font-weight:700}
+details.toc ul{list-style:none;padding-left:0;margin:8px 0;columns:2 280px}
+details.toc li{break-inside:avoid}details.toc li.l3{padding-left:16px;font-size:14px}
+details.toc a{text-decoration:none}
+.filter{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0;position:sticky;top:50px;z-index:4;background:var(--bg);padding:6px 0}
+.filter input,.filter select{font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}
+.filter input{flex:1;min-width:180px}.filter .n{color:var(--muted);font-size:14px}
+.hide{display:none}
+footer{max-width:90%;margin:0 auto;padding:0 16px 32px;color:var(--muted);font-size:13px}
+.m-co{--mc:#2f8f3a;--mb:#dff2df}.m-som{--mc:#2a78d6;--mb:#dbe9fb}.m-p4{--mc:#7b52c9;--mb:#ebe3fb}.m-p6{--mc:#c27a00;--mb:#fdecc8}
+.m-p7{--mc:#11868f;--mb:#d4f0f1}.m-p8{--mc:#c23b3b;--mb:#f8dcdc}.m-v2{--mc:#7d786c;--mb:#ebe8e0}.m-none{--mc:var(--line);--mb:var(--panel)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(.m-co,.m-som,.m-p4,.m-p6,.m-p7,.m-p8,.m-v2){--mb:color-mix(in srgb,var(--mc) 22%,var(--panel))}
+:root:not([data-theme="light"]) .m-co{--mc:#5fbf68}:root:not([data-theme="light"]) .m-som{--mc:#5598e7}:root:not([data-theme="light"]) .m-p4{--mc:#a585e8}
+:root:not([data-theme="light"]) .m-p6{--mc:#e0a030}:root:not([data-theme="light"]) .m-p7{--mc:#3cb7bf}:root:not([data-theme="light"]) .m-p8{--mc:#e87070}:root:not([data-theme="light"]) .m-v2{--mc:#a5a39b}}
+.sd-legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:12px 0;font-size:14px}
+.sd-key{display:inline-flex;align-items:center;gap:6px}.sd-key::before{content:'';width:14px;height:14px;border-radius:4px;background:var(--mb);border:2px solid var(--mc)}
+.sd-tree{--sl:color-mix(in srgb,var(--muted) 60%,var(--bg))}.sd-tree ul{list-style:none;margin:0;padding:0}
+.sd-tree ul ul{margin-left:14px;padding-left:18px;border-left:2px solid var(--sl)}
+.sd-tree li{position:relative;margin:8px 0;padding:0}
+.sd-tree ul ul>li::before{content:'';position:absolute;left:-18px;top:22px;width:16px;border-top:2px solid var(--sl)}
+.sd-tree ul ul>li:last-child::after{content:'';position:absolute;left:-20px;top:24px;bottom:-8px;border-left:2px solid var(--bg)}
+.sd-node{max-width:640px;background:var(--mb);border:1px solid var(--line);border-left:6px solid var(--mc);border-radius:8px;padding:6px 12px}
+.sd-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.sd-moc{font-size:13px;font-weight:600;color:var(--mc);white-space:nowrap}
+.sd-note{font-size:14px;color:var(--muted);line-height:1.45;margin-top:2px}
+.sd-flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px;margin:14px 0}
+.sd-step{flex:1 1 130px;max-width:220px;background:var(--mb);border:1px solid var(--line);border-top:6px solid var(--mc);border-radius:8px;padding:8px 10px;display:flex;flex-direction:column;gap:2px}
+.sd-step span{font-size:13px;color:var(--muted);line-height:1.4}
+.sd-arrow{align-self:center;font-size:22px;color:var(--muted)}
+@media (max-width:600px){.sd-tree ul ul{margin-left:6px;padding-left:12px}.sd-tree ul ul>li::before{left:-12px;width:10px}.sd-tree ul ul>li:last-child::after{left:-14px}.sd-step{max-width:none}}
+@media (max-width:700px){main,footer{max-width:none}}
+@media (max-width:600px){body{font-size:15px}h1{font-size:24px}h2{font-size:20px}table{font-size:14px}th,td{padding:6px 8px}}
+
+.lc-wrap{--lc-in:#2a78d6;--lc-out:#3f8a3a;--lc-up:#1f6a1f;--lc-up-bg:#e3f4e1;--lc-down:#a12d2d;--lc-down-bg:#fbe5e3;--lc-bar:#5b7fae}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .lc-wrap{--lc-in:#5598e7;--lc-out:#6dbb66;--lc-up:#9fdc98;--lc-up-bg:#1f3d22;--lc-down:#f2a7a7;--lc-down-bg:#4a2222;--lc-bar:#7fa3d1}}
+:root[data-theme="dark"] .lc-wrap{--lc-in:#5598e7;--lc-out:#6dbb66;--lc-up:#9fdc98;--lc-up-bg:#1f3d22;--lc-down:#f2a7a7;--lc-down-bg:#4a2222;--lc-bar:#7fa3d1}
+.lc-jump{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.lc-jump a{display:inline-flex;gap:5px;align-items:center;padding:3px 10px;border:1px solid var(--line);border-radius:999px;background:var(--panel);text-decoration:none;font-size:14px;color:var(--ink)}
+.lc-pair{margin:18px 0}.lc-pair-h{font-weight:700;color:var(--muted);font-size:14px;text-transform:uppercase;letter-spacing:.04em;margin:0 0 6px}
+.lc-pair-g{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lc-card{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-top:4px solid var(--lc-side);border-radius:10px;padding:12px 14px;scroll-margin-top:100px;min-width:0;text-align:left}
+.lc-card:target{box-shadow:0 0 0 3px var(--hl,#ffd84d)}
+.lc-trong-nha{--lc-side:var(--lc-in)}.lc-ngoai-vuon{--lc-side:var(--lc-out)}
+.lc-card header{display:flex;gap:10px;align-items:center}
+.lc-ic{font-size:34px;line-height:1}
+.lc-card h4{margin:0;font-size:20px;line-height:1.3}
+.lc-sub{font-size:13px;color:var(--muted)}
+.lc-trait{margin:8px 0 4px;font-style:italic}
+.lc-pm{margin:4px 0 10px;display:flex;flex-wrap:wrap;gap:6px;font-size:14px}
+.lc-pm span{padding:1px 8px;border-radius:999px;font-weight:600}
+.lc-up{color:var(--lc-up)}.lc-down{color:var(--lc-down)}
+.lc-pm .lc-up{background:var(--lc-up-bg)}.lc-pm .lc-down{background:var(--lc-down-bg)}
+.lc-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}
+.lc-tile{border:1px solid var(--line);border-radius:8px;padding:5px 8px;background:var(--bg);min-width:0}
+.lc-tile span{display:block;font-size:12px;color:var(--muted)}
+.lc-tile b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.lc-tile small{display:block;font-size:12px;color:var(--muted)}
+.lc-tile.lc-up{background:var(--lc-up-bg);border-color:var(--lc-up)}.lc-tile.lc-down{background:var(--lc-down-bg);border-color:var(--lc-down)}
+.lc-bars{display:grid;gap:7px;margin:0 0 12px}
+.lc-bar{display:grid;grid-template-columns:7.2em 1fr auto;align-items:center;column-gap:8px;font-size:14px}
+.lc-bl{color:var(--muted)}
+.lc-track{position:relative;height:10px;border-radius:999px;background:var(--bg);border:1px solid var(--line);overflow:hidden}
+.lc-track i{position:absolute;left:0;top:0;bottom:0;background:var(--lc-bar);border-radius:999px}
+.lc-track em{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--ink);opacity:.6}
+.lc-bar b{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.lc-bar small{grid-column:2/4;font-size:12px;color:var(--muted);line-height:1.3}
+.lc-bar.lc-up i{background:var(--lc-up)}.lc-bar.lc-down i{background:var(--lc-down)}
+.lc-bar.lc-up b{color:var(--lc-up)}.lc-bar.lc-down b{color:var(--lc-down)}
+.lc-kv{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;column-gap:16px;font-size:14px}
+.lc-kv li{display:flex;flex-wrap:wrap;gap:0 8px;justify-content:space-between;border-bottom:1px dotted var(--line);padding:3px 0;margin:0}
+.lc-kv li span{color:var(--muted)}.lc-kv li small{flex-basis:100%;color:var(--muted);font-size:12px}
+.lc-embed{border:1px solid var(--line);border-left:4px solid var(--lc-side);border-radius:8px;padding:10px 12px;margin:12px 0;background:var(--panel)}
+.lc-embed-h{margin:0 0 6px;font-size:14px}
+@media (max-width:760px){.lc-pair-g{grid-template-columns:1fr}}
+@media (max-width:420px){.lc-kv{grid-template-columns:1fr}.lc-tiles{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<!--dl-nav--><style>
+.dl-bar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:6px;padding:6px 10px;
+  background:var(--panel,#fffdf7);border-bottom:1px solid var(--line,#d6cfbc);font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink,#23211c)}
+.dl-nav{display:flex;gap:2px;align-items:center;overflow-x:auto;scrollbar-width:thin;flex:1;min-width:0}
+.dl-nav .g{flex:none;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted,#6a6558);margin:0 2px 0 10px}
+.dl-nav .g:first-child{margin-left:0}
+.dl-nav a{flex:none;padding:4px 9px;border-radius:999px;text-decoration:none;color:var(--ink,#23211c);white-space:nowrap}
+.dl-nav a:hover{background:var(--line-soft,#e4ddca)}
+.dl-nav a.on{background:var(--ink,#23211c);color:var(--panel,#fffdf7);font-weight:700}
+.dl-nav a.home{font-weight:700}
+.dl-nav a.st-cu,.dl-nav a.st-mot-phan{opacity:.8}
+.dl-find{position:relative;flex:none}
+.dl-find input{font:inherit;width:190px;padding:5px 10px;border:1px solid var(--line,#d6cfbc);border-radius:999px;background:var(--bg,#f6f3ea);color:var(--ink,#23211c)}
+.dl-res{position:absolute;right:0;top:calc(100% + 6px);width:min(560px,calc(100vw - 20px));max-height:70vh;overflow:auto;background:var(--panel,#fffdf7);
+  border:1px solid var(--line,#d6cfbc);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.18);padding:6px;display:none}
+.dl-res.open{display:block}
+.dl-res a{display:block;padding:7px 9px;border-radius:8px;text-decoration:none;color:var(--ink,#23211c)}
+.dl-res a:hover,.dl-res a.sel{background:var(--line-soft,#e4ddca)}
+.dl-res .p{font-size:12px;font-weight:700;color:var(--muted,#6a6558)}
+.dl-res .x{font-size:14px}
+.dl-res mark{background:#ffe27a;color:#23211c;border-radius:3px}
+.dl-res .none{padding:8px;color:var(--muted,#6a6558)}
+.dl-st{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;padding:6px 14px;font:13px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;border-bottom:1px solid var(--line,#d6cfbc)}
+.dl-st b{padding:1px 8px;border-radius:999px;font-size:12px;white-space:nowrap}
+.dl-st.st-dung{background:#e3f3e3;color:#1f4d1f}.dl-st.st-dung b{background:#a9dba9}
+.dl-st.st-mot-phan{background:#fdf0d5;color:#5c3c00}.dl-st.st-mot-phan b{background:#f5d08a}
+.dl-st.st-cu{background:#f8dddd;color:#6b1a1a}.dl-st.st-cu b{background:#f0a9a9}
+.dl-st.st-nhap{background:#ece6fb;color:#3a2a75}.dl-st.st-nhap b{background:#d2c6f7}
+.dl-st a{color:inherit}
+a.dl-code{white-space:nowrap;text-decoration:none;border-bottom:1px dotted currentColor;color:inherit}
+@media (max-width:640px){.dl-find input{width:110px}.dl-find input:focus{width:170px}}
+</style><div class="dl-bar"><nav class="dl-nav" aria-label="Các trang tài liệu"><span class="g">Bắt đầu</span><a href="brainstorm.html" class="home st-dung">★ Brainstorm</a><a href="tong-quan.html" class="st-dung">Tổng quan</a><a href="choi-thu.html" class="st-dung">Chơi thử</a><span class="g">Thiết kế</span><a href="chi-so-dot-dau.html" class="st-dung">Chỉ số đơn vị</a><a href="can-bang.html" class="st-dung">Mục tiêu cân bằng</a><a href="do-kho.html" class="st-dung">Độ khó</a><a href="may-danh.html" class="st-dung">Máy đánh</a><a href="so-do-man-hinh.html" class="on st-nhap" aria-current="page">Sơ đồ màn hình</a><a href="vung-1.html" class="st-dung">Vùng 1</a><a href="cong-trinh.html" class="st-dung">Công trình</a><a href="nang-cap.html" class="st-nhap">Nâng cấp</a><a href="regions.html" class="st-mot-phan">20 vùng</a><a href="animals.html" class="st-mot-phan">Con vật</a><a href="game-design.html" class="st-mot-phan">Thiết kế tổng</a><a href="units.html" class="st-mot-phan">Binh chủng (kho)</a><a href="gameplay.html" class="st-cu">Gameplay</a><span class="g">Sổ sách</span><a href="ideas.html" class="st-dung">Ý tưởng</a><a href="decisions.html" class="st-dung">Quyết định</a><span class="g">Cách làm</span><a href="roadmap.html" class="st-nhap">Lịch phase</a><a href="design-principles.html" class="st-nhap">Tiêu chí game hay</a><a href="quy-tac.html" class="st-dung">Quy tắc làm việc</a><a href="tham-khao-mobile.html" class="st-dung">Game mobile</a><a href="toi-uu-mobile.html" class="st-nhap">Tối ưu điện thoại</a><a href="hinh-anh-vung-1.html" class="st-dung">Hình ảnh vùng 1</a><a href="prompt-hinh-quan.html" class="st-nhap">Prompt hình quân</a><a href="reference.html" class="st-dung">Tham khảo</a></nav><div class="dl-find"><input id="dl-q" type="search" placeholder="Tìm mọi trang…" autocomplete="off" aria-label="Tìm trong mọi trang"><div class="dl-res" id="dl-res" role="listbox"></div></div></div><div class="dl-st st-nhap"><b>Bản nháp</b><span>Mọi màn hình của app: cái nào đã có, cái nào để phase nào làm; chỉ là ý tưởng, chưa code (I-776 đến I-783). Đã chốt gì và tìm ở đâu: <a href="tong-quan.html">Tổng quan</a>.</span></div><!--/dl-nav-->
+<main>
+<h1>Sơ đồ màn hình app</h1>
+<details class="toc" open><summary>Các phần trong trang</summary><ul><li class="l2"><a href="#1-mot-lan-choi-di-qua-nhung-dau">1. Một lần chơi đi qua những đâu</a></li><li class="l2"><a href="#2-cay-man-hinh">2. Cây màn hình</a></li><li class="l2"><a href="#3-sanh-lon-dan-theo-phase">3. Sảnh lớn dần theo phase</a></li><li class="l2"><a href="#4-nguyen-tac-cho-moi-man-hinh">4. Nguyên tắc cho mọi màn hình</a></li><li class="l2"><a href="#5-con-de-ngo">5. Còn để ngỏ</a></li></ul></details>
+
+<p><strong>Trạng thái: bản nháp, chỉ là ý tưởng, chưa code.</strong> Lập ngày 2026-12-01. Gom mọi màn hình của app vào một chỗ: cái nào đã có trong game, cái nào để phase nào làm (theo <a href="roadmap.html">Lịch phase</a>). Không có gì ở đây là đã chốt, trừ các phần ghi mã quyết định D-xxx. Ý tưởng mới nảy ra khi vẽ trang này: <a class="code" href="ideas.html#I-776">I-776</a> đến <a class="code" href="ideas.html#I-783">I-783</a>.</p>
+<p>Theo lịch thì phần lớn các màn hình ngoài trận chỉ làm từ phase 6, sau khi ván đấu đã được xác nhận là vui. Trang này để nhìn trước toàn cảnh, tránh làm sảnh và trận theo kiểu về sau phải đập đi.</p>
+<h2 id="1-mot-lan-choi-di-qua-nhung-dau"><a class="anchor" href="#1-mot-lan-choi-di-qua-nhung-dau">#</a>1. Một lần chơi đi qua những đâu</h2>
+<p>Đường chính, từ lúc mở app tới lúc đánh xong một màn. Màu ô theo chú thích ở phần 2.</p>
+<div class="sd-flow"><div class="sd-step m-p4"><strong>Mở game</strong><span>Lần đầu: cảnh hạ máy xuống tầm con kiến (<a class="code" href="ideas.html#I-748">I-748</a>), chạm là bỏ qua</span></div><div class="sd-arrow" aria-hidden="true">→</div><div class="sd-step m-co"><strong>Sảnh</strong><span>Nút to Chơi tiếp hoặc Đánh tiếp (<a class="code" href="decisions.html#D-191">D-191</a>)</span></div><div class="sd-arrow" aria-hidden="true">→</div><div class="sd-step m-som"><strong>Bảng trước trận</strong><span>Mục tiêu, luật màn, độ khó, nút Vào trận (<a class="code" href="ideas.html#I-302">I-302</a>)</span></div><div class="sd-arrow" aria-hidden="true">→</div><div class="sd-step m-co"><strong>Trận</strong><span>Bản đồ, quân, gọi quân, lượt máy</span></div><div class="sd-arrow" aria-hidden="true">→</div><div class="sd-step m-co"><strong>Bảng kết quả</strong><span>Thắng: sang màn sau; thua: đánh lại</span></div></div>
+<p>Quy tắc giữ cho đường này ngắn (<a class="code" href="ideas.html#I-777">I-777</a>): đang có ván dở thì từ sảnh vào trận chỉ một chạm (như bây giờ); chưa có ván dở thì tối đa hai chạm (Chơi tiếp, Vào trận). Màn hình mới chỉ được mọc ra bên cạnh đường này, không được chen vào giữa.</p>
+<h2 id="2-cay-man-hinh"><a class="anchor" href="#2-cay-man-hinh">#</a>2. Cây màn hình</h2>
+<p>Mỗi ô là một màn hình hoặc một bảng nổi. Ô con là chỗ đi tới từ ô cha. Bảng nổi (trượt lên hoặc hiện đè, đóng lại là về đúng chỗ cũ) được ghi rõ là &quot;bảng&quot;.</p>
+<div class="sd-legend"><span class="sd-key m-co">Đã có trong game</span><span class="sd-key m-som">Làm được sớm, trước phase 4</span><span class="sd-key m-p4">Phase 4: hình và tiếng</span><span class="sd-key m-p6">Phase 6: giữ chân lớp 1</span><span class="sd-key m-p7">Phase 7: phát hành thử</span><span class="sd-key m-p8">Phase 8: giữ chân lớp 2</span><span class="sd-key m-v2">Khi có vùng 2</span></div><div class="sd-tree"><ul><li><div class="sd-node m-p4"><div class="sd-top"><strong>Mở game</strong><span class="sd-moc">phase 4</span></div><div class="sd-note">Lần đầu chạy cảnh hạ máy (<a class="code" href="ideas.html#I-748">I-748</a>), lần sau vào thẳng sảnh. Cầm máy ngang thì nhắc xoay dọc (<a class="code" href="ideas.html#I-631">I-631</a>). Bản có quảng cáo thì lần đầu hỏi đồng ý quảng cáo và quyền riêng tư, sau cảnh mở game (<a class="code" href="ideas.html#I-783">I-783</a>, phase 8)</div></div><ul><li><div class="sd-node m-co"><div class="sd-top"><strong>Sảnh</strong><span class="sd-moc">đã có, bản gọn (<a class="code" href="decisions.html#D-191">D-191</a>)</span></div><div class="sd-note">Tên game, dòng vùng và tổng sao, thẻ màn sắp chơi, đội mình đứng trên thảm, nút Chơi tiếp, Chọn màn, Cài đặt. Nền là phòng của màn sắp chơi. Phần lớn dần theo phase: xem phần 3</div></div><ul><li><div class="sd-node m-som"><div class="sd-top"><strong>Bảng trước trận</strong><span class="sd-moc">sớm, đủ ở phase 6</span></div><div class="sd-note">Bảng trượt lên (<a class="code" href="ideas.html#I-302">I-302</a>). Bản sớm: mục tiêu, luật màn (dời bảng luật <a class="code" href="decisions.html#D-168">D-168</a> ra trước trận), chọn độ khó, nút Vào trận. Phase 6 thêm cấp địch, ba sao, kỹ năng mang theo (<a class="code" href="decisions.html#D-091">D-091</a>), thể lực tốn (<a class="code" href="decisions.html#D-090">D-090</a>), nút Quét nhanh khi màn đã đủ 3 sao (<a class="code" href="ideas.html#I-778">I-778</a>)</div></div><ul><li><div class="sd-node m-co"><div class="sd-top"><strong>Trận</strong><span class="sd-moc">đã có</span></div><div class="sd-note">Bản đồ kéo và chụm, bản đồ thu nhỏ, gọi quân, Hoàn tác, Kết thúc lượt, lượt máy có khung cam</div></div><ul><li><div class="sd-node m-co"><div class="sd-top"><strong>Bảng luật màn</strong><span class="sd-moc">đã có (<a class="code" href="decisions.html#D-168">D-168</a>)</span></div><div class="sd-note">Hiện khi vào màn; về sau có thể chuyển hẳn ra bảng trước trận</div></div></li><li><div class="sd-node m-co"><div class="sd-top"><strong>Bảng thông tin quân và ô</strong><span class="sd-moc">đã có (<a class="code" href="decisions.html#D-142">D-142</a>)</span></div><div class="sd-note">Giữ 1 giây thì hiện</div></div></li><li><div class="sd-node m-co"><div class="sd-top"><strong>Menu ⋯</strong><span class="sd-moc">đã có</span></div><div class="sd-note">Bản đồ thu nhỏ, chơi với máy hay hai người, Về sảnh, Ván mới. Phase 4 thêm tắt tiếng nhanh</div></div></li><li><div class="sd-node m-co"><div class="sd-top"><strong>Chuyền máy</strong><span class="sd-moc">đã có (<a class="code" href="ideas.html#I-614">I-614</a>)</span></div><div class="sd-note">Hai người chung máy: che bản đồ khi đổi lượt</div></div></li><li><div class="sd-node m-p6"><div class="sd-top"><strong>Chi tiết loài</strong><span class="sd-moc">phase 6</span></div><div class="sd-note">Nhấn giữ lâu hơn hoặc chạm vào bảng thông tin thì mở trang chi tiết loài (<a class="code" href="ideas.html#I-320">I-320</a>), cùng trang với tab Bầy thú</div></div></li><li><div class="sd-node m-co"><div class="sd-top"><strong>Bảng kết quả: thắng</strong><span class="sd-moc">đã có, bản gọn</span></div><div class="sd-note">Bây giờ: câu thắng, mở bản khó hơn, Màn sau, Chơi lại, Về sảnh. Phase 6 thêm sao, hạt giống, xu, thanh cấp bảng sao. Phase 8 thêm nút xem quảng cáo nhân đôi xu (<a class="code" href="ideas.html#I-586">I-586</a>)</div></div></li><li><div class="sd-node m-co"><div class="sd-top"><strong>Bảng kết quả: thua</strong><span class="sd-moc">đã có, bản gọn</span></div><div class="sd-note">Bây giờ: câu thua, Ván mới, Về sảnh. Phase 6: thua 3 lần cùng màn thì hiện gợi ý cứu trợ khi kẹt (<a class="code" href="decisions.html#D-093">D-093</a>)</div></div></li></ul></li><li><div class="sd-node m-p6"><div class="sd-top"><strong>Kết quả quét nhanh</strong><span class="sd-moc">phase 6</span></div><div class="sd-note">Bảng nhỏ báo nhận được gì, không vào trận</div></div></li></ul></li><li><div class="sd-node m-co"><div class="sd-top"><strong>Chọn màn</strong><span class="sd-moc">đã có (<a class="code" href="decisions.html#D-191">D-191</a>)</span></div><div class="sd-note">Ba bản độ khó, 10 màn hai cột, màn có ván dở có dấu ⏸</div></div><ul><li><div class="sd-node m-v2"><div class="sd-top"><strong>Các vùng</strong><span class="sd-moc">vùng 2</span></div><div class="sd-note">Khi có vùng 2: chọn màn thành slideshow các vùng, vùng chưa mở có ổ khoá và điều kiện mở (<a class="code" href="ideas.html#I-307">I-307</a>, <a class="code" href="ideas.html#I-310">I-310</a>). Nút Chơi tiếp vẫn nằm dưới (<a class="code" href="ideas.html#I-309">I-309</a>)</div></div><ul><li><div class="sd-node m-v2"><div class="sd-top"><strong>Trong một vùng</strong><span class="sd-moc">vùng 2</span></div><div class="sd-note">Đường màn chơi trên cảnh rộng, kéo ngang (<a class="code" href="ideas.html#I-311">I-311</a>)</div></div></li></ul></li></ul></li><li><div class="sd-node m-co"><div class="sd-top"><strong>Cài đặt</strong><span class="sd-moc">đã có</span></div><div class="sd-note">Bây giờ: hình thử, chơi với máy hay hai người. Phase 4: nhạc, tiếng, rung. Sau đó: cỡ chữ (<a class="code" href="ideas.html#I-633">I-633</a>), ngôn ngữ</div></div><ul><li><div class="sd-node m-p7"><div class="sd-top"><strong>Góp ý</strong><span class="sd-moc">phase 7</span></div><div class="sd-note">Nút gửi góp ý kèm màn, vòng, ảnh chụp màn hình, cho người chơi bản phát hành thử (<a class="code" href="ideas.html#I-782">I-782</a>)</div></div></li></ul></li><li><div class="sd-node m-p6"><div class="sd-top"><strong>Bầy thú (tab)</strong><span class="sd-moc">phase 6</span></div><div class="sd-note">Lưới thẻ loài ba cột, loài chưa mở có ổ khoá (<a class="code" href="ideas.html#I-314">I-314</a>, <a class="code" href="ideas.html#I-315">I-315</a>)</div></div><ul><li><div class="sd-node m-p6"><div class="sd-top"><strong>Chi tiết loài</strong><span class="sd-moc">phase 6</span></div><div class="sd-note">Ba tab Chỉ số, Khắc chế, Cường hoá (<a class="code" href="ideas.html#I-316">I-316</a> đến <a class="code" href="ideas.html#I-319">I-319</a>); cường hoá bằng hạt giống, thăng hạng ở cấp 4 và 7 (<a class="code" href="decisions.html#D-077">D-077</a>)</div></div></li><li><div class="sd-node m-p6"><div class="sd-top"><strong>Bảng sao</strong><span class="sd-moc">phase 6</span></div><div class="sd-note">Ô nâng, cấp bảng sao, kỹ năng mang theo (<a class="code" href="decisions.html#D-084">D-084</a>, <a class="code" href="decisions.html#D-091">D-091</a>). Đặt chung trong tab Bầy thú để mọi việc làm quân mạnh lên nằm một chỗ (<a class="code" href="ideas.html#I-779">I-779</a>)</div></div></li></ul></li><li><div class="sd-node m-p6"><div class="sd-top"><strong>Nhiệm vụ (tab)</strong><span class="sd-moc">phase 6</span></div><div class="sd-note">(<a class="code" href="ideas.html#I-189">I-189</a>)</div></div></li><li><div class="sd-node m-p6"><div class="sd-top"><strong>Shop (tab)</strong><span class="sd-moc">phase 6</span></div><div class="sd-note">Bán item, đồ trang bị bằng tiền thắng trận (<a class="code" href="ideas.html#I-188">I-188</a>, <a class="code" href="ideas.html#I-202">I-202</a>). Chỉ thêm tab khi có đủ hàng để bán (<a class="code" href="ideas.html#I-780">I-780</a>)</div></div></li><li><div class="sd-node m-p6"><div class="sd-top"><strong>Hết thể lực</strong><span class="sd-moc">phase 6</span></div><div class="sd-note">Bảng nổi khi bấm vào trận mà không đủ thể lực (<a class="code" href="decisions.html#D-089">D-089</a>): còn bao lâu thì hồi</div></div></li><li><div class="sd-node m-p8"><div class="sd-top"><strong>Quà hằng ngày</strong><span class="sd-moc">phase 8</span></div><div class="sd-note">Nút nổi bên phải sảnh, không tự bật che màn hình, chấm báo chỉ khi có quà nhận ngay (<a class="code" href="ideas.html#I-186">I-186</a>, <a class="code" href="ideas.html#I-303">I-303</a>)</div></div></li><li><div class="sd-node m-p8"><div class="sd-top"><strong>Xem quảng cáo nhận thưởng</strong><span class="sd-moc">phase 8</span></div><div class="sd-note">Nút nổi bên phải sảnh, luôn tự nguyện (<a class="code" href="ideas.html#I-187">I-187</a>, <a class="code" href="ideas.html#I-583">I-583</a>)</div></div></li></ul></li></ul></li></ul></div>
+<h2 id="3-sanh-lon-dan-theo-phase"><a class="anchor" href="#3-sanh-lon-dan-theo-phase">#</a>3. Sảnh lớn dần theo phase</h2>
+<p>Chỗ nút Chơi tiếp giữ nguyên qua mọi phase (<a class="code" href="ideas.html#I-300">I-300</a>); mục mới chỉ thêm vào chỗ trống.</p>
+<div class="tw"><table><thead><tr><th>Mốc</th><th>Sảnh có thêm gì</th><th>Ý tưởng</th></tr></thead><tbody>
+<tr><td>Đã có</td><td>Tên game (tạm &quot;Bầy thú&quot;), dòng vùng và tổng sao, thẻ màn sắp chơi, đội mình, Chơi tiếp, Chọn màn, Cài đặt</td><td><a class="code" href="decisions.html#D-191">D-191</a></td></tr>
+<tr><td>Phase 4</td><td>Nền phòng bằng hình thật, quân làm trò khi chạm (ngủ gật khi để lâu), tên game ghép bằng đồ vật tí hon, nhạc</td><td><a class="code" href="ideas.html#I-751">I-751</a>, <a class="code" href="ideas.html#I-752">I-752</a></td></tr>
+<tr><td>Phase 6</td><td>Thanh trên: sao, xu, hạt giống, thể lực. Thanh tab dưới cùng, nút Chơi tiếp đứng ngay trên thanh tab</td><td><a class="code" href="ideas.html#I-301">I-301</a>, <a class="code" href="ideas.html#I-780">I-780</a></td></tr>
+<tr><td>Phase 8</td><td>Hai nút nổi bên phải: quà hằng ngày, xem quảng cáo nhận thưởng</td><td><a class="code" href="ideas.html#I-303">I-303</a></td></tr>
+<tr><td>Có vùng 2</td><td>Slideshow các vùng thay cho nút Chọn màn</td><td><a class="code" href="ideas.html#I-307">I-307</a>, <a class="code" href="ideas.html#I-309">I-309</a></td></tr>
+</tbody></table></div>
+<h2 id="4-nguyen-tac-cho-moi-man-hinh"><a class="anchor" href="#4-nguyen-tac-cho-moi-man-hinh">#</a>4. Nguyên tắc cho mọi màn hình</h2>
+<ul><li><strong>Vào trận nhanh:</strong> có ván dở thì một chạm, không có thì hai chạm (<a class="code" href="ideas.html#I-777">I-777</a>).</li><li><strong>Mỗi màn hình một nút chính:</strong> nút to nhất, nằm ở một phần ba dưới, trong tầm ngón cái (<a class="code" href="ideas.html#I-299">I-299</a>).</li><li><strong>Việc nhỏ thì dùng bảng nổi, không mở màn hình mới:</strong> đóng lại là về đúng chỗ cũ (<a class="code" href="ideas.html#I-302">I-302</a>). Nhiều bảng chồng nhau thì chỉ bảng trên cùng nhận chạm (<a class="code" href="ideas.html#I-632">I-632</a>).</li><li><strong>Không tự bật bảng che màn hình khi mở game</strong> (<a class="code" href="ideas.html#I-303">I-303</a>).</li><li><strong>Không làm màn hình rỗng:</strong> màn hình nào chưa có nội dung thật (shop chưa có hàng, nhiệm vụ chưa có) thì chưa có nút, không để khung &quot;sắp có&quot; (<a class="code" href="ideas.html#I-781">I-781</a>).</li></ul>
+<h2 id="5-con-de-ngo"><a class="anchor" href="#5-con-de-ngo">#</a>5. Còn để ngỏ</h2>
+<ul><li>Thanh tab ở phase 6 nên có mấy tab. Ý cũ là năm tab: Shop, Bầy thú, Đi, Nhiệm vụ, Thêm (<a class="code" href="ideas.html#I-301">I-301</a>). Ý mới là bắt đầu với ba tab Bầy thú, Đi, Nhiệm vụ; Cài đặt ở nút góc trên thay cho tab Thêm (<a class="code" href="ideas.html#I-780">I-780</a>).</li><li>Bảng sao đặt trong tab Bầy thú (<a class="code" href="ideas.html#I-779">I-779</a>) hay thành tab riêng.</li><li>Bảng trước trận có nên làm sớm, trước phase 6 (<a class="code" href="ideas.html#I-778">I-778</a>), hay cứ để bảng luật hiện trong trận như bây giờ.</li><li>Tên game và hình logo vẫn chờ chọn (<a class="code" href="ideas.html#I-101">I-101</a>).</li></ul>
+</main>
+<footer>Trang này sinh tự động từ doc/so-do-man-hinh.md. Nội dung chỉ sửa ở file gốc rồi chạy lại <code>node tools/gen-doc-html.js</code>.</footer>
+
+<!--dl-codes--><script>(function(){var cur="so-do-man-hinh.html";
+var re=/\b([ID])-(\d{3})\b/g,skip={A:1,SCRIPT:1,STYLE:1,TEXTAREA:1,INPUT:1,SELECT:1,OPTION:1};
+var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+for(var p=n.parentNode;p&&p!==document.body;p=p.parentNode){if(skip[p.nodeName]||(p.classList&&p.classList.contains('dl-bar')))return NodeFilter.FILTER_REJECT;}
+re.lastIndex=0;return re.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP;}});
+var list=[];while(w.nextNode())list.push(w.currentNode);
+list.forEach(function(n){var s=n.nodeValue,f=document.createDocumentFragment(),last=0,m;re.lastIndex=0;
+while((m=re.exec(s))){f.appendChild(document.createTextNode(s.slice(last,m.index)));
+var page=m[1]==='I'?'ideas.html':'decisions.html',a=document.createElement('a');
+a.href=(page===cur?'':page)+'#'+m[0];a.className='dl-code';a.textContent=m[0];f.appendChild(a);last=re.lastIndex;}
+f.appendChild(document.createTextNode(s.slice(last)));n.parentNode.replaceChild(f,n);});
+// Tìm mọi trang
+var q=document.getElementById('dl-q'),box=document.getElementById('dl-res');if(!q)return;
+var norm=function(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase();};
+var esc=function(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+var idx=null,loading=false,sel=-1,waiting=[];
+function load(cb){if(idx)return cb();waiting.push(cb);if(loading)return;loading=true;var sc=document.createElement('script');sc.src='search-index.js';
+sc.onload=function(){idx=(window.DOC_INDEX||[]).map(function(r){return{p:r[0],t:r[1],h:r[2],a:r[3],x:r[4],n:norm(r[1]+' '+r[2]+' '+r[4])};});var w=waiting;waiting=[];w.forEach(function(f){f();});};
+sc.onerror=function(){box.innerHTML='<div class="none">Chưa có dữ liệu tìm kiếm. Chạy node tools/gen-doc-html.js.</div>';box.classList.add('open');};document.head.appendChild(sc);}
+// norm từng ký tự để vị trí trong chữ không dấu khớp với chữ gốc
+function normEach(text){var out='';for(var i=0;i<text.length;i++){var c=norm(text[i]);out+=c.length===1?c:(c[0]||' ');}return out;}
+function mark(text,words){var nt=normEach(text),on=new Array(text.length).fill(false);
+words.forEach(function(w){var i=nt.indexOf(w);while(i>=0){for(var k=i;k<i+w.length;k++)on[k]=true;i=nt.indexOf(w,i+w.length);}});
+var out='',open=false;for(var i=0;i<text.length;i++){if(on[i]&&!open){out+='<mark>';open=true;}if(!on[i]&&open){out+='</mark>';open=false;}out+=esc(text[i]);}
+return out+(open?'</mark>':'');}
+function snip(x,w){var i=normEach(x).indexOf(w[0]);var a=Math.max(0,i-60);return(a>0?'…':'')+x.slice(a,a+200)+(x.length>a+200?'…':'');}
+function run(){var v=norm(q.value.trim());if(v.length<2){box.classList.remove('open');return;}
+load(function(){var words=v.split(/\s+/).filter(Boolean);var res=[];
+for(var i=0;i<idx.length&&res.length<40;i++){var r=idx[i],ok=true;for(var j=0;j<words.length;j++){if(r.n.indexOf(words[j])<0){ok=false;break;}}if(ok)res.push(r);}
+sel=-1;box.innerHTML=res.length?res.map(function(r){var s=snip(r.x,words);
+return '<a href="'+r.p+(r.a?'#'+r.a:'')+'"><div class="p">'+esc(r.t)+(r.h?' · '+esc(r.h):'')+'</div><div class="x">'+mark(s,words)+'</div></a>';}).join('')
+:'<div class="none">Không thấy. Thử gõ ít chữ hơn.</div>';box.classList.add('open');});}
+q.addEventListener('input',run);q.addEventListener('focus',function(){load(function(){});if(q.value)run();});
+q.addEventListener('keydown',function(e){var items=box.querySelectorAll('a');if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();
+sel=Math.max(0,Math.min(items.length-1,sel+(e.key==='ArrowDown'?1:-1)));items.forEach(function(a,i){a.classList.toggle('sel',i===sel);});if(items[sel])items[sel].scrollIntoView({block:'nearest'});}
+else if(e.key==='Enter'&&items.length){(items[sel>=0?sel:0]).click();}else if(e.key==='Escape'){box.classList.remove('open');q.blur();}});
+document.addEventListener('click',function(e){if(!e.target.closest('.dl-find'))box.classList.remove('open');});
+document.addEventListener('keydown',function(e){if(e.key==='/'&&document.activeElement.tagName!=='INPUT'&&document.activeElement.tagName!=='TEXTAREA'){e.preventDefault();q.focus();}});
+})();</script><!--/dl-codes-->
+</body>
+</html>

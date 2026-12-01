@@ -42,6 +42,7 @@ const PAGES = [
   ['toi-uu-mobile.md', 'toi-uu-mobile.html'],
   ['prompt-hinh-quan.md', 'prompt-hinh-quan.html'],
   ['hinh-anh-vung-1.md', 'hinh-anh-vung-1.html'],
+  ['so-do-man-hinh.md', 'so-do-man-hinh.html'],
 ];
 
 const STATUS = {
@@ -150,15 +151,61 @@ function list(lines, ctx) {
   return html;
 }
 
+// ---------- Sơ đồ màn hình (doc/so-do-man-hinh.md) ----------
+// Mỗi mục danh sách viết: "Tên · mốc · ghi chú". Mốc quyết định màu ô: "đã có", "sớm", "phase 4", "phase 6",
+// "phase 7", "phase 8", "vùng 2" (khi có vùng 2). Ghi chú có thể bỏ trống.
+const MOC = [
+  ['đã có', 'm-co', 'Đã có trong game'],
+  ['sớm', 'm-som', 'Làm được sớm, trước phase 4'],
+  ['phase 4', 'm-p4', 'Phase 4: hình và tiếng'],
+  ['phase 6', 'm-p6', 'Phase 6: giữ chân lớp 1'],
+  ['phase 7', 'm-p7', 'Phase 7: phát hành thử'],
+  ['phase 8', 'm-p8', 'Phase 8: giữ chân lớp 2'],
+  ['vùng 2', 'm-v2', 'Khi có vùng 2'],
+];
+function nodeParts(text, ctx) {
+  const [name, moc = '', ...rest] = text.split(' · ');
+  const key = moc.trim().toLowerCase();
+  const m = MOC.find(([k]) => key.startsWith(k));
+  return { name: inline(name.trim(), ctx), moc: inline(moc.trim(), ctx), cls: m ? m[1] : 'm-none', note: inline(rest.join(' · ').trim(), ctx) };
+}
+function legendHtml(items) {
+  const used = new Set(items.map(it => it.cls));
+  return `<div class="sd-legend">${MOC.filter(([, c]) => used.has(c)).map(([, c, t]) => `<span class="sd-key ${c}">${esc(t)}</span>`).join('')}</div>`;
+}
+function treeHtml(lines, ctx) {
+  const parts = lines.map(l => nodeParts(l.text, ctx));
+  let i = 0;
+  function walk(level) {
+    let out = '<ul>';
+    while (i < lines.length && lines[i].indent >= level) {
+      if (lines[i].indent > level) { out = out.replace(/<\/li>$/, '') + walk(lines[i].indent) + '</li>'; continue; }
+      const p = parts[i];
+      out += `<li><div class="sd-node ${p.cls}"><div class="sd-top"><strong>${p.name}</strong>${p.moc ? `<span class="sd-moc">${p.moc}</span>` : ''}</div>${p.note ? `<div class="sd-note">${p.note}</div>` : ''}</div></li>`;
+      i++;
+    }
+    return out + '</ul>';
+  }
+  let html = '';
+  while (i < lines.length) html += walk(lines[i].indent);
+  return legendHtml(parts) + `<div class="sd-tree">${html}</div>`;
+}
+function flowHtml(lines, ctx) {
+  const parts = lines.map(l => nodeParts(l.text, ctx));
+  return `<div class="sd-flow">${parts.map(p => `<div class="sd-step ${p.cls}"><strong>${p.name}</strong>${p.note ? `<span>${p.note}</span>` : ''}</div>`).join('<div class="sd-arrow" aria-hidden="true">→</div>')}</div>`;
+}
+
 function render(md, ctx) {
   const L = md.replace(/\r\n/g, '\n').split('\n');
   const out = [], toc = [], used = {};
   let title = '';
-  let i = 0, asCards = false;
+  let i = 0, asCards = false, asDiagram = '';
   while (i < L.length) {
     const line = L[i];
     if (!line.trim()) { i++; continue; }
     if (line.trim() === '<!--the-loai-->') { asCards = true; i++; continue; }
+    // <!--so-do--> trước một danh sách lồng nhau: vẽ thành cây màn hình; <!--luong-->: vẽ thành chuỗi ô có mũi tên
+    if (line.trim() === '<!--so-do-->' || line.trim() === '<!--luong-->') { asDiagram = line.trim().slice(4, -3); i++; continue; }
     if (/^<!--[^]*-->$/.test(line.trim())) { i++; continue; } // dòng chỉ có chú thích (dấu để script ghi đè một đoạn, ví dụ <!--ket-qua--> ở can-bang.md): không hiện ra trang
     if (line.startsWith('```')) {
       const buf = []; i++;
@@ -188,7 +235,8 @@ function render(md, ctx) {
         else buf[buf.length - 1].text += ' ' + L[i].trim();
         i++;
       }
-      out.push(list(buf, ctx)); continue;
+      out.push(asDiagram === 'so-do' ? treeHtml(buf, ctx) : asDiagram === 'luong' ? flowHtml(buf, ctx) : list(buf, ctx));
+      asDiagram = ''; continue;
     }
     if (line.startsWith('>')) {
       const buf = [];
@@ -257,6 +305,27 @@ details.toc a{text-decoration:none}
 .filter input{flex:1;min-width:180px}.filter .n{color:var(--muted);font-size:14px}
 .hide{display:none}
 footer{max-width:90%;margin:0 auto;padding:0 16px 32px;color:var(--muted);font-size:13px}
+.m-co{--mc:#2f8f3a;--mb:#dff2df}.m-som{--mc:#2a78d6;--mb:#dbe9fb}.m-p4{--mc:#7b52c9;--mb:#ebe3fb}.m-p6{--mc:#c27a00;--mb:#fdecc8}
+.m-p7{--mc:#11868f;--mb:#d4f0f1}.m-p8{--mc:#c23b3b;--mb:#f8dcdc}.m-v2{--mc:#7d786c;--mb:#ebe8e0}.m-none{--mc:var(--line);--mb:var(--panel)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(.m-co,.m-som,.m-p4,.m-p6,.m-p7,.m-p8,.m-v2){--mb:color-mix(in srgb,var(--mc) 22%,var(--panel))}
+:root:not([data-theme="light"]) .m-co{--mc:#5fbf68}:root:not([data-theme="light"]) .m-som{--mc:#5598e7}:root:not([data-theme="light"]) .m-p4{--mc:#a585e8}
+:root:not([data-theme="light"]) .m-p6{--mc:#e0a030}:root:not([data-theme="light"]) .m-p7{--mc:#3cb7bf}:root:not([data-theme="light"]) .m-p8{--mc:#e87070}:root:not([data-theme="light"]) .m-v2{--mc:#a5a39b}}
+.sd-legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:12px 0;font-size:14px}
+.sd-key{display:inline-flex;align-items:center;gap:6px}.sd-key::before{content:'';width:14px;height:14px;border-radius:4px;background:var(--mb);border:2px solid var(--mc)}
+.sd-tree{--sl:color-mix(in srgb,var(--muted) 60%,var(--bg))}.sd-tree ul{list-style:none;margin:0;padding:0}
+.sd-tree ul ul{margin-left:14px;padding-left:18px;border-left:2px solid var(--sl)}
+.sd-tree li{position:relative;margin:8px 0;padding:0}
+.sd-tree ul ul>li::before{content:'';position:absolute;left:-18px;top:22px;width:16px;border-top:2px solid var(--sl)}
+.sd-tree ul ul>li:last-child::after{content:'';position:absolute;left:-20px;top:24px;bottom:-8px;border-left:2px solid var(--bg)}
+.sd-node{max-width:640px;background:var(--mb);border:1px solid var(--line);border-left:6px solid var(--mc);border-radius:8px;padding:6px 12px}
+.sd-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.sd-moc{font-size:13px;font-weight:600;color:var(--mc);white-space:nowrap}
+.sd-note{font-size:14px;color:var(--muted);line-height:1.45;margin-top:2px}
+.sd-flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px;margin:14px 0}
+.sd-step{flex:1 1 130px;max-width:220px;background:var(--mb);border:1px solid var(--line);border-top:6px solid var(--mc);border-radius:8px;padding:8px 10px;display:flex;flex-direction:column;gap:2px}
+.sd-step span{font-size:13px;color:var(--muted);line-height:1.4}
+.sd-arrow{align-self:center;font-size:22px;color:var(--muted)}
+@media (max-width:600px){.sd-tree ul ul{margin-left:6px;padding-left:12px}.sd-tree ul ul>li::before{left:-12px;width:10px}.sd-tree ul ul>li:last-child::after{left:-14px}.sd-step{max-width:none}}
 @media (max-width:700px){main,footer{max-width:none}}
 @media (max-width:600px){body{font-size:15px}h1{font-size:24px}h2{font-size:20px}table{font-size:14px}th,td{padding:6px 8px}}
 `;
