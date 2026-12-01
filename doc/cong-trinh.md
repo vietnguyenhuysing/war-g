@@ -4,7 +4,7 @@ Trang này gom mọi loại công trình (nhà) của game: mỗi loại làm g�
 
 ## 1. Luật chung: qua vùng khác chỉ đổi hình (D-055)
 
-Mỗi loại công trình có **một bộ chức năng và chỉ số cố định ở mọi vùng**. Sang vùng mới, công trình chỉ đổi hình: nhà lớn ở trong bếp là cái tủ lạnh, ra công viên là thứ khác, nhưng vẫn 90 máu, 3.000 lương thực mỗi lượt, gọi được quân như nhau.
+Mỗi loại công trình có **một bộ chức năng và chỉ số cố định ở mọi vùng**. Sang vùng mới, công trình chỉ đổi hình: nhà lớn ở trong bếp là cái tủ lạnh, ra công viên là thứ khác, nhưng vẫn 70 máu, 3.000 lương thực mỗi lượt, gọi được quân như nhau.
 
 Vì sao đây là luật tốt:
 
@@ -31,9 +31,9 @@ Số là đề xuất, chưa chốt, trừ dòng xăng mỗi lượt đã chốt
 | Chỉ số | Nhà nhỏ | Nhà to | Nhà lớn | Nhà cứu thương | Nhà phòng thủ | Nguồn xăng |
 |---|---|---|---|---|---|---|
 | Có từ | Vùng 1, màn 1 | Vùng 1, màn 2 | Vùng 1, màn 1 | Phase 5 | Phase 5 | Vùng 1, màn 3, cùng lúc có xăng (D-074) |
-| Máu (hết thì đổi chủ) | 45 | 60 | 90 | 45 | 90 | 45 |
+| Máu (hết thì đổi chủ; D-202) | 35 | 50 | 70 | 45 (chưa đổi) | 90 (chưa đổi) | 35 |
 | Kiến (30 con) chiếm mất | 2 lượt | 2 lượt | 3 lượt | 2 lượt | 3 lượt | 2 lượt |
-| Chuột (15 con) chiếm mất | 3 lượt | 4 lượt | 6 lượt | 3 lượt | 6 lượt | 3 lượt |
+| Chuột (20 con) chiếm mất | 2 lượt | 3 lượt | 4 lượt | 3 lượt | 5 lượt | 2 lượt |
 | Lương thực mỗi lượt | 1.000 | 2.000 | 3.000 | 0 | 0 | 0 |
 | Xăng cộng vào kho chung mỗi vòng (từ vùng 1 màn 3, D-058, D-063, D-072) | 0 | 0 | 10 | 0 | 0 | 20 |
 | Thủ cộng cho đơn vị mặt đất đứng trên | +10 | +20 | +30 | +10 | +40 | +10 |

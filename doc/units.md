@@ -147,7 +147,7 @@ Bộ binh khắc chế ở mức yếu, quân chuyên dụng ở mức mạnh. N
 Cách đặt số (I-357):
 
 - **Tổng máu giữ quanh 240 đến 360** để các con số trong bảng sát thương so được với nhau bằng mắt. Khác biệt giữa các binh chủng nằm ở số con, lớp giáp và vũ khí, không nằm ở tổng máu.
-- **Bộ binh đông con thì chiếm nhà nhanh.** Bộ binh súng 30 con chiếm nhà nhỏ 45 máu (I-327) mất 2 lượt; bộ binh chống giáp 15 con mất 3 lượt. Đây là lý do vẫn cần gọi bộ binh súng dù nó yếu.
+- **Bộ binh đông con thì chiếm nhà nhanh.** Bộ binh súng 30 con chiếm nhà nhỏ 35 máu (D-202) mất 2 lượt; bộ binh chống giáp 15 con mất 3 lượt. Đây là lý do vẫn cần gọi bộ binh súng dù nó yếu.
 - **Giá** theo thang nhỏ hiện tại (quân rẻ nhất giá 1, nhà cho 1 đến 3 lương thực mỗi lượt). Nếu nhân nền kinh tế lên 10 lần (I-281) thì nhân mọi giá lên 10.
 - **Né:** xe trinh sát né cao nhất (10%) nên giáp nhẹ và đánh xe yếu. Theo bảng của D-019, tỷ lệ gốc 10% cho tỷ lệ né thực tế khoảng 27%; gốc 1% đến 2% gần như không ai thấy né.
 

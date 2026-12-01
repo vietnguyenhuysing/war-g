@@ -94,31 +94,31 @@ Tiêu chí:
 
 <!--ket-qua-->
 
-Lần chạy gần nhất: 2026-11-29, 80 ván mỗi bản. **3/23 bản đạt mục tiêu.**
+Lần chạy gần nhất: 2026-12-01, 40 ván mỗi bản. **1/23 bản đạt mục tiêu.**
 
 | Màn | Bản | Bản đồ | Mức máy | Thắng | Thua | Hoà (hết lượt) | Vòng ngã ngũ | Vòng khi thắng | Đạt |
 |---|---|---|---|---|---|---|---|---|---|
-| 2 | Thường | bản đồ thường | 1 | 100% | 0% | 0% | 6.5 | 15.5 | ✗ dễ quá |
-| 3 | Thường | bản đồ thường | 1 | 100% | 0% | 0% | 10.7 | 18.0 | ✗ dễ quá |
-| 4 | Thường | bản đồ thường | 2 | 95% | 3% | 3% | 13.7 | 31.7 | ✗ dài quá |
-| 4 | Khó | bản đồ riêng | 2 | 95% | 1% | 4% | 11.1 | 32.5 | ✗ dễ quá, dài quá |
-| 4 | Siêu khó | bản đồ riêng | 1 | 44% | 29% | 28% | 35.2 | 45.0 | ✗ hoà nhiều, dài quá |
-| 5 | Thường | bản đồ thường | 2 | 85% | 0% | 15% | 15.1 | 30.2 | ✗ hoà nhiều, dài quá |
-| 5 | Khó | bản đồ riêng | 1 | 68% | 0% | 33% | 29.2 | 49.5 | ✗ khó quá, hoà nhiều, dài quá |
-| 5 | Siêu khó | bản đồ riêng | 2 | 48% | 0% | 53% | 32.0 | 51.9 | ✗ hoà nhiều, dài quá |
-| 6 | Thường | bản đồ thường | 2 | 89% | 11% | 0% | - | 11.0 | ✓ |
-| 6 | Khó | bản đồ riêng | 1 | 81% | 19% | 0% | - | 11.0 | ✓ |
-| 6 | Siêu khó | bản đồ riêng | 2 | 49% | 51% | 0% | - | 13.0 | ✓ |
-| 7 | Thường | bản đồ thường | 3 | 44% | 56% | 0% | - | 7.0 | ✗ khó quá |
-| 7 | Khó | bản đồ riêng | 3 | 39% | 61% | 0% | - | 6.9 | ✗ khó quá |
-| 7 | Siêu khó | bản đồ riêng | 3 | 5% | 95% | 0% | - | 6.8 | ✗ khó quá |
+| 2 | Thường | bản đồ thường | 1 | 100% | 0% | 0% | 5.0 | 14.3 | ✗ dễ quá |
+| 3 | Thường | bản đồ thường | 1 | 100% | 0% | 0% | 11.2 | 18.6 | ✗ dễ quá |
+| 4 | Thường | bản đồ thường | 2 | 98% | 0% | 3% | 11.2 | 33.4 | ✗ dễ quá, dài quá |
+| 4 | Khó | bản đồ riêng | 2 | 70% | 15% | 15% | 13.4 | 35.0 | ✗ khó quá, hoà nhiều, dài quá |
+| 4 | Siêu khó | bản đồ riêng | 1 | 60% | 23% | 18% | 30.2 | 38.5 | ✗ hoà nhiều, dài quá |
+| 5 | Thường | bản đồ thường | 2 | 100% | 0% | 0% | 11.7 | 28.4 | ✗ dễ quá, dài quá |
+| 5 | Khó | bản đồ riêng | 1 | 73% | 0% | 28% | 25.3 | 43.7 | ✗ khó quá, hoà nhiều, dài quá |
+| 5 | Siêu khó | bản đồ riêng | 2 | 83% | 0% | 18% | 32.2 | 54.2 | ✗ dễ quá, hoà nhiều, dài quá |
+| 6 | Thường | bản đồ thường | 2 | 88% | 13% | 0% | - | 11.0 | ✓ |
+| 6 | Khó | bản đồ riêng | 1 | 55% | 45% | 0% | - | 11.0 | ✗ khó quá |
+| 6 | Siêu khó | bản đồ riêng | 2 | 33% | 68% | 0% | - | 13.0 | ✗ khó quá |
+| 7 | Thường | bản đồ thường | 3 | 45% | 55% | 0% | - | 7.1 | ✗ khó quá |
+| 7 | Khó | bản đồ riêng | 3 | 38% | 63% | 0% | - | 7.1 | ✗ khó quá |
+| 7 | Siêu khó | bản đồ riêng | 3 | 8% | 93% | 0% | - | 6.7 | ✗ khó quá |
 | 8 | Thường | bản đồ thường | 3 | 0% | 0% | 100% | - | - | ✗ khó quá, hoà nhiều |
 | 8 | Khó | bản đồ riêng | 3 | 0% | 0% | 100% | - | - | ✗ khó quá, hoà nhiều |
 | 8 | Siêu khó | bản đồ riêng | 3 | 0% | 0% | 100% | - | - | ✗ khó quá, hoà nhiều |
-| 9 | Thường | bản đồ thường | 2 | 95% | 1% | 4% | 27.6 | 36.7 | ✗ dài quá |
-| 9 | Khó | bản đồ riêng | 2 | 76% | 3% | 21% | 33.8 | 41.9 | ✗ hoà nhiều, dài quá |
-| 9 | Siêu khó | bản đồ riêng | 3 | 56% | 5% | 39% | 27.7 | 48.8 | ✗ hoà nhiều, dài quá |
+| 9 | Thường | bản đồ thường | 2 | 98% | 0% | 3% | 26.2 | 34.1 | ✗ dễ quá, dài quá |
+| 9 | Khó | bản đồ riêng | 2 | 78% | 3% | 20% | 32.8 | 41.9 | ✗ hoà nhiều, dài quá |
+| 9 | Siêu khó | bản đồ riêng | 3 | 65% | 0% | 35% | 30.8 | 51.5 | ✗ dễ quá, hoà nhiều, dài quá |
 | 10 | Thường | bản đồ thường | 3 | 0% | 100% | 0% | - | - | ✗ khó quá |
-| 10 | Khó | tạm dùng bản đồ thường | 3 | 0% | 96% | 4% | - | - | ✗ khó quá |
-| 10 | Siêu khó | tạm dùng bản đồ thường | 3 | 0% | 98% | 3% | - | - | ✗ khó quá |
+| 10 | Khó | tạm dùng bản đồ thường | 3 | 0% | 100% | 0% | - | - | ✗ khó quá |
+| 10 | Siêu khó | tạm dùng bản đồ thường | 3 | 0% | 100% | 0% | - | - | ✗ khó quá |
 <!--/ket-qua-->

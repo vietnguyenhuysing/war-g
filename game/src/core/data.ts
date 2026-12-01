@@ -75,10 +75,10 @@ export const TERRAIN: Record<TerrainId, TerrainDef> = {
 export type BuildingKind = 'nho' | 'to' | 'lon' | 'xang';
 export interface BuildingDef { name: string; icon: string; hp: number; food: number; fuel: number; thu: number; heal: number; build: boolean }
 export const BUILDING: Record<BuildingKind, BuildingDef> = {
-  nho: { name: 'Nhà nhỏ', icon: '🏠', hp: 45, food: 1000, fuel: 0, thu: 10, heal: 2, build: false },
-  to: { name: 'Nhà to', icon: '🏡', hp: 60, food: 2000, fuel: 0, thu: 20, heal: 2, build: true },
-  lon: { name: 'Nhà lớn', icon: '🏰', hp: 90, food: 3000, fuel: 10, thu: 30, heal: 2, build: true },
-  xang: { name: 'Nguồn xăng', icon: '⛽', hp: 45, food: 0, fuel: 20, thu: 10, heal: 2, build: false },
+  nho: { name: 'Nhà nhỏ', icon: '🏠', hp: 35, food: 1000, fuel: 0, thu: 10, heal: 2, build: false },
+  to: { name: 'Nhà to', icon: '🏡', hp: 50, food: 2000, fuel: 0, thu: 20, heal: 2, build: true },
+  lon: { name: 'Nhà lớn', icon: '🏰', hp: 70, food: 3000, fuel: 10, thu: 30, heal: 2, build: true },
+  xang: { name: 'Nguồn xăng', icon: '⛽', hp: 35, food: 0, fuel: 20, thu: 10, heal: 2, build: false },
 };
 
 export const RULES = {

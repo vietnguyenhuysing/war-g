@@ -86,7 +86,7 @@ Ba chỉ số này không tính bằng phần trăm. Mức tối đa đặt cho 
 
 | Chỉ số | Tối đa | Cao nhất hiện nay | Vì sao chọn số này |
 |---|---|---|---|
-| Số con | 30 | 30 (kiến) | Chiếm nhà mỗi lượt trừ đúng số con (D-052). Với tối đa 30 con, nhà nhỏ 45 máu vẫn mất ít nhất 2 lượt (D-030). 30 hình nhỏ cũng là mức còn nhìn rõ trên một ô màn hình điện thoại |
+| Số con | 30 | 30 (kiến) | Chiếm nhà mỗi lượt trừ đúng số con (D-052). Với tối đa 30 con, nhà nhỏ 35 máu vẫn mất ít nhất 2 lượt (D-030, D-202). 30 hình nhỏ cũng là mức còn nhìn rõ trên một ô màn hình điện thoại |
 | Tổng máu | 600 | 400 (gấu mèo) | Trần cho đơn vị thường. Trùm được vượt trần: trùm vùng 1 có 750 (D-067), nhìn thanh máu dài hơn hẳn là biết trùm. Các vùng sau khó lên nhờ đông quân, luật mới và địa hình, không nhờ phình máu, để bảng khắc chế lúc nào cũng còn đúng |
 | Sức đánh khi đủ quân (số con x Công) | 300 | 255 (chuột) | Bản trước đề xuất 220, nhưng chuột đã lên 255 (D-053) nên nâng lên 300, dư khoảng 18% cho cường hoá. Trần 300 không còn tự chặn việc hạ trọn một đơn vị trong một đòn (xe tăng 300 sức đánh đánh xe jeep là hạ trọn), nên điều đó soát theo từng cặp khắc chế khi đặt số cho từng loài |
 
@@ -157,12 +157,12 @@ Giả lập bằng tools/sim-loai.js (đủ quân, đứng trên sàn, có né, 
 - **Xe jeep vẫn là sát thủ bộ binh:** sóc đánh trước thắng chuột 99%, chó thắng chuột 100%.
 - **Không đòn nào hạ trọn một đơn vị đầy máu.** Đòn đau nhất: chó đánh bồ câu 90%, vẹt nhỏ đánh bồ câu 88%, mèo đánh sóc 87%.
 
-Chiếm nhà theo số nháp (nhà nhỏ 45 máu, nhà to 60, nhà lớn 90, I-327), khi đội đủ quân. Mỗi lượt trừ máu nhà đúng bằng số con, không có hệ số riêng (D-052):
+Chiếm nhà theo số hiện nay (nhà nhỏ 35 máu, nhà to 50, nhà lớn 70, D-202; trước là 45, 60, 90 theo I-327), khi đội đủ quân. Mỗi lượt trừ máu nhà đúng bằng số con, không có hệ số riêng (D-052):
 
 | Đội | Nhà nhỏ | Nhà to | Nhà lớn |
 |---|---|---|---|
 | Kiến (30 con) | 2 lượt | 2 lượt | 3 lượt |
-| Chuột (15 con) | 3 lượt | 4 lượt | 6 lượt |
+| Chuột (15 con) | 3 lượt | 4 lượt | 5 lượt |
 
 Kiến và chuột đánh nhau (giả lập bằng tools/sim-kien-chuot.js, I-463): đấu tay đôi chuột luôn thắng; chuột ra đòn trước thì hạ được khoảng 2 đội kiến liên tiếp; 3 đội kiến cùng đánh một lượt thì hạ được chuột 99% số lần. Cách chơi kiến là bu đông, không đánh tay đôi.
 
@@ -170,7 +170,7 @@ Kiến và chuột đánh nhau (giả lập bằng tools/sim-kien-chuot.js, I-46
 
 | Binh chủng | Đặc điểm |
 |---|---|
-| Bộ binh | Đơn vị duy nhất chiếm được nhà. Đông cá thể nên chiếm nhanh: nhà nhỏ 45 máu mất 2 lượt (I-327) |
+| Bộ binh | Đơn vị duy nhất chiếm được nhà. Đông cá thể nên chiếm nhanh: nhà nhỏ 35 máu mất 2 lượt (D-202) |
 | Xe jeep | Nhanh nhất mặt đất, né cao nhất. Súng máy bắn được cả quân bay |
 | Xe tăng | Trâu nhất, đánh xe mạnh nhất, xuyên che chắn nên moi được bộ binh trong nhà. Không bắn được quân bay (I-429) |
 | Trực thăng | Bay qua đồ đạc, nước. Khắc xe tăng. Không được che chắn của ô |

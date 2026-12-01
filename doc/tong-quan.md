@@ -144,7 +144,7 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Màn 4 có thêm nhà to vô chủ ở (2,11) | D-128 |
 | Công cụ vẽ bản đồ ở http://localhost:5174 (nút "editor" trong khung trình duyệt) | D-129 |
 | Game chạy tiết kiệm điện: chỉ vẽ khi có thay đổi, tối đa 30 khung mỗi giây, tự lưu ván; mở lại vào đúng ván dở | D-115 |
-| Bấm "Kết thúc lượt" khi còn quân chưa đi: câu nhắc kèm bàn tay chọc vào từng quân đó; bấm lần nữa thì sang lượt | D-203 |
+| Bấm "Kết thúc lượt" khi còn quân chưa đi: câu nhắc kèm bàn tay chọc vào từng quân đó, quân ngoài khung nhìn có mũi tên ở mép (chạm thì tới quân đó); bấm lần nữa thì sang lượt | D-203, D-204 |
 | Core game: một ván trọn vẹn trên bản đồ màn 4 vùng 1, hai người chơi chung máy | D-112 |
 | Bản đồ lớn hơn màn hình, kéo để cuộn; khung nhìn khoảng 8 x 11 ô; màn 4 core game là 12 x 16 | D-113 |
 | Công cụ vẽ bản đồ (game/editor.html); mỗi màn một file trong game/maps/ | D-114 |
@@ -159,6 +159,7 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Không kết thúc sớm: phải chiếm hết mới thắng (đã thay bởi D-182: hết đường gỡ là thua) | D-018, D-182 |
 | Chỉ bộ binh chiếm được nhà | D-026 (thay D-022) |
 | Chiếm theo game gốc: chiếm là lệnh riêng, mỗi lượt trừ máu nhà bằng số cá thể, rời đi thì nhà đầy lại | D-027 |
+| Máu nhà: nhỏ 35, to 50, lớn 70, nguồn xăng 35 | D-202 |
 | Nhà chiếm xong thì đổi chủ và đầy máu lại ngay; nhà đang bị chiếm dở vẫn cho tài nguyên | D-024, D-025 |
 | ~~Nhà nào gọi được quân là tuỳ cấu hình của nhà đó~~ (đã thay bởi D-056) | D-023 |
 | Đơn vị đứng trên nhà mình được hồi máu, tốn một phần giá đơn vị | D-028, D-029 |

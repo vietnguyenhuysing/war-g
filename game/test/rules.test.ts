@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { BUILDING } from '../src/core/data';
 import { newGame } from '../src/core/maps';
 import { testGame } from './ban-do-bai-thu';
 import { approachTiles, attack, buildingAt, buy, capture, checkWin, endTurn, forecast, moveCost, moveUnit, pathTo, reachable, sightOf, canSee, sp, soCon, spawn, State, threatOf, unitAt } from '../src/core/rules';
@@ -82,7 +83,7 @@ describe('chiếm nhà, gọi quân, lượt', () => {
     const s = blank();
     const k = spawn(s, 'kien', 'trong-nha', 2, 2);
     capture(s, k);
-    expect(buildingAt(s, 2, 2)!.hp).toBe(15);
+    expect(buildingAt(s, 2, 2)!.hp).toBe(BUILDING.nho.hp - 30); // kiến 30 con trừ 30
     endTurn(s); endTurn(s);
     capture(s, k);
     expect(buildingAt(s, 2, 2)!.owner).toBe('trong-nha');
@@ -93,7 +94,7 @@ describe('chiếm nhà, gọi quân, lượt', () => {
     capture(s, k);
     endTurn(s); endTurn(s);
     moveUnit(s, k, 2, 3);
-    expect(buildingAt(s, 2, 2)!.hp).toBe(45);
+    expect(buildingAt(s, 2, 2)!.hp).toBe(BUILDING.nho.hp);
   });
   it('chiếm nốt nhà cuối cùng thì thắng', () => {
     const s = blank();
