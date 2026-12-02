@@ -33,6 +33,8 @@ const TIP_HOLD_MS = 1000; // giữ ngón tay trên một ô chừng này thì hi
 export const ART_KEY = 'bay-thu-hinh-thu'; // '0' khi người chơi tắt hình thử ở Cài đặt của sảnh (mặc định bật). Danh sách hình: scene/art.ts
 const THREAT_KEY = 'bay-thu-vung-nguy-hiem'; // '1' khi người chơi bật hiện vùng nguy hiểm của địch (I-660)
 export const MODE_KEY = 'bay-thu-che-do'; // 'may' hoặc 'hai-nguoi': lần chọn gần nhất ở menu ⋯
+const BLINK_MS = 600; // một nhịp xanh đỏ của thanh máu dự báo (D-210)
+const BLINKS = 6; // nháy chừng này nhịp rồi đứng ở màu đỏ, để vòng vẽ được nghỉ (D-115)
 const IDLE_MS = 600; // không có thao tác quá lâu chừng này thì vòng vẽ nghỉ (I-641)
 const SLIDE_STEP_MS = 90; // quân trượt qua một ô mất chừng này (I-668)
 const SLIDE_MAX_MS = 600; // đường dài thì đi nhanh hơn để tổng thời gian không quá chừng này
@@ -631,6 +633,7 @@ export class BattleScene extends Phaser.Scene {
   update() {
     if (this.slide) { this.wake(); this.stepSlide(); }
     if (this.handTween) this.wake(); // bàn tay dắt tay đang nhún (D-159)
+    if (this.blinkTween) this.wake(); // thanh máu dự báo đang nháy (D-210)
     if (this.cameras.main.panEffect.isRunning) this.wake(); // khung nhìn đang lướt tới quân chưa đi (D-205)
     if (this.arrows.length) this.placeArrows(); // mũi tên chỉ quân chưa đi chạy theo khung nhìn (D-204)
     if (!this.input.activePointer.isDown && performance.now() - this.lastActive > IDLE_MS) this.game.loop.sleep();
@@ -681,6 +684,8 @@ export class BattleScene extends Phaser.Scene {
     this.sight = sightOf(this.s, this.viewer); // sương mù: các ô người chơi đang thấy (null là thấy hết)
     this.handTween?.remove();
     this.handTween = null;
+    this.blinkTween?.remove();
+    this.blinkTween = null;
     this.layer?.destroy();
     this.board?.destroy();
     this.board = this.add.container(0, 0);
@@ -802,7 +807,8 @@ export class BattleScene extends Phaser.Scene {
       for (const [r, a] of [[TILE * 1.3, 0.07], [TILE * 0.85, 0.09]] as const) // nhạt thôi: nhiều quân đứng gần nhau thì quầng cộng dồn
         this.addB(this.add.circle(px + TILE / 2, py + TILE / 2, r, 0xffe2a0, a).setBlendMode(Phaser.BlendModes.ADD));
     }
-    for (const u of s.units) if (this.seen(u)) this.drawUnit(u, targets.includes(u), m.k === 'target' && m.pick === u);
+    const losses = this.forecastLosses();
+    for (const u of s.units) if (this.seen(u)) this.drawUnit(u, targets.includes(u), m.k === 'target' && m.pick === u, losses.has(u));
     if (m.k === 'select') { // viền cam: địch ở xa, chạm vào thì quân tự đi tới đánh (I-666)
       for (const uid of m.soon.keys()) {
         const e = s.units.find(x => x.uid === uid);
@@ -818,6 +824,50 @@ export class BattleScene extends Phaser.Scene {
       const { px, py } = this.tileXY(sel.x, sel.y);
       this.addB(this.add.rectangle(px, py, TILE - 2, TILE - 2).setOrigin(0).setStrokeStyle(5, aiFocus ? 0xff9800 : 0xffd33d)); // cam là quân của máy, vàng là quân của người
     }
+    this.drawForecast(losses); // vẽ sau cùng để khung chọn không đè lên thanh máu
+  }
+
+  // ---------- dự báo đòn đánh trên bàn cờ (D-210) ----------
+  blinkTween: Phaser.Tweens.Tween | null = null; // phần máu sẽ mất đang nhấp nháy; huỷ mỗi lần vẽ lại
+  lossRed = true; // phần sẽ mất đang tô đỏ hay xanh (để bài thử đọc)
+  forecastBars: { uid: number; hp: number; lost: number }[] = []; // máu hiện có và máu sẽ mất của từng thanh dự báo (để bài thử đọc)
+
+  /** Máu mỗi quân sẽ mất theo dự báo đang xem (không ai né): bên bị đánh, thêm bên đánh nếu bị trả đòn. */
+  forecastLosses() {
+    const m = this.mode, out = new Map<Unit, number>();
+    if (m.k !== 'target' || !m.pick) return out;
+    const f = forecast(this.s, m.u, m.pick);
+    out.set(m.pick, f.dmg);
+    if (f.back > 0) out.set(m.u, f.back);
+    return out;
+  }
+
+  /** Thanh máu to trên từng quân trong dự báo: xanh là còn lại, phần sẽ mất nhấp nháy đỏ, xanh vài nhịp rồi đứng ở đỏ. */
+  drawForecast(losses: Map<Unit, number>) {
+    this.forecastBars = [];
+    if (!losses.size) return;
+    const reds = [...losses].map(([u, dmg]) => {
+      const { px, py } = this.tileXY(u.x, u.y);
+      const x = px + 7, y = py + TILE - 22, w = TILE - 16, h = 16;
+      const full = Math.max(maxHp(sp(u)), u.hp), lost = Math.min(dmg, u.hp);
+      const now = (w * u.hp) / full;
+      const cut = Math.min(now, Math.max(7, (w * lost) / full)); // mất rất ít cũng phải thấy được
+      this.addB(this.add.rectangle(x - 3, y - 3, w + 6, h + 6, 0x1f2328).setOrigin(0).setStrokeStyle(2, 0xffffff));
+      this.addB(this.add.rectangle(x, y, now - cut, h, 0x3fb950).setOrigin(0));
+      const red = this.addB(this.add.rectangle(x + now - cut, y, cut, h, 0xf85149).setOrigin(0));
+      if (now > cut) this.addB(this.add.rectangle(x + now - cut - 1, y, 2, h, 0xffffff).setOrigin(0)); // vạch ngăn: lúc nháy sang xanh vẫn thấy chỗ sẽ mất
+      this.forecastBars.push({ uid: u.uid, hp: u.hp, lost });
+      return red;
+    });
+    const paint = (red: boolean) => { this.lossRed = red; reds.forEach(r => r.setFillStyle(red ? 0xf85149 : 0x3fb950)); };
+    paint(true);
+    const k = { t: 0 };
+    const tw: Phaser.Tweens.Tween = this.tweens.add({
+      targets: k, t: 1, duration: BLINK_MS * BLINKS,
+      onUpdate: () => paint(Math.floor(k.t * BLINKS * 2) % 2 === 0),
+      onComplete: () => { paint(true); if (this.blinkTween === tw) this.blinkTween = null; },
+    });
+    this.blinkTween = tw;
   }
 
   /** Cờ chủ nhà kiểu que kem cắm mẩu giấy màu phe (I-730). Dấu trên cờ cùng hình với đế quân của phe đó: tròn hay vuông (I-629). */
@@ -832,7 +882,7 @@ export class BattleScene extends Phaser.Scene {
     else g.fillRect(sx + 9.5, top + 4.5, 9, 9);
   }
 
-  drawUnit(u: Unit, isTarget: boolean, picked: boolean) {
+  drawUnit(u: Unit, isTarget: boolean, picked: boolean, forecasted = false) {
     const { px, py } = this.tileXY(u.x, u.y);
     const cx = px + TILE / 2, cy = py + TILE / 2;
     const S = sp(u);
@@ -859,7 +909,7 @@ export class BattleScene extends Phaser.Scene {
     g.add(this.add.rectangle(px + 8, py + TILE - 12, TILE - 18, 8, 0x333333).setOrigin(0));
     const frac = u.hp / maxHp(S);
     g.add(this.add.rectangle(px + 8, py + TILE - 12, (TILE - 18) * frac, 8, frac > 0.5 ? 0x3fb950 : frac > 0.25 ? 0xd29922 : 0xf85149).setOrigin(0));
-    g.add(this.add.text(px + TILE - 4, py + TILE - 10, `${soCon(u)}`, txt(26, '#ffffff', true)).setOrigin(1, 1).setStroke('#000000', 5));
+    g.add(this.add.text(px + TILE - 4, py + TILE - (forecasted ? 22 : 10), `${soCon(u)}`, txt(26, '#ffffff', true)).setOrigin(1, 1).setStroke('#000000', 5));
     if (S.boss && !uArt) g.add(this.add.text(cx, py - 6, '👑', { fontFamily: EMOJI, fontSize: '30px', resolution: 2 }).setOrigin(0.5, 0)); // trùm có vương miện, khác gấu mèo thường (I-676)
     if (u.cargo) { // máy bay đang chở quân: hình quân được chở ở góc trên trái (D-144)
       g.add(this.add.circle(px + 18, py + 18, 16, COLOR[u.side]).setStrokeStyle(2, 0xffffff));
@@ -892,7 +942,7 @@ export class BattleScene extends Phaser.Scene {
 
   guideText(g: NonNullable<BattleScene['guide']>) {
     const m = this.mode;
-    if (m.k === 'target') return this.info.replace(' Né có thể làm giảm.', ''); // lúc dắt tay không ai né
+    if (m.k === 'target') return this.info.replace(' (có thể né)', ''); // lúc dắt tay không ai né
     if (m.k === 'action') return 'Đã tới sát chuột. Bấm nút "⚔ Đánh" có bàn tay chỉ.';
     if (m.k === 'select') return 'Ô xanh là chỗ đi tới được. Chạm ô có bàn tay để tới sát chuột.';
     const foe = this.s.units.find(u => u.side !== g.unit.side);
@@ -1412,10 +1462,10 @@ export class BattleScene extends Phaser.Scene {
     return { x: u.x, y: u.y, title: `${S.icon} ${S.name} (${S.kind})${u.side === this.s.side ? '' : ' · địch'}`, lines };
   }
 
-  /** Dòng dự báo một đòn đánh (khi không ai né): gây bao nhiêu, bị trả bao nhiêu. */
+  /** Câu đi kèm dự báo một đòn đánh. Máu mất bao nhiêu thì xem thanh máu trên quân (D-210); câu chỉ báo hạ được và né. */
   forecastInfo(a: Unit, d: Unit) {
     const f = forecast(this.s, a, d);
-    return `${sp(a).name} đánh ${sp(d).name}: gây ${f.dmg} (${f.pct}% máu của nó)${f.kill ? ', hạ được' : ''}; bị trả khoảng ${f.back}. Né có thể làm giảm. Bấm "Đánh!" hoặc chạm lần nữa.`;
+    return `${sp(a).name} đánh ${sp(d).name}${f.kill ? ': hạ được' : ''}${d.ne > 0 ? ' (có thể né)' : ''}. Bấm "Đánh!" hoặc chạm lần nữa.`;
   }
 
   startTarget(u: Unit, targets: Unit[]) {

@@ -63,6 +63,7 @@ Số dưới đây là của máy chơi thay ("người chơi chuẩn"). Cần b
 | Việc | Ở đâu |
 |---|---|
 | Bấm "Kết thúc lượt" khi còn quân chưa đi: bàn tay chọc vào từng quân đó, có thấy ngay quân nào còn sót không; quân ngoài khung nhìn có mũi tên ở mép, chạm mũi tên thì tới quân đó; chạm câu nhắc thì khung nhìn lướt lần lượt tới từng quân, có biết là câu nhắc chạm được không; bấm lần nữa thì sang lượt (D-203, D-204, D-205) | Mọi màn trừ lúc dắt tay ở màn 1 |
+| Dự báo đòn đánh bằng thanh máu trên quân: nhìn có hiểu ngay ai mất bao nhiêu không, phần đỏ nhấp nháy đủ nổi chưa, có thiếu con số cũ không (D-210) | Mọi màn, chọn quân rồi chạm địch |
 | Dắt tay màn 1, khoá bản đồ màn 1 (D-159, D-160) | Màn 1 |
 | Câu nhắc gọi quân màn 2 (D-158) | Màn 2 |
 | Màn 3 không có chó sẵn, tự gọi chó (D-139, D-189) | Màn 3 |

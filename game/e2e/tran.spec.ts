@@ -67,6 +67,42 @@ test('chạm thẳng vào địch đứng sát thì đánh được ngay, không
   expect((await snap(page)).units.find(u => u.sp === 'meo' && u.x === 5 && u.y === 13)?.done, 'mèo không đi mà đã đánh xong').toBe(true);
 });
 
+test('dự báo đánh: thanh máu trên hai quân nhấp nháy rồi đứng yên, câu nhắc không còn số sát thương (D-210)', async ({ page }) => {
+  await setup(page, "const soc = sc.s.units.find(u => u.sp === 'soc'); soc.x = 5; soc.y = 12;");
+  const state = () => page.evaluate(() => {
+    const sc = (window as any).__game.scene.getScene('battle'), m = sc.mode;
+    return {
+      bars: sc.forecastBars as { uid: number; hp: number; lost: number }[], blinking: !!sc.blinkTween, info: sc.info as string,
+      att: m.u?.uid as number | undefined, def: m.pick?.uid as number | undefined, running: (window as any).__game.loop.running as boolean,
+    };
+  });
+  expect((await state()).bars, 'chưa chọn đánh thì không có thanh dự báo').toEqual([]);
+  await tapTile(page, 5, 13); // chọn mèo
+  await tapTile(page, 5, 12); // chạm sóc đứng sát
+  await expectMode(page, 'target');
+  const a = await state();
+  expect(a.bars[0].uid, 'bên bị đánh có thanh').toBe(a.def);
+  expect(a.bars[0].lost).toBeGreaterThan(0);
+  expect(a.bars[0].lost).toBeLessThanOrEqual(a.bars[0].hp);
+  for (const b of a.bars.slice(1)) { expect(b.uid, 'thanh còn lại là của bên đánh, khi bị trả đòn').toBe(a.att); expect(b.lost).toBeGreaterThan(0); }
+  expect(a.info).toContain('đánh');
+  expect(a.info).not.toMatch(/d/);
+  expect(a.blinking).toBe(true);
+  // Phần sẽ mất đổi màu: có lúc sang xanh rồi lại đỏ
+  const red = () => page.evaluate(() => (window as any).__game.scene.getScene('battle').lossRed as boolean);
+  await expect.poll(red, { intervals: [50] }).toBe(false);
+  await expect.poll(red, { intervals: [50] }).toBe(true);
+  // Nháy vài nhịp rồi đứng yên, thanh vẫn còn, vòng vẽ nghỉ (D-115)
+  await expect.poll(async () => (await state()).blinking, { timeout: 8000 }).toBe(false);
+  await expect.poll(async () => (await state()).running, { timeout: 5000 }).toBe(false);
+  expect((await state()).bars.length).toBe(a.bars.length);
+  expect(await red(), 'nháy xong đứng ở màu đỏ').toBe(true);
+  // Quay lại thì thanh dự báo tắt
+  await tapRow(page, 0, 2);
+  await expectMode(page, 'action');
+  expect((await state()).bars).toEqual([]);
+});
+
 test('chạm địch ở xa mà đánh được sau khi đi: quân tự đi tới ô sát, hiện dự báo, bấm Đánh! thì đánh (I-666)', async ({ page }) => {
   await setup(page, "const soc = sc.s.units.find(u => u.sp === 'soc'); soc.x = 5; soc.y = 10;");
   await tapTile(page, 5, 13); // chọn mèo
