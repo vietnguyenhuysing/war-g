@@ -320,6 +320,7 @@ test('nhắc quân chưa đi: quân ngoài khung nhìn có mũi tên ở mép, c
   await expect.poll(async () => (await arrows()).find(x => x.uid === shown[0].uid)?.shown).toBe(false);
   expect(await page.evaluate(() => (window as any).__game.scene.getScene('battle').confirmEnd)).toBe(true);
   await expect.poll(() => page.evaluate(() => (window as any).__game.scene.getScene('battle').cameras.main.panEffect.isRunning)).toBe(false); // chờ lướt xong
+  await settle(page); // và vẽ lại xong, để tapTile đọc đúng khung nhìn
   // Chọn quân thì mũi tên tắt
   await tapTile(page, 5, 13);
   await expectMode(page, 'select');

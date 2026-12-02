@@ -323,6 +323,7 @@ export function approachTiles(s: State, u: Unit, reach: Map<string, number>): Ma
 }
 
 export interface AttackResult { hit: HitResult; back: HitResult | null; killed: Unit[] }
+export const lastAttack = new WeakMap<State, AttackResult>(); // đòn gần nhất của mỗi ván, để giao diện diễn lại đòn của máy (D-211); không lưu vào ván
 export function attack(s: State, att: Unit, def: Unit, rng: Rng = Math.random): AttackResult | null {
   if (att.done || att.fresh || att.side !== s.side || s.winner) return null;
   if (!attackTargets(s, att).includes(def)) return null;
@@ -335,7 +336,9 @@ export function attack(s: State, att: Unit, def: Unit, rng: Rng = Math.random): 
   s.units = s.units.filter(u => u.hp > 0);
   log(s, `${sp(att).name} đánh ${sp(def).name}: -${h.dmg}${h.dodged ? ' (né)' : ''}${back ? `, bị trả -${back.dmg}${back.dodged ? ' (né)' : ''}` : ''}`);
   if (killed.length) { checkKillAll(s); checkRout(s); } // màn "hạ hết quân địch là thắng" (D-159); bên kia hết đường gỡ (D-182); không gọi checkWin vì đánh không đổi chủ nhà
-  return { hit: h, back, killed };
+  const result: AttackResult = { hit: h, back, killed };
+  lastAttack.set(s, result);
+  return result;
 }
 
 // ---------- Chiếm nhà (D-027, D-052) ----------

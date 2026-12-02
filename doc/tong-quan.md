@@ -104,6 +104,7 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Chạm ô địa hình đặc biệt hoặc nhà thì hiện bảng nhỏ thông tin và chỉ số của ô | D-118 |
 | Chạm địch ở xa mà đánh được sau khi đi thì quân tự đi tới ô sát (ít bị trả nhất) rồi hiện dự báo; viền cam | D-119 |
 | Dự báo đòn đánh: thanh máu trên hai quân, phần sẽ mất nhấp nháy đỏ; câu ở ô dưới không còn số sát thương | D-210 |
+| Sau đòn đánh: thanh máu tụt trên quân, chữ "né!", quân bị hạ mờ dần; dòng chữ sau đòn không còn số | D-211 |
 | Quân di chuyển thì trượt qua từng ô (người chơi, máy, tự đi tới địch); chạm màn hình để bỏ qua | D-120 |
 | Chạm quân thì hiện bảng nhỏ chỉ số (máu, Công, Thủ ở ô, bước, né); quân đang chọn thì chạm xuyên qua được | D-121 |
 | Nút ⚠ bật vùng nguy hiểm của địch (đậm theo số quân, lọc theo quân đang chọn) | D-122 |
