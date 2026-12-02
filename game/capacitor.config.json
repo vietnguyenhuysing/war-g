@@ -1,0 +1,8 @@
+{
+  "appId": "vn.baythu.game",
+  "appName": "Bầy thú",
+  "webDir": "dist",
+  "android": {
+    "backgroundColor": "#1d1b19"
+  }
+}

@@ -98,6 +98,7 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Thứ tự mở ô bảng sao ở vùng 1: binh chủng vừa ra mắt có ô Máu ngay, ô kinh tế lùi về sau | D-109 |
 | Tiền nâng cấp binh chủng tên là hạt giống (trước gọi tạm là xu) | D-110 |
 | Công nghệ: Phaser 3 + TypeScript + Vite, code trong thư mục game/ | D-111 |
+| Đóng gói Android: bọc game web bằng Capacitor, APK debug dựng bằng `npm run apk --prefix game` | D-209 |
 | Máy đánh: chơi đúng luật, mỗi lần chọn một nước, quân có ba hành vi (tấn công, giữ chỗ, đứng yên), mỗi màn bật tắt việc máy gọi thêm quân | D-116 |
 | Mặc định chơi với máy (người Trong nhà, máy Ngoài vườn), hai người chung máy chuyển trong menu | D-117 |
 | Chạm ô địa hình đặc biệt hoặc nhà thì hiện bảng nhỏ thông tin và chỉ số của ô | D-118 |

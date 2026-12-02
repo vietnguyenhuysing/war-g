@@ -90,9 +90,12 @@ Gộp phase 0 và phase 1: một ván trọn vẹn trên bản đồ màn 4 vùn
 | Máy khôn (D-198): Khó dồn đòn, Siêu khó dồn đòn và nhử, rút về tắt | xong: 4 bài kiểm tra mới; Claude đã thử trên thế cờ nhỏ và chạy lại bảng độ khó; chờ chủ dự án chơi thử bản Khó |
 | Tăng số máy Siêu khó màn 5, 6, 9 (D-199) | xong: tỉ lệ thắng về khoảng 40 đến 60%; màn 5, 9 Siêu khó còn hoà nhiều, cần sửa bản đồ; chờ chủ dự án chơi thử |
 | Máy cận thị (Thường), đoán nước, bao vây, đổi quân (Siêu khó) (D-200); trang Chơi thử | xong: 4 bài kiểm tra mới, bài thử giao diện 177/177; bảng độ khó chạy lại, chỉnh Siêu khó màn 4, 6; chờ chủ dự án chơi thử theo trang Chơi thử |
+| APK bản debug để chơi thử trên điện thoại thật (D-209, I-837): chủ dự án chọn làm ngay | xong: Claude đã cài trên máy ảo Android 15, vào sảnh, vào màn 1, chạm chọn quân được; chưa thử trên máy thật, chưa đo nóng máy và pin |
 | Chủ dự án chơi thử, trả lời "đánh nhau có vui không, ván có nhịp không" | chờ |
 
 Cách chạy: `npm install --prefix game` (lần đầu), rồi `npm run dev --prefix game` và mở http://localhost:5173. Vẽ bản đồ: mở http://localhost:5173/editor.html; chơi thử một bản đồ đã lưu: http://localhost:5173/?map=<tên file>. Kiểm tra luật: `npm test --prefix game`. Thử giao diện tự động: `npm run e2e --prefix game` (lần đầu cần `npx playwright install chromium` trong thư mục game). Đổi số ở trang Chỉ số đơn vị thì chạy `node tools/gen-game-data.js`.
+
+Dựng APK debug cho điện thoại Android: `npm run apk --prefix game` (khoảng 1 phút), file ra ở `game/android/app/build/outputs/apk/debug/app-debug.apk`. Cần Android SDK và Android Studio (lấy Java đi kèm). Sửa game xong thì chạy lại lệnh này rồi cài đè lên điện thoại, ván dở vẫn giữ.
 
 Chơi với máy là mặc định; ?ai=0 để hai người chung máy. Chạy nhiều ván máy đấu máy: `SIM_N=200 npx vitest run test/ai.test.ts` trong thư mục game.
 

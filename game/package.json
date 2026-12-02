@@ -11,12 +11,16 @@
     "e2e": "playwright test",
     "can-bang": "vite-node scripts/bao-cao-can-bang.ts",
     "do-kho": "vite-node scripts/bang-do-kho.ts",
-    "gia-lap": "vite-node scripts/gia-lap-man.ts"
+    "gia-lap": "vite-node scripts/gia-lap-man.ts",
+    "apk": "node ../tools/build-apk.js"
   },
   "dependencies": {
+    "@capacitor/android": "8.6.2",
+    "@capacitor/core": "8.6.2",
     "phaser": "3.88.2"
   },
   "devDependencies": {
+    "@capacitor/cli": "8.6.2",
     "@playwright/test": "1.64.1",
     "typescript": "5.8.3",
     "vite": "6.3.5",
