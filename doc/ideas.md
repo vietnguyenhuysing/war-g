@@ -38,6 +38,7 @@ Mọi ý tưởng đều được ghi ở đây, kể cả ý tưởng có thể
 | I-007 | 2026-11-12 | Dùng Phaser 3 + TypeScript + Vite, đóng gói Android bằng Capacitor | đã chốt | Chạy được trong trình duyệt nên dễ kiểm tra và chơi thử. 2026-11-17: D-111 |
 | I-008 | 2026-11-12 | Làm Android trước, iOS sau | đang xét | Máy Windows; build iOS cần máy Mac |
 | I-009 | 2026-11-12 | Tạo tài khoản Google Play sớm (khoảng tuần 4) | mới | Phí 25 USD; cần kiểm tra lại quy định closed test cho tài khoản cá nhân mới |
+| I-837 | 2026-12-02 | Dựng APK bản debug sớm, trước phase 7, để chơi thử trên điện thoại thật (cảm giác chạm, cỡ chữ, nóng máy, pin) thay vì chỉ thử trong trình duyệt | mới | Máy đã có Android SDK (build-tools 36) và Android Studio; dự án chưa gắn Capacitor. Ước lượng: lần đầu khoảng 30 đến 60 phút, các lần sau 1 đến 3 phút. Bản ký để lên Google Play vẫn để phase 7 |
 | I-010 | 2026-11-12 | Quảng cáo / mua trong game để sau bản phát hành đầu | đang xét | Thêm vào sẽ kéo dài lịch 1–2 tuần |
 
 ## Game
