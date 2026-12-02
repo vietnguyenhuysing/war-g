@@ -119,14 +119,14 @@
     "ngoai-vuon": []
   },
   "aiBuy": true,
-  "win": "Chiếm hết 3 nhà trong 7 lượt; quá 7 lượt là thua",
+  "win": "Chiếm hết 3 nhà, hoặc hạ hết quân địch, trong 7 lượt; quá 7 lượt là thua",
   "rules": {
     "timeoutLoser": "trong-nha"
   },
   "hints": [
     {
       "round": 1,
-      "text": "Chiếm đủ 3 nhà trong 7 lượt. Mèo đánh sóc, vẹt đánh gấu mèo, chó đánh chim sẻ; giữ kiến sống để chiếm."
+      "text": "Chiếm đủ 3 nhà, hoặc hạ hết quân địch, trong 7 lượt. Mèo đánh sóc, vẹt đánh gấu mèo, chó đánh chim sẻ; giữ kiến sống để chiếm."
     },
     {
       "round": 5,

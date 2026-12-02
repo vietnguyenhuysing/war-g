@@ -215,7 +215,7 @@ Số đơn vị ghi theo đội đủ quân. "Gọi được" là binh chủng m
 | Địch | 2 đội chuột trong 2 nhà nhỏ, 1 xe jeep sóc, 1 xe tăng gấu mèo, 1 trực thăng chim sẻ, đứng sẵn |
 | Nhà | 3 nhà nhỏ của địch |
 | Lương thực đầu màn | 0 |
-| Thắng | Chiếm hết 3 nhà trong 7 lượt; quá 7 lượt là thua (8 lượt trước D-207) |
+| Thắng | Chiếm hết 3 nhà, hoặc hạ hết quân địch (D-208), trong 7 lượt; quá 7 lượt là thua (8 lượt trước D-207) |
 | Giới hạn lượt | 7 (quá 7 lượt là thua; bản Khó 6, bản Siêu khó 7, D-207) |
 | Dạy | Màn câu đố: đúng đơn vị đánh đúng mục tiêu, đúng thứ tự (xe tăng đánh xe jeep, trực thăng đánh xe tăng, xe jeep đánh trực thăng), và để kiến sống sót đi chiếm |
 | Lời giải (I-684) | Tính bằng bộ giải game/scripts/giai-man-7.ts (mỗi lượt thử 40 cách đi, mỗi cách đánh thử 10 lần tới hết ván): thắng 19/20 ván, gần như đều xong đúng ở vòng 8, nên màn rất sát giờ. Sau khi tăng vẹt nhỏ (D-165) và chim sẻ (D-166): thắng 17/20 ván, vẫn xong ở vòng 8. Thứ tự: vòng 1 chó lao lên đánh sóc trước, mèo tiến sát nhà nhỏ giữa (6,10); vòng 2 mèo đánh nốt sóc, một đội kiến vào nhà (6,10) chiếm (xong vòng 3); vòng 3 và 4 vẹt nhỏ và mèo dồn đánh gấu mèo, vẹt sang đánh chim sẻ, kiến đánh chuột; vòng 5 và 6 kiến chiếm nhà (2,6); vòng 7 và 8 kiến chiếm nhà (4,2) sau khi mèo đánh chuột giữ nhà đó. Toạ độ đếm từ 1 như dòng thông tin trong game. Câu nhắc vòng 1 hiện ghi "chó đánh chim sẻ", khác lời giải (chó đánh sóc trước) |

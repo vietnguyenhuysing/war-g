@@ -185,6 +185,7 @@ describe('bảng luật của màn (D-168)', () => {
     const { rulesBrief } = await import('../src/core/mapdef');
     const b7 = rulesBrief(man7, newGame(man7))!;
     expect(b7.lose.join(' ')).toContain(`Hết ${man7.turnLimit} lượt`);
+    expect(b7.win.join(' '), 'màn 7: hạ hết quân địch cũng thắng (D-208)').toMatch(/hạ hết quân địch/);
     const b10 = rulesBrief(man10, newGame(man10))!;
     expect(b10.win[0]).toMatch(/thắng ngay/);
     expect(rulesBrief(STAGES[1], newGame(STAGES[1]))).toBeNull(); // màn 2: chỉ chiếm hết nhà

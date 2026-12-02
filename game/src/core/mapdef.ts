@@ -77,6 +77,8 @@ export function rulesBrief(m: MapDef, s: State): { title: string; win: string[];
   if (r.winAt) win.push(`Chiếm được ${at(r.winAt)}: thắng ngay.`);
   if (r.killAll) win.push('Hạ hết quân địch.');
   win.push(win.length ? 'Hoặc chiếm hết nhà trên bản đồ.' : 'Chiếm hết nhà trên bản đồ.');
+  // địch không có và không chiếm được nhà gọi quân nào: hạ hết quân địch là thắng (luật D-182), ghi rõ cho người chơi (D-208)
+  if (!r.killAll && !s.buildings.some(b => BUILDING[b.kind].build && b.owner !== 'trong-nha')) win.push('Hoặc hạ hết quân địch: địch không có nhà gọi quân.');
   if (r.holdAt) lose.push(`Mất ${at(r.holdAt)}.`); // D-170
   else if (r.loseIfLostLon) lose.push('Mất hết nhà lớn của mình.');
   if (r.timeoutLoser === 'trong-nha') lose.push(`Hết ${m.turnLimit} lượt mà chưa thắng.`);
