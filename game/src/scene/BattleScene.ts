@@ -82,6 +82,8 @@ export class BattleScene extends Phaser.Scene {
   static startMap: MapDef | undefined; // bản đồ chọn qua ?map=<id>
   static rulesSeen = false; // vừa đọc luật màn ở bảng trước trận của sảnh (I-778): lần vào trận này không bật bảng luật D-168
   static aiStepMs = 350; // nhịp giữa hai nước của máy (mili giây); khi chạy dev đổi được bằng ?aiMs=
+  static autoEndMs = 900; // hết việc thì chờ chừng này rồi tự kết thúc lượt (I-843), để kịp nhìn kết quả nước cuối; khi chạy dev ?autoEnd=0 tắt hẳn
+  autoEndToken = 0;
   aiSide: Side | null = null; // phe do máy điều khiển; null là hai người chơi chung máy
   aiToken = 0; // đổi mỗi khi máy bắt đầu lượt hoặc bị ngắt (ván mới, đổi chế độ) để các hẹn giờ cũ tự bỏ
   aiResume: (() => void) | null = null; // việc đang chờ vì tab bị ẩn, làm tiếp khi hiện lại
@@ -262,6 +264,7 @@ export class BattleScene extends Phaser.Scene {
     if (import.meta.env.DEV) { const q = new URLSearchParams(location.search).get('mini'); if (q === '0' || q === '1') this.miniShown = q === '1'; } // khi chạy dev: ?mini=1 hiện (bài thử bản đồ thu nhỏ)
     this.aiSide = this.readAiSide();
     if (import.meta.env.DEV) { const ms = new URLSearchParams(location.search).get('aiMs'); if (ms !== null) BattleScene.aiStepMs = Math.max(0, Number(ms) || 0); }
+    if (import.meta.env.DEV) { const ms = new URLSearchParams(location.search).get('autoEnd'); if (ms !== null) BattleScene.autoEndMs = Number(ms) === 0 ? -1 : Number(ms) || BattleScene.autoEndMs; } // ?autoEnd=0 tắt tự kết thúc lượt (bài thử cũ)
     this.mode = this.aiSide ? { k: 'idle' } : { k: 'handoff' };
     // Camera bản đồ chỉ vẽ trong khung giữa thanh trên và khung thông tin; camera giao diện phủ cả màn hình
     const cam = this.cameras.main;
@@ -1573,6 +1576,7 @@ export class BattleScene extends Phaser.Scene {
     }
     this.setMode({ k: 'idle' });
     this.saveGame();
+    this.maybeAutoEnd();
   }
 
   commit(fn: () => unknown, undoable: boolean) {
@@ -1582,6 +1586,7 @@ export class BattleScene extends Phaser.Scene {
     this.info = this.s.log[this.s.log.length - 1] ?? '';
     this.setMode({ k: 'idle' });
     this.saveGame();
+    this.maybeAutoEnd();
   }
 
   cancelMove() {
@@ -1606,6 +1611,26 @@ export class BattleScene extends Phaser.Scene {
     this.info = u ? `Đã gọi ${speciesById(id).name}. Quân mới gọi lượt sau mới đi được.` : 'Không đủ lương thực hoặc xăng.';
     this.setMode({ k: 'idle' });
     this.saveGame();
+    this.maybeAutoEnd();
+  }
+
+  /** Phe đang đi (người chơi) hết việc (I-843): mọi quân đã hành động và không gọi được quân nào (hết lương thực, xăng hoặc nhà gọi quân đã có quân đứng). */
+  noMoreMoves(): boolean {
+    const s = this.s;
+    if (s.winner || this.guide || this.mode.k !== 'idle' || this.pendingUndo || (this.aiSide && s.side === this.aiSide)) return false;
+    if (this.idleUnits().length) return false;
+    return !s.buildings.some(b => b.owner === s.side && buildable(s, b).some(S => s.food[s.side] >= S.gia && s.fuel[s.side] >= S.xang));
+  }
+
+  /** Hết việc thì tự kết thúc lượt sau một chút (I-843). Trong lúc chờ mà người chơi hoàn tác, mở bảng gọi quân hay làm gì khác thì thôi. Dùng setTimeout vì vòng vẽ có thể đang nghỉ (D-115). */
+  maybeAutoEnd() {
+    if (BattleScene.autoEndMs < 0 || !this.noMoreMoves()) return;
+    const token = ++this.autoEndToken, side = this.s.side, round = this.s.round;
+    window.setTimeout(() => {
+      if (token !== this.autoEndToken || this.s.side !== side || this.s.round !== round || !this.noMoreMoves()) return;
+      this.wake();
+      this.endTurn();
+    }, BattleScene.autoEndMs);
   }
 
   endTurn() {

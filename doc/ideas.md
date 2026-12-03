@@ -491,6 +491,7 @@ Các ý nảy ra khi gom mọi màn hình của app vào một cây, tô màu th
 | I-782 | 2026-12-01 | Nút Góp ý trong Cài đặt ở bản phát hành thử: gửi kèm màn, vòng, ảnh chụp màn hình | mới | Phase 7 cần biết người lạ khó hiểu chỗ nào; người chơi ít khi tự viết góp ý nếu phải mở app khác |
 | I-783 | 2026-12-01 | Bản có quảng cáo thì lần đầu mở game hỏi đồng ý quảng cáo và quyền riêng tư, đặt sau cảnh mở game chứ không chặn trước | mới | Phase 8. Nhiều nơi bắt buộc hỏi khi dùng quảng cáo; để sau cảnh mở game thì ấn tượng đầu tiên vẫn là game. Cần tra lại quy định lúc làm |
 | I-842 | 2026-12-03 | Thắng xong bấm Màn sau thì cũng mở bảng trước trận của màn sau (như từ sảnh), thay vì vào thẳng trận rồi bật bảng luật D-168 | mới | Hiện nay chỉ đường từ sảnh mới qua bảng trước trận; đường Màn sau và Ván mới trong trận vẫn dùng bảng luật trong trận. Làm vậy thì một kiểu bảng cho mọi lần vào màn mới, đổi lại thêm một chạm sau khi thắng |
+| I-843 | 2026-12-03 | Tự kết thúc lượt: quân cuối cùng hành động xong mà không còn quân nào đi được thì kết thúc lượt luôn, không phải bấm "Kết thúc lượt" | đã làm (D-213) | Chủ dự án yêu cầu. Chỉ tự kết thúc khi cũng không gọi được quân nào (hết lương thực, xăng, hoặc nhà gọi quân đã có quân đứng), để không mất lượt gọi quân; chờ chừng 1 giây cho kịp nhìn kết quả, trong lúc chờ bấm Hoàn tác hay mở bảng gọi quân thì thôi |
 
 ### Mock màn hình app (vẽ ngày 2026-12-01)
 

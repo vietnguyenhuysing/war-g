@@ -63,6 +63,7 @@ Số dưới đây là của máy chơi thay ("người chơi chuẩn"). Cần b
 | Việc | Ở đâu |
 |---|---|
 | Bấm "Kết thúc lượt" khi còn quân chưa đi: bàn tay chọc vào từng quân đó, có thấy ngay quân nào còn sót không; quân ngoài khung nhìn có mũi tên ở mép, chạm mũi tên thì tới quân đó; chạm câu nhắc thì khung nhìn lướt lần lượt tới từng quân, có biết là câu nhắc chạm được không; bấm lần nữa thì sang lượt (D-203, D-204, D-205) | Mọi màn trừ lúc dắt tay ở màn 1 |
+| Quân cuối đi xong, không còn gọi được quân: lượt tự kết thúc sau chừng 1 giây, có kịp nhìn kết quả không, có bị bất ngờ không; còn lương thực gọi quân thì không tự kết thúc (D-213) | Mọi màn |
 | Dự báo đòn đánh bằng thanh máu trên quân: nhìn có hiểu ngay ai mất bao nhiêu không, phần đỏ nhấp nháy đủ nổi chưa, có thiếu con số cũ không (D-210) | Mọi màn, chọn quân rồi chạm địch |
 | Sau đòn đánh: thanh máu tụt có kịp thấy không, 1,2 giây là nhanh hay chậm, lượt máy có thấy lê thê không, chữ "né!" có rõ không (D-211) | Mọi màn |
 | Dắt tay màn 1, khoá bản đồ màn 1 (D-159, D-160) | Màn 1 |
