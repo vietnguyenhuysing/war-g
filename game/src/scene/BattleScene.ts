@@ -80,6 +80,7 @@ export class BattleScene extends Phaser.Scene {
   dragged = false;
 
   static startMap: MapDef | undefined; // bản đồ chọn qua ?map=<id>
+  static rulesSeen = false; // vừa đọc luật màn ở bảng trước trận của sảnh (I-778): lần vào trận này không bật bảng luật D-168
   static aiStepMs = 350; // nhịp giữa hai nước của máy (mili giây); khi chạy dev đổi được bằng ?aiMs=
   aiSide: Side | null = null; // phe do máy điều khiển; null là hai người chơi chung máy
   aiToken = 0; // đổi mỗi khi máy bắt đầu lượt hoặc bị ngắt (ván mới, đổi chế độ) để các hẹn giờ cũ tự bỏ
@@ -184,7 +185,8 @@ export class BattleScene extends Phaser.Scene {
     this.fitBounds();
     this.focusHome();
     this.info = this.openNote(!!saved);
-    this.rulesCard = !saved && !this.s.winner && !!this.brief; // D-168
+    this.rulesCard = !saved && !this.s.winner && !!this.brief && !BattleScene.rulesSeen; // D-168; đọc rồi ở bảng trước trận thì thôi (I-778)
+    BattleScene.rulesSeen = false;
     this.setMode(this.aiSide || this.s.winner ? { k: 'idle' } : { k: 'handoff' });
     this.saveGame();
     this.maybeRunAi();
@@ -237,7 +239,8 @@ export class BattleScene extends Phaser.Scene {
     this.s = saved ?? newGame(BattleScene.startMap);
     if (import.meta.env.DEV) { const f = new URLSearchParams(location.search).get('fog'); if (f === '0' || f === '1') this.s.fog = f === '1'; } // khi chạy dev: ?fog=0 tắt, ?fog=1 bật (bài thử)
     this.info = this.openNote(!!saved);
-    this.rulesCard = !saved && !!this.brief; // màn có luật riêng: hiện bảng luật khi vào ván mới (D-168)
+    this.rulesCard = !saved && !!this.brief && !BattleScene.rulesSeen; // màn có luật riêng: hiện bảng luật khi vào ván mới (D-168), trừ khi vừa đọc ở bảng trước trận (I-778)
+    BattleScene.rulesSeen = false;
     // Đánh thức vòng vẽ khi có chạm, kéo, lăn chuột (sự kiện chạm vẫn được xử lý cả khi vòng vẽ đang nghỉ)
     for (const ev of ['pointerdown', 'pointermove', 'wheel', 'touchstart', 'touchmove']) this.game.canvas.addEventListener(ev, () => this.wake(), { passive: true });
     // Chạm vào màn hình trong lúc quân đang đi thì quân tới đích ngay (I-668)

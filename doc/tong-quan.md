@@ -116,6 +116,7 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Bảng luật khi vào màn chỉ có Thắng khi, Thua khi; không báo trước địch tới thêm, để địch xuất hiện bất ngờ. Câu nhắc đầu vòng cũng không báo trước (trừ màn 3), chỉ nhắc cách đối phó khi địch vừa tới | D-192 (bỏ một phần D-168), D-193 |
 | Mở game là vào sảnh: thẻ màn sắp chơi, nút to Chơi tiếp (có ván dở thì Đánh tiếp), Chọn màn, Cài đặt (hình thử, chơi với máy hay hai người); nền là phòng của màn sắp chơi; trong trận menu ⋯ có Về sảnh | D-191 |
 | Màn 1, 2, 3 vùng 1 chơi được; chọn màn ở sảnh (trước ở menu ⋯), mỗi màn một ván lưu, thắng thì sang màn sau | D-134, D-191 |
+| Bảng trước trận: bấm Chơi tiếp (không có ván dở) hoặc chạm một màn thì hiện hình nhỏ bản đồ, Thắng khi, Thua khi, chọn độ khó, địch đang chờ, nút Vào trận | D-212 |
 | Quân vào trận muộn (ví dụ sóc tới từ vòng 3 ở màn 3), đặt bằng công cụ vẽ bản đồ; lượt vừa tới chỉ đi vào chỗ đứng, vòng sau mới đi và đánh | D-135, D-194 |
 | Màn thủ giữ một nhà chỉ định (màn 6: nhà to ở ô (5, 13)); máy chỉ gọi chim sẻ từ vòng 3 ở màn 6 | D-169, D-170 |
 | Công cụ vẽ bản đồ hỏi trước khi lưu đè bản đồ đã bị sửa ở chỗ khác | D-171 |

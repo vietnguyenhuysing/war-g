@@ -1,4 +1,4 @@
-// Sảnh khi mở game (D-191) và chọn màn ở sảnh; mỗi màn một ván lưu riêng, thắng thì sang màn sau (D-134).
+// Sảnh khi mở game (D-191) và chọn màn ở sảnh; mỗi màn một ván lưu riêng, thắng thì sang màn sau (D-134); bảng trước trận (I-778).
 import { test, expect, Page } from '@playwright/test';
 import { activeScene, expectMode, gameToPage, openLobby, settle, setup, snap, tapLobby, tapMenu, tapMore, tapRow, tapTile } from './helpers';
 
@@ -8,7 +8,7 @@ const lobbyInfo = (page: Page) => page.evaluate(() => {
   return { id: l.target.id as string, texts: l.layer.list.filter((o: any) => o.type === 'Text').map((o: any) => o.text as string) };
 });
 
-/** Đang ở trận thì về sảnh (menu ⋯ → Về sảnh), rồi mở danh sách màn và chạm màn thứ i (0 là màn 1). */
+/** Đang ở trận thì về sảnh (menu ⋯ → Về sảnh), rồi mở danh sách màn, chạm màn thứ i (0 là màn 1) và chạm Vào trận ở bảng trước trận. */
 async function pickStage(page: Page, i: number) {
   if (await activeScene(page) === 'battle') {
     await tapMore(page);
@@ -18,8 +18,18 @@ async function pickStage(page: Page, i: number) {
   }
   await tapLobby(page, 'stages');
   await tapLobby(page, i);
+  expect(await lobbyMode(page), 'chạm màn thì mở bảng trước trận').toBe('brief');
+  await tapLobby(page, 'go');
   await expect.poll(() => activeScene(page)).toBe('battle');
   await settle(page);
+}
+
+const lobbyMode = (page: Page) => page.evaluate(() => (window as any).__game.scene.getScene('lobby').mode as string);
+/** Ghi sẵn tiến độ (các bản đã thắng, màn chọn gần nhất) rồi mở lại sảnh. */
+async function withProgress(page: Page, won: string[], stage: string) {
+  await openLobby(page);
+  await page.evaluate(([w, st]) => { localStorage.setItem('bay-thu-da-thang', JSON.stringify(w)); localStorage.setItem('bay-thu-man-dang-chon', st as string); }, [won, stage] as const);
+  await openLobby(page);
 }
 
 test('mở game là vào sảnh: lần đầu nút Bắt đầu đưa vào màn 1', async ({ page }) => {
@@ -124,4 +134,44 @@ test('sảnh: các nút nằm trong màn hình; Cài đặt tắt hình thử th
   await tapLobby(page, 'play');
   await expect.poll(() => activeScene(page)).toBe('battle');
   expect(await page.evaluate(() => (window as any).__game.scene.getScene('battle').artOn)).toBe(false);
+});
+
+test('bảng trước trận: Chơi tiếp mở bảng (luật màn, nút trong màn hình), Vào trận thì không bật lại bảng luật', async ({ page }) => {
+  await withProgress(page, ['vung-1-man-1', 'vung-1-man-2', 'vung-1-man-3', 'vung-1-man-4', 'vung-1-man-5'], 'vung-1-man-6');
+  expect((await lobbyInfo(page)).id).toBe('vung-1-man-6');
+  await tapLobby(page, 'play');
+  expect(await lobbyMode(page)).toBe('brief');
+  const info = await lobbyInfo(page);
+  expect(info.texts.some((t: string) => t.includes('Giữ được')), 'có luật thắng riêng của màn 6').toBe(true);
+  expect(info.texts).toContain('💀 Thua khi');
+  const r = await page.evaluate(() => { const l = (window as any).__game.scene.getScene('lobby'); return { rects: l.rects, H: (window as any).__game.scale.height }; });
+  for (const k of ['go', 'brief-close', 'brief-thuong', 'brief-kho', 'brief-sieu-kho']) { expect(r.rects[k], k).toBeTruthy(); expect(r.rects[k].y, k).toBeGreaterThanOrEqual(0); expect(r.rects[k].y + r.rects[k].h, k).toBeLessThanOrEqual(r.H); }
+  expect(r.rects.go.h).toBeGreaterThanOrEqual(88);
+  await tapLobby(page, 'go');
+  await expect.poll(() => activeScene(page)).toBe('battle');
+  await settle(page);
+  expect(await page.evaluate(() => localStorage.getItem('bay-thu-man-dang-chon'))).toBe('vung-1-man-6');
+  expect(await page.evaluate(() => (window as any).__game.scene.getScene('battle').rulesCard), 'đã đọc luật ở bảng trước trận').toBe(false);
+});
+
+test('bảng trước trận: đổi độ khó ngay trong bảng; bản chưa mở thì có khoá; ✕ về lại danh sách màn', async ({ page }) => {
+  await withProgress(page, ['vung-1-man-1', 'vung-1-man-2', 'vung-1-man-3', 'vung-1-man-4'], 'vung-1-man-4');
+  await tapLobby(page, 'stages');
+  await tapLobby(page, 3); // màn 4
+  expect(await lobbyMode(page)).toBe('brief');
+  const pick = () => page.evaluate(() => (window as any).__game.scene.getScene('lobby').pick.id as string);
+  expect(await pick()).toBe('vung-1-man-4');
+  expect((await lobbyInfo(page)).texts.some((t: string) => t.startsWith('Siêu khó') && t.includes('🔒')), 'Siêu khó còn khoá').toBe(true);
+  await tapLobby(page, 'brief-sieu-kho'); // bị khoá: không đổi
+  expect(await pick()).toBe('vung-1-man-4');
+  await tapLobby(page, 'brief-kho');
+  expect(await pick()).toBe('vung-1-man-4-kho');
+  await tapLobby(page, 'brief-close');
+  expect(await lobbyMode(page), 'đóng bảng thì về đúng chỗ cũ').toBe('stages');
+  await tapLobby(page, 3);
+  await tapLobby(page, 'brief-kho');
+  await tapLobby(page, 'go');
+  await expect.poll(() => activeScene(page)).toBe('battle');
+  expect(await page.evaluate(() => (window as any).__game.scene.getScene('battle').s.name as string)).toBeTruthy();
+  expect(await page.evaluate(() => localStorage.getItem('bay-thu-man-dang-chon'))).toBe('vung-1-man-4-kho');
 });
