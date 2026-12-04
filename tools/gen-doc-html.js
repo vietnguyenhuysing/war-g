@@ -41,6 +41,7 @@ const PAGES = [
   ['tham-khao-mobile.md', 'tham-khao-mobile.html'],
   ['toi-uu-mobile.md', 'toi-uu-mobile.html'],
   ['prompt-hinh-quan.md', 'prompt-hinh-quan.html'],
+  ['thiet-ke-art.md', 'thiet-ke-art.html'],
   ['hinh-anh-vung-1.md', 'hinh-anh-vung-1.html'],
   ['so-do-man-hinh.md', 'so-do-man-hinh.html'],
 ];
@@ -77,6 +78,11 @@ function inline(src, ctx) {
   const keep = [];
   const hold = h => { keep.push(h); return `\u0000${keep.length - 1}\u0000`; };
   let s = src.replace(/`([^`]+)`/g, (m, c) => hold(`<code>${esc(c)}</code>`));
+  // Ảnh SVG trong kho: nhúng thẳng vào trang (data URI), vì máy chủ xem tài liệu chỉ phục vụ doc/
+  s = s.replace(/!\[([^\]]*)\]\(([^)\s]+\.svg)\)/g, (m, alt, h) => {
+    const data = fs.readFileSync(path.resolve(__dirname, '..', 'doc', ctx.srcDir, h)).toString('base64');
+    return hold(`<img class="art-img" alt="${esc(alt)}" src="data:image/svg+xml;base64,${data}">`);
+  });
   s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, t, h) => {
     const href = mapHref(h, ctx.srcDir, ctx.outName);
     const ext = /^https?:/.test(href) ? ' target="_blank" rel="noopener"' : '';
@@ -283,6 +289,7 @@ tbody tr:last-child td{border-bottom:0}
 tbody tr:hover td{background:color-mix(in srgb,var(--head) 60%,transparent)}
 tr:target td{background:var(--hl)!important}
 .tw.wide table{min-width:760px}
+.art-img{width:96px;height:96px;display:block;background:#e8e0cc;border-radius:10px}
 td.c-code{white-space:nowrap;font-weight:600}td.c-code a{text-decoration:none}
 td.c-date{white-space:nowrap;font-variant-numeric:tabular-nums}
 td.c-none{color:var(--muted);text-align:center}
