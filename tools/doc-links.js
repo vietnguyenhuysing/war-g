@@ -42,8 +42,9 @@ const GROUPS = [
     ['tham-khao-mobile.html', 'Game mobile', 'dung', 'Tra ngày 2026-11-15: nâng cấp, độ khó, cày ở các game mobile; phần gợi ý là đề xuất.'],
     ['toi-uu-mobile.html', 'Tối ưu điện thoại', 'nhap', 'Kế hoạch tối ưu chống nóng máy và danh sách kiểm tra game mobile; việc ưu tiên 1 đã làm (D-115), còn lại là kế hoạch.'],
     ['thiet-ke-art.html', 'Thiết kế art', 'dung', 'Sổ art: giao diện ngoài trận, giao diện trong màn chơi, hình từng đơn vị; phần ghi đề xuất là chưa làm, chưa chốt.'],
+    ['quy-chuan-art.html', 'Quy chuẩn art', 'dung', 'Quy chuẩn và prompt chuẩn để tạo hình bằng AI cho đồng nhất: quân, tư thế, nhà, ô địa hình, giao diện (D-215).'],
     ['hinh-anh-vung-1.html', 'Hình ảnh vùng 1', 'dung', 'Hướng đã chốt (D-190): phòng, sàn, đồ đạc, ánh sáng của 10 màn, hình nhà và quân; có bản thử trong game (I-741 đến I-747).'],
-    ['prompt-hinh-quan.html', 'Prompt hình quân', 'nhap', 'Prompt đầy đủ tạo hình bằng AI cho 11 quân đang có (mười loài và trùm vùng 1): nhân dạng cố định để ra cùng một con, dòng tư thế thay được, bản pixel art (I-740).'],
+    ['prompt-hinh-quan.html', 'Prompt hình quân', 'cu', 'Đã thay bởi trang Quy chuẩn art (D-215). Giữ lại để xem lịch sử và bài học lần thử I-740.'],
     ['reference.html', 'Tham khảo', 'dung', 'Link ảnh chụp và số liệu của game gốc: quân, sát thương, công trình.'],
   ]],
 ];
@@ -76,6 +77,7 @@ const MD = {
   'prompt-hinh-quan.md': 'prompt-hinh-quan.html',
   'hinh-anh-vung-1.md': 'hinh-anh-vung-1.html',
   'thiet-ke-art.md': 'thiet-ke-art.html',
+  'quy-chuan-art.md': 'quy-chuan-art.html',
   'so-do-man-hinh.md': 'so-do-man-hinh.html',
   'reference/README.md': 'reference.html',
   'units.md': 'units.html',

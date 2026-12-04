@@ -4,7 +4,7 @@ Sổ thiết kế phần hình của game, chia ba phần: giao diện ngoài tr
 
 Cách đọc cột tình trạng: `đã làm` là đang có trong game; `đề xuất` là chưa làm, chưa chốt.
 
-Trang liên quan: [Hình ảnh vùng 1](hinh-anh-vung-1.md) (phòng, sàn, đồ đạc, nhà), [Prompt hình quân](prompt-hinh-quan.md) (tạo hình bằng AI), [Sơ đồ màn hình](so-do-man-hinh.md), [Mock màn hình](html/mockup-app.html), [Con vật](animals/README.md) (tính cách từng loài).
+Trang liên quan: [Hình ảnh vùng 1](hinh-anh-vung-1.md) (phòng, sàn, đồ đạc, nhà), [Quy chuẩn art](quy-chuan-art.md) (prompt chuẩn để tạo hình bằng AI), [Sơ đồ màn hình](so-do-man-hinh.md), [Mock màn hình](html/mockup-app.html), [Con vật](animals/README.md) (tính cách từng loài).
 
 ## 0. Quy tắc chung cho mọi hình
 

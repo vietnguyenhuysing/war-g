@@ -1,5 +1,7 @@
 # Prompt tạo hình quân
 
+> **Trang cũ.** Từ ngày 2026-12-04 dùng trang [Quy chuẩn art](quy-chuan-art.md) (D-215): prompt mới thống nhất hơn, có hình mẫu và nút chép.
+
 Bộ prompt để đưa vào công cụ tạo hình bằng AI (PixelLab, Midjourney, DALL·E, Stable Diffusion, Gemini, ...), lấy hình ban đầu cho mọi quân đang có trong game: mười loài đợt đầu (D-042) và trùm vùng 1. Hình làm ra dùng để thử cảm giác và làm khuôn cho hoạ sĩ, chưa phải hình cuối.
 
 Prompt viết bằng tiếng Anh vì các công cụ tạo hình hiểu tiếng Anh tốt nhất. Mỗi prompt có lời giải thích tiếng Việt ở trên.

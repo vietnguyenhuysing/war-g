@@ -1,0 +1,751 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quy chuẩn art và prompt</title>
+<!-- Sinh từ doc/quy-chuan-art.md bằng: node tools/gen-doc-html.js. Đừng sửa tay. -->
+<style>
+:root{--bg:#f6f3ea;--ink:#23211c;--muted:#6a6558;--line:#d6cfbc;--panel:#fffdf7;--head:#efe9d9;--link:#1c5cab;--hl:#fff3b0;
+--p-new:#dbe9fb;--p-new-i:#1c4f8f;--p-review:#fde7c2;--p-review-i:#8a5300;--p-fixed:#cfeccf;--p-fixed-i:#1f6a1f;--p-done:#a9dba9;--p-done-i:#174f17;
+--p-hold:#e6e2d8;--p-hold-i:#5c574b;--p-drop:#f6d0d0;--p-drop-i:#8c2020;--p-draft:#e4dcf9;--p-draft-i:#4b3290;--p-ask:#ffe27a;--p-ask-i:#5a4600;
+--h1:#dbe9fb;--h2:#a9cbf3;--h3:#6fa5e8;--h4:#2a78d6;--h5:#1c5cab;--h0:#f2efe6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1e22;--ink:#ecebe6;--muted:#a5a39b;--line:#3c3e46;--panel:#26282e;--head:#2e3037;--link:#86b6ef;--hl:#4a4320;
+--p-new:#1d3557;--p-new-i:#b9d4f7;--p-review:#4a3713;--p-review-i:#f5d08a;--p-fixed:#1f3d22;--p-fixed-i:#a8dfa8;--p-done:#2b5a2b;--p-done-i:#d4f2d4;
+--p-hold:#36363a;--p-hold-i:#c4c1b8;--p-drop:#4a2222;--p-drop-i:#f2b3b3;--p-draft:#33295a;--p-draft-i:#d2c6f7;--p-ask:#5a4a10;--p-ask-i:#ffe9a0;
+--h1:#1d3557;--h2:#1c4f8f;--h3:#2a78d6;--h4:#5598e7;--h5:#a9cbf3;--h0:#2a2b30}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:90%;margin:0 auto;padding:16px 16px 48px}
+h1{font-size:28px;line-height:1.25;margin:16px 0 8px}
+h2{font-size:22px;margin:36px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+h3{font-size:18px;margin:26px 0 8px}h4{font-size:16px;margin:20px 0 6px}
+h2,h3,h4,tr{scroll-margin-top:100px}
+.anchor{opacity:0;margin-left:-18px;width:18px;display:inline-block;color:var(--muted);text-decoration:none}
+h2:hover .anchor,h3:hover .anchor,h4:hover .anchor{opacity:1}
+a{color:var(--link)}a.code{font-variant-numeric:tabular-nums;white-space:nowrap;text-decoration:none;border-bottom:1px dotted var(--link)}
+code{background:var(--head);padding:1px 5px;border-radius:4px;font-size:.9em}
+pre{background:var(--panel);border:1px solid var(--line);padding:12px;border-radius:8px;overflow-x:auto}
+pre code{background:none;padding:0}
+blockquote{margin:12px 0;padding:4px 14px;border-left:4px solid var(--line);color:var(--muted)}
+hr{border:0;border-top:1px dashed var(--line);margin:32px 0}
+ul,ol{padding-left:24px}li{margin:3px 0}
+.tw{overflow-x:auto;margin:12px 0 18px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:15px}
+th,td{padding:7px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{position:sticky;top:0;background:var(--head);font-weight:700;z-index:1}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:color-mix(in srgb,var(--head) 60%,transparent)}
+tr:target td{background:var(--hl)!important}
+.tw.wide table{min-width:760px}
+.art-img{width:96px;height:96px;display:block;background:#e8e0cc;border-radius:10px}
+.copybox{position:relative}.copybox pre{padding-top:40px;max-height:320px;overflow:auto;white-space:pre-wrap}
+.copy{position:absolute;top:8px;right:8px;font:600 13px system-ui,sans-serif;padding:5px 14px;border-radius:999px;border:1px solid var(--line);background:var(--head);color:var(--ink);cursor:pointer}
+td.c-code{white-space:nowrap;font-weight:600}td.c-code a{text-decoration:none}
+td.c-date{white-space:nowrap;font-variant-numeric:tabular-nums}
+td.c-none{color:var(--muted);text-align:center}
+.pill{display:inline-block;padding:1px 9px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+.p-new{background:var(--p-new);color:var(--p-new-i)}.p-review{background:var(--p-review);color:var(--p-review-i)}
+.p-fixed{background:var(--p-fixed);color:var(--p-fixed-i)}.p-done{background:var(--p-done);color:var(--p-done-i)}
+.p-hold{background:var(--p-hold);color:var(--p-hold-i)}.p-drop{background:var(--p-drop);color:var(--p-drop-i)}
+.p-draft{background:var(--p-draft);color:var(--p-draft-i)}.p-ask{background:var(--p-ask);color:var(--p-ask-i)}
+table.matrix td,table.matrix th{text-align:center}table.matrix td:first-child,table.matrix th:first-child{text-align:left}
+td.heat{font-weight:700;font-variant-numeric:tabular-nums}
+.h0{background:var(--h0)}.h1{background:var(--h1)}.h2{background:var(--h2)}.h3{background:var(--h3);color:#fff}.h4{background:var(--h4);color:#fff}.h5{background:var(--h5);color:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .h4,:root:not([data-theme="light"]) .h5{color:#0b0b0b}}
+details.toc{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:12px 0}
+details.toc summary{cursor:pointer;font-weight:700}
+details.toc ul{list-style:none;padding-left:0;margin:8px 0;columns:2 280px}
+details.toc li{break-inside:avoid}details.toc li.l3{padding-left:16px;font-size:14px}
+details.toc a{text-decoration:none}
+.filter{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0;position:sticky;top:50px;z-index:4;background:var(--bg);padding:6px 0}
+.filter input,.filter select{font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}
+.filter input{flex:1;min-width:180px}.filter .n{color:var(--muted);font-size:14px}
+.hide{display:none}
+footer{max-width:90%;margin:0 auto;padding:0 16px 32px;color:var(--muted);font-size:13px}
+.m-co{--mc:#2f8f3a;--mb:#dff2df}.m-som{--mc:#2a78d6;--mb:#dbe9fb}.m-p4{--mc:#7b52c9;--mb:#ebe3fb}.m-p6{--mc:#c27a00;--mb:#fdecc8}
+.m-p7{--mc:#11868f;--mb:#d4f0f1}.m-p8{--mc:#c23b3b;--mb:#f8dcdc}.m-v2{--mc:#7d786c;--mb:#ebe8e0}.m-none{--mc:var(--line);--mb:var(--panel)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(.m-co,.m-som,.m-p4,.m-p6,.m-p7,.m-p8,.m-v2){--mb:color-mix(in srgb,var(--mc) 22%,var(--panel))}
+:root:not([data-theme="light"]) .m-co{--mc:#5fbf68}:root:not([data-theme="light"]) .m-som{--mc:#5598e7}:root:not([data-theme="light"]) .m-p4{--mc:#a585e8}
+:root:not([data-theme="light"]) .m-p6{--mc:#e0a030}:root:not([data-theme="light"]) .m-p7{--mc:#3cb7bf}:root:not([data-theme="light"]) .m-p8{--mc:#e87070}:root:not([data-theme="light"]) .m-v2{--mc:#a5a39b}}
+.sd-legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:12px 0;font-size:14px}
+.sd-key{display:inline-flex;align-items:center;gap:6px}.sd-key::before{content:'';width:14px;height:14px;border-radius:4px;background:var(--mb);border:2px solid var(--mc)}
+.sd-tree{--sl:color-mix(in srgb,var(--muted) 60%,var(--bg))}.sd-tree ul{list-style:none;margin:0;padding:0}
+.sd-tree ul ul{margin-left:14px;padding-left:18px;border-left:2px solid var(--sl)}
+.sd-tree li{position:relative;margin:8px 0;padding:0}
+.sd-tree ul ul>li::before{content:'';position:absolute;left:-18px;top:22px;width:16px;border-top:2px solid var(--sl)}
+.sd-tree ul ul>li:last-child::after{content:'';position:absolute;left:-20px;top:24px;bottom:-8px;border-left:2px solid var(--bg)}
+.sd-node{max-width:640px;background:var(--mb);border:1px solid var(--line);border-left:6px solid var(--mc);border-radius:8px;padding:6px 12px}
+.sd-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.sd-moc{font-size:13px;font-weight:600;color:var(--mc);white-space:nowrap}
+.sd-note{font-size:14px;color:var(--muted);line-height:1.45;margin-top:2px}
+.sd-flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px;margin:14px 0}
+.sd-step{flex:1 1 130px;max-width:220px;background:var(--mb);border:1px solid var(--line);border-top:6px solid var(--mc);border-radius:8px;padding:8px 10px;display:flex;flex-direction:column;gap:2px}
+.sd-step span{font-size:13px;color:var(--muted);line-height:1.4}
+.sd-arrow{align-self:center;font-size:22px;color:var(--muted)}
+@media (max-width:600px){.sd-tree ul ul{margin-left:6px;padding-left:12px}.sd-tree ul ul>li::before{left:-12px;width:10px}.sd-tree ul ul>li:last-child::after{left:-14px}.sd-step{max-width:none}}
+@media (max-width:700px){main,footer{max-width:none}}
+@media (max-width:600px){body{font-size:15px}h1{font-size:24px}h2{font-size:20px}table{font-size:14px}th,td{padding:6px 8px}}
+
+.lc-wrap{--lc-in:#2a78d6;--lc-out:#3f8a3a;--lc-up:#1f6a1f;--lc-up-bg:#e3f4e1;--lc-down:#a12d2d;--lc-down-bg:#fbe5e3;--lc-bar:#5b7fae}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .lc-wrap{--lc-in:#5598e7;--lc-out:#6dbb66;--lc-up:#9fdc98;--lc-up-bg:#1f3d22;--lc-down:#f2a7a7;--lc-down-bg:#4a2222;--lc-bar:#7fa3d1}}
+:root[data-theme="dark"] .lc-wrap{--lc-in:#5598e7;--lc-out:#6dbb66;--lc-up:#9fdc98;--lc-up-bg:#1f3d22;--lc-down:#f2a7a7;--lc-down-bg:#4a2222;--lc-bar:#7fa3d1}
+.lc-jump{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.lc-jump a{display:inline-flex;gap:5px;align-items:center;padding:3px 10px;border:1px solid var(--line);border-radius:999px;background:var(--panel);text-decoration:none;font-size:14px;color:var(--ink)}
+.lc-pair{margin:18px 0}.lc-pair-h{font-weight:700;color:var(--muted);font-size:14px;text-transform:uppercase;letter-spacing:.04em;margin:0 0 6px}
+.lc-pair-g{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lc-card{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-top:4px solid var(--lc-side);border-radius:10px;padding:12px 14px;scroll-margin-top:100px;min-width:0;text-align:left}
+.lc-card:target{box-shadow:0 0 0 3px var(--hl,#ffd84d)}
+.lc-trong-nha{--lc-side:var(--lc-in)}.lc-ngoai-vuon{--lc-side:var(--lc-out)}
+.lc-card header{display:flex;gap:10px;align-items:center}
+.lc-ic{font-size:34px;line-height:1}
+.lc-card h4{margin:0;font-size:20px;line-height:1.3}
+.lc-sub{font-size:13px;color:var(--muted)}
+.lc-trait{margin:8px 0 4px;font-style:italic}
+.lc-pm{margin:4px 0 10px;display:flex;flex-wrap:wrap;gap:6px;font-size:14px}
+.lc-pm span{padding:1px 8px;border-radius:999px;font-weight:600}
+.lc-up{color:var(--lc-up)}.lc-down{color:var(--lc-down)}
+.lc-pm .lc-up{background:var(--lc-up-bg)}.lc-pm .lc-down{background:var(--lc-down-bg)}
+.lc-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}
+.lc-tile{border:1px solid var(--line);border-radius:8px;padding:5px 8px;background:var(--bg);min-width:0}
+.lc-tile span{display:block;font-size:12px;color:var(--muted)}
+.lc-tile b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.lc-tile small{display:block;font-size:12px;color:var(--muted)}
+.lc-tile.lc-up{background:var(--lc-up-bg);border-color:var(--lc-up)}.lc-tile.lc-down{background:var(--lc-down-bg);border-color:var(--lc-down)}
+.lc-bars{display:grid;gap:7px;margin:0 0 12px}
+.lc-bar{display:grid;grid-template-columns:7.2em 1fr auto;align-items:center;column-gap:8px;font-size:14px}
+.lc-bl{color:var(--muted)}
+.lc-track{position:relative;height:10px;border-radius:999px;background:var(--bg);border:1px solid var(--line);overflow:hidden}
+.lc-track i{position:absolute;left:0;top:0;bottom:0;background:var(--lc-bar);border-radius:999px}
+.lc-track em{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--ink);opacity:.6}
+.lc-bar b{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.lc-bar small{grid-column:2/4;font-size:12px;color:var(--muted);line-height:1.3}
+.lc-bar.lc-up i{background:var(--lc-up)}.lc-bar.lc-down i{background:var(--lc-down)}
+.lc-bar.lc-up b{color:var(--lc-up)}.lc-bar.lc-down b{color:var(--lc-down)}
+.lc-kv{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;column-gap:16px;font-size:14px}
+.lc-kv li{display:flex;flex-wrap:wrap;gap:0 8px;justify-content:space-between;border-bottom:1px dotted var(--line);padding:3px 0;margin:0}
+.lc-kv li span{color:var(--muted)}.lc-kv li small{flex-basis:100%;color:var(--muted);font-size:12px}
+.lc-embed{border:1px solid var(--line);border-left:4px solid var(--lc-side);border-radius:8px;padding:10px 12px;margin:12px 0;background:var(--panel)}
+.lc-embed-h{margin:0 0 6px;font-size:14px}
+@media (max-width:760px){.lc-pair-g{grid-template-columns:1fr}}
+@media (max-width:420px){.lc-kv{grid-template-columns:1fr}.lc-tiles{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<!--dl-nav--><style>
+.dl-bar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:6px;padding:6px 10px;
+  background:var(--panel,#fffdf7);border-bottom:1px solid var(--line,#d6cfbc);font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink,#23211c)}
+.dl-nav{display:flex;gap:2px;align-items:center;overflow-x:auto;scrollbar-width:thin;flex:1;min-width:0}
+.dl-nav .g{flex:none;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted,#6a6558);margin:0 2px 0 10px}
+.dl-nav .g:first-child{margin-left:0}
+.dl-nav a{flex:none;padding:4px 9px;border-radius:999px;text-decoration:none;color:var(--ink,#23211c);white-space:nowrap}
+.dl-nav a:hover{background:var(--line-soft,#e4ddca)}
+.dl-nav a.on{background:var(--ink,#23211c);color:var(--panel,#fffdf7);font-weight:700}
+.dl-nav a.home{font-weight:700}
+.dl-nav a.st-cu,.dl-nav a.st-mot-phan{opacity:.8}
+.dl-find{position:relative;flex:none}
+.dl-find input{font:inherit;width:190px;padding:5px 10px;border:1px solid var(--line,#d6cfbc);border-radius:999px;background:var(--bg,#f6f3ea);color:var(--ink,#23211c)}
+.dl-res{position:absolute;right:0;top:calc(100% + 6px);width:min(560px,calc(100vw - 20px));max-height:70vh;overflow:auto;background:var(--panel,#fffdf7);
+  border:1px solid var(--line,#d6cfbc);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.18);padding:6px;display:none}
+.dl-res.open{display:block}
+.dl-res a{display:block;padding:7px 9px;border-radius:8px;text-decoration:none;color:var(--ink,#23211c)}
+.dl-res a:hover,.dl-res a.sel{background:var(--line-soft,#e4ddca)}
+.dl-res .p{font-size:12px;font-weight:700;color:var(--muted,#6a6558)}
+.dl-res .x{font-size:14px}
+.dl-res mark{background:#ffe27a;color:#23211c;border-radius:3px}
+.dl-res .none{padding:8px;color:var(--muted,#6a6558)}
+.dl-st{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;padding:6px 14px;font:13px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;border-bottom:1px solid var(--line,#d6cfbc)}
+.dl-st b{padding:1px 8px;border-radius:999px;font-size:12px;white-space:nowrap}
+.dl-st.st-dung{background:#e3f3e3;color:#1f4d1f}.dl-st.st-dung b{background:#a9dba9}
+.dl-st.st-mot-phan{background:#fdf0d5;color:#5c3c00}.dl-st.st-mot-phan b{background:#f5d08a}
+.dl-st.st-cu{background:#f8dddd;color:#6b1a1a}.dl-st.st-cu b{background:#f0a9a9}
+.dl-st.st-nhap{background:#ece6fb;color:#3a2a75}.dl-st.st-nhap b{background:#d2c6f7}
+.dl-st a{color:inherit}
+a.dl-code{white-space:nowrap;text-decoration:none;border-bottom:1px dotted currentColor;color:inherit}
+@media (max-width:640px){.dl-find input{width:110px}.dl-find input:focus{width:170px}}
+</style><div class="dl-bar"><nav class="dl-nav" aria-label="Các trang tài liệu"><span class="g">Bắt đầu</span><a href="brainstorm.html" class="home st-dung">★ Brainstorm</a><a href="tong-quan.html" class="st-dung">Tổng quan</a><a href="choi-thu.html" class="st-dung">Chơi thử</a><span class="g">Thiết kế</span><a href="chi-so-dot-dau.html" class="st-dung">Chỉ số đơn vị</a><a href="can-bang.html" class="st-dung">Mục tiêu cân bằng</a><a href="do-kho.html" class="st-dung">Độ khó</a><a href="may-danh.html" class="st-dung">Máy đánh</a><a href="so-do-man-hinh.html" class="st-nhap">Sơ đồ màn hình</a><a href="mockup-app.html" class="st-nhap">Mock màn hình</a><a href="vung-1.html" class="st-dung">Vùng 1</a><a href="cong-trinh.html" class="st-dung">Công trình</a><a href="nang-cap.html" class="st-nhap">Nâng cấp</a><a href="regions.html" class="st-mot-phan">20 vùng</a><a href="animals.html" class="st-mot-phan">Con vật</a><a href="game-design.html" class="st-mot-phan">Thiết kế tổng</a><a href="units.html" class="st-mot-phan">Binh chủng (kho)</a><a href="gameplay.html" class="st-cu">Gameplay</a><span class="g">Sổ sách</span><a href="ideas.html" class="st-dung">Ý tưởng</a><a href="decisions.html" class="st-dung">Quyết định</a><span class="g">Cách làm</span><a href="roadmap.html" class="st-nhap">Lịch phase</a><a href="design-principles.html" class="st-nhap">Tiêu chí game hay</a><a href="quy-tac.html" class="st-dung">Quy tắc làm việc</a><a href="tham-khao-mobile.html" class="st-dung">Game mobile</a><a href="toi-uu-mobile.html" class="st-nhap">Tối ưu điện thoại</a><a href="thiet-ke-art.html" class="st-dung">Thiết kế art</a><a href="quy-chuan-art.html" class="on st-dung" aria-current="page">Quy chuẩn art</a><a href="hinh-anh-vung-1.html" class="st-dung">Hình ảnh vùng 1</a><a href="prompt-hinh-quan.html" class="st-cu">Prompt hình quân</a><a href="reference.html" class="st-dung">Tham khảo</a></nav><div class="dl-find"><input id="dl-q" type="search" placeholder="Tìm mọi trang…" autocomplete="off" aria-label="Tìm trong mọi trang"><div class="dl-res" id="dl-res" role="listbox"></div></div></div><div class="dl-st st-dung"><b>Đang dùng</b><span>Quy chuẩn và prompt chuẩn để tạo hình bằng AI cho đồng nhất: quân, tư thế, nhà, ô địa hình, giao diện (D-215). Đã chốt gì và tìm ở đâu: <a href="tong-quan.html">Tổng quan</a>.</span></div><!--/dl-nav-->
+<main>
+<h1>Quy chuẩn art và prompt</h1>
+<details class="toc"><summary>Các phần trong trang</summary><ul><li class="l2"><a href="#1-nam-buoc-de-ra-hinh-dong-nhat">1. Năm bước để ra hình đồng nhất</a></li><li class="l2"><a href="#2-quy-chuan-bat-buoc">2. Quy chuẩn bắt buộc</a></li><li class="l2"><a href="#3-dan-vao-tung-cong-cu">3. Dán vào từng công cụ</a></li><li class="l2"><a href="#4-prompt-quan">4. Prompt quân</a></li><li class="l3"><a href="#kien-trong-nha-bo-binh">Kiến · Trong nhà, bộ binh</a></li><li class="l3"><a href="#chuot-cong-ngoai-vuon-bo-binh">Chuột cống · Ngoài vườn, bộ binh</a></li><li class="l3"><a href="#cho-trong-nha-xe-jeep">Chó · Trong nhà, xe jeep</a></li><li class="l3"><a href="#soc-ngoai-vuon-xe-jeep">Sóc · Ngoài vườn, xe jeep</a></li><li class="l3"><a href="#meo-trong-nha-xe-tang">Mèo · Trong nhà, xe tăng</a></li><li class="l3"><a href="#gau-meo-ngoai-vuon-xe-tang">Gấu mèo · Ngoài vườn, xe tăng</a></li><li class="l3"><a href="#vet-nho-trong-nha-truc-thang">Vẹt nhỏ · Trong nhà, trực thăng</a></li><li class="l3"><a href="#chim-se-ngoai-vuon-truc-thang">Chim sẻ · Ngoài vườn, trực thăng</a></li><li class="l3"><a href="#bo-cau-trong-nha-may-bay-van-chuyen">Bồ câu · Trong nhà, máy bay vận chuyển</a></li><li class="l3"><a href="#ngong-ngoai-vuon-may-bay-van-chuyen">Ngỗng · Ngoài vườn, máy bay vận chuyển</a></li><li class="l3"><a href="#gau-meo-dau-dan-ngoai-vuon-trum-vung-1">Gấu mèo đầu đàn · Ngoài vườn, trùm vùng 1</a></li><li class="l2"><a href="#5-tu-the">5. Tư thế</a></li><li class="l2"><a href="#6-prompt-nha">6. Prompt nhà</a></li><li class="l3"><a href="#nha-nho">Nhà nhỏ</a></li><li class="l3"><a href="#nha-to">Nhà to</a></li><li class="l3"><a href="#nha-lon">Nhà lớn</a></li><li class="l3"><a href="#nguon-xang">Nguồn xăng</a></li><li class="l2"><a href="#7-prompt-o-dia-hinh-theo-phong">7. Prompt ô địa hình theo phòng</a></li><li class="l3"><a href="#man-1-bep">Màn 1: Bếp</a></li><li class="l3"><a href="#man-2-phong-an">Màn 2: Phòng ăn</a></li><li class="l3"><a href="#man-3-phong-khach">Màn 3: Phòng khách</a></li><li class="l3"><a href="#man-4-gara">Màn 4: Gara</a></li><li class="l3"><a href="#man-5-gac-mai">Màn 5: Gác mái</a></li><li class="l3"><a href="#man-6-phong-ngu">Màn 6: Phòng ngủ</a></li><li class="l3"><a href="#man-7-hanh-lang">Màn 7: Hành lang</a></li><li class="l3"><a href="#man-8-phong-tam">Màn 8: Phòng tắm</a></li><li class="l3"><a href="#man-9-hien-sau">Màn 9: Hiên sau</a></li><li class="l3"><a href="#man-10-goc-vuon">Màn 10: Góc vườn</a></li><li class="l2"><a href="#8-prompt-giao-dien-va-tranh">8. Prompt giao diện và tranh</a></li><li class="l3"><a href="#bo-bieu-tuong">Bộ biểu tượng</a></li><li class="l3"><a href="#nut-va-the">Nút và thẻ</a></li><li class="l3"><a href="#nen-sanh-theo-phong">Nền sảnh theo phòng</a></li><li class="l3"><a href="#man-tai">Màn tải</a></li><li class="l3"><a href="#chu-ten-game">Chữ tên game</a></li><li class="l3"><a href="#bieu-tuong-ung-dung">Biểu tượng ứng dụng</a></li><li class="l2"><a href="#9-kiem-hinh-truoc-khi-nhan">9. Kiểm hình trước khi nhận</a></li><li class="l2"><a href="#10-dua-hinh-vao-game">10. Đưa hình vào game</a></li></ul></details>
+
+<p>Một chỗ duy nhất để tạo hình cho game bằng AI mà vẫn đồng nhất (<a class="code" href="decisions.html#D-215">D-215</a>). Thay trang <a href="prompt-hinh-quan.html">Prompt hình quân</a>. Nhân dạng lấy theo hình đang có trong game (<a class="code" href="decisions.html#D-214">D-214</a>). Thiết kế tổng thể ở trang <a href="thiet-ke-art.html">Thiết kế art</a>.</p>
+<p>Mỗi khung chữ có <strong>nút Chép</strong> ở góc: bấm rồi dán nguyên khối vào công cụ. Prompt viết tiếng Anh vì công cụ hiểu tiếng Anh tốt nhất.</p>
+<h2 id="1-nam-buoc-de-ra-hinh-dong-nhat"><a class="anchor" href="#1-nam-buoc-de-ra-hinh-dong-nhat">#</a>1. Năm bước để ra hình đồng nhất</h2>
+<ol><li><strong>Chọn một công cụ và một phiên bản cho cả bộ.</strong> Trộn nhiều công cụ thì nét sẽ lệch dù dùng cùng prompt.</li><li><strong>Đính kèm hình mẫu.</strong> Tải <a href="../art-mau/bang-mau.png">bảng mẫu cả bộ</a> làm hình mẫu nét vẽ, và hình riêng của con đang làm (nút &quot;Hình mẫu&quot; ở mỗi mục) làm hình mẫu nhân vật. Đây là cách giữ đồng nhất tốt nhất, hơn mọi câu chữ.</li><li><strong>Dán nguyên khối prompt.</strong> Không rút gọn, không thêm tính từ. Muốn đổi tư thế thì chỉ thay dòng <code>Pose:</code> (mục 5).</li><li><strong>Kiểm theo danh sách ở mục 9.</strong> Không đạt thì tạo lại, đừng sửa tay từng chút.</li><li><strong>Lưu lại công thức:</strong> công cụ, phiên bản, seed, prompt của hình được chọn, để tạo tư thế sau vẫn ra đúng con.</li></ol>
+<h2 id="2-quy-chuan-bat-buoc"><a class="anchor" href="#2-quy-chuan-bat-buoc">#</a>2. Quy chuẩn bắt buộc</h2>
+<div class="tw"><table><thead><tr><th>Mục</th><th>Quy định</th></tr></thead><tbody>
+<tr><td>Nét vẽ</td><td>Hình phẳng (vector), viền nâu xám đậm đều nét, một tông đổ bóng. Không pixel, không 3D, không vẽ sơn dầu</td></tr>
+<tr><td>Viền nhãn dán</td><td>Quân có viền trắng dày; ô địa hình <strong>không</strong> có</td></tr>
+<tr><td>Góc nhìn</td><td>Quân và nhà: 3/4 từ trên xuống. Ô địa hình: nhìn thẳng từ trên, đồ cao thấy thêm mặt trước</td></tr>
+<tr><td>Ánh sáng</td><td>Từ trên bên trái</td></tr>
+<tr><td>Màu phe</td><td>Trong nhà xanh dương <code>#3d7be0</code>; Ngoài vườn xanh lá <code>#4f9d47</code>. Phải nằm trên đồ lớn</td></tr>
+<tr><td>Dáng hai phe</td><td>Trong nhà: đồ mới, bóng, tròn. Ngoài vườn: đồ nhặt, chắp vá băng keo, dây thun, lởm chởm</td></tr>
+<tr><td>Không vẽ</td><td>Đế phe, thanh máu, số con, cờ trên nhà, chữ. Game tự vẽ</td></tr>
+<tr><td>Nền khi tạo</td><td>Một màu hồng cánh sen <code>#ff00ff</code> để tách nền (không màu nào của quân trùng). Công cụ xuất được nền trong suốt thì thay câu nền bằng <code>transparent background</code></td></tr>
+<tr><td>Cỡ giao</td><td>Quân, nhà: vuông, từ 512 x 512, nền trong suốt sau khi tách. Phải đọc được khi thu về 48 x 48 và chuyển đen trắng</td></tr>
+<tr><td>Tên file</td><td>Đúng mã (<code>kien</code>, <code>nha-to</code>, ...). Tư thế thêm đuôi: <code>kien-danh</code>, <code>kien-ngu</code></td></tr>
+<tr><td>Bản quyền</td><td>Không ghi tên game khác, tên hoạ sĩ, nhãn hiệu vào prompt (<a class="code" href="decisions.html#D-008">D-008</a>)</td></tr>
+</tbody></table></div>
+<h2 id="3-dan-vao-tung-cong-cu"><a class="anchor" href="#3-dan-vao-tung-cong-cu">#</a>3. Dán vào từng công cụ</h2>
+<p>Tên tuỳ chọn của các công cụ thay đổi theo phiên bản và mình chưa kiểm lại ngày lập trang; thấy khác thì theo hướng dẫn hiện hành của công cụ.</p>
+<div class="tw"><table><thead><tr><th>Công cụ</th><th>Cách dán</th><th>Giữ đồng nhất bằng</th></tr></thead><tbody>
+<tr><td>ChatGPT, Gemini (tạo hình)</td><td>Đính kèm hình mẫu trước, viết &quot;Use the attached images as the exact style and character reference&quot;, rồi dán cả khối</td><td>Làm tiếp trong cùng cuộc trò chuyện; mỗi lần một hình</td></tr>
+<tr><td>Midjourney</td><td>Dán khối, bỏ chữ đầu dòng nếu muốn; đoạn <code>AVOID:</code> đổi thành <code>--no</code> kèm danh sách; thêm <code>--ar 1:1</code></td><td><code>--sref</code> với bảng mẫu; hình mẫu nhân vật bằng <code>--cref</code> (V6) hoặc <code>--oref</code> (V7)</td></tr>
+<tr><td>Stable Diffusion, Leonardo</td><td>Đoạn <code>AVOID:</code> bỏ vào ô negative prompt</td><td>Giữ seed; img2img hoặc hình tham chiếu từ file mẫu, cùng một model</td></tr>
+<tr><td>PixelLab và công cụ pixel</td><td>Chỉ dùng để thử ý. Bộ chính thức là hình phẳng vector (<a class="code" href="decisions.html#D-190">D-190</a>), pixel sẽ lệch cả bộ (<a class="code" href="ideas.html#I-740">I-740</a>)</td><td>Không đưa thẳng vào game</td></tr>
+</tbody></table></div>
+<p>Dùng hình thương mại thì đọc điều khoản của công cụ đang dùng trước khi phát hành.</p>
+<h2 id="4-prompt-quan"><a class="anchor" href="#4-prompt-quan">#</a>4. Prompt quân</h2>
+<p>Mỗi khối gồm: nét vẽ chung, phe, nhân dạng, xe, tư thế đứng, đầu ra, phần cần tránh.</p>
+<h3 id="kien-trong-nha-bo-binh"><a class="anchor" href="#kien-trong-nha-bo-binh">#</a>Kiến · Trong nhà, bộ binh</h3>
+<p><img class="art-img" alt="Kiến" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+CiAgPCEtLSBLaeG6v24gKFRyb25nIG5ow6AsIGLhu5kgYmluaCk6IGJhIGNvbiB44bq/cCBow6BuZyB2w6wga2nhur9uIMSRw7RuZyAoRC0wNTMpLiBNxakgbuG6r3AgY2hhaSBtw6B1IHBoZSwgc8O6bmcgxJHhu5MgY2jGoWkuCiAgICAgICBLaeG7g3UgbmjDo24gZMOhbjogdmnhu4FuIHRy4bqvbmcgZMOgeSBxdWFuaCBj4bqjIG5ow7NtIChJLTcyNSkuIC0tPgogIDxkZWZzPgogICAgPGZpbHRlciBpZD0idmllbiIgeD0iLTE1JSIgeT0iLTE1JSIgd2lkdGg9IjEzMCUiIGhlaWdodD0iMTMwJSI+CiAgICAgIDxmZU1vcnBob2xvZ3kgaW49IlNvdXJjZUFscGhhIiBvcGVyYXRvcj0iZGlsYXRlIiByYWRpdXM9IjUiIHJlc3VsdD0iZCIvPgogICAgICA8ZmVGbG9vZCBmbG9vZC1jb2xvcj0iI2ZmZmZmZiIvPgogICAgICA8ZmVDb21wb3NpdGUgaW4yPSJkIiBvcGVyYXRvcj0iaW4iIHJlc3VsdD0idyIvPgogICAgICA8ZmVNZXJnZT48ZmVNZXJnZU5vZGUgaW49InciLz48ZmVNZXJnZU5vZGUgaW49IlNvdXJjZUdyYXBoaWMiLz48L2ZlTWVyZ2U+CiAgICA8L2ZpbHRlcj4KICAgIDxnIGlkPSJraWVuIj4KICAgICAgPGcgc3Ryb2tlPSIjMmExMjBjIiBzdHJva2Utd2lkdGg9IjMuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBmaWxsPSJub25lIj4KICAgICAgICA8cGF0aCBkPSJNLTYgLTIgTC0yMCAtMTAgTC0yNCAtNCIvPjxwYXRoIGQ9Ik02IC0yIEwyMCAtMTAgTDI0IC00Ii8+CiAgICAgICAgPHBhdGggZD0iTS03IDIgTC0yMiA0IEwtMjUgMTIiLz48cGF0aCBkPSJNNyAyIEwyMiA0IEwyNSAxMiIvPgogICAgICAgIDxwYXRoIGQ9Ik0tNiA2IEwtMTcgMTYgTC0xNSAyNCIvPjxwYXRoIGQ9Ik02IDYgTDE3IDE2IEwxNSAyNCIvPgogICAgICAgIDxwYXRoIGQ9Ik0tNSA2IFEtMTAgLTYgLTE2IC0xMiIvPjxwYXRoIGQ9Ik01IDYgUTEwIC02IDE2IC0xMiIvPgogICAgICA8L2c+CiAgICAgIDxjaXJjbGUgY3g9Ii0xNiIgY3k9Ii0xMiIgcj0iMi44IiBmaWxsPSIjMmExMjBjIi8+PGNpcmNsZSBjeD0iMTYiIGN5PSItMTIiIHI9IjIuOCIgZmlsbD0iIzJhMTIwYyIvPgogICAgICA8ZWxsaXBzZSBjeD0iMCIgY3k9Ii0xNiIgcng9IjE1IiByeT0iMTIiIGZpbGw9IiM2YjJmMjIiIHN0cm9rZT0iIzJhMTIwYyIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgICAgIDxlbGxpcHNlIGN4PSItNCIgY3k9Ii0yMCIgcng9IjUiIHJ5PSIzIiBmaWxsPSIjOGU0YTNhIi8+CiAgICAgIDxlbGxpcHNlIGN4PSIwIiBjeT0iMSIgcng9IjkiIHJ5PSI3IiBmaWxsPSIjNmIyZjIyIiBzdHJva2U9IiMyYTEyMGMiIHN0cm9rZS13aWR0aD0iMyIvPgogICAgICA8Y2lyY2xlIGN4PSIwIiBjeT0iMTciIHI9IjEzIiBmaWxsPSIjN2EzNjI2IiBzdHJva2U9IiMyYTEyMGMiIHN0cm9rZS13aWR0aD0iMyIvPgogICAgICA8ZWxsaXBzZSBjeD0iLTUuNSIgY3k9IjE4IiByeD0iNC42IiByeT0iNS40IiBmaWxsPSIjZmZmIi8+PGVsbGlwc2UgY3g9IjUuNSIgY3k9IjE4IiByeD0iNC42IiByeT0iNS40IiBmaWxsPSIjZmZmIi8+CiAgICAgIDxjaXJjbGUgY3g9Ii00LjYiIGN5PSIxOS41IiByPSIyLjUiIGZpbGw9IiMxMTEiLz48Y2lyY2xlIGN4PSI2LjQiIGN5PSIxOS41IiByPSIyLjUiIGZpbGw9IiMxMTEiLz4KICAgICAgPHBhdGggZD0iTS00IDI2IFEwIDI4LjUgNCAyNiIgc3Ryb2tlPSIjMmExMjBjIiBzdHJva2Utd2lkdGg9IjIiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgICA8ZWxsaXBzZSBjeD0iMCIgY3k9IjgiIHJ4PSIxNC41IiByeT0iNi41IiBmaWxsPSIjM2Q3YmUwIiBzdHJva2U9IiMxZDNmN2EiIHN0cm9rZS13aWR0aD0iMi41Ii8+CiAgICAgIDxlbGxpcHNlIGN4PSIwIiBjeT0iOCIgcng9IjE0LjUiIHJ5PSI2LjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2E5YzZmNSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtZGFzaGFycmF5PSIyLjUgMyIvPgogICAgICA8ZWxsaXBzZSBjeD0iLTMiIGN5PSI2IiByeD0iNSIgcnk9IjIiIGZpbGw9IiNhOWM2ZjUiLz4KICAgICAgPHBhdGggZD0iTTEwIDI4IEwyNCA4IiBzdHJva2U9IiM0YTRmNTciIHN0cm9rZS13aWR0aD0iNC41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICAgICAgPHBhdGggZD0iTTIyIDExIEwyNiA1IiBzdHJva2U9IiNmZjhhM2QiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICA8L2c+CiAgPC9kZWZzPgogIDxlbGxpcHNlIGN4PSI2NCIgY3k9IjExMiIgcng9IjQ0IiByeT0iOSIgZmlsbD0iIzAwMCIgb3BhY2l0eT0iMC4xOCIvPgogIDxnIGZpbHRlcj0idXJsKCN2aWVuKSI+CiAgICA8dXNlIHhsaW5rOmhyZWY9IiNraWVuIiBocmVmPSIja2llbiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzYgNDApIHNjYWxlKDAuOTUpIi8+CiAgICA8dXNlIHhsaW5rOmhyZWY9IiNraWVuIiBocmVmPSIja2llbiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTIgNDApIHNjYWxlKDAuOTUpIi8+CiAgICA8dXNlIHhsaW5rOmhyZWY9IiNraWVuIiBocmVmPSIja2llbiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNjQgNzYpIHNjYWxlKDEuMykiLz4KICA8L2c+Cjwvc3ZnPgo="></p>
+<p>Mã file: <code>kien</code>. Nhân dạng: kiến đỏ nâu sẫm, ba đốt rõ, mắt trắng to tròn; mũ nắp chai xanh dương có mép răng cưa, hai râu chui qua lỗ trên mũ; ba lô xanh dương nhỏ; súng đồ chơi xám đầu cam. Ba con giống hệt nhau, con đầu to hơn. <a href="../art-mau/kien.png">Hình mẫu</a></p>
+<pre><code>STYLE: cute funny cartoon mobile game unit sticker, flat vector illustration,
+thick dark brown-grey outline of even weight, thick white sticker border around the whole group,
+simple cel shading with exactly one shadow tone, soft light from the top left,
+3/4 top-down view seen from slightly above, face turned toward the viewer,
+chunky readable silhouette, big expressive face, slightly goofy,
+tiny-world feeling: gear made from real household objects seen from an ant's point of view.
+TEAM (indoor): clean shiny new household gear, neat rounded shapes, warm cozy colors,
+team color royal blue #3d7be0 on the large items.
+Character design (keep exactly the same in every image): three identical ants, dark red-brown body
+with three clearly separated round segments, six thin black legs, big round white eyes with black pupils,
+a royal blue bottle-cap helmet with crimped edges on each ant, two black antennae poking out
+through holes in the helmet, a small royal blue backpack, a grey toy rifle with an orange tip.
+The front ant is one and a half times bigger than the two behind it.
+Pose: marching in a tight line toward the viewer, the front ant standing proudly and saluting.
+OUTPUT: one single image, square 1:1, group centered and filling about 85% of the frame,
+nothing cropped, isolated on a solid flat pure magenta #ff00ff background (for easy cut-out),
+no ground, no base, no health bar, no numbers, no text. Must stay readable when shrunk to 48x48 pixels.
+AVOID: realistic, photo, 3d render, gradient mesh, painterly, pixel art, gore, blood, scary, text, letters, numbers, watermark, logo, signature, busy background, scenery, floor, circle base, health bar, UI frame, cropped, blurry, thin lines, tiny details, random color variations, different breeds, extra hats or accessories not described.</code></pre>
+<h3 id="chuot-cong-ngoai-vuon-bo-binh"><a class="anchor" href="#chuot-cong-ngoai-vuon-bo-binh">#</a>Chuột cống · Ngoài vườn, bộ binh</h3>
+<p><img class="art-img" alt="Chuột cống" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij4KICA8IS0tIENodeG7mXQgY+G7kW5nIChOZ2/DoGkgdsaw4budbiwgYuG7mSBiaW5oKTogbeG7mXQgY29uIHRvLCByYW5oIG3Do25oLCBjxrDhu51pIG5o4bq/Y2ggbcOpcC4gS2jEg24gbMOhIHbDoCBjaGnhur9jIGzDoSB0csOqbiDEkeG6p3UgbMOgIGThuqV1IHBoZSAoSS03MjcpLAogICAgICAgbsOhIGNhbyBzdSBsw6AgxJHhu5Mgbmjhurd0IHbhu4EuIEtp4buDdSBuaMOjbiBkw6FuOiB2aeG7gW4gdHLhuq9uZyBkw6B5IChJLTcyNSkuIC0tPgogIDxkZWZzPgogICAgPGZpbHRlciBpZD0idmllbiIgeD0iLTE1JSIgeT0iLTE1JSIgd2lkdGg9IjEzMCUiIGhlaWdodD0iMTMwJSI+CiAgICAgIDxmZU1vcnBob2xvZ3kgaW49IlNvdXJjZUFscGhhIiBvcGVyYXRvcj0iZGlsYXRlIiByYWRpdXM9IjUiIHJlc3VsdD0iZCIvPgogICAgICA8ZmVGbG9vZCBmbG9vZC1jb2xvcj0iI2ZmZmZmZiIvPgogICAgICA8ZmVDb21wb3NpdGUgaW4yPSJkIiBvcGVyYXRvcj0iaW4iIHJlc3VsdD0idyIvPgogICAgICA8ZmVNZXJnZT48ZmVNZXJnZU5vZGUgaW49InciLz48ZmVNZXJnZU5vZGUgaW49IlNvdXJjZUdyYXBoaWMiLz48L2ZlTWVyZ2U+CiAgICA8L2ZpbHRlcj4KICA8L2RlZnM+CiAgPGVsbGlwc2UgY3g9IjY0IiBjeT0iMTE0IiByeD0iNDIiIHJ5PSI4IiBmaWxsPSIjMDAwIiBvcGFjaXR5PSIwLjE4Ii8+CiAgPGcgZmlsdGVyPSJ1cmwoI3ZpZW4pIj4KICAgIDxwYXRoIGQ9Ik04NiAxMDAgUTExNiA5OCAxMTIgNzIgUTExMCA1NiAxMDAgNTIiIHN0cm9rZT0iIzNhM2Q0MiIgc3Ryb2tlLXdpZHRoPSI4IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICAgIDxwYXRoIGQ9Ik04NiAxMDAgUTExNiA5OCAxMTIgNzIgUTExMCA1NiAxMDAgNTIiIHN0cm9rZT0iI2QyOWE5YSIgc3Ryb2tlLXdpZHRoPSI0LjUiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgPGVsbGlwc2UgY3g9IjY0IiBjeT0iOTAiIHJ4PSIyOSIgcnk9IjIyIiBmaWxsPSIjODU4YjkzIiBzdHJva2U9IiMzYTNkNDIiIHN0cm9rZS13aWR0aD0iMyIvPgogICAgPGVsbGlwc2UgY3g9IjY0IiBjeT0iOTYiIHJ4PSIxNiIgcnk9IjEyIiBmaWxsPSIjYTdhZGI0Ii8+CiAgICA8ZWxsaXBzZSBjeD0iNDYiIGN5PSIxMTAiIHJ4PSI5IiByeT0iNSIgZmlsbD0iI2UzYTNhMyIgc3Ryb2tlPSIjM2EzZDQyIiBzdHJva2Utd2lkdGg9IjIuNSIvPgogICAgPGVsbGlwc2UgY3g9IjgyIiBjeT0iMTEwIiByeD0iOSIgcnk9IjUiIGZpbGw9IiNlM2EzYTMiIHN0cm9rZT0iIzNhM2Q0MiIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4KICAgIDxjaXJjbGUgY3g9IjM4IiBjeT0iMzAiIHI9IjE0IiBmaWxsPSIjOTI5OGEwIiBzdHJva2U9IiMzYTNkNDIiIHN0cm9rZS13aWR0aD0iMyIvPgogICAgPGNpcmNsZSBjeD0iOTAiIGN5PSIzMCIgcj0iMTQiIGZpbGw9IiM5Mjk4YTAiIHN0cm9rZT0iIzNhM2Q0MiIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgICA8Y2lyY2xlIGN4PSIzOCIgY3k9IjMxIiByPSI4LjUiIGZpbGw9IiNlOGE1YTUiLz4KICAgIDxjaXJjbGUgY3g9IjkwIiBjeT0iMzEiIHI9IjguNSIgZmlsbD0iI2U4YTVhNSIvPgogICAgPGVsbGlwc2UgY3g9IjY0IiBjeT0iNTIiIHJ4PSIyNyIgcnk9IjIzIiBmaWxsPSIjOWFhMGE4IiBzdHJva2U9IiMzYTNkNDIiIHN0cm9rZS13aWR0aD0iMyIvPgogICAgPHBhdGggZD0iTTM3IDcwIFE2NCA4NCA5MSA3MCBMOTMgNzggUTY0IDkyIDM1IDc4WiIgZmlsbD0iIzRmOWQ0NyIgc3Ryb2tlPSIjMmE1YTI2IiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogICAgPHBhdGggZD0iTTg2IDc2IEw5OCA5MCBMODYgODhaIiBmaWxsPSIjNGY5ZDQ3IiBzdHJva2U9IiMyYTVhMjYiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgICA8ZWxsaXBzZSBjeD0iNjQiIGN5PSI2NCIgcng9IjEzIiByeT0iMTAiIGZpbGw9IiNiOWJlYzUiIHN0cm9rZT0iIzNhM2Q0MiIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4KICAgIDxlbGxpcHNlIGN4PSI2NCIgY3k9IjU3IiByeD0iNSIgcnk9IjQiIGZpbGw9IiNlMDdhOGEiIHN0cm9rZT0iIzNhM2Q0MiIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgICA8ZWxsaXBzZSBjeD0iNTMiIGN5PSI0NiIgcng9IjYuNSIgcnk9IjYiIGZpbGw9IiNmZmYiLz4KICAgIDxlbGxpcHNlIGN4PSI3NSIgY3k9IjQ2IiByeD0iNi41IiByeT0iNiIgZmlsbD0iI2ZmZiIvPgogICAgPGNpcmNsZSBjeD0iNTUiIGN5PSI0OCIgcj0iMy4yIiBmaWxsPSIjMTExIi8+CiAgICA8Y2lyY2xlIGN4PSI3NyIgY3k9IjQ4IiByPSIzLjIiIGZpbGw9IiMxMTEiLz4KICAgIDxwYXRoIGQ9Ik00NiA0NCBRNTMgMzggNjAgNDMgTDYwIDQwIFE1MyAzNCA0NiA0MFoiIGZpbGw9IiM5YWEwYTgiLz4KICAgIDxwYXRoIGQ9Ik02OCA0MyBRNzUgMzggODIgNDQgTDgyIDQwIFE3NSAzNCA2OCA0MFoiIGZpbGw9IiM5YWEwYTgiLz4KICAgIDxwYXRoIGQ9Ik00NSAzOSBMNjAgNDIiIHN0cm9rZT0iIzNhM2Q0MiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICAgIDxwYXRoIGQ9Ik02OCA0MiBMODMgMzciIHN0cm9rZT0iIzNhM2Q0MiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICAgIDxwYXRoIGQ9Ik01NSA3MCBRNjMgNzYgNzQgNjciIHN0cm9rZT0iIzNhM2Q0MiIgc3Ryb2tlLXdpZHRoPSIyLjUiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgPHJlY3QgeD0iNjMiIHk9IjcwIiB3aWR0aD0iNC41IiBoZWlnaHQ9IjUiIGZpbGw9IiNmZmYiIHN0cm9rZT0iIzNhM2Q0MiIgc3Ryb2tlLXdpZHRoPSIxLjIiLz4KICAgIDxnIHN0cm9rZT0iIzNhM2Q0MiIgc3Ryb2tlLXdpZHRoPSIxLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+CiAgICAgIDxwYXRoIGQ9Ik01MCA2MiBMMzYgNTgiLz48cGF0aCBkPSJNNTAgNjYgTDM1IDY3Ii8+PHBhdGggZD0iTTc4IDYyIEw5MiA1OCIvPjxwYXRoIGQ9Ik03OCA2NiBMOTMgNjciLz4KICAgIDwvZz4KICAgIDxwYXRoIGQ9Ik02MiAzMCBRNzAgMTQgODYgMTYgUTgwIDMyIDYyIDMwWiIgZmlsbD0iIzVmYWU0ZiIgc3Ryb2tlPSIjMmE1YTI2IiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogICAgPHBhdGggZD0iTTY0IDI4IFE3MiAyMiA4MiAxOCIgc3Ryb2tlPSIjMmE1YTI2IiBzdHJva2Utd2lkdGg9IjEuNiIgZmlsbD0ibm9uZSIvPgogICAgPHBhdGggZD0iTTI0IDk2IEwyNCA4MCBNMjQgODYgTDE2IDcyIE0yNCA4NiBMMzIgNzIiIHN0cm9rZT0iIzhhNWEyYiIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiLz4KICAgIDxwYXRoIGQ9Ik0xNiA3MiBRMjQgODAgMzIgNzIiIHN0cm9rZT0iI2U4YzQ1YSIgc3Ryb2tlLXdpZHRoPSIyIiBmaWxsPSJub25lIi8+CiAgICA8ZWxsaXBzZSBjeD0iMzAiIGN5PSI5MCIgcng9IjciIHJ5PSI2IiBmaWxsPSIjODU4YjkzIiBzdHJva2U9IiMzYTNkNDIiIHN0cm9rZS13aWR0aD0iMi41Ii8+CiAgPC9nPgo8L3N2Zz4K"></p>
+<p>Mã file: <code>chuot-cong</code>. Nhân dạng: chuột lông xám đậm, bụng xám nhạt, tai tròn to lòng hồng, mũi hồng, đuôi dài hồng; mắt đen, một bên mày nhướng; răng cửa trắng lộ khi cười nhếch mép; mũ lon thiếc móp có chiếc lá xanh cắm trên; khăn xanh lá quàng cổ; ná cao su gỗ. <a href="../art-mau/chuot-cong.png">Hình mẫu</a></p>
+<pre><code>STYLE: cute funny cartoon mobile game unit sticker, flat vector illustration,
+thick dark brown-grey outline of even weight, thick white sticker border around the whole character,
+simple cel shading with exactly one shadow tone, soft light from the top left,
+3/4 top-down view seen from slightly above, face turned toward the viewer,
+chunky readable silhouette, big expressive face, slightly goofy,
+tiny-world feeling: gear made from real household objects seen from an ant's point of view.
+TEAM (garden): scavenged patched-up gear held together with rubber bands and duct tape,
+scrappy jagged shapes, earthy brown colors, team color leaf green #4f9d47 on the large items.
+Character design (keep exactly the same in every image): one chunky street rat with dark grey fur
+and a light grey belly, big round ears with pink insides, pink nose, long bare pink tail,
+small black eyes with one raised eyebrow, two white front teeth showing in a crooked grin,
+a dented silver tin-can helmet with one green leaf stuck on top, a leaf green bandana tied around the neck,
+a wooden Y-shaped slingshot with a red rubber band in its right paw.
+Pose: crouching low, ready to pounce, tough street-fighter attitude.
+OUTPUT: one single image, square 1:1, character centered and filling about 85% of the frame,
+nothing cropped, isolated on a solid flat pure magenta #ff00ff background (for easy cut-out),
+no ground, no base, no health bar, no numbers, no text. Must stay readable when shrunk to 48x48 pixels.
+AVOID: realistic, photo, 3d render, gradient mesh, painterly, pixel art, gore, blood, scary, text, letters, numbers, watermark, logo, signature, busy background, scenery, floor, circle base, health bar, UI frame, cropped, blurry, thin lines, tiny details, random color variations, different breeds, extra hats or accessories not described, multiple characters.</code></pre>
+<h3 id="cho-trong-nha-xe-jeep"><a class="anchor" href="#cho-trong-nha-xe-jeep">#</a>Chó · Trong nhà, xe jeep</h3>
+<p><img class="art-img" alt="Chó" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij4KICA8IS0tIENow7MgKFRyb25nIG5ow6AsIHhlIGplZXApOiB4ZSBtw6F5IMSR4buTIGNoxqFpIHhhbmggZMawxqFuZyBn4bqvbiBzw7puZyBi4bqvbiBuxrDhu5tjLCBrw61uaCBi4bqjbyBo4buZIHRyw6puIHRyw6FuLCBraMSDbiB4YW5oIChkb2MvcHJvbXB0LWhpbmgtcXVhbi5tZCkuIC0tPgogIDxkZWZzPgogICAgPGZpbHRlciBpZD0idmllbiIgeD0iLTE1JSIgeT0iLTE1JSIgd2lkdGg9IjEzMCUiIGhlaWdodD0iMTMwJSI+CiAgICAgIDxmZU1vcnBob2xvZ3kgaW49IlNvdXJjZUFscGhhIiBvcGVyYXRvcj0iZGlsYXRlIiByYWRpdXM9IjUiIHJlc3VsdD0iZCIvPgogICAgICA8ZmVGbG9vZCBmbG9vZC1jb2xvcj0iI2ZmZmZmZiIvPjxmZUNvbXBvc2l0ZSBpbjI9ImQiIG9wZXJhdG9yPSJpbiIgcmVzdWx0PSJ3Ii8+CiAgICAgIDxmZU1lcmdlPjxmZU1lcmdlTm9kZSBpbj0idyIvPjxmZU1lcmdlTm9kZSBpbj0iU291cmNlR3JhcGhpYyIvPjwvZmVNZXJnZT4KICAgIDwvZmlsdGVyPgogIDwvZGVmcz4KICA8ZWxsaXBzZSBjeD0iNjQiIGN5PSIxMTQiIHJ4PSI0OCIgcnk9IjgiIGZpbGw9IiMwMDAiIG9wYWNpdHk9IjAuMTgiLz4KICA8ZyBzdHJva2U9IiM5YWEzYWQiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNMTEwIDYyIEgxMjQiLz48cGF0aCBkPSJNMTA4IDc0IEgxMjIiLz48cGF0aCBkPSJNMTEyIDg2IEgxMjQiLz48L2c+CiAgPGcgZmlsdGVyPSJ1cmwoI3ZpZW4pIj4KICAgIDxjaXJjbGUgY3g9IjM0IiBjeT0iOTYiIHI9IjE0IiBmaWxsPSIjMmIyZDMxIiBzdHJva2U9IiMxMTEiIHN0cm9rZS13aWR0aD0iMyIvPjxjaXJjbGUgY3g9IjM0IiBjeT0iOTYiIHI9IjUiIGZpbGw9IiM5YWEzYWQiLz4KICAgIDxjaXJjbGUgY3g9Ijk2IiBjeT0iOTYiIHI9IjE0IiBmaWxsPSIjMmIyZDMxIiBzdHJva2U9IiMxMTEiIHN0cm9rZS13aWR0aD0iMyIvPjxjaXJjbGUgY3g9Ijk2IiBjeT0iOTYiIHI9IjUiIGZpbGw9IiM5YWEzYWQiLz4KICAgIDxyZWN0IHg9IjI2IiB5PSI3MiIgd2lkdGg9IjgwIiBoZWlnaHQ9IjIyIiByeD0iMTEiIGZpbGw9IiMzZDdiZTAiIHN0cm9rZT0iIzFkM2Y3YSIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgICA8cmVjdCB4PSIzNCIgeT0iNzUiIHdpZHRoPSIzMCIgaGVpZ2h0PSI1IiByeD0iMi41IiBmaWxsPSIjOGZiNmYyIi8+CiAgICA8cmVjdCB4PSI2MiIgeT0iNjQiIHdpZHRoPSIzMCIgaGVpZ2h0PSIxMSIgcng9IjUiIGZpbGw9IiMxZDNmN2EiLz4KICAgIDxwYXRoIGQ9Ik0zOCA3MiBMMzAgNTIiIHN0cm9rZT0iI2MwYzZjZiIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICAgIDxwYXRoIGQ9Ik0yNCA1MiBIMzgiIHN0cm9rZT0iIzNhM2Q0MiIgc3Ryb2tlLXdpZHRoPSI2IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICAgIDxyZWN0IHg9IjYiIHk9IjYwIiB3aWR0aD0iMjQiIGhlaWdodD0iMTIiIHJ4PSI0IiBmaWxsPSIjYThkY2ZmIiBzdHJva2U9IiMzYTZhOTUiIHN0cm9rZS13aWR0aD0iMi41Ii8+CiAgICA8cmVjdCB4PSIxMiIgeT0iNjIiIHdpZHRoPSIxMCIgaGVpZ2h0PSI1IiByeD0iMiIgZmlsbD0iIzVmYjRlZSIvPgogICAgPHJlY3QgeD0iMCIgeT0iNjMiIHdpZHRoPSI5IiBoZWlnaHQ9IjYiIHJ4PSIyIiBmaWxsPSIjZmY4YTNkIiBzdHJva2U9IiNhMDRhMTIiIHN0cm9rZS13aWR0aD0iMS41Ii8+CiAgICA8ZWxsaXBzZSBjeD0iNzgiIGN5PSI1NiIgcng9IjE3IiByeT0iMTQiIGZpbGw9IiNkOWExNWYiIHN0cm9rZT0iIzZiNDQyMyIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgICA8ZWxsaXBzZSBjeD0iNzAiIGN5PSI2MCIgcng9IjgiIHJ5PSI5IiBmaWxsPSIjZmZmM2UwIi8+CiAgICA8cGF0aCBkPSJNNjIgNjAgTDM2IDU0IiBzdHJva2U9IiM2YjQ0MjMiIHN0cm9rZS13aWR0aD0iOSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICA8cGF0aCBkPSJNNjIgNjAgTDM2IDU0IiBzdHJva2U9IiNkOWExNWYiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICA8cGF0aCBkPSJNNjQgNDggTDgwIDUyIEw3MCA2MloiIGZpbGw9IiMzZDdiZTAiIHN0cm9rZT0iIzFkM2Y3YSIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgICA8Y2lyY2xlIGN4PSI2MCIgY3k9IjM2IiByPSIxOCIgZmlsbD0iI2Q5YTE1ZiIgc3Ryb2tlPSIjNmI0NDIzIiBzdHJva2Utd2lkdGg9IjMiLz4KICAgIDxlbGxpcHNlIGN4PSI3NiIgY3k9IjM4IiByeD0iNyIgcnk9IjE0IiBmaWxsPSIjN2E0YTI1IiBzdHJva2U9IiM0YTJhMTIiIHN0cm9rZS13aWR0aD0iMiIgdHJhbnNmb3JtPSJyb3RhdGUoLTI1IDc2IDM4KSIvPgogICAgPGVsbGlwc2UgY3g9IjQ4IiBjeT0iNDQiIHJ4PSIxMSIgcnk9IjgiIGZpbGw9IiNmZmYzZTAiLz4KICAgIDxlbGxpcHNlIGN4PSI0MSIgY3k9IjQwIiByeD0iNC41IiByeT0iMy41IiBmaWxsPSIjMjIyIi8+CiAgICA8cGF0aCBkPSJNNDQgNDggUTUwIDU1IDU2IDQ5IiBmaWxsPSIjYzI0MTRmIiBzdHJva2U9IiM2YjQ0MjMiIHN0cm9rZS13aWR0aD0iMiIvPgogICAgPGVsbGlwc2UgY3g9IjUxIiBjeT0iNTMiIHJ4PSI0IiByeT0iNSIgZmlsbD0iI2ZmOGZhMyIvPgogICAgPGNpcmNsZSBjeD0iNjAiIGN5PSIzMiIgcj0iNC41IiBmaWxsPSIjZmZmIi8+PGNpcmNsZSBjeD0iNTguNSIgY3k9IjMzIiByPSIyLjYiIGZpbGw9IiMyYTFhMGUiLz4KICAgIDxyZWN0IHg9IjQ4IiB5PSIxOCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjgiIHJ4PSI0IiBmaWxsPSIjYThkY2ZmIiBzdHJva2U9IiM0ZDU1NjAiIHN0cm9rZS13aWR0aD0iMiIvPgogICAgPHBhdGggZD0iTTYwIDE4IFYyNiIgc3Ryb2tlPSIjNGQ1NTYwIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8L2c+Cjwvc3ZnPgo="></p>
+<p>Mã file: <code>cho</code>. Nhân dạng: chó nhỏ lông vàng nâu, mõm và ngực trắng, tai cụp nâu sẫm, mắt nâu, lưỡi hồng; không đội mũ, đeo kính bảo hộ trên trán; khăn xanh dương. Xe máy đồ chơi vỏ nhựa xanh dương bóng, bánh đen to, súng bắn nước trong suốt bình nước xanh nhạt. <a href="../art-mau/cho.png">Hình mẫu</a></p>
+<pre><code>STYLE: cute funny cartoon mobile game unit sticker, flat vector illustration,
+thick dark brown-grey outline of even weight, thick white sticker border around the whole vehicle and rider,
+simple cel shading with exactly one shadow tone, soft light from the top left,
+3/4 top-down view seen from slightly above, face turned toward the viewer,
+chunky readable silhouette, big expressive face, slightly goofy,
+tiny-world feeling: gear made from real household objects seen from an ant's point of view.
+TEAM (indoor): clean shiny new household gear, neat rounded shapes, warm cozy colors,
+team color royal blue #3d7be0 on the large items.
+Character design (keep exactly the same in every image): one small dog with golden tan fur,
+white muzzle and white chest, dark brown floppy ears, brown eyes, pink tongue,
+no hat, a pair of clear goggles pushed up on its forehead, a royal blue bandana around its neck.
+Vehicle (always the same): a toy motorbike with a glossy royal blue plastic body, two chunky black wheels,
+silver handlebars, a clear plastic water squirt gun with a light blue water tank mounted on the front.
+Pose: riding fast and leaning forward, ears flapping in the wind, mouth open barking happily.
+OUTPUT: one single image, square 1:1, vehicle and rider centered and filling about 85% of the frame,
+nothing cropped, isolated on a solid flat pure magenta #ff00ff background (for easy cut-out),
+no ground, no base, no health bar, no numbers, no text. Must stay readable when shrunk to 48x48 pixels.
+AVOID: realistic, photo, 3d render, gradient mesh, painterly, pixel art, gore, blood, scary, text, letters, numbers, watermark, logo, signature, busy background, scenery, floor, circle base, health bar, UI frame, cropped, blurry, thin lines, tiny details, random color variations, different breeds, extra hats or accessories not described, multiple characters.</code></pre>
+<h3 id="soc-ngoai-vuon-xe-jeep"><a class="anchor" href="#soc-ngoai-vuon-xe-jeep">#</a>Sóc · Ngoài vườn, xe jeep</h3>
+<p><img class="art-img" alt="Sóc" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij4KICA8IS0tIFPDs2MgKE5nb8OgaSB2xrDhu51uLCB4ZSBqZWVwKTogc2Nvb3RlciB4YW5oIGzDoSBi4bqhYyBtw6B1IGTDoW4gYsSDbmcga2VvLCB0aMOhcCBuw6EgYuG6r24gaOG6oXQgZOG6uywgZ2nhu48gaOG6oXQsIGtoxINuIGzDoSAoZG9jL3Byb21wdC1oaW5oLXF1YW4ubWQpLiAtLT4KICA8ZGVmcz4KICAgIDxmaWx0ZXIgaWQ9InZpZW4iIHg9Ii0xNSUiIHk9Ii0xNSUiIHdpZHRoPSIxMzAlIiBoZWlnaHQ9IjEzMCUiPgogICAgICA8ZmVNb3JwaG9sb2d5IGluPSJTb3VyY2VBbHBoYSIgb3BlcmF0b3I9ImRpbGF0ZSIgcmFkaXVzPSI1IiByZXN1bHQ9ImQiLz4KICAgICAgPGZlRmxvb2QgZmxvb2QtY29sb3I9IiNmZmZmZmYiLz48ZmVDb21wb3NpdGUgaW4yPSJkIiBvcGVyYXRvcj0iaW4iIHJlc3VsdD0idyIvPgogICAgICA8ZmVNZXJnZT48ZmVNZXJnZU5vZGUgaW49InciLz48ZmVNZXJnZU5vZGUgaW49IlNvdXJjZUdyYXBoaWMiLz48L2ZlTWVyZ2U+CiAgICA8L2ZpbHRlcj4KICA8L2RlZnM+CiAgPGVsbGlwc2UgY3g9IjY0IiBjeT0iMTE0IiByeD0iNDYiIHJ5PSI4IiBmaWxsPSIjMDAwIiBvcGFjaXR5PSIwLjE4Ii8+CiAgPGcgZmlsdGVyPSJ1cmwoI3ZpZW4pIj4KICAgIDxwYXRoIGQ9Ik04NiA3NCBRMTIyIDcwIDExOCA0MCBRMTE0IDE0IDkyIDE4IFE4MCAyMiA4NCAzNiBRMTAwIDM0IDEwMiA0OCBRMTAyIDYyIDg0IDY0WiIgZmlsbD0iI2Q5ODIyYiIgc3Ryb2tlPSIjN2EzZTEyIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICAgIDxwYXRoIGQ9Ik05MiAxOCBRODAgMjIgODQgMzYgUTkyIDMwIDk4IDI2IFE5OCAyMCA5MiAxOFoiIGZpbGw9IiM5YzRmMTYiLz4KICAgIDxjaXJjbGUgY3g9IjMwIiBjeT0iMTAwIiByPSIxMSIgZmlsbD0iI2MwMzkyYiIgc3Ryb2tlPSIjNmIxYTEyIiBzdHJva2Utd2lkdGg9IjMiLz48Y2lyY2xlIGN4PSIzMCIgY3k9IjEwMCIgcj0iNSIgZmlsbD0iI2VhZWFlYSIvPgogICAgPGNpcmNsZSBjeD0iOTQiIGN5PSIxMDAiIHI9IjExIiBmaWxsPSIjYjhiZWM2IiBzdHJva2U9IiM0ZDU1NjAiIHN0cm9rZS13aWR0aD0iMyIvPjxjaXJjbGUgY3g9Ijk0IiBjeT0iMTAwIiByPSI1IiBmaWxsPSIjZWFlYWVhIi8+CiAgICA8cmVjdCB4PSIyMiIgeT0iODQiIHdpZHRoPSI4MiIgaGVpZ2h0PSIxMyIgcng9IjYiIGZpbGw9IiM4NmFkNmUiIHN0cm9rZT0iIzJhNWEyNiIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgICA8cmVjdCB4PSI0OCIgeT0iODQiIHdpZHRoPSIxMCIgaGVpZ2h0PSIxMyIgZmlsbD0iI2M0YzRjNCIgb3BhY2l0eT0iMC45NSIvPjxyZWN0IHg9Ijc0IiB5PSI4NCIgd2lkdGg9IjgiIGhlaWdodD0iMTMiIGZpbGw9IiNjNGM0YzQiIG9wYWNpdHk9IjAuOTUiLz4KICAgIDxwYXRoIGQ9Ik0zNCA4NCBMMjggNTQiIHN0cm9rZT0iIzZiOGU1YSIgc3Ryb2tlLXdpZHRoPSI2IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICAgIDxwYXRoIGQ9Ik0xOCA1NCBIMzgiIHN0cm9rZT0iIzNhM2Q0MiIgc3Ryb2tlLXdpZHRoPSI2IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICAgIDxwYXRoIGQ9Ik0xNCA4MiBWNzAgTTE0IDcyIEw2IDYwIE0xNCA3MiBMMjIgNjAiIHN0cm9rZT0iIzhhNWEyYiIgc3Ryb2tlLXdpZHRoPSI0LjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgZmlsbD0ibm9uZSIvPgogICAgPHBhdGggZD0iTTYgNjAgUTE0IDY4IDIyIDYwIiBzdHJva2U9IiNlOGM0NWEiIHN0cm9rZS13aWR0aD0iMiIgZmlsbD0ibm9uZSIvPgogICAgPGVsbGlwc2UgY3g9IjE0IiBjeT0iNjMiIHJ4PSI0IiByeT0iNSIgZmlsbD0iIzhiNWEyYiIvPjxwYXRoIGQ9Ik0xMCA2MCBRMTQgNTYgMTggNjBaIiBmaWxsPSIjNWEzYTFhIi8+CiAgICA8cmVjdCB4PSI5NCIgeT0iNzAiIHdpZHRoPSIyMiIgaGVpZ2h0PSIxNCIgcng9IjMiIGZpbGw9IiNjOGEyNmEiIHN0cm9rZT0iIzZlNGEyNSIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4KICAgIDxnIGZpbGw9IiM4YjVhMmIiIHN0cm9rZT0iIzRhMmExMiIgc3Ryb2tlLXdpZHRoPSIxLjUiPjxlbGxpcHNlIGN4PSIxMDAiIGN5PSI2OCIgcng9IjQiIHJ5PSI1Ii8+PGVsbGlwc2UgY3g9IjEwOSIgY3k9IjY3IiByeD0iNCIgcnk9IjUiLz48L2c+CiAgICA8ZyBmaWxsPSIjNWEzYTFhIj48cGF0aCBkPSJNOTYgNjUgUTEwMCA2MSAxMDQgNjVaIi8+PHBhdGggZD0iTTEwNSA2NCBRMTA5IDYwIDExMyA2NFoiLz48L2c+CiAgICA8ZWxsaXBzZSBjeD0iNjQiIGN5PSI3MCIgcng9IjE1IiByeT0iMTciIGZpbGw9IiNkOTgyMmIiIHN0cm9rZT0iIzdhM2UxMiIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgICA8ZWxsaXBzZSBjeD0iNjAiIGN5PSI3NCIgcng9IjgiIHJ5PSIxMSIgZmlsbD0iI2Y1ZGViMyIvPgogICAgPHBhdGggZD0iTTUyIDYyIEw3MiA2MiBMNjIgNzJaIiBmaWxsPSIjNGY5ZDQ3IiBzdHJva2U9IiMyYTVhMjYiIHN0cm9rZS13aWR0aD0iMiIvPgogICAgPHBhdGggZD0iTTc2IDYyIEw5MCA0NiIgc3Ryb2tlPSIjN2EzZTEyIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgPHBhdGggZD0iTTc2IDYyIEw5MCA0NiIgc3Ryb2tlPSIjZDk4MjJiIiBzdHJva2Utd2lkdGg9IjQuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICA8Y2lyY2xlIGN4PSI5MSIgY3k9IjQ0IiByPSI1IiBmaWxsPSIjZDk4MjJiIiBzdHJva2U9IiM3YTNlMTIiIHN0cm9rZS13aWR0aD0iMiIvPgogICAgPHBhdGggZD0iTTUyIDYyIEwzNCA1OCIgc3Ryb2tlPSIjN2EzZTEyIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgPHBhdGggZD0iTTUyIDYyIEwzNCA1OCIgc3Ryb2tlPSIjZDk4MjJiIiBzdHJva2Utd2lkdGg9IjMuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICA8cGF0aCBkPSJNNDYgMzAgTDQ0IDE2IEw1NCAyNloiIGZpbGw9IiNkOTgyMmIiIHN0cm9rZT0iIzdhM2UxMiIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICAgIDxwYXRoIGQ9Ik03MCAyNiBMNzggMTQgTDc2IDMwWiIgZmlsbD0iI2Q5ODIyYiIgc3Ryb2tlPSIjN2EzZTEyIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogICAgPGNpcmNsZSBjeD0iNjAiIGN5PSI0MiIgcj0iMTciIGZpbGw9IiNkOTgyMmIiIHN0cm9rZT0iIzdhM2UxMiIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgICA8Y2lyY2xlIGN4PSI0OCIgY3k9IjUwIiByPSI4IiBmaWxsPSIjZWJhNDVlIi8+PGNpcmNsZSBjeD0iNzIiIGN5PSI1MCIgcj0iOCIgZmlsbD0iI2ViYTQ1ZSIvPgogICAgPGVsbGlwc2UgY3g9IjYwIiBjeT0iNDkiIHJ4PSI1IiByeT0iMy41IiBmaWxsPSIjZjVkZWIzIi8+PGVsbGlwc2UgY3g9IjYwIiBjeT0iNDYuNSIgcng9IjIuNSIgcnk9IjIiIGZpbGw9IiMzYTIwMTAiLz4KICAgIDxjaXJjbGUgY3g9IjUzIiBjeT0iMzgiIHI9IjUuNSIgZmlsbD0iIzFiMWIxYiIvPjxjaXJjbGUgY3g9IjY3IiBjeT0iMzgiIHI9IjUuNSIgZmlsbD0iIzFiMWIxYiIvPgogICAgPGNpcmNsZSBjeD0iNTQuOCIgY3k9IjM2IiByPSIyIiBmaWxsPSIjZmZmIi8+PGNpcmNsZSBjeD0iNjguOCIgY3k9IjM2IiByPSIyIiBmaWxsPSIjZmZmIi8+CiAgICA8cGF0aCBkPSJNNTcgNTMgUTYwIDU2IDYzIDUzIiBzdHJva2U9IiM3YTNlMTIiIHN0cm9rZS13aWR0aD0iMS44IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8L2c+Cjwvc3ZnPgo="></p>
+<p>Mã file: <code>soc</code>. Nhân dạng: sóc lông cam nâu, bụng kem, đuôi to xù cam có chóp sẫm, má phồng vì ngậm hạt, mắt đen to; không đội mũ; khăn xanh lá. Xe scooter đồ chơi cũ màu xanh lá bạc, dán băng keo xám, bánh nắp chai, tháp ná bắn hạt dẻ phía trước, giỏ hạt phía sau. <a href="../art-mau/soc.png">Hình mẫu</a></p>
+<pre><code>STYLE: cute funny cartoon mobile game unit sticker, flat vector illustration,
+thick dark brown-grey outline of even weight, thick white sticker border around the whole vehicle and rider,
+simple cel shading with exactly one shadow tone, soft light from the top left,
+3/4 top-down view seen from slightly above, face turned toward the viewer,
+chunky readable silhouette, big expressive face, slightly goofy,
+tiny-world feeling: gear made from real household objects seen from an ant's point of view.
+TEAM (garden): scavenged patched-up gear held together with rubber bands and duct tape,
+scrappy jagged shapes, earthy brown colors, team color leaf green #4f9d47 on the large items.
+Character design (keep exactly the same in every image): one squirrel with orange-brown fur,
+a cream belly, a huge fluffy orange tail with a darker tip, puffed cheeks stuffed with nuts,
+big shiny black eyes, no hat, a leaf green bandana around its neck.
+Vehicle (always the same): an old faded leaf green toy scooter patched with grey duct tape and rubber bands,
+bottle-cap wheels, a wooden slingshot turret on the front loaded with an acorn,
+a small wicker basket of acorns on the back.
+Pose: driving at full speed, one paw waving, wide excited eyes, a few acorns bouncing out of the basket.
+OUTPUT: one single image, square 1:1, vehicle and rider centered and filling about 85% of the frame,
+nothing cropped, isolated on a solid flat pure magenta #ff00ff background (for easy cut-out),
+no ground, no base, no health bar, no numbers, no text. Must stay readable when shrunk to 48x48 pixels.
+AVOID: realistic, photo, 3d render, gradient mesh, painterly, pixel art, gore, blood, scary, text, letters, numbers, watermark, logo, signature, busy background, scenery, floor, circle base, health bar, UI frame, cropped, blurry, thin lines, tiny details, random color variations, different breeds, extra hats or accessories not described, multiple characters.</code></pre>
+<h3 id="meo-trong-nha-xe-tang"><a class="anchor" href="#meo-trong-nha-xe-tang">#</a>Mèo · Trong nhà, xe tăng</h3>
+<p><img class="art-img" alt="Mèo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij4KICA8IS0tIE3DqG8gKFRyb25nIG5ow6AsIHhlIHTEg25nKTogbcOobyBtxrDhu5twIGNhbSwgY2jDom4gdHLhuq9uZywgbeG6r3QgeGFuaCBsw6EgbGltIGRpbSwga2jDtG5nIMSR4buZaSBtxaksIHbDsm5nIGPhu5UgeGFuaCBjw7MgY2h1w7RuZywKICAgICAgIG7hurFtIHRyw6puIHJvYm90IGjDunQgYuG7pWkgduG7jyB4YW5oIGTGsMahbmcgZ+G6r24gcGjDoW8sIGPhuqdtIHRheSBj4bqnbSBnYW1lIChELTAxMywgZG9jL3Byb21wdC1oaW5oLXF1YW4ubWQpLiAtLT4KICA8ZGVmcz4KICAgIDxmaWx0ZXIgaWQ9InZpZW4iIHg9Ii0xNSUiIHk9Ii0xNSUiIHdpZHRoPSIxMzAlIiBoZWlnaHQ9IjEzMCUiPgogICAgICA8ZmVNb3JwaG9sb2d5IGluPSJTb3VyY2VBbHBoYSIgb3BlcmF0b3I9ImRpbGF0ZSIgcmFkaXVzPSI1IiByZXN1bHQ9ImQiLz4KICAgICAgPGZlRmxvb2QgZmxvb2QtY29sb3I9IiNmZmZmZmYiLz48ZmVDb21wb3NpdGUgaW4yPSJkIiBvcGVyYXRvcj0iaW4iIHJlc3VsdD0idyIvPgogICAgICA8ZmVNZXJnZT48ZmVNZXJnZU5vZGUgaW49InciLz48ZmVNZXJnZU5vZGUgaW49IlNvdXJjZUdyYXBoaWMiLz48L2ZlTWVyZ2U+CiAgICA8L2ZpbHRlcj4KICA8L2RlZnM+CiAgPGVsbGlwc2UgY3g9IjY2IiBjeT0iMTE0IiByeD0iNTAiIHJ5PSI4IiBmaWxsPSIjMDAwIiBvcGFjaXR5PSIwLjIiLz4KICA8ZyBmaWx0ZXI9InVybCgjdmllbikiPgogICAgPHJlY3QgeD0iMiIgeT0iODQiIHdpZHRoPSIzMCIgaGVpZ2h0PSIxMyIgcng9IjQiIGZpbGw9IiM3YTgwODkiIHN0cm9rZT0iIzNhM2Q0MiIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgICA8cmVjdCB4PSIwIiB5PSI4MiIgd2lkdGg9IjciIGhlaWdodD0iMTciIHJ4PSIyIiBmaWxsPSIjNWY2NTZlIiBzdHJva2U9IiMzYTNkNDIiIHN0cm9rZS13aWR0aD0iMiIvPgogICAgPGVsbGlwc2UgY3g9IjY4IiBjeT0iOTYiIHJ4PSI1MiIgcnk9IjIwIiBmaWxsPSIjZjJmNGY3IiBzdHJva2U9IiMzYTNkNDIiIHN0cm9rZS13aWR0aD0iMyIvPgogICAgPGVsbGlwc2UgY3g9IjY4IiBjeT0iOTAiIHJ4PSI0NyIgcnk9IjE3IiBmaWxsPSIjM2Q3YmUwIiBzdHJva2U9IiMxZDNmN2EiIHN0cm9rZS13aWR0aD0iMyIvPgogICAgPGVsbGlwc2UgY3g9IjUyIiBjeT0iODQiIHJ4PSIxNiIgcnk9IjQuNSIgZmlsbD0iIzhmYjZmMiIvPgogICAgPGcgc3Ryb2tlPSIjMWIxYjFiIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNMjAgMTA4IGwtOCA0IE0yMiAxMTAgbC02IDcgTTExNCAxMDggbDggNCBNMTEyIDExMCBsNiA3Ii8+PC9nPgogICAgPHBhdGggZD0iTTk4IDc4IFExMjIgODQgMTE2IDEwNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjN2E0MjEwIiBzdHJva2Utd2lkdGg9IjExIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICAgIDxwYXRoIGQ9Ik05OCA3OCBRMTIyIDg0IDExNiAxMDYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2YzOWM0MCIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICAgIDxwYXRoIGQ9Ik0xMTAgODYgbDYgLTIgTTExNSA5NSBsNiAwIiBzdHJva2U9IiNkOTc0MWMiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICA8ZWxsaXBzZSBjeD0iNzYiIGN5PSI3MCIgcng9IjMwIiByeT0iMTYiIGZpbGw9IiNmMzljNDAiIHN0cm9rZT0iIzdhNDIxMCIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgICA8ZyBzdHJva2U9IiNkOTc0MWMiIHN0cm9rZS13aWR0aD0iMy41IiBzdHJva2UtbGluZWNhcD0icm91bmQiPjxwYXRoIGQ9Ik03MCA1NiBxMiA2IDAgMTAiLz48cGF0aCBkPSJNODIgNTYgcTIgNiAwIDEwIi8+PHBhdGggZD0iTTk0IDYwIHEyIDUgMCA5Ii8+PC9nPgogICAgPHJlY3QgeD0iMzgiIHk9Ijc2IiB3aWR0aD0iMjIiIGhlaWdodD0iMTEiIHJ4PSI1IiBmaWxsPSIjZjVmNWY1IiBzdHJva2U9IiM1NTUiIHN0cm9rZS13aWR0aD0iMiIvPgogICAgPGNpcmNsZSBjeD0iNDQiIGN5PSI4MSIgcj0iMS44IiBmaWxsPSIjZTc0YzNjIi8+PGNpcmNsZSBjeD0iNTQiIGN5PSI4MSIgcj0iMS44IiBmaWxsPSIjM2Q3YmUwIi8+CiAgICA8ZWxsaXBzZSBjeD0iNDIiIGN5PSI3OCIgcng9IjYiIHJ5PSI0LjUiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iIzdhNDIxMCIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgICA8ZWxsaXBzZSBjeD0iNTYiIGN5PSI3OSIgcng9IjYiIHJ5PSI0LjUiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iIzdhNDIxMCIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgICA8cGF0aCBkPSJNMzIgNDYgTDMwIDI2IEw0NCAzOFoiIGZpbGw9IiNmMzljNDAiIHN0cm9rZT0iIzdhNDIxMCIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICAgIDxwYXRoIGQ9Ik01OCAzOCBMNjggMjQgTDY4IDQ0WiIgZmlsbD0iI2YzOWM0MCIgc3Ryb2tlPSIjN2E0MjEwIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogICAgPHBhdGggZD0iTTM0IDQyIEwzMyAzMiBMNDAgMzhaIiBmaWxsPSIjZjdiM2I5Ii8+PHBhdGggZD0iTTYxIDM5IEw2NiAzMSBMNjYgNDFaIiBmaWxsPSIjZjdiM2I5Ii8+CiAgICA8Y2lyY2xlIGN4PSI0OCIgY3k9IjU2IiByPSIxOSIgZmlsbD0iI2YzOWM0MCIgc3Ryb2tlPSIjN2E0MjEwIiBzdHJva2Utd2lkdGg9IjMiLz4KICAgIDxwYXRoIGQ9Ik00MiAzOSBxMSA1IDAgOCBNNDggMzggcTEgNSAwIDggTTU0IDM5IHExIDUgMCA4IiBzdHJva2U9IiNkOTc0MWMiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiLz4KICAgIDxlbGxpcHNlIGN4PSI0NyIgY3k9IjY0IiByeD0iMTEiIHJ5PSI4IiBmaWxsPSIjZmZmZmZmIi8+CiAgICA8cGF0aCBkPSJNNDQgNjAgaDYgbC0zIDNaIiBmaWxsPSIjZjI4Y2EwIi8+CiAgICA8cGF0aCBkPSJNNDcgNjMgcS0zIDQgLTcgMiBNNDcgNjMgcTMgNCA4IDEiIHN0cm9rZT0iIzdhNDIxMCIgc3Ryb2tlLXdpZHRoPSIxLjgiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgPGVsbGlwc2UgY3g9IjQwIiBjeT0iNTQiIHJ4PSI1IiByeT0iMy42IiBmaWxsPSIjN2JjOTZmIi8+PGVsbGlwc2UgY3g9IjU2IiBjeT0iNTQiIHJ4PSI1IiByeT0iMy42IiBmaWxsPSIjN2JjOTZmIi8+CiAgICA8Y2lyY2xlIGN4PSI0MC41IiBjeT0iNTUiIHI9IjEuOCIgZmlsbD0iIzFiMWIxYiIvPjxjaXJjbGUgY3g9IjU2LjUiIGN5PSI1NSIgcj0iMS44IiBmaWxsPSIjMWIxYjFiIi8+CiAgICA8cGF0aCBkPSJNMzQgNTIgUTQwIDQ5IDQ2IDUyIEw0NiA1NCBMMzQgNTRaIiBmaWxsPSIjZjM5YzQwIi8+PHBhdGggZD0iTTUwIDUyIFE1NiA0OSA2MiA1MiBMNjIgNTQgTDUwIDU0WiIgZmlsbD0iI2YzOWM0MCIvPgogICAgPHBhdGggZD0iTTM0IDUzIEg0NiBNNTAgNTMgSDYyIiBzdHJva2U9IiM3YTQyMTAiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICA8ZyBzdHJva2U9IiM3YTQyMTAiIHN0cm9rZS13aWR0aD0iMS4zIiBzdHJva2UtbGluZWNhcD0icm91bmQiPjxwYXRoIGQ9Ik0zNiA2NCBsLTEwIC0yIE0zNiA2NyBsLTEwIDIgTTU4IDY0IGwxMCAtMiBNNTggNjcgbDEwIDIiLz48L2c+CiAgICA8cGF0aCBkPSJNMzQgNzIgUTQ4IDc4IDYyIDcyIiBmaWxsPSJub25lIiBzdHJva2U9IiMzZDdiZTAiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICA8Y2lyY2xlIGN4PSI0OCIgY3k9Ijc3IiByPSIzLjIiIGZpbGw9IiNmMWM0MGYiIHN0cm9rZT0iIzlhN2QwYSIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KICA8L2c+Cjwvc3ZnPgo="></p>
+<p>Mã file: <code>meo</code>. Nhân dạng: mèo mướp cam, vằn cam sẫm trên lưng và đuôi, mõm, ngực và bốn chân trắng, mắt xanh lá lim dim, mũi hồng; không đội mũ; vòng cổ xanh dương có chuông vàng nhỏ. Robot hút bụi tròn, vỏ xanh dương bóng, vòng cản trắng, pháo xám ngắn phía trước, hai chổi đen hai bên. Tay cầm game màu trắng. <a href="../art-mau/meo.png">Hình mẫu</a></p>
+<pre><code>STYLE: cute funny cartoon mobile game unit sticker, flat vector illustration,
+thick dark brown-grey outline of even weight, thick white sticker border around the whole vehicle and rider,
+simple cel shading with exactly one shadow tone, soft light from the top left,
+3/4 top-down view seen from slightly above, face turned toward the viewer,
+chunky readable silhouette, big expressive face, slightly goofy,
+tiny-world feeling: gear made from real household objects seen from an ant's point of view.
+TEAM (indoor): clean shiny new household gear, neat rounded shapes, warm cozy colors,
+team color royal blue #3d7be0 on the large items.
+Character design (keep exactly the same in every image): one chubby orange tabby cat,
+bright orange fur with darker orange stripes on the back and tail, white muzzle, white chest
+and four white paws, half-closed green eyes, pink nose, a small smug smirk,
+no hat and no helmet, a royal blue collar with a small gold bell, holding a white game controller.
+Vehicle (always the same): a round robot vacuum cleaner with a glossy royal blue shell,
+a white bumper ring around the edge, a short grey cannon on the front, two black spinning side brushes.
+Pose: lounging lazily on top of the vacuum, tail hanging over the side, a small dust cloud behind.
+OUTPUT: one single image, square 1:1, vehicle and rider centered and filling about 85% of the frame,
+nothing cropped, isolated on a solid flat pure magenta #ff00ff background (for easy cut-out),
+no ground, no base, no health bar, no numbers, no text. Must stay readable when shrunk to 48x48 pixels.
+AVOID: realistic, photo, 3d render, gradient mesh, painterly, pixel art, gore, blood, scary, text, letters, numbers, watermark, logo, signature, busy background, scenery, floor, circle base, health bar, UI frame, cropped, blurry, thin lines, tiny details, random color variations, different breeds, extra hats or accessories not described, multiple characters, red, yellow or green vacuum.</code></pre>
+<h3 id="gau-meo-ngoai-vuon-xe-tang"><a class="anchor" href="#gau-meo-ngoai-vuon-xe-tang">#</a>Gấu mèo · Ngoài vườn, xe tăng</h3>
+<p><img class="art-img" alt="Gấu mèo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij4KICA8IS0tIEfhuqV1IG3DqG8gKE5nb8OgaSB2xrDhu51uLCB4ZSB0xINuZyk6IHhlIHTEg25nIHRow7luZyByw6FjIG3Ds3AgdsOhIHPGoW4geGFuaCBsw6EsIGLDoW5oIHjDrWNoIGTDonkgdGh1biB0csOqbiBiw6FuaCBu4bqvcCBjaGFpLAogICAgICAgcGjDoW8gbMO1aSBnaeG6pXksIHbhu48gY2h14buRaSBkw61uaCBiw6puIGjDtG5nOyBn4bqldSBtw6hvIGvDrW5oIGjDoG4gdHLDqm4gdHLDoW4sIGtoxINuIGzDoSwgY+G7nSBsw6ogKGRvYy9wcm9tcHQtaGluaC1xdWFuLm1kKS4gLS0+CiAgPGRlZnM+CiAgICA8ZmlsdGVyIGlkPSJ2aWVuIiB4PSItMTUlIiB5PSItMTUlIiB3aWR0aD0iMTMwJSIgaGVpZ2h0PSIxMzAlIj4KICAgICAgPGZlTW9ycGhvbG9neSBpbj0iU291cmNlQWxwaGEiIG9wZXJhdG9yPSJkaWxhdGUiIHJhZGl1cz0iNSIgcmVzdWx0PSJkIi8+CiAgICAgIDxmZUZsb29kIGZsb29kLWNvbG9yPSIjZmZmZmZmIi8+PGZlQ29tcG9zaXRlIGluMj0iZCIgb3BlcmF0b3I9ImluIiByZXN1bHQ9InciLz4KICAgICAgPGZlTWVyZ2U+PGZlTWVyZ2VOb2RlIGluPSJ3Ii8+PGZlTWVyZ2VOb2RlIGluPSJTb3VyY2VHcmFwaGljIi8+PC9mZU1lcmdlPgogICAgPC9maWx0ZXI+CiAgPC9kZWZzPgogIDxlbGxpcHNlIGN4PSI2NCIgY3k9IjExNiIgcng9IjU0IiByeT0iOCIgZmlsbD0iIzAwMCIgb3BhY2l0eT0iMC4yIi8+CiAgPGcgZmlsdGVyPSJ1cmwoI3ZpZW4pIj4KICAgIDxyZWN0IHg9IjEyIiB5PSI5MiIgd2lkdGg9IjEwNCIgaGVpZ2h0PSIyMCIgcng9IjEwIiBmaWxsPSIjM2EzZDQyIiBzdHJva2U9IiMxYjFkMjAiIHN0cm9rZS13aWR0aD0iMyIvPgogICAgPGcgc3Ryb2tlPSIjMWIxZDIwIiBzdHJva2Utd2lkdGg9IjIiPjxjaXJjbGUgY3g9IjI4IiBjeT0iMTAyIiByPSI3IiBmaWxsPSIjYzAzOTJiIi8+PGNpcmNsZSBjeD0iNTAiIGN5PSIxMDIiIHI9IjciIGZpbGw9IiNiOGJlYzYiLz48Y2lyY2xlIGN4PSI3MiIgY3k9IjEwMiIgcj0iNyIgZmlsbD0iI2MwMzkyYiIvPjxjaXJjbGUgY3g9Ijk0IiBjeT0iMTAyIiByPSI3IiBmaWxsPSIjYjhiZWM2Ii8+PC9nPgogICAgPHBhdGggZD0iTTE0IDk2IEgxMTQiIHN0cm9rZT0iI2Q2YTVhNSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtZGFzaGFycmF5PSI2IDUiLz4KICAgIDxyZWN0IHg9IjAiIHk9IjU4IiB3aWR0aD0iMzAiIGhlaWdodD0iMTMiIHJ4PSIzIiBmaWxsPSIjYzlhMjdhIiBzdHJva2U9IiM2ZTRhMjUiIHN0cm9rZS13aWR0aD0iMyIvPgogICAgPHBhdGggZD0iTTggNTggVjcxIE0xNiA1OCBWNzEiIHN0cm9rZT0iI2E1ODA1YSIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgICA8ZWxsaXBzZSBjeD0iMiIgY3k9IjY0LjUiIHJ4PSIzIiByeT0iNi41IiBmaWxsPSIjNWMzZTFmIi8+CiAgICA8cGF0aCBkPSJNMjIgNTAgSDEwNiBMMTAyIDk0IEgyNloiIGZpbGw9IiM5YWEzYWQiIHN0cm9rZT0iIzNhM2Q0MiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgICA8ZyBzdHJva2U9IiM3ZDg2OTAiIHN0cm9rZS13aWR0aD0iMi41Ij48cGF0aCBkPSJNMjUgNjIgSDEwMyBNMjYgNzYgSDEwMiIvPjwvZz4KICAgIDxwYXRoIGQ9Ik02MCA2NCBxNiA0IDIgMTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZmNzg4MiIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgICA8cmVjdCB4PSI3MiIgeT0iNjQiIHdpZHRoPSIyMCIgaGVpZ2h0PSIxNiIgcng9IjIiIGZpbGw9IiM0ZjlkNDciIHN0cm9rZT0iIzJhNWEyNiIgc3Ryb2tlLXdpZHRoPSIyIiB0cmFuc2Zvcm09InJvdGF0ZSgtNiA4MiA3MikiLz4KICAgIDxwYXRoIGQ9Ik0zMiA2NiBMNDYgODIgTTQ2IDY2IEwzMiA4MiIgc3Ryb2tlPSIjYzRjNGM0IiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgPHBhdGggZD0iTTEwNCA3MCBxMTAgLTIgMTIgNiBxLTYgLTIgLTkgMiBxMiA2IC00IDhaIiBmaWxsPSIjZjRkMDNmIiBzdHJva2U9IiM5YTdhMGYiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogICAgPGVsbGlwc2UgY3g9IjY0IiBjeT0iNTAiIHJ4PSI0NCIgcnk9IjEwIiBmaWxsPSIjYjdiZWM2IiBzdHJva2U9IiMzYTNkNDIiIHN0cm9rZS13aWR0aD0iMyIvPgogICAgPGVsbGlwc2UgY3g9IjY0IiBjeT0iNTAiIHJ4PSIzOCIgcnk9IjYuNSIgZmlsbD0iIzRhNGY1NyIvPgogICAgPHBhdGggZD0iTTQ4IDUwIEw4MCA1MCBMNjQgNThaIiBmaWxsPSIjNGY5ZDQ3IiBzdHJva2U9IiMyYTVhMjYiIHN0cm9rZS13aWR0aD0iMiIvPgogICAgPHBhdGggZD0iTTg0IDQ0IEw5OCAzMiIgc3Ryb2tlPSIjNGQ1NTYwIiBzdHJva2Utd2lkdGg9IjkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgPHBhdGggZD0iTTg0IDQ0IEw5OCAzMiIgc3Ryb2tlPSIjOGU5NDliIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgPHBhdGggZD0iTTk2IDI2IGw4IDAgbC0yIDUgbC00IDIgbC00IC0yWiIgZmlsbD0iI2M5Y2VkNCIgc3Ryb2tlPSIjNGQ1NTYwIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICAgIDxwYXRoIGQ9Ik0xMDAgMzQgTDEwNiAyOCIgc3Ryb2tlPSIjYzljZWQ0IiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgPGNpcmNsZSBjeD0iNDYiIGN5PSIxOCIgcj0iNyIgZmlsbD0iIzhlOTQ5YiIgc3Ryb2tlPSIjM2EzZDQyIiBzdHJva2Utd2lkdGg9IjIuNSIvPjxjaXJjbGUgY3g9IjQ2IiBjeT0iMTgiIHI9IjMuNSIgZmlsbD0iIzJiMmQzMSIvPgogICAgPGNpcmNsZSBjeD0iODIiIGN5PSIxOCIgcj0iNyIgZmlsbD0iIzhlOTQ5YiIgc3Ryb2tlPSIjM2EzZDQyIiBzdHJva2Utd2lkdGg9IjIuNSIvPjxjaXJjbGUgY3g9IjgyIiBjeT0iMTgiIHI9IjMuNSIgZmlsbD0iIzJiMmQzMSIvPgogICAgPGVsbGlwc2UgY3g9IjY0IiBjeT0iMzQiIHJ4PSIyMCIgcnk9IjE3IiBmaWxsPSIjOGU5NDliIiBzdHJva2U9IiMzYTNkNDIiIHN0cm9rZS13aWR0aD0iMyIvPgogICAgPHBhdGggZD0iTTQ0IDMyIFE1NCAyNCA2NCAzMiBRNzQgMjQgODQgMzIgUTgwIDQyIDcwIDQwIEw2NCAzNiBMNTggNDAgUTQ4IDQyIDQ0IDMyWiIgZmlsbD0iIzIzMjQyNyIvPgogICAgPGVsbGlwc2UgY3g9IjY0IiBjeT0iNDIiIHJ4PSI5IiByeT0iNyIgZmlsbD0iI2YxZjFmMSIvPgogICAgPGVsbGlwc2UgY3g9IjY0IiBjeT0iMzguNSIgcng9IjMuNSIgcnk9IjIuNSIgZmlsbD0iIzFiMWIxYiIvPgogICAgPGNpcmNsZSBjeD0iNTYiIGN5PSIzMyIgcj0iMy42IiBmaWxsPSIjZmZmIi8+PGNpcmNsZSBjeD0iNzIiIGN5PSIzMyIgcj0iMy42IiBmaWxsPSIjZmZmIi8+CiAgICA8Y2lyY2xlIGN4PSI1NyIgY3k9IjMzLjUiIHI9IjEuOSIgZmlsbD0iIzExMSIvPjxjaXJjbGUgY3g9IjczIiBjeT0iMzMuNSIgcj0iMS45IiBmaWxsPSIjMTExIi8+CiAgICA8cGF0aCBkPSJNNTggNDQgUTY0IDQ5IDcwIDQ0IiBzdHJva2U9IiMzYTNkNDIiIHN0cm9rZS13aWR0aD0iMiIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICA8cmVjdCB4PSI0OCIgeT0iMTgiIHdpZHRoPSIzMiIgaGVpZ2h0PSI3IiByeD0iMy41IiBmaWxsPSIjNmU0YTI1Ii8+CiAgICA8Y2lyY2xlIGN4PSI1NiIgY3k9IjIxIiByPSI1IiBmaWxsPSIjZDlhMTVmIiBzdHJva2U9IiM0YTJhMTIiIHN0cm9rZS13aWR0aD0iMiIvPjxjaXJjbGUgY3g9IjcyIiBjeT0iMjEiIHI9IjUiIGZpbGw9IiNkOWExNWYiIHN0cm9rZT0iIzRhMmExMiIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPC9nPgo8L3N2Zz4K"></p>
+<p>Mã file: <code>gau-meo</code>. Nhân dạng: gấu mèo lông xám, mặt nạ đen quanh mắt, mõm trắng, đuôi khoanh xám đen, bàn tay đen; kính hàn đẩy lên trán (không đội mũ khác); khăn xanh lá; cầm cờ lê bạc. Xe là thùng rác kim loại xám móp sơn vá xanh lá, bánh xích bằng dây thun, ống pháo bằng lõi giấy vệ sinh, dán băng keo, vỏ chuối dính một bên. <a href="../art-mau/gau-meo.png">Hình mẫu</a></p>
+<pre><code>STYLE: cute funny cartoon mobile game unit sticker, flat vector illustration,
+thick dark brown-grey outline of even weight, thick white sticker border around the whole vehicle and rider,
+simple cel shading with exactly one shadow tone, soft light from the top left,
+3/4 top-down view seen from slightly above, face turned toward the viewer,
+chunky readable silhouette, big expressive face, slightly goofy,
+tiny-world feeling: gear made from real household objects seen from an ant's point of view.
+TEAM (garden): scavenged patched-up gear held together with rubber bands and duct tape,
+scrappy jagged shapes, earthy brown colors, team color leaf green #4f9d47 on the large items.
+Character design (keep exactly the same in every image): one raccoon with grey fur,
+a black mask around the eyes, white muzzle, black-and-grey ringed tail, small black hands,
+brown welding goggles pushed up on its forehead and no other hat, a leaf green bandana,
+holding a silver wrench, proud inventor grin.
+Vehicle (always the same): a heavy junk tank built from a dented grey metal trash can
+with leaf green paint patches, a rubber-band track on bottle-cap wheels,
+a cardboard paper-towel-tube cannon on top, strips of duct tape, a banana peel stuck on one side.
+Pose: sitting in the open lid of the trash can, one hand on the cannon.
+OUTPUT: one single image, square 1:1, vehicle and rider centered and filling about 85% of the frame,
+nothing cropped, isolated on a solid flat pure magenta #ff00ff background (for easy cut-out),
+no ground, no base, no health bar, no numbers, no text. Must stay readable when shrunk to 48x48 pixels.
+AVOID: realistic, photo, 3d render, gradient mesh, painterly, pixel art, gore, blood, scary, text, letters, numbers, watermark, logo, signature, busy background, scenery, floor, circle base, health bar, UI frame, cropped, blurry, thin lines, tiny details, random color variations, different breeds, extra hats or accessories not described, multiple characters.</code></pre>
+<h3 id="vet-nho-trong-nha-truc-thang"><a class="anchor" href="#vet-nho-trong-nha-truc-thang">#</a>Vẹt nhỏ · Trong nhà, trực thăng</h3>
+<p><img class="art-img" alt="Vẹt nhỏ" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij4KICA8IS0tIFbhurl0IG5o4buPIChUcm9uZyBuaMOgLCB0cuG7sWMgdGjEg25nKTogdHLhu7FjIHRoxINuZyBxdeG6oXQgYsOgbiB4YW5oIGTGsMahbmcsIGPDoW5oIHF14bqhdCB0cuG6r25nLCBzw7puZyBtw6F5IMSR4buTIGNoxqFpOwogICAgICAgduG6uXQgeeG6v24gcGjhu6VuZyB4YW5oIGzDoSBt4bq3dCB2w6BuZywgdGFpIG5naGUgeGFuaCBkxrDGoW5nLiBCw7NuZyB0w6FjaCB4YSBkxrDhu5tpIMSR4bqldDogxJFhbmcgYmF5IChJLTczNykuIC0tPgogIDxkZWZzPgogICAgPGZpbHRlciBpZD0idmllbiIgeD0iLTE1JSIgeT0iLTE1JSIgd2lkdGg9IjEzMCUiIGhlaWdodD0iMTMwJSI+CiAgICAgIDxmZU1vcnBob2xvZ3kgaW49IlNvdXJjZUFscGhhIiBvcGVyYXRvcj0iZGlsYXRlIiByYWRpdXM9IjUiIHJlc3VsdD0iZCIvPgogICAgICA8ZmVGbG9vZCBmbG9vZC1jb2xvcj0iI2ZmZmZmZiIvPjxmZUNvbXBvc2l0ZSBpbjI9ImQiIG9wZXJhdG9yPSJpbiIgcmVzdWx0PSJ3Ii8+CiAgICAgIDxmZU1lcmdlPjxmZU1lcmdlTm9kZSBpbj0idyIvPjxmZU1lcmdlTm9kZSBpbj0iU291cmNlR3JhcGhpYyIvPjwvZmVNZXJnZT4KICAgIDwvZmlsdGVyPgogIDwvZGVmcz4KICA8ZWxsaXBzZSBjeD0iNjIiIGN5PSIxMjAiIHJ4PSIyNiIgcnk9IjUiIGZpbGw9IiMwMDAiIG9wYWNpdHk9IjAuMiIvPgogIDxnIGZpbHRlcj0idXJsKCN2aWVuKSI+CiAgICA8cmVjdCB4PSI4MCIgeT0iNzAiIHdpZHRoPSIzNCIgaGVpZ2h0PSI5IiByeD0iNCIgZmlsbD0iIzNkN2JlMCIgc3Ryb2tlPSIjMWQzZjdhIiBzdHJva2Utd2lkdGg9IjIuNSIvPgogICAgPGNpcmNsZSBjeD0iMTE0IiBjeT0iNzQiIHI9IjgiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iIzZiNzQ4MCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTEwOCA3NCBIMTIwIE0xMTQgNjggVjgwIiBzdHJva2U9IiM2Yjc0ODAiIHN0cm9rZS13aWR0aD0iMiIvPgogICAgPHBhdGggZD0iTTM4IDEwNCBIODYgTTQ2IDkyIEw0NCAxMDQgTTc2IDkyIEw3OCAxMDQiIHN0cm9rZT0iIzZiNzQ4MCIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICAgIDxlbGxpcHNlIGN4PSI2MCIgY3k9Ijc2IiByeD0iMzIiIHJ5PSIyMiIgZmlsbD0iIzNkN2JlMCIgc3Ryb2tlPSIjMWQzZjdhIiBzdHJva2Utd2lkdGg9IjMiLz4KICAgIDxjaXJjbGUgY3g9IjYwIiBjeT0iODAiIHI9IjE1IiBmaWxsPSIjY2ZlMGZhIiBzdHJva2U9IiMxZDNmN2EiIHN0cm9rZS13aWR0aD0iMi41Ii8+CiAgICA8ZyBzdHJva2U9IiMxZDNmN2EiIHN0cm9rZS13aWR0aD0iMS41Ij48cGF0aCBkPSJNNDUgODAgSDc1IE02MCA2NSBWOTUgTTQ5IDY5IEw3MSA5MSBNNzEgNjkgTDQ5IDkxIi8+PC9nPgogICAgPGNpcmNsZSBjeD0iNjAiIGN5PSI4MCIgcj0iNCIgZmlsbD0iIzFkM2Y3YSIvPgogICAgPHJlY3QgeD0iMTgiIHk9Ijg2IiB3aWR0aD0iMjAiIGhlaWdodD0iNyIgcng9IjMiIGZpbGw9IiM1ZjY1NmUiIHN0cm9rZT0iIzNhM2Q0MiIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgICA8cmVjdCB4PSIxMiIgeT0iODcuNSIgd2lkdGg9IjgiIGhlaWdodD0iNCIgcng9IjEuNSIgZmlsbD0iI2ZmOGEzZCIvPgogICAgPGVsbGlwc2UgY3g9IjYwIiBjeT0iNTQiIHJ4PSIxMyIgcnk9IjE0IiBmaWxsPSIjNDljMjRhIiBzdHJva2U9IiMxZjZiMjIiIHN0cm9rZS13aWR0aD0iMyIvPgogICAgPHBhdGggZD0iTTU0IDU2IHE2IDQgMTIgMCIgc3Ryb2tlPSIjMWY2YjIyIiBzdHJva2Utd2lkdGg9IjEuOCIgZmlsbD0ibm9uZSIvPgogICAgPGNpcmNsZSBjeD0iNjAiIGN5PSIzNiIgcj0iMTMiIGZpbGw9IiNmMmQ2NGIiIHN0cm9rZT0iIzhhNzQxMCIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgICA8cGF0aCBkPSJNNjYgMjYgcTQgMyAzIDcgTTcwIDMwIHEzIDMgMiA2IiBzdHJva2U9IiMxYjFiMWIiIHN0cm9rZS13aWR0aD0iMiIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICA8cGF0aCBkPSJNNTAgMzcgUTQ0IDM4IDQ1IDQ1IFE0OSA0NCA1MiA0MloiIGZpbGw9IiNmMGU2YzgiIHN0cm9rZT0iIzhhN2E1MCIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgICA8cGF0aCBkPSJNNTAgNDAgUTQ2IDQ0IDQ4IDQ4IFE1MiA0NiA1MyA0M1oiIGZpbGw9IiNlOGQ5YjAiIHN0cm9rZT0iIzhhN2E1MCIgc3Ryb2tlLXdpZHRoPSIxLjYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICAgIDxjaXJjbGUgY3g9IjU3IiBjeT0iMzMiIHI9IjMuMiIgZmlsbD0iIzFiMWIxYiIvPjxjaXJjbGUgY3g9IjU4IiBjeT0iMzIiIHI9IjEuMSIgZmlsbD0iI2ZmZiIvPgogICAgPHBhdGggZD0iTTQ4IDMwIFE2MCAxOCA3MiAzMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjM2Q3YmUwIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgPGNpcmNsZSBjeD0iNzEiIGN5PSIzNCIgcj0iNSIgZmlsbD0iIzNkN2JlMCIgc3Ryb2tlPSIjMWQzZjdhIiBzdHJva2Utd2lkdGg9IjIiLz4KICAgIDxwYXRoIGQ9Ik02MCA1NCBWMjAiIHN0cm9rZT0iIzZiNzQ4MCIgc3Ryb2tlLXdpZHRoPSI0Ii8+CiAgICA8ZWxsaXBzZSBjeD0iNjAiIGN5PSIxNiIgcng9IjUwIiByeT0iNS41IiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiM4YTkzOWUiIHN0cm9rZS13aWR0aD0iMiIvPgogICAgPGNpcmNsZSBjeD0iNjAiIGN5PSIxNiIgcj0iNCIgZmlsbD0iIzZiNzQ4MCIvPgogIDwvZz4KICA8ZyBmaWxsPSJub25lIiBzdHJva2U9IiNjMGM2Y2YiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNNiAxMiBRMiAxNiA2IDIwIi8+PHBhdGggZD0iTTEyMiAxMiBRMTI2IDE2IDEyMiAyMCIvPjwvZz4KPC9zdmc+Cg=="></p>
+<p>Mã file: <code>vet</code>. Nhân dạng: vẹt yến phụng lông xanh lá tươi, mặt vàng, vằn đen mảnh sau đầu, mỏ cong màu kem, mắt đen; tai nghe phi công xanh dương, không đội mũ khác. Trực thăng làm từ quạt bàn nhỏ vỏ xanh dương, cánh quạt trắng làm cánh quạt trên, súng máy đồ chơi xám dưới mũi. <a href="../art-mau/vet.png">Hình mẫu</a></p>
+<pre><code>STYLE: cute funny cartoon mobile game unit sticker, flat vector illustration,
+thick dark brown-grey outline of even weight, thick white sticker border around the whole aircraft and rider,
+simple cel shading with exactly one shadow tone, soft light from the top left,
+3/4 top-down view seen from slightly above, face turned toward the viewer,
+chunky readable silhouette, big expressive face, slightly goofy,
+tiny-world feeling: gear made from real household objects seen from an ant's point of view.
+TEAM (indoor): clean shiny new household gear, neat rounded shapes, warm cozy colors,
+team color royal blue #3d7be0 on the large items.
+Character design (keep exactly the same in every image): one little budgie parakeet
+with bright green body feathers, a yellow face, thin black stripes on the back of the head,
+a cream curved beak, shiny black eyes, a royal blue pilot headset and no other hat.
+Vehicle (always the same): a toy helicopter made from a small desk fan with a glossy royal blue body,
+white fan blades spinning on top as the rotor, a short tail boom, a grey toy machine gun under the nose.
+Pose: flying, squawking with its beak wide open, motion lines around the rotor,
+a soft shadow on the ground far below.
+OUTPUT: one single image, square 1:1, aircraft and rider centered and filling about 85% of the frame,
+nothing cropped, isolated on a solid flat pure magenta #ff00ff background (for easy cut-out),
+no ground, no base, no health bar, no numbers, no text. Must stay readable when shrunk to 48x48 pixels.
+AVOID: realistic, photo, 3d render, gradient mesh, painterly, pixel art, gore, blood, scary, text, letters, numbers, watermark, logo, signature, busy background, scenery, floor, circle base, health bar, UI frame, cropped, blurry, thin lines, tiny details, random color variations, different breeds, extra hats or accessories not described, multiple characters.</code></pre>
+<h3 id="chim-se-ngoai-vuon-truc-thang"><a class="anchor" href="#chim-se-ngoai-vuon-truc-thang">#</a>Chim sẻ · Ngoài vườn, trực thăng</h3>
+<p><img class="art-img" alt="Chim sẻ" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+CiAgPCEtLSBDaGltIHPhursgKE5nb8OgaSB2xrDhu51uLCB0cuG7sWMgdGjEg25nKTogYmEgY29uIHRyw6puIHTDoHUgbMaw4bujbiBn4bqlcCB04burIGdp4bqleSBiw6FvLCBjw6FuaCBkw6FuIGLEg25nIGtlbywgY8OhbmggcXXhuqF0IOG7kW5nIGjDunQ7CiAgICAgICBt4buXaSBjb24gbeG7mXQga2jEg24gbMOhLiBCYSBjb24gdsOsIGNoaW0gc+G6uyDEkcO0bmcgKDEwIGNvbikuIELDs25nIHTDoWNoIHhhIGTGsOG7m2kgxJHhuqV0OiDEkWFuZyBiYXkgKEktNzM3KS4gLS0+CiAgPGRlZnM+CiAgICA8ZmlsdGVyIGlkPSJ2aWVuIiB4PSItMTUlIiB5PSItMTUlIiB3aWR0aD0iMTMwJSIgaGVpZ2h0PSIxMzAlIj4KICAgICAgPGZlTW9ycGhvbG9neSBpbj0iU291cmNlQWxwaGEiIG9wZXJhdG9yPSJkaWxhdGUiIHJhZGl1cz0iNSIgcmVzdWx0PSJkIi8+CiAgICAgIDxmZUZsb29kIGZsb29kLWNvbG9yPSIjZmZmZmZmIi8+PGZlQ29tcG9zaXRlIGluMj0iZCIgb3BlcmF0b3I9ImluIiByZXN1bHQ9InciLz4KICAgICAgPGZlTWVyZ2U+PGZlTWVyZ2VOb2RlIGluPSJ3Ii8+PGZlTWVyZ2VOb2RlIGluPSJTb3VyY2VHcmFwaGljIi8+PC9mZU1lcmdlPgogICAgPC9maWx0ZXI+CiAgICA8ZyBpZD0ic2UiPgogICAgICA8ZWxsaXBzZSBjeD0iMCIgY3k9IjYiIHJ4PSIxMiIgcnk9IjEwIiBmaWxsPSIjOWE2YjQyIiBzdHJva2U9IiMzYjI2MTQiIHN0cm9rZS13aWR0aD0iMi41Ii8+CiAgICAgIDxwYXRoIGQ9Ik0tOCA0IHE0IC0zIDggMCBNLTYgOSBxNCAtMyA4IDAiIHN0cm9rZT0iIzVhM2ExZSIgc3Ryb2tlLXdpZHRoPSIyIiBmaWxsPSJub25lIi8+CiAgICAgIDxwYXRoIGQ9Ik0tNyAxMiBMNyAxMiBMMCAxOVoiIGZpbGw9IiM0ZjlkNDciIHN0cm9rZT0iIzJhNWEyNiIgc3Ryb2tlLXdpZHRoPSIxLjYiLz4KICAgICAgPGNpcmNsZSBjeD0iMCIgY3k9Ii02IiByPSIxMCIgZmlsbD0iIzhhNWEzMiIgc3Ryb2tlPSIjM2IyNjE0IiBzdHJva2Utd2lkdGg9IjIuNSIvPgogICAgICA8cGF0aCBkPSJNLTkgLTggUTAgLTE2IDkgLTggUTQgLTExIDAgLTExIFEtNCAtMTEgLTkgLThaIiBmaWxsPSIjNmI0MDIyIi8+CiAgICAgIDxlbGxpcHNlIGN4PSItNSIgY3k9Ii0zIiByeD0iNCIgcnk9IjMiIGZpbGw9IiNmNGVmZTYiLz48ZWxsaXBzZSBjeD0iNSIgY3k9Ii0zIiByeD0iNCIgcnk9IjMiIGZpbGw9IiNmNGVmZTYiLz4KICAgICAgPHBhdGggZD0iTS0zIDAgUTAgNSAzIDBaIiBmaWxsPSIjMWIxYjFiIi8+CiAgICAgIDxwYXRoIGQ9Ik0tMi41IC00IEwwIDEgTDIuNSAtNFoiIGZpbGw9IiM3ZDg2OTAiIHN0cm9rZT0iIzNhM2Q0MiIgc3Ryb2tlLXdpZHRoPSIxIi8+CiAgICAgIDxjaXJjbGUgY3g9Ii00IiBjeT0iLTciIHI9IjIuMiIgZmlsbD0iIzExMSIvPjxjaXJjbGUgY3g9IjQiIGN5PSItNyIgcj0iMi4yIiBmaWxsPSIjMTExIi8+CiAgICA8L2c+CiAgPC9kZWZzPgogIDxlbGxpcHNlIGN4PSI2NCIgY3k9IjEyMiIgcng9IjI4IiByeT0iNSIgZmlsbD0iIzAwMCIgb3BhY2l0eT0iMC4yIi8+CiAgPGcgZmlsdGVyPSJ1cmwoI3ZpZW4pIj4KICAgIDxwb2x5Z29uIHBvaW50cz0iNCw2NCAxMjQsNjQgNjQsOTgiIGZpbGw9IiNlMmRmZDUiIHN0cm9rZT0iIzRkNTU2MCIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgICA8cGF0aCBkPSJNNjQgNjQgVjk4IiBzdHJva2U9IiNhOWE1OWEiIHN0cm9rZS13aWR0aD0iMiIvPgogICAgPGcgc3Ryb2tlPSIjYTlhNTlhIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PHBhdGggZD0iTTE0IDcwIEg0MCBNMTggNzYgSDQ2IE0yNiA4MiBINTIiLz48cGF0aCBkPSJNODggNzAgSDExNCBNODIgNzYgSDExMCBNNzYgODIgSDEwMiIvPjwvZz4KICAgIDxyZWN0IHg9IjI4IiB5PSI2MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjE2IiBmaWxsPSIjYzRjNGM0IiBvcGFjaXR5PSIwLjkiIHRyYW5zZm9ybT0icm90YXRlKC0yMCAzMyA3MCkiLz4KICAgIDxyZWN0IHg9IjkyIiB5PSI2MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjE2IiBmaWxsPSIjYzRjNGM0IiBvcGFjaXR5PSIwLjkiIHRyYW5zZm9ybT0icm90YXRlKDIwIDk3IDcwKSIvPgogICAgPHBhdGggZD0iTTY0IDk4IFYxMDgiIHN0cm9rZT0iIzRkNTU2MCIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgICA8cmVjdCB4PSI0OCIgeT0iMTA2IiB3aWR0aD0iMzIiIGhlaWdodD0iNSIgcng9IjIuNSIgZmlsbD0iI2U3NGMzYyIgc3Ryb2tlPSIjN2ExZjE2IiBzdHJva2Utd2lkdGg9IjEuNSIvPgogICAgPHBhdGggZD0iTTU0IDEwNiB2NSBNNjIgMTA2IHY1IE03MCAxMDYgdjUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgICA8dXNlIHhsaW5rOmhyZWY9IiNzZSIgaHJlZj0iI3NlIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzOCA1MikiLz4KICAgIDx1c2UgeGxpbms6aHJlZj0iI3NlIiBocmVmPSIjc2UiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDkwIDUyKSIvPgogICAgPHVzZSB4bGluazpocmVmPSIjc2UiIGhyZWY9IiNzZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNjQgNjIpIHNjYWxlKDEuMikiLz4KICAgIDxlbGxpcHNlIGN4PSI1MSIgY3k9IjQ0IiByeD0iNCIgcnk9IjMiIGZpbGw9IiNlOGM3OGYiIHN0cm9rZT0iIzhhNmEzMiIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KICA8L2c+CiAgPGcgZmlsbD0iIzlhNmI0MiI+PGVsbGlwc2UgY3g9IjIwIiBjeT0iMzgiIHJ4PSI0IiByeT0iMiIgdHJhbnNmb3JtPSJyb3RhdGUoLTMwIDIwIDM4KSIvPjxlbGxpcHNlIGN4PSIxMTAiIGN5PSIzNCIgcng9IjQiIHJ5PSIyIiB0cmFuc2Zvcm09InJvdGF0ZSgzMCAxMTAgMzQpIi8+PC9nPgo8L3N2Zz4K"></p>
+<p>Mã file: <code>chim-se</code>. Nhân dạng: chim sẻ nhỏ lông nâu, cánh có vằn nâu sẫm, má trắng, mảng đen dưới mỏ, mỏ ngắn xám, mắt đen; mỗi con một khăn xanh lá nhỏ, không đội mũ. Ba con giống hệt nhau. Tàu lượn gấp từ giấy báo cũ, cánh dán băng keo, cánh quạt làm từ ống hút gập. <a href="../art-mau/chim-se.png">Hình mẫu</a></p>
+<pre><code>STYLE: cute funny cartoon mobile game unit sticker, flat vector illustration,
+thick dark brown-grey outline of even weight, thick white sticker border around the whole group and aircraft,
+simple cel shading with exactly one shadow tone, soft light from the top left,
+3/4 top-down view seen from slightly above, face turned toward the viewer,
+chunky readable silhouette, big expressive face, slightly goofy,
+tiny-world feeling: gear made from real household objects seen from an ant's point of view.
+TEAM (garden): scavenged patched-up gear held together with rubber bands and duct tape,
+scrappy jagged shapes, earthy brown colors, team color leaf green #4f9d47 on the large items.
+Character design (keep exactly the same in every image): three identical little house sparrows,
+brown feathers with dark brown streaks on the wings, white cheeks, a black bib under the beak,
+short grey beaks, black eyes, each with a tiny leaf green bandana and no hat.
+Vehicle (always the same): a glider folded from old grey newspaper, wings patched with duct tape,
+a bent striped drinking-straw propeller on the nose.
+Pose: flying, two sparrows squabbling over a breadcrumb while the third steers, a few feathers flying,
+a soft shadow on the ground far below.
+OUTPUT: one single image, square 1:1, group and aircraft centered and filling about 85% of the frame,
+nothing cropped, isolated on a solid flat pure magenta #ff00ff background (for easy cut-out),
+no ground, no base, no health bar, no numbers, no text. Must stay readable when shrunk to 48x48 pixels.
+AVOID: realistic, photo, 3d render, gradient mesh, painterly, pixel art, gore, blood, scary, text, letters, numbers, watermark, logo, signature, busy background, scenery, floor, circle base, health bar, UI frame, cropped, blurry, thin lines, tiny details, random color variations, different breeds, extra hats or accessories not described.</code></pre>
+<h3 id="bo-cau-trong-nha-may-bay-van-chuyen"><a class="anchor" href="#bo-cau-trong-nha-may-bay-van-chuyen">#</a>Bồ câu · Trong nhà, máy bay vận chuyển</h3>
+<p><img class="art-img" alt="Bồ câu" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij4KICA8IS0tIELhu5MgY8OidSAoVHJvbmcgbmjDoCwgbcOheSBiYXkgduG6rW4gY2h1eeG7g24pOiBtw6F5IGJheSB44buRcCB0cuG6r25nIMSR4bqndSBjw6FuaCB4YW5oIGTGsMahbmcsIGPDoW5oIHF14bqhdCDEkeG7jywgZ2jhur8gY2jhu58gcGjDrWEgc2F1OwogICAgICAgYuG7kyBjw6J1IHjDoW0gY+G7lSDDoW5oIHTDrW0geGFuaCwga8OtbmggcGhpIGPDtG5nLCBraMSDbiB4YW5oIGTGsMahbmcgKEQtMTQ0KS4gQsOzbmcgdMOhY2ggeGEgZMaw4bubaSDEkeG6pXQ6IMSRYW5nIGJheSAoSS03MzcpLiAtLT4KICA8ZGVmcz4KICAgIDxmaWx0ZXIgaWQ9InZpZW4iIHg9Ii0xNSUiIHk9Ii0xNSUiIHdpZHRoPSIxMzAlIiBoZWlnaHQ9IjEzMCUiPgogICAgICA8ZmVNb3JwaG9sb2d5IGluPSJTb3VyY2VBbHBoYSIgb3BlcmF0b3I9ImRpbGF0ZSIgcmFkaXVzPSI1IiByZXN1bHQ9ImQiLz4KICAgICAgPGZlRmxvb2QgZmxvb2QtY29sb3I9IiNmZmZmZmYiLz48ZmVDb21wb3NpdGUgaW4yPSJkIiBvcGVyYXRvcj0iaW4iIHJlc3VsdD0idyIvPgogICAgICA8ZmVNZXJnZT48ZmVNZXJnZU5vZGUgaW49InciLz48ZmVNZXJnZU5vZGUgaW49IlNvdXJjZUdyYXBoaWMiLz48L2ZlTWVyZ2U+CiAgICA8L2ZpbHRlcj4KICA8L2RlZnM+CiAgPGVsbGlwc2UgY3g9IjY0IiBjeT0iMTIyIiByeD0iMzAiIHJ5PSI1IiBmaWxsPSIjMDAwIiBvcGFjaXR5PSIwLjIiLz4KICA8ZyBmaWx0ZXI9InVybCgjdmllbikiPgogICAgPHBhdGggZD0iTTUyIDIyIEw2NCA4IEw3NiAyMloiIGZpbGw9IiNmN2Y3ZjciIHN0cm9rZT0iIzdhODA4OSIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICAgIDxwYXRoIGQ9Ik02MCAxNCBMNjQgOCBMNjggMTRaIiBmaWxsPSIjM2Q3YmUwIi8+CiAgICA8cmVjdCB4PSIzNCIgeT0iMjIiIHdpZHRoPSI2MCIgaGVpZ2h0PSIxMCIgcng9IjUiIGZpbGw9IiNmN2Y3ZjciIHN0cm9rZT0iIzdhODA4OSIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4KICAgIDxyZWN0IHg9IjYiIHk9IjY0IiB3aWR0aD0iMTE2IiBoZWlnaHQ9IjE4IiByeD0iOSIgZmlsbD0iI2Y3ZjdmNyIgc3Ryb2tlPSIjN2E4MDg5IiBzdHJva2Utd2lkdGg9IjMiLz4KICAgIDxyZWN0IHg9IjYiIHk9IjY0IiB3aWR0aD0iMjAiIGhlaWdodD0iMTgiIHJ4PSI5IiBmaWxsPSIjM2Q3YmUwIiBzdHJva2U9IiMxZDNmN2EiIHN0cm9rZS13aWR0aD0iMi41Ii8+CiAgICA8cmVjdCB4PSIxMDIiIHk9IjY0IiB3aWR0aD0iMjAiIGhlaWdodD0iMTgiIHJ4PSI5IiBmaWxsPSIjM2Q3YmUwIiBzdHJva2U9IiMxZDNmN2EiIHN0cm9rZS13aWR0aD0iMi41Ii8+CiAgICA8ZWxsaXBzZSBjeD0iNjQiIGN5PSI2NiIgcng9IjE3IiByeT0iMzgiIGZpbGw9IiNmN2Y3ZjciIHN0cm9rZT0iIzdhODA4OSIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgICA8cmVjdCB4PSI1NCIgeT0iMzQiIHdpZHRoPSIyMCIgaGVpZ2h0PSIxNCIgcng9IjMiIGZpbGw9IiMzZDdiZTAiIHN0cm9rZT0iIzFkM2Y3YSIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgICA8cGF0aCBkPSJNNTQgNDEgSDc0IiBzdHJva2U9IiNjZmUwZmEiIHN0cm9rZS13aWR0aD0iMiIvPgogICAgPGVsbGlwc2UgY3g9IjY0IiBjeT0iMTA2IiByeD0iMjAiIHJ5PSI0LjUiIGZpbGw9IiNlNzRjM2MiIHN0cm9rZT0iIzdhMWYxNiIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgICA8Y2lyY2xlIGN4PSI2NCIgY3k9IjEwNSIgcj0iNCIgZmlsbD0iIzdhMWYxNiIvPgogICAgPGVsbGlwc2UgY3g9IjY0IiBjeT0iODAiIHJ4PSIxNCIgcnk9IjExIiBmaWxsPSIjOWFhM2IwIiBzdHJva2U9IiM0ZDU1NjAiIHN0cm9rZS13aWR0aD0iMi41Ii8+CiAgICA8cGF0aCBkPSJNNTIgODAgcTYgMyAxMiAwIE02NCA4MCBxNiAzIDEyIDAiIHN0cm9rZT0iIzJiMmQzMSIgc3Ryb2tlLXdpZHRoPSIyLjUiIGZpbGw9Im5vbmUiLz4KICAgIDxwYXRoIGQ9Ik03OCA2NiBROTQgNjAgMTAwIDcwIFE5MiA3MCA4NiA3NFoiIGZpbGw9IiMzZDdiZTAiIHN0cm9rZT0iIzFkM2Y3YSIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgICA8ZWxsaXBzZSBjeD0iNjQiIGN5PSI2OCIgcng9IjEyIiByeT0iNiIgZmlsbD0iIzdhNWZhOCIvPjxlbGxpcHNlIGN4PSI2MiIgY3k9IjY4IiByeD0iNyIgcnk9IjQiIGZpbGw9IiM0ZmEzN2EiLz4KICAgIDxwYXRoIGQ9Ik01MiA3MCBRNjQgNzYgNzYgNzAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzNkN2JlMCIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICAgIDxjaXJjbGUgY3g9IjY0IiBjeT0iNTYiIHI9IjEyIiBmaWxsPSIjYTliMWJkIiBzdHJva2U9IiM0ZDU1NjAiIHN0cm9rZS13aWR0aD0iMi41Ii8+CiAgICA8cGF0aCBkPSJNNjAgNjIgTDY0IDcwIEw2OCA2MloiIGZpbGw9IiM2Yjc0ODAiIHN0cm9rZT0iIzNhM2Q0MiIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KICAgIDxlbGxpcHNlIGN4PSI2NCIgY3k9IjYxLjUiIHJ4PSIzIiByeT0iMS44IiBmaWxsPSIjZjRmNGY0Ii8+CiAgICA8Y2lyY2xlIGN4PSI1OCIgY3k9IjU2IiByPSIzLjIiIGZpbGw9IiNmZjhjM2EiLz48Y2lyY2xlIGN4PSI3MCIgY3k9IjU2IiByPSIzLjIiIGZpbGw9IiNmZjhjM2EiLz4KICAgIDxjaXJjbGUgY3g9IjU4LjYiIGN5PSI1Ni40IiByPSIxLjYiIGZpbGw9IiMxMTEiLz48Y2lyY2xlIGN4PSI3MC42IiBjeT0iNTYuNCIgcj0iMS42IiBmaWxsPSIjMTExIi8+CiAgICA8Y2lyY2xlIGN4PSI1OCIgY3k9IjQ3IiByPSI1IiBmaWxsPSIjZDlhMTVmIiBzdHJva2U9IiM0YTJhMTIiIHN0cm9rZS13aWR0aD0iMiIvPjxjaXJjbGUgY3g9IjcwIiBjeT0iNDciIHI9IjUiIGZpbGw9IiNkOWExNWYiIHN0cm9rZT0iIzRhMmExMiIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgICA8cGF0aCBkPSJNNTIgNDcgSDc2IiBzdHJva2U9IiM2ZTRhMjUiIHN0cm9rZS13aWR0aD0iMi41Ii8+CiAgPC9nPgo8L3N2Zz4K"></p>
+<p>Mã file: <code>bo-cau</code>. Nhân dạng: bồ câu xám tròn, cổ ánh tím xanh lục, hai vằn đen trên cánh, mắt cam, mỏ xám có mấu trắng; kính phi công tròn, khăn quàng xanh dương, không đội mũ. Máy bay xốp trắng, đầu cánh xanh dương, cánh quạt nhựa đỏ, ghế chở nhỏ có dây an toàn phía sau. <a href="../art-mau/bo-cau.png">Hình mẫu</a></p>
+<pre><code>STYLE: cute funny cartoon mobile game unit sticker, flat vector illustration,
+thick dark brown-grey outline of even weight, thick white sticker border around the whole aircraft and rider,
+simple cel shading with exactly one shadow tone, soft light from the top left,
+3/4 top-down view seen from slightly above, face turned toward the viewer,
+chunky readable silhouette, big expressive face, slightly goofy,
+tiny-world feeling: gear made from real household objects seen from an ant's point of view.
+TEAM (indoor): clean shiny new household gear, neat rounded shapes, warm cozy colors,
+team color royal blue #3d7be0 on the large items.
+Character design (keep exactly the same in every image): one plump grey pigeon
+with an iridescent purple and green neck, two black bars on each wing, orange eyes,
+a grey beak with a white bump, round brown pilot goggles, a royal blue scarf, no hat.
+Vehicle (always the same): a white foam toy airplane with royal blue wing tips,
+a red plastic propeller, and an empty little cargo seat with a seatbelt in the back.
+Pose: flying, looking sideways with a curious gossipy expression, a soft shadow on the ground far below.
+OUTPUT: one single image, square 1:1, aircraft and rider centered and filling about 85% of the frame,
+nothing cropped, isolated on a solid flat pure magenta #ff00ff background (for easy cut-out),
+no ground, no base, no health bar, no numbers, no text. Must stay readable when shrunk to 48x48 pixels.
+AVOID: realistic, photo, 3d render, gradient mesh, painterly, pixel art, gore, blood, scary, text, letters, numbers, watermark, logo, signature, busy background, scenery, floor, circle base, health bar, UI frame, cropped, blurry, thin lines, tiny details, random color variations, different breeds, extra hats or accessories not described, multiple characters.</code></pre>
+<h3 id="ngong-ngoai-vuon-may-bay-van-chuyen"><a class="anchor" href="#ngong-ngoai-vuon-may-bay-van-chuyen">#</a>Ngỗng · Ngoài vườn, máy bay vận chuyển</h3>
+<p><img class="art-img" alt="Ngỗng" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij4KICA8IS0tIE5n4buXbmcgKE5nb8OgaSB2xrDhu51uLCBtw6F5IGJheSB24bqtbiBjaHV54buDbik6IG3DoXkgYmF5IHRow7luZyBjw6FjLXTDtG5nLCBjw6FuaCBkw6FuIGLEg25nIGtlbywgY8OhbmggcXXhuqF0IG7huq9wIGNoYWksCiAgICAgICB0aMO5bmcgaMOgbmcgYnXhu5ljIGTDonkgcGjDrWEgc2F1OyBuZ+G7l25nIHRy4bqvbmcgY+G7lSB2xrDGoW4gcmEga8OqdSwgbcOgeSBjYXUsIGtoxINuIGzDoS4gQsOzbmcgdMOhY2ggeGEgZMaw4bubaSDEkeG6pXQgKEktNzM3KS4gLS0+CiAgPGRlZnM+CiAgICA8ZmlsdGVyIGlkPSJ2aWVuIiB4PSItMTUlIiB5PSItMTUlIiB3aWR0aD0iMTMwJSIgaGVpZ2h0PSIxMzAlIj4KICAgICAgPGZlTW9ycGhvbG9neSBpbj0iU291cmNlQWxwaGEiIG9wZXJhdG9yPSJkaWxhdGUiIHJhZGl1cz0iNSIgcmVzdWx0PSJkIi8+CiAgICAgIDxmZUZsb29kIGZsb29kLWNvbG9yPSIjZmZmZmZmIi8+PGZlQ29tcG9zaXRlIGluMj0iZCIgb3BlcmF0b3I9ImluIiByZXN1bHQ9InciLz4KICAgICAgPGZlTWVyZ2U+PGZlTWVyZ2VOb2RlIGluPSJ3Ii8+PGZlTWVyZ2VOb2RlIGluPSJTb3VyY2VHcmFwaGljIi8+PC9mZU1lcmdlPgogICAgPC9maWx0ZXI+CiAgPC9kZWZzPgogIDxlbGxpcHNlIGN4PSI2NiIgY3k9IjEyMiIgcng9IjMwIiByeT0iNSIgZmlsbD0iIzAwMCIgb3BhY2l0eT0iMC4yIi8+CiAgPGcgZmlsdGVyPSJ1cmwoI3ZpZW4pIj4KICAgIDxyZWN0IHg9IjUyIiB5PSIxNCIgd2lkdGg9IjMwIiBoZWlnaHQ9IjIwIiByeD0iMiIgZmlsbD0iI2E3N2E0NSIgc3Ryb2tlPSIjNWMzZTFmIiBzdHJva2Utd2lkdGg9IjIuNSIvPgogICAgPHBhdGggZD0iTTUyIDIwIEg4MiBNNTIgMjcgSDgyIE02MCAxNCBWMzQgTTc0IDE0IFYzNCIgc3Ryb2tlPSIjN2Q1YTMyIiBzdHJva2Utd2lkdGg9IjEuOCIvPgogICAgPHBhdGggZD0iTTU2IDM0IEw0OCA0NCBNNzggMzQgTDg2IDQ0IiBzdHJva2U9IiNkOWM5YTAiIHN0cm9rZS13aWR0aD0iMiIvPgogICAgPHJlY3QgeD0iNiIgeT0iNjYiIHdpZHRoPSIxMTYiIGhlaWdodD0iMTYiIHJ4PSIzIiBmaWxsPSIjYzg5NTVhIiBzdHJva2U9IiM2ZTRhMjUiIHN0cm9rZS13aWR0aD0iMyIvPgogICAgPHJlY3QgeD0iMjQiIHk9IjY2IiB3aWR0aD0iMTAiIGhlaWdodD0iMTYiIGZpbGw9IiNiZGJkYmQiIG9wYWNpdHk9IjAuOTUiLz48cmVjdCB4PSI5NiIgeT0iNjYiIHdpZHRoPSIxMCIgaGVpZ2h0PSIxNiIgZmlsbD0iI2JkYmRiZCIgb3BhY2l0eT0iMC45NSIvPgogICAgPHBhdGggZD0iTTEwIDc0IEgyMiIgc3Ryb2tlPSIjYTg3YTQ1IiBzdHJva2Utd2lkdGg9IjIiLz4KICAgIDxyZWN0IHg9IjQ2IiB5PSIzNiIgd2lkdGg9IjQwIiBoZWlnaHQ9IjY0IiByeD0iMyIgZmlsbD0iI2I1ODM0YiIgc3Ryb2tlPSIjNmU0YTI1IiBzdHJva2Utd2lkdGg9IjMiLz4KICAgIDxwYXRoIGQ9Ik00NiA0NiBIODYiIHN0cm9rZT0iIzhmNjUzNiIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTY2IDM2IFY0NiIgc3Ryb2tlPSIjOGY2NTM2IiBzdHJva2Utd2lkdGg9IjIiLz4KICAgIDxjaXJjbGUgY3g9IjY2IiBjeT0iMTA2IiByPSI4IiBmaWxsPSIjYzAzOTJiIiBzdHJva2U9IiM2YjFhMTIiIHN0cm9rZS13aWR0aD0iMi41Ii8+CiAgICA8Y2lyY2xlIGN4PSI2NiIgY3k9IjEwNiIgcj0iMyIgZmlsbD0iI2VhZWFlYSIvPgogICAgPHBhdGggZD0iTTQ4IDEwNiBIODQiIHN0cm9rZT0iIzNhM2Q0MiIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICAgIDxlbGxpcHNlIGN4PSI3MiIgY3k9IjY0IiByeD0iMTgiIHJ5PSIxNCIgZmlsbD0iI2ZhZmFmYSIgc3Ryb2tlPSIjNWY2MzZhIiBzdHJva2Utd2lkdGg9IjMiLz4KICAgIDxwYXRoIGQ9Ik02MiA2MiBxOCA2IDE4IDAiIHN0cm9rZT0iI2M5Y2VkNCIgc3Ryb2tlLXdpZHRoPSIyIiBmaWxsPSJub25lIi8+CiAgICA8cGF0aCBkPSJNNjQgNTggUTUyIDQyIDM2IDM4IiBmaWxsPSJub25lIiBzdHJva2U9IiM1ZjYzNmEiIHN0cm9rZS13aWR0aD0iMTYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgPHBhdGggZD0iTTY0IDU4IFE1MiA0MiAzNiAzOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmFmYWZhIiBzdHJva2Utd2lkdGg9IjExIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICAgIDxwYXRoIGQ9Ik01OCA1NiBMNzIgNTQgTDY2IDY2WiIgZmlsbD0iIzRmOWQ0NyIgc3Ryb2tlPSIjMmE1YTI2IiBzdHJva2Utd2lkdGg9IjIiLz4KICAgIDxjaXJjbGUgY3g9IjMyIiBjeT0iMzYiIHI9IjEyIiBmaWxsPSIjZmFmYWZhIiBzdHJva2U9IiM1ZjYzNmEiIHN0cm9rZS13aWR0aD0iMyIvPgogICAgPHBhdGggZD0iTTIyIDMyIEw0IDI2IEwyMCAzNloiIGZpbGw9IiNmMzljMTIiIHN0cm9rZT0iIzlhNWEwNiIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgICA8cGF0aCBkPSJNMjEgMzkgTDUgNDQgTDIxIDQxWiIgZmlsbD0iI2U2N2UyMiIgc3Ryb2tlPSIjOWE1YTA2IiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICAgIDxwYXRoIGQ9Ik0yMCAzNiBMOCAzNiIgc3Ryb2tlPSIjOWE1YTA2IiBzdHJva2Utd2lkdGg9IjEuNSIvPgogICAgPGNpcmNsZSBjeD0iMzEiIGN5PSIzMyIgcj0iMyIgZmlsbD0iIzFkMmE0YSIvPgogICAgPHBhdGggZD0iTTI1IDI3IEwzNyAzMCIgc3Ryb2tlPSIjMWIxYjFiIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDwvZz4KICA8ZyBzdHJva2U9IiM5YWEzYWQiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiPjxwYXRoIGQ9Ik0yIDE4IGwtMiAtNCIvPjxwYXRoIGQ9Ik04IDE0IGwwIC01Ii8+PHBhdGggZD0iTTE0IDE2IGwzIC00Ii8+PC9nPgo8L3N2Zz4K"></p>
+<p>Mã file: <code>ngong</code>. Nhân dạng: ngỗng trắng, mỏ và chân cam, mày cau giận, mắt xanh đen nhỏ; khăn xanh lá, không đội mũ. Máy bay làm từ thùng các-tông nâu, cánh dán băng keo xám, cánh quạt bằng nắp chai, thùng hàng trống buộc dây phía sau. <a href="../art-mau/ngong.png">Hình mẫu</a></p>
+<pre><code>STYLE: cute funny cartoon mobile game unit sticker, flat vector illustration,
+thick dark brown-grey outline of even weight, thick white sticker border around the whole aircraft and rider,
+simple cel shading with exactly one shadow tone, soft light from the top left,
+3/4 top-down view seen from slightly above, face turned toward the viewer,
+chunky readable silhouette, big expressive face, slightly goofy,
+tiny-world feeling: gear made from real household objects seen from an ant's point of view.
+TEAM (garden): scavenged patched-up gear held together with rubber bands and duct tape,
+scrappy jagged shapes, earthy brown colors, team color leaf green #4f9d47 on the large items.
+Character design (keep exactly the same in every image): one white goose with an orange beak
+and orange feet, angry slanted eyebrows, small dark blue eyes, a leaf green bandana, no hat.
+Vehicle (always the same): an airplane made from a brown cardboard box, wings patched with grey duct tape,
+a bottle-cap propeller, an empty cargo crate tied on the back with string.
+Pose: flying, neck stretched forward, honking aggressively, a soft shadow on the ground far below.
+OUTPUT: one single image, square 1:1, aircraft and rider centered and filling about 85% of the frame,
+nothing cropped, isolated on a solid flat pure magenta #ff00ff background (for easy cut-out),
+no ground, no base, no health bar, no numbers, no text. Must stay readable when shrunk to 48x48 pixels.
+AVOID: realistic, photo, 3d render, gradient mesh, painterly, pixel art, gore, blood, scary, text, letters, numbers, watermark, logo, signature, busy background, scenery, floor, circle base, health bar, UI frame, cropped, blurry, thin lines, tiny details, random color variations, different breeds, extra hats or accessories not described, multiple characters.</code></pre>
+<h3 id="gau-meo-dau-dan-ngoai-vuon-trum-vung-1"><a class="anchor" href="#gau-meo-dau-dan-ngoai-vuon-trum-vung-1">#</a>Gấu mèo đầu đàn · Ngoài vườn, trùm vùng 1</h3>
+<p><img class="art-img" alt="Gấu mèo đầu đàn" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij4KICA8IS0tIEfhuqV1IG3DqG8gxJHhuqd1IMSRw6BuICh0csO5bSB2w7luZyAxLCBELTA2Nik6IHbGsMahbmcgbWnhu4duIGxvbiBjw6Egbmfhu6ssIMOhbyBjaG/DoG5nIHTDumkgbmktbMO0bmcgeGFuaCBsw6EsIGPhuqdtIMSRw7lpIGfDoCwKICAgICAgIG5n4buTaSBuZ2FpIHhlIHTEg25nIGzDoG0gdOG7qyB0aMO5bmcgcsOhYyB2w6AgZ2jhur8gdsSDbiBwaMOybmcsIGhhaSBwaMOhbyBsw7VpIGdp4bqleSwgxJHhu5FuZyBu4bqvcCBjaGFpIGzDoG0ga2hvIGLDoXUuIC0tPgogIDxkZWZzPgogICAgPGZpbHRlciBpZD0idmllbiIgeD0iLTE1JSIgeT0iLTE1JSIgd2lkdGg9IjEzMCUiIGhlaWdodD0iMTMwJSI+CiAgICAgIDxmZU1vcnBob2xvZ3kgaW49IlNvdXJjZUFscGhhIiBvcGVyYXRvcj0iZGlsYXRlIiByYWRpdXM9IjUiIHJlc3VsdD0iZCIvPgogICAgICA8ZmVGbG9vZCBmbG9vZC1jb2xvcj0iI2ZmZmZmZiIvPjxmZUNvbXBvc2l0ZSBpbjI9ImQiIG9wZXJhdG9yPSJpbiIgcmVzdWx0PSJ3Ii8+CiAgICAgIDxmZU1lcmdlPjxmZU1lcmdlTm9kZSBpbj0idyIvPjxmZU1lcmdlTm9kZSBpbj0iU291cmNlR3JhcGhpYyIvPjwvZmVNZXJnZT4KICAgIDwvZmlsdGVyPgogIDwvZGVmcz4KICA8ZWxsaXBzZSBjeD0iNjQiIGN5PSIxMTgiIHJ4PSI1OCIgcnk9IjgiIGZpbGw9IiMwMDAiIG9wYWNpdHk9IjAuMjIiLz4KICA8ZyBmaWx0ZXI9InVybCgjdmllbikiPgogICAgPHJlY3QgeD0iNiIgeT0iOTYiIHdpZHRoPSIxMTYiIGhlaWdodD0iMTgiIHJ4PSI5IiBmaWxsPSIjM2EzZDQyIiBzdHJva2U9IiMxYjFkMjAiIHN0cm9rZS13aWR0aD0iMyIvPgogICAgPGcgc3Ryb2tlPSIjMWIxZDIwIiBzdHJva2Utd2lkdGg9IjIiPjxjaXJjbGUgY3g9IjIwIiBjeT0iMTA1IiByPSI2IiBmaWxsPSIjYzAzOTJiIi8+PGNpcmNsZSBjeD0iNDAiIGN5PSIxMDUiIHI9IjYiIGZpbGw9IiNiOGJlYzYiLz48Y2lyY2xlIGN4PSI2MCIgY3k9IjEwNSIgcj0iNiIgZmlsbD0iI2MwMzkyYiIvPjxjaXJjbGUgY3g9IjgwIiBjeT0iMTA1IiByPSI2IiBmaWxsPSIjYjhiZWM2Ii8+PGNpcmNsZSBjeD0iMTAwIiBjeT0iMTA1IiByPSI2IiBmaWxsPSIjYzAzOTJiIi8+PC9nPgogICAgPHJlY3QgeD0iMCIgeT0iNzQiIHdpZHRoPSIyNiIgaGVpZ2h0PSIxMiIgcng9IjMiIGZpbGw9IiNjOWEyN2EiIHN0cm9rZT0iIzZlNGEyNSIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgICA8cmVjdCB4PSIxMDIiIHk9Ijc0IiB3aWR0aD0iMjYiIGhlaWdodD0iMTIiIHJ4PSIzIiBmaWxsPSIjYzlhMjdhIiBzdHJva2U9IiM2ZTRhMjUiIHN0cm9rZS13aWR0aD0iMyIvPgogICAgPHBhdGggZD0iTTE2IDY2IEgxMTIgTDEwOCA5OCBIMjBaIiBmaWxsPSIjOWFhM2FkIiBzdHJva2U9IiMzYTNkNDIiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogICAgPHBhdGggZD0iTTE5IDgwIEgxMDkiIHN0cm9rZT0iIzdkODY5MCIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4KICAgIDxyZWN0IHg9IjgwIiB5PSI3MiIgd2lkdGg9IjE2IiBoZWlnaHQ9IjEyIiBmaWxsPSIjNGY5ZDQ3IiBzdHJva2U9IiMyYTVhMjYiIHN0cm9rZS13aWR0aD0iMiIgdHJhbnNmb3JtPSJyb3RhdGUoOCA4OCA3OCkiLz4KICAgIDxyZWN0IHg9IjM0IiB5PSI4IiB3aWR0aD0iNjAiIGhlaWdodD0iNDYiIHJ4PSIxMCIgZmlsbD0iIzJmMzIzNyIgc3Ryb2tlPSIjMTUxNzFhIiBzdHJva2Utd2lkdGg9IjMiLz4KICAgIDxyZWN0IHg9IjQwIiB5PSIxNCIgd2lkdGg9IjQ4IiBoZWlnaHQ9IjM0IiByeD0iNyIgZmlsbD0iIzQzNDc0ZSIvPgogICAgPHBhdGggZD0iTTMwIDU4IFEyMiA3MCAzMCA4NCBMNDAgODAgUTM2IDcwIDQwIDYwWiIgZmlsbD0iIzRmOWQ0NyIgc3Ryb2tlPSIjMmE1YTI2IiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogICAgPHBhdGggZD0iTTk4IDU4IFExMDYgNzAgOTggODQgTDg4IDgwIFE5MiA3MCA4OCA2MFoiIGZpbGw9IiM0ZjlkNDciIHN0cm9rZT0iIzJhNWEyNiIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICAgIDxwYXRoIGQ9Ik0zMCA4NCBsMyAtNCBsMyA0IGwzIC00IiBzdHJva2U9IiMyYTVhMjYiIHN0cm9rZS13aWR0aD0iMiIgZmlsbD0ibm9uZSIvPgogICAgPGVsbGlwc2UgY3g9IjY0IiBjeT0iNzAiIHJ4PSIzMCIgcnk9IjIyIiBmaWxsPSIjOGU5NDliIiBzdHJva2U9IiMzYTNkNDIiIHN0cm9rZS13aWR0aD0iMyIvPgogICAgPGVsbGlwc2UgY3g9IjY0IiBjeT0iNzYiIHJ4PSIxOCIgcnk9IjE0IiBmaWxsPSIjYjNiOGJlIi8+CiAgICA8cGF0aCBkPSJNMzYgNjAgUTY0IDUyIDkyIDYwIiBmaWxsPSJub25lIiBzdHJva2U9IiM0ZjlkNDciIHN0cm9rZS13aWR0aD0iNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICA8cGF0aCBkPSJNOTIgNjYgTDEwNiA1MiIgc3Ryb2tlPSIjM2EzZDQyIiBzdHJva2Utd2lkdGg9IjkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgPHBhdGggZD0iTTkyIDY2IEwxMDYgNTIiIHN0cm9rZT0iIzhlOTQ5YiIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICAgIDxlbGxpcHNlIGN4PSIxMTAiIGN5PSI0NCIgcng9IjkiIHJ5PSIxMSIgZmlsbD0iI2I1NjUxZCIgc3Ryb2tlPSIjNWMyZTBhIiBzdHJva2Utd2lkdGg9IjIuNSIgdHJhbnNmb3JtPSJyb3RhdGUoMzAgMTEwIDQ0KSIvPgogICAgPHBhdGggZD0iTTEwNCA1NCBMMTAwIDYwIiBzdHJva2U9IiNmNGVmZTYiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICA8Y2lyY2xlIGN4PSI5OSIgY3k9IjYxIiByPSIzIiBmaWxsPSIjZjRlZmU2Ii8+CiAgICA8Y2lyY2xlIGN4PSI0NCIgY3k9IjI0IiByPSI3IiBmaWxsPSIjOGU5NDliIiBzdHJva2U9IiMzYTNkNDIiIHN0cm9rZS13aWR0aD0iMi41Ii8+PGNpcmNsZSBjeD0iNDQiIGN5PSIyNCIgcj0iMy41IiBmaWxsPSIjMmIyZDMxIi8+CiAgICA8Y2lyY2xlIGN4PSI4NCIgY3k9IjI0IiByPSI3IiBmaWxsPSIjOGU5NDliIiBzdHJva2U9IiMzYTNkNDIiIHN0cm9rZS13aWR0aD0iMi41Ii8+PGNpcmNsZSBjeD0iODQiIGN5PSIyNCIgcj0iMy41IiBmaWxsPSIjMmIyZDMxIi8+CiAgICA8ZWxsaXBzZSBjeD0iNjQiIGN5PSI0MCIgcng9IjIyIiByeT0iMTgiIGZpbGw9IiM4ZTk0OWIiIHN0cm9rZT0iIzNhM2Q0MiIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgICA8cGF0aCBkPSJNNDIgMzggUTUzIDI5IDY0IDM4IFE3NSAyOSA4NiAzOCBRODIgNDggNzEgNDYgTDY0IDQyIEw1NyA0NiBRNDYgNDggNDIgMzhaIiBmaWxsPSIjMjMyNDI3Ii8+CiAgICA8ZWxsaXBzZSBjeD0iNjQiIGN5PSI0OSIgcng9IjEwIiByeT0iNyIgZmlsbD0iI2YxZjFmMSIvPgogICAgPGVsbGlwc2UgY3g9IjY0IiBjeT0iNDUiIHJ4PSIzLjYiIHJ5PSIyLjYiIGZpbGw9IiMxYjFiMWIiLz4KICAgIDxwYXRoIGQ9Ik01MSAzOCBRNTUgMzYgNTkgMzgiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiLz4KICAgIDxwYXRoIGQ9Ik02OSAzOCBRNzMgMzYgNzcgMzgiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiLz4KICAgIDxwYXRoIGQ9Ik01NyA1MiBRNjQgNTcgNzIgNTEiIHN0cm9rZT0iIzNhM2Q0MiIgc3Ryb2tlLXdpZHRoPSIyLjIiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgPHBhdGggZD0iTTQ2IDI2IEw0NiAxMiBMNTMgMTkgTDU4IDggTDY0IDE4IEw3MCA4IEw3NSAxOSBMODIgMTIgTDgyIDI2WiIgZmlsbD0iI2YxYzQwZiIgc3Ryb2tlPSIjOWE3ZDBhIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogICAgPHJlY3QgeD0iNDYiIHk9IjIyIiB3aWR0aD0iMzYiIGhlaWdodD0iNSIgZmlsbD0iI2Q0YTQwYyIvPgogICAgPGNpcmNsZSBjeD0iNjQiIGN5PSIyMSIgcj0iMi42IiBmaWxsPSIjZTc0YzNjIi8+CiAgICA8ZyBzdHJva2U9IiM1ZjYzNmEiIHN0cm9rZS13aWR0aD0iMS41Ij48Y2lyY2xlIGN4PSIxOCIgY3k9IjkyIiByPSI1IiBmaWxsPSIjZjFjNDBmIi8+PGNpcmNsZSBjeD0iMjciIGN5PSI5NCIgcj0iNSIgZmlsbD0iI2MwMzkyYiIvPjxjaXJjbGUgY3g9IjIyIiBjeT0iODYiIHI9IjUiIGZpbGw9IiNiOGJlYzYiLz48Y2lyY2xlIGN4PSIxMTAiIGN5PSI5MiIgcj0iNSIgZmlsbD0iI2YxYzQwZiIvPjwvZz4KICA8L2c+Cjwvc3ZnPgo="></p>
+<p>Mã file: <code>gau-meo-dau-dan</code>. Nhân dạng: như gấu mèo thường (lông xám, mặt nạ đen, đuôi khoanh) nhưng to và béo hơn; vương miện làm từ lon cá ngừ vàng; áo choàng xanh lá làm từ túi ni-lông rách; cầm đùi gà như quyền trượng. <a href="../art-mau/gau-meo-dau-dan.png">Hình mẫu</a></p>
+<pre><code>STYLE: cute funny cartoon mobile game boss sticker, flat vector illustration,
+thick dark brown-grey outline of even weight, thick white sticker border around the whole vehicle and rider,
+simple cel shading with exactly one shadow tone, soft light from the top left,
+3/4 top-down view seen from slightly above, face turned toward the viewer,
+big heavy imposing readable silhouette, funny rather than scary,
+tiny-world feeling: gear made from real household objects seen from an ant's point of view.
+TEAM (garden): scavenged patched-up gear held together with rubber bands and duct tape,
+scrappy jagged shapes, earthy brown colors, team color leaf green #4f9d47 on the large items.
+Character design (keep exactly the same in every image): one big fat raccoon king with grey fur,
+a black mask around the eyes, white muzzle, black-and-grey ringed tail,
+a crown made from a golden tuna can with zigzag cut edges, a leaf green cape made from a torn plastic bag,
+holding a chicken drumstick like a scepter, smug lazy grin.
+Vehicle (always the same): a junk throne-tank built from two stacked dented grey trash cans
+and an old office chair on rubber wheels, two paper-towel-tube cannons, a pile of shiny bottle caps as treasure.
+Pose: lounging on the throne, belly out, looking down at the viewer.
+OUTPUT: one single image, square 1:1, vehicle and rider centered and filling about 85% of the frame,
+nothing cropped, isolated on a solid flat pure magenta #ff00ff background (for easy cut-out),
+no ground, no base, no health bar, no numbers, no text. Must stay readable when shrunk to 48x48 pixels.
+AVOID: realistic, photo, 3d render, gradient mesh, painterly, pixel art, gore, blood, scary, text, letters, numbers, watermark, logo, signature, busy background, scenery, floor, circle base, health bar, UI frame, cropped, blurry, thin lines, tiny details, random color variations, different breeds, extra hats or accessories not described, multiple characters.</code></pre>
+<h2 id="5-tu-the"><a class="anchor" href="#5-tu-the">#</a>5. Tư thế</h2>
+<p>Lấy khối prompt của con đó, <strong>chỉ thay dòng <code>Pose:</code></strong>, đính kèm hình đứng đã chọn làm hình mẫu. Vẽ trước: đứng, đánh, ngủ gật (<a class="code" href="ideas.html#I-845">I-845</a>).</p>
+<div class="tw"><table><thead><tr><th>Tư thế</th><th>Cho quân nào</th><th>Dòng thay vào</th></tr></thead><tbody>
+<tr><td>Đứng (hình trong bảng)</td><td>Mọi quân</td><td>Giữ dòng Pose có sẵn</td></tr>
+<tr><td>Đánh</td><td>Quân đánh được</td><td><code>Pose: attacking, firing its weapon with strong recoil, small cartoon muzzle flash and motion lines.</code></td></tr>
+<tr><td>Ngủ gật (đã đi)</td><td>Mọi quân</td><td><code>Pose: sitting down and dozing off, eyes closed, fully relaxed, small snot bubble, no letters.</code></td></tr>
+<tr><td>Bị đánh</td><td>Mọi quân</td><td><code>Pose: getting hit, flinching with squeezed eyes, a few stars and a puff of dust.</code></td></tr>
+<tr><td>Né</td><td>Mọi quân</td><td><code>Pose: dodging dramatically, leaning far back in slow motion, wide surprised eyes.</code></td></tr>
+<tr><td>Bị hạ, bộ binh</td><td>Kiến, chuột</td><td><code>Pose: running away in comic panic waving a tiny white flag, sweat drops, no injury.</code></td></tr>
+<tr><td>Bị hạ, xe</td><td>Xe jeep, xe tăng</td><td><code>Pose: the vehicle falls apart with wheels popping off while the animal jumps out and runs away, no injury.</code></td></tr>
+<tr><td>Bị hạ, máy bay</td><td>Trực thăng, vận chuyển</td><td><code>Pose: the aircraft spins down trailing cartoon smoke while the animal floats away under a tiny parachute, no injury.</code></td></tr>
+<tr><td>Chiếm nhà</td><td>Kiến, chuột</td><td><code>Pose: proudly planting a popsicle-stick flag into the ground.</code></td></tr>
+<tr><td>Ăn mừng</td><td>Bảng thắng</td><td><code>Pose: celebrating victory, jumping with arms up, confetti made of paper scraps.</code></td></tr>
+<tr><td>Tiu nghỉu</td><td>Bảng thua</td><td><code>Pose: sulking, head hanging low, one small tear, funny rather than sad.</code></td></tr>
+<tr><td>Chân dung</td><td>Tab Bầy thú</td><td><code>Pose: head and shoulders portrait, looking straight at the viewer with a signature expression.</code></td></tr>
+</tbody></table></div>
+<h2 id="6-prompt-nha"><a class="anchor" href="#6-prompt-nha">#</a>6. Prompt nhà</h2>
+<p>Nhà dùng chung mọi vùng và không mang màu phe (<a class="code" href="decisions.html#D-055">D-055</a>, <a class="code" href="decisions.html#D-190">D-190</a>).</p>
+<h3 id="nha-nho"><a class="anchor" href="#nha-nho">#</a>Nhà nhỏ</h3>
+<p><img class="art-img" alt="Nhà nhỏ" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj4KICA8IS0tIE5ow6Agbmjhu486IHRow7luZyBjYXJ0b24ga2hvw6l0IGPhu61hICh0aOG6vyBnaeG7m2kgdMOtIGhvbiwgSS03MjMpLiBD4budIGNo4bunIG5ow6AgduG6vSBi4bqxbmcgY29kZSAoSS03MzApLiAtLT4KICA8ZWxsaXBzZSBjeD0iNTAiIGN5PSI5MCIgcng9IjM4IiByeT0iNyIgZmlsbD0iIzAwMCIgb3BhY2l0eT0iMC4xOCIvPgogIDxwb2x5Z29uIHBvaW50cz0iMjIsMzAgMTIsMjAgMzAsMTQgMzYsMjYiIGZpbGw9IiNkOGE5NmYiIHN0cm9rZT0iIzZlNGEyNSIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cG9seWdvbiBwb2ludHM9Ijc4LDMwIDg4LDIwIDcwLDE0IDY0LDI2IiBmaWxsPSIjZDhhOTZmIiBzdHJva2U9IiM2ZTRhMjUiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPHBvbHlnb24gcG9pbnRzPSIyMiwzMCA3OCwzMCA3MCwyMiAzMCwyMiIgZmlsbD0iIzVhM2IxZCIgc3Ryb2tlPSIjNmU0YTI1IiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDxyZWN0IHg9IjE4IiB5PSIzMCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjU4IiBmaWxsPSIjYzg5NTVhIiBzdHJva2U9IiM2ZTRhMjUiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDxyZWN0IHg9IjE4IiB5PSIzMCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjYiIGZpbGw9IiNiNTgzNGIiLz4KICA8cmVjdCB4PSI0NSIgeT0iMzAiIHdpZHRoPSIxMCIgaGVpZ2h0PSIyMCIgZmlsbD0iI2U2ZDNhOCIgb3BhY2l0eT0iMC44NSIvPgogIDxwYXRoIGQ9Ik0zOCA4OCBWNjYgUTM4IDU2IDUwIDU2IFE2MiA1NiA2MiA2NiBWODhaIiBmaWxsPSIjM2UyNzE0IiBzdHJva2U9IiM2ZTRhMjUiIHN0cm9rZS13aWR0aD0iMi41Ii8+CiAgPGcgc3Ryb2tlPSIjOGE2MjM2IiBzdHJva2Utd2lkdGg9IjIiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+CiAgICA8cGF0aCBkPSJNMjYgNDYgdjggTTIzIDQ5IGwzIC0zIGwzIDMiLz4KICAgIDxwYXRoIGQ9Ik03NCA0NiB2OCBNNzEgNDkgbDMgLTMgbDMgMyIvPgogIDwvZz4KPC9zdmc+Cg=="></p>
+<p>Mã file: <code>nha-nho</code>.</p>
+<pre><code>STYLE: cute cartoon mobile game building, flat vector illustration, thick dark brown-grey outline,
+simple cel shading with one shadow tone, soft light from the top left, 3/4 top-down view seen from slightly above,
+tiny-world feeling: a real household object seen from an ant's point of view.
+OBJECT: a small brown cardboard box with its two top flaps open, a strip of tape down the front and a rounded door cut into it.
+No team colors and no flag: the game adds flags itself.
+OUTPUT: one single object, square 1:1, centered, filling about 85% of the frame, isolated on a solid flat pure magenta #ff00ff background,
+no ground, no characters, no text. Must stay readable when shrunk to 48x48 pixels.
+AVOID: realistic, photo, 3d render, pixel art, characters, animals, flags, text, letters, brand names, logo, busy background, thin lines, tiny details.</code></pre>
+<h3 id="nha-to"><a class="anchor" href="#nha-to">#</a>Nhà to</h3>
+<p><img class="art-img" alt="Nhà to" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj4KICA8IS0tIE5ow6AgdG86IGjhu5lwIGdpw6B5IG7huq9wIMSR4buPIGNhbSwga2hvw6l0IGPhu61hIHbDoCBoYWkgY+G7rWEgc+G7lSAoZG9jL2hpbmgtYW5oLXZ1bmctMS5tZCBwaOG6p24gMykuIEPhu50gY2jhu6cgbmjDoCB24bq9IGLhurFuZyBjb2RlIChJLTczMCkuIC0tPgogIDxlbGxpcHNlIGN4PSI1MCIgY3k9IjkxIiByeD0iNDQiIHJ5PSI3IiBmaWxsPSIjMDAwIiBvcGFjaXR5PSIwLjE4Ii8+CiAgPHBvbHlnb24gcG9pbnRzPSI2LDM2IDk0LDM2IDg2LDIyIDE0LDIyIiBmaWxsPSIjZDQ2OTNmIiBzdHJva2U9IiM2YjJkMTQiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPHJlY3QgeD0iNiIgeT0iMzYiIHdpZHRoPSI4OCIgaGVpZ2h0PSI5IiBmaWxsPSIjYzI1YTMzIiBzdHJva2U9IiM2YjJkMTQiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPHJlY3QgeD0iOSIgeT0iNDUiIHdpZHRoPSI4MiIgaGVpZ2h0PSI0NCIgZmlsbD0iI2YxZTZkMCIgc3Ryb2tlPSIjNmIyZDE0IiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDxyZWN0IHg9IjkiIHk9IjQ1IiB3aWR0aD0iODIiIGhlaWdodD0iNSIgZmlsbD0iI2RkZDBiNiIvPgogIDxwYXRoIGQ9Ik00MCA4OSBWNzAgUTQwIDYxIDUwIDYxIFE2MCA2MSA2MCA3MCBWODlaIiBmaWxsPSIjM2UyNzE0IiBzdHJva2U9IiM2YjJkMTQiIHN0cm9rZS13aWR0aD0iMi41Ii8+CiAgPHJlY3QgeD0iMTciIHk9IjU4IiB3aWR0aD0iMTMiIGhlaWdodD0iMTEiIHJ4PSIxLjUiIGZpbGw9IiMzZTI3MTQiIHN0cm9rZT0iIzZiMmQxNCIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPHJlY3QgeD0iNzAiIHk9IjU4IiB3aWR0aD0iMTMiIGhlaWdodD0iMTEiIHJ4PSIxLjUiIGZpbGw9IiMzZTI3MTQiIHN0cm9rZT0iIzZiMmQxNCIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPHBhdGggZD0iTTE3IDYzLjUgSDMwIE0yMy41IDU4IFY2OSBNNzAgNjMuNSBIODMgTTc2LjUgNTggVjY5IiBzdHJva2U9IiNjOWI0OGEiIHN0cm9rZS13aWR0aD0iMS41Ii8+CiAgPHBhdGggZD0iTTIwIDMwIFE1MCAyNiA4MCAzMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjBhMjdlIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPgo="></p>
+<p>Mã file: <code>nha-to</code>.</p>
+<pre><code>STYLE: cute cartoon mobile game building, flat vector illustration, thick dark brown-grey outline,
+simple cel shading with one shadow tone, soft light from the top left, 3/4 top-down view seen from slightly above,
+tiny-world feeling: a real household object seen from an ant's point of view.
+OBJECT: a wide cream colored shoe box with an orange-red lid as its roof, a rounded cut-out door and two small square cut-out windows.
+No team colors and no flag: the game adds flags itself.
+OUTPUT: one single object, square 1:1, centered, filling about 85% of the frame, isolated on a solid flat pure magenta #ff00ff background,
+no ground, no characters, no text. Must stay readable when shrunk to 48x48 pixels.
+AVOID: realistic, photo, 3d render, pixel art, characters, animals, flags, text, letters, brand names, logo, busy background, thin lines, tiny details.</code></pre>
+<h3 id="nha-lon"><a class="anchor" href="#nha-lon">#</a>Nhà lớn</h3>
+<p><img class="art-img" alt="Nhà lớn" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj4KICA8IS0tIE5ow6AgbOG7m246IG7hu5NpIGPGoW0gxJFp4buHbiwga2hvIGPGoW0gY+G7p2EgY+G6oyBuaMOgIChkb2MvaGluaC1hbmgtdnVuZy0xLm1kIHBo4bqnbiAzKS4gQ+G7nSBjaOG7pyBuaMOgIHbhur0gYuG6sW5nIGNvZGUgKEktNzMwKS4gLS0+CiAgPGVsbGlwc2UgY3g9IjUwIiBjeT0iOTIiIHJ4PSI0NCIgcnk9IjciIGZpbGw9IiMwMDAiIG9wYWNpdHk9IjAuMiIvPgogIDxyZWN0IHg9IjgiIHk9IjM0IiB3aWR0aD0iODQiIGhlaWdodD0iNTYiIHJ4PSIxNCIgZmlsbD0iI2Y0ZjFlYSIgc3Ryb2tlPSIjNWY2MzZhIiBzdHJva2Utd2lkdGg9IjMiLz4KICA8cmVjdCB4PSI4IiB5PSIzNCIgd2lkdGg9Ijg0IiBoZWlnaHQ9IjEyIiByeD0iNiIgZmlsbD0iI2UzZGVkMyIvPgogIDxwYXRoIGQ9Ik0xMCA1MiBRNTAgNTggOTAgNTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2U3OWFhNiIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgPGcgZmlsbD0iI2U3OWFhNiI+PGNpcmNsZSBjeD0iMjQiIGN5PSI1NSIgcj0iMyIvPjxjaXJjbGUgY3g9IjUwIiBjeT0iNTciIHI9IjMiLz48Y2lyY2xlIGN4PSI3NiIgY3k9IjU1IiByPSIzIi8+PC9nPgogIDxlbGxpcHNlIGN4PSI1MCIgY3k9IjMyIiByeD0iNDIiIHJ5PSIxMSIgZmlsbD0iI2U5ZTZkZiIgc3Ryb2tlPSIjNWY2MzZhIiBzdHJva2Utd2lkdGg9IjMiLz4KICA8ZWxsaXBzZSBjeD0iNTAiIGN5PSIyNyIgcng9IjMyIiByeT0iOCIgZmlsbD0iI2Y4ZjZmMSIgc3Ryb2tlPSIjNWY2MzZhIiBzdHJva2Utd2lkdGg9IjIuNSIvPgogIDxwYXRoIGQ9Ik0zOCAyMiBRNTAgMTAgNjIgMjIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzhhOGY5NiIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8Y2lyY2xlIGN4PSI2OCIgY3k9IjI3IiByPSIzIiBmaWxsPSIjOGE4Zjk2Ii8+CiAgPHBhdGggZD0iTTY4IDIwIHEtMyAtNSAwIC05IHEzIC00IDAgLTgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iMC45Ii8+CiAgPHJlY3QgeD0iNTgiIHk9IjYyIiB3aWR0aD0iMjQiIGhlaWdodD0iMTQiIHJ4PSIzIiBmaWxsPSIjM2EzZDQyIi8+CiAgPGNpcmNsZSBjeD0iNjUiIGN5PSI2OSIgcj0iMi44IiBmaWxsPSIjZmY1YTRkIi8+PGNpcmNsZSBjeD0iNzUiIGN5PSI2OSIgcj0iMi44IiBmaWxsPSIjZmZkMjNkIi8+CiAgPHBhdGggZD0iTTIyIDkwIFY3MiBRMjIgNjIgMzMgNjIgUTQ0IDYyIDQ0IDcyIFY5MFoiIGZpbGw9IiMzZTI3MTQiIHN0cm9rZT0iIzVmNjM2YSIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4KPC9zdmc+Cg=="></p>
+<p>Mã file: <code>nha-lon</code>.</p>
+<pre><code>STYLE: cute cartoon mobile game building, flat vector illustration, thick dark brown-grey outline,
+simple cel shading with one shadow tone, soft light from the top left, 3/4 top-down view seen from slightly above,
+tiny-world feeling: a real household object seen from an ant's point of view.
+OBJECT: a white household electric rice cooker with a domed lid, a thin line of steam, a pink dotted trim, a small black control panel with a red and a yellow light, and a rounded door at the front.
+No team colors and no flag: the game adds flags itself.
+OUTPUT: one single object, square 1:1, centered, filling about 85% of the frame, isolated on a solid flat pure magenta #ff00ff background,
+no ground, no characters, no text. Must stay readable when shrunk to 48x48 pixels.
+AVOID: realistic, photo, 3d render, pixel art, characters, animals, flags, text, letters, brand names, logo, busy background, thin lines, tiny details.</code></pre>
+<h3 id="nguon-xang"><a class="anchor" href="#nguon-xang">#</a>Nguồn xăng</h3>
+<p><img class="art-img" alt="Nguồn xăng" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj4KICA8IS0tIE5ndeG7k24geMSDbmc6IGNoYWkgZOG6p3UgxINuIGPDsyB2w7JpIG5o4buPIGdp4buNdCB2w6BvIG7huq9wIGNoYWkgKGRvYy9oaW5oLWFuaC12dW5nLTEubWQgcGjhuqduIDMpLiBD4budIGNo4bunIG5ow6AgduG6vSBi4bqxbmcgY29kZSAoSS03MzApLiAtLT4KICA8ZWxsaXBzZSBjeD0iNDYiIGN5PSI5MSIgcng9IjM0IiByeT0iNiIgZmlsbD0iIzAwMCIgb3BhY2l0eT0iMC4xOCIvPgogIDxyZWN0IHg9IjM4IiB5PSIxMCIgd2lkdGg9IjIwIiBoZWlnaHQ9IjEwIiByeD0iMiIgZmlsbD0iI2MwMzkyYiIgc3Ryb2tlPSIjNmIxYTEyIiBzdHJva2Utd2lkdGg9IjIuNSIvPgogIDxwYXRoIGQ9Ik00MSAyMCBINTUgTDU4IDMwIEgzOFoiIGZpbGw9IiNmMmNmNWIiIHN0cm9rZT0iIzlhN2EwZiIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cmVjdCB4PSIyNiIgeT0iMzAiIHdpZHRoPSI0NCIgaGVpZ2h0PSI2MCIgcng9IjEwIiBmaWxsPSIjZjVkODZhIiBzdHJva2U9IiM5YTdhMGYiIHN0cm9rZS13aWR0aD0iMyIvPgogIDxyZWN0IHg9IjI2IiB5PSI1MiIgd2lkdGg9IjQ0IiBoZWlnaHQ9IjE4IiBmaWxsPSIjZTY3ZTIyIi8+CiAgPHBhdGggZD0iTTM0IDYxIGgyOCIgc3Ryb2tlPSIjZmZmMmM0IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxyZWN0IHg9IjMyIiB5PSIzNiIgd2lkdGg9IjciIGhlaWdodD0iNDQiIHJ4PSIzLjUiIGZpbGw9IiNmZmY3ZDAiIG9wYWNpdHk9IjAuNyIvPgogIDxwYXRoIGQ9Ik03MCA3NiBIODAgUTg0IDc2IDg0IDgwIFY4MiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjN2Q4NjkwIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik04NCA4NSBxLTMgNCAwIDYgcTMgLTIgMCAtNloiIGZpbGw9IiNmMmM5NGMiIHN0cm9rZT0iIzlhN2EwZiIgc3Ryb2tlLXdpZHRoPSIxIi8+CiAgPGVsbGlwc2UgY3g9Ijg0IiBjeT0iOTMiIHJ4PSI5IiByeT0iMy41IiBmaWxsPSIjYmRjM2M5IiBzdHJva2U9IiM1ZjYzNmEiIHN0cm9rZS13aWR0aD0iMS41Ii8+CiAgPGVsbGlwc2UgY3g9Ijg0IiBjeT0iOTIuNSIgcng9IjUiIHJ5PSIxLjYiIGZpbGw9IiNmMmM5NGMiLz4KPC9zdmc+Cg=="></p>
+<p>Mã file: <code>nha-xang</code>.</p>
+<pre><code>STYLE: cute cartoon mobile game building, flat vector illustration, thick dark brown-grey outline,
+simple cel shading with one shadow tone, soft light from the top left, 3/4 top-down view seen from slightly above,
+tiny-world feeling: a real household object seen from an ant's point of view.
+OBJECT: a bottle of golden cooking oil with a red cap and an orange label, a small grey tap on its side dripping into a bottle cap.
+No team colors and no flag: the game adds flags itself.
+OUTPUT: one single object, square 1:1, centered, filling about 85% of the frame, isolated on a solid flat pure magenta #ff00ff background,
+no ground, no characters, no text. Must stay readable when shrunk to 48x48 pixels.
+AVOID: realistic, photo, 3d render, pixel art, characters, animals, flags, text, letters, brand names, logo, busy background, thin lines, tiny details.</code></pre>
+<h2 id="7-prompt-o-dia-hinh-theo-phong"><a class="anchor" href="#7-prompt-o-dia-hinh-theo-phong">#</a>7. Prompt ô địa hình theo phòng</h2>
+<p>Mỗi phòng một lần tạo ra đủ năm ô: sàn, thảm, gầm, đồ đạc, nước. Cắt từng ô, giao 256 x 256, tên <code>san</code>, <code>tham</code>, <code>gam</code>, <code>dodac</code>, <code>nuoc</code> trong thư mục của phòng (phòng bếp nằm ở thư mục gốc).</p>
+<h3 id="man-1-bep"><a class="anchor" href="#man-1-bep">#</a>Màn 1: Bếp</h3>
+<p>Thư mục: <code>art/</code>.</p>
+<pre><code>STYLE: flat vector tile set for a mobile strategy game, tiny-world house seen from an ant's point of view,
+top-down view, soft light from the top left, simple shapes, thin soft outlines.
+LAYOUT: five square tiles of equal size in one horizontal row, small gaps between them, each tile seamless with copies of itself.
+TILE 1 floor: cream traditional Vietnamese encaustic cement tiles with a pale teal flower; very pale, low contrast.
+TILE 2 rug: red rug with a diamond pattern; slightly darker than the floor, never blue.
+TILE 3 hideout: dark space under a wooden kitchen cabinet; clearly dark inside, with a furniture edge across the top.
+TILE 4 raised furniture: top of a wooden kitchen cabinet with a knob; show both the top surface and the front face so it reads as a raised block.
+TILE 5 water: a small water puddle on the tiles; blue with a visible ripple or puddle edge.
+READABILITY: the background must stay calm and muted so that unit stickers placed on top stand out.
+OUTPUT: solid flat pure magenta #ff00ff between the tiles, no characters, no text.
+AVOID: realistic, photo, 3d render, pixel art, characters, animals, text, high contrast patterns, thick white sticker borders, cardboard boxes.</code></pre>
+<h3 id="man-2-phong-an"><a class="anchor" href="#man-2-phong-an">#</a>Màn 2: Phòng ăn</h3>
+<p>Thư mục: <code>art/phong-an/</code>.</p>
+<pre><code>STYLE: flat vector tile set for a mobile strategy game, tiny-world house seen from an ant's point of view,
+top-down view, soft light from the top left, simple shapes, thin soft outlines.
+LAYOUT: five square tiles of equal size in one horizontal row, small gaps between them, each tile seamless with copies of itself.
+TILE 1 floor: pale jade green encaustic cement tiles; very pale, low contrast.
+TILE 2 rug: moss green rug with a yellow border; slightly darker than the floor, never blue.
+TILE 3 hideout: dark space under a dining table; clearly dark inside, with a furniture edge across the top.
+TILE 4 raised furniture: a table covered with a red checkered cloth; show both the top surface and the front face so it reads as a raised block.
+TILE 5 water: a small water puddle on the tiles; blue with a visible ripple or puddle edge.
+READABILITY: the background must stay calm and muted so that unit stickers placed on top stand out.
+OUTPUT: solid flat pure magenta #ff00ff between the tiles, no characters, no text.
+AVOID: realistic, photo, 3d render, pixel art, characters, animals, text, high contrast patterns, thick white sticker borders, cardboard boxes.</code></pre>
+<h3 id="man-3-phong-khach"><a class="anchor" href="#man-3-phong-khach">#</a>Màn 3: Phòng khách</h3>
+<p>Thư mục: <code>art/phong-khach/</code>.</p>
+<pre><code>STYLE: flat vector tile set for a mobile strategy game, tiny-world house seen from an ant's point of view,
+top-down view, soft light from the top left, simple shapes, thin soft outlines.
+LAYOUT: five square tiles of equal size in one horizontal row, small gaps between them, each tile seamless with copies of itself.
+TILE 1 floor: honey colored wooden floor boards; very pale, low contrast.
+TILE 2 rug: red patterned rug; slightly darker than the floor, never blue.
+TILE 3 hideout: dark space under a moss green fabric sofa; clearly dark inside, with a furniture edge across the top.
+TILE 4 raised furniture: a walnut wood shelf; show both the top surface and the front face so it reads as a raised block.
+TILE 5 water: a small water puddle on wood; blue with a visible ripple or puddle edge.
+READABILITY: the background must stay calm and muted so that unit stickers placed on top stand out.
+OUTPUT: solid flat pure magenta #ff00ff between the tiles, no characters, no text.
+AVOID: realistic, photo, 3d render, pixel art, characters, animals, text, high contrast patterns, thick white sticker borders, cardboard boxes.</code></pre>
+<h3 id="man-4-gara"><a class="anchor" href="#man-4-gara">#</a>Màn 4: Gara</h3>
+<p>Thư mục: <code>art/gara/</code>.</p>
+<pre><code>STYLE: flat vector tile set for a mobile strategy game, tiny-world house seen from an ant's point of view,
+top-down view, soft light from the top left, simple shapes, thin soft outlines.
+LAYOUT: five square tiles of equal size in one horizontal row, small gaps between them, each tile seamless with copies of itself.
+TILE 1 floor: grey cement floor with faint oil stains; very pale, low contrast.
+TILE 2 rug: ribbed black rubber mat; slightly darker than the floor, never blue.
+TILE 3 hideout: dark space under a metal shelf; clearly dark inside, with a furniture edge across the top.
+TILE 4 raised furniture: a metal shelf with paint cans and a toolbox; show both the top surface and the front face so it reads as a raised block.
+TILE 5 water: a small water puddle on cement; blue with a visible ripple or puddle edge.
+READABILITY: the background must stay calm and muted so that unit stickers placed on top stand out.
+OUTPUT: solid flat pure magenta #ff00ff between the tiles, no characters, no text.
+AVOID: realistic, photo, 3d render, pixel art, characters, animals, text, high contrast patterns, thick white sticker borders, cardboard boxes.</code></pre>
+<h3 id="man-5-gac-mai"><a class="anchor" href="#man-5-gac-mai">#</a>Màn 5: Gác mái</h3>
+<p>Thư mục: <code>art/gac-mai/</code>.</p>
+<pre><code>STYLE: flat vector tile set for a mobile strategy game, tiny-world house seen from an ant's point of view,
+top-down view, soft light from the top left, simple shapes, thin soft outlines.
+LAYOUT: five square tiles of equal size in one horizontal row, small gaps between them, each tile seamless with copies of itself.
+TILE 1 floor: rough dark wooden planks with old nails; very pale, low contrast.
+TILE 2 rug: an old patchwork blanket; slightly darker than the floor, never blue.
+TILE 3 hideout: dark space under stacked old junk; clearly dark inside, with a furniture edge across the top.
+TILE 4 raised furniture: an old chest with iron straps; show both the top surface and the front face so it reads as a raised block.
+TILE 5 water: a small water puddle on planks; blue with a visible ripple or puddle edge.
+READABILITY: the background must stay calm and muted so that unit stickers placed on top stand out.
+OUTPUT: solid flat pure magenta #ff00ff between the tiles, no characters, no text.
+AVOID: realistic, photo, 3d render, pixel art, characters, animals, text, high contrast patterns, thick white sticker borders, cardboard boxes.</code></pre>
+<h3 id="man-6-phong-ngu"><a class="anchor" href="#man-6-phong-ngu">#</a>Màn 6: Phòng ngủ</h3>
+<p>Thư mục: <code>art/phong-ngu/</code>.</p>
+<pre><code>STYLE: flat vector tile set for a mobile strategy game, tiny-world house seen from an ant's point of view,
+top-down view, soft light from the top left, simple shapes, thin soft outlines.
+LAYOUT: five square tiles of equal size in one horizontal row, small gaps between them, each tile seamless with copies of itself.
+TILE 1 floor: light wooden floor boards; very pale, low contrast.
+TILE 2 rug: fluffy pink rug with polka dots; slightly darker than the floor, never blue.
+TILE 3 hideout: dark space under a bed with a hanging blanket edge; clearly dark inside, with a furniture edge across the top.
+TILE 4 raised furniture: a white painted bedside cabinet; show both the top surface and the front face so it reads as a raised block.
+TILE 5 water: a small water puddle on wood; blue with a visible ripple or puddle edge.
+READABILITY: the background must stay calm and muted so that unit stickers placed on top stand out.
+OUTPUT: solid flat pure magenta #ff00ff between the tiles, no characters, no text.
+AVOID: realistic, photo, 3d render, pixel art, characters, animals, text, high contrast patterns, thick white sticker borders, cardboard boxes.</code></pre>
+<h3 id="man-7-hanh-lang"><a class="anchor" href="#man-7-hanh-lang">#</a>Màn 7: Hành lang</h3>
+<p>Thư mục: <code>art/hanh-lang/</code>.</p>
+<pre><code>STYLE: flat vector tile set for a mobile strategy game, tiny-world house seen from an ant's point of view,
+top-down view, soft light from the top left, simple shapes, thin soft outlines.
+LAYOUT: five square tiles of equal size in one horizontal row, small gaps between them, each tile seamless with copies of itself.
+TILE 1 floor: two-tone checkered floor tiles; very pale, low contrast.
+TILE 2 rug: a long dark red runner rug with stripes; slightly darker than the floor, never blue.
+TILE 3 hideout: dark space under a shoe cabinet; clearly dark inside, with a furniture edge across the top.
+TILE 4 raised furniture: a shoe cabinet with a pair of flip-flops on top; show both the top surface and the front face so it reads as a raised block.
+TILE 5 water: a small water puddle on tiles; blue with a visible ripple or puddle edge.
+READABILITY: the background must stay calm and muted so that unit stickers placed on top stand out.
+OUTPUT: solid flat pure magenta #ff00ff between the tiles, no characters, no text.
+AVOID: realistic, photo, 3d render, pixel art, characters, animals, text, high contrast patterns, thick white sticker borders, cardboard boxes.</code></pre>
+<h3 id="man-8-phong-tam"><a class="anchor" href="#man-8-phong-tam">#</a>Màn 8: Phòng tắm</h3>
+<p>Thư mục: <code>art/phong-tam/</code>.</p>
+<pre><code>STYLE: flat vector tile set for a mobile strategy game, tiny-world house seen from an ant's point of view,
+top-down view, soft light from the top left, simple shapes, thin soft outlines.
+LAYOUT: five square tiles of equal size in one horizontal row, small gaps between them, each tile seamless with copies of itself.
+TILE 1 floor: small white and pale blue ceramic mosaic tiles; very pale, low contrast.
+TILE 2 rug: a green bath mat with wave pattern; slightly darker than the floor, never blue.
+TILE 3 hideout: dark space under a washbasin cabinet; clearly dark inside, with a furniture edge across the top.
+TILE 4 raised furniture: a white washbasin cabinet; show both the top surface and the front face so it reads as a raised block.
+TILE 5 water: water covering the whole tile with ripples; blue with a visible ripple or puddle edge.
+READABILITY: the background must stay calm and muted so that unit stickers placed on top stand out.
+OUTPUT: solid flat pure magenta #ff00ff between the tiles, no characters, no text.
+AVOID: realistic, photo, 3d render, pixel art, characters, animals, text, high contrast patterns, thick white sticker borders, cardboard boxes.</code></pre>
+<h3 id="man-9-hien-sau"><a class="anchor" href="#man-9-hien-sau">#</a>Màn 9: Hiên sau</h3>
+<p>Thư mục: <code>art/hien-sau/</code>.</p>
+<pre><code>STYLE: flat vector tile set for a mobile strategy game, tiny-world house seen from an ant's point of view,
+top-down view, soft light from the top left, simple shapes, thin soft outlines.
+LAYOUT: five square tiles of equal size in one horizontal row, small gaps between them, each tile seamless with copies of itself.
+TILE 1 floor: red terracotta Vietnamese patio tiles; very pale, low contrast.
+TILE 2 rug: a coconut fibre doormat; slightly darker than the floor, never blue.
+TILE 3 hideout: dark space under a wooden bench; clearly dark inside, with a furniture edge across the top.
+TILE 4 raised furniture: a plant pot with leaves; show both the top surface and the front face so it reads as a raised block.
+TILE 5 water: a rain water puddle; blue with a visible ripple or puddle edge.
+READABILITY: the background must stay calm and muted so that unit stickers placed on top stand out.
+OUTPUT: solid flat pure magenta #ff00ff between the tiles, no characters, no text.
+AVOID: realistic, photo, 3d render, pixel art, characters, animals, text, high contrast patterns, thick white sticker borders, cardboard boxes.</code></pre>
+<h3 id="man-10-goc-vuon"><a class="anchor" href="#man-10-goc-vuon">#</a>Màn 10: Góc vườn</h3>
+<p>Thư mục: <code>art/goc-vuon/</code>.</p>
+<pre><code>STYLE: flat vector tile set for a mobile strategy game, tiny-world house seen from an ant's point of view,
+top-down view, soft light from the top left, simple shapes, thin soft outlines.
+LAYOUT: five square tiles of equal size in one horizontal row, small gaps between them, each tile seamless with copies of itself.
+TILE 1 floor: short green grass; very pale, low contrast.
+TILE 2 rug: a soil garden bed with small sprouts; slightly darker than the floor, never blue.
+TILE 3 hideout: dark space under a bushy shrub; clearly dark inside, with a furniture edge across the top.
+TILE 4 raised furniture: a plant pot with leaves; show both the top surface and the front face so it reads as a raised block.
+TILE 5 water: a muddy water puddle; blue with a visible ripple or puddle edge.
+READABILITY: the background must stay calm and muted so that unit stickers placed on top stand out.
+OUTPUT: solid flat pure magenta #ff00ff between the tiles, no characters, no text.
+AVOID: realistic, photo, 3d render, pixel art, characters, animals, text, high contrast patterns, thick white sticker borders, cardboard boxes.</code></pre>
+<h2 id="8-prompt-giao-dien-va-tranh"><a class="anchor" href="#8-prompt-giao-dien-va-tranh">#</a>8. Prompt giao diện và tranh</h2>
+<h3 id="bo-bieu-tuong"><a class="anchor" href="#bo-bieu-tuong">#</a>Bộ biểu tượng</h3>
+<p>Thay emoji. Cắt từng ô thành từng file.</p>
+<pre><code>STYLE: cozy cartoon mobile game UI, flat vector, thick dark brown-grey outline, rounded chunky shapes,
+simple cel shading with one shadow tone, warm household materials, matching cute animal sticker characters.
+SUBJECT: a sheet of 12 game icons in a 4x3 grid, all the same size and style:
+small sack of rice (food), bottle of golden cooking oil (fuel), padlock, cog wheel (settings), wrapped gift,
+gold five-pointed star, empty star outline, curved undo arrow, warning triangle, popsicle-stick flag,
+pointing cartoon hand, house made of a cardboard box.
+OUTPUT: each icon isolated with a thick white sticker border on solid flat pure magenta #ff00ff, no text.
+AVOID: realistic, photo, 3d render, pixel art, text, letters, numbers, gradients, thin lines.</code></pre>
+<h3 id="nut-va-the"><a class="anchor" href="#nut-va-the">#</a>Nút và thẻ</h3>
+<p>Nút chính kiểu kẹo, nút phụ, thẻ kem, bảng trượt. Chữ do game viết.</p>
+<pre><code>STYLE: cozy cartoon mobile game UI, flat vector, thick dark brown-grey outline, rounded chunky shapes,
+simple cel shading with one shadow tone, warm household materials, matching cute animal sticker characters.
+SUBJECT: a UI kit sheet: one big green candy-like primary button with a darker bottom edge and white rim,
+one dark secondary rounded button with white rim, one cream colored card panel #fffaf0 with soft shadow,
+one slide-up bottom sheet panel with a small grab handle, one dark pill label.
+All elements empty, ready to be stretched.
+OUTPUT: elements well separated on solid flat pure magenta #ff00ff, no text.
+AVOID: text, letters, icons inside buttons, realistic, 3d render, glossy plastic, thin lines.</code></pre>
+<h3 id="nen-sanh-theo-phong"><a class="anchor" href="#nen-sanh-theo-phong">#</a>Nền sảnh theo phòng</h3>
+<p>Thay [ROOM] bằng một phòng trong bảng ở mục 7. Chừa giữa và dưới cho thẻ màn, quân, nút.</p>
+<pre><code>STYLE: flat vector background illustration for a cozy mobile game, tiny-world house seen from an ant's point of view,
+giant furniture, soft muted colors, soft light from the top left.
+SCENE: [ROOM] floor seen from ant height, giant furniture legs and household objects framing the top and sides.
+COMPOSITION: portrait 9:16, the middle and bottom two thirds stay calm and empty for menus and characters.
+OUTPUT: full bleed illustration, no characters, no text.
+AVOID: realistic, photo, 3d render, pixel art, characters, text, logo, high contrast, clutter in the center.</code></pre>
+<h3 id="man-tai"><a class="anchor" href="#man-tai">#</a>Màn tải</h3>
+<p>Hàng kiến khiêng hạt cơm làm thanh tải (<a class="code" href="ideas.html#I-821">I-821</a>). Thanh tải do game vẽ.</p>
+<pre><code>STYLE: cozy cartoon mobile game UI, flat vector, thick dark brown-grey outline, rounded chunky shapes,
+simple cel shading with one shadow tone, warm household materials, matching cute animal sticker characters.
+SUBJECT: a single row of identical cute ants with royal blue bottle-cap helmets marching to the right,
+together carrying one giant grain of cooked rice.
+OUTPUT: wide 3:1 image, isolated on solid flat pure magenta #ff00ff, no text.
+AVOID: text, letters, realistic, photo, 3d render, scenery.</code></pre>
+<h3 id="chu-ten-game"><a class="anchor" href="#chu-ten-game">#</a>Chữ tên game</h3>
+<p>Công cụ AI viết chữ hay sai, nhất là tiếng Việt: chỉ tạo nắp chai trơn, chữ do game đặt lên (<a class="code" href="ideas.html#I-822">I-822</a>).</p>
+<pre><code>STYLE: cozy cartoon mobile game UI, flat vector, thick dark brown-grey outline, rounded chunky shapes,
+simple cel shading with one shadow tone, warm household materials, matching cute animal sticker characters.
+SUBJECT: seven blank metal bottle caps seen from the front, each a different cheerful color, slightly tilted in different directions.
+OUTPUT: caps well separated in one row, isolated on solid flat pure magenta #ff00ff, completely blank, no text.
+AVOID: text, letters, numbers, brand names, logos, realistic photo.</code></pre>
+<h3 id="bieu-tuong-ung-dung"><a class="anchor" href="#bieu-tuong-ung-dung">#</a>Biểu tượng ứng dụng</h3>
+<p>Phải nhận ra ở cỡ rất nhỏ.</p>
+<pre><code>STYLE: cozy cartoon mobile game UI, flat vector, thick dark brown-grey outline, rounded chunky shapes,
+simple cel shading with one shadow tone, warm household materials, matching cute animal sticker characters.
+SUBJECT: close-up face of one cute determined ant wearing a royal blue bottle-cap helmet, huge eyes.
+OUTPUT: square 1:1 app icon, face filling the frame, simple warm cream background, no text, no rounded corner mask.
+AVOID: text, letters, many characters, small details, realistic, 3d render.</code></pre>
+<h2 id="9-kiem-hinh-truoc-khi-nhan"><a class="anchor" href="#9-kiem-hinh-truoc-khi-nhan">#</a>9. Kiểm hình trước khi nhận</h2>
+<div class="tw"><table><thead><tr><th>Câu hỏi</th><th>Không đạt thì</th></tr></thead><tbody>
+<tr><td>Thu về 48 x 48 và chuyển đen trắng còn nhận ra con gì không?</td><td>Bỏ chi tiết nhỏ, tạo lại</td></tr>
+<tr><td>Nhìn là biết phe nào (màu và dáng)?</td><td>Tăng màu phe trên đồ lớn</td></tr>
+<tr><td>Đúng nhân dạng: màu lông, mũ, đồ đeo, xe? Có tự mọc thêm đồ không?</td><td>Tạo lại, đính kèm hình mẫu</td></tr>
+<tr><td>Cùng góc nhìn, cùng độ dày nét, cùng hướng sáng với bảng mẫu?</td><td>Tạo lại cùng công cụ, cùng bảng mẫu</td></tr>
+<tr><td>Có chữ, số, đế, bóng nền, khung nào không?</td><td>Tạo lại hoặc xoá khi tách nền</td></tr>
+<tr><td>Đặt cạnh các con khác có to nhỏ hợp lý không?</td><td>Chỉnh cỡ khi cắt</td></tr>
+<tr><td>Ô địa hình ghép bốn ô cạnh nhau có lộ đường nối, có tranh mắt với quân không?</td><td>Tạo lại nhạt hơn</td></tr>
+</tbody></table></div>
+<h2 id="10-dua-hinh-vao-game"><a class="anchor" href="#10-dua-hinh-vao-game">#</a>10. Đưa hình vào game</h2>
+<ol><li>Tách nền, cắt vuông, đặt tên theo mã.</li><li>Gửi hình cho Claude: game hiện nạp file SVG ở <code>game/public/art/</code>; hình PNG cần sửa một chỗ nhỏ trong code để nạp.</li><li>Chơi thử trên điện thoại ở ít nhất màn 1 và màn 10 (nền cỏ khó nhất cho phe xanh lá).</li><li>Hình được nhận thành bản chuẩn mới (<a class="code" href="decisions.html#D-214">D-214</a>): chạy <code>node tools/gen-art-ref.js</code> để làm lại bộ hình mẫu.</li></ol>
+</main>
+<footer>Trang này sinh tự động từ doc/quy-chuan-art.md. Nội dung chỉ sửa ở file gốc rồi chạy lại <code>node tools/gen-doc-html.js</code>.</footer>
+
+<script>
+for (const pre of document.querySelectorAll('pre')) {
+  const box = document.createElement('div'); box.className = 'copybox';
+  pre.before(box); box.append(pre);
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'copy'; b.textContent = 'Chép';
+  b.onclick = async () => {
+    const text = pre.innerText;
+    try { await navigator.clipboard.writeText(text); }
+    catch { const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand('copy'); }
+    b.textContent = 'Đã chép'; setTimeout(() => { b.textContent = 'Chép'; }, 1500);
+  };
+  box.append(b);
+}
+</script>
+<!--dl-codes--><script>(function(){var cur="quy-chuan-art.html";
+var re=/\b([ID])-(\d{3})\b/g,skip={A:1,SCRIPT:1,STYLE:1,TEXTAREA:1,INPUT:1,SELECT:1,OPTION:1};
+var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+for(var p=n.parentNode;p&&p!==document.body;p=p.parentNode){if(skip[p.nodeName]||(p.classList&&p.classList.contains('dl-bar')))return NodeFilter.FILTER_REJECT;}
+re.lastIndex=0;return re.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP;}});
+var list=[];while(w.nextNode())list.push(w.currentNode);
+list.forEach(function(n){var s=n.nodeValue,f=document.createDocumentFragment(),last=0,m;re.lastIndex=0;
+while((m=re.exec(s))){f.appendChild(document.createTextNode(s.slice(last,m.index)));
+var page=m[1]==='I'?'ideas.html':'decisions.html',a=document.createElement('a');
+a.href=(page===cur?'':page)+'#'+m[0];a.className='dl-code';a.textContent=m[0];f.appendChild(a);last=re.lastIndex;}
+f.appendChild(document.createTextNode(s.slice(last)));n.parentNode.replaceChild(f,n);});
+// Tìm mọi trang
+var q=document.getElementById('dl-q'),box=document.getElementById('dl-res');if(!q)return;
+var norm=function(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase();};
+var esc=function(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+var idx=null,loading=false,sel=-1,waiting=[];
+function load(cb){if(idx)return cb();waiting.push(cb);if(loading)return;loading=true;var sc=document.createElement('script');sc.src='search-index.js';
+sc.onload=function(){idx=(window.DOC_INDEX||[]).map(function(r){return{p:r[0],t:r[1],h:r[2],a:r[3],x:r[4],n:norm(r[1]+' '+r[2]+' '+r[4])};});var w=waiting;waiting=[];w.forEach(function(f){f();});};
+sc.onerror=function(){box.innerHTML='<div class="none">Chưa có dữ liệu tìm kiếm. Chạy node tools/gen-doc-html.js.</div>';box.classList.add('open');};document.head.appendChild(sc);}
+// norm từng ký tự để vị trí trong chữ không dấu khớp với chữ gốc
+function normEach(text){var out='';for(var i=0;i<text.length;i++){var c=norm(text[i]);out+=c.length===1?c:(c[0]||' ');}return out;}
+function mark(text,words){var nt=normEach(text),on=new Array(text.length).fill(false);
+words.forEach(function(w){var i=nt.indexOf(w);while(i>=0){for(var k=i;k<i+w.length;k++)on[k]=true;i=nt.indexOf(w,i+w.length);}});
+var out='',open=false;for(var i=0;i<text.length;i++){if(on[i]&&!open){out+='<mark>';open=true;}if(!on[i]&&open){out+='</mark>';open=false;}out+=esc(text[i]);}
+return out+(open?'</mark>':'');}
+function snip(x,w){var i=normEach(x).indexOf(w[0]);var a=Math.max(0,i-60);return(a>0?'…':'')+x.slice(a,a+200)+(x.length>a+200?'…':'');}
+function run(){var v=norm(q.value.trim());if(v.length<2){box.classList.remove('open');return;}
+load(function(){var words=v.split(/\s+/).filter(Boolean);var res=[];
+for(var i=0;i<idx.length&&res.length<40;i++){var r=idx[i],ok=true;for(var j=0;j<words.length;j++){if(r.n.indexOf(words[j])<0){ok=false;break;}}if(ok)res.push(r);}
+sel=-1;box.innerHTML=res.length?res.map(function(r){var s=snip(r.x,words);
+return '<a href="'+r.p+(r.a?'#'+r.a:'')+'"><div class="p">'+esc(r.t)+(r.h?' · '+esc(r.h):'')+'</div><div class="x">'+mark(s,words)+'</div></a>';}).join('')
+:'<div class="none">Không thấy. Thử gõ ít chữ hơn.</div>';box.classList.add('open');});}
+q.addEventListener('input',run);q.addEventListener('focus',function(){load(function(){});if(q.value)run();});
+q.addEventListener('keydown',function(e){var items=box.querySelectorAll('a');if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();
+sel=Math.max(0,Math.min(items.length-1,sel+(e.key==='ArrowDown'?1:-1)));items.forEach(function(a,i){a.classList.toggle('sel',i===sel);});if(items[sel])items[sel].scrollIntoView({block:'nearest'});}
+else if(e.key==='Enter'&&items.length){(items[sel>=0?sel:0]).click();}else if(e.key==='Escape'){box.classList.remove('open');q.blur();}});
+document.addEventListener('click',function(e){if(!e.target.closest('.dl-find'))box.classList.remove('open');});
+document.addEventListener('keydown',function(e){if(e.key==='/'&&document.activeElement.tagName!=='INPUT'&&document.activeElement.tagName!=='TEXTAREA'){e.preventDefault();q.focus();}});
+})();</script><!--/dl-codes-->
+</body>
+</html>

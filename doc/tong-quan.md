@@ -24,6 +24,7 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Thế nào là game hay (bộ tiêu chí để soát mọi ý) | [Tiêu chí game hay](design-principles.md) |
 | Số liệu game gốc: giá, bước, sát thương từng quân, cách tính sát thương, công trình, xăng | [Tham khảo](reference/README.md) |
 | Sổ art: giao diện ngoài trận, giao diện trong màn chơi, hình và tư thế từng đơn vị, bảng màu | [Thiết kế art](thiet-ke-art.md) |
+| Prompt chuẩn tạo hình bằng AI: quân, tư thế, nhà, ô địa hình, giao diện | [Quy chuẩn art](quy-chuan-art.md) |
 | Hình ảnh từng màn vùng 1 (phòng, sàn, đồ đạc, ánh sáng, hình nhà và quân); prompt tạo hình quân bằng AI | [Hình ảnh vùng 1](hinh-anh-vung-1.md), [Prompt hình quân](prompt-hinh-quan.md) |
 | Ý tưởng đang bàn, xem theo chủ đề có hình | [Brainstorm](html/brainstorm.html) |
 
@@ -198,6 +199,7 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Làm theo phase, mỗi phase kết thúc bằng thứ chơi thử được | D-015 |
 | Hình ảnh vùng 1: thế giới tí hon nhìn từ tầm con kiến, mỗi màn một phòng; quân nhãn dán viền trắng trên đế màu phe; nhà là đồ trong nhà, cờ que kem báo chủ nhà; hình hiện là bản tạm vẽ bằng code, bật tắt ở Cài đặt của sảnh | D-190 |
 | Hình quân trong game là bản chuẩn nhân dạng từng con vật; hồ sơ con vật giữ phần tính cách | D-214 |
+| Tạo hình bằng AI theo trang Quy chuẩn art: prompt chung viết một chỗ, luôn đính kèm bộ hình mẫu | D-215 |
 
 Đang là đề xuất: nội dung 10 màn vùng 1, trùm gấu mèo đầu đàn, cách chấm sao ([Vùng 1](vung-1.md)); 19 vùng còn lại ([20 vùng](regions.md)); mười phase ([Lịch phase](roadmap.md)).
 
@@ -221,6 +223,7 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | [Binh chủng (kho)](units.md) | Kho cho các binh chủng về sau; với đợt đầu, phần 5 đến 8 đã thay bởi Chỉ số đơn vị |
 | [Con vật](animals/README.md) | Đang dùng; vai của 8 loài vùng 1 chưa sửa theo đội hình mới (D-042) |
 | [Gameplay](gameplay.md) | Phần lớn đã cũ; chỉ còn dùng vòng lặp một lượt và điều khiển trên điện thoại |
+| [Quy chuẩn art](quy-chuan-art.md) | Đang dùng; prompt chưa thử lại trên công cụ AI |
 | [Thiết kế art](thiet-ke-art.md) | Đang dùng; phần ghi đề xuất là chưa làm, chưa chốt |
 | [Hình ảnh vùng 1](hinh-anh-vung-1.md) | Đang dùng; hướng đã chốt (D-190), hình trong game là bản tạm |
 | [Prompt hình quân](prompt-hinh-quan.md) | Bản nháp, vẫn dùng |

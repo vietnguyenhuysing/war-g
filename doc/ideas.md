@@ -495,6 +495,7 @@ Các ý nảy ra khi gom mọi màn hình của app vào một cây, tô màu th
 | I-844 | 2026-12-04 | Đưa chất giao diện của sảnh (nền kem, nút kẹo, bo tròn) vào trong trận, từng bước: nút và bảng nổi trước, khung nền sau; để ngoài trận và trong trận nhìn là một game | mới | Hiện trong trận là khung tối kiểu công cụ. Nối I-733. Sổ art mục 1.3 |
 | I-845 | 2026-12-04 | Mỗi quân vẽ trước ba tư thế: đứng, đánh, ngủ gật; đi, bị đánh, né làm bằng code (nhún, rung, nhảy lệch); bị hạ, chiếm nhà, chân dung vẽ sau | mới | Ít hình mà đổi cảm giác nhiều. Sổ art mục 3.2 |
 | I-846 | 2026-12-04 | Lấy hình trong game làm bản chuẩn nhân dạng của từng con vật, sửa phần Hình ảnh ở hồ sơ con vật cho khớp (kiến, chó, mèo, vẹt đang lệch) | đã làm | Đã làm (D-214): chủ dự án chọn lấy hình trong game; sửa hồ sơ sáu con (thêm chuột và bồ câu). Sổ art mục 3.5 |
+| I-847 | 2026-12-04 | Một trang quy chuẩn art chứa prompt chuẩn cho nhiều công cụ AI, kèm bộ hình mẫu và nút chép, để hình tạo ở đâu cũng đồng nhất | đã làm | D-215 |
 
 ### Mock màn hình app (vẽ ngày 2026-12-01)
 

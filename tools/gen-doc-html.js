@@ -42,6 +42,7 @@ const PAGES = [
   ['toi-uu-mobile.md', 'toi-uu-mobile.html'],
   ['prompt-hinh-quan.md', 'prompt-hinh-quan.html'],
   ['thiet-ke-art.md', 'thiet-ke-art.html'],
+  ['quy-chuan-art.md', 'quy-chuan-art.html'],
   ['hinh-anh-vung-1.md', 'hinh-anh-vung-1.html'],
   ['so-do-man-hinh.md', 'so-do-man-hinh.html'],
 ];
@@ -290,6 +291,8 @@ tbody tr:hover td{background:color-mix(in srgb,var(--head) 60%,transparent)}
 tr:target td{background:var(--hl)!important}
 .tw.wide table{min-width:760px}
 .art-img{width:96px;height:96px;display:block;background:#e8e0cc;border-radius:10px}
+.copybox{position:relative}.copybox pre{padding-top:40px;max-height:320px;overflow:auto;white-space:pre-wrap}
+.copy{position:absolute;top:8px;right:8px;font:600 13px system-ui,sans-serif;padding:5px 14px;border-radius:999px;border:1px solid var(--line);background:var(--head);color:var(--ink);cursor:pointer}
 td.c-code{white-space:nowrap;font-weight:600}td.c-code a{text-decoration:none}
 td.c-date{white-space:nowrap;font-variant-numeric:tabular-nums}
 td.c-none{color:var(--muted);text-align:center}
@@ -359,6 +362,21 @@ const JS = `
 })();
 `;
 
+const COPY_JS = `
+for (const pre of document.querySelectorAll('pre')) {
+  const box = document.createElement('div'); box.className = 'copybox';
+  pre.before(box); box.append(pre);
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'copy'; b.textContent = 'Chép';
+  b.onclick = async () => {
+    const text = pre.innerText;
+    try { await navigator.clipboard.writeText(text); }
+    catch { const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand('copy'); }
+    b.textContent = 'Đã chép'; setTimeout(() => { b.textContent = 'Chép'; }, 1500);
+  };
+  box.append(b);
+}
+`;
+
 function page(src, outName) {
   const srcPath = path.join(DOC, src);
   const md = fs.readFileSync(srcPath, 'utf8');
@@ -395,6 +413,7 @@ ${body}
 </main>
 <footer>Trang này sinh tự động từ ${esc(srcLabel)}. Nội dung chỉ sửa ở file gốc rồi chạy lại <code>node tools/gen-doc-html.js</code>.</footer>
 ${filter ? `<script>${JS}</script>` : ''}
+${body.includes('<pre>') ? `<script>${COPY_JS}</script>` : ''}
 </body>
 </html>
 `;
