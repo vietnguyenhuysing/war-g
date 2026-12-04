@@ -494,7 +494,7 @@ Các ý nảy ra khi gom mọi màn hình của app vào một cây, tô màu th
 | I-843 | 2026-12-03 | Tự kết thúc lượt: quân cuối cùng hành động xong mà không còn quân nào đi được thì kết thúc lượt luôn, không phải bấm "Kết thúc lượt" | đã làm (D-213) | Chủ dự án yêu cầu. Chỉ tự kết thúc khi cũng không gọi được quân nào (hết lương thực, xăng, hoặc nhà gọi quân đã có quân đứng), để không mất lượt gọi quân; chờ chừng 1 giây cho kịp nhìn kết quả, trong lúc chờ bấm Hoàn tác hay mở bảng gọi quân thì thôi |
 | I-844 | 2026-12-04 | Đưa chất giao diện của sảnh (nền kem, nút kẹo, bo tròn) vào trong trận, từng bước: nút và bảng nổi trước, khung nền sau; để ngoài trận và trong trận nhìn là một game | mới | Hiện trong trận là khung tối kiểu công cụ. Nối I-733. Sổ art mục 1.3 |
 | I-845 | 2026-12-04 | Mỗi quân vẽ trước ba tư thế: đứng, đánh, ngủ gật; đi, bị đánh, né làm bằng code (nhún, rung, nhảy lệch); bị hạ, chiếm nhà, chân dung vẽ sau | mới | Ít hình mà đổi cảm giác nhiều. Sổ art mục 3.2 |
-| I-846 | 2026-12-04 | Lấy hình trong game làm bản chuẩn nhân dạng của từng con vật, sửa phần Hình ảnh ở hồ sơ con vật cho khớp (kiến, chó, mèo, vẹt đang lệch) | mới | Chờ chủ dự án chốt. Sổ art mục 3.5 |
+| I-846 | 2026-12-04 | Lấy hình trong game làm bản chuẩn nhân dạng của từng con vật, sửa phần Hình ảnh ở hồ sơ con vật cho khớp (kiến, chó, mèo, vẹt đang lệch) | đã làm | Đã làm (D-214): chủ dự án chọn lấy hình trong game; sửa hồ sơ sáu con (thêm chuột và bồ câu). Sổ art mục 3.5 |
 
 ### Mock màn hình app (vẽ ngày 2026-12-01)
 

@@ -34,7 +34,7 @@ status: nhap
 
 ## Hình ảnh
 
-- **Nét nhận diện:** Lông xanh lá, mỏ cong đỏ, mũ sắt đội lệch.
+- **Nét nhận diện:** Lông xanh lá, mặt vàng, mỏ cong màu kem, tai nghe phi công xanh dương. (theo hình trong game, D-214)
 - **Gợi ý riêng:** Nói liên thanh, bắn cũng liên thanh.
 
 Khi làm từng binh chủng. Xe và vũ khí vẽ một lần dùng chung cho mọi loài, loài này chỉ thêm phần con vật (I-376, I-378):

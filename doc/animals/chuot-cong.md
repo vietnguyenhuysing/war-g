@@ -34,7 +34,7 @@ status: nhap
 
 ## Hình ảnh
 
-- **Nét nhận diện:** Xám đen, đuôi dài trụi lông, răng vàng.
+- **Nét nhận diện:** Xám đậm, tai tròn lòng hồng, đuôi hồng dài trụi lông, răng cửa trắng, mũ lon móp cắm lá, khăn xanh lá. (theo hình trong game, D-214)
 - **Gợi ý riêng:** Ném rác vòng cầu; chạy nhanh trong cống. Bản tinh nhuệ.
 - **Đạn riêng:** túi rác.
 

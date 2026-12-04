@@ -34,7 +34,7 @@ status: nhap
 
 ## Hình ảnh
 
-- **Nét nhận diện:** Lông xám, cổ ánh tím, đội mũ phi công.
+- **Nét nhận diện:** Lông xám, cổ ánh tím, kính phi công đẩy trên trán, không đội mũ, khăn xanh dương. (theo hình trong game, D-214)
 - **Gợi ý riêng:** Bồ câu lái máy bay.
 - **Đạn riêng:** bánh mì khô.
 

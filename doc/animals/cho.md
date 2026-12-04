@@ -34,7 +34,7 @@ status: nhap
 
 ## Hình ảnh
 
-- **Nét nhận diện:** Chó cỏ lông vàng, tai cụp, quàng khăn đỏ.
+- **Nét nhận diện:** Chó cỏ lông vàng nâu, mõm và ngực trắng, tai cụp, kính bảo hộ trên trán, khăn xanh dương. (theo hình trong game, D-214)
 - **Gợi ý riêng:** Chó vác bazooka; chó ngồi xe phòng không sủa lên trời.
 
 Khi làm từng binh chủng. Xe và vũ khí vẽ một lần dùng chung cho mọi loài, loài này chỉ thêm phần con vật (I-376, I-378):

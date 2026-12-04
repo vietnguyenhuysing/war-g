@@ -34,7 +34,7 @@ status: nhap
 
 ## Hình ảnh
 
-- **Nét nhận diện:** Nhỏ xíu, đen bóng, đầu to, đeo ba lô.
+- **Nét nhận diện:** Nhỏ xíu, nâu đỏ sẫm, đầu to, mắt trắng to, mũ nắp chai xanh dương, đeo ba lô. (theo hình trong game, D-214)
 - **Gợi ý riêng:** Đàn kiến cầm súng; kiến vác pháo hoa to gấp mấy lần mình.
 
 Khi làm từng binh chủng. Xe và vũ khí vẽ một lần dùng chung cho mọi loài, loài này chỉ thêm phần con vật (I-376, I-378):

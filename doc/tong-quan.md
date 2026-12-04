@@ -197,6 +197,7 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Vùng 1 "Bí ẩn trong khu phố": phe trong nhà đấu phe ngoài vườn | D-042 |
 | Làm theo phase, mỗi phase kết thúc bằng thứ chơi thử được | D-015 |
 | Hình ảnh vùng 1: thế giới tí hon nhìn từ tầm con kiến, mỗi màn một phòng; quân nhãn dán viền trắng trên đế màu phe; nhà là đồ trong nhà, cờ que kem báo chủ nhà; hình hiện là bản tạm vẽ bằng code, bật tắt ở Cài đặt của sảnh | D-190 |
+| Hình quân trong game là bản chuẩn nhân dạng từng con vật; hồ sơ con vật giữ phần tính cách | D-214 |
 
 Đang là đề xuất: nội dung 10 màn vùng 1, trùm gấu mèo đầu đàn, cách chấm sao ([Vùng 1](vung-1.md)); 19 vùng còn lại ([20 vùng](regions.md)); mười phase ([Lịch phase](roadmap.md)).
 

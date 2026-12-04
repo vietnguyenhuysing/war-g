@@ -34,7 +34,7 @@ status: nhap
 
 ## Hình ảnh
 
-- **Nét nhận diện:** Mèo mướp, mắt lim dim, đeo kính phi công.
+- **Nét nhận diện:** Mèo mướp cam, chân trắng, mắt xanh lá lim dim, không đội mũ, vòng cổ xanh dương có chuông. (theo hình trong game, D-214)
 - **Gợi ý riêng:** Mèo lái moto; mèo ngồi robot hút bụi.
 
 Khi làm từng binh chủng. Xe và vũ khí vẽ một lần dùng chung cho mọi loài, loài này chỉ thêm phần con vật (I-376, I-378):
