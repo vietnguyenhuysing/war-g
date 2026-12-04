@@ -237,7 +237,7 @@ Khi chơi, ô nhà bị che gần hết: **cờ chủ nhà che góc trên phải
 |---|---|---|
 ${ALT.map(a => `| ${a[0]} | ${a[1]} | ${a[2]} |`).join('\n')}
 
-Đang đề xuất **giữ bộ hiện tại**: nồi cơm điện gắn với chuyện "bát cơm trống trơn" của màn 1 (I-743), và bốn dáng đã khác nhau rõ.
+Bộ khác này đã có bản thử trong game: bật ở sảnh, Cài đặt, "Bộ nhà". So hai bộ, cả lúc có cờ, có quân đứng đè và thu nhỏ đen trắng, ở [bảng so sánh](art-mau/nha-so-sanh.png). Chờ chủ dự án chơi thử rồi chọn.
 
 Prompt đầy đủ cho các phương án khác:
 

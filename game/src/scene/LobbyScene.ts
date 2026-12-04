@@ -6,7 +6,7 @@ import { SIDE_NAME, Side, speciesById } from '../core/data';
 import { MapDef, rulesBrief } from '../core/mapdef';
 import { STAGES, TIERS, TIER_NAME, Tier, baseOf, hasTiers, isStandIn, lastStage, newGame, rememberStage, stageTier, starText, starsOf, tierOf, tierOpen, wonSet } from '../core/maps';
 import { buildingAt, canSee, roundsLeft, sightOf } from '../core/rules';
-import { ART_FILES, ROOMS, TERRAIN_ART, lightOf, roomName, roomOf } from './art';
+import { ART_FILES, HOUSE_KEY, ROOMS, TERRAIN_ART, lightOf, roomName, roomOf } from './art';
 import { ART_KEY, BattleScene, COLOR, EMOJI, FONT, H, MODE_KEY, TERRAIN_COLOR, W, txt } from './BattleScene';
 import { peekSave } from './save';
 
@@ -399,12 +399,17 @@ export class LobbyScene extends Phaser.Scene {
   /** Cài đặt: hình thử (chuyển từ menu ⋯ trong trận ra đây, D-191), chơi với máy hay hai người. */
   drawSettings() {
     this.shade();
-    let two = false;
+    let two = false, houseTry = false;
     try { two = localStorage.getItem(MODE_KEY) === 'hai-nguoi'; } catch { /* để chơi với máy */ }
+    try { houseTry = localStorage.getItem(HOUSE_KEY) === 'thu'; } catch { /* để bộ đang dùng */ }
     const items: [string, string, () => void][] = [
       [this.artOn ? '🎨 Hình thử: đang bật' : '🎨 Hình thử: đang tắt (hình khối)', 'art', () => {
         this.artOn = !this.artOn;
         try { localStorage.setItem(ART_KEY, this.artOn ? '1' : '0'); } catch { /* bỏ qua */ }
+        this.draw();
+      }],
+      [houseTry ? '🏠 Bộ nhà: thử mới (lon sữa, hũ gạo)' : '🏠 Bộ nhà: đang dùng (thùng, nồi cơm)', 'house', () => { // so hai bộ nhà vùng 1 khi chơi thử (I-849)
+        try { if (houseTry) localStorage.removeItem(HOUSE_KEY); else localStorage.setItem(HOUSE_KEY, 'thu'); } catch { /* bỏ qua */ }
         this.draw();
       }],
       [two ? '👥 Hai người chung máy' : '🤖 Chơi với máy', 'ai', () => {

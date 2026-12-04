@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Nhà lớn, phương án thử (I-849): hũ gạo sành, nắp gỗ kê lệch lộ đụn gạo trắng ở đỉnh; giấy đỏ dán bụng hũ, không chữ. -->
+  <ellipse cx="50" cy="91" rx="43" ry="7" fill="#000" opacity="0.18"/>
+  <path d="M27 30 Q6 44 8 64 Q11 92 50 92 Q89 92 92 64 Q94 44 73 30Z" fill="#8c552f" stroke="#3f230f" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M10 56 Q50 68 90 56" fill="none" stroke="#6b3c1e" stroke-width="5"/>
+  <path d="M20 44 Q13 56 17 70" fill="none" stroke="#e0ad7e" stroke-width="6" stroke-linecap="round" opacity="0.75"/>
+  <ellipse cx="50" cy="29" rx="27" ry="8" fill="#a96d43" stroke="#3f230f" stroke-width="3.5"/>
+  <ellipse cx="50" cy="29" rx="20" ry="4.8" fill="#3f230f"/>
+  <path d="M33 30 Q40 15 52 18 Q64 14 68 30 Q50 36 33 30Z" fill="#fffdf2" stroke="#c9bfa0" stroke-width="2"/>
+  <g transform="rotate(-24 27 15)">
+    <path d="M5 14 v5 q0 7 22 7 q22 0 22 -7 v-5Z" fill="#b27c43" stroke="#4a2c12" stroke-width="2.5" stroke-linejoin="round"/>
+    <ellipse cx="27" cy="14" rx="22" ry="7" fill="#dfae72" stroke="#4a2c12" stroke-width="2.5"/>
+    <rect x="20" y="4" width="14" height="9" rx="4" fill="#b27c43" stroke="#4a2c12" stroke-width="2.5"/>
+  </g>
+  <rect x="40" y="38" width="20" height="20" rx="2" transform="rotate(45 50 48)" fill="#c0392b" stroke="#f1c75b" stroke-width="2.5"/>
+  <circle cx="50" cy="48" r="4" fill="#f1c75b"/>
+  <path d="M39 92 V76 Q39 65 50 65 Q61 65 61 76 V92Z" fill="#2b170a" stroke="#dfae72" stroke-width="2.5"/>
+  <g fill="#fffdf2" stroke="#c9bfa0" stroke-width="1">
+    <ellipse cx="16" cy="90" rx="4" ry="2" transform="rotate(20 16 90)"/><ellipse cx="25" cy="94" rx="4" ry="2" transform="rotate(-25 25 94)"/>
+    <ellipse cx="80" cy="92" rx="4" ry="2" transform="rotate(30 80 92)"/>
+  </g>
+</svg>

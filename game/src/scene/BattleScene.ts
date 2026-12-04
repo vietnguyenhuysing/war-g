@@ -5,7 +5,7 @@ import { AiAction, applyAction, nextAction } from '../core/ai';
 import { BUILDING, RULES, SIDE_NAME, Side, TERRAIN, other, speciesById } from '../core/data';
 import { DEFAULT_MAP, STAGES, TIERS, TIER_NAME, Tier, baseOf, hasTiers, isStandIn, markWon, newGame, nextStage, rememberStage, stageTier, starText, starsOf, tierOf, tierOpen, wonSet } from '../core/maps';
 import { MapDef, fogOf, guideNow, hintOf, rulesBrief } from '../core/mapdef';
-import { ART_FILES, ROOMS, TERRAIN_ART, lightOf, roomOf } from './art';
+import { ART_FILES, HOUSE_KEY, HOUSE_TRY, ROOMS, TERRAIN_ART, lightOf, roomOf } from './art';
 import { SAVE_KEY, SAVE_VERSION, mapSig, peekSave, saveKeyOf } from './save';
 import {
   Approach, AttackResult, Building, State, Unit, approachTiles, attack, attackTargets, buildable, buildingAt, buy, canCapture, capture, clone, endTurn, entryPath,
@@ -101,10 +101,18 @@ export class BattleScene extends Phaser.Scene {
   constructor() { super('battle'); }
 
   artOn = true; // vẽ bằng hình thử; tắt trong menu ⋯ để so với hình khối cũ
+  houseTry = false; // vẽ nhà bằng bộ thử (I-849); chọn ở Cài đặt của sảnh
+
+  /** Đọc lại cài đặt hình từ máy: bật hình thử, bộ nhà nào. */
+  readArtPrefs() {
+    try { this.artOn = localStorage.getItem(ART_KEY) !== '0'; } catch { /* để nguyên */ }
+    try { this.houseTry = localStorage.getItem(HOUSE_KEY) === 'thu'; } catch { /* để bộ đang dùng */ }
+  }
 
   preload() {
     this.load.maxParallelDownloads = 64; // nạp một lượt, không phải chờ vòng vẽ (vòng vẽ nghỉ khi app chạy ngầm)
     for (const f of ART_FILES) this.queueArt('art-' + f, f);
+    for (const f of HOUSE_TRY) this.queueArt('art-thu-' + f, 'nha-thu/' + f); // bộ nhà thử: 4 file nhỏ, nạp luôn để đổi ở Cài đặt là thấy ngay
     this.queueRoom(roomOf(BattleScene.startMap ?? DEFAULT_MAP)); // chỉ nạp phòng của màn đang chơi; đổi màn thì nạp thêm (loadRoom)
   }
 
@@ -133,8 +141,10 @@ export class BattleScene extends Phaser.Scene {
 
   /** Có hình thử cho mã này (đang bật hình thử và file đã nạp được) thì trả về khoá hình, không thì null. */
   art(id: string) {
+    if (!this.artOn) return null;
+    if (this.houseTry && HOUSE_TRY.includes(id) && this.textures.exists('art-thu-' + id)) return 'art-thu-' + id; // bộ nhà thử (I-849)
     const k = 'art-' + id;
-    return this.artOn && this.textures.exists(k) ? k : null;
+    return this.textures.exists(k) ? k : null;
   }
 
   /** Dấu vân tay của bản đồ đang chơi: sửa bản đồ (công cụ vẽ bản đồ) thì ván lưu cũ không còn đúng nữa và bị bỏ qua. */
@@ -257,7 +267,8 @@ export class BattleScene extends Phaser.Scene {
     this.game.events.on(Phaser.Core.Events.HIDDEN, () => this.saveGame());
     this.game.events.on(Phaser.Core.Events.VISIBLE, () => { this.wake(); const r = this.aiResume; this.aiResume = null; r?.(); });
     try { this.threatOn = localStorage.getItem(THREAT_KEY) === '1'; } catch { /* không đọc được thì để tắt */ }
-    try { this.artOn = localStorage.getItem(ART_KEY) !== '0'; } catch { /* để bật */ }
+    this.readArtPrefs();
+    if (import.meta.env.DEV) { const q = new URLSearchParams(location.search).get('nha'); if (q === 'thu') this.houseTry = true; } // khi chạy dev: ?nha=thu xem bộ nhà thử
     if (import.meta.env.DEV) { const q = new URLSearchParams(location.search).get('art'); if (q === '0' || q === '1') this.artOn = q === '1'; } // khi chạy dev: ?art=0 tắt hình thử
     try { const c = Number(localStorage.getItem(MINI_KEY)); if (c >= 0 && c <= 3) this.miniCorner = Math.floor(c); } catch { /* để góc mặc định */ }
     try { this.miniShown = localStorage.getItem(MINI_SHOW_KEY) === '1'; } catch { /* để ẩn */ }
@@ -1682,7 +1693,7 @@ export class BattleScene extends Phaser.Scene {
 
   /** Từ sảnh vào màn m: đọc lại cài đặt (có thể vừa đổi ở sảnh), rồi mở ván dở hoặc ván mới của màn đó. */
   enterFromLobby(m: MapDef) {
-    try { this.artOn = localStorage.getItem(ART_KEY) !== '0'; } catch { /* để nguyên */ }
+    this.readArtPrefs();
     this.aiSide = this.readAiSide();
     this.switchMap(m);
   }

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Nguồn xăng, phương án thử (I-849): đèn dầu cũ, ống khói thuỷ tinh cao có ngọn lửa; vòi nhỏ giọt vào nắp chai như bản đang dùng. -->
+  <ellipse cx="46" cy="92" rx="33" ry="6" fill="#000" opacity="0.18"/>
+  <path d="M30 91 Q32 80 40 80 H52 Q60 80 62 91Z" fill="#c99a3b" stroke="#6e4e12" stroke-width="3" stroke-linejoin="round"/>
+  <ellipse cx="46" cy="64" rx="27" ry="19" fill="#eef0e6" stroke="#8a7a46" stroke-width="3"/>
+  <path d="M20 62 Q46 70 72 62 Q73 83 46 83 Q19 83 20 62Z" fill="#f2c23c" stroke="#9a7a0f" stroke-width="2"/>
+  <ellipse cx="32" cy="58" rx="5" ry="9" fill="#ffffff" opacity="0.75"/>
+  <path d="M38 38 Q22 24 34 12 L37 5 H55 L58 12 Q70 24 54 38Z" fill="#fdf6df" stroke="#8a7a46" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M46 14 Q57 27 46 35 Q35 27 46 14Z" fill="#ff8c1a" stroke="#b4460c" stroke-width="2"/>
+  <path d="M46 23 Q51 30 46 33 Q41 30 46 23Z" fill="#ffe46b"/>
+  <rect x="30" y="37" width="32" height="10" rx="4" fill="#c99a3b" stroke="#6e4e12" stroke-width="3"/>
+  <circle cx="66" cy="42" r="4.5" fill="#c99a3b" stroke="#6e4e12" stroke-width="2.5"/>
+  <path d="M71 72 H80 Q85 72 85 77 V81" fill="none" stroke="#7d8690" stroke-width="5" stroke-linecap="round"/>
+  <path d="M85 84 q-3 4 0 6 q3 -2 0 -6Z" fill="#f2c94c" stroke="#9a7a0f" stroke-width="1"/>
+  <ellipse cx="85" cy="93" rx="9" ry="3.5" fill="#bdc3c9" stroke="#5f636a" stroke-width="1.5"/>
+  <ellipse cx="85" cy="92.5" rx="5" ry="1.6" fill="#f2c94c"/>
+</svg>

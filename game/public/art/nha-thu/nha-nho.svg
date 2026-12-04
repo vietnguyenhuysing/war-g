@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Nhà nhỏ, phương án thử (I-849): lon sữa đặc rỗng, nắp khui bật lên bên trái để còn thấy khi quân đứng đè (I-739). -->
+  <ellipse cx="50" cy="90" rx="34" ry="6.5" fill="#000" opacity="0.18"/>
+  <path d="M22 36 V83 Q22 91 50 91 Q78 91 78 83 V36Z" fill="#d3d9df" stroke="#565d66" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M22 50 Q50 58 78 50 V74 Q50 82 22 74Z" fill="#f6e3ae" stroke="#8a6a2a" stroke-width="2"/>
+  <path d="M22 54 Q50 62 78 54" fill="none" stroke="#c0392b" stroke-width="4"/>
+  <path d="M22 43 Q50 51 78 43 M22 81 Q50 89 78 81" fill="none" stroke="#8d96a0" stroke-width="2"/>
+  <rect x="27" y="40" width="6" height="42" rx="3" fill="#ffffff" opacity="0.55"/>
+  <ellipse cx="50" cy="36" rx="28" ry="8" fill="#e7ebee" stroke="#565d66" stroke-width="3"/>
+  <ellipse cx="50" cy="36.5" rx="21" ry="5" fill="#3a3f46"/>
+  <path d="M62 40 q1 12 5 12 q4 0 3 -9Z" fill="#fff3d6" stroke="#b89a5a" stroke-width="1.5"/>
+  <g transform="rotate(-34 27 22)">
+    <ellipse cx="27" cy="22" rx="21" ry="9" fill="#eef1f4" stroke="#565d66" stroke-width="3"/>
+    <ellipse cx="27" cy="22" rx="13" ry="5" fill="none" stroke="#9aa3ac" stroke-width="2"/>
+  </g>
+  <path d="M38 90 V73 Q38 62 50 62 Q62 62 62 73 V90Z" fill="#33220f" stroke="#565d66" stroke-width="2.5"/>
+</svg>

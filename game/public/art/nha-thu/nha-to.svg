@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Nhà to, phương án thử (I-849): hộp bánh quy thiếc đỏ viền vàng (không dùng xanh dương: màu phe), nắp xê lệch lòi bánh. -->
+  <ellipse cx="50" cy="90" rx="45" ry="7" fill="#000" opacity="0.18"/>
+  <g fill="#e8b86a" stroke="#8a5a1e" stroke-width="2">
+    <circle cx="74" cy="36" r="10"/><circle cx="61" cy="33" r="9"/>
+  </g>
+  <path d="M8 44 V80 Q8 91 50 91 Q92 91 92 80 V44Z" fill="#a52f36" stroke="#551016" stroke-width="3" stroke-linejoin="round"/>
+  <ellipse cx="50" cy="44" rx="42" ry="10" fill="#6e1a20" stroke="#551016" stroke-width="3"/>
+  <path d="M8 53 Q50 66 92 53 M8 79 Q50 92 92 79" fill="none" stroke="#f1c75b" stroke-width="4"/>
+  <rect x="14" y="52" width="6" height="30" rx="3" fill="#ffffff" opacity="0.3"/>
+  <g transform="rotate(-9 42 27)">
+    <path d="M3 24 V33 Q3 43 42 43 Q81 43 81 33 V24Z" fill="#8f242b" stroke="#551016" stroke-width="3" stroke-linejoin="round"/>
+    <ellipse cx="42" cy="24" rx="39" ry="12" fill="#c43c43" stroke="#551016" stroke-width="3"/>
+    <ellipse cx="42" cy="24" rx="27" ry="7.5" fill="none" stroke="#f1c75b" stroke-width="3.5"/>
+    <ellipse cx="42" cy="24" rx="9" ry="2.8" fill="#f1c75b"/>
+  </g>
+  <g fill="#fbe9bd" stroke="#551016" stroke-width="2.5">
+    <rect x="17" y="62" width="13" height="13" rx="2"/><rect x="70" y="62" width="13" height="13" rx="2"/>
+  </g>
+  <path d="M23.5 62 v13 M17 68.5 h13 M76.5 62 v13 M70 68.5 h13" stroke="#551016" stroke-width="2"/>
+  <path d="M39 91 V72 Q39 61 50 61 Q61 61 61 72 V91Z" fill="#3a1b0c" stroke="#f1c75b" stroke-width="2.5"/>
+</svg>

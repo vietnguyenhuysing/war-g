@@ -11,6 +11,10 @@ export const ART_FILES = [
   'kien', 'chuot-cong', 'cho', 'soc', 'meo', 'gau-meo', 'vet', 'chim-se', 'bo-cau', 'ngong', 'gau-meo-dau-dan',
 ];
 
+/** Bộ nhà thử (I-849): lon sữa đặc, hộp bánh quy thiếc, hũ gạo sành, đèn dầu; file trong art/nha-thu/, cùng tên với bộ đang dùng. */
+export const HOUSE_TRY = ['nha-nho', 'nha-to', 'nha-lon', 'nha-xang'];
+export const HOUSE_KEY = 'bay-thu-bo-nha'; // 'thu' khi người chơi chọn bộ nhà thử ở Cài đặt của sảnh; không có là bộ đang dùng
+
 /** Phòng của từng màn vùng 1 (doc/hinh-anh-vung-1.md phần 2). Mỗi phòng một thư mục art/<phong>/ có đủ năm ô địa hình; bếp dùng art/. */
 const ROOM_BY_STAGE: Record<number, string> = {
   2: 'phong-an', 3: 'phong-khach', 4: 'gara', 5: 'gac-mai', 6: 'phong-ngu', 7: 'hanh-lang', 8: 'phong-tam', 9: 'hien-sau', 10: 'goc-vuon',
