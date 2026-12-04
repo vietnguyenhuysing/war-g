@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Tính nhánh xu của trang Nâng cấp (doc/nang-cap.md, I-571): xu kiếm được qua từng vùng so với xu cần để năm binh chủng
+// Tính nhánh xu của trang Nâng cấp (doc/thiet-ke/nang-cap.md, I-571): xu kiếm được qua từng vùng so với xu cần để năm binh chủng
 // cùng đạt trần cấp của vùng, và phải chơi lại thêm bao nhiêu lần. Chỉ là phép cộng, không giả lập trận.
 //   node tools/tinh-xu.js
 'use strict';

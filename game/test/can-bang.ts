@@ -1,6 +1,6 @@
 // Bảng mục tiêu cân bằng (I-687, D-154). Mỗi mục tiêu là một câu "phải đúng" về đánh nhau, kiểm bằng đúng luật của game (rules.ts):
 // đủ quân, đứng trên sàn trơn, có né, giả lập nhiều lần với số ngẫu nhiên cố định (chạy lại ra y hệt).
-// Đổi chỉ số ở trang Chỉ số đơn vị rồi chạy: npm run can-bang (game/) để cập nhật bảng trong doc/can-bang.md,
+// Đổi chỉ số ở trang Chỉ số đơn vị rồi chạy: npm run can-bang (game/) để cập nhật bảng trong doc/thiet-ke/can-bang.md,
 // và npm test để bài thử báo mục tiêu nào bị vỡ.
 import { SIDES, SPECIES, speciesById } from '../src/core/data';
 import { MapDef, stateFromMap } from '../src/core/mapdef';

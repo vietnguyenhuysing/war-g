@@ -14,7 +14,7 @@ status: nhap
 
 > "Tám chân, tám súng, không chân nào rảnh."
 
-**Trạng thái: nháp, chưa chốt.** Con vật chỉ là hình ảnh (D-035): chỉ số nằm ở binh chủng, xem [units.md](../units.md) phần 5. File này không ghi chỉ số để khỏi lệch (I-381).
+**Trạng thái: nháp, chưa chốt.** Con vật chỉ là hình ảnh (D-035): chỉ số nằm ở binh chủng, xem [units.md](../thiet-ke/units.md) phần 5. File này không ghi chỉ số để khỏi lệch (I-381).
 
 ## Tóm tắt
 
@@ -39,8 +39,8 @@ status: nhap
 
 Khi làm từng binh chủng. Xe và vũ khí vẽ một lần dùng chung cho mọi loài, loài này chỉ thêm phần con vật (I-376, I-378):
 
-- **Bộ binh súng máy:** nhện ôm súng bắn nước liên thanh (súng máy, xem [units.md](../units.md) phần 4).
-- **Bộ binh phòng không:** nhện vác pháo hoa cầm tay (tên lửa vác vai, xem [units.md](../units.md) phần 4).
+- **Bộ binh súng máy:** nhện ôm súng bắn nước liên thanh (súng máy, xem [units.md](../thiet-ke/units.md) phần 4).
+- **Bộ binh phòng không:** nhện vác pháo hoa cầm tay (tên lửa vác vai, xem [units.md](../thiet-ke/units.md) phần 4).
 
 ## Hoạt ảnh cần có
 
@@ -72,7 +72,7 @@ Danh sách chuẩn ở [README](README.md). Cột "Phần chung" vẽ một lầ
 
 ## Đặc tính khi làm bộ binh (đang xét, I-361)
 
-Chưa có. Nếu chốt I-361 thì điền bước đi và số bước tốn trên sàn, thảm, gầm tủ, đồ đạc, nước, kèm một điểm giỏi và một đánh đổi (mẫu ở [units.md](../units.md) phần 12).
+Chưa có. Nếu chốt I-361 thì điền bước đi và số bước tốn trên sàn, thảm, gầm tủ, đồ đạc, nước, kèm một điểm giỏi và một đánh đổi (mẫu ở [units.md](../thiet-ke/units.md) phần 12).
 
 Gợi ý (I-388): nhận đặc tính leo, tức hàng leo trèo nháp trước đây của mèo: đồ đạc tốn 1 bước như sàn, không xuống nước. Nhện vốn bò trên tường và giăng tơ trên nóc tủ.
 

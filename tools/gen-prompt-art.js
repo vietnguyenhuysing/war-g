@@ -1,14 +1,14 @@
 #!/usr/bin/env node
-// Sinh doc/quy-chuan-art.md: quy chuẩn art và mọi prompt chuẩn cho công cụ tạo hình AI (D-215).
+// Sinh doc/art/quy-chuan-art.md: quy chuẩn art và mọi prompt chuẩn cho công cụ tạo hình AI (D-215).
 // Đoạn chung (nét vẽ, phe, đầu ra, phần cần tránh) chỉ viết MỘT lần ở đây, nên mọi khối prompt luôn giống nhau.
 // Đổi nét vẽ: sửa ở file này (hoặc art-prompt-quan.json cho nhân dạng từng con), rồi chạy
 //   node tools/gen-prompt-art.js && node tools/gen-doc-html.js
-// Đừng sửa tay doc/quy-chuan-art.md.
+// Đừng sửa tay doc/art/quy-chuan-art.md.
 'use strict';
 const fs = require('fs');
 const path = require('path');
 const units = require('./art-prompt-quan.json');
-const OUT = path.resolve(__dirname, '../doc/quy-chuan-art.md');
+const OUT = path.resolve(__dirname, '../doc/art/quy-chuan-art.md');
 
 // ---------- các đoạn chung ----------
 const STYLE = (noun, boss) => `STYLE: cute funny cartoon mobile game ${boss ? 'boss' : 'unit'} sticker, flat vector illustration,
@@ -142,7 +142,7 @@ AVOID: text, letters, many characters, small details, realistic, 3d render.`],
 
 // ---------- dựng trang ----------
 const block = t => '```\n' + t + '\n```';
-const img = (id, alt) => `![${alt}](../game/public/art/${id}.svg)`;
+const img = (id, alt) => `![${alt}](../../game/public/art/${id}.svg)`;
 const md = `# Quy chuẩn art và prompt
 
 <!-- Trang sinh bằng tools/gen-prompt-art.js. Đừng sửa tay. -->
@@ -291,4 +291,4 @@ ${block(u[2])}`).join('\n\n')}
 4. Hình được nhận thành bản chuẩn mới (D-214): chạy \`node tools/gen-art-ref.js\` để làm lại bộ hình mẫu.
 `;
 fs.writeFileSync(OUT, md);
-console.log('wrote doc/quy-chuan-art.md: ' + units.length + ' quân, ' + BUILDINGS.length + ' nhà, ' + ROOMS.length + ' phòng, ' + UI.length + ' giao diện');
+console.log('wrote doc/art/quy-chuan-art.md: ' + units.length + ' quân, ' + BUILDINGS.length + ' nhà, ' + ROOMS.length + ' phòng, ' + UI.length + ' giao diện');

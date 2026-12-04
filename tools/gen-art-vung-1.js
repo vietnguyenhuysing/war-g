@@ -1,4 +1,4 @@
-// Sinh hình thử cho các ô địa hình theo phòng của vùng 1 (doc/hinh-anh-vung-1.md).
+// Sinh hình thử cho các ô địa hình theo phòng của vùng 1 (doc/art/hinh-anh-vung-1.md).
 // Mỗi phòng một thư mục trong game/public/art/<phong>/ gồm san, tham, gam, dodac, nuoc (.svg).
 // Phòng bếp (màn 1) dùng các file ở thẳng game/public/art/, không sinh ở đây.
 // Chạy: node tools/gen-art-vung-1.js. Hoạ sĩ thay hình thì sửa file SVG rồi đừng chạy lại script này nữa.

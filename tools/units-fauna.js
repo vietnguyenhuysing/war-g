@@ -1,4 +1,4 @@
-// Dữ liệu con vật theo vùng, nguồn chung của phần 13 trong doc/units.md và doc/units.html.
+// Dữ liệu con vật theo vùng, nguồn chung của phần 13 trong doc/thiet-ke/units.md và doc/units.html.
 // Được gen-units-fauna-md.js và units-fauna-section.js đọc. Liên quan: I-392.
 // Mã binh chủng:
 //   S bộ binh súng, M bộ binh súng máy, G bộ binh chống giáp, K bộ binh phòng không, C bộ binh súng cối,

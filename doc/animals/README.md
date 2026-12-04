@@ -2,11 +2,11 @@
 
 Mỗi loài một file (D-036): để sau này dễ dev, và để gắn dần hình ảnh, clip hiệu ứng, âm thanh cho từng loài.
 
-**Trạng thái: nháp, chưa chốt.** Có 116 loài: 6 loài bầy nhà, 103 loài bản địa, 7 loài Bầy Cống. Danh sách lấy từ [units.md](../units.md) phần 13 (con vật theo vùng).
+**Trạng thái: nháp, chưa chốt.** Có 116 loài: 6 loài bầy nhà, 103 loài bản địa, 7 loài Bầy Cống. Danh sách lấy từ [units.md](../thiet-ke/units.md) phần 13 (con vật theo vùng).
 
 ## Nguyên tắc
 
-- **Con vật chỉ là hình ảnh** (D-035). Chỉ số, vũ khí, khắc chế thuộc về binh chủng, nằm ở [units.md](../units.md). File con vật không ghi chỉ số để 116 file không bị lệch số khi chỉnh cân bằng (I-381).
+- **Con vật chỉ là hình ảnh** (D-035). Chỉ số, vũ khí, khắc chế thuộc về binh chủng, nằm ở [units.md](../thiet-ke/units.md). File con vật không ghi chỉ số để 116 file không bị lệch số khi chỉnh cân bằng (I-381).
 - **Mỗi loài giữ cố định binh chủng của nó ở mọi nơi** (D-037), kể cả sau khi gia nhập bầy. Bầy mình không chọn con vật cho bộ binh trước trận. Loài không có binh chủng bộ binh thì không có đặc tính di chuyển, ví dụ mèo.
 - **Tên file là `id` của loài:** tên tiếng Việt bỏ dấu, nối bằng gạch ngang. Ví dụ `bo-cau.md`, `tac-ke-hoa.md`. Riêng "dế" đổi tên thành "dế mèn" (`de-men.md`) để không trùng với "dê" (`de.md`).
 - **Thêm loài mới:** chép [_mau.md](_mau.md), đổi tên file, điền nội dung, thêm vào mục lục cuối file này và vào units.md phần 13.

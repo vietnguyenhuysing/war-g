@@ -186,10 +186,10 @@ Bảng brainstorm: [brainstorm.html](html/brainstorm.html), chủ đề 04.
 | I-114 | 2026-11-12 | Bộ quân thành phố: chó, mèo, bồ câu, chim sẻ, thạch sùng, sóc công viên | gác lại | Bầy khởi đầu được nêu riêng: chó, mèo, bồ câu, kiến (I-130) |
 | I-115 | 2026-11-12 | MVP chỉ làm vùng thành phố (3 đến 5 bản đồ); mỗi vùng sau là một bản cập nhật | mới | Giữ phạm vi; thay cho ý "chiến dịch để sau MVP" của I-031 |
 | I-116 | 2026-11-12 | Mỗi vùng có một con trùm giữ vùng, đánh thắng trùm mới qua vùng | mới | |
-| I-117 | 2026-11-12 | Ít nhất 20 vùng, mỗi vùng từ 7 đến 15 màn | đang xét | Danh sách nháp: [regions.md](regions.md) |
+| I-117 | 2026-11-12 | Ít nhất 20 vùng, mỗi vùng từ 7 đến 15 màn | đang xét | Danh sách nháp: [thiet-ke/regions.md](thiet-ke/regions.md) |
 | I-118 | 2026-11-12 | Số màn tăng dần: ban đầu 7, sau 2 vùng lên 10, rồi 12, ... | đang xét | Cụ thể hoá ở I-119 |
 | I-119 | 2026-11-12 | Phân bổ số màn: vùng 1–2 có 7 màn, vùng 3–6 có 10, vùng 7–11 có 12, vùng 12–16 có 14, vùng 17–20 có 15; tổng 244 màn | mới | Theo I-118. Vùng 1 nay là 10 màn, tổng 247 (D-046) |
-| I-120 | 2026-11-12 | Danh sách 20 vùng: khu phố cũ, công viên và hồ, chợ và bến xe, vườn nhà ngoại ô, đồng lúa, bờ sông, miệt vườn cây trái, đồi chè, rừng tre, rừng già, hang đá, rừng ngập mặn, bờ biển, quần đảo, thảo nguyên, đồi cát, đèo núi, núi tuyết, bãi rác lớn, trung tâm thành phố | mới | Chi tiết từng vùng: [regions.md](regions.md). Mở rộng từ I-110 |
+| I-120 | 2026-11-12 | Danh sách 20 vùng: khu phố cũ, công viên và hồ, chợ và bến xe, vườn nhà ngoại ô, đồng lúa, bờ sông, miệt vườn cây trái, đồi chè, rừng tre, rừng già, hang đá, rừng ngập mặn, bờ biển, quần đảo, thảo nguyên, đồi cát, đèo núi, núi tuyết, bãi rác lớn, trung tâm thành phố | mới | Chi tiết từng vùng: [thiet-ke/regions.md](thiet-ke/regions.md). Mở rộng từ I-110 |
 | I-121 | 2026-11-12 | Mỗi vùng dạy đúng một luật mới và cho một đến hai loài mới gia nhập | mới | Giữ tiêu chí 2 (dễ hiểu, khó giỏi) dù game có 20 vùng |
 | I-122 | 2026-11-12 | Sáu loại màn: thường, giới hạn lượt, phòng thủ, hộ tống, thu thức ăn, trùm | mới | Để 244 màn không lặp lại nhau. 2026-11-16: các kiểu giới hạn lượt, phòng thủ, hộ tống cũng dùng được làm điều kiện của bản Khó (I-553) |
 | I-123 | 2026-11-12 | Cấu trúc một vùng: màn đầu giới thiệu loài và luật mới, các màn giữa biến tấu, màn cuối đánh trùm | mới | |
@@ -197,11 +197,11 @@ Bảng brainstorm: [brainstorm.html](html/brainstorm.html), chủ đề 04.
 | I-125 | 2026-11-12 | Màn hình bản đồ thế giới để chọn vùng và thấy mình đã đi được bao xa | mới | |
 | I-126 | 2026-11-12 | Mỗi màn chấm từ một đến ba sao (thắng, thắng nhanh, không mất quân) để người chơi muốn chơi lại | đã chốt | Thuộc nhánh tiến trình dài hạn. 2026-11-16: vẫn một đến ba sao mỗi màn nhưng tính theo độ khó đã thắng, không theo thành tích (D-081) |
 | I-127 | 2026-11-12 | Cần công cụ dựng màn nhanh (trình tạo bản đồ dùng nội bộ) vì 244 màn không thể dựng tay từng cái trong code | mới | Liên quan I-030; nên làm trước khi dựng vùng 2 |
-| I-128 | 2026-11-12 | Các loài mới theo vùng: cò, cua, hải âu, cá heo, ngựa, lạc đà, dê núi, sói | mới | Xếp vùng ở [regions.md](regions.md); chưa có vai trò cụ thể |
+| I-128 | 2026-11-12 | Các loài mới theo vùng: cò, cua, hải âu, cá heo, ngựa, lạc đà, dê núi, sói | mới | Xếp vùng ở [thiet-ke/regions.md](thiet-ke/regions.md); chưa có vai trò cụ thể |
 
 ## Vùng 1: Bí ẩn trong thành phố
 
-Bảng brainstorm: [brainstorm.html](html/brainstorm.html), chủ đề 06. Chi tiết 7 màn: [regions.md](regions.md).
+Bảng brainstorm: [brainstorm.html](html/brainstorm.html), chủ đề 06. Chi tiết 7 màn: [thiet-ke/regions.md](thiet-ke/regions.md).
 
 | Mã | Ngày | Ý tưởng | Trạng thái | Ghi chú |
 |---|---|---|---|---|
@@ -212,7 +212,7 @@ Bảng brainstorm: [brainstorm.html](html/brainstorm.html), chủ đề 06. Chi 
 | I-133 | 2026-11-12 | Âm mưu là tích trữ thức ăn vì phe kia biết một tai hoạ sắp tới; chúng không hẳn là kẻ xấu | mới | Có cú lật ở cuối game; ghép được với I-071, I-106 |
 | I-134 | 2026-11-12 | Âm mưu là nuôi một thứ gì đó dưới cống; nó là con trùm cuối | mới | |
 | I-135 | 2026-11-12 | Lý do lên đường "Lần theo âm mưu": mỗi vùng để lại một manh mối dẫn sang vùng sau | mới | Lý do thứ năm bên cạnh I-104, I-106, I-107, I-108; hợp với mở đầu trinh thám |
-| I-136 | 2026-11-12 | Bảy màn của vùng 1 đi theo nhịp điều tra: tiếng động trong bếp, đường kiến bị cắt, bóng lạ trên mái, vệt lạ dưới tầng hầm, đêm mất điện, sân sau, miệng cống | mới | Chi tiết: [regions.md](regions.md). Đã thay bằng 10 màn ở vung-1.md (I-442, D-046) |
+| I-136 | 2026-11-12 | Bảy màn của vùng 1 đi theo nhịp điều tra: tiếng động trong bếp, đường kiến bị cắt, bóng lạ trên mái, vệt lạ dưới tầng hầm, đêm mất điện, sân sau, miệng cống | mới | Chi tiết: [thiet-ke/regions.md](thiet-ke/regions.md). Đã thay bằng 10 màn ở vung-1.md (I-442, D-046) |
 | I-137 | 2026-11-12 | Bản đồ trong nhà: bếp, phòng khách, mái nhà, tầng hầm, sân sau. Địa hình: gầm tủ (ẩn nấp), bàn ghế (chỗ cao), bát thức ăn (nguồn thức ăn), sàn trơn | mới | Hình ảnh ít game chiến thuật có; phục vụ tiêu chí 9 |
 | I-138 | 2026-11-12 | Mỗi bản đồ giấu một manh mối: nhặt được thì mở một mẩu truyện ngắn và được tính một sao | mới | Kể chuyện bằng ván chơi (tiêu chí 10); ghép với I-126 |
 | I-139 | 2026-11-12 | Mỗi con vật một nghề thám tử: chó đánh hơi phát hiện quân ẩn, mèo nhìn được trong đêm, bồ câu do thám từ trên cao, kiến chui qua khe hẹp | mới | Vai trò trên bản đồ trùng với vai trò trong truyện |
@@ -223,11 +223,11 @@ Bảng brainstorm: [brainstorm.html](html/brainstorm.html), chủ đề 06. Chi 
 
 ## Gameplay cho mobile
 
-Bản nháp đầy đủ: [gameplay.md](gameplay.md). Bảng brainstorm: [brainstorm.html](html/brainstorm.html), chủ đề 07.
+Bản nháp đầy đủ: [thiet-ke/gameplay.md](thiet-ke/gameplay.md). Bảng brainstorm: [brainstorm.html](html/brainstorm.html), chủ đề 07.
 
 | Mã | Ngày | Ý tưởng | Trạng thái | Ghi chú |
 |---|---|---|---|---|
-| I-144 | 2026-11-12 | Gameplay dựa theo game tham khảo, nhưng phải nhớ đây là game mobile | đang xét | Yêu cầu dẫn tới bản nháp [gameplay.md](gameplay.md) |
+| I-144 | 2026-11-12 | Gameplay dựa theo game tham khảo, nhưng phải nhớ đây là game mobile | đang xét | Yêu cầu dẫn tới bản nháp [thiet-ke/gameplay.md](thiet-ke/gameplay.md) |
 | I-145 | 2026-11-12 | Vòng lặp một lượt: nhận thức ăn, đi và hành động với từng quân, gọi quân mới, kết thúc lượt | mới | |
 | I-146 | 2026-11-12 | Mỗi quân 10 máu; quân bị thương đánh yếu đi theo máu còn lại; sát thương là số nguyên 0 đến 10 | gác lại | Giữ từ thể loại; đánh trước có lợi. Gác lại vì đã chốt khác: máu và số con là hai chỉ số riêng, thang máu lớn hơn (D-033); sức đánh giảm theo số con chứ không theo máu (D-034). Cái lợi của việc đánh trước vẫn còn nhờ D-034 |
 | I-147 | 2026-11-12 | Bị đánh gần thì đánh trả; quân bắn xa không bị đánh trả | mới | Giữ từ thể loại |
@@ -241,7 +241,7 @@ Bản nháp đầy đủ: [gameplay.md](gameplay.md). Bảng brainstorm: [brains
 | I-155 | 2026-11-12 | Kinh tế số nhỏ: một tài nguyên là thức ăn, quân giá 1 đến 5, mỗi nguồn cho 1 thức ăn mỗi lượt | mới | Cụ thể hoá I-072. Sau đó có hai tài nguyên, lương thực và xăng (I-183) |
 | I-156 | 2026-11-12 | Chỉ kiến chiếm được; chiếm mất 2 lượt liên tiếp, bị hạ hoặc rời ô thì chiếm lại từ đầu | gác lại | Nhà cần có thanh máu (I-182); thay bằng I-198. Hai phần của ý này về sau được chốt lại theo game gốc: chỉ lính bộ chiếm (D-026), bỏ dở thì chiếm lại từ đầu (D-027) |
 | I-157 | 2026-11-12 | Cảnh báo khi bấm kết thúc lượt mà còn quân chưa đi | mới | |
-| I-158 | 2026-11-12 | Số liệu nháp bốn quân vùng 1: kiến (giá 1, đi 3), chó (giá 3, đi 3), mèo (giá 3, đi 5), bồ câu (giá 2, bay 5), kèm bảng sát thương | gác lại | Thay cho I-058 vì bầy khởi đầu đã đổi (I-130). Chi tiết: [gameplay.md](gameplay.md). Gác lại sau D-035: chỉ số gắn với binh chủng chứ không gắn với loài; bốn quân prototype nay là I-338, số nháp ở [units.md](units.md) phần 5 |
+| I-158 | 2026-11-12 | Số liệu nháp bốn quân vùng 1: kiến (giá 1, đi 3), chó (giá 3, đi 3), mèo (giá 3, đi 5), bồ câu (giá 2, bay 5), kèm bảng sát thương | gác lại | Thay cho I-058 vì bầy khởi đầu đã đổi (I-130). Chi tiết: [thiet-ke/gameplay.md](thiet-ke/gameplay.md). Gác lại sau D-035: chỉ số gắn với binh chủng chứ không gắn với loài; bốn quân prototype nay là I-338, số nháp ở [thiet-ke/units.md](thiet-ke/units.md) phần 5 |
 | I-159 | 2026-11-12 | Vòng khắc chế vùng 1: chó thắng mèo, mèo thắng bồ câu, bồ câu thắng kiến và quấy được chó | gác lại | Khắc chế theo loài không còn dùng: khắc chế là giữa các binh chủng theo đời thực (D-035). Theo quan hệ tự nhiên (I-076) |
 | I-160 | 2026-11-12 | Địa hình trong nhà có số liệu: sàn, thảm, gầm tủ, đồ đạc, bát thức ăn, ổ, lỗ tường | mới | Cụ thể hoá I-137 |
 | I-161 | 2026-11-12 | Tự lưu sau mỗi hành động; chơi được khi không có mạng | mới | Mở rộng I-042 |
@@ -251,7 +251,7 @@ Bản nháp đầy đủ: [gameplay.md](gameplay.md). Bảng brainstorm: [brains
 
 ## Ghi chú ngày 2026-11-13
 
-Một danh sách ý tưởng về hình ảnh, gameplay và giữ chân, kèm yêu cầu sắp xếp lại theo logic và chia phase. Bản sắp xếp: [game-design.md](game-design.md). Kế hoạch phase: [roadmap.md](roadmap.md).
+Một danh sách ý tưởng về hình ảnh, gameplay và giữ chân, kèm yêu cầu sắp xếp lại theo logic và chia phase. Bản sắp xếp: [thiet-ke/game-design.md](thiet-ke/game-design.md). Kế hoạch phase: [roadmap.md](roadmap.md).
 
 ### Hình ảnh
 
@@ -269,7 +269,7 @@ Một danh sách ý tưởng về hình ảnh, gameplay và giữ chân, kèm y�
 | I-169 | 2026-11-13 | Các binh chủng: bộ binh, không binh, thuỷ binh, ...; chia binh chủng nhưng không giới hạn sáng tạo, kết hợp nhiều ý tưởng để tạo điểm mạnh và điểm yếu | mới | |
 | I-170 | 2026-11-13 | Mỗi binh chủng có ba mức khả năng: không làm được (kiến không bơi, mèo không bay), làm được nhưng yếu (gà bay được quãng ngắn), mạnh (chim bay vượt địa hình, vượt sông). Trên cánh đồng đa số quân đi được nhiều ô hơn | mới | Cụ thể hoá ở I-192. Giải quyết luôn chuyện gà (I-062): gà bay được nhưng yếu |
 | I-171 | 2026-11-13 | Item phụ trợ: giúp một binh chủng làm được việc vốn nó không làm được (mèo gắn thêm tên lửa) | mới | |
-| I-172 | 2026-11-13 | Tính sức mạnh bằng các chỉ số công, thủ, né tránh, máu, ...; tham khảo game gốc; tận dụng địa hình để tăng sức mạnh | đang xét | Mới chốt từng phần: né là xác suất cộng dồn (D-019, thay D-016); máu tách thành máu và số con (D-033); sức đánh giảm theo số con (D-034). Công và thủ có là con số riêng hay không thì chưa chốt (I-323), và chưa con số nào của quân được chốt: số trong [units.md](units.md) là số nháp |
+| I-172 | 2026-11-13 | Tính sức mạnh bằng các chỉ số công, thủ, né tránh, máu, ...; tham khảo game gốc; tận dụng địa hình để tăng sức mạnh | đang xét | Mới chốt từng phần: né là xác suất cộng dồn (D-019, thay D-016); máu tách thành máu và số con (D-033); sức đánh giảm theo số con (D-034). Công và thủ có là con số riêng hay không thì chưa chốt (I-323), và chưa con số nào của quân được chốt: số trong [thiet-ke/units.md](thiet-ke/units.md) là số nháp |
 | I-173 | 2026-11-13 | Game không làm bạo kích | đã chốt | D-014 |
 | I-174 | 2026-11-13 | Cách thắng tuỳ màn, chủ yếu là chiếm được hết các cứ điểm trên map. Một số màn có giới hạn thời gian, tạm thời bỏ qua | đã chốt | D-017: phải chiếm hết cứ điểm. Phần màn có giới hạn thời gian vẫn tạm bỏ qua |
 | I-175 | 2026-11-13 | Bố trí màn chơi: lúc mới vào, mỗi phe (người chơi và máy) có gì | mới | Câu hỏi mở; đề xuất ở I-200 |
@@ -320,7 +320,7 @@ Một danh sách ý tưởng về hình ảnh, gameplay và giữ chân, kèm y�
 
 ### Các phương án tính né tránh
 
-Nhiều cách tính được nêu ra để cùng chọn (2026-11-13). Né tránh đã chốt là không dùng xác suất (D-016). So sánh đầy đủ: [game-design.md](game-design.md), phần 4.
+Nhiều cách tính được nêu ra để cùng chọn (2026-11-13). Né tránh đã chốt là không dùng xác suất (D-016). So sánh đầy đủ: [thiet-ke/game-design.md](thiet-ke/game-design.md), phần 4.
 
 | Mã | Ngày | Ý tưởng | Trạng thái | Ghi chú |
 |---|---|---|---|---|
@@ -334,7 +334,7 @@ Nhiều cách tính được nêu ra để cùng chọn (2026-11-13). Né tránh
 
 ### Né của một đội
 
-Nêu ngày 2026-11-13, tham khảo game gốc và dòng game Super Robot. Phân tích: [game-design.md](game-design.md), phần 4.
+Nêu ngày 2026-11-13, tham khảo game gốc và dòng game Super Robot. Phân tích: [thiet-ke/game-design.md](thiet-ke/game-design.md), phần 4.
 
 | Mã | Ngày | Ý tưởng | Trạng thái | Ghi chú |
 |---|---|---|---|---|
@@ -478,11 +478,11 @@ Tìm gợi ý và vẽ wireframe cho lobby. Ba sơ đồ hình khối nằm tron
 
 ### Sơ đồ màn hình app (vẽ ngày 2026-12-01)
 
-Các ý nảy ra khi gom mọi màn hình của app vào một cây, tô màu theo phase sẽ làm. Trang: [so-do-man-hinh.md](so-do-man-hinh.md).
+Các ý nảy ra khi gom mọi màn hình của app vào một cây, tô màu theo phase sẽ làm. Trang: [art/so-do-man-hinh.md](art/so-do-man-hinh.md).
 
 | Mã | Ngày | Ý tưởng | Trạng thái | Ghi chú |
 |---|---|---|---|---|
-| I-776 | 2026-12-01 | Một trang sơ đồ mọi màn hình của app: đường một lần chơi, cây màn hình (ô con là chỗ đi tới từ ô cha), mỗi ô tô màu theo mốc: đã có, làm sớm, phase 4, 6, 7, 8, khi có vùng 2 | đã làm | [so-do-man-hinh.md](so-do-man-hinh.md); script sinh HTML vẽ danh sách có dấu `<!--so-do-->` thành cây, `<!--luong-->` thành chuỗi ô có mũi tên |
+| I-776 | 2026-12-01 | Một trang sơ đồ mọi màn hình của app: đường một lần chơi, cây màn hình (ô con là chỗ đi tới từ ô cha), mỗi ô tô màu theo mốc: đã có, làm sớm, phase 4, 6, 7, 8, khi có vùng 2 | đã làm | [art/so-do-man-hinh.md](art/so-do-man-hinh.md); script sinh HTML vẽ danh sách có dấu `<!--so-do-->` thành cây, `<!--luong-->` thành chuỗi ô có mũi tên |
 | I-777 | 2026-12-01 | Từ sảnh vào trận: có ván dở thì một chạm, không có thì tối đa hai chạm (Chơi tiếp, Vào trận). Màn hình mới chỉ mọc bên cạnh đường chính, không chen vào giữa | mới | Giữ điều D-191 đã làm (vào ván dở một chạm) khi app có thêm shop, nhiệm vụ, quà |
 | I-778 | 2026-12-01 | Bảng trước trận làm hai bước: bản sớm chỉ có mục tiêu, luật màn (dời bảng luật D-168 ra trước trận), chọn độ khó, nút Vào trận; phase 6 thêm cấp địch, ba sao, kỹ năng mang theo, thể lực tốn, nút Quét nhanh | đã làm | 2026-12-03: làm bản sớm (D-212), chủ dự án chọn làm ngay. Cụ thể hoá I-302. Đọc luật trước khi vào trận thì không bị chặn lúc bản đồ đã hiện; đổi lại thêm một chạm khi không có ván dở |
 | I-779 | 2026-12-01 | Bảng sao (ô nâng, cấp bảng sao, kỹ năng mang theo) nằm trong tab Bầy thú, chung chỗ với cường hoá loài | mới | Mọi việc "làm quân mạnh lên" ở một chỗ, thanh tab bớt một mục. Khác: bảng sao thành tab riêng |
@@ -497,7 +497,7 @@ Các ý nảy ra khi gom mọi màn hình của app vào một cây, tô màu th
 | I-846 | 2026-12-04 | Lấy hình trong game làm bản chuẩn nhân dạng của từng con vật, sửa phần Hình ảnh ở hồ sơ con vật cho khớp (kiến, chó, mèo, vẹt đang lệch) | đã làm | Đã làm (D-214): chủ dự án chọn lấy hình trong game; sửa hồ sơ sáu con (thêm chuột và bồ câu). Sổ art mục 3.5 |
 | I-847 | 2026-12-04 | Một trang quy chuẩn art chứa prompt chuẩn cho nhiều công cụ AI, kèm bộ hình mẫu và nút chép, để hình tạo ở đâu cũng đồng nhất | đã làm | D-215 |
 | I-848 | 2026-12-04 | Một trang ghi các trang web, phần mềm và công cụ AI dùng được để làm art, kèm quyền dùng thương mại | đã làm | Trang Công cụ art |
-| I-849 | 2026-12-04 | Phương án đồ vật khác cho nhà vùng 1: nhà nhỏ là lon sữa đặc, nhà to là hộp bánh quy thiếc, nhà lớn là hũ gạo sành, nguồn xăng là đèn dầu cũ | đang xét | Chủ dự án chọn thử ngày 2026-12-04. Đã vẽ bản thử (game/public/art/nha-thu/) và nút đổi ở Cài đặt của sảnh: "Bộ nhà". Claude xem trên điện thoại hẹp: bốn dáng khác nhau rõ, nắp và ngọn lửa ở đỉnh vẫn thấy khi quân đứng đè; hũ gạo nâu chìm trên sàn gỗ sẫm của gác mái (màn 5); lon sữa bạc hơi nhạt trên xi măng gara (màn 4). Bảng so sánh: doc/art-mau/nha-so-sanh.png. Chờ chủ dự án chơi thử và chọn bộ |
+| I-849 | 2026-12-04 | Phương án đồ vật khác cho nhà vùng 1: nhà nhỏ là lon sữa đặc, nhà to là hộp bánh quy thiếc, nhà lớn là hũ gạo sành, nguồn xăng là đèn dầu cũ | đang xét | Chủ dự án chọn thử ngày 2026-12-04. Đã vẽ bản thử (game/public/art/nha-thu/) và nút đổi ở Cài đặt của sảnh: "Bộ nhà". Claude xem trên điện thoại hẹp: bốn dáng khác nhau rõ, nắp và ngọn lửa ở đỉnh vẫn thấy khi quân đứng đè; hũ gạo nâu chìm trên sàn gỗ sẫm của gác mái (màn 5); lon sữa bạc hơi nhạt trên xi măng gara (màn 4). Bảng so sánh: doc/art/art-mau/nha-so-sanh.png. Chờ chủ dự án chơi thử và chọn bộ |
 | I-850 | 2026-12-04 | Bếp châu Âu làm nguồn tham khảo hình, không thay chất Việt của vùng 1: lấy dáng đồ vật (nồi gang tráng men, ấm pha cà phê moka tám cạnh, hộp bánh mì tráng men, bếp lò gang kiểu Aga, gạch men xanh trắng kiểu Delft) để làm nhà, đồ đạc cho các phòng còn thiếu chất | mới | Chủ dự án nhờ tìm. Vùng 1 đã chốt nhà Việt (D-190); trộn đồ Tây vào bếp Việt dễ mất bản sắc. Hợp nhất là chỗ đồ Tây vốn có ở nhà Việt: gạch bông (I-724) vốn đến Việt Nam từ thời Pháp, ấm moka, hộp bánh quy thiếc (I-849) |
 | I-851 | 2026-12-04 | Phòng "biệt thự Pháp cũ kiểu Đà Lạt" cho một màn hoặc một vùng sau: sàn gạch bông Pháp, tủ bếp gỗ sơn trắng, lò sưởi, nồi gang tráng men đỏ làm nhà lớn, ấm moka làm nguồn xăng, hộp bánh mì tráng men làm nhà to | đang xét | Đồ Tây nhưng vẫn là nhà ở Việt Nam. Danh sách 20 vùng (regions.md) chưa có vùng nào kiểu này. Ngày 2026-12-04 có bản thử: nhà nhỏ ca men, nhà to hộp bánh mì men, nhà lớn nồi gang men đỏ, nguồn xăng ấm moka (game/public/art/nha-tay/), thêm một ô sàn gạch bông Pháp và một ô bếp lò gang chỉ để xem trong bảng so sánh. Nút "Bộ nhà" ở Cài đặt đổi vòng qua ba bộ. Claude xem ở màn 5: nổi rõ trên sàn gỗ sẫm, hơn bộ I-849 |
 | I-852 | 2026-12-04 | Gạch men xanh trắng vẽ tay kiểu Delft hoặc azulejo làm sàn của phòng tắm hay hành lang, thay gạch men ô nhỏ | mới | Hoa văn đậm có thể tranh mắt với quân (I-722): chỉ dùng bản rất nhạt. Cẩn thận màu xanh lam lẫn với nước và với phe Trong nhà |
@@ -505,7 +505,7 @@ Các ý nảy ra khi gom mọi màn hình của app vào một cây, tô màu th
 
 ### Mock màn hình app (vẽ ngày 2026-12-01)
 
-Các ý nảy ra khi vẽ bộ mock 26 màn hình cho app hoàn chỉnh. Trang: [Mock màn hình](html/mockup-app.html), bản gốc `doc/mockup-app.html`.
+Các ý nảy ra khi vẽ bộ mock 26 màn hình cho app hoàn chỉnh. Trang: [Mock màn hình](html/mockup-app.html), bản gốc `doc/art/mockup-app.html`.
 
 | Mã | Ngày | Ý tưởng | Trạng thái | Ghi chú |
 |---|---|---|---|---|
@@ -584,7 +584,7 @@ Làm rõ lại chỗ binh chủng. Bảng brainstorm: [brainstorm.html](html/bra
 
 ### Chi tiết binh chủng (ghi ngày 2026-11-14)
 
-Một file chi tiết về quân: binh chủng, vũ khí, khắc chế, thông số. File: [units.md](units.md). Các ý dưới đây nảy ra khi viết file đó.
+Một file chi tiết về quân: binh chủng, vũ khí, khắc chế, thông số. File: [thiet-ke/units.md](thiet-ke/units.md). Các ý dưới đây nảy ra khi viết file đó.
 
 | Mã | Ngày | Ý tưởng | Trạng thái | Ghi chú |
 |---|---|---|---|---|
@@ -602,7 +602,7 @@ Một file chi tiết về quân: binh chủng, vũ khí, khắc chế, thông s
 
 ### Đặc tính con vật cho bộ binh (ghi ngày 2026-11-14)
 
-Câu hỏi: nếu thêm đặc tính của con vật vào, chỉ cho bộ binh, thì sao. Chi tiết: [units.md](units.md), phần 12.
+Câu hỏi: nếu thêm đặc tính của con vật vào, chỉ cho bộ binh, thì sao. Chi tiết: [thiet-ke/units.md](thiet-ke/units.md), phần 12.
 
 | Mã | Ngày | Ý tưởng | Trạng thái | Ghi chú |
 |---|---|---|---|---|
@@ -618,7 +618,7 @@ Câu hỏi: nếu thêm đặc tính của con vật vào, chỉ cho bộ binh, 
 
 ### Con vật theo vùng (ghi ngày 2026-11-14)
 
-Liệt kê con vật cho từng vùng. Danh sách đầy đủ: [units.md](units.md) phần 13, bản xem: [units.html](html/units.html#con-vat-vung).
+Liệt kê con vật cho từng vùng. Danh sách đầy đủ: [thiet-ke/units.md](thiet-ke/units.md) phần 13, bản xem: [units.html](html/units.html#con-vat-vung).
 
 | Mã | Ngày | Ý tưởng | Trạng thái | Ghi chú |
 |---|---|---|---|---|
@@ -705,7 +705,7 @@ Khi xem chủ đề 15, chủ dự án bảo bỏ các ghi chú "Claude" và "ch
 
 ### Chỉ số đơn vị đợt đầu (ghi ngày 2026-11-15)
 
-Chi tiết: [chi-so-dot-dau.md](chi-so-dot-dau.md).
+Chi tiết: [thiet-ke/chi-so-dot-dau.md](thiet-ke/chi-so-dot-dau.md).
 
 | Mã | Ngày | Ý tưởng | Trạng thái | Ghi chú |
 |---|---|---|---|---|
@@ -742,7 +742,7 @@ Khi xem bảng chỉ số ở chủ đề 15 (Công 0, Thủ 0, phản đòn 100
 
 ### Vùng 1 chi tiết (ghi ngày 2026-11-15)
 
-Chi tiết: [vung-1.md](vung-1.md).
+Chi tiết: [thiet-ke/vung-1.md](thiet-ke/vung-1.md).
 
 | Mã | Ngày | Ý tưởng | Trạng thái | Ghi chú |
 |---|---|---|---|---|
@@ -1047,14 +1047,14 @@ Tài liệu nhiều lên, sắp không biết thông tin nằm ở trang nào.
 | I-731 | 2026-11-28 | Khung đánh nhau kiểu truyện tranh: hai ô tranh, chữ tượng thanh tiếng Việt thật to ("BÙM", "CHÍU", "ỐI"); con né được thì né lố kiểu phim hành động | mới | Dùng cho khung đánh nhau ngắn của I-226, nối I-219 |
 | I-732 | 2026-11-28 | Bảng dự báo sát thương có mặt con vật đổi nét theo kết quả: tự tin, lo, hoảng; nhìn mặt là biết đòn có lời không | mới | |
 | I-733 | 2026-11-28 | Giao diện làm từ đồ trong nhà: bảng thông tin là giấy note dán tủ lạnh, nút là nắp chai, lương thực là bánh quy, xăng là can nhựa nhỏ, menu là hộp bánh thiếc | mới | |
-| I-734 | 2026-11-28 | Mỗi vùng một bảng màu, nối thành dải màu của chuyến đi: nhà vàng ấm, công viên xanh tươi, đồng lúa vàng, rừng xanh đậm, hang tím tối, biển xanh lam, núi tuyết trắng lạnh, bãi rác xám ố, thành phố đêm đèn neon; nhìn màu là biết đã đi tới đâu | đang xét | Theo 20 vùng ở regions.md. Bản thử 2026-11-28 làm trong vùng 1: mỗi màn một phòng, một bảng màu (doc/hinh-anh-vung-1.md). Phần vùng 1 giữ theo D-190; các vùng sau còn xét |
+| I-734 | 2026-11-28 | Mỗi vùng một bảng màu, nối thành dải màu của chuyến đi: nhà vàng ấm, công viên xanh tươi, đồng lúa vàng, rừng xanh đậm, hang tím tối, biển xanh lam, núi tuyết trắng lạnh, bãi rác xám ố, thành phố đêm đèn neon; nhìn màu là biết đã đi tới đâu | đang xét | Theo 20 vùng ở regions.md. Bản thử 2026-11-28 làm trong vùng 1: mỗi màn một phòng, một bảng màu (doc/art/hinh-anh-vung-1.md). Phần vùng 1 giữ theo D-190; các vùng sau còn xét |
 | I-735 | 2026-11-28 | Góc nhìn chéo nhẹ từ trên xuống để thấy mặt con vật; đồ cao như tủ, ghế đặt ở mép bản đồ hoặc mờ đi khi có quân đứng sau, để không che ô | mới | |
 | I-736 | 2026-11-28 | Cử động nhỏ khi đứng yên (mèo liếm chân, kiến gãi râu) chỉ cho quân đang chọn, không chạy cho cả bàn | mới | Giữ tiết kiệm điện (D-115) |
 | I-737 | 2026-11-28 | Bóng đổ cho thấy độ cao: quân đứng trên bàn ghế (chỗ cao) có bóng dài hơn, máy bay có bóng tách xa dưới đất | mới | Đọc được địa hình cao thấp mà không cần chữ |
-| I-738 | 2026-11-28 | Tạo hình ban đầu cho quân bằng công cụ tạo hình AI theo một bộ prompt chung (phần phong cách chung, phần tránh, phần từng con), giữ seed hoặc hình mẫu để cả bộ cùng nét; thu về 48 điểm ảnh và đen trắng để thử độ dễ đọc | đang xét | Bộ prompt: [prompt-hinh-quan.md](prompt-hinh-quan.md) |
+| I-738 | 2026-11-28 | Tạo hình ban đầu cho quân bằng công cụ tạo hình AI theo một bộ prompt chung (phần phong cách chung, phần tránh, phần từng con), giữ seed hoặc hình mẫu để cả bộ cùng nét; thu về 48 điểm ảnh và đen trắng để thử độ dễ đọc | đang xét | Bộ prompt: [art/prompt-hinh-quan.md](art/prompt-hinh-quan.md) |
 | I-739 | 2026-11-28 | Quân đứng trên nhà thì vẽ nhỏ lại và lệch xuống dưới trái, để vẫn thấy nóc nhà và cờ chủ nhà | đã chốt | Có trong bản thử màn 1; nối I-730. Chốt giữ hướng ngày 2026-11-29 (D-190) |
 | I-740 | 2026-11-28 | Tạo hình quân bằng PixelLab theo bộ prompt (hình ra kiểu pixel art, không phải hình phẳng nét viền như prompt ghi). Lần đầu: mèo ra 16 con khác giống, khác màu xe; chuột ra 16 tư thế của cùng một con, dùng được làm bảng tư thế (đứng, bắn ná, bị đánh choáng, ngồi) | đang xét | Ảnh ở thư mục img/. Muốn các hình giống nhau thì tả kỹ bộ lông, màu xe và dùng một hình đã ưng làm hình mẫu; nối I-726, I-738. Ngày 2026-11-28 đã viết lại cả 11 prompt theo bài học này (phần nhân dạng cố định, phần tư thế riêng, thêm bản pixel art) |
-| I-741 | 2026-11-28 | Mỗi màn vùng 1 là một phòng có bộ hình riêng cho năm loại ô: bếp, phòng ăn, phòng khách, gara, gác mái, phòng ngủ, hành lang, phòng tắm, hiên sau, góc vườn; năm loại ô giữ cách nhận ra ở mọi phòng (sàn nhạt, thảm có hoa văn, gầm tối có mép đồ, đồ đạc có mặt trên và mặt trước, nước xanh lam) | đã chốt | Bản thử trong game; [Hình ảnh vùng 1](hinh-anh-vung-1.md). Nối I-724, I-734. Chốt giữ hướng ngày 2026-11-29 (D-190) |
+| I-741 | 2026-11-28 | Mỗi màn vùng 1 là một phòng có bộ hình riêng cho năm loại ô: bếp, phòng ăn, phòng khách, gara, gác mái, phòng ngủ, hành lang, phòng tắm, hiên sau, góc vườn; năm loại ô giữ cách nhận ra ở mọi phòng (sàn nhạt, thảm có hoa văn, gầm tối có mép đồ, đồ đạc có mặt trên và mặt trước, nước xanh lam) | đã chốt | Bản thử trong game; [Hình ảnh vùng 1](art/hinh-anh-vung-1.md). Nối I-724, I-734. Chốt giữ hướng ngày 2026-11-29 (D-190) |
 | I-742 | 2026-11-28 | Ánh sáng kể chuyện theo màn: màn 6 phủ ánh đêm xanh nhạt, màn 7 mất điện phủ tối có quầng đèn pin quanh quân mình, gác mái hơi tối; lớp tối chỉ phủ nền, quân vẽ trên nên vẫn rõ | đã chốt | Bản thử trong game. Nối I-729. Chốt giữ hướng ngày 2026-11-29 (D-190) |
 | I-743 | 2026-11-28 | Nhà vùng 1 là đồ trong nhà: nhà nhỏ thùng các-tông, nhà to hộp giày, nhà lớn nồi cơm điện (kho cơm, hợp chuyện "bát cơm trống trơn"), nguồn xăng chai dầu ăn | đã chốt | Bản thử trong game. Hình nhà không mang màu phe, chủ nhà hiện bằng cờ (I-730). Chốt giữ hướng ngày 2026-11-29 (D-190) |
 | I-744 | 2026-11-28 | Thảm không bao giờ dùng màu xanh lam, để không lẫn với nước; gầm không dùng thùng các-tông, để không lẫn với nhà nhỏ | đã chốt | Rút ra khi chạy thử: thảm lông xanh nhạt phòng ngủ trông như vũng nước. Đã sửa: phòng ngủ thảm hồng, phòng tắm thảm xanh lá. Chốt giữ hướng ngày 2026-11-29 (D-190) |

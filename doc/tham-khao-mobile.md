@@ -1,6 +1,6 @@
 # Tham khảo game mobile: nâng cấp, độ khó, cày
 
-**Trạng thái:** tra ngày 2026-11-15 để chuẩn bị cho trang [Nâng cấp](nang-cap.md) (D-076). Chỉ tham khảo cơ chế, không chép nội dung (D-008). Phần lớn nguồn là wiki của người chơi và trang hướng dẫn; số liệu có thể đã đổi theo bản cập nhật. Chỗ nào là hiểu biết chung chưa kiểm được nguồn thì ghi rõ.
+**Trạng thái:** tra ngày 2026-11-15 để chuẩn bị cho trang [Nâng cấp](thiet-ke/nang-cap.md) (D-076). Chỉ tham khảo cơ chế, không chép nội dung (D-008). Phần lớn nguồn là wiki của người chơi và trang hướng dẫn; số liệu có thể đã đổi theo bản cập nhật. Chỗ nào là hiểu biết chung chưa kiểm được nguồn thì ghi rõ.
 
 Các game tra: Fire Emblem Heroes (chiến thuật theo lượt, gần thể loại mình nhất), Langrisser Mobile (chiến thuật theo lượt, có khắc chế binh chủng), Arknights (thủ thành, rất nổi về cách cày), Kingdom Rush (thủ thành, mua một lần, không thể lực), AFK Arena và AFK Journey (treo máy), Epic Seven, Blue Archive (nhập vai sưu tầm).
 
@@ -52,7 +52,7 @@ Ghi chú: thể lực hồi theo thời gian (ví dụ Arknights khoảng 1 đi�
 
 Đây là đề xuất, chưa chốt; ghi ở sổ ý tưởng I-539 đến I-544. Nguyên tắc: lấy ít hệ thống, mỗi cái có lý do, để người chơi điện thoại không bị ngợp.
 
-**Nâng cấp quân mình** (thêm vào trang [Nâng cấp](nang-cap.md)):
+**Nâng cấp quân mình** (thêm vào trang [Nâng cấp](thiet-ke/nang-cap.md)):
 
 - Giữ **cấp binh chủng** 1 đến 10 (I-535).
 - Thêm **thăng hạng ở cấp 4 và cấp 7**, kiểu Langrisser: đến mốc thì chọn một trong hai nhánh cho binh chủng đó, ví dụ bộ binh "đông hơn" hay "lì hơn" (I-416). Cần một nguyên liệu hiếm rơi từ màn Khó (I-539).

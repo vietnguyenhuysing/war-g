@@ -1,6 +1,6 @@
 // Dữ liệu luật (D-032: mọi số cấu hình được).
-// Loài và bảng khắc chế sinh từ doc/chi-so-dot-dau.md bằng tools/gen-game-data.js.
-// Địa hình lấy từ doc/units.md phần 7, công trình từ doc/cong-trinh.md phần 2.
+// Loài và bảng khắc chế sinh từ doc/thiet-ke/chi-so-dot-dau.md bằng tools/gen-game-data.js.
+// Địa hình lấy từ doc/thiet-ke/units.md phần 7, công trình từ doc/thiet-ke/cong-trinh.md phần 2.
 import raw from '../data/units.json';
 
 export type Side = 'trong-nha' | 'ngoai-vuon';
@@ -43,7 +43,7 @@ export interface Species {
   cho?: number; // máy bay vận chuyển: chở được mấy đơn vị bộ binh (D-144)
 }
 
-// Trùm không có thẻ ở trang Chỉ số đơn vị: số lấy từ doc/vung-1.md (Gấu mèo đầu đàn, D-066, D-067, D-068; Công và Thủ là đề xuất)
+// Trùm không có thẻ ở trang Chỉ số đơn vị: số lấy từ doc/thiet-ke/vung-1.md (Gấu mèo đầu đàn, D-066, D-067, D-068; Công và Thủ là đề xuất)
 export const BOSSES: Species[] = [{
   id: 'gau-meo-dau-dan', name: 'Gấu mèo đầu đàn', icon: '🦝', side: 'ngoai-vuon', kind: 'Xe tăng', con: 3, mauCon: 250, cong: 60, thu: 30, buoc: 0, ne: 0, giamNe: 30,
   phan: 100, xuyen: 20, tam: 1, nhin: 2, kieuDi: 'Xích', nhanThuO: true, chiemNha: false, gia: 20000, xang: 0, coTuMan: 10,
@@ -71,7 +71,7 @@ export const TERRAIN: Record<TerrainId, TerrainDef> = {
   nuoc: { name: 'Nước', cost: { Chân: 2, Bánh: null, Xích: null, Bay: 1 }, thu: 0 },
 };
 
-// Công trình (doc/cong-trinh.md phần 2; số là đề xuất)
+// Công trình (doc/thiet-ke/cong-trinh.md phần 2; số là đề xuất)
 export type BuildingKind = 'nho' | 'to' | 'lon' | 'xang';
 export interface BuildingDef { name: string; icon: string; hp: number; food: number; fuel: number; thu: number; heal: number; build: boolean }
 export const BUILDING: Record<BuildingKind, BuildingDef> = {

@@ -15,6 +15,7 @@ Cách ghi: mỗi lần làm xong hoặc chốt một việc thì thêm dòng và
 
 **Tài liệu**
 - Changelog này, và quy tắc cập nhật nó mỗi lần xong việc.
+- Chia thư mục tài liệu (D-216): thiết kế game vào doc/thiet-ke/, hình ảnh vào doc/art/; thanh liên kết có nhóm Hình ảnh riêng. Tên các trang đọc không đổi.
 
 ## 2026-12-03
 

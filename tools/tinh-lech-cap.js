@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Ước lượng sức mạnh quân mình so với địch khi địch cao hơn vài cấp, có tính kỹ năng mang theo và nhánh thăng hạng
-// (doc/nang-cap.md, I-547). Sức mạnh = (Công x máu) theo cấp, nhân phần cộng của kỹ năng và nhánh. Chỉ là phép nhân, không giả lập trận.
+// (doc/thiet-ke/nang-cap.md, I-547). Sức mạnh = (Công x máu) theo cấp, nhân phần cộng của kỹ năng và nhánh. Chỉ là phép nhân, không giả lập trận.
 // Số kỹ năng là ước lượng: Răng sắc +5%/+8% Công, Da dày +5/+8 Thủ (với Thủ khoảng 15 thì bền hơn 6%/10%),
 // ô 3 Thổ địa khi đứng đúng ô (tính trung bình 5%), ô 4 kinh tế (tính 2-3%).
 //   node tools/tinh-lech-cap.js

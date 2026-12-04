@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Tính đường cấp của trang Nâng cấp (doc/nang-cap.md): nguyên liệu kiếm được qua từng vùng so với nguyên liệu cần
+// Tính đường cấp của trang Nâng cấp (doc/thiet-ke/nang-cap.md): nguyên liệu kiếm được qua từng vùng so với nguyên liệu cần
 // để năm binh chủng cùng đạt cấp của địch. Chỉ là phép cộng, không giả lập trận.
 //   node tools/tinh-cap.js
 'use strict';

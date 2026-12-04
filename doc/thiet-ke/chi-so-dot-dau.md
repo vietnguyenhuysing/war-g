@@ -2,7 +2,7 @@
 
 **Trạng thái:** thuật ngữ và đội hình hai phe đã chốt (D-041, D-042). Mọi con số là đề xuất, chưa chốt; chúng nằm trong file cấu hình khi code và sẽ đổi sau khi chơi thử (D-032). Viết ngày 2026-11-15.
 
-File này dùng cho các màn đầu: phe trong nhà (phe mình) đấu phe ngoài vườn. Các màn của vùng 1: [vung-1.md](vung-1.md). Nó thay phần số liệu của [units.md](units.md) cho đợt này; units.md vẫn là kho chung cho các binh chủng về sau. Số hiệu I-xxx trỏ về [ideas.md](ideas.md), D-xxx trỏ về [decisions.md](decisions.md).
+File này dùng cho các màn đầu: phe trong nhà (phe mình) đấu phe ngoài vườn. Các màn của vùng 1: [vung-1.md](vung-1.md). Nó thay phần số liệu của [units.md](units.md) cho đợt này; units.md vẫn là kho chung cho các binh chủng về sau. Số hiệu I-xxx trỏ về [../ideas.md](../ideas.md), D-xxx trỏ về [../decisions.md](../decisions.md).
 
 ## 1. Ba từ cần thống nhất (D-041)
 
@@ -195,7 +195,7 @@ Ví dụ 2b. Xe tăng mèo bắn chuột nấp trong nhà: xe tăng xuyên 20 n�
 
 Ví dụ 3. Vẹt trực thăng đủ 3 chiếc đánh xe tăng gấu mèo (Thủ gốc 20): 3 x 55 x 130% x 80% = **172**. Xe tăng mất gần nửa máu và không bắn lại được.
 
-Cách này là cách 3 ở [brainstorm.html](html/brainstorm.html) chủ đề 15 (I-394), viết lại theo cá thể để mỗi đơn vị có Công và Thủ của riêng nó. So với "Công trừ Thủ" (cách 2): Thủ là phần trăm nên đòn không bao giờ về 0 vì một chút Thủ, và +10% Công luôn là +10% sát thương với mọi mục tiêu.
+Cách này là cách 3 ở [brainstorm.html](../html/brainstorm.html) chủ đề 15 (I-394), viết lại theo cá thể để mỗi đơn vị có Công và Thủ của riêng nó. So với "Công trừ Thủ" (cách 2): Thủ là phần trăm nên đòn không bao giờ về 0 vì một chút Thủ, và +10% Công luôn là +10% sát thương với mọi mục tiêu.
 
 ## 5. Bảng khắc chế (phần trăm)
 
@@ -308,7 +308,7 @@ Lợi thế của từng binh chủng:
 
 Điểm cần để ý khi chơi thử:
 
-- **Game gốc thì sao:** cùng phép đo cho Advance Wars 2 ở trang [Tham khảo](reference/README.md) phần 4. Dáng giống nhau (bộ binh hời nhất theo giá, quân nặng kém hời), khác lớn nhất là xe jeep của mình gánh cả việc của xe phòng không (I-521).
+- **Game gốc thì sao:** cùng phép đo cho Advance Wars 2 ở trang [Tham khảo](../reference/README.md) phần 4. Dáng giống nhau (bộ binh hời nhất theo giá, quân nặng kém hời), khác lớn nhất là xe jeep của mình gánh cả việc của xe phòng không (I-521).
 - **Chó mạnh toàn diện** (I-519): đánh trước thắng 4 trên 5 loài địch; bị đánh trước thì chỉ thua gấu mèo. Sóc chỉ hơn chó ở 3 bước đi, mà giả lập này không có bản đồ nên chưa thấy được. Nếu chơi thử thấy chó quá dễ dùng thì xem lại.
 - **Vẹt nhỏ đắt và mỏng nhất theo giá** (I-520), nhưng là lời giải chính cho gấu mèo (đánh không bị trả, 100%). Giá 7.000 lương thực + 20 xăng làm người chơi phải cân nhắc trước khi gọi, giữ như vậy.
 - **Kiến thua cả chim sẻ** khi đánh tay đôi (6%): đúng ý, kiến mạnh nhờ đông và rẻ, không nhờ đánh tay đôi.
@@ -333,7 +333,7 @@ Lợi thế của từng binh chủng:
 
 ## 10. Chỗ khác với tài liệu cũ
 
-Đội hình mới đổi vai của một số loài so với bản nháp loài theo vùng ([units.md](units.md) phần 13 và các file trong [animals/](animals/README.md)). Hai chỗ đó chưa sửa theo:
+Đội hình mới đổi vai của một số loài so với bản nháp loài theo vùng ([units.md](units.md) phần 13 và các file trong [animals/](../animals/README.md)). Hai chỗ đó chưa sửa theo:
 
 | Loài | Bản nháp cũ | Nay (D-042) |
 |---|---|---|

@@ -1,6 +1,6 @@
 # Gameplay
 
-**Trạng thái: bản nháp, chưa chốt.** Viết ngày 2026-11-12 theo yêu cầu (I-144 trong [ideas.md](ideas.md)): gameplay dựa theo game tham khảo, điều chỉnh cho mobile.
+**Trạng thái: bản nháp, chưa chốt.** Viết ngày 2026-11-12 theo yêu cầu (I-144 trong [../ideas.md](../ideas.md)): gameplay dựa theo game tham khảo, điều chỉnh cho mobile.
 
 Mọi con số trong file này là số khởi điểm để làm prototype. Chúng sẽ đổi sau khi chơi thử.
 

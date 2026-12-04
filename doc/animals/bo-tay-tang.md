@@ -14,7 +14,7 @@ status: nhap
 
 > "Lạnh à? Ta mặc sẵn áo lông rồi."
 
-**Trạng thái: nháp, chưa chốt.** Con vật chỉ là hình ảnh (D-035): chỉ số nằm ở binh chủng, xem [units.md](../units.md) phần 5. File này không ghi chỉ số để khỏi lệch (I-381).
+**Trạng thái: nháp, chưa chốt.** Con vật chỉ là hình ảnh (D-035): chỉ số nằm ở binh chủng, xem [units.md](../thiet-ke/units.md) phần 5. File này không ghi chỉ số để khỏi lệch (I-381).
 
 ## Tóm tắt
 

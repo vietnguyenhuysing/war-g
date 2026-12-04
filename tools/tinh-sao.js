@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Tính bảng sao của trang Nâng cấp (doc/nang-cap.md, I-570): mỗi vùng người chơi có bao nhiêu sao, lên cấp mấy,
+// Tính bảng sao của trang Nâng cấp (doc/thiet-ke/nang-cap.md, I-570): mỗi vùng người chơi có bao nhiêu sao, lên cấp mấy,
 // và bao giờ thì nâng đầy bảng ô. Ba kiểu người chơi: chỉ thắng Dễ (1 sao mỗi màn), thắng Dễ và Thường (2), thắng cả ba (3).
 // Chỉ là phép cộng, không giả lập trận.
 //   node tools/tinh-sao.js

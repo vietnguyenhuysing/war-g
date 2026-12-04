@@ -26,27 +26,27 @@ const PAGES = [
   ['ideas.md', 'ideas.html'],
   ['decisions.md', 'decisions.html'],
   ['design-principles.md', 'design-principles.html'],
-  ['game-design.md', 'game-design.html'],
-  ['gameplay.md', 'gameplay.html'],
-  ['regions.md', 'regions.html'],
+  ['thiet-ke/game-design.md', 'game-design.html'],
+  ['thiet-ke/gameplay.md', 'gameplay.html'],
+  ['thiet-ke/regions.md', 'regions.html'],
   ['roadmap.md', 'roadmap.html'],
-  ['chi-so-dot-dau.md', 'chi-so-dot-dau.html'],
-  ['can-bang.md', 'can-bang.html'],
-  ['do-kho.md', 'do-kho.html'],
-  ['may-danh.md', 'may-danh.html'],
+  ['thiet-ke/chi-so-dot-dau.md', 'chi-so-dot-dau.html'],
+  ['thiet-ke/can-bang.md', 'can-bang.html'],
+  ['thiet-ke/do-kho.md', 'do-kho.html'],
+  ['thiet-ke/may-danh.md', 'may-danh.html'],
   ['choi-thu.md', 'choi-thu.html'],
-  ['vung-1.md', 'vung-1.html'],
-  ['cong-trinh.md', 'cong-trinh.html'],
-  ['nang-cap.md', 'nang-cap.html'],
+  ['thiet-ke/vung-1.md', 'vung-1.html'],
+  ['thiet-ke/cong-trinh.md', 'cong-trinh.html'],
+  ['thiet-ke/nang-cap.md', 'nang-cap.html'],
   ['reference/README.md', 'reference.html'],
   ['tham-khao-mobile.md', 'tham-khao-mobile.html'],
   ['toi-uu-mobile.md', 'toi-uu-mobile.html'],
-  ['prompt-hinh-quan.md', 'prompt-hinh-quan.html'],
-  ['thiet-ke-art.md', 'thiet-ke-art.html'],
-  ['quy-chuan-art.md', 'quy-chuan-art.html'],
-  ['cong-cu-art.md', 'cong-cu-art.html'],
-  ['hinh-anh-vung-1.md', 'hinh-anh-vung-1.html'],
-  ['so-do-man-hinh.md', 'so-do-man-hinh.html'],
+  ['art/prompt-hinh-quan.md', 'prompt-hinh-quan.html'],
+  ['art/thiet-ke-art.md', 'thiet-ke-art.html'],
+  ['art/quy-chuan-art.md', 'quy-chuan-art.html'],
+  ['art/cong-cu-art.md', 'cong-cu-art.html'],
+  ['art/hinh-anh-vung-1.md', 'hinh-anh-vung-1.html'],
+  ['art/so-do-man-hinh.md', 'so-do-man-hinh.html'],
 ];
 
 const STATUS = {
@@ -160,7 +160,7 @@ function list(lines, ctx) {
   return html;
 }
 
-// ---------- Sơ đồ màn hình (doc/so-do-man-hinh.md) ----------
+// ---------- Sơ đồ màn hình (doc/art/so-do-man-hinh.md) ----------
 // Mỗi mục danh sách viết: "Tên · mốc · ghi chú". Mốc quyết định màu ô: "đã có", "sớm", "phase 4", "phase 6",
 // "phase 7", "phase 8", "vùng 2" (khi có vùng 2). Ghi chú có thể bỏ trống.
 const MOC = [
@@ -433,13 +433,13 @@ if (fs.existsSync(bs)) {
   if (bsHtml.includes('<!--lc-cards-->')) {
     const html = stat.cardsHtml();
     bsHtml = bsHtml.replace(/<!--lc-cards-->[\s\S]*?<!--\/lc-cards-->/,
-      () => '<!--lc-cards--><!-- Sinh từ bảng thẻ trong doc/chi-so-dot-dau.md bằng tools/gen-doc-html.js. Đừng sửa tay. -->\n<style>' + stat.CARD_CSS + '</style>\n' + html + '\n<!--/lc-cards-->');
+      () => '<!--lc-cards--><!-- Sinh từ bảng thẻ trong doc/thiet-ke/chi-so-dot-dau.md bằng tools/gen-doc-html.js. Đừng sửa tay. -->\n<style>' + stat.CARD_CSS + '</style>\n' + html + '\n<!--/lc-cards-->');
   }
   fs.writeFileSync(bs, links.finish(bsHtml, 'brainstorm.html'));
   console.log('updated doc/html/brainstorm.html');
 }
 
-// Trang mock màn hình app: bản gốc viết tay doc/mockup-app.html, nhúng hình tạm của game (I-820)
+// Trang mock màn hình app: bản gốc viết tay doc/art/mockup-app.html, nhúng hình tạm của game (I-820)
 require('./gen-mockup-html.js');
 
 // ---------- Dữ liệu cho ô tìm kiếm chung (search-index.js) ----------

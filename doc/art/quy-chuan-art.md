@@ -49,7 +49,7 @@ Mỗi khối gồm: nét vẽ chung, phe, nhân dạng, xe, tư thế đứng, �
 
 ### Kiến · Trong nhà, bộ binh
 
-![Kiến](../game/public/art/kien.svg)
+![Kiến](../../game/public/art/kien.svg)
 
 Mã file: `kien`. Nhân dạng: kiến đỏ nâu sẫm, ba đốt rõ, mắt trắng to tròn; mũ nắp chai xanh dương có mép răng cưa, hai râu chui qua lỗ trên mũ; ba lô xanh dương nhỏ; súng đồ chơi xám đầu cam. Ba con giống hệt nhau, con đầu to hơn. [Hình mẫu](art-mau/kien.png)
 
@@ -76,7 +76,7 @@ AVOID: realistic, photo, 3d render, gradient mesh, painterly, pixel art, gore, b
 
 ### Chuột cống · Ngoài vườn, bộ binh
 
-![Chuột cống](../game/public/art/chuot-cong.svg)
+![Chuột cống](../../game/public/art/chuot-cong.svg)
 
 Mã file: `chuot-cong`. Nhân dạng: chuột lông xám đậm, bụng xám nhạt, tai tròn to lòng hồng, mũi hồng, đuôi dài hồng; mắt đen, một bên mày nhướng; răng cửa trắng lộ khi cười nhếch mép; mũ lon thiếc móp có chiếc lá xanh cắm trên; khăn xanh lá quàng cổ; ná cao su gỗ. [Hình mẫu](art-mau/chuot-cong.png)
 
@@ -103,7 +103,7 @@ AVOID: realistic, photo, 3d render, gradient mesh, painterly, pixel art, gore, b
 
 ### Chó · Trong nhà, xe jeep
 
-![Chó](../game/public/art/cho.svg)
+![Chó](../../game/public/art/cho.svg)
 
 Mã file: `cho`. Nhân dạng: chó nhỏ lông vàng nâu, mõm và ngực trắng, tai cụp nâu sẫm, mắt nâu, lưỡi hồng; không đội mũ, đeo kính bảo hộ trên trán; khăn xanh dương. Xe máy đồ chơi vỏ nhựa xanh dương bóng, bánh đen to, súng bắn nước trong suốt bình nước xanh nhạt. [Hình mẫu](art-mau/cho.png)
 
@@ -130,7 +130,7 @@ AVOID: realistic, photo, 3d render, gradient mesh, painterly, pixel art, gore, b
 
 ### Sóc · Ngoài vườn, xe jeep
 
-![Sóc](../game/public/art/soc.svg)
+![Sóc](../../game/public/art/soc.svg)
 
 Mã file: `soc`. Nhân dạng: sóc lông cam nâu, bụng kem, đuôi to xù cam có chóp sẫm, má phồng vì ngậm hạt, mắt đen to; không đội mũ; khăn xanh lá. Xe scooter đồ chơi cũ màu xanh lá bạc, dán băng keo xám, bánh nắp chai, tháp ná bắn hạt dẻ phía trước, giỏ hạt phía sau. [Hình mẫu](art-mau/soc.png)
 
@@ -158,7 +158,7 @@ AVOID: realistic, photo, 3d render, gradient mesh, painterly, pixel art, gore, b
 
 ### Mèo · Trong nhà, xe tăng
 
-![Mèo](../game/public/art/meo.svg)
+![Mèo](../../game/public/art/meo.svg)
 
 Mã file: `meo`. Nhân dạng: mèo mướp cam, vằn cam sẫm trên lưng và đuôi, mõm, ngực và bốn chân trắng, mắt xanh lá lim dim, mũi hồng; không đội mũ; vòng cổ xanh dương có chuông vàng nhỏ. Robot hút bụi tròn, vỏ xanh dương bóng, vòng cản trắng, pháo xám ngắn phía trước, hai chổi đen hai bên. Tay cầm game màu trắng. [Hình mẫu](art-mau/meo.png)
 
@@ -186,7 +186,7 @@ AVOID: realistic, photo, 3d render, gradient mesh, painterly, pixel art, gore, b
 
 ### Gấu mèo · Ngoài vườn, xe tăng
 
-![Gấu mèo](../game/public/art/gau-meo.svg)
+![Gấu mèo](../../game/public/art/gau-meo.svg)
 
 Mã file: `gau-meo`. Nhân dạng: gấu mèo lông xám, mặt nạ đen quanh mắt, mõm trắng, đuôi khoanh xám đen, bàn tay đen; kính hàn đẩy lên trán (không đội mũ khác); khăn xanh lá; cầm cờ lê bạc. Xe là thùng rác kim loại xám móp sơn vá xanh lá, bánh xích bằng dây thun, ống pháo bằng lõi giấy vệ sinh, dán băng keo, vỏ chuối dính một bên. [Hình mẫu](art-mau/gau-meo.png)
 
@@ -215,7 +215,7 @@ AVOID: realistic, photo, 3d render, gradient mesh, painterly, pixel art, gore, b
 
 ### Vẹt nhỏ · Trong nhà, trực thăng
 
-![Vẹt nhỏ](../game/public/art/vet.svg)
+![Vẹt nhỏ](../../game/public/art/vet.svg)
 
 Mã file: `vet`. Nhân dạng: vẹt yến phụng lông xanh lá tươi, mặt vàng, vằn đen mảnh sau đầu, mỏ cong màu kem, mắt đen; tai nghe phi công xanh dương, không đội mũ khác. Trực thăng làm từ quạt bàn nhỏ vỏ xanh dương, cánh quạt trắng làm cánh quạt trên, súng máy đồ chơi xám dưới mũi. [Hình mẫu](art-mau/vet.png)
 
@@ -243,7 +243,7 @@ AVOID: realistic, photo, 3d render, gradient mesh, painterly, pixel art, gore, b
 
 ### Chim sẻ · Ngoài vườn, trực thăng
 
-![Chim sẻ](../game/public/art/chim-se.svg)
+![Chim sẻ](../../game/public/art/chim-se.svg)
 
 Mã file: `chim-se`. Nhân dạng: chim sẻ nhỏ lông nâu, cánh có vằn nâu sẫm, má trắng, mảng đen dưới mỏ, mỏ ngắn xám, mắt đen; mỗi con một khăn xanh lá nhỏ, không đội mũ. Ba con giống hệt nhau. Tàu lượn gấp từ giấy báo cũ, cánh dán băng keo, cánh quạt làm từ ống hút gập. [Hình mẫu](art-mau/chim-se.png)
 
@@ -271,7 +271,7 @@ AVOID: realistic, photo, 3d render, gradient mesh, painterly, pixel art, gore, b
 
 ### Bồ câu · Trong nhà, máy bay vận chuyển
 
-![Bồ câu](../game/public/art/bo-cau.svg)
+![Bồ câu](../../game/public/art/bo-cau.svg)
 
 Mã file: `bo-cau`. Nhân dạng: bồ câu xám tròn, cổ ánh tím xanh lục, hai vằn đen trên cánh, mắt cam, mỏ xám có mấu trắng; kính phi công tròn, khăn quàng xanh dương, không đội mũ. Máy bay xốp trắng, đầu cánh xanh dương, cánh quạt nhựa đỏ, ghế chở nhỏ có dây an toàn phía sau. [Hình mẫu](art-mau/bo-cau.png)
 
@@ -298,7 +298,7 @@ AVOID: realistic, photo, 3d render, gradient mesh, painterly, pixel art, gore, b
 
 ### Ngỗng · Ngoài vườn, máy bay vận chuyển
 
-![Ngỗng](../game/public/art/ngong.svg)
+![Ngỗng](../../game/public/art/ngong.svg)
 
 Mã file: `ngong`. Nhân dạng: ngỗng trắng, mỏ và chân cam, mày cau giận, mắt xanh đen nhỏ; khăn xanh lá, không đội mũ. Máy bay làm từ thùng các-tông nâu, cánh dán băng keo xám, cánh quạt bằng nắp chai, thùng hàng trống buộc dây phía sau. [Hình mẫu](art-mau/ngong.png)
 
@@ -324,7 +324,7 @@ AVOID: realistic, photo, 3d render, gradient mesh, painterly, pixel art, gore, b
 
 ### Gấu mèo đầu đàn · Ngoài vườn, trùm vùng 1
 
-![Gấu mèo đầu đàn](../game/public/art/gau-meo-dau-dan.svg)
+![Gấu mèo đầu đàn](../../game/public/art/gau-meo-dau-dan.svg)
 
 Mã file: `gau-meo-dau-dan`. Nhân dạng: như gấu mèo thường (lông xám, mặt nạ đen, đuôi khoanh) nhưng to và béo hơn; vương miện làm từ lon cá ngừ vàng; áo choàng xanh lá làm từ túi ni-lông rách; cầm đùi gà như quyền trượng. [Hình mẫu](art-mau/gau-meo-dau-dan.png)
 
@@ -461,7 +461,7 @@ Bốn khối dưới đây là prompt của **bộ đang dùng**.
 
 ### Nhà nhỏ
 
-![Nhà nhỏ](../game/public/art/nha-nho.svg)
+![Nhà nhỏ](../../game/public/art/nha-nho.svg)
 
 Mã file: `nha-nho`.
 
@@ -478,7 +478,7 @@ AVOID: realistic, photo, 3d render, pixel art, characters, animals, flags, text,
 
 ### Nhà to
 
-![Nhà to](../game/public/art/nha-to.svg)
+![Nhà to](../../game/public/art/nha-to.svg)
 
 Mã file: `nha-to`.
 
@@ -495,7 +495,7 @@ AVOID: realistic, photo, 3d render, pixel art, characters, animals, flags, text,
 
 ### Nhà lớn
 
-![Nhà lớn](../game/public/art/nha-lon.svg)
+![Nhà lớn](../../game/public/art/nha-lon.svg)
 
 Mã file: `nha-lon`.
 
@@ -512,7 +512,7 @@ AVOID: realistic, photo, 3d render, pixel art, characters, animals, flags, text,
 
 ### Nguồn xăng
 
-![Nguồn xăng](../game/public/art/nha-xang.svg)
+![Nguồn xăng](../../game/public/art/nha-xang.svg)
 
 Mã file: `nha-xang`.
 

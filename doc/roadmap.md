@@ -2,7 +2,7 @@
 
 **Trạng thái: bản nháp 3, chia theo phase, chưa chốt.** Đề xuất ngày 2026-11-13 (ý tưởng I-204 trong [ideas.md](ideas.md)), theo yêu cầu: làm theo phase, không làm hết một lần (D-015).
 
-Nội dung của từng phần thiết kế: [game-design.md](game-design.md).
+Nội dung của từng phần thiết kế: [thiet-ke/game-design.md](thiet-ke/game-design.md).
 
 ## Đang làm: core game (D-112, bắt đầu 2026-11-17)
 
@@ -113,10 +113,10 @@ Chưa có trong bản này (D-112): máy bay vận chuyển chở quân, xăng t
 
 | Phase | Tên | Làm gì | Chơi thử được gì | Câu hỏi phải trả lời |
 |---|---|---|---|---|
-| 0 | Lõi đánh nhau | Bản đồ dọc ô vuông, 4 binh chủng của prototype (bộ binh súng, bộ binh chống giáp, xe tăng, máy bay; hình gợi ý là kiến, chó, mèo, bồ câu, xem [units.md](units.md) phần 3), di chuyển, tấn công, đổi lượt. Hình khối, hai người chơi chung máy | Một trận đánh trên một bản đồ | Đánh nhau có vui không? |
+| 0 | Lõi đánh nhau | Bản đồ dọc ô vuông, 4 binh chủng của prototype (bộ binh súng, bộ binh chống giáp, xe tăng, máy bay; hình gợi ý là kiến, chó, mèo, bồ câu, xem [thiet-ke/units.md](thiet-ke/units.md) phần 3), di chuyển, tấn công, đổi lượt. Hình khối, hai người chơi chung máy | Một trận đánh trên một bản đồ | Đánh nhau có vui không? |
 | 1 | Một ván trọn vẹn | Bảng khả năng (không, yếu, mạnh), công, thủ, máu, địa hình, nhà chính và nhà thường có thanh máu, lương thực, gọi quân, thắng bằng chiếm cứ điểm | Một ván từ đầu tới lúc phân thắng thua | Ván có nhịp không, có kéo lê không? |
 | 2 | Đấu với máy | Đối thủ máy, bố trí đầu màn, chọn loài mang vào màn | Một người chơi được một mình | Máy có đủ khôn để ván còn thú vị không? |
-| 3 | Vùng 1 | Công cụ dựng màn, 10 màn (D-046, [vung-1.md](vung-1.md)), phe địch, hướng dẫn trong màn, tự lưu, chấm sao | Cả vùng 1 từ màn 1 tới màn trùm | Người mới có tự học được cách chơi không? |
+| 3 | Vùng 1 | Công cụ dựng màn, 10 màn (D-046, [thiet-ke/vung-1.md](thiet-ke/vung-1.md)), phe địch, hướng dẫn trong màn, tự lưu, chấm sao | Cả vùng 1 từ màn 1 tới màn trùm | Người mới có tự học được cách chơi không? |
 | 4 | Hình và tiếng | Hình động vật nhân hoá hơi bựa, hiệu ứng, âm thanh, giao diện | Vùng 1 với hình và tiếng thật | Nhìn một ảnh có nhận ra game mình không? |
 | 5 | Mở rộng luật | Nhà cứu thương, nhà phòng thủ, item phụ trợ, xăng | Vài màn dùng nhà mới và item | Luật mới có thêm lựa chọn hay chỉ thêm rối? |
 | 6 | Giữ chân, lớp 1 | Thưởng qua màn, cường hoá, shop bằng tiền thắng trận, nhiệm vụ, chơi lại và skip màn đã thắng | Vòng lặp chơi, nhận thưởng, mạnh lên, chơi tiếp | Người chơi có lý do mở game lại không? |

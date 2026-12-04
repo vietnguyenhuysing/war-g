@@ -14,7 +14,7 @@ status: nhap
 
 > "Ta không chạy trốn. Ta chạy trước."
 
-**Trạng thái: nháp, chưa chốt.** Con vật chỉ là hình ảnh (D-035): chỉ số nằm ở binh chủng, xem [units.md](../units.md) phần 5. File này không ghi chỉ số để khỏi lệch (I-381).
+**Trạng thái: nháp, chưa chốt.** Con vật chỉ là hình ảnh (D-035): chỉ số nằm ở binh chủng, xem [units.md](../thiet-ke/units.md) phần 5. File này không ghi chỉ số để khỏi lệch (I-381).
 
 ## Tóm tắt
 
@@ -72,7 +72,7 @@ Danh sách chuẩn ở [README](README.md). Cột "Phần chung" vẽ một lầ
 
 Không áp dụng: mèo chỉ làm xe trinh sát và xe tăng, và mỗi loài giữ cố định binh chủng của nó (D-037), nên mèo không bao giờ làm bộ binh.
 
-Hàng đặc tính leo trèo nháp trước đây của mèo (đồ đạc tốn 1 bước như sàn, không xuống nước) vẫn ghi ở [units.md](../units.md) phần 12. Gợi ý chuyển sang các loài vốn biết leo: thạch sùng, nhện, tắc kè hoa, khỉ (I-388).
+Hàng đặc tính leo trèo nháp trước đây của mèo (đồ đạc tốn 1 bước như sàn, không xuống nước) vẫn ghi ở [units.md](../thiet-ke/units.md) phần 12. Gợi ý chuyển sang các loài vốn biết leo: thạch sùng, nhện, tắc kè hoa, khỉ (I-388).
 
 ## Vùng và cốt truyện
 

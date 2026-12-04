@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Sinh doc/html/mockup-app.html từ bản gốc doc/mockup-app.html (viết tay).
+// Sinh doc/html/mockup-app.html từ bản gốc doc/art/mockup-app.html (viết tay).
 // Bản gốc dùng hình tạm của game trong game/public/art/ qua class: a-kien, a-meo, a-nha-lon, a-gara-san, ...
 // (đường dẫn file bỏ ".svg", dấu "/" thành "-"). Lệnh này nhúng các hình đó vào trang thành CSS
 // (data URI) ở chỗ /*{{art-css}}*/, để trang mở được cả khi bấm đúp lẫn qua tools/serve-doc.js
@@ -14,7 +14,7 @@ const path = require('path');
 const links = require('./doc-links.js');
 
 const ROOT = path.resolve(__dirname, '..');
-const SRC = path.join(ROOT, 'doc', 'mockup-app.html');
+const SRC = path.join(ROOT, 'doc', 'art', 'mockup-app.html');
 const OUT = path.join(ROOT, 'doc', 'html', 'mockup-app.html');
 const ART = path.join(ROOT, 'game', 'public', 'art');
 
@@ -34,7 +34,7 @@ function build() {
   const css = svgFiles(ART).map(([name, p]) =>
     `.a-${name}{background-image:url("data:image/svg+xml;base64,${fs.readFileSync(p).toString('base64')}")}`).join('\n');
   html = html.replace('/*{{art-css}}*/', css);
-  html = html.replace('<!--{{nguon}}-->', '<!-- Sinh từ doc/mockup-app.html bằng: node tools/gen-mockup-html.js. Đừng sửa tay. -->');
+  html = html.replace('<!--{{nguon}}-->', '<!-- Sinh từ doc/art/mockup-app.html bằng: node tools/gen-mockup-html.js. Đừng sửa tay. -->');
   fs.writeFileSync(OUT, links.finish(html, 'mockup-app.html'));
   console.log('wrote doc/html/mockup-app.html');
 }

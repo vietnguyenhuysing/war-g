@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Sinh doc/html/units.html (bản xem bằng trình duyệt của doc/units.md).
+// Sinh doc/html/units.html (bản xem bằng trình duyệt của doc/thiet-ke/units.md).
 //
 //   node tools/gen-units-html.js
 //
@@ -1066,8 +1066,8 @@ ${animalRows}
   </section>
 
 ${faunaSection(esc)}  <footer>
-    <p>Bản xem bằng trình duyệt của <a href="units.md">units.md</a>. Nguồn số liệu là units.md: sửa số thì sửa cả hai file.</p>
-    <p>Liên quan: <a href="brainstorm.html#binh-chung-that">bảng brainstorm, chủ đề 14</a> · <a href="animals.html">thẻ từng con vật</a> · <a href="ideas.md">sổ ý tưởng</a> · <a href="decisions.md">nhật ký quyết định</a> · <a href="game-design.md">bản thiết kế tổng</a></p>
+    <p>Bản xem bằng trình duyệt của <a href="thiet-ke/units.md">units.md</a>. Nguồn số liệu là units.md: sửa số thì sửa cả hai file.</p>
+    <p>Liên quan: <a href="brainstorm.html#binh-chung-that">bảng brainstorm, chủ đề 14</a> · <a href="animals.html">thẻ từng con vật</a> · <a href="ideas.md">sổ ý tưởng</a> · <a href="decisions.md">nhật ký quyết định</a> · <a href="thiet-ke/game-design.md">bản thiết kế tổng</a></p>
   </footer>
 </div>
 

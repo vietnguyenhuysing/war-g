@@ -6,7 +6,7 @@ Bộ prompt để đưa vào công cụ tạo hình bằng AI (PixelLab, Midjour
 
 Prompt viết bằng tiếng Anh vì các công cụ tạo hình hiểu tiếng Anh tốt nhất. Mỗi prompt có lời giải thích tiếng Việt ở trên.
 
-Hướng hình ảnh theo các ý I-722 đến I-740 trong [Sổ ý tưởng](ideas.md): quân kiểu nhãn dán có viền trắng dày (I-725), hình phẳng nét viền đậm (I-726), hai phe khác nhau cả màu lẫn dáng (I-727), đồ nghề làm từ đồ gia dụng (I-205, I-378), bị hạ không chết thảm (I-383).
+Hướng hình ảnh theo các ý I-722 đến I-740 trong [Sổ ý tưởng](../ideas.md): quân kiểu nhãn dán có viền trắng dày (I-725), hình phẳng nét viền đậm (I-726), hai phe khác nhau cả màu lẫn dáng (I-727), đồ nghề làm từ đồ gia dụng (I-205, I-378), bị hạ không chết thảm (I-383).
 
 ## 1. Cách dùng
 

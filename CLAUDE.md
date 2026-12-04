@@ -13,6 +13,7 @@ Claude đồng thời đóng vai chuyên gia game design (chủ dự án yêu c�
 
 - Tài liệu của dự án (ý tưởng, lịch trình, thiết kế game, quyết định) đều đặt trong thư mục `doc/`.
 - `doc/README.md` là mục lục: thêm file mới vào `doc/` thì thêm một dòng vào mục lục.
+- Chia thư mục (D-216): `doc/thiet-ke/` cho thiết kế game (chỉ số, cân bằng, độ khó, máy đánh, màn, nâng cấp, vùng, binh chủng); `doc/art/` cho hình ảnh (thiết kế art, quy chuẩn và prompt, công cụ, hình mẫu, mock, sơ đồ màn hình); `doc/animals/` cho từng con vật. Sổ sách và cách làm (ý tưởng, quyết định, tổng quan, chơi thử, lịch) ở thẳng `doc/`. Tên trang HTML không đổi theo thư mục.
 - File md là bản gốc cho dev; chủ dự án đọc bản HTML trong `doc/html/` (D-043). Trang gốc để đọc là `doc/html/brainstorm.html`, mọi trang khác phải liên kết qua lại với nó.
 - Sửa md xong thì chạy `node tools/gen-doc-html.js` (và các script sinh units, animals nếu đụng tới) rồi commit cả md lẫn HTML. Thêm file md mới thì thêm nó vào `tools/gen-doc-html.js` và `tools/doc-links.js`.
 - Khi báo cho chủ dự án, trỏ tới trang HTML, không trỏ tới file md.

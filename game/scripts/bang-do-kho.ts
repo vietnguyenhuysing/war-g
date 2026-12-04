@@ -1,6 +1,6 @@
 // Bảng độ khó (D-186, D-195): giả lập từng màn, từng bản (Thường, Khó, Siêu khó) với "người chơi chuẩn", so với tỉ lệ thắng mục tiêu,
 // tỉ lệ hoà tối đa và số vòng tối đa của ván thắng,
-// ghi bảng vào doc/do-kho.md giữa hai dấu <!--ket-qua--> và <!--/ket-qua-->.
+// ghi bảng vào doc/thiet-ke/do-kho.md giữa hai dấu <!--ket-qua--> và <!--/ket-qua-->.
 //   cd game && npm run do-kho                  (mặc định màn 2 đến 10, 40 ván mỗi bản)
 //   cd game && npm run do-kho -- 4 5 --van=60   (chỉ chạy vài màn: các màn khác giữ dòng cũ trong bảng)
 //   cd game && npm run do-kho -- 4 5 --muc=2    (thử mọi bản ở một mức máy (D-187), chỉ in ra, không ghi vào trang)
@@ -93,10 +93,10 @@ for (const n of stages) {
 
 if (muc || tu || buoc) process.exit(0); // thử mức máy: không ghi vào trang
 // Ghi vào trang: chạy vài màn thì giữ dòng cũ của các màn khác
-const DOC = path.resolve(__dirname, '../../doc/do-kho.md');
+const DOC = path.resolve(__dirname, '../../doc/thiet-ke/do-kho.md');
 const doc = fs.readFileSync(DOC, 'utf8').replace(/\r\n/g, '\n');
 const a = doc.indexOf('<!--ket-qua-->'), b = doc.indexOf('<!--/ket-qua-->');
-if (a < 0 || b < 0) throw new Error('doc/do-kho.md thiếu dấu <!--ket-qua-->');
+if (a < 0 || b < 0) throw new Error('doc/thiet-ke/do-kho.md thiếu dấu <!--ket-qua-->');
 const old = new Map<string, string>();
 for (const l of doc.slice(a, b).split('\n')) { const c = l.match(/^\| (\d+) \| ([^|]+) \|/); if (c && l.split('|').length === 12) { /* dòng kiểu cũ (khác số cột) thì bỏ */ const t = TIERS.find(x => TIER_NAME[x] === c[2].trim()); if (t) old.set(`${c[1]}|${t}`, l); } }
 for (const r of rows) old.set(r.key, r.line);

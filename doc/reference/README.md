@@ -213,7 +213,7 @@ Game gốc không có số "tiền đầu màn" riêng. Đầu mỗi ngày, kể
 
 #### Hiệu quả theo giá, so với game mình (tính ngày 2026-11-15)
 
-Cùng phép đo như ở trang [Chỉ số đơn vị](../chi-so-dot-dau.md) phần 7: đòn trung bình khi đủ máu lên 13 loại quân trên bộ và trực thăng (loại không đánh được tính 0, mỗi đòn tối đa 100%), chia cho giá; và số đòn trung bình chịu được trước khi chết, chia cho giá. Chạy lại bằng tools/hieu-qua-game-goc.js.
+Cùng phép đo như ở trang [Chỉ số đơn vị](../thiet-ke/chi-so-dot-dau.md) phần 7: đòn trung bình khi đủ máu lên 13 loại quân trên bộ và trực thăng (loại không đánh được tính 0, mỗi đòn tối đa 100%), chia cho giá; và số đòn trung bình chịu được trước khi chết, chia cho giá. Chạy lại bằng tools/hieu-qua-game-goc.js.
 
 | Quân | Giá (G) | Đòn trung bình | Mỗi 1000 G | Số đòn chịu được mỗi 1000 G |
 |---|---|---|---|---|

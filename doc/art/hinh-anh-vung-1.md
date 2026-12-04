@@ -1,6 +1,6 @@
 # Hình ảnh vùng 1: Bí ẩn trong khu phố
 
-Thiết kế hình ảnh cho 10 màn của vùng 1. Hướng đã chốt ngày 2026-11-29 (D-190); màu, cỡ, độ tối vẫn chỉnh được sau khi chơi thử. Theo hướng ở các ý I-722 đến I-747 trong [Sổ ý tưởng](ideas.md); prompt tạo hình quân bằng AI ở trang [Prompt hình quân](prompt-hinh-quan.md).
+Thiết kế hình ảnh cho 10 màn của vùng 1. Hướng đã chốt ngày 2026-11-29 (D-190); màu, cỡ, độ tối vẫn chỉnh được sau khi chơi thử. Theo hướng ở các ý I-722 đến I-747 trong [Sổ ý tưởng](../ideas.md); prompt tạo hình quân bằng AI ở trang [Prompt hình quân](prompt-hinh-quan.md).
 
 Đã có bản thử trong game cho cả 10 màn: sàn và đồ đạc theo từng phòng, đủ 4 loại nhà, đủ 11 quân. Hình đều là SVG vẽ bằng code, nằm ở `game/public/art/`. Bật tắt ở sảnh, nút Cài đặt, mục "Hình thử" (D-191).
 

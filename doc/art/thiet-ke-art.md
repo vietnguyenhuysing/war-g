@@ -4,7 +4,7 @@ Sổ thiết kế phần hình của game, chia ba phần: giao diện ngoài tr
 
 Cách đọc cột tình trạng: `đã làm` là đang có trong game; `đề xuất` là chưa làm, chưa chốt.
 
-Trang liên quan: [Hình ảnh vùng 1](hinh-anh-vung-1.md) (phòng, sàn, đồ đạc, nhà), [Quy chuẩn art](quy-chuan-art.md) (prompt chuẩn để tạo hình bằng AI), [Sơ đồ màn hình](so-do-man-hinh.md), [Mock màn hình](html/mockup-app.html), [Con vật](animals/README.md) (tính cách từng loài).
+Trang liên quan: [Hình ảnh vùng 1](hinh-anh-vung-1.md) (phòng, sàn, đồ đạc, nhà), [Quy chuẩn art](quy-chuan-art.md) (prompt chuẩn để tạo hình bằng AI), [Sơ đồ màn hình](so-do-man-hinh.md), [Mock màn hình](../html/mockup-app.html), [Con vật](../animals/README.md) (tính cách từng loài).
 
 ## 0. Quy tắc chung cho mọi hình
 
@@ -58,7 +58,7 @@ Trang liên quan: [Hình ảnh vùng 1](hinh-anh-vung-1.md) (phòng, sàn, đồ
 | Nhiệm vụ, shop, quà, thể lực | Chỉ vẽ khi có nội dung thật (I-781) | đề xuất |
 | Các vùng, đường màn | Slideshow vùng, đường chấm màn mang ô sàn từng phòng (I-833) | đề xuất |
 
-Bố cục từng màn hình đã vẽ thử trong [Mock màn hình](html/mockup-app.html).
+Bố cục từng màn hình đã vẽ thử trong [Mock màn hình](../html/mockup-app.html).
 
 ### 1.2. Thành phần dùng lại
 
@@ -189,21 +189,21 @@ Số liệu (số con, bước, giá) lấy từ game ngày 2026-12-04, để ho
 
 | Hình | Quân | Đội | Nhân dạng cố định | Tính cách để vẽ biểu cảm | Tư thế đánh (đề xuất) | Ngủ gật (đề xuất) |
 |---|---|---|---|---|---|---|
-| ![Kiến](../game/public/art/kien.svg) | **Kiến** `kien` · Trong nhà · bộ binh | 30 con · 4 bước · 1.000 | Ba con xếp hàng, kiến nâu đỏ sẫm, mắt trắng to; mũ nắp chai xanh, ba lô nhỏ, súng đồ chơi đầu cam | Chăm chỉ, kỷ luật, lúc nào cũng đói | Cả hàng cùng giơ súng, hô "một, hai" | Ngủ dựa lưng vào nhau |
-| ![Chuột](../game/public/art/chuot-cong.svg) | **Chuột** `chuot-cong` · Ngoài vườn · bộ binh | 20 con · 5 bước · 2.000 | Lông xám đậm, tai tròn lòng hồng, đuôi hồng dài; mũ lon móp cắm lá, khăn xanh lá, ná cao su | Ranh mãnh, cười nhếch mép | Kéo căng ná, nheo một mắt | Ôm đuôi làm gối |
-| ![Chó](../game/public/art/cho.svg) | **Chó** `cho` · Trong nhà · xe jeep | 4 con · 6 bước · 4.000 | Chó vàng nâu, mõm ngực trắng, tai cụp; kính bảo hộ trên trán, khăn xanh dương; xe máy đồ chơi xanh, súng bắn nước | Trung thành, nóng tính, thấy gì lạ là sủa | Chồm tới sủa, súng nước phun | Gục mõm lên ghi đông, lưỡi thè |
-| ![Sóc](../game/public/art/soc.svg) | **Sóc** `soc` · Ngoài vườn · xe jeep | 6 con · 9 bước · 3.000 | Cam nâu, đuôi xù to, má phồng; khăn xanh lá; scooter xanh lá bạc màu dán băng keo, giỏ hạt dẻ | Nhanh nhảu, hay quên | Ném hạt dẻ, đuôi dựng đứng | Trùm đuôi lên đầu |
-| ![Mèo](../game/public/art/meo.svg) | **Mèo** `meo` · Trong nhà · xe tăng | 4 con · 5 bước · 5.000 | Mướp cam, mắt xanh lim dim, không mũ, vòng cổ chuông; nằm trên robot hút bụi xanh gắn pháo, tay cầm game | Kiêu, lười | Bấm tay cầm, pháo khạc, mắt vẫn lim dim | Cuộn tròn trên robot |
-| ![Gấu mèo](../game/public/art/gau-meo.svg) | **Gấu mèo** `gau-meo` · Ngoài vườn · xe tăng | 4 con · 4 bước · 6.000 | Mặt nạ đen, đuôi khoanh; kính hàn trên trán, khăn lá, cờ lê; xe tăng thùng rác, xích dây thun, pháo lõi giấy | Khéo tay, mê lục rác | Hạ kính hàn xuống, nòng giật lùi | Chui nửa người vào thùng |
-| ![Vẹt nhỏ](../game/public/art/vet.svg) | **Vẹt nhỏ** `vet` · Trong nhà · trực thăng | 3 con · 5 bước · 7.000 | Xanh lá, mặt vàng, mỏ cong; tai nghe phi công xanh; trực thăng quạt bàn xanh | Lắm mồm, nhại lệnh | Há mỏ hô "Rõ!", súng dưới mũi khạc | Đầu rúc cánh, quạt ngừng |
-| ![Chim sẻ](../game/public/art/chim-se.svg) | **Chim sẻ** `chim-se` · Ngoài vườn · trực thăng | 10 con · 8 bước · 4.000 | Ba con nâu nhỏ, má trắng, khăn xanh lá; tàu lượn giấy báo, cánh quạt ống hút | Ồn ào, tranh ăn | Cả ba chúi xuống cùng lúc | Ba con chen một chỗ ngủ |
-| ![Bồ câu](../game/public/art/bo-cau.svg) | **Bồ câu** `bo-cau` · Trong nhà · máy bay vận chuyển | 2 con · 9 bước · 3.000 | Xám tròn, cổ ánh tím; kính phi công, không mũ, khăn xanh; máy bay xốp trắng đầu cánh xanh, ghế chở phía sau | Tò mò, mê tin đồn | Không đánh: tư thế thả quân, vẫy cánh | Kéo kính xuống che mắt |
-| ![Ngỗng](../game/public/art/ngong.svg) | **Ngỗng** `ngong` · Ngoài vườn · máy bay vận chuyển | 2 con · 6 bước · 5.000 | Trắng, mỏ chân cam, mày cau; khăn xanh lá; máy bay thùng các-tông, cánh quạt nắp chai | Hung dữ, không sợ ai | Không đánh: tư thế thả quân, vươn cổ quát | Cổ cuộn tròn lên lưng |
-| ![Gấu mèo đầu đàn](../game/public/art/gau-meo-dau-dan.svg) | **Gấu mèo đầu đàn** `gau-meo-dau-dan` · trùm vùng 1 | 3 con · đứng yên · không gọi được | Gấu mèo to béo; vương miện lon cá ngừ, áo choàng ni-lông, ngai xe tăng thùng rác, đùi gà | Ông chủ ổ rác, khoái chí | Vung đùi gà, cả ngai rung | Ngáy, vương miện tụt che mắt |
+| ![Kiến](../../game/public/art/kien.svg) | **Kiến** `kien` · Trong nhà · bộ binh | 30 con · 4 bước · 1.000 | Ba con xếp hàng, kiến nâu đỏ sẫm, mắt trắng to; mũ nắp chai xanh, ba lô nhỏ, súng đồ chơi đầu cam | Chăm chỉ, kỷ luật, lúc nào cũng đói | Cả hàng cùng giơ súng, hô "một, hai" | Ngủ dựa lưng vào nhau |
+| ![Chuột](../../game/public/art/chuot-cong.svg) | **Chuột** `chuot-cong` · Ngoài vườn · bộ binh | 20 con · 5 bước · 2.000 | Lông xám đậm, tai tròn lòng hồng, đuôi hồng dài; mũ lon móp cắm lá, khăn xanh lá, ná cao su | Ranh mãnh, cười nhếch mép | Kéo căng ná, nheo một mắt | Ôm đuôi làm gối |
+| ![Chó](../../game/public/art/cho.svg) | **Chó** `cho` · Trong nhà · xe jeep | 4 con · 6 bước · 4.000 | Chó vàng nâu, mõm ngực trắng, tai cụp; kính bảo hộ trên trán, khăn xanh dương; xe máy đồ chơi xanh, súng bắn nước | Trung thành, nóng tính, thấy gì lạ là sủa | Chồm tới sủa, súng nước phun | Gục mõm lên ghi đông, lưỡi thè |
+| ![Sóc](../../game/public/art/soc.svg) | **Sóc** `soc` · Ngoài vườn · xe jeep | 6 con · 9 bước · 3.000 | Cam nâu, đuôi xù to, má phồng; khăn xanh lá; scooter xanh lá bạc màu dán băng keo, giỏ hạt dẻ | Nhanh nhảu, hay quên | Ném hạt dẻ, đuôi dựng đứng | Trùm đuôi lên đầu |
+| ![Mèo](../../game/public/art/meo.svg) | **Mèo** `meo` · Trong nhà · xe tăng | 4 con · 5 bước · 5.000 | Mướp cam, mắt xanh lim dim, không mũ, vòng cổ chuông; nằm trên robot hút bụi xanh gắn pháo, tay cầm game | Kiêu, lười | Bấm tay cầm, pháo khạc, mắt vẫn lim dim | Cuộn tròn trên robot |
+| ![Gấu mèo](../../game/public/art/gau-meo.svg) | **Gấu mèo** `gau-meo` · Ngoài vườn · xe tăng | 4 con · 4 bước · 6.000 | Mặt nạ đen, đuôi khoanh; kính hàn trên trán, khăn lá, cờ lê; xe tăng thùng rác, xích dây thun, pháo lõi giấy | Khéo tay, mê lục rác | Hạ kính hàn xuống, nòng giật lùi | Chui nửa người vào thùng |
+| ![Vẹt nhỏ](../../game/public/art/vet.svg) | **Vẹt nhỏ** `vet` · Trong nhà · trực thăng | 3 con · 5 bước · 7.000 | Xanh lá, mặt vàng, mỏ cong; tai nghe phi công xanh; trực thăng quạt bàn xanh | Lắm mồm, nhại lệnh | Há mỏ hô "Rõ!", súng dưới mũi khạc | Đầu rúc cánh, quạt ngừng |
+| ![Chim sẻ](../../game/public/art/chim-se.svg) | **Chim sẻ** `chim-se` · Ngoài vườn · trực thăng | 10 con · 8 bước · 4.000 | Ba con nâu nhỏ, má trắng, khăn xanh lá; tàu lượn giấy báo, cánh quạt ống hút | Ồn ào, tranh ăn | Cả ba chúi xuống cùng lúc | Ba con chen một chỗ ngủ |
+| ![Bồ câu](../../game/public/art/bo-cau.svg) | **Bồ câu** `bo-cau` · Trong nhà · máy bay vận chuyển | 2 con · 9 bước · 3.000 | Xám tròn, cổ ánh tím; kính phi công, không mũ, khăn xanh; máy bay xốp trắng đầu cánh xanh, ghế chở phía sau | Tò mò, mê tin đồn | Không đánh: tư thế thả quân, vẫy cánh | Kéo kính xuống che mắt |
+| ![Ngỗng](../../game/public/art/ngong.svg) | **Ngỗng** `ngong` · Ngoài vườn · máy bay vận chuyển | 2 con · 6 bước · 5.000 | Trắng, mỏ chân cam, mày cau; khăn xanh lá; máy bay thùng các-tông, cánh quạt nắp chai | Hung dữ, không sợ ai | Không đánh: tư thế thả quân, vươn cổ quát | Cổ cuộn tròn lên lưng |
+| ![Gấu mèo đầu đàn](../../game/public/art/gau-meo-dau-dan.svg) | **Gấu mèo đầu đàn** `gau-meo-dau-dan` · trùm vùng 1 | 3 con · đứng yên · không gọi được | Gấu mèo to béo; vương miện lon cá ngừ, áo choàng ni-lông, ngai xe tăng thùng rác, đùi gà | Ông chủ ổ rác, khoái chí | Vung đùi gà, cả ngai rung | Ngáy, vương miện tụt che mắt |
 
 ### 3.5. Bản chuẩn nhân dạng (D-214)
 
-**Hình đang có trong game là bản chuẩn** về hình dáng, màu và đồ đeo của từng con. Đặt hoạ sĩ hoặc tạo hình mới thì vẽ theo hình trong game và bảng ở mục 3.4. [Hồ sơ con vật](animals/README.md) giữ phần tính cách, tiếng kêu, hoạt ảnh; dòng "Nét nhận diện" của kiến, chuột, chó, mèo, vẹt nhỏ, bồ câu đã sửa theo hình ngày 2026-12-04.
+**Hình đang có trong game là bản chuẩn** về hình dáng, màu và đồ đeo của từng con. Đặt hoạ sĩ hoặc tạo hình mới thì vẽ theo hình trong game và bảng ở mục 3.4. [Hồ sơ con vật](../animals/README.md) giữ phần tính cách, tiếng kêu, hoạt ảnh; dòng "Nét nhận diện" của kiến, chuột, chó, mèo, vẹt nhỏ, bồ câu đã sửa theo hình ngày 2026-12-04.
 
 Đổi nhân dạng một con thì đổi hình trong game trước, rồi sửa bảng 3.4 và hồ sơ.
 

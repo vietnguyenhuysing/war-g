@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Đề xuất đường cấp địch qua 20 vùng (doc/nang-cap.md phần 7, D-078, D-094).
+// Đề xuất đường cấp địch qua 20 vùng (doc/thiet-ke/nang-cap.md phần 7, D-078, D-094).
 //   node tools/duong-cap-dich.js
 // Chỉ là phép cộng, không giả lập trận. Tính sức mạnh người chơi (phần trăm máu và Công cộng thêm trên một binh chủng chiến đấu)
 // ở đầu mỗi vùng cho ba kiểu người chơi, rồi đặt cấp địch bản Dễ sao cho người không cày vẫn ngang địch.

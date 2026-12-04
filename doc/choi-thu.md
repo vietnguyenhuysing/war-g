@@ -28,7 +28,7 @@ Những gì đã làm xong trong game mà chưa được chủ dự án chơi th
 | Khó | **Dồn đòn:** nhiều quân cùng đánh để hạ gọn một quân của bạn | Có thấy mất quân đột ngột vì bị hai ba con dồn vào không? Có thấy công bằng không? | |
 | Siêu khó | Dồn đòn, **nhử**, **đoán nước**, **bao vây**, **đổi quân** | Có gặp con địch đứng trơ trọi làm mồi, quanh đó có quân canh sẵn không? Có bị vây không thoát được không? Máy có liều mạng hạ quân đắt của bạn không? | |
 
-Cách đánh từng bản đồ bật tắt ở mục **Cách đánh** trong công cụ vẽ. Giải thích kèm hình ở trang [Máy đánh](may-danh.md).
+Cách đánh từng bản đồ bật tắt ở mục **Cách đánh** trong công cụ vẽ. Giải thích kèm hình ở trang [Máy đánh](thiet-ke/may-danh.md).
 
 ## 3. Địch xuất hiện bất ngờ (D-192, D-193, D-194)
 
@@ -44,7 +44,7 @@ Chơi **màn 6** và **màn 9**.
 
 ## 4. Độ khó và độ dài ván
 
-Số dưới đây là của máy chơi thay ("người chơi chuẩn"). Cần biết người thật có giống không. Bảng đầy đủ ở trang [Độ khó](do-kho.md).
+Số dưới đây là của máy chơi thay ("người chơi chuẩn"). Cần biết người thật có giống không. Bảng đầy đủ ở trang [Độ khó](thiet-ke/do-kho.md).
 
 | Màn | Cần xem | Bạn thấy |
 |---|---|---|
@@ -66,7 +66,7 @@ Số dưới đây là của máy chơi thay ("người chơi chuẩn"). Cần b
 | Quân cuối đi xong, không còn gọi được quân: lượt tự kết thúc sau chừng 1 giây, có kịp nhìn kết quả không, có bị bất ngờ không; còn lương thực gọi quân thì không tự kết thúc (D-213) | Mọi màn |
 | Dự báo đòn đánh bằng thanh máu trên quân: nhìn có hiểu ngay ai mất bao nhiêu không, phần đỏ nhấp nháy đủ nổi chưa, có thiếu con số cũ không (D-210) | Mọi màn, chọn quân rồi chạm địch |
 | Sau đòn đánh: thanh máu tụt có kịp thấy không, 1,2 giây là nhanh hay chậm, lượt máy có thấy lê thê không, chữ "né!" có rõ không (D-211) | Mọi màn |
-| Ba bộ nhà: đang dùng; thử (lon sữa, hộp bánh quy, hũ gạo, đèn dầu, I-849); biệt thự (ca men, hộp bánh mì men, nồi gang men, ấm moka, I-851). Chạm "Bộ nhà" ở sảnh, Cài đặt để đổi vòng. Nhìn có biết ngay nhà nào gọi được quân không; bộ nào hợp với nhà Việt; thích bộ nào hơn ([bảng so sánh](art-mau/nha-so-sanh.png)) | Màn 1, 4, 5, 9 |
+| Ba bộ nhà: đang dùng; thử (lon sữa, hộp bánh quy, hũ gạo, đèn dầu, I-849); biệt thự (ca men, hộp bánh mì men, nồi gang men, ấm moka, I-851). Chạm "Bộ nhà" ở sảnh, Cài đặt để đổi vòng. Nhìn có biết ngay nhà nào gọi được quân không; bộ nào hợp với nhà Việt; thích bộ nào hơn ([bảng so sánh](art/art-mau/nha-so-sanh.png)) | Màn 1, 4, 5, 9 |
 | Dắt tay màn 1, khoá bản đồ màn 1 (D-159, D-160) | Màn 1 |
 | Câu nhắc gọi quân màn 2 (D-158) | Màn 2 |
 | Màn 3 không có chó sẵn, tự gọi chó (D-139, D-189) | Màn 3 |

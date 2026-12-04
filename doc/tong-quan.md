@@ -8,25 +8,26 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 |---|---|
 | Ý tưởng nào cũng có, kể cả ý bỏ | [Ý tưởng](ideas.md) |
 | Đã chốt gì, vì sao, ngày nào | [Quyết định](decisions.md) |
-| Thẻ chỉ số của từng con (Công, Thủ, máu, bước, giá, điểm mạnh, điểm yếu, thanh phần trăm) | [Chỉ số đơn vị, phần thẻ từng loài](chi-so-dot-dau.md#the-tung-loai-so-dung-trong-game-d-048); cũng hiện trong thẻ từng loài ở [Con vật](animals/README.md) |
-| Số gốc của binh chủng, công thức sát thương, ai khắc ai | [Chỉ số đơn vị](chi-so-dot-dau.md) |
-| Các màn của vùng 1, quân hai bên ở từng màn, trùm | [Vùng 1](vung-1.md) |
-| Danh sách 20 vùng, số màn mỗi vùng, luật mới của từng vùng | [20 vùng](regions.md) |
+| Thẻ chỉ số của từng con (Công, Thủ, máu, bước, giá, điểm mạnh, điểm yếu, thanh phần trăm) | [Chỉ số đơn vị, phần thẻ từng loài](thiet-ke/chi-so-dot-dau.md#the-tung-loai-so-dung-trong-game-d-048); cũng hiện trong thẻ từng loài ở [Con vật](animals/README.md) |
+| Số gốc của binh chủng, công thức sát thương, ai khắc ai | [Chỉ số đơn vị](thiet-ke/chi-so-dot-dau.md) |
+| Các màn của vùng 1, quân hai bên ở từng màn, trùm | [Vùng 1](thiet-ke/vung-1.md) |
+| Danh sách 20 vùng, số màn mỗi vùng, luật mới của từng vùng | [20 vùng](thiet-ke/regions.md) |
 | Từng con vật: tính cách, hình, tiếng, vùng xuất hiện | [Con vật](animals/README.md) |
-| Các binh chủng dành cho về sau (pháo binh, phòng không, ...), vũ khí, bước đi trên từng loại ô | [Binh chủng (kho)](units.md) |
-| Từng loại công trình: máu, mấy lượt chiếm, lương thực, Thủ, hồi máu, gọi quân, hình ở từng vùng | [Công trình](cong-trinh.md) |
-| Nâng cấp giữa các màn: huy hiệu, kỹ năng, ô mang (bản nháp) | [Nâng cấp](nang-cap.md) |
+| Các binh chủng dành cho về sau (pháo binh, phòng không, ...), vũ khí, bước đi trên từng loại ô | [Binh chủng (kho)](thiet-ke/units.md) |
+| Từng loại công trình: máu, mấy lượt chiếm, lương thực, Thủ, hồi máu, gọi quân, hình ở từng vùng | [Công trình](thiet-ke/cong-trinh.md) |
+| Nâng cấp giữa các màn: huy hiệu, kỹ năng, ô mang (bản nháp) | [Nâng cấp](thiet-ke/nang-cap.md) |
 | Game mobile khác làm nâng cấp, độ khó, thể lực thế nào | [Game mobile](tham-khao-mobile.md) |
-| Luật nhà, chiếm nhà, tài nguyên, giữ chân người chơi | [Thiết kế tổng](game-design.md), phần 5 đến 8 |
-| Một lượt chơi diễn ra thế nào, điều khiển trên điện thoại | [Gameplay](gameplay.md), hai phần đầu |
+| Luật nhà, chiếm nhà, tài nguyên, giữ chân người chơi | [Thiết kế tổng](thiet-ke/game-design.md), phần 5 đến 8 |
+| Một lượt chơi diễn ra thế nào, điều khiển trên điện thoại | [Gameplay](thiet-ke/gameplay.md), hai phần đầu |
 | Làm game theo thứ tự nào | [Lịch phase](roadmap.md) |
-| App có những màn hình nào, cái nào đã có, cái nào để phase nào làm | [Sơ đồ màn hình](so-do-man-hinh.md) |
+| App có những màn hình nào, cái nào đã có, cái nào để phase nào làm | [Sơ đồ màn hình](art/so-do-man-hinh.md) |
 | Thế nào là game hay (bộ tiêu chí để soát mọi ý) | [Tiêu chí game hay](design-principles.md) |
 | Số liệu game gốc: giá, bước, sát thương từng quân, cách tính sát thương, công trình, xăng | [Tham khảo](reference/README.md) |
-| Sổ art: giao diện ngoài trận, giao diện trong màn chơi, hình và tư thế từng đơn vị, bảng màu | [Thiết kế art](thiet-ke-art.md) |
-| Prompt chuẩn tạo hình bằng AI: quân, tư thế, nhà, ô địa hình, giao diện | [Quy chuẩn art](quy-chuan-art.md) |
-| Công cụ, trang web, AI để làm art và quyền dùng | [Công cụ art](cong-cu-art.md) |
-| Hình ảnh từng màn vùng 1 (phòng, sàn, đồ đạc, ánh sáng, hình nhà và quân); prompt tạo hình quân bằng AI | [Hình ảnh vùng 1](hinh-anh-vung-1.md), [Prompt hình quân](prompt-hinh-quan.md) |
+| Thư mục tài liệu: thiết kế game ở doc/thiet-ke/, hình ảnh ở doc/art/, con vật ở doc/animals/ | D-216 |
+| Sổ art: giao diện ngoài trận, giao diện trong màn chơi, hình và tư thế từng đơn vị, bảng màu | [Thiết kế art](art/thiet-ke-art.md) |
+| Prompt chuẩn tạo hình bằng AI: quân, tư thế, nhà, ô địa hình, giao diện | [Quy chuẩn art](art/quy-chuan-art.md) |
+| Công cụ, trang web, AI để làm art và quyền dùng | [Công cụ art](art/cong-cu-art.md) |
+| Hình ảnh từng màn vùng 1 (phòng, sàn, đồ đạc, ánh sáng, hình nhà và quân); prompt tạo hình quân bằng AI | [Hình ảnh vùng 1](art/hinh-anh-vung-1.md), [Prompt hình quân](art/prompt-hinh-quan.md) |
 | Ý tưởng đang bàn, xem theo chủ đề có hình | [Brainstorm](html/brainstorm.html) |
 
 ## 2. Đã chốt: game là gì
@@ -157,7 +158,7 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Bản đồ lớn hơn màn hình, kéo để cuộn; khung nhìn khoảng 8 x 11 ô; màn 4 core game là 12 x 16 | D-113 |
 | Công cụ vẽ bản đồ (game/editor.html); mỗi màn một file trong game/maps/ | D-114 |
 
-Đang dùng nhưng chưa chốt số: công thức sát thương "số cá thể còn x Công x Khắc chế % x (100 − Thủ) %" (I-425) và toàn bộ con số ở trang [Chỉ số đơn vị](chi-so-dot-dau.md). Riêng mức tối đa của các chỉ số phần trăm đã chốt (D-050). Mức tối đa cho số con, tổng máu, sức đánh đang là đề xuất (I-457).
+Đang dùng nhưng chưa chốt số: công thức sát thương "số cá thể còn x Công x Khắc chế % x (100 − Thủ) %" (I-425) và toàn bộ con số ở trang [Chỉ số đơn vị](thiet-ke/chi-so-dot-dau.md). Riêng mức tối đa của các chỉ số phần trăm đã chốt (D-050). Mức tối đa cho số con, tổng máu, sức đánh đang là đề xuất (I-457).
 
 ## 4. Đã chốt: nhà, tài nguyên, thắng thua
 
@@ -175,7 +176,7 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Đơn vị đứng trên nhà mình được hồi máu, tốn một phần giá đơn vị | D-028, D-029 |
 | Nhà nào cũng mất ít nhất 2 lượt mới chiếm xong | D-030 |
 | Mỗi màn ít nhà | D-031 |
-| Công trình giống nhau ở mọi vùng, chỉ đổi hình; số từng loại ở trang [Công trình](cong-trinh.md) là đề xuất | D-055 |
+| Công trình giống nhau ở mọi vùng, chỉ đổi hình; số từng loại ở trang [Công trình](thiet-ke/cong-trinh.md) là đề xuất | D-055 |
 | Một loại công trình ở màn nào cũng một bộ số, kể cả gọi quân; cần nhà khác thì làm loại mới | D-056 (thay D-023) |
 | Có nguồn xăng (trước gọi là kho xăng): công trình riêng cho xăng khi chiếm | D-057 |
 | Chia xăng: nguồn xăng 20 mỗi vòng, nhà lớn 10, nhà to và nhà nhỏ 0 (số theo D-072) | D-058 |
@@ -202,7 +203,7 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Hình quân trong game là bản chuẩn nhân dạng từng con vật; hồ sơ con vật giữ phần tính cách | D-214 |
 | Tạo hình bằng AI theo trang Quy chuẩn art: prompt chung viết một chỗ, luôn đính kèm bộ hình mẫu | D-215 |
 
-Đang là đề xuất: nội dung 10 màn vùng 1, trùm gấu mèo đầu đàn, cách chấm sao ([Vùng 1](vung-1.md)); 19 vùng còn lại ([20 vùng](regions.md)); mười phase ([Lịch phase](roadmap.md)).
+Đang là đề xuất: nội dung 10 màn vùng 1, trùm gấu mèo đầu đàn, cách chấm sao ([Vùng 1](thiet-ke/vung-1.md)); 19 vùng còn lại ([20 vùng](thiet-ke/regions.md)); mười phase ([Lịch phase](roadmap.md)).
 
 ## 6. Đã chốt: cách làm việc
 
@@ -218,16 +219,16 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 
 | Trang | Tình trạng |
 |---|---|
-| [Tổng quan](tong-quan.md), [Chỉ số đơn vị](chi-so-dot-dau.md), [Vùng 1](vung-1.md), [Ý tưởng](ideas.md), [Quyết định](decisions.md), [Brainstorm](html/brainstorm.html) | Đang dùng |
-| [20 vùng](regions.md) | Đang dùng; bảng 7 màn của vùng 1 trong đó đã cũ |
-| [Thiết kế tổng](game-design.md) | Bản tổng hợp ngày 2026-11-13; luật nhà và tài nguyên vẫn dùng; bảng thông số nhà đã có bản mới ở Công trình, phần chỉ số đã có bản mới ở Chỉ số đơn vị |
-| [Binh chủng (kho)](units.md) | Kho cho các binh chủng về sau; với đợt đầu, phần 5 đến 8 đã thay bởi Chỉ số đơn vị |
+| [Tổng quan](tong-quan.md), [Chỉ số đơn vị](thiet-ke/chi-so-dot-dau.md), [Vùng 1](thiet-ke/vung-1.md), [Ý tưởng](ideas.md), [Quyết định](decisions.md), [Brainstorm](html/brainstorm.html) | Đang dùng |
+| [20 vùng](thiet-ke/regions.md) | Đang dùng; bảng 7 màn của vùng 1 trong đó đã cũ |
+| [Thiết kế tổng](thiet-ke/game-design.md) | Bản tổng hợp ngày 2026-11-13; luật nhà và tài nguyên vẫn dùng; bảng thông số nhà đã có bản mới ở Công trình, phần chỉ số đã có bản mới ở Chỉ số đơn vị |
+| [Binh chủng (kho)](thiet-ke/units.md) | Kho cho các binh chủng về sau; với đợt đầu, phần 5 đến 8 đã thay bởi Chỉ số đơn vị |
 | [Con vật](animals/README.md) | Đang dùng; vai của 8 loài vùng 1 chưa sửa theo đội hình mới (D-042) |
-| [Gameplay](gameplay.md) | Phần lớn đã cũ; chỉ còn dùng vòng lặp một lượt và điều khiển trên điện thoại |
-| [Quy chuẩn art](quy-chuan-art.md) | Đang dùng; prompt chưa thử lại trên công cụ AI |
-| [Công cụ art](cong-cu-art.md) | Đang dùng; tra ngày 2026-12-04, giá và điều khoản cần xem lại |
-| [Thiết kế art](thiet-ke-art.md) | Đang dùng; phần ghi đề xuất là chưa làm, chưa chốt |
-| [Hình ảnh vùng 1](hinh-anh-vung-1.md) | Đang dùng; hướng đã chốt (D-190), hình trong game là bản tạm |
-| [Prompt hình quân](prompt-hinh-quan.md) | Bản nháp, vẫn dùng |
-| [Sơ đồ màn hình](so-do-man-hinh.md) | Bản nháp, chỉ là ý tưởng; lập ngày 2026-12-01 |
+| [Gameplay](thiet-ke/gameplay.md) | Phần lớn đã cũ; chỉ còn dùng vòng lặp một lượt và điều khiển trên điện thoại |
+| [Quy chuẩn art](art/quy-chuan-art.md) | Đang dùng; prompt chưa thử lại trên công cụ AI |
+| [Công cụ art](art/cong-cu-art.md) | Đang dùng; tra ngày 2026-12-04, giá và điều khoản cần xem lại |
+| [Thiết kế art](art/thiet-ke-art.md) | Đang dùng; phần ghi đề xuất là chưa làm, chưa chốt |
+| [Hình ảnh vùng 1](art/hinh-anh-vung-1.md) | Đang dùng; hướng đã chốt (D-190), hình trong game là bản tạm |
+| [Prompt hình quân](art/prompt-hinh-quan.md) | Bản nháp, vẫn dùng |
+| [Sơ đồ màn hình](art/so-do-man-hinh.md) | Bản nháp, chỉ là ý tưởng; lập ngày 2026-12-01 |
 | [Lịch phase](roadmap.md), [Tiêu chí game hay](design-principles.md) | Bản nháp, vẫn dùng |

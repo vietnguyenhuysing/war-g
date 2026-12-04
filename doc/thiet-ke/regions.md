@@ -1,6 +1,6 @@
 # 20 vùng của chuyến đi
 
-**Trạng thái: bản nháp brainstorm, chưa chốt.** Viết ngày 2026-11-12 theo yêu cầu (I-117, I-118 trong [ideas.md](ideas.md)): ít nhất 20 vùng, mỗi vùng 7 đến 15 màn, số màn tăng dần.
+**Trạng thái: bản nháp brainstorm, chưa chốt.** Viết ngày 2026-11-12 theo yêu cầu (I-117, I-118 trong [../ideas.md](../ideas.md)): ít nhất 20 vùng, mỗi vùng 7 đến 15 màn, số màn tăng dần.
 
 ## Số màn theo vùng (I-119)
 

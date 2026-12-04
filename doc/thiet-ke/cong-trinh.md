@@ -112,7 +112,7 @@ Chưa đưa vào bảng (nguồn xăng đã vào bảng ở phần 2, D-057). M�
 
 ## 6. So với game gốc
 
-Số liệu đầy đủ ở trang [Tham khảo](reference/README.md), phần 4.
+Số liệu đầy đủ ở trang [Tham khảo](../reference/README.md), phần 4.
 
 | Điểm | Game gốc | Game mình |
 |---|---|---|

@@ -1,5 +1,5 @@
 // Thẻ chỉ số từng loài, dùng chung cho ba trang: chi-so-dot-dau.html, brainstorm.html (chủ đề 15) và animals.html.
-// Số lấy từ hai bảng trong doc/chi-so-dot-dau.md:
+// Số lấy từ hai bảng trong doc/thiet-ke/chi-so-dot-dau.md:
 //   - bảng nằm ngay dưới dòng <!--the-loai-->: mỗi cột là một loài, ô có ▲/▼ là điểm mạnh/yếu, "(gốc x)" là số gốc;
 //   - bảng nằm ngay dưới dòng <!--muc-toi-da-->: mức tối đa của các chỉ số tính bằng phần trăm, vẽ thành thanh.
 // Liên quan: D-048, D-049, I-450 đến I-456.
@@ -7,7 +7,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const SRC = path.join(__dirname, '..', 'doc', 'chi-so-dot-dau.md');
+const SRC = path.join(__dirname, '..', 'doc', 'thiet-ke', 'chi-so-dot-dau.md');
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const plain = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();
 const slug = s => plain(s).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');

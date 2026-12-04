@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // Giả lập các trận đụng độ chính của vùng 1 ở ba độ khó (D-082) và ba mức nâng cấp của người chơi (D-094).
 //   node tools/sim-vung-1.js
-// Lấy số các loài và khắc chế từ doc/chi-so-dot-dau.md (như tools/sim-man-1.js, tools/sim-trum-1.js).
-// Chỉ tính đánh nhau thuần: không bản đồ, không gọi quân, không chiếm nhà (xem doc/vung-1.md phần 3).
+// Lấy số các loài và khắc chế từ doc/thiet-ke/chi-so-dot-dau.md (như tools/sim-man-1.js, tools/sim-trum-1.js).
+// Chỉ tính đánh nhau thuần: không bản đồ, không gọi quân, không chiếm nhà (xem doc/thiet-ke/vung-1.md phần 3).
 // Địch: Dễ cấp 1, Thường cấp 3 (+6% máu và Công), Khó cấp 5 (+12%).
 // Mình: không cày (+0), nâng cấp bình thường (+5%), cày đầy vùng 1 (+8%: binh chủng cấp 2 là +3%, ô sao tầng 1 là +5%; D-086, D-087).
 'use strict';
@@ -28,7 +28,7 @@ for (const sp of stat.species()) {
     xuyen: v(sp, 'Xuyên che chắn'),
   };
 }
-// Trùm vùng 1 (doc/vung-1.md màn 10): xe tăng 3 x 250, Công 60, súng máy bắn quân bay khắc chế 50% (D-066 đến D-068)
+// Trùm vùng 1 (doc/thiet-ke/vung-1.md màn 10): xe tăng 3 x 250, Công 60, súng máy bắn quân bay khắc chế 50% (D-066 đến D-068)
 U['Đầu đàn'] = { ...U['Gấu mèo'], name: 'Đầu đàn', con: 3, mau: 250, cong: 60 };
 U['Đầu đàn 900'] = { ...U['Đầu đàn'], name: 'Đầu đàn', mau: 300 };
 const kc = (a, d) => (a.u.name === 'Đầu đàn' && d.u.kind === 'Trực thăng' ? 50 : KC[a.u.kind] && KC[a.u.kind][d.u.kind]);

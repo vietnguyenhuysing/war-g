@@ -1,5 +1,5 @@
 // Bản đồ có sẵn trong game. Bản đồ vẽ bằng công cụ (editor.html) nằm ở game/maps/*.json (D-114).
-// Các màn chơi được của vùng 1 (doc/vung-1.md): màn 1, 2, 3 (D-134), màn 4 bản Dễ (D-096, D-112, D-113), màn 5 đến 10 (D-145).
+// Các màn chơi được của vùng 1 (doc/thiet-ke/vung-1.md): màn 1, 2, 3 (D-134), màn 4 bản Dễ (D-096, D-112, D-113), màn 5 đến 10 (D-145).
 import man1 from '../../maps/vung-1-man-1.json';
 import man2 from '../../maps/vung-1-man-2.json';
 import man3 from '../../maps/vung-1-man-3.json';

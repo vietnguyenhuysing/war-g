@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Giả lập đánh nhau giữa 10 loài đợt đầu, lấy số từ bảng thẻ và bảng khắc chế trong doc/chi-so-dot-dau.md.
+// Giả lập đánh nhau giữa 10 loài đợt đầu, lấy số từ bảng thẻ và bảng khắc chế trong doc/thiet-ke/chi-so-dot-dau.md.
 //   node tools/sim-loai.js                  dùng số đang có trong md
 //   node tools/sim-loai.js thu.json         thử số khác: {"Chó": {"con": 4, "mau": 70, "cong": 50}, ...}
 // Khoá thử được: con, mau, cong, thu, ne, giam, phan, xuyen, buoc, gia.

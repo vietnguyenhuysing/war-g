@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// So sánh lợi thế giữa các loài vùng 1, lấy số từ doc/chi-so-dot-dau.md (như tools/sim-loai.js).
+// So sánh lợi thế giữa các loài vùng 1, lấy số từ doc/thiet-ke/chi-so-dot-dau.md (như tools/sim-loai.js).
 //   node tools/so-sanh-loai.js
 // A, B: đấu tay đôi tới chết (đủ quân, đứng sàn, có né), bên ở hàng ra đòn trước; dấu ~ là hay hoà sau 40 đòn.
 // C: theo giá: máu hiệu dụng (máu chia cho phần không bị Thủ chặn) và đòn trung bình lên các loài phe kia, chia cho giá lương thực (tính mỗi 1.000 lương thực, D-071).

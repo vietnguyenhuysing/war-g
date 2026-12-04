@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Giả lập trùm vùng 1 (gấu mèo đầu đàn) đứng yên trong ổ (nhà lớn), không rời ổ.
 //   node tools/sim-trum-1.js
-// Lấy số các loài và khắc chế từ doc/chi-so-dot-dau.md (như tools/sim-loai.js).
+// Lấy số các loài và khắc chế từ doc/thiet-ke/chi-so-dot-dau.md (như tools/sim-loai.js).
 // Mỗi vòng: các đơn vị phe mình đứng sát ổ lần lượt đánh trùm (trùm đánh trả nếu với tới);
 // rồi tới lượt địch: trùm hồi máu (nếu bật), đánh đơn vị mặt đất đứng sát mà nó gây đau nhất, đơn vị đó đánh trả.
 // Trùm là xe tăng nên không bắn được quân bay (I-429). Ổ là nhà lớn: Thủ +30 cho trùm, xe tăng xuyên 20 (I-436).

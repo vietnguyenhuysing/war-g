@@ -1,6 +1,6 @@
 # Bản thiết kế tổng
 
-**Trạng thái: bản sắp xếp ngày 2026-11-13, phần lớn chưa chốt.** Đây là các ghi chú ý tưởng (I-165 đến I-191 trong [ideas.md](ideas.md)) được xếp lại theo logic, kèm đề xuất và câu hỏi còn mở. Cột "Phase" cho biết phần đó làm ở phase nào trong [roadmap.md](roadmap.md).
+**Trạng thái: bản sắp xếp ngày 2026-11-13, phần lớn chưa chốt.** Đây là các ghi chú ý tưởng (I-165 đến I-191 trong [../ideas.md](../ideas.md)) được xếp lại theo logic, kèm đề xuất và câu hỏi còn mở. Cột "Phase" cho biết phần đó làm ở phase nào trong [../roadmap.md](../roadmap.md).
 
 Cách đọc: cột đầu là trạng thái của ý. **Đề xuất** là chưa chốt; **Đã chốt**, **Gác lại**, **Loại** như tên gọi; **?** là câu hỏi chưa có câu trả lời.
 
@@ -41,9 +41,9 @@ Nguyên tắc chung (D-032): mọi thứ đều tách nhánh và cấu hình đ�
 | Đề xuất | Đại diện là động vật, nhân hoá và hơi bựa: mèo ngồi trên robot hút bụi cầm bazooka, kiến vác ba lô (I-165) | 4 |
 | Đề xuất | Tạm thời bỏ qua cá (I-166) | – |
 | Đề xuất | Trang bị và phương tiện làm từ đồ gia dụng: robot hút bụi là xe, nồi làm mũ, lon nước, bật lửa (I-205) | 4, 5 |
-| Đã chốt | Mỗi con vật một file chi tiết trong [animals/](animals/README.md) (D-036). Đề xuất đi kèm: khung xe và vũ khí chung (I-378), hoạt ảnh chuẩn chia phần chung và phần riêng (I-382), bị diệt không chết thảm (I-383) | 4, 5 |
+| Đã chốt | Mỗi con vật một file chi tiết trong [animals/](../animals/README.md) (D-036). Đề xuất đi kèm: khung xe và vũ khí chung (I-378), hoạt ảnh chuẩn chia phần chung và phần riêng (I-382), bị diệt không chết thảm (I-383) | 4, 5 |
 | ? | Vẽ bằng gì: pixel, vẽ tay, hay hình có sẵn? Ai vẽ? | 4 |
-| Đề xuất | Hướng hình ảnh I-722 đến I-739: đọc được bàn cờ trước, thế giới tí hon, sàn gạch bông, quân kiểu nhãn dán nét viền đậm, hai phe khác cả màu lẫn dáng. Có bản thử cho cả 10 màn vùng 1 (bật tắt ở Cài đặt ở sảnh, "Hình thử"), thiết kế từng màn ở [Hình ảnh vùng 1](hinh-anh-vung-1.md); prompt tạo hình bằng AI ở [Prompt hình quân](prompt-hinh-quan.md) | 4 |
+| Đề xuất | Hướng hình ảnh I-722 đến I-739: đọc được bàn cờ trước, thế giới tí hon, sàn gạch bông, quân kiểu nhãn dán nét viền đậm, hai phe khác cả màu lẫn dáng. Có bản thử cho cả 10 màn vùng 1 (bật tắt ở Cài đặt ở sảnh, "Hình thử"), thiết kế từng màn ở [Hình ảnh vùng 1](../art/hinh-anh-vung-1.md); prompt tạo hình bằng AI ở [Prompt hình quân](../art/prompt-hinh-quan.md) | 4 |
 
 ## 2. Loài và vùng đất
 
@@ -136,7 +136,7 @@ Bảng khả năng nháp cho các loài đã nhắc tới (I-192), viết trư�
 | Gác lại | Năm phương án không ngẫu nhiên ở bên dưới (I-210 đến I-214) và thanh né (I-228) | – |
 | Đã chốt | Mồi né (I-238): để nguyên, không thêm luật chặn; thử trên prototype rồi xét lại (D-020) | 1 |
 | Đề xuất | Ở vùng 1 chỉ mèo có né (I-216) | 1 |
-| Đề xuất | Loạt gợi ý về chỉ số: công và thủ theo cách lai (số gốc lấy từ bảng, Công và Thủ là phần trăm cộng thêm, che chắn nhập vào Thủ) hoặc cách mỗi con một đòn (I-394 đến I-398); các chỉ số có thể thêm như sức phản đòn, xuyên che chắn, hệ số chiếm, chỗ, tầm nhìn (I-399 đến I-406); cách đặt con số (I-407 đến I-410); cách hiện cho người chơi (I-411 đến I-414); cường hoá và độ khó (I-415 đến I-417); các chỉ số khuyên chưa nên thêm (I-418). Chưa ý nào được chốt. Bảng brainstorm: [brainstorm.html](html/brainstorm.html), chủ đề 15 | 1, 5, 9 |
+| Đề xuất | Loạt gợi ý về chỉ số: công và thủ theo cách lai (số gốc lấy từ bảng, Công và Thủ là phần trăm cộng thêm, che chắn nhập vào Thủ) hoặc cách mỗi con một đòn (I-394 đến I-398); các chỉ số có thể thêm như sức phản đòn, xuyên che chắn, hệ số chiếm, chỗ, tầm nhìn (I-399 đến I-406); cách đặt con số (I-407 đến I-410); cách hiện cho người chơi (I-411 đến I-414); cường hoá và độ khó (I-415 đến I-417); các chỉ số khuyên chưa nên thêm (I-418). Chưa ý nào được chốt. Bảng brainstorm: [brainstorm.html](../html/brainstorm.html), chủ đề 15 | 1, 5, 9 |
 
 Lý do của I-193: đã bỏ bạo kích để tránh may rủi thì né theo xác suất cũng là may rủi cùng loại. Một đòn trượt vì xui làm người chơi thấy thua oan, trái với tiêu chí 3 (hiểu vì sao thắng thua).
 

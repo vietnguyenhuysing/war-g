@@ -1,4 +1,4 @@
-// Hình thử (doc/hinh-anh-vung-1.md): file SVG trong game/public/art/.
+// Hình thử (doc/art/hinh-anh-vung-1.md): file SVG trong game/public/art/.
 // Tên file theo mã địa hình, mã nhà (nha-<kind>) và mã loài. Hoạ sĩ thay hình thì chỉ cần thay file cùng tên.
 // Thiếu hình nào thì chỗ đó vẽ như cũ (ô màu, emoji).
 import type { MapDef } from '../core/mapdef';
@@ -22,7 +22,7 @@ export const readHouseSet = (): HouseSet => {
   try { const v = localStorage.getItem(HOUSE_KEY); return v === 'thu' || v === 'tay' ? v : ''; } catch { return ''; }
 };
 
-/** Phòng của từng màn vùng 1 (doc/hinh-anh-vung-1.md phần 2). Mỗi phòng một thư mục art/<phong>/ có đủ năm ô địa hình; bếp dùng art/. */
+/** Phòng của từng màn vùng 1 (doc/art/hinh-anh-vung-1.md phần 2). Mỗi phòng một thư mục art/<phong>/ có đủ năm ô địa hình; bếp dùng art/. */
 const ROOM_BY_STAGE: Record<number, string> = {
   2: 'phong-an', 3: 'phong-khach', 4: 'gara', 5: 'gac-mai', 6: 'phong-ngu', 7: 'hanh-lang', 8: 'phong-tam', 9: 'hien-sau', 10: 'goc-vuon',
 };

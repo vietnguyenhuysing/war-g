@@ -2,7 +2,7 @@
 
 **Trạng thái:** viết lại ngày 2026-11-16 theo hai nhánh sao và hạt giống. Đã chốt: có cày (D-076), thăng hạng (D-077), sao đổi ra cấp với giá giãn dần (D-079), vùng 1 mở nâng cấp từ màn 3 (D-080), sao theo ba độ khó (D-081 đến D-083), bảng nâng cấp bằng sao và trần cộng thêm (D-084), giá cấp tới cấp 70 (D-085), số hạt giống và trần cấp binh chủng theo vùng (D-086), danh sách ô (D-087, D-088), thể lực (D-089, D-090), kỹ năng mang theo (D-091), cứu trợ khi kẹt (D-093). Đường cấp địch qua 20 vùng (D-108), thứ tự mở ô ở vùng 1 (D-109). Mọi con số nằm trong file cấu hình và chỉnh được (D-032).
 
-Đây là chỗ game mình **cố ý khác game gốc**: game gốc không có cày, màn nào cũng chỉ so tài chiến thuật. Game mình là game điện thoại nên cần lý do để người chơi quay lại chơi tiếp mỗi ngày (D-076). Phần nào vẫn bám được game gốc thì bám (D-075). Các game mobile đã tra nằm ở trang [Game mobile](tham-khao-mobile.md).
+Đây là chỗ game mình **cố ý khác game gốc**: game gốc không có cày, màn nào cũng chỉ so tài chiến thuật. Game mình là game điện thoại nên cần lý do để người chơi quay lại chơi tiếp mỗi ngày (D-076). Phần nào vẫn bám được game gốc thì bám (D-075). Các game mobile đã tra nằm ở trang [Game mobile](../tham-khao-mobile.md).
 
 ## 1. Tóm tắt trong một phút
 
@@ -304,7 +304,7 @@ Trước khi vào màn, màn hình chuẩn bị hiện "Địch cấp 4, bầy c
 ## 8. Quét nhanh và thể lực
 
 - **Quét nhanh** chỉ khi màn đã đủ 3 sao, tức đã thắng bản Khó (I-550): nhận phần thưởng chơi lại mà không cần đánh. Bản Khó nên cho nhiều hạt giống nhất để quét nhanh đáng giá.
-- **Thể lực** (D-089): mỗi lần chơi đều tốn, cả đánh thật lẫn quét nhanh. Số đã chốt (D-090), học từ các game ở trang [Game mobile](tham-khao-mobile.md) phần 6:
+- **Thể lực** (D-089): mỗi lần chơi đều tốn, cả đánh thật lẫn quét nhanh. Số đã chốt (D-090), học từ các game ở trang [Game mobile](../tham-khao-mobile.md) phần 6:
 
 | | Số |
 |---|---|

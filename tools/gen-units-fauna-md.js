@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Viết lại phần 13 "Con vật theo vùng" ở cuối doc/units.md từ units-fauna.js.
+// Viết lại phần 13 "Con vật theo vùng" ở cuối doc/thiet-ke/units.md từ units-fauna.js.
 //
 //   node tools/gen-units-fauna-md.js
 //
@@ -9,7 +9,7 @@ const fs = require('fs');
 const { ROLES, REGIONS } = require('./units-fauna.js');
 const path = require('path');
 const DOC = path.join(__dirname, '..', 'doc');
-const FILE = path.join(DOC, 'units.md');
+const FILE = path.join(DOC, 'thiet-ke', 'units.md');
 const R = Object.fromEntries(ROLES.map(r => [r.code, r]));
 const roleNames = s => [...s.roles].map(c => R[c].name.charAt(0).toLowerCase() + R[c].name.slice(1)).join(', ');
 // Tên loài trỏ tới file chi tiết của loài đó trong animals/ (I-391)

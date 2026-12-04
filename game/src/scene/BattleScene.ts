@@ -1,5 +1,5 @@
 // Màn hình trận (D-112): màn hình dọc (D-012), bản đồ 8 x 11 (I-149), hai người chơi chung máy.
-// Từ trên xuống: thanh trạng thái, bản đồ, khung thông tin, hàng nút (doc/gameplay.md phần Màn hình).
+// Từ trên xuống: thanh trạng thái, bản đồ, khung thông tin, hàng nút (doc/thiet-ke/gameplay.md phần Màn hình).
 import Phaser from 'phaser';
 import { AiAction, applyAction, nextAction } from '../core/ai';
 import { BUILDING, RULES, SIDE_NAME, Side, TERRAIN, other, speciesById } from '../core/data';

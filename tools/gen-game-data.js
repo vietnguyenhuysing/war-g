@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Sinh dữ liệu loài và bảng khắc chế cho game (game/src/data/units.json) từ doc/chi-so-dot-dau.md (D-032, D-111).
+// Sinh dữ liệu loài và bảng khắc chế cho game (game/src/data/units.json) từ doc/thiet-ke/chi-so-dot-dau.md (D-032, D-111).
 //   node tools/gen-game-data.js
 // Đổi số ở trang Chỉ số đơn vị thì chạy lại script này; game đọc file JSON, không chép số bằng tay.
 'use strict';
@@ -52,5 +52,5 @@ for (let i = ki + 2; md[i] && md[i].startsWith('|'); i++) {
 }
 
 fs.mkdirSync(path.dirname(OUT), { recursive: true });
-fs.writeFileSync(OUT, JSON.stringify({ nguon: 'doc/chi-so-dot-dau.md', species, counter }, null, 2) + '\n');
+fs.writeFileSync(OUT, JSON.stringify({ nguon: 'doc/thiet-ke/chi-so-dot-dau.md', species, counter }, null, 2) + '\n');
 console.log(`wrote ${path.relative(process.cwd(), OUT)}: ${species.length} loài, ${Object.keys(counter).length} hàng khắc chế`);

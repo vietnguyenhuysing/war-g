@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Giả lập màn 1 vùng 1: vài đội kiến (phe mình) đánh 1 đội chuột, không ai gọi thêm quân.
 //   node tools/sim-man-1.js
-// Lấy số kiến, chuột và khắc chế từ doc/chi-so-dot-dau.md (như tools/sim-loai.js).
+// Lấy số kiến, chuột và khắc chế từ doc/thiet-ke/chi-so-dot-dau.md (như tools/sim-loai.js).
 // Mỗi vòng: các đội kiến còn sống lần lượt đánh chuột (chuột đánh trả sau mỗi đòn),
 // rồi chuột đánh đội kiến ít máu nhất (đội đó đánh trả). Né cộng dồn (D-019), tối đa 40% (D-050).
 // "Kiến đánh trước": kiến áp sát được trong lượt mình. "Chuột đánh trước": chuột bước 4, kiến bước 3,
