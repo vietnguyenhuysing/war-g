@@ -13,6 +13,7 @@ const GROUPS = [
   ['Bắt đầu', [
     ['brainstorm.html', '★ Brainstorm', 'dung', 'Trang gốc: ý tưởng đang bàn, theo chủ đề.'],
     ['tong-quan.html', 'Tổng quan', 'dung', 'Đã chốt những gì, muốn tìm gì thì mở trang nào.'],
+    ['changelog.html', 'Changelog', 'dung', 'Những gì đã làm xong và đã chốt, theo ngày, mới nhất ở trên.'],
     ['choi-thu.html', 'Chơi thử', 'dung', 'Danh sách những gì đã làm xong mà chưa chơi thử, xếp theo thứ tự nên chơi; lập ngày 2026-11-29 cho tuần sau.'],
   ]],
   ['Thiết kế', [
@@ -57,6 +58,7 @@ const ST_LABEL = { dung: 'Đang dùng', 'mot-phan': 'Một phần đã cũ', cu:
 const MD = {
   'README.md': 'brainstorm.html',
   '../CLAUDE.md': 'quy-tac.html',
+  '../CHANGELOG.md': 'changelog.html',
   'tong-quan.md': 'tong-quan.html',
   'ideas.md': 'ideas.html',
   'decisions.md': 'decisions.html',

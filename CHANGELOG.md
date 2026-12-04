@@ -1,0 +1,253 @@
+# Changelog
+
+Những gì đã làm xong và đã chốt, theo ngày, mới nhất ở trên. Mã D-xxx là quyết định (doc/decisions.md), I-xxx là ý tưởng (doc/ideas.md); muốn biết vì sao thì mở mã đó.
+
+Cách ghi: mỗi lần làm xong hoặc chốt một việc thì thêm dòng vào ngày hôm đó, trong cùng commit với việc đó (quy tắc ở CLAUDE.md). Mỗi ngày chia nhóm: **Luật chơi**, **Màn chơi**, **Máy đánh**, **Giao diện**, **Hình ảnh**, **Công cụ**, **Tài liệu**; nhóm nào không có thì bỏ.
+
+## 2026-12-04
+
+**Hình ảnh**
+- Sổ thiết kế art: quy tắc hình chung và bảng màu, giao diện ngoài trận, giao diện trong màn, hình và tư thế từng đơn vị.
+- Hình quân trong game là bản chuẩn nhân dạng (D-214, I-846); sửa dòng nét nhận diện của kiến, chuột, chó, mèo, vẹt, bồ câu.
+- Trang Quy chuẩn art (D-215, I-847): prompt chuẩn cho công cụ AI (11 quân, tư thế, 4 nhà, ô địa hình 10 phòng, giao diện), hình mẫu, nút Chép.
+- Trang Công cụ art (I-848): công cụ AI và quyền dùng thương mại, phần mềm vẽ, chuyển động, kho hình, thuê người vẽ.
+- Bộ nhà thử vùng 1 (I-849): lon sữa đặc, hộp bánh quy thiếc, hũ gạo sành, đèn dầu; bộ nhà biệt thự Đà Lạt (I-851, I-853): ca men, hộp bánh mì men, nồi gang men, ấm moka. Nút Bộ nhà ở Cài đặt của sảnh để đổi khi chơi thử.
+
+**Tài liệu**
+- Changelog này, và quy tắc cập nhật nó mỗi lần xong việc.
+
+## 2026-12-03
+
+**Luật chơi**
+- Tự kết thúc lượt khi hết việc (D-213, I-843): quân cuối hành động xong, không còn quân nào đi được và không gọi được quân nào thì lượt tự kết thúc sau chừng 1 giây. Bấm Hoàn tác hay mở bảng gọi quân trong lúc chờ thì thôi.
+
+**Giao diện**
+- Thanh máu tụt trên quân sau đòn đánh, chữ "né!", bỏ dòng số sát thương (D-211, I-841).
+- Bảng trước trận bản sớm (D-212, I-778): hình nhỏ bản đồ, thắng khi, thua khi, chọn độ khó, địch đang chờ, nút Vào trận.
+
+## 2026-12-02
+
+**Luật chơi**
+- Mọi quân (trừ trùm) đi thêm 1 ô để ván ngắn lại (D-207, I-835): kiến 4, chuột 5, chó 6, sóc 9, mèo 5, gấu mèo 4, vẹt nhỏ 5, chim sẻ 8, bồ câu 9, ngỗng 6. Ván thắng bản Thường ngắn đi 4 đến 11 vòng.
+
+**Màn chơi**
+- Màn 7 rút giới hạn lượt: Thường 7, Khó 6, Siêu khó 7; bản Siêu khó thay con sóc thêm bằng gấu mèo đứng giữ nhà thứ ba (D-207).
+- Màn 7: hạ hết quân địch cũng là thắng, ghi rõ ở điều kiện thắng, câu nhắc và bảng luật đầu trận (D-208, I-836).
+- Chỉnh lại số máy màn 4, 5, 6, 9 sau khi quân đi xa hơn (D-207).
+
+**Giao diện**
+- Dự báo đòn đánh bằng thanh máu nhấp nháy thay cho chữ số (D-210; I-840, I-841).
+
+**Công cụ**
+- Dựng APK debug bằng Capacitor để chơi thử trên điện thoại (D-209, I-837), lệnh npm run apk.
+- Bảng độ khó thử được số ô đi (--buoc); bộ giải màn 7 thử được giới hạn lượt và thêm bớt quân (--luot, --them, --bo).
+
+## 2026-12-01
+
+**Luật chơi**
+- Giữ luật chiếm nhà theo game gốc (D-201): bấm Chiếm là trừ máu nhà ngay; đội chiếm bị hạ hoặc rời ô thì nhà đầy máu lại.
+- Giảm máu nhà: nhà nhỏ 35, nhà to 50, nhà lớn 70, nguồn xăng 35 (D-202, I-787). Chuột chiếm nhanh hơn hẳn, kiến đủ quân gần như không đổi.
+
+**Màn chơi**
+- Chỉnh lại số máy màn 4, 5, 6, 9 sau khi giảm máu nhà (D-206): 10/12 bản về khoảng tỉ lệ thắng mục tiêu.
+
+**Giao diện**
+- Bấm "Kết thúc lượt" khi còn quân chưa đi: bàn tay chỉ vào từng quân đó (D-203); quân ngoài khung nhìn có mũi tên ở mép (D-204); chạm câu nhắc thì khung nhìn lướt tới từng quân (D-205).
+
+**Tài liệu**
+- Trang Sơ đồ màn hình app (I-776 đến I-783) và trang Mock màn hình (I-820 đến I-834): 26 màn hình trong khung điện thoại.
+
+**Công cụ**
+- Bảng độ khó đo được từng bản riêng (--ban).
+
+## 2026-11-29
+
+**Màn chơi**
+- Quân vào trận muộn dùng lượt vừa tới để đi vào chỗ đứng, vòng sau mới đánh (D-194, I-756).
+- Câu nhắc đầu vòng thôi báo trước địch tới, trừ màn 3 (D-193, I-757); bảng luật khi vào màn bỏ phần "Địch tới thêm" (D-192, I-755).
+- Tăng số máy Siêu khó màn 5, 6, 9 để bù máy khôn (D-199).
+
+**Máy đánh**
+- Máy khôn (D-198, I-767): dồn đòn, nhử, rút về hồi máu; bật tắt riêng từng hành vi cho từng bản đồ.
+- Máy cận thị ở bản Thường; đoán nước, bao vây, đổi quân ở bản Siêu khó (D-200; I-769, I-770, I-772, I-773); mục Cách đánh trong công cụ vẽ.
+
+**Giao diện**
+- Sảnh khi mở game, bản gọn (D-191): thẻ màn sắp chơi, địch đang chờ, ván dở, nút to Chơi tiếp hoặc Đánh tiếp.
+
+**Hình ảnh**
+- Giữ hướng hình ảnh vùng 1 theo bản thử (D-190): thế giới tí hon, mỗi màn một phòng, quân nhãn dán trên đế màu phe, nhà là đồ trong nhà, cờ que kem.
+
+**Công cụ**
+- Bảng độ khó chấm thêm hoà tối đa 10% và độ dài ván thắng (D-195), cột vòng ngã ngũ (D-196); máy đo gọi thả cửa khi đã thắng thế (D-197).
+
+**Tài liệu**
+- Trang Máy đánh: máy nghĩ một nước thế nào, bảng điểm, mức máy, máy khôn.
+- Trang Chơi thử: những gì đã làm mà chưa chơi thử, xếp theo thứ tự nên chơi.
+
+## 2026-11-28
+
+**Màn chơi**
+- Màn 3 bỏ chó có sẵn, giữ câu nhắc gọi chó (D-189).
+
+**Hình ảnh**
+- Hình thử cho cả 10 màn vùng 1 (I-723 đến I-747): mỗi màn một phòng có sàn, thảm, gầm, đồ đạc, nước riêng; kiến, chuột kiểu nhãn dán; quân đã đi ngủ gật.
+- Trang Prompt hình quân: prompt cho 11 quân với phần nhân dạng cố định, có bản pixel art.
+
+## 2026-11-27
+
+**Màn chơi**
+- Mục tiêu độ khó tính bằng tỉ lệ thắng: Thường 90%, Khó 80%, Siêu khó 50% (D-186).
+- Mức máy 1 đến 3 cho từng bản đồ, cộng chỉnh tay số quân máy gọi mỗi lượt và độ đông hơn người chơi (D-187), thay ô Máy hung hăng.
+- Bản Khó, Siêu khó màn 6 đến 9 bản đầu (D-188, I-721): màn 6 địch chiếm sẵn nhà to sát phòng; màn 7 một đội kiến; màn 8 không gọi thêm bồ câu; màn 9 ngỗng tới sớm.
+- Bản Khó, Siêu khó màn 4, 5 vẽ riêng; số máy màn 4, 5 theo bảng độ khó.
+
+**Công cụ**
+- Bảng độ khó tự động (npm run do-kho) và trang Độ khó.
+- Script in bản đồ ra chữ (scripts/in-ban-do.ts).
+
+## 2026-11-26
+
+**Luật chơi**
+- Hết đường gỡ là thua (D-182, thay D-018): một bên hết quân, hết quân chờ vào trận và hết nhà gọi quân thì bên kia thắng luôn.
+- Quân bay bay qua gầm, không đáp (D-164).
+- Vẹt nhỏ Công 80, Thủ 15 (D-165); chim sẻ Công 18, Thủ 10 (D-166).
+
+**Màn chơi**
+- Ba bản Thường, Khó, Siêu khó (D-183): Khó, Siêu khó có bản đồ riêng; thắng bản trước mở bản sau; mỗi bản một ván lưu.
+- Sao theo độ khó (D-184): mỗi màn 3 sao, thắng Thường 1, Khó thêm 1, Siêu khó thêm 1.
+- Màn 6 vẽ lại nhiều lần: nhà to giữa phòng phải giữ 10 lượt, địch đánh hai phía, chim sẻ và chuột vào từng đợt (D-169 đến D-178).
+- Luật thắng thua riêng của màn: giữ nhà ở ô chỉ định (holdAt), máy chỉ gọi một số quân từ vòng nào đó (enemyBuildFrom).
+
+**Máy đánh**
+- Máy hiểu luật riêng của màn (D-167).
+- Máy đánh màn thủ như phe tấn công (D-172, D-176): chuột đi thẳng tới nhà phải giữ, không đứng chắn nhà chuột cần chiếm (D-173), bắn trước kẻ đe doạ chuột.
+- Máy hung hăng từ màn 6 (D-179, D-180): bỏ giới hạn gọi quân, gọi quân mạnh nhất.
+
+**Giao diện**
+- Bảng luật khi vào màn có luật riêng, chạm 📜 để xem lại (D-168).
+- Thanh trên cùng luôn hiện lương thực, xăng của người chơi, không lộ tài nguyên của máy (D-181).
+
+**Công cụ**
+- Công cụ vẽ bản đồ không lưu đè bản đồ đã bị sửa ở chỗ khác (D-171).
+- Công cụ theo dõi một ván và đếm lý do máy không gọi quân.
+
+## 2026-11-25
+
+**Luật chơi**
+- Bộ binh vào đồ đạc, nước tốn 2 bước như game gốc (D-162).
+- Máy địch gọi quân mặc định ở mọi màn trừ màn 1 (D-163).
+
+**Màn chơi**
+- Màn 1 dắt tay vòng 1 (D-159): bàn tay chỉ 3 đội kiến đánh chuột; khoá bản đồ màn 1 (D-160).
+- Màn 2 có câu nhắc gọi quân vòng 1 đến 4 (D-158); màn 3 cho máy gọi quân (D-157).
+- Quân vào trận muộn đi vào từ mép bản đồ (D-161).
+- Lời giải màn 7 bằng bộ giải (I-684).
+
+**Công cụ**
+- Giả lập máy đấu máy theo màn (npm run gia-lap).
+
+## 2026-11-21
+
+**Luật chơi**
+- Chỉnh chỉ số: chuột 20 con, Công 10 (D-150); kiến Công 6 (D-151); sóc Thủ 10 (D-153).
+
+**Công cụ**
+- Bảng mục tiêu cân bằng (D-154 đến D-156): 15 câu phải đúng về đánh nhau, bài thử tự kiểm mỗi lần đổi chỉ số.
+
+## 2026-11-20
+
+**Màn chơi**
+- Màn 1, 2, 3 chơi được (D-134): chọn màn, mỗi màn một ván lưu, thắng thì sang màn sau; quân vào trận muộn (D-135).
+- Câu nhắc theo vòng của màn (D-140).
+- Màn 5 đến 10 bản nháp chơi được (D-145): máy bay vận chuyển chở bộ binh (D-144), trùm gấu mèo đầu đàn có vương miện, luật thắng thua riêng của màn (D-146).
+
+**Giao diện**
+- Bản đồ thu nhỏ mặc định ẩn, bật trong menu ⋯ (D-138).
+- Bảng thông tin quân, nhà, địa hình hiện khi giữ ngón tay 1 giây (D-142).
+
+## 2026-11-19
+
+**Luật chơi**
+- Đổi số mèo: 4 con x 80 máu, Công 50, Thủ 25 (D-131, D-133).
+
+**Máy đánh**
+- Máy gọi quân chậm lại: mỗi lượt tối đa 1 quân, không đông hơn người chơi quá 1 con (D-130).
+
+**Giao diện**
+- Bản đồ thu nhỏ kéo sang bốn góc, đè lên quân thì mờ đi (D-127).
+
+**Công cụ**
+- Công cụ vẽ bản đồ có cổng riêng (D-129); bài thử dùng bản đồ cố định riêng.
+
+## 2026-11-18
+
+**Máy đánh**
+- Máy đánh (D-116, D-117): chơi đúng luật, chọn từng nước theo điểm; ba hành vi tấn công, giữ chỗ, đứng yên; máy nhường nhà gọi quân (D-126).
+
+**Giao diện**
+- Chạm thẳng địch đứng sát để đánh; chạm địch ở xa thì quân tự đi tới ô sát rồi hiện dự báo (D-119).
+- Quân trượt qua từng ô khi di chuyển (D-120); bảng nhỏ chỉ số khi chạm quân (D-121).
+- Nút vùng nguy hiểm của địch (D-122).
+- Sương mù bật theo từng bản đồ, mặc định không có (D-123, D-125).
+
+## 2026-11-17
+
+**Luật chơi**
+- Mỗi màn tối đa 99 lượt (D-102); đếm lùi số lượt còn lại (D-106).
+- Điều kiện riêng bản Khó từng màn vùng 1 (D-096 đến D-104); đường cấp địch 20 vùng (D-108); tên tiền nâng cấp binh chủng là hạt giống (D-110).
+
+**Giao diện**
+- Dựng core game (D-111): Phaser 3, TypeScript, Vite; một ván trọn vẹn, hai người chơi chung máy (D-112).
+- Bản đồ lớn hơn màn hình, kéo để cuộn (D-113), chụm hai ngón để thu phóng; bản đồ thu nhỏ ở góc.
+- Soát giao diện điện thoại theo cỡ chạm; chống nóng máy: chỉ vẽ khi có thay đổi, tối đa 30 khung mỗi giây (D-115).
+
+**Công cụ**
+- Công cụ vẽ bản đồ (D-114): lưu vào game/maps/*.json, game dựng trận từ file bản đồ.
+- Bài thử giao diện tự động bằng Playwright trên 3 cỡ điện thoại.
+
+## 2026-11-16
+
+**Luật chơi**
+- Hệ nâng cấp: sao đổi ra cấp (D-079), sao theo ba độ khó (D-081, D-082), bảng nâng cấp bằng sao và trần cộng thêm (D-084 đến D-088), thể lực (D-089, D-090), kỹ năng mang theo (D-091), quân mới gọi chờ lượt sau (D-092), cứu trợ khi kẹt (D-093), mục tiêu cân bằng ba độ khó (D-094).
+- Màn 1 đến 3 vùng 1 là màn làm quen: một độ khó, thắng là 3 sao (D-095).
+
+## 2026-11-15
+
+**Luật chơi**
+- Chỉ số đơn vị đợt đầu: phe trong nhà đấu phe ngoài vườn (D-041, D-042); mỗi cặp binh chủng một con nặng, một con nhẹ (D-053, D-054); đơn vị đầu game chỉ dùng chỉ số gốc (D-052).
+- Mức tối đa các chỉ số phần trăm (D-050); mạnh ở đâu yếu ở đó (D-051).
+- Công trình giống nhau mọi vùng, chỉ đổi hình (D-055, D-056).
+- Xăng: kho chung mỗi đội, có từ vùng 1 màn 3 cùng xe jeep (D-057 đến D-063, D-074); chỉ hai tài nguyên lương thực và xăng (D-062); lương thực theo hàng nghìn, xăng theo hàng chục (D-071, D-072); lượt 1 nhận thu từ nhà đang giữ (D-073).
+- Trùm vùng 1 đứng yên trong ổ, 750 máu, có súng máy bắn quân bay (D-066 đến D-068).
+- Bám theo game gốc để dễ cân bằng (D-075); có vòng chơi lại và cày (D-076); thăng hạng binh chủng (D-077).
+
+**Màn chơi**
+- Vùng 1 có 10 màn (D-046); đầu vùng: màn 1 kiến đánh chuột, màn 2 gọi quân, màn 3 xe jeep và xăng (D-064, D-065).
+
+**Tài liệu**
+- md cho dev, HTML trong doc/html để đọc, brainstorm là trang gốc (D-043); trang Tổng quan, thanh liên kết, ô tìm kiếm chung (D-047); thẻ chỉ số từng loài (D-048, D-049).
+
+## 2026-11-14
+
+**Luật chơi**
+- Tách máu và số con (D-033); sức đánh giảm theo số con (D-034); binh chủng theo đời thực, con vật là hình ảnh (D-035); mỗi loài cố định một binh chủng (D-037).
+
+**Tài liệu**
+- Bố cục màn hình dọc, wireframe sảnh, màn danh sách binh chủng; trang Đơn vị (units.html); thư mục 116 loài con vật (D-036, D-038).
+- Bỏ ghi nguồn ý tưởng ở mọi tài liệu (D-039, D-040).
+
+## 2026-11-13
+
+**Luật chơi**
+- Né cộng dồn có xác suất (D-019, thay D-016).
+- Thắng khi chiếm hết cứ điểm (D-017); luật cứ điểm và tài nguyên (D-021 đến D-031); chỉ bộ binh chiếm nhà, chiếm theo game gốc (D-026, D-027).
+- Mọi thứ tách nhánh và cấu hình được (D-032).
+
+**Tài liệu**
+- Chia mười phase; trang tham khảo game gốc.
+
+## 2026-11-12
+
+**Tài liệu**
+- Quy tắc làm việc và thư mục doc.
+- Chốt thể loại chiến thuật theo lượt; tiêu chí "thế nào là game hay"; cốt truyện đơn giản; con vật làm binh chủng; 20 vùng; màn hình dọc (D-012).

@@ -39,6 +39,7 @@ Claude đồng thời đóng vai chuyên gia game design (chủ dự án yêu c�
 - Đổi quyết định thì ghi một dòng mới và đánh dấu dòng cũ là đã bị thay thế, không sửa đè dòng cũ.
 - Đồng thời cập nhật trạng thái của ý tưởng liên quan trong `doc/ideas.md`.
 - Đồng thời cập nhật `doc/tong-quan.md` (đã chốt gì, tìm ở đâu). Khi một trang có phần đã cũ thì sửa nhãn tình trạng của trang đó trong `tools/doc-links.js` (D-047).
+- Đồng thời ghi vào `CHANGELOG.md` (mục 7).
 
 ## 5. Chơi thử được mới coi là xong
 
@@ -51,3 +52,12 @@ Claude đồng thời đóng vai chuyên gia game design (chủ dự án yêu c�
 - Đầu mỗi tuần chốt danh sách việc sẽ làm trong tuần, ghi vào `doc/roadmap.md`.
 - Ý tưởng mới nảy ra giữa tuần thì ghi vào `doc/ideas.md` và để tuần sau xét, không chen vào việc đang làm.
 - Ngoại lệ: chủ dự án nói rõ là muốn làm ngay.
+
+## 7. Ghi changelog
+
+- `CHANGELOG.md` ở thư mục gốc ghi những gì đã làm xong và đã chốt, theo ngày, ngày mới nhất ở trên (chủ dự án yêu cầu ngày 2026-12-04). Bản đọc là `doc/html/changelog.html`.
+- Mỗi lần làm xong một việc hoặc chốt một việc thì thêm vào changelog ngay trong cùng commit với việc đó, không để dồn. Nhiều phiên Claude làm song song thì phiên nào cũng ghi phần việc của mình.
+- Mỗi dòng nói rõ đã làm gì, bằng lời người chơi hiểu được, kèm mã D-xxx, I-xxx liên quan. Ghi đủ: tính năng mới, luật hay số đổi, màn chơi, máy đánh, giao diện, hình ảnh, công cụ, tài liệu.
+- Mỗi ngày chia nhóm như các ngày đã có (Luật chơi, Màn chơi, Máy đánh, Giao diện, Hình ảnh, Công cụ, Tài liệu); chưa có mục ngày hôm nay thì thêm ở trên cùng.
+- Ý tưởng mới ghi lại mà chưa làm, chưa chốt thì không ghi vào changelog (chỉ ghi ở `doc/ideas.md`).
+- Sửa changelog xong thì chạy `node tools/gen-doc-html.js` như mọi tài liệu khác.

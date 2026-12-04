@@ -22,6 +22,7 @@ const stat = require('./stat-cards.js');
 const PAGES = [
   ['tong-quan.md', 'tong-quan.html'],
   ['../CLAUDE.md', 'quy-tac.html'],
+  ['../CHANGELOG.md', 'changelog.html'],
   ['ideas.md', 'ideas.html'],
   ['decisions.md', 'decisions.html'],
   ['design-principles.md', 'design-principles.html'],

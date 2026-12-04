@@ -42,6 +42,7 @@
 | [hinh-anh-vung-1.md](hinh-anh-vung-1.md) | [hinh-anh-vung-1.html](html/hinh-anh-vung-1.html) | Hình ảnh vùng 1 (bản đầu): mỗi màn một phòng (sàn, thảm, gầm, đồ đạc, nước, ánh sáng), hình 4 loại nhà và 11 quân; bản thử trong game sinh bằng tools/gen-art-vung-1.js |
 | [prompt-hinh-quan.md](prompt-hinh-quan.md) | [prompt-hinh-quan.html](html/prompt-hinh-quan.html) | Prompt tạo hình quân bằng AI: prompt đầy đủ cho 11 quân (mười loài và trùm vùng 1), câu thay cho các tư thế, bảng nhân vật cả bộ, ô sàn gạch bông và nhà |
 | [../CLAUDE.md](../CLAUDE.md) | [quy-tac.html](html/quy-tac.html) | Quy tắc làm việc của dự án |
+| [../CHANGELOG.md](../CHANGELOG.md) | [changelog.html](html/changelog.html) | Changelog: những gì đã làm xong và đã chốt, theo ngày |
 
 ## Trang HTML không có file md
 
