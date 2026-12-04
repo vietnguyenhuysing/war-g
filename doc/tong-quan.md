@@ -23,6 +23,7 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | App có những màn hình nào, cái nào đã có, cái nào để phase nào làm | [Sơ đồ màn hình](so-do-man-hinh.md) |
 | Thế nào là game hay (bộ tiêu chí để soát mọi ý) | [Tiêu chí game hay](design-principles.md) |
 | Số liệu game gốc: giá, bước, sát thương từng quân, cách tính sát thương, công trình, xăng | [Tham khảo](reference/README.md) |
+| Sổ art: giao diện ngoài trận, giao diện trong màn chơi, hình và tư thế từng đơn vị, bảng màu | [Thiết kế art](thiet-ke-art.md) |
 | Hình ảnh từng màn vùng 1 (phòng, sàn, đồ đạc, ánh sáng, hình nhà và quân); prompt tạo hình quân bằng AI | [Hình ảnh vùng 1](hinh-anh-vung-1.md), [Prompt hình quân](prompt-hinh-quan.md) |
 | Ý tưởng đang bàn, xem theo chủ đề có hình | [Brainstorm](html/brainstorm.html) |
 
@@ -219,6 +220,7 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | [Binh chủng (kho)](units.md) | Kho cho các binh chủng về sau; với đợt đầu, phần 5 đến 8 đã thay bởi Chỉ số đơn vị |
 | [Con vật](animals/README.md) | Đang dùng; vai của 8 loài vùng 1 chưa sửa theo đội hình mới (D-042) |
 | [Gameplay](gameplay.md) | Phần lớn đã cũ; chỉ còn dùng vòng lặp một lượt và điều khiển trên điện thoại |
+| [Thiết kế art](thiet-ke-art.md) | Đang dùng; phần ghi đề xuất là chưa làm, chưa chốt |
 | [Hình ảnh vùng 1](hinh-anh-vung-1.md) | Đang dùng; hướng đã chốt (D-190), hình trong game là bản tạm |
 | [Prompt hình quân](prompt-hinh-quan.md) | Bản nháp, vẫn dùng |
 | [Sơ đồ màn hình](so-do-man-hinh.md) | Bản nháp, chỉ là ý tưởng; lập ngày 2026-12-01 |
