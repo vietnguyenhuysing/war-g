@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Nhà to, bộ biệt thự Đà Lạt (I-851, I-853): hộp bánh mì tráng men kem, nắp cuộn tròn hé mở lộ ổ bánh mì, viền đỏ, không chữ. -->
+  <ellipse cx="50" cy="91" rx="45" ry="6.5" fill="#000" opacity="0.18"/>
+  <path d="M7 52 Q7 26 32 24 H68 Q93 26 93 52 V84 Q93 90 87 90 H13 Q7 90 7 84Z" fill="#efe4c8" stroke="#6a5a3a" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M16 40 Q20 32 32 31 H68 Q80 32 84 40Z" fill="#3a2a16"/>
+  <path d="M24 40 Q30 28 50 29 Q70 28 76 40Z" fill="#d98c3a" stroke="#8a5216" stroke-width="2.5"/>
+  <path d="M38 33 l4 -3 M50 31 l4 -3 M62 33 l4 -3" stroke="#f3c27a" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M7 52 Q7 26 32 24 H68 Q93 26 93 52" fill="none" stroke="#b8322f" stroke-width="4"/>
+  <path d="M7 58 H93" stroke="#b8322f" stroke-width="3"/>
+  <rect x="44" y="44" width="12" height="6" rx="3" fill="#b9bec5" stroke="#5a5f66" stroke-width="2"/>
+  <rect x="12" y="62" width="6" height="22" rx="3" fill="#ffffff" opacity="0.6"/>
+  <g fill="#fbf3dc" stroke="#6a5a3a" stroke-width="2.5">
+    <rect x="18" y="64" width="13" height="13" rx="2"/><rect x="69" y="64" width="13" height="13" rx="2"/>
+  </g>
+  <path d="M24.5 64 v13 M18 70.5 h13 M75.5 64 v13 M69 70.5 h13" stroke="#6a5a3a" stroke-width="2"/>
+  <path d="M39 90 V73 Q39 62 50 62 Q61 62 61 73 V90Z" fill="#33220f" stroke="#b8322f" stroke-width="2.5"/>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Nhà lớn, bộ biệt thự Đà Lạt (I-851): nồi gang tráng men đỏ cam, nắp có núm đen, hai quai hai bên, hơi nước bốc lên. -->
+  <ellipse cx="50" cy="91" rx="44" ry="7" fill="#000" opacity="0.18"/>
+  <path d="M10 50 H3 Q0 50 0 54 V60 Q0 63 3 63 H10" fill="#c8431f" stroke="#5e1a0a" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M90 50 H97 Q100 50 100 54 V60 Q100 63 97 63 H90" fill="#c8431f" stroke="#5e1a0a" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M10 42 V78 Q10 92 50 92 Q90 92 90 78 V42Z" fill="#e2552b" stroke="#5e1a0a" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M10 70 Q10 92 50 92 Q90 92 90 70 V78 Q90 92 50 92 Q10 92 10 78Z" fill="#b13a18"/>
+  <rect x="16" y="48" width="7" height="30" rx="3.5" fill="#ffb08a" opacity="0.7"/>
+  <ellipse cx="50" cy="42" rx="42" ry="11" fill="#ea6a3e" stroke="#5e1a0a" stroke-width="3.5"/>
+  <ellipse cx="50" cy="39" rx="34" ry="8" fill="#f07a4f" stroke="#5e1a0a" stroke-width="2"/>
+  <path d="M28 36 Q40 33 50 33" fill="none" stroke="#ffd0b8" stroke-width="3" stroke-linecap="round"/>
+  <rect x="40" y="24" width="20" height="11" rx="5" fill="#2f2f33" stroke="#111" stroke-width="2.5"/>
+  <rect x="44" y="26" width="5" height="3" rx="1.5" fill="#8a8a92"/>
+  <path d="M66 26 q-4 -6 0 -11 q4 -5 0 -10" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.85"/>
+  <path d="M39 92 V75 Q39 64 50 64 Q61 64 61 75 V92Z" fill="#2b170a" stroke="#5e1a0a" stroke-width="2.5"/>
+</svg>

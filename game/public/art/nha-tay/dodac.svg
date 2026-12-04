@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Đồ đạc thử, biệt thự Đà Lạt (I-851): bếp lò gang kem kiểu châu Âu nhìn từ trên, hai nắp bếp tròn, mặt trước có hai cửa lò. -->
+  <rect x="2" y="2" width="96" height="66" rx="4" fill="#e9dfc4" stroke="#5f5541" stroke-width="3"/>
+  <g fill="#c8c2b2" stroke="#5f5541" stroke-width="2.5"><circle cx="30" cy="34" r="16"/><circle cx="70" cy="34" r="16"/></g>
+  <g fill="#9f998a"><circle cx="30" cy="34" r="9"/><circle cx="70" cy="34" r="9"/></g>
+  <rect x="44" y="8" width="12" height="4" rx="2" fill="#b9a77a"/>
+  <rect x="2" y="66" width="96" height="31" fill="#d8cdaf" stroke="#5f5541" stroke-width="3"/>
+  <g fill="#cfc4a6" stroke="#5f5541" stroke-width="2"><rect x="9" y="71" width="36" height="21" rx="2"/><rect x="55" y="71" width="36" height="21" rx="2"/></g>
+  <g fill="#b9a77a"><rect x="19" y="74" width="16" height="3" rx="1.5"/><rect x="65" y="74" width="16" height="3" rx="1.5"/></g>
+</svg>

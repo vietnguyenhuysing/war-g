@@ -11,9 +11,16 @@ export const ART_FILES = [
   'kien', 'chuot-cong', 'cho', 'soc', 'meo', 'gau-meo', 'vet', 'chim-se', 'bo-cau', 'ngong', 'gau-meo-dau-dan',
 ];
 
-/** Bộ nhà thử (I-849): lon sữa đặc, hộp bánh quy thiếc, hũ gạo sành, đèn dầu; file trong art/nha-thu/, cùng tên với bộ đang dùng. */
+/** Bộ nhà để thử, cùng tên file với bộ đang dùng: 'thu' (I-849) lon sữa, hộp bánh quy, hũ gạo, đèn dầu trong art/nha-thu/;
+ *  'tay' (I-851) biệt thự Đà Lạt: ca men, hộp bánh mì men, nồi gang men, ấm moka trong art/nha-tay/. */
 export const HOUSE_TRY = ['nha-nho', 'nha-to', 'nha-lon', 'nha-xang'];
-export const HOUSE_KEY = 'bay-thu-bo-nha'; // 'thu' khi người chơi chọn bộ nhà thử ở Cài đặt của sảnh; không có là bộ đang dùng
+export const HOUSE_SETS = ['', 'thu', 'tay'] as const;
+export type HouseSet = (typeof HOUSE_SETS)[number];
+export const HOUSE_SET_NAME: Record<HouseSet, string> = { '': 'đang dùng (thùng, nồi cơm)', thu: 'thử (lon sữa, hũ gạo)', tay: 'biệt thự (ca men, nồi gang)' };
+export const HOUSE_KEY = 'bay-thu-bo-nha'; // bộ nhà người chơi chọn ở Cài đặt của sảnh; không có là bộ đang dùng
+export const readHouseSet = (): HouseSet => {
+  try { const v = localStorage.getItem(HOUSE_KEY); return v === 'thu' || v === 'tay' ? v : ''; } catch { return ''; }
+};
 
 /** Phòng của từng màn vùng 1 (doc/hinh-anh-vung-1.md phần 2). Mỗi phòng một thư mục art/<phong>/ có đủ năm ô địa hình; bếp dùng art/. */
 const ROOM_BY_STAGE: Record<number, string> = {

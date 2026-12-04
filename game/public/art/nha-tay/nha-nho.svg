@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Nhà nhỏ, bộ biệt thự Đà Lạt (I-851): ca men trắng viền đỏ, sứt men vài chỗ, quai bên trái để còn thấy khi quân đứng đè. -->
+  <ellipse cx="54" cy="90" rx="33" ry="6.5" fill="#000" opacity="0.18"/>
+  <path d="M30 44 Q8 44 8 60 Q8 76 30 76" fill="none" stroke="#5c5f66" stroke-width="13" stroke-linecap="round"/>
+  <path d="M30 44 Q8 44 8 60 Q8 76 30 76" fill="none" stroke="#f4f1e8" stroke-width="7" stroke-linecap="round"/>
+  <path d="M28 32 V82 Q28 91 55 91 Q82 91 82 82 V32Z" fill="#f4f1e8" stroke="#5c5f66" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M28 84 Q55 94 82 84" fill="none" stroke="#c0392b" stroke-width="4"/>
+  <rect x="33" y="38" width="6" height="40" rx="3" fill="#ffffff" opacity="0.8"/>
+  <g fill="#3a3d42"><path d="M72 46 l5 2 l-2 4 l-4 -1Z"/><path d="M36 74 l4 1 l-1 3 l-4 -1Z"/></g>
+  <path d="M62 56 q6 -2 8 4 q-4 4 -8 0" fill="#e2c46b" stroke="#a07c22" stroke-width="1.5"/>
+  <ellipse cx="55" cy="32" rx="27" ry="8" fill="#f4f1e8" stroke="#5c5f66" stroke-width="3"/>
+  <ellipse cx="55" cy="32" rx="27" ry="8" fill="none" stroke="#c0392b" stroke-width="3"/>
+  <ellipse cx="55" cy="32.5" rx="21" ry="5" fill="#5a3a1e"/>
+  <path d="M44 91 V75 Q44 65 55 65 Q66 65 66 75 V91Z" fill="#33220f" stroke="#5c5f66" stroke-width="2.5"/>
+</svg>

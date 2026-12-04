@@ -38,7 +38,7 @@ Bản Khó, Siêu khó của một màn dùng chung phòng với bản Thường
 
 Nhà giống nhau ở mọi vùng, chỉ đổi hình (D-055). Ở vùng 1, nhà là đồ dùng trong bếp và trong nhà. Hình nhà không mang màu phe; chủ nhà hiện bằng cờ que kem màu phe và viền ô (I-730).
 
-Đang thử một bộ khác (I-849): lon sữa đặc, hộp bánh quy thiếc, hũ gạo sành, đèn dầu. Đổi ở sảnh, Cài đặt, "Bộ nhà"; so hai bộ ở [bảng so sánh](art-mau/nha-so-sanh.png).
+Đang thử hai bộ khác: lon sữa đặc, hộp bánh quy thiếc, hũ gạo sành, đèn dầu (I-849); và bộ biệt thự Đà Lạt: ca men, hộp bánh mì men, nồi gang men, ấm moka (I-851). Đổi ở sảnh, Cài đặt, "Bộ nhà"; so ba bộ ở [bảng so sánh](art-mau/nha-so-sanh.png).
 
 | Nhà | Hình | Vì sao |
 |---|---|---|
