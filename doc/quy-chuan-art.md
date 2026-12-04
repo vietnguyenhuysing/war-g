@@ -373,6 +373,92 @@ Lấy khối prompt của con đó, **chỉ thay dòng `Pose:`**, đính kèm h�
 
 Nhà dùng chung mọi vùng và không mang màu phe (D-055, D-190).
 
+### Cách thiết kế một ngôi nhà
+
+Khi chơi, ô nhà bị che gần hết: **cờ chủ nhà che góc trên phải, quân đứng trên che phần giữa và dưới**, thanh chiếm nhà nằm ở đáy. Vì vậy:
+
+1. **Nhận ra bằng phần đỉnh.** Mép trên, nhất là phía trái, phải đủ để biết nhà gì: nắp mở, nắp màu, nắp vung, cổ chai.
+2. **Cỡ tăng theo giá trị.** Nhà nhỏ chiếm khoảng 70% ô và thấp; nhà to bè ngang hơn; nhà lớn đầy ô và cao nhất. Nguồn xăng đứng riêng một kiểu: cao và gầy.
+3. **Mỗi loại một màu chủ đạo:** nâu các-tông, đỏ cam, trắng, vàng. Chuyển đen trắng vẫn phải khác nhau về dáng.
+4. **Có cửa** ở nhà gọi được quân và nhà chiếm được, để nhìn là biết "vào được".
+5. **Không dùng xanh dương, xanh lá** làm mảng lớn: đó là màu phe.
+6. **Là đồ thật trong nhà** đúng chất vùng, nhìn từ tầm con kiến.
+
+### Làm từng bước
+
+1. Chọn đồ vật cho cả bốn loại cùng lúc (bảng dưới), để cả bộ cân nhau.
+2. Chép prompt của loại đó, thay dòng `OBJECT:` bằng đồ muốn thử, đính kèm [bảng mẫu](art-mau/bang-mau.png).
+3. Mỗi loại tạo bốn phương án, chọn một.
+4. Đặt bốn hình cạnh nhau, thu về 48 x 48, chuyển đen trắng: còn phân biệt được thì nhận.
+5. Dán thử cờ ở góc trên phải và một con quân lên giữa: đỉnh còn nhận ra không.
+
+### Phương án đồ vật cho vùng 1
+
+| Loại | Đang có | Phương án khác |
+|---|---|---|
+| Nhà nhỏ | Thùng các-tông | Lon sữa đặc rỗng |
+| Nhà to | Hộp giày | Hộp bánh quy thiếc |
+| Nhà lớn | Nồi cơm điện | Hũ gạo sành |
+| Nguồn xăng | Chai dầu ăn | Đèn dầu cũ |
+
+Đang đề xuất **giữ bộ hiện tại**: nồi cơm điện gắn với chuyện "bát cơm trống trơn" của màn 1 (I-743), và bốn dáng đã khác nhau rõ.
+
+Prompt đầy đủ cho các phương án khác:
+
+**Nhà nhỏ: Lon sữa đặc rỗng**
+
+```
+STYLE: cute cartoon mobile game building, flat vector illustration, thick dark brown-grey outline,
+simple cel shading with one shadow tone, soft light from the top left, 3/4 top-down view seen from slightly above,
+tiny-world feeling: a real household object seen from an ant's point of view.
+OBJECT: an empty condensed milk tin can with its lid bent open and a rounded door cut into it.
+No team colors and no flag: the game adds flags itself.
+OUTPUT: one single object, square 1:1, centered, filling about 85% of the frame, isolated on a solid flat pure magenta #ff00ff background,
+no ground, no characters, no text. Must stay readable when shrunk to 48x48 pixels.
+AVOID: realistic, photo, 3d render, pixel art, characters, animals, flags, text, letters, brand names, logo, busy background, thin lines, tiny details.
+```
+
+**Nhà to: Hộp bánh quy thiếc**
+
+```
+STYLE: cute cartoon mobile game building, flat vector illustration, thick dark brown-grey outline,
+simple cel shading with one shadow tone, soft light from the top left, 3/4 top-down view seen from slightly above,
+tiny-world feeling: a real household object seen from an ant's point of view.
+OBJECT: a wide round butter cookie tin with its lid slightly shifted, a rounded door and two small windows.
+No team colors and no flag: the game adds flags itself.
+OUTPUT: one single object, square 1:1, centered, filling about 85% of the frame, isolated on a solid flat pure magenta #ff00ff background,
+no ground, no characters, no text. Must stay readable when shrunk to 48x48 pixels.
+AVOID: realistic, photo, 3d render, pixel art, characters, animals, flags, text, letters, brand names, logo, busy background, thin lines, tiny details.
+```
+
+**Nhà lớn: Hũ gạo sành**
+
+```
+STYLE: cute cartoon mobile game building, flat vector illustration, thick dark brown-grey outline,
+simple cel shading with one shadow tone, soft light from the top left, 3/4 top-down view seen from slightly above,
+tiny-world feeling: a real household object seen from an ant's point of view.
+OBJECT: a big glazed clay rice jar with a wooden lid, rice grains spilling at the base and a rounded door.
+No team colors and no flag: the game adds flags itself.
+OUTPUT: one single object, square 1:1, centered, filling about 85% of the frame, isolated on a solid flat pure magenta #ff00ff background,
+no ground, no characters, no text. Must stay readable when shrunk to 48x48 pixels.
+AVOID: realistic, photo, 3d render, pixel art, characters, animals, flags, text, letters, brand names, logo, busy background, thin lines, tiny details.
+```
+
+**Nguồn xăng: Đèn dầu cũ**
+
+```
+STYLE: cute cartoon mobile game building, flat vector illustration, thick dark brown-grey outline,
+simple cel shading with one shadow tone, soft light from the top left, 3/4 top-down view seen from slightly above,
+tiny-world feeling: a real household object seen from an ant's point of view.
+OBJECT: an old glass oil lamp filled with golden oil, with a small tap dripping into a bottle cap.
+No team colors and no flag: the game adds flags itself.
+OUTPUT: one single object, square 1:1, centered, filling about 85% of the frame, isolated on a solid flat pure magenta #ff00ff background,
+no ground, no characters, no text. Must stay readable when shrunk to 48x48 pixels.
+AVOID: realistic, photo, 3d render, pixel art, characters, animals, flags, text, letters, brand names, logo, busy background, thin lines, tiny details.
+```
+
+Bốn khối dưới đây là prompt của **bộ đang dùng**.
+
 ### Nhà nhỏ
 
 ![Nhà nhỏ](../game/public/art/nha-nho.svg)

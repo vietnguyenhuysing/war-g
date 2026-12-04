@@ -496,6 +496,8 @@ Các ý nảy ra khi gom mọi màn hình của app vào một cây, tô màu th
 | I-845 | 2026-12-04 | Mỗi quân vẽ trước ba tư thế: đứng, đánh, ngủ gật; đi, bị đánh, né làm bằng code (nhún, rung, nhảy lệch); bị hạ, chiếm nhà, chân dung vẽ sau | mới | Ít hình mà đổi cảm giác nhiều. Sổ art mục 3.2 |
 | I-846 | 2026-12-04 | Lấy hình trong game làm bản chuẩn nhân dạng của từng con vật, sửa phần Hình ảnh ở hồ sơ con vật cho khớp (kiến, chó, mèo, vẹt đang lệch) | đã làm | Đã làm (D-214): chủ dự án chọn lấy hình trong game; sửa hồ sơ sáu con (thêm chuột và bồ câu). Sổ art mục 3.5 |
 | I-847 | 2026-12-04 | Một trang quy chuẩn art chứa prompt chuẩn cho nhiều công cụ AI, kèm bộ hình mẫu và nút chép, để hình tạo ở đâu cũng đồng nhất | đã làm | D-215 |
+| I-848 | 2026-12-04 | Một trang ghi các trang web, phần mềm và công cụ AI dùng được để làm art, kèm quyền dùng thương mại | đã làm | Trang Công cụ art |
+| I-849 | 2026-12-04 | Phương án đồ vật khác cho nhà vùng 1: nhà nhỏ là lon sữa đặc, nhà to là hộp bánh quy thiếc, nhà lớn là hũ gạo sành, nguồn xăng là đèn dầu cũ | mới | Đề xuất giữ bộ hiện tại (I-743). Prompt thử ở trang Quy chuẩn art mục 6 |
 
 ### Mock màn hình app (vẽ ngày 2026-12-01)
 

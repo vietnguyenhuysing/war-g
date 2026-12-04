@@ -43,6 +43,7 @@ const PAGES = [
   ['prompt-hinh-quan.md', 'prompt-hinh-quan.html'],
   ['thiet-ke-art.md', 'thiet-ke-art.html'],
   ['quy-chuan-art.md', 'quy-chuan-art.html'],
+  ['cong-cu-art.md', 'cong-cu-art.html'],
   ['hinh-anh-vung-1.md', 'hinh-anh-vung-1.html'],
   ['so-do-man-hinh.md', 'so-do-man-hinh.html'],
 ];
