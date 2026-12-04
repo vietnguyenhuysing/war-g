@@ -813,11 +813,6 @@ export class BattleScene extends Phaser.Scene {
           }
           this.addB(this.add.text(px + 3, py + 1, BUILDING[b.kind].icon, { fontFamily: EMOJI, fontSize: '30px', resolution: 2 }));
         }
-        const full = BUILDING[b.kind].hp;
-        if (b.hp < full && (!this.sight || this.sight.has(key(x, y)))) { // ô trong sương mù thì không thấy nhà đang bị chiếm tới đâu
-          this.addB(this.add.rectangle(px + 4, py + TILE - 12, TILE - 10, 7, 0x444444).setOrigin(0));
-          this.addB(this.add.rectangle(px + 4, py + TILE - 12, (TILE - 10) * (b.hp / full), 7, 0xff9800).setOrigin(0));
-        }
       }
       if (light) this.addB(this.add.rectangle(px, py, TILE, TILE, light.color, light.alpha).setOrigin(0)); // ánh sáng của phòng: phủ nền, quân vẽ sau nên vẫn rõ
       if (m.k === 'drop' && m.tiles.some(p => p.x === x && p.y === y)) this.addB(this.add.rectangle(px, py, TILE - 2, TILE - 2, 0x3fb950, 0.45).setOrigin(0).setStrokeStyle(4, 0x1a7f37)); // ô thả quân
@@ -835,6 +830,7 @@ export class BattleScene extends Phaser.Scene {
     }
     const losses = this.forecastLosses();
     for (const u of s.units) if (this.seen(u)) this.drawUnit(u, targets.includes(u), m.k === 'target' && m.pick === u, losses.has(u) || this.hits.some(h => h.u === u));
+    this.drawCaptures(); // vẽ sau quân: quân đang chiếm luôn đứng trên nhà, vẽ trước thì bị che (D-217)
     if (m.k === 'select') { // viền cam: địch ở xa, chạm vào thì quân tự đi tới đánh (I-666)
       for (const uid of m.soon.keys()) {
         const e = s.units.find(x => x.uid === uid);
@@ -852,6 +848,31 @@ export class BattleScene extends Phaser.Scene {
     }
     this.drawForecast(losses); // vẽ sau cùng để khung chọn không đè lên thanh máu
     this.drawHits();
+  }
+
+  // ---------- nhà đang bị chiếm (D-217, I-854) ----------
+  /** Tiến độ chiếm của nhà b: phe đang chiếm, phần đã chiếm (0 đến 1), số lượt còn lại nếu quân đó cứ đứng chiếm. Không bị chiếm thì null. */
+  captureOf(b: Building) {
+    if (b.capBy === null) return null;
+    const u = this.s.units.find(v => v.uid === b.capBy);
+    if (!u) return null;
+    const full = BUILDING[b.kind].hp;
+    return { side: u.side, done: (full - b.hp) / full, taken: full - b.hp, full, turns: Math.ceil(b.hp / Math.max(1, soCon(u))) };
+  }
+
+  /** Nhà đang bị chiếm, của bên nào cũng vậy: nhãn ở góc trên trái màu phe đang chiếm ghi số lượt còn lại, dưới nhãn là thanh phần đã chiếm. */
+  drawCaptures() {
+    for (const b of this.s.buildings) {
+      const c = this.captureOf(b);
+      if (!c || (this.sight && !this.sight.has(key(b.x, b.y)))) continue; // ô trong sương mù thì không thấy nhà đang bị chiếm tới đâu
+      const { px, py } = this.tileXY(b.x, b.y), col = COLOR[c.side];
+      const bx = px + 4, by = py + 30, bw = TILE - 40, bh = 9;
+      this.addB(this.add.rectangle(bx - 2, by - 2, bw + 4, bh + 4, 0x1f2328).setOrigin(0).setStrokeStyle(2, 0xffffff));
+      this.addB(this.add.rectangle(bx, by, Math.max(3, bw * c.done), bh, col).setOrigin(0));
+      const g = this.addB(this.add.graphics());
+      g.fillStyle(col, 1).fillRoundedRect(px + 3, py + 3, 50, 25, 9).lineStyle(3, 0xffffff, 1).strokeRoundedRect(px + 3, py + 3, 50, 25, 9);
+      this.addB(this.add.text(px + 28, py + 15.5, `⚑${c.turns}`, { ...txt(21, '#ffffff', true), fontFamily: `${FONT}, ${EMOJI}` }).setOrigin(0.5).setStroke('#1f2328', 4));
+    }
   }
 
   // ---------- dự báo đòn đánh trên bàn cờ (D-210) ----------
@@ -1187,7 +1208,11 @@ export class BattleScene extends Phaser.Scene {
     if (targets.length) items.push(['⚔ Đánh', () => this.startTarget(u, targets), 0xb62324]);
     if (targets.length && this.guide) return items; // dắt tay: chỉ còn nút Đánh (D-159)
     const b = canCapture(this.s, u);
-    if (b) items.push([`🚩 Chiếm`, () => this.commit(() => capture(this.s, u), true), 0x9a6700]);
+    if (b) items.push([`🚩 Chiếm`, () => {
+      this.commit(() => capture(this.s, u), true);
+      const c = this.captureOf(b); // chiếm dở: báo luôn còn mấy lượt (D-217)
+      if (c && this.s.side === u.side) { this.info = `${this.info.replace(/\.?$/, '.')} Đứng thêm ${c.turns} lượt nữa là xong.`; this.redraw(); }
+    }, 0x9a6700]);
     const drops = dropTiles(this.s, u);
     if (drops.length) items.push(['⬇ Thả', () => { this.info = `Chạm ô xanh lá để thả ${sp(u.cargo!).name} xuống.`; this.setMode({ k: 'drop', u, tiles: drops }); }, 0x1a7f37]);
     items.push(['✋ Chờ', () => { this.commit(() => wait(this.s, u), true); this.info = ''; this.redraw(); }]);
@@ -1492,7 +1517,9 @@ export class BattleScene extends Phaser.Scene {
     const s = this.s, b = buildingAt(s, x, y);
     if (b) {
       const d = BUILDING[b.kind];
-      const lines = [b.owner ? `Của ${SIDE_NAME[b.owner]}` : 'Chưa ai giữ', `Máu nhà ${b.hp}/${d.hp}${b.capBy !== null ? ' (đang bị chiếm)' : ''}`];
+      const lines = [b.owner ? `Của ${SIDE_NAME[b.owner]}` : 'Chưa ai giữ', `Máu nhà ${b.hp}/${d.hp}`];
+      const cap = this.captureLine(b);
+      if (cap) lines.push(cap);
       const gain = [d.food ? `+${d.food.toLocaleString('vi-VN')} lương thực` : '', d.fuel ? `+${d.fuel} xăng` : ''].filter(Boolean).join(', ');
       if (gain) lines.push(`Mỗi lượt cho ${gain}`);
       lines.push(`Thủ +${d.thu} cho quân mặt đất đứng trên`, `Hồi ${d.heal} phần mười máu mỗi lượt cho quân của chủ nhà`, d.build ? 'Gọi được quân' : 'Không gọi được quân');
@@ -1548,8 +1575,18 @@ export class BattleScene extends Phaser.Scene {
     if (ex) lines.push(ex);
     if (u.cargo) lines.push(`Đang chở ${sp(u.cargo).name} (${u.cargo.hp}/${maxHp(sp(u.cargo))} máu)`);
     else if (S.cho) lines.push('Chở được 1 đội bộ binh: cho bộ binh đi vào ô của nó');
+    const cap = b && b.capBy === u.uid ? this.captureLine(b) : '';
+    if (cap) lines.push(cap); // quân đang đứng chiếm nhà (D-217)
     if (note) lines.push(note);
     return { x: u.x, y: u.y, title: `${S.icon} ${S.name} (${S.kind})${u.side === this.s.side ? '' : ' · địch'}`, lines };
+  }
+
+  /** Dòng tiến độ chiếm cho bảng thông tin (D-217): ai đang chiếm, đã chiếm bao nhiêu máu nhà, còn mấy lượt. */
+  captureLine(b: Building) {
+    const c = this.captureOf(b);
+    if (!c) return '';
+    const who = c.side === this.viewer ? 'Quân mình' : 'Địch';
+    return `⚑ ${who} đang chiếm: đã được ${c.taken}/${c.full} máu (${Math.round(c.done * 100)}%), đứng thêm ${c.turns} lượt nữa là xong`;
   }
 
   /** Câu sau đòn đánh: ai đánh ai, ai né, ai bị hạ. Máu mất bao nhiêu thì xem thanh máu tụt trên quân (D-211). */

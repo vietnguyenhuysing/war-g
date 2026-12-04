@@ -6,6 +6,9 @@ Cách ghi: mỗi lần làm xong hoặc chốt một việc thì thêm dòng và
 
 ## 2026-12-04
 
+**Giao diện**
+- Nhà đang bị chiếm hiện rõ (D-217, I-854): nhãn ⚑ màu phe đang chiếm ghi số lượt còn lại, thanh phần đã chiếm; bảng thông tin ghi đã chiếm bao nhiêu máu; lệnh Chiếm báo còn mấy lượt.
+
 **Hình ảnh**
 - Sổ thiết kế art: quy tắc hình chung và bảng màu, giao diện ngoài trận, giao diện trong màn, hình và tư thế từng đơn vị.
 - Hình quân trong game là bản chuẩn nhân dạng (D-214, I-846); sửa dòng nét nhận diện của kiến, chuột, chó, mèo, vẹt, bồ câu.

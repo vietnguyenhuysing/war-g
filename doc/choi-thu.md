@@ -67,6 +67,7 @@ Số dưới đây là của máy chơi thay ("người chơi chuẩn"). Cần b
 | Dự báo đòn đánh bằng thanh máu trên quân: nhìn có hiểu ngay ai mất bao nhiêu không, phần đỏ nhấp nháy đủ nổi chưa, có thiếu con số cũ không (D-210) | Mọi màn, chọn quân rồi chạm địch |
 | Sau đòn đánh: thanh máu tụt có kịp thấy không, 1,2 giây là nhanh hay chậm, lượt máy có thấy lê thê không, chữ "né!" có rõ không (D-211) | Mọi màn |
 | Ba bộ nhà: đang dùng; thử (lon sữa, hộp bánh quy, hũ gạo, đèn dầu, I-849); biệt thự (ca men, hộp bánh mì men, nồi gang men, ấm moka, I-851). Chạm "Bộ nhà" ở sảnh, Cài đặt để đổi vòng. Nhìn có biết ngay nhà nào gọi được quân không; bộ nào hợp với nhà Việt; thích bộ nào hơn ([bảng so sánh](art/art-mau/nha-so-sanh.png)) | Màn 1, 4, 5, 9 |
+| Nhà đang bị chiếm (D-217): nhãn ⚑ và số lượt ở góc trên trái ô, thanh phần đã chiếm; giữ 1 giây trên nhà hoặc trên quân đang chiếm để xem số máu. Nhìn có biết ngay quân mình đang chiếm, nhà mình sắp mất, còn kịp cứu không; nhãn có che quân không | Mọi màn có chiếm nhà, màn 4, 5, 9 |
 | Dắt tay màn 1, khoá bản đồ màn 1 (D-159, D-160) | Màn 1 |
 | Câu nhắc gọi quân màn 2 (D-158) | Màn 2 |
 | Màn 3 không có chó sẵn, tự gọi chó (D-139, D-189) | Màn 3 |
