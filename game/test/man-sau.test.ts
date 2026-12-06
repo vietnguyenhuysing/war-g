@@ -385,19 +385,26 @@ describe('máy là phe tấn công ở màn thủ (D-172)', () => {
     expect(a.k === 'unit' && a.x === 6 && a.y === 14 && a.then.t === 'capture').toBe(true);
   });
 
-  it('màn 2 đến 5 giữ D-130 (máy đông hơn thì thôi gọi); màn máy hung hăng thì vẫn gọi (D-180)', () => {
-    const s = empty();
-    s.buildings = [
-      { kind: 'lon', x: 5, y: 1, owner: 'ngoai-vuon', hp: 90, capBy: null },
-      { kind: 'lon', x: 6, y: 14, owner: 'trong-nha', hp: 90, capBy: null },
-    ];
-    s.side = 'ngoai-vuon'; s.aiBuy = true; s.food['ngoai-vuon'] = 99999;
-    spawn(s, 'chuot-cong', 'ngoai-vuon', 2, 2); spawn(s, 'chuot-cong', 'ngoai-vuon', 3, 2);
-    spawn(s, 'kien', 'trong-nha', 0, 14);
-    const t = structuredClone(s);
-    expect(runAiTurn(s, seeded(1)).filter(a => a.k === 'buy').length).toBe(0);
-    t.aiLevel = 3;
-    expect(runAiTurn(t, seeded(1)).filter(a => a.k === 'buy').length).toBe(1);
+  it('máy đông hơn người chơi tối đa theo bản độ khó, mức máy nào cũng vậy: Thường 2, Khó 4, Siêu khó 6 con (D-230)', async () => {
+    const { stageTier } = await import('../src/core/maps');
+    expect(['thuong', 'kho', 'sieu-kho'].map(t => newGame(stageTier(man8, t as never)).aiTune?.armyLead)).toEqual([2, 4, 6]);
+    expect(newGame(stageTier(man9, 'sieu-kho')).aiTune?.armyLead, 'Siêu khó mức hung hăng cũng tối đa 6 con').toBe(6);
+    const make = (rats: number, level: 1 | 3) => {
+      const s = newGame(man8);
+      s.units = []; s.round = 5;
+      s.buildings = [
+        { kind: 'lon', x: 5, y: 1, owner: 'ngoai-vuon', hp: 90, capBy: null },
+        { kind: 'lon', x: 6, y: 13, owner: 'trong-nha', hp: 90, capBy: null },
+      ];
+      s.side = 'ngoai-vuon'; s.aiBuy = true; s.aiLevel = level; s.food['ngoai-vuon'] = 99999;
+      for (let i = 0; i < rats; i++) spawn(s, 'chuot-cong', 'ngoai-vuon', i, 3);
+      spawn(s, 'kien', 'trong-nha', 0, 12);
+      return s;
+    };
+    for (const level of [1, 3] as const) {
+      expect(runAiTurn(make(2, level), seeded(1)).filter(a => a.k === 'buy').length, `mức ${level}: máy 2 con, người chơi 1 con: còn gọi`).toBe(1);
+      expect(runAiTurn(make(3, level), seeded(1)).filter(a => a.k === 'buy').length, `mức ${level}: máy 3 con, người chơi 1 con: thôi gọi`).toBe(0);
+    }
   });
 
   it('máy hung hăng mặc định từ màn 6 (D-180, D-187); bản đồ ghi mức máy thì theo bản đồ', async () => {

@@ -43,11 +43,15 @@ Hai cách, nên làm theo thứ tự:
 | 2, vừa | 2 quân | 3 con | rẻ và mạnh lẫn lộn |
 | 3, hung hăng (D-179) | không giới hạn | không giới hạn | quân mạnh nhất |
 
+**Đông hơn người chơi tối đa (D-230):** không còn theo mức máy mà theo bản độ khó: Thường 2 con, Khó 4 con, Siêu khó 6 con. Mức máy chỉ còn quyết số quân gọi mỗi lượt và cách chọn quân.
+
 Chỉnh tay ghi đè hai cột giữa. Ở màn thủ (màn 6, máy là phe tấn công) không có giới hạn đông hơn; núm chỉnh là số quân gọi mỗi lượt và vòng bắt đầu được gọi quân (luật màn enemyBuildFrom).
 
 Đo thử trước khi ghi vào bản đồ (chỉ in ra, không ghi vào trang):
 - `npm run do-kho -- 5 --muc=2 --so=armyLead:1`: mức 2 nhưng chỉ đông hơn 1 con.
 - `npm run do-kho -- 6 --muc=2 --so=attackerBuysPerTurn:1 --tu=3`: màn thủ, máy gọi 1 quân mỗi lượt, chỉ từ vòng 3.
+
+Bảng dưới là số cũ; từ D-230 các ô "đông hơn" không còn dùng, thay bằng 2, 4, 6 con theo bản.
 
 Số máy đã chọn (ngày 2026-11-27; Siêu khó màn 4, 5, 6, 9 sửa ngày 2026-11-29, D-199, D-200; chỉnh lại sau khi giảm máu nhà ngày 2026-12-01, D-206):
 

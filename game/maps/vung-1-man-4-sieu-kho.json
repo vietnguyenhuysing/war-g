@@ -160,8 +160,12 @@
   },
   "aiBuy": true,
   "aiLevel": 2,
-  "aiTune": {"armyLead": 3, "buysPerTurn": 1},
-  "aiKhon": {"doanNuoc": false},
+  "aiTune": {
+    "buysPerTurn": 1
+  },
+  "aiKhon": {
+    "doanNuoc": false
+  },
   "win": "Chiếm hết nhà",
   "note": "Bản Siêu khó: địch có nhiều sóc và nguồn xăng gần địch, người chơi chỉ có 1 mèo khởi đầu."
 }

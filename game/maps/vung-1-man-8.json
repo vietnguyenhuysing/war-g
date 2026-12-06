@@ -215,9 +215,6 @@
   },
   "aiBuy": true,
   "aiLevel": 1,
-  "aiTune": {
-    "armyLead": 2
-  },
   "win": "Chiếm hết nhà",
   "rules": {
     "buildFrom": {

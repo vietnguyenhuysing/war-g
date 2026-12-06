@@ -20,6 +20,7 @@ Cách ghi: mỗi lần làm xong hoặc chốt một việc thì thêm dòng và
 - Máy biết chở quân bằng máy bay vận chuyển: quân không đi bộ tới đích (ví dụ xe bị nước chặn) thì máy bay tới đón, chở qua rồi thả; thiếu máy bay thì máy gọi thêm (D-225, I-867).
 - Nâng cấp bot địch (`game/src/core/ai.ts`): cộng điểm che chắn địa hình khi hành quân (I-775); không đứng lì chắn trên nhà chưa chiếm hoặc bỏ trống chốt bảo vệ ổ trùm bằng `doiQuan`; sửa kẹt giằng co sau vòng 8 khi hết kèo lời; kiểm tra đường đi qua nước và ưu tiên gọi quân mạnh khi dư từ 12.000 lương thực trở lên (I-765); tránh thả quân vận chuyển vào ô nguy hiểm; quân rẻ đánh phá né trước khi dồn đòn; giảm nhiễu bản Thường (`nearJitter` 600 xuống 320).
 - Máy chiếm hết nhà trống bên mình rồi mới dùng ngỗng chở quân sang bờ người chơi đánh nhà; ngỗng đang chở bay thẳng tới chỗ quân cần tới mới thả, hết cảnh chở quân qua lại bên bờ địch rồi đứng yên. Cần chở mà thiếu ngỗng thì máy gọi thêm dù đang đông quân hơn người chơi (D-228, I-872).
+- Máy chỉ gọi thêm quân khi chưa đông hơn người chơi quá: 2 con ở bản Thường, 4 con ở bản Khó, 6 con ở bản Siêu khó, ở mọi màn. Trước đây số này theo mức máy (1 con, 3 con hoặc không giới hạn) và chỉnh tay từng bản đồ; số quân gọi mỗi lượt giữ như cũ (D-230, I-874).
 
 **Giao diện**
 - Máy bay đang chở có hình từng con được chở dọc mép trái ô; mỗi loài được chở có một nút "⬇ Thả" kèm hình con vật; bảng thông tin máy bay ghi đang chở những ai và còn mấy chỗ (D-218).

@@ -109,9 +109,10 @@ export const levelDefault = (m: Pick<MapDef, 'region' | 'stage'> & { variant?: M
   m.variant === 'sieu-kho' || (m.region ?? 1) > 1 || (m.stage ?? 0) >= AGGRO_FROM_STAGE ? 3 : 1;
 /** Tên các mức máy để hiện trong công cụ vẽ. */
 export const LEVEL_NAME: Record<1 | 2 | 3, string> = {
-  1: 'Mức 1, hiền: mỗi lượt gọi 1 quân, không đông hơn người chơi quá 1 con, ưu tiên quân rẻ',
-  2: 'Mức 2, vừa: mỗi lượt gọi 2 quân, đông hơn người chơi tối đa 3 con, quân rẻ quân mạnh lẫn lộn',
-  3: 'Mức 3, hung hăng: không giới hạn, có lương thực là gọi, gọi quân mạnh nhất',
+  1: 'Mức 1, hiền: mỗi lượt gọi 1 quân, ưu tiên quân rẻ',
+  2: 'Mức 2, vừa: mỗi lượt gọi 2 quân, quân rẻ quân mạnh lẫn lộn',
+  3: 'Mức 3, hung hăng: mỗi lượt gọi bao nhiêu cũng được, gọi quân mạnh nhất',
+  // đông hơn người chơi tối đa bao nhiêu con thì theo bản độ khó, không theo mức máy (ARMY_LEAD, D-230)
 };
 /** Tên bản độ khó của bản đồ để ghi cạnh tên màn (D-183): bản Thường thì rỗng. */
 export const tierLabel = (m: Pick<MapDef, 'variant'>): string => (m.variant === 'kho' ? 'Khó' : m.variant === 'sieu-kho' ? 'Siêu khó' : '');
@@ -139,11 +140,16 @@ export const KHON_NAME: Record<keyof AiKhon, string> = {
 /** Sương mù của bản đồ: theo file nếu file ghi, không thì theo mặc định của màn. */
 export const fogOf = (m: MapDef): boolean => m.fog ?? fogDefault(m);
 
+/** Máy đông quân hơn người chơi tối đa bao nhiêu con theo bản độ khó (D-230): Thường 2, Khó 4, Siêu khó 6. Thay cho số của mức máy (D-130, D-187); số quân gọi mỗi lượt vẫn theo mức máy. */
+export const ARMY_LEAD: Record<MapDef['variant'], number> = { de: 2, chung: 2, thuong: 2, kho: 4, 'sieu-kho': 6 };
+/** Bộ số gọi quân của bản đồ: giới hạn đông hơn theo bản độ khó, bản đồ ghi riêng trong chỉnh tay thì theo bản đồ. */
+export const tuneOf = (m: MapDef): AiTune => ({ armyLead: ARMY_LEAD[m.variant] ?? 2, ...m.aiTune });
+
 export function stateFromMap(m: MapDef): State {
   const s: State = {
     w: m.w, h: m.h, terrain: [], buildings: [], units: [],
     side: SIDES[0], round: 1, food: { ...m.startFood }, fuel: { ...m.startFuel },
-    nextUid: 1, winner: null, log: [], turnLimit: m.turnLimit, canBuild: m.canBuild, aiBuy: m.aiBuy ?? true, aiLevel: levelOf(m), ...(m.aiTune ? { aiTune: { ...m.aiTune } } : {}), ...(Object.values(khonOf(m)).some(Boolean) ? { aiKhon: khonOf(m) } : {}), fog: fogOf(m), name: m.name, ...(m.rules ? { rules: { ...m.rules } } : {}),
+    nextUid: 1, winner: null, log: [], turnLimit: m.turnLimit, canBuild: m.canBuild, aiBuy: m.aiBuy ?? true, aiLevel: levelOf(m), aiTune: tuneOf(m), ...(Object.values(khonOf(m)).some(Boolean) ? { aiKhon: khonOf(m) } : {}), fog: fogOf(m), name: m.name, ...(m.rules ? { rules: { ...m.rules } } : {}),
   };
   for (let y = 0; y < m.h; y++) {
     const row = m.terrain[y] ?? '';

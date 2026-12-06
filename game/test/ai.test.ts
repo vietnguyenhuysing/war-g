@@ -202,6 +202,7 @@ describe('gọi quân', () => {
 
   it('không gọi thêm khi quân máy đã hơn quân người chơi quá armyLead con (khi đặt giới hạn, D-130)', () => withCfg({ armyLead: 1 }, () => {
     const s = buyState(true); // người chơi có 1 quân
+    s.aiTune = { armyLead: 1 }; // bản đồ ghi riêng: đè giới hạn theo bản độ khó (D-230)
     for (let i = 0; i < AI_CONFIG.armyLead + 1; i++) spawn(s, 'chuot-cong', 'ngoai-vuon', i, 15);
     for (const u of s.units) u.done = true;
     expect(act(s).k).toBe('end');
@@ -210,6 +211,7 @@ describe('gọi quân', () => {
   it('màn máy hung hăng (D-179, D-180): máy giàu thì gọi ở mọi nhà gọi quân trống, dù đã đông hơn người chơi, và gọi quân đắt hơn', () => {
     const s = buyState(true);
     s.aiLevel = 3;
+    s.aiTune = { armyLead: 99 }; // bản đồ ghi riêng không giới hạn đông hơn (mặc định theo bản độ khó, D-230)
     s.food['ngoai-vuon'] = 200000; s.fuel['ngoai-vuon'] = 2000;
     for (let i = 0; i < 4; i++) spawn(s, 'chuot-cong', 'ngoai-vuon', i, 15); // máy đã đông hơn người chơi
     const free = s.buildings.filter(b => b.owner === 'ngoai-vuon' && BUILDING[b.kind].build && !unitAt(s, b.x, b.y)).length;

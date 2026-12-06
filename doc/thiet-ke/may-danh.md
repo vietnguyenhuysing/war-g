@@ -78,6 +78,8 @@ Cộng thêm một chút ngẫu nhiên (tối đa 25 điểm) để máy không 
 | 2, vừa | 2 | 3 con | 20 | rẻ và mạnh lẫn lộn |
 | 3, hung hăng | không giới hạn | không giới hạn | 99 | quân mạnh nhất |
 
+**Đông hơn người chơi tối đa (D-230):** không còn theo mức máy mà theo bản độ khó: Thường 2 con, Khó 4 con, Siêu khó 6 con. Mức máy chỉ còn quyết số quân gọi mỗi lượt và cách chọn quân.
+
 Ô **Chỉnh tay** trong công cụ vẽ ghi đè hai cột "mỗi lượt gọi" và "đông hơn". Ở màn thủ (màn 6, máy là bên tấn công) không có giới hạn đông hơn; núm chỉnh là số quân gọi mỗi lượt và vòng bắt đầu được gọi từng loại quân.
 
 **Chọn loài nào:** máy chấm từng loài theo mức khắc chế với quân bạn đang có. Nó cộng điểm nếu còn thiếu quân chiếm nhà, cộng hoặc trừ theo giá tuỳ mức máy, và ưu tiên nhà gọi quân gần chỗ đang đánh.

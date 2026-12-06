@@ -202,7 +202,6 @@
   "aiBuy": true,
   "aiLevel": 3,
   "aiTune": {
-    "armyLead": 3,
     "buysPerTurn": 1
   },
   "win": "Chiếm hết nhà",

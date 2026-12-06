@@ -208,9 +208,11 @@ var c=bar.querySelector('.dl-tabs button.cur');if(c){var t=c.parentNode;t.scroll
 <tr><td>2, vừa</td><td>2 quân</td><td>3 con</td><td>rẻ và mạnh lẫn lộn</td></tr>
 <tr><td>3, hung hăng (<a class="code" href="decisions.html#D-179">D-179</a>)</td><td>không giới hạn</td><td>không giới hạn</td><td>quân mạnh nhất</td></tr>
 </tbody></table></div>
+<p><strong>Đông hơn người chơi tối đa (<a class="code" href="decisions.html#D-230">D-230</a>):</strong> không còn theo mức máy mà theo bản độ khó: Thường 2 con, Khó 4 con, Siêu khó 6 con. Mức máy chỉ còn quyết số quân gọi mỗi lượt và cách chọn quân.</p>
 <p>Chỉnh tay ghi đè hai cột giữa. Ở màn thủ (màn 6, máy là phe tấn công) không có giới hạn đông hơn; núm chỉnh là số quân gọi mỗi lượt và vòng bắt đầu được gọi quân (luật màn enemyBuildFrom).</p>
 <p>Đo thử trước khi ghi vào bản đồ (chỉ in ra, không ghi vào trang):</p>
 <ul><li><code>npm run do-kho -- 5 --muc=2 --so=armyLead:1</code>: mức 2 nhưng chỉ đông hơn 1 con.</li><li><code>npm run do-kho -- 6 --muc=2 --so=attackerBuysPerTurn:1 --tu=3</code>: màn thủ, máy gọi 1 quân mỗi lượt, chỉ từ vòng 3.</li></ul>
+<p>Bảng dưới là số cũ; từ <a class="code" href="decisions.html#D-230">D-230</a> các ô &quot;đông hơn&quot; không còn dùng, thay bằng 2, 4, 6 con theo bản.</p>
 <p>Số máy đã chọn (ngày 2026-11-27; Siêu khó màn 4, 5, 6, 9 sửa ngày 2026-11-29, <a class="code" href="decisions.html#D-199">D-199</a>, <a class="code" href="decisions.html#D-200">D-200</a>; chỉnh lại sau khi giảm máu nhà ngày 2026-12-01, <a class="code" href="decisions.html#D-206">D-206</a>):</p>
 <div class="tw"><table><thead><tr><th>Màn</th><th>Thường</th><th>Khó</th><th>Siêu khó</th></tr></thead><tbody>
 <tr><td>4</td><td>mức 2, đông hơn tối đa 4 con</td><td>mức 2, đông hơn tối đa 4 con</td><td>mức 1, đông hơn tối đa 3 con; tắt đoán nước (<a class="code" href="decisions.html#D-200">D-200</a>)</td></tr>

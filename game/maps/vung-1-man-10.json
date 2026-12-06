@@ -171,8 +171,7 @@
   "aiBuy": true,
   "aiLevel": 2,
   "aiTune": {
-    "buysPerTurn": 1,
-    "armyLead": 2
+    "buysPerTurn": 1
   },
   "win": "Hạ gấu mèo đầu đàn và chiếm ổ",
   "rules": {
