@@ -312,7 +312,7 @@ details.toc summary{cursor:pointer;font-weight:700}
 details.toc ul{list-style:none;padding-left:0;margin:8px 0;columns:2 280px}
 details.toc li{break-inside:avoid}details.toc li.l3{padding-left:16px;font-size:14px}
 details.toc a{text-decoration:none}
-.filter{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0;position:sticky;top:50px;z-index:4;background:var(--bg);padding:6px 0}
+.filter{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0;position:sticky;top:90px;z-index:4;background:var(--bg);padding:6px 0}
 .filter input,.filter select{font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}
 .filter input{flex:1;min-width:180px}.filter .n{color:var(--muted);font-size:14px}
 .hide{display:none}

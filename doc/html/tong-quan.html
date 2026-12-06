@@ -58,7 +58,7 @@ details.toc summary{cursor:pointer;font-weight:700}
 details.toc ul{list-style:none;padding-left:0;margin:8px 0;columns:2 280px}
 details.toc li{break-inside:avoid}details.toc li.l3{padding-left:16px;font-size:14px}
 details.toc a{text-decoration:none}
-.filter{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0;position:sticky;top:50px;z-index:4;background:var(--bg);padding:6px 0}
+.filter{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0;position:sticky;top:90px;z-index:4;background:var(--bg);padding:6px 0}
 .filter input,.filter select{font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}
 .filter input{flex:1;min-width:180px}.filter .n{color:var(--muted);font-size:14px}
 .hide{display:none}
@@ -133,16 +133,26 @@ footer{max-width:90%;margin:0 auto;padding:0 16px 32px;color:var(--muted);font-s
 </head>
 <body>
 <!--dl-nav--><style>
-.dl-bar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:6px;padding:6px 10px;
-  background:var(--panel,#fffdf7);border-bottom:1px solid var(--line,#d6cfbc);font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink,#23211c)}
-.dl-nav{display:flex;gap:2px;align-items:center;overflow-x:auto;scrollbar-width:thin;flex:1;min-width:0}
-.dl-nav .g{flex:none;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted,#6a6558);margin:0 2px 0 10px}
-.dl-nav .g:first-child{margin-left:0}
-.dl-nav a{flex:none;padding:4px 9px;border-radius:999px;text-decoration:none;color:var(--ink,#23211c);white-space:nowrap}
-.dl-nav a:hover{background:var(--line-soft,#e4ddca)}
-.dl-nav a.on{background:var(--ink,#23211c);color:var(--panel,#fffdf7);font-weight:700}
-.dl-nav a.home{font-weight:700}
-.dl-nav a.st-cu,.dl-nav a.st-mot-phan{opacity:.8}
+.dl-bar{position:sticky;top:0;z-index:50;background:var(--panel,#fffdf7);border-bottom:1px solid var(--line,#d6cfbc);font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink,#23211c)}
+.dl-top{display:flex;align-items:center;gap:8px;padding:6px 10px}
+.dl-home{flex:none;padding:4px 12px;border-radius:999px;text-decoration:none;font-weight:700;background:var(--ink,#23211c);color:var(--panel,#fffdf7);white-space:nowrap}
+.dl-home.on{box-shadow:0 0 0 2px var(--panel,#fffdf7),0 0 0 4px var(--ink,#23211c)}
+.dl-tabs{display:flex;gap:2px;align-items:center;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}
+.dl-tabs::-webkit-scrollbar{display:none}
+.dl-tabs button{flex:none;font:inherit;border:0;background:none;color:inherit;padding:4px 11px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.dl-tabs button:hover{background:var(--line-soft,#e4ddca)}
+.dl-tabs button.sel{background:var(--line-soft,#e4ddca)}
+.dl-tabs button.cur{font-weight:700;box-shadow:inset 0 -2px 0 var(--ink,#23211c);border-radius:999px 999px 0 0}
+.dl-sub{display:flex;flex-wrap:wrap;gap:2px 4px;padding:5px 10px 6px;border-top:1px solid var(--line-soft,#e4ddca);background:var(--bg,#f6f3ea)}
+.dl-sub[hidden]{display:none}
+.dl-sub a{padding:3px 10px;border-radius:999px;text-decoration:none;color:var(--ink,#23211c);white-space:nowrap}
+.dl-sub a:hover{background:var(--line-soft,#e4ddca)}
+.dl-sub a.on{background:var(--ink,#23211c);color:var(--panel,#fffdf7);font-weight:700}
+.dl-sub a.st-cu,.dl-sub a.st-mot-phan{opacity:.75}
+.dl-sub i{font-style:normal;font-size:10px;font-weight:700;letter-spacing:.03em;margin-left:5px;padding:0 5px;border-radius:999px;vertical-align:1px}
+.dl-sub .t-nhap{background:#d2c6f7;color:#3a2a75}
+.dl-sub .t-mot-phan{background:#f5d08a;color:#5c3c00}
+.dl-sub .t-cu{background:#f0a9a9;color:#6b1a1a}
 .dl-find{position:relative;flex:none}
 .dl-find input{font:inherit;width:190px;padding:5px 10px;border:1px solid var(--line,#d6cfbc);border-radius:999px;background:var(--bg,#f6f3ea);color:var(--ink,#23211c)}
 .dl-res{position:absolute;right:0;top:calc(100% + 6px);width:min(560px,calc(100vw - 20px));max-height:70vh;overflow:auto;background:var(--panel,#fffdf7);
@@ -162,8 +172,17 @@ footer{max-width:90%;margin:0 auto;padding:0 16px 32px;color:var(--muted);font-s
 .dl-st.st-nhap{background:#ece6fb;color:#3a2a75}.dl-st.st-nhap b{background:#d2c6f7}
 .dl-st a{color:inherit}
 a.dl-code{white-space:nowrap;text-decoration:none;border-bottom:1px dotted currentColor;color:inherit}
-@media (max-width:640px){.dl-find input{width:110px}.dl-find input:focus{width:170px}}
-</style><div class="dl-bar"><nav class="dl-nav" aria-label="Các trang tài liệu"><span class="g">Bắt đầu</span><a href="brainstorm.html" class="home st-dung">★ Brainstorm</a><a href="tong-quan.html" class="on st-dung" aria-current="page">Tổng quan</a><a href="changelog.html" class="st-dung">Changelog</a><a href="choi-thu.html" class="st-dung">Chơi thử</a><span class="g">Thiết kế</span><a href="chi-so-dot-dau.html" class="st-dung">Chỉ số đơn vị</a><a href="can-bang.html" class="st-dung">Mục tiêu cân bằng</a><a href="do-kho.html" class="st-dung">Độ khó</a><a href="may-danh.html" class="st-dung">Máy đánh</a><a href="vung-1.html" class="st-dung">Vùng 1</a><a href="cong-trinh.html" class="st-dung">Công trình</a><a href="nang-cap.html" class="st-nhap">Nâng cấp</a><a href="regions.html" class="st-mot-phan">20 vùng</a><a href="animals.html" class="st-mot-phan">Con vật</a><a href="game-design.html" class="st-mot-phan">Thiết kế tổng</a><a href="units.html" class="st-mot-phan">Binh chủng (kho)</a><a href="gameplay.html" class="st-cu">Gameplay</a><span class="g">Hình ảnh</span><a href="thiet-ke-art.html" class="st-dung">Thiết kế art</a><a href="quy-chuan-art.html" class="st-dung">Quy chuẩn art</a><a href="cong-cu-art.html" class="st-dung">Công cụ art</a><a href="hinh-anh-vung-1.html" class="st-dung">Hình ảnh vùng 1</a><a href="so-do-man-hinh.html" class="st-nhap">Sơ đồ màn hình</a><a href="mockup-app.html" class="st-nhap">Mock màn hình</a><a href="mock-su-kien.html" class="st-nhap">Mock dải sự kiện</a><a href="prompt-hinh-quan.html" class="st-cu">Prompt hình quân</a><span class="g">Sổ sách</span><a href="ideas.html" class="st-dung">Ý tưởng</a><a href="decisions.html" class="st-dung">Quyết định</a><span class="g">Cách làm</span><a href="roadmap.html" class="st-nhap">Lịch phase</a><a href="design-principles.html" class="st-nhap">Tiêu chí game hay</a><a href="quy-tac.html" class="st-dung">Quy tắc làm việc</a><a href="tham-khao-mobile.html" class="st-dung">Game mobile</a><a href="toi-uu-mobile.html" class="st-nhap">Tối ưu điện thoại</a><a href="reference.html" class="st-dung">Tham khảo</a></nav><div class="dl-find"><input id="dl-q" type="search" placeholder="Tìm mọi trang…" autocomplete="off" aria-label="Tìm trong mọi trang"><div class="dl-res" id="dl-res" role="listbox"></div></div></div><div class="dl-st st-dung"><b>Đang dùng</b><span>Đã chốt những gì, muốn tìm gì thì mở trang nào.</span></div><!--/dl-nav-->
+@media (max-width:640px){
+  .dl-top{flex-wrap:wrap}
+  .dl-tabs{order:3;flex:1 0 100%}
+  .dl-find{margin-left:auto}
+  .dl-find input{width:140px}
+}
+</style><div class="dl-bar"><div class="dl-top"><a class="dl-home" href="brainstorm.html" title="Trang gốc">★ Brainstorm</a><nav class="dl-tabs" aria-label="Nhóm tài liệu"><button type="button" data-g="0" class="sel cur">Bắt đầu</button><button type="button" data-g="1" class="">Luật chơi</button><button type="button" data-g="2" class="">Cân bằng và máy</button><button type="button" data-g="3" class="">Hình ảnh</button><button type="button" data-g="4" class="">App và giao diện</button><button type="button" data-g="5" class="">Sổ sách</button><button type="button" data-g="6" class="">Tham khảo</button><button type="button" data-g="7" class="">Bản cũ</button></nav><div class="dl-find"><input id="dl-q" type="search" placeholder="Tìm mọi trang…" autocomplete="off" aria-label="Tìm trong mọi trang"><div class="dl-res" id="dl-res" role="listbox"></div></div></div><nav class="dl-sub" data-g="0" aria-label="Bắt đầu"><a href="brainstorm.html" class="st-dung">Brainstorm</a><a href="tong-quan.html" class="on st-dung" aria-current="page">Tổng quan</a><a href="changelog.html" class="st-dung">Changelog</a><a href="choi-thu.html" class="st-dung">Chơi thử</a></nav><nav class="dl-sub" data-g="1" aria-label="Luật chơi" hidden><a href="chi-so-dot-dau.html" class="st-dung">Chỉ số đơn vị</a><a href="animals.html" class="st-mot-phan">Con vật<i class="t-mot-phan">cũ một phần</i></a><a href="cong-trinh.html" class="st-dung">Công trình</a><a href="nang-cap.html" class="st-nhap">Nâng cấp<i class="t-nhap">nháp</i></a><a href="vung-1.html" class="st-dung">Vùng 1</a></nav><nav class="dl-sub" data-g="2" aria-label="Cân bằng và máy" hidden><a href="can-bang.html" class="st-dung">Mục tiêu cân bằng</a><a href="do-kho.html" class="st-dung">Độ khó</a><a href="may-danh.html" class="st-dung">Máy đánh</a></nav><nav class="dl-sub" data-g="3" aria-label="Hình ảnh" hidden><a href="thiet-ke-art.html" class="st-dung">Thiết kế art</a><a href="quy-chuan-art.html" class="st-dung">Quy chuẩn art</a><a href="hinh-anh-vung-1.html" class="st-dung">Hình ảnh vùng 1</a><a href="cong-cu-art.html" class="st-dung">Công cụ art</a></nav><nav class="dl-sub" data-g="4" aria-label="App và giao diện" hidden><a href="so-do-man-hinh.html" class="st-nhap">Sơ đồ màn hình<i class="t-nhap">nháp</i></a><a href="mockup-app.html" class="st-nhap">Mock màn hình<i class="t-nhap">nháp</i></a><a href="mock-su-kien.html" class="st-nhap">Mock dải sự kiện<i class="t-nhap">nháp</i></a><a href="toi-uu-mobile.html" class="st-nhap">Tối ưu điện thoại<i class="t-nhap">nháp</i></a></nav><nav class="dl-sub" data-g="5" aria-label="Sổ sách" hidden><a href="ideas.html" class="st-dung">Ý tưởng</a><a href="decisions.html" class="st-dung">Quyết định</a><a href="roadmap.html" class="st-nhap">Lịch phase<i class="t-nhap">nháp</i></a><a href="design-principles.html" class="st-nhap">Tiêu chí game hay<i class="t-nhap">nháp</i></a><a href="quy-tac.html" class="st-dung">Quy tắc làm việc</a></nav><nav class="dl-sub" data-g="6" aria-label="Tham khảo" hidden><a href="reference.html" class="st-dung">Game gốc</a><a href="tham-khao-mobile.html" class="st-dung">Game mobile</a></nav><nav class="dl-sub" data-g="7" aria-label="Bản cũ" hidden><a href="game-design.html" class="st-mot-phan">Thiết kế tổng<i class="t-mot-phan">cũ một phần</i></a><a href="units.html" class="st-mot-phan">Binh chủng (kho)<i class="t-mot-phan">cũ một phần</i></a><a href="regions.html" class="st-mot-phan">20 vùng<i class="t-mot-phan">cũ một phần</i></a><a href="gameplay.html" class="st-cu">Gameplay<i class="t-cu">cũ</i></a><a href="prompt-hinh-quan.html" class="st-cu">Prompt hình quân<i class="t-cu">cũ</i></a></nav></div><script>(function(){var bar=document.querySelector('.dl-bar');if(!bar)return;var tabs=bar.querySelectorAll('.dl-tabs button'),subs=bar.querySelectorAll('.dl-sub'),home=0;
+function show(i){tabs.forEach(function(b){b.classList.toggle('sel',+b.getAttribute('data-g')===i);});subs.forEach(function(s){s.hidden=+s.getAttribute('data-g')!==i;});}
+tabs.forEach(function(b){var i=+b.getAttribute('data-g');b.addEventListener('click',function(){show(i);});b.addEventListener('mouseenter',function(){show(i);});b.addEventListener('focus',function(){show(i);});});
+bar.addEventListener('mouseleave',function(){show(home);});
+var c=bar.querySelector('.dl-tabs button.cur');if(c){var t=c.parentNode;t.scrollLeft=Math.max(0,c.offsetLeft-t.offsetLeft-24);}})();</script><div class="dl-st st-dung"><b>Đang dùng</b><span>Đã chốt những gì, muốn tìm gì thì mở trang nào.</span></div><!--/dl-nav-->
 <main>
 <h1>Tổng quan: game hiện tại là gì</h1>
 <details class="toc" open><summary>Các phần trong trang</summary><ul><li class="l2"><a href="#1-muon-tim-gi-thi-mo-trang-nao">1. Muốn tìm gì thì mở trang nào</a></li><li class="l2"><a href="#2-da-chot-game-la-gi">2. Đã chốt: game là gì</a></li><li class="l2"><a href="#3-da-chot-don-vi-va-danh-nhau">3. Đã chốt: đơn vị và đánh nhau</a></li><li class="l2"><a href="#4-da-chot-nha-tai-nguyen-thang-thua">4. Đã chốt: nhà, tài nguyên, thắng thua</a></li><li class="l2"><a href="#5-da-chot-the-gioi-va-man-choi">5. Đã chốt: thế giới và màn chơi</a></li><li class="l2"><a href="#6-da-chot-cach-lam-viec">6. Đã chốt: cách làm việc</a></li><li class="l2"><a href="#7-trang-nao-con-dung-trang-nao-da-cu">7. Trang nào còn dùng, trang nào đã cũ</a></li></ul></details>

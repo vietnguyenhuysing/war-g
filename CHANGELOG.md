@@ -33,6 +33,9 @@ Cách ghi: mỗi lần làm xong hoặc chốt một việc thì thêm dòng và
 **Hình ảnh**
 - Trang Mock dải sự kiện (bản nháp chờ duyệt): dải màu xanh dương cho phe mình, xanh lá cho phe địch khi chuyển lượt, quân tới bất ngờ, kết thúc màn, và cảnh thắng màn 6 quân nhà bay vào bốn phía dội bom (I-863, I-865).
 
+**Tài liệu**
+- Thanh menu đầu mọi trang tài liệu làm lại hai tầng: hàng trên là 8 nhóm (Bắt đầu, Luật chơi, Cân bằng và máy, Hình ảnh, App và giao diện, Sổ sách, Tham khảo, Bản cũ), bấm hoặc rê chuột vào nhóm thì hàng dưới hiện các trang của nhóm; nút "★ Brainstorm" luôn ở góc trái. Trang cũ, bản nháp có nhãn nhỏ cạnh tên. Các trang cũ gom hết vào nhóm "Bản cũ" cho menu gọn.
+
 
 ## 2026-12-04
 

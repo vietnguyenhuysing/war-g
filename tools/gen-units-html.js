@@ -380,7 +380,7 @@ const html = `<!doctype html>
   }
 
   /* Phần */
-  .topic { padding-top: 28px; scroll-margin-top: 8px; }
+  .topic { padding-top: 28px; scroll-margin-top: 96px; }
   .topic + .topic { margin-top: 40px; border-top: 2px dashed var(--line); }
   .topic-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
   .topic-num { font-size: 14px; font-weight: 700; color: var(--muted); letter-spacing: .08em; }

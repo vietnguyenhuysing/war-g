@@ -1,5 +1,5 @@
 // Phần dùng chung cho mọi trang HTML trong doc/html/:
-//   - thanh liên kết chia nhóm tới mọi trang (brainstorm là trang gốc),
+//   - thanh liên kết hai tầng: hàng trên là các nhóm, hàng dưới là các trang của nhóm (brainstorm là trang gốc),
 //   - nhãn tình trạng ở đầu mỗi trang (đang dùng, một phần đã cũ, ...),
 //   - ô tìm kiếm chung, tìm trong mọi trang (dữ liệu ở search-index.js, gen-doc-html.js sinh),
 //   - đổi link tới file md thành link tới trang HTML tương ứng,
@@ -16,41 +16,47 @@ const GROUPS = [
     ['changelog.html', 'Changelog', 'dung', 'Những gì đã làm xong và đã chốt, theo ngày, mới nhất ở trên.'],
     ['choi-thu.html', 'Chơi thử', 'dung', 'Danh sách những gì đã làm xong mà chưa chơi thử, xếp theo thứ tự nên chơi; lập ngày 2026-11-29 cho tuần sau.'],
   ]],
-  ['Thiết kế', [
+  ['Luật chơi', [
     ['chi-so-dot-dau.html', 'Chỉ số đơn vị', 'dung', 'Số đang dùng cho năm binh chủng của đợt đầu; số là đề xuất, chưa chốt.'],
+    ['animals.html', 'Con vật', 'mot-phan', 'Vai của 8 loài vùng 1 chưa sửa theo đội hình mới (D-042); xem Chỉ số đơn vị.'],
+    ['cong-trinh.html', 'Công trình', 'dung', 'Luật chung đã chốt (D-055); số từng loại nhà là đề xuất.'],
+    ['nang-cap.html', 'Nâng cấp', 'nhap', 'Hai nhánh sao và hạt giống, ba độ khó, trần cộng thêm, giá cấp tới 70, số xu, danh sách ô, thể lực, kỹ năng, đường cấp địch, thứ tự mở ô vùng 1 đã chốt (D-079 đến D-109).'],
+    ['vung-1.html', 'Vùng 1', 'dung', 'Số màn đã chốt; cả 10 màn đã có bản đồ chơi được; màn 5 đến 10 là bản nháp, chưa chơi thử.'],
+  ]],
+  ['Cân bằng và máy', [
     ['can-bang.html', 'Mục tiêu cân bằng', 'dung', 'Các câu "phải đúng" về đánh nhau, máy tự kiểm mỗi lần đổi chỉ số (D-154).'],
     ['do-kho.html', 'Độ khó', 'dung', 'Mục tiêu tỉ lệ thắng, hoà, độ dài ván của bản Thường, Khó, Siêu khó và kết quả giả lập từng màn (D-186, D-195).'],
     ['may-danh.html', 'Máy đánh', 'dung', 'Máy nghĩ một nước thế nào, chấm điểm ra sao, mức máy, máy khôn (D-198), máy chơi thay người chơi; kèm số đo từng hành vi.'],
-    ['vung-1.html', 'Vùng 1', 'dung', 'Số màn đã chốt; cả 10 màn đã có bản đồ chơi được; màn 5 đến 10 là bản nháp, chưa chơi thử.'],
-    ['cong-trinh.html', 'Công trình', 'dung', 'Luật chung đã chốt (D-055); số từng loại nhà là đề xuất.'],
-    ['nang-cap.html', 'Nâng cấp', 'nhap', 'Hai nhánh sao và hạt giống, ba độ khó, trần cộng thêm, giá cấp tới 70, số xu, danh sách ô, thể lực, kỹ năng, đường cấp địch, thứ tự mở ô vùng 1 đã chốt (D-079 đến D-109).'],
-    ['regions.html', '20 vùng', 'mot-phan', 'Bảng 7 màn của vùng 1 trong trang này đã cũ; bản mới ở trang Vùng 1.'],
-    ['animals.html', 'Con vật', 'mot-phan', 'Vai của 8 loài vùng 1 chưa sửa theo đội hình mới (D-042); xem Chỉ số đơn vị.'],
-    ['game-design.html', 'Thiết kế tổng', 'mot-phan', 'Bản tổng hợp ngày 2026-11-13. Luật nhà và tài nguyên vẫn dùng; bảng thông số nhà đã có bản mới ở Công trình; phần chỉ số đã có bản mới ở Chỉ số đơn vị.'],
-    ['units.html', 'Binh chủng (kho)', 'mot-phan', 'Kho cho các binh chủng về sau. Với đợt đầu, thông số, sát thương và khắc chế đã thay bởi Chỉ số đơn vị.'],
-    ['gameplay.html', 'Gameplay', 'cu', 'Phần lớn đã cũ; chỉ còn dùng vòng lặp một lượt và điều khiển trên điện thoại.'],
   ]],
   ['Hình ảnh', [
     ['thiet-ke-art.html', 'Thiết kế art', 'dung', 'Sổ art: giao diện ngoài trận, giao diện trong màn chơi, hình từng đơn vị; phần ghi đề xuất là chưa làm, chưa chốt.'],
     ['quy-chuan-art.html', 'Quy chuẩn art', 'dung', 'Quy chuẩn và prompt chuẩn để tạo hình bằng AI cho đồng nhất: quân, tư thế, nhà, ô địa hình, giao diện (D-215).'],
-    ['cong-cu-art.html', 'Công cụ art', 'dung', 'Trang web, phần mềm, công cụ AI để làm hình, kèm quyền dùng thương mại; tra ngày 2026-12-04, giá và điều khoản cần xem lại trước khi dùng.'],
     ['hinh-anh-vung-1.html', 'Hình ảnh vùng 1', 'dung', 'Hướng đã chốt (D-190): phòng, sàn, đồ đạc, ánh sáng của 10 màn, hình nhà và quân; có bản thử trong game (I-741 đến I-747).'],
+    ['cong-cu-art.html', 'Công cụ art', 'dung', 'Trang web, phần mềm, công cụ AI để làm hình, kèm quyền dùng thương mại; tra ngày 2026-12-04, giá và điều khoản cần xem lại trước khi dùng.'],
+  ]],
+  ['App và giao diện', [
     ['so-do-man-hinh.html', 'Sơ đồ màn hình', 'nhap', 'Mọi màn hình của app: cái nào đã có, cái nào để phase nào làm; chỉ là ý tưởng, chưa code (I-776 đến I-783).'],
     ['mockup-app.html', 'Mock màn hình', 'nhap', 'Bộ mock 26 màn hình của app hoàn chỉnh, từ màn tải tới góp ý, dùng hình tạm của game; chưa code, chưa chốt (I-820).'],
     ['mock-su-kien.html', 'Mock dải sự kiện', 'nhap', 'Mock dải màu xanh dương, xanh lá khi chuyển lượt, quân tới bất ngờ, kết thúc màn, và cảnh thắng màn 6; chưa làm vào game (I-863, I-865).'],
-    ['prompt-hinh-quan.html', 'Prompt hình quân', 'cu', 'Đã thay bởi trang Quy chuẩn art (D-215). Giữ lại để xem lịch sử và bài học lần thử I-740.'],
+    ['toi-uu-mobile.html', 'Tối ưu điện thoại', 'nhap', 'Kế hoạch tối ưu chống nóng máy và danh sách kiểm tra game mobile; việc ưu tiên 1 đã làm (D-115), còn lại là kế hoạch.'],
   ]],
   ['Sổ sách', [
     ['ideas.html', 'Ý tưởng', 'dung', 'Mọi ý tưởng, kể cả ý bỏ.'],
     ['decisions.html', 'Quyết định', 'dung', 'Đã chốt gì, vì sao. Dòng ghi "thay bởi" là đã có quyết định mới hơn.'],
-  ]],
-  ['Cách làm', [
     ['roadmap.html', 'Lịch phase', 'nhap', 'Bản nháp 3, chưa chốt.'],
     ['design-principles.html', 'Tiêu chí game hay', 'nhap', 'Bản nháp, vẫn dùng để soát ý tưởng.'],
     ['quy-tac.html', 'Quy tắc làm việc', 'dung', ''],
+  ]],
+  ['Tham khảo', [
+    ['reference.html', 'Game gốc', 'dung', 'Link ảnh chụp và số liệu của game gốc: quân, sát thương, công trình.'],
     ['tham-khao-mobile.html', 'Game mobile', 'dung', 'Tra ngày 2026-11-15: nâng cấp, độ khó, cày ở các game mobile; phần gợi ý là đề xuất.'],
-    ['toi-uu-mobile.html', 'Tối ưu điện thoại', 'nhap', 'Kế hoạch tối ưu chống nóng máy và danh sách kiểm tra game mobile; việc ưu tiên 1 đã làm (D-115), còn lại là kế hoạch.'],
-    ['reference.html', 'Tham khảo', 'dung', 'Link ảnh chụp và số liệu của game gốc: quân, sát thương, công trình.'],
+  ]],
+  ['Bản cũ', [
+    ['game-design.html', 'Thiết kế tổng', 'mot-phan', 'Bản tổng hợp ngày 2026-11-13. Luật nhà và tài nguyên vẫn dùng; bảng thông số nhà đã có bản mới ở Công trình; phần chỉ số đã có bản mới ở Chỉ số đơn vị.'],
+    ['units.html', 'Binh chủng (kho)', 'mot-phan', 'Kho cho các binh chủng về sau. Với đợt đầu, thông số, sát thương và khắc chế đã thay bởi Chỉ số đơn vị.'],
+    ['regions.html', '20 vùng', 'mot-phan', 'Bảng 7 màn của vùng 1 trong trang này đã cũ; bản mới ở trang Vùng 1.'],
+    ['gameplay.html', 'Gameplay', 'cu', 'Phần lớn đã cũ; chỉ còn dùng vòng lặp một lượt và điều khiển trên điện thoại.'],
+    ['prompt-hinh-quan.html', 'Prompt hình quân', 'cu', 'Đã thay bởi trang Quy chuẩn art (D-215). Giữ lại để xem lịch sử và bài học lần thử I-740.'],
   ]],
 ];
 const PAGES = GROUPS.flatMap(([, list]) => list.map(([f, t]) => [f, t.replace('★ ', '')]));
@@ -104,16 +110,26 @@ function mapRel(rel, hash) {
 }
 
 const CSS = `
-.dl-bar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:6px;padding:6px 10px;
-  background:var(--panel,#fffdf7);border-bottom:1px solid var(--line,#d6cfbc);font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink,#23211c)}
-.dl-nav{display:flex;gap:2px;align-items:center;overflow-x:auto;scrollbar-width:thin;flex:1;min-width:0}
-.dl-nav .g{flex:none;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted,#6a6558);margin:0 2px 0 10px}
-.dl-nav .g:first-child{margin-left:0}
-.dl-nav a{flex:none;padding:4px 9px;border-radius:999px;text-decoration:none;color:var(--ink,#23211c);white-space:nowrap}
-.dl-nav a:hover{background:var(--line-soft,#e4ddca)}
-.dl-nav a.on{background:var(--ink,#23211c);color:var(--panel,#fffdf7);font-weight:700}
-.dl-nav a.home{font-weight:700}
-.dl-nav a.st-cu,.dl-nav a.st-mot-phan{opacity:.8}
+.dl-bar{position:sticky;top:0;z-index:50;background:var(--panel,#fffdf7);border-bottom:1px solid var(--line,#d6cfbc);font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink,#23211c)}
+.dl-top{display:flex;align-items:center;gap:8px;padding:6px 10px}
+.dl-home{flex:none;padding:4px 12px;border-radius:999px;text-decoration:none;font-weight:700;background:var(--ink,#23211c);color:var(--panel,#fffdf7);white-space:nowrap}
+.dl-home.on{box-shadow:0 0 0 2px var(--panel,#fffdf7),0 0 0 4px var(--ink,#23211c)}
+.dl-tabs{display:flex;gap:2px;align-items:center;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}
+.dl-tabs::-webkit-scrollbar{display:none}
+.dl-tabs button{flex:none;font:inherit;border:0;background:none;color:inherit;padding:4px 11px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.dl-tabs button:hover{background:var(--line-soft,#e4ddca)}
+.dl-tabs button.sel{background:var(--line-soft,#e4ddca)}
+.dl-tabs button.cur{font-weight:700;box-shadow:inset 0 -2px 0 var(--ink,#23211c);border-radius:999px 999px 0 0}
+.dl-sub{display:flex;flex-wrap:wrap;gap:2px 4px;padding:5px 10px 6px;border-top:1px solid var(--line-soft,#e4ddca);background:var(--bg,#f6f3ea)}
+.dl-sub[hidden]{display:none}
+.dl-sub a{padding:3px 10px;border-radius:999px;text-decoration:none;color:var(--ink,#23211c);white-space:nowrap}
+.dl-sub a:hover{background:var(--line-soft,#e4ddca)}
+.dl-sub a.on{background:var(--ink,#23211c);color:var(--panel,#fffdf7);font-weight:700}
+.dl-sub a.st-cu,.dl-sub a.st-mot-phan{opacity:.75}
+.dl-sub i{font-style:normal;font-size:10px;font-weight:700;letter-spacing:.03em;margin-left:5px;padding:0 5px;border-radius:999px;vertical-align:1px}
+.dl-sub .t-nhap{background:#d2c6f7;color:#3a2a75}
+.dl-sub .t-mot-phan{background:#f5d08a;color:#5c3c00}
+.dl-sub .t-cu{background:#f0a9a9;color:#6b1a1a}
 .dl-find{position:relative;flex:none}
 .dl-find input{font:inherit;width:190px;padding:5px 10px;border:1px solid var(--line,#d6cfbc);border-radius:999px;background:var(--bg,#f6f3ea);color:var(--ink,#23211c)}
 .dl-res{position:absolute;right:0;top:calc(100% + 6px);width:min(560px,calc(100vw - 20px));max-height:70vh;overflow:auto;background:var(--panel,#fffdf7);
@@ -133,16 +149,34 @@ const CSS = `
 .dl-st.st-nhap{background:#ece6fb;color:#3a2a75}.dl-st.st-nhap b{background:#d2c6f7}
 .dl-st a{color:inherit}
 a.dl-code{white-space:nowrap;text-decoration:none;border-bottom:1px dotted currentColor;color:inherit}
-@media (max-width:640px){.dl-find input{width:110px}.dl-find input:focus{width:170px}}
+@media (max-width:640px){
+  .dl-top{flex-wrap:wrap}
+  .dl-tabs{order:3;flex:1 0 100%}
+  .dl-find{margin-left:auto}
+  .dl-find input{width:140px}
+}
 `;
 
+const TAG = { nhap: 'nháp', 'mot-phan': 'cũ một phần', cu: 'cũ' };
+
 function barHtml(current) {
-  const nav = GROUPS.map(([g, list]) => `<span class="g">${g}</span>` + list.map(([f, t, st]) =>
-    `<a href="${f}" class="${[f === current ? 'on' : '', f === 'brainstorm.html' ? 'home' : '', 'st-' + st].filter(Boolean).join(' ')}"${f === current ? ' aria-current="page"' : ''}>${t}</a>`).join('')).join('');
+  const curG = GROUPS.findIndex(([, list]) => list.some(([f]) => f === current));
+  const showG = curG >= 0 ? curG : 0;
+  const tabs = GROUPS.map(([g], i) =>
+    `<button type="button" data-g="${i}" class="${[i === showG ? 'sel' : '', i === curG ? 'cur' : ''].filter(Boolean).join(' ')}">${g}</button>`).join('');
+  const subs = GROUPS.map(([g, list], i) => `<nav class="dl-sub" data-g="${i}" aria-label="${g}"${i === showG ? '' : ' hidden'}>` + list.map(([f, t, st]) =>
+    `<a href="${f}" class="${[f === current ? 'on' : '', 'st-' + st].filter(Boolean).join(' ')}"${f === current ? ' aria-current="page"' : ''}>${t.replace('★ ', '')}${TAG[st] ? `<i class="t-${st}">${TAG[st]}</i>` : ''}</a>`).join('') + '</nav>').join('');
   const info = INFO[current];
   const st = info ? `<div class="dl-st st-${info.st}"><b>${ST_LABEL[info.st]}</b><span>${info.note}${current !== 'tong-quan.html' ? ' Đã chốt gì và tìm ở đâu: <a href="tong-quan.html">Tổng quan</a>.' : ''}</span></div>` : '';
-  return `<!--dl-nav--><style>${CSS}</style><div class="dl-bar"><nav class="dl-nav" aria-label="Các trang tài liệu">${nav}</nav>` +
-    `<div class="dl-find"><input id="dl-q" type="search" placeholder="Tìm mọi trang…" autocomplete="off" aria-label="Tìm trong mọi trang"><div class="dl-res" id="dl-res" role="listbox"></div></div></div>${st}<!--/dl-nav-->`;
+  // Bấm hoặc rê chuột vào tên nhóm thì hàng dưới đổi sang các trang của nhóm đó; rời thanh thì quay về nhóm của trang đang mở.
+  const js = `<script>(function(){var bar=document.querySelector('.dl-bar');if(!bar)return;var tabs=bar.querySelectorAll('.dl-tabs button'),subs=bar.querySelectorAll('.dl-sub'),home=${showG};
+function show(i){tabs.forEach(function(b){b.classList.toggle('sel',+b.getAttribute('data-g')===i);});subs.forEach(function(s){s.hidden=+s.getAttribute('data-g')!==i;});}
+tabs.forEach(function(b){var i=+b.getAttribute('data-g');b.addEventListener('click',function(){show(i);});b.addEventListener('mouseenter',function(){show(i);});b.addEventListener('focus',function(){show(i);});});
+bar.addEventListener('mouseleave',function(){show(home);});
+var c=bar.querySelector('.dl-tabs button.cur');if(c){var t=c.parentNode;t.scrollLeft=Math.max(0,c.offsetLeft-t.offsetLeft-24);}})();</script>`;
+  return `<!--dl-nav--><style>${CSS}</style><div class="dl-bar"><div class="dl-top"><a class="dl-home${current === 'brainstorm.html' ? ' on' : ''}" href="brainstorm.html" title="Trang gốc">★ Brainstorm</a>` +
+    `<nav class="dl-tabs" aria-label="Nhóm tài liệu">${tabs}</nav>` +
+    `<div class="dl-find"><input id="dl-q" type="search" placeholder="Tìm mọi trang…" autocomplete="off" aria-label="Tìm trong mọi trang"><div class="dl-res" id="dl-res" role="listbox"></div></div></div>${subs}</div>${js}${st}<!--/dl-nav-->`;
 }
 
 // Biến I-xxx, D-xxx thành link; ô tìm kiếm chung (nạp search-index.js khi cần)

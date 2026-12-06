@@ -358,9 +358,9 @@ const html = `<!doctype html>
   .toc td a { white-space: nowrap; }
 
   /* Nhóm và thẻ */
-  .topic { padding-top: 28px; scroll-margin-top: 8px; }
+  .topic { padding-top: 28px; scroll-margin-top: 96px; }
   .topic h2 { margin: 0; font-size: clamp(22px, 4vw, 30px); }
-  .group { padding-top: 28px; margin-top: 28px; border-top: 2px dashed var(--line); scroll-margin-top: 8px; }
+  .group { padding-top: 28px; margin-top: 28px; border-top: 2px dashed var(--line); scroll-margin-top: 96px; }
   .group-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
   .group-head h2 { margin: 0; font-size: clamp(22px, 4vw, 30px); line-height: 1.2; text-wrap: balance; }
   .count { font-size: 14px; font-weight: 700; color: var(--muted); }
@@ -368,7 +368,7 @@ const html = `<!doctype html>
   .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 18px; margin-top: 16px; align-items: start; }
   .sp-card {
     padding: 16px; background: var(--panel); border: 1.5px solid var(--line); border-top: 6px solid var(--fc);
-    border-radius: 12px; box-shadow: var(--shadow); scroll-margin-top: 12px; min-width: 0;
+    border-radius: 12px; box-shadow: var(--shadow); scroll-margin-top: 100px; min-width: 0;
   }
   .sp-card.f-bay-nha { --fc: var(--c-ux); }
   .sp-card.f-ban-dia { --fc: var(--c-progress); }
