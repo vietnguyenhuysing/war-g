@@ -17,6 +17,11 @@ export interface Unit {
   cargo?: Unit[]; // máy bay vận chuyển đang chở các đơn vị này (D-144, D-218), không bao giờ là mảng rỗng; đơn vị được chở không nằm trong s.units
   tha?: boolean; // máy bay vận chuyển đã thả một đơn vị lượt này: không đi nữa, chỉ thả tiếp hoặc chờ (D-218)
   dich?: { x: number; y: number }; // máy đánh: ô quân này cần máy bay chở tới (I-867, D-228); máy bay đang chở nó bay về đó rồi thả
+  buocDung?: number; // số bước đã đi trong lượt này (Đánh rồi lùi, D-235)
+  lui?: number; // Đánh rồi lùi: xe jeep vừa đánh xong còn được lùi tối đa chừng này bước
+  dong?: boolean; // lượt này đã đi hoặc đã đánh (để biết đứng yên cả lượt: Băng bó, Phục kích)
+  yen?: boolean; // lượt trước của phe mình đứng yên cả lượt (không đi, không đánh)
+  phucDung?: boolean; // đã phục kích trong lượt địch này
 }
 export interface Building { kind: BuildingKind; x: number; y: number; owner: Side | null; hp: number; capBy: number | null }
 export interface State {
@@ -43,6 +48,9 @@ export interface State {
   reserve?: Reserve[]; // quân chưa vào trận, xuất hiện từ vòng from (D-135, như sóc tới từ lượt 3 ở màn 3)
   rules?: MapRules; // luật thắng thua riêng của màn (D-146)
   boost?: Boost; // phần cộng của cấp chỉ huy cho phe Trong nhà lúc dựng ván (D-234); không ghi là gốc
+  skills?: string[]; // kỹ năng phe Trong nhà mang vào trận (D-091, D-235)
+  skillUsed?: string[]; // kỹ năng chủ động đã dùng trong trận (mỗi trận một lần)
+  region?: number; // vùng của bản đồ: quyết định ô đặc trưng (Thổ địa, Chân quen đường)
 }
 /** Luật thắng thua riêng của màn (D-146), thêm vào luật chung "chiếm hết nhà". Chỉ áp cho phe người chơi (Trong nhà). */
 export interface MapRules {
@@ -78,6 +86,26 @@ export const roundsLeft = (s: State) => s.turnLimit - s.round + 1; // D-106: đ�
 
 const log = (s: State, m: string) => { s.log.push(m); if (s.log.length > 50) s.log.shift(); };
 
+// ---------- Kỹ năng mang theo (D-091, D-235) ----------
+/** Ô đặc trưng của từng vùng, cho Thổ địa và Chân quen đường. Vùng chưa ghi thì dùng thảm. */
+export const REGION_TILE: Record<number, TerrainId> = { 1: 'tham' };
+export const regionTile = (s: State): TerrainId => REGION_TILE[s.region ?? 1] ?? 'tham';
+/** Phe side có mang kỹ năng id không. Chỉ phe Trong nhà có kỹ năng. */
+export const hasSkill = (s: State, id: string, side: Side = 'trong-nha'): boolean => side === 'trong-nha' && !!s.skills?.includes(id);
+/** Kỹ năng chủ động id dùng được ngay không: đang lượt phe Trong nhà, có mang, chưa dùng trong trận. */
+export const skillReady = (s: State, id: string): boolean => !s.winner && s.side === 'trong-nha' && hasSkill(s, id) && !s.skillUsed?.includes(id);
+const markUsed = (s: State, id: string) => { (s.skillUsed ??= []).push(id); };
+/** Lương thực và xăng phe side nhận mỗi lượt từ nhà đang giữ, kể cả phần cộng bảng sao. */
+export function incomeOf(s: State, side: Side): { food: number; fuel: number } {
+  let food = 0, fuel = 0;
+  const up = side === 'trong-nha' ? s.boost : undefined; // ô nhà của bảng sao: cho thêm lương thực (nguồn xăng thì xăng) mỗi lượt
+  for (const b of s.buildings) if (b.owner === side) {
+    const d = BUILDING[b.kind], more = up?.nha[b.kind] ?? 0;
+    food += d.food + (d.food ? more : 0); fuel += d.fuel + (d.fuel && !d.food ? more : 0);
+  }
+  return { food, fuel };
+}
+
 // ---------- Sương mù (I-669 đến I-672) ----------
 const manhattan = (a: { x: number; y: number }, b: { x: number; y: number }) => Math.abs(a.x - b.x) + Math.abs(a.y - b.y);
 
@@ -85,7 +113,7 @@ const manhattan = (a: { x: number; y: number }, b: { x: number; y: number }) => 
 export function visionOf(s: State, u: Unit): number {
   const S = sp(u);
   const onFurniture = S.kieuDi !== 'Bay' && !buildingAt(s, u.x, u.y) && s.terrain[u.y][u.x] === 'dodac';
-  return S.nhin + (onFurniture ? RULES.nhinDoDac : 0);
+  return S.nhin + (onFurniture ? RULES.nhinDoDac : 0) + (s.fog && hasSkill(s, 'mat-cu', u.side) ? 1 : 0); // Mắt cú: nhìn xa thêm 1 ô (D-235)
 }
 
 /** Các ô phe side đang nhìn thấy: quanh mỗi quân theo tầm nhìn, quanh mỗi nhà của mình. Không có sương mù thì null, nghĩa là thấy hết. */
@@ -114,14 +142,16 @@ export function canSee(s: State, side: Side, u: Unit, sight: Set<string> | null 
 }
 
 // ---------- Di chuyển ----------
-export function moveCost(s: State, kieu: KieuDi, x: number, y: number): number | null {
+export function moveCost(s: State, kieu: KieuDi, x: number, y: number, side?: Side): number | null {
   if (buildingAt(s, x, y)) return 1;
-  return TERRAIN[s.terrain[y][x]].cost[kieu];
+  const c = TERRAIN[s.terrain[y][x]].cost[kieu];
+  if (c !== null && side && hasSkill(s, 'chan-quen', side) && s.terrain[y][x] === regionTile(s)) return 1; // Chân quen đường: ô đặc trưng của vùng chỉ tốn 1 bước (D-235)
+  return c;
 }
 
 /** Số bước để đi ngang qua ô (x, y): như moveCost, thêm ô quân bay bay qua được mà không dừng lại được (gầm, D-164). */
-export function passCost(s: State, kieu: KieuDi, x: number, y: number): number | null {
-  const c = moveCost(s, kieu, x, y);
+export function passCost(s: State, kieu: KieuDi, x: number, y: number, side?: Side): number | null {
+  const c = moveCost(s, kieu, x, y, side);
   if (c !== null || kieu !== 'Bay') return c;
   return TERRAIN[s.terrain[y][x]].quaBay ?? null;
 }
@@ -142,17 +172,17 @@ function explore(s: State, u: Unit) {
     const [x, y, c] = q.shift()!;
     if (c > (best.get(key(x, y)) ?? Infinity)) continue;
     const o = unitAt(s, x, y);
-    const stop = (x === u.x && y === u.y) || moveCost(s, S.kieuDi, x, y) !== null; // ô chỉ bay qua được (gầm) thì không dừng lại (D-164)
+    const stop = (x === u.x && y === u.y) || moveCost(s, S.kieuDi, x, y, u.side) !== null; // ô chỉ bay qua được (gầm) thì không dừng lại (D-164)
     if (stop && (!o || o === u || (o.side !== u.side && !seen(o)) || canBoard(u, o))) out.set(key(x, y), c); // ô có máy bay vận chuyển của mình còn trống chỗ: bộ binh lên được (D-144)
     const start = x === u.x && y === u.y;
     if (!start && (startLoi || loi(x, y))) continue; // bước xuống nước là dừng; đang lội thì chỉ đi 1 ô (D-227)
     for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
       const nx = x + dx, ny = y + dy;
       if (!inside(s, nx, ny)) continue;
-      const mc = passCost(s, S.kieuDi, nx, ny);
+      const mc = passCost(s, S.kieuDi, nx, ny, u.side);
       if (mc === null) continue;
       const nc = c + mc;
-      if (nc > S.buoc && !(startLoi && start)) continue; // đang lội: bước 1 ô ra khỏi nước dù ô đó tốn bao nhiêu
+      if (nc > (u.lui || S.buoc) && !(startLoi && start)) continue; // Đánh rồi lùi: chỉ đi trong số bước được lùi // đang lội: bước 1 ô ra khỏi nước dù ô đó tốn bao nhiêu
       const occ = unitAt(s, nx, ny);
       if (occ && occ.side !== u.side && seen(occ)) continue;
       if (nc < (best.get(key(nx, ny)) ?? Infinity)) { best.set(key(nx, ny), nc); prev.set(key(nx, ny), key(x, y)); q.push([nx, ny, nc]); }
@@ -205,8 +235,10 @@ function leaveCapture(s: State, u: Unit) {
  * khi đó u.done là true và nhật ký ghi lại. Trả về false nếu nước đi không hợp lệ.
  */
 export function moveUnit(s: State, u: Unit, x: number, y: number): boolean {
-  if (u.done || u.fresh || u.side !== s.side || s.winner) return false;
-  if (!reachable(s, u).has(key(x, y))) return false;
+  if ((u.done && !u.lui) || u.fresh || u.side !== s.side || s.winner) return false;
+  const reach = reachable(s, u);
+  if (!reach.has(key(x, y))) return false;
+  const ox = u.x, oy = u.y, retreat = !!u.lui;
   let trapped = false;
   if (s.fog) {
     const p = pathTo(s, u, x, y)!;
@@ -216,10 +248,13 @@ export function moveUnit(s: State, u: Unit, x: number, y: number): boolean {
       if (o && o.side !== u.side) { stop = i - 1; trapped = true; break; }
     }
     // ô dừng có thể đang có quân mình (đi xuyên qua): lùi về ô trống gần nhất trên đường
-    while (stop > 0) { const o = unitAt(s, p[stop].x, p[stop].y); if ((!o || o === u || (stop === p.length - 1 && canBoard(u, o))) && moveCost(s, sp(u).kieuDi, p[stop].x, p[stop].y) !== null) break; stop--; } // không dừng ở ô chỉ bay qua được (D-164)
+    while (stop > 0) { const o = unitAt(s, p[stop].x, p[stop].y); if ((!o || o === u || (stop === p.length - 1 && canBoard(u, o))) && moveCost(s, sp(u).kieuDi, p[stop].x, p[stop].y, u.side) !== null) break; stop--; } // không dừng ở ô chỉ bay qua được (D-164)
     x = p[stop].x; y = p[stop].y;
   }
   if (x !== u.x || y !== u.y) leaveCapture(s, u);
+  if (x !== ox || y !== oy) u.dong = true;
+  if (retreat) delete u.lui; // lùi xong là hết (D-235)
+  else u.buocDung = (u.buocDung ?? 0) + (reach.get(key(x, y)) ?? 0);
   const t = unitAt(s, x, y);
   if (t && canBoard(u, t)) { // lên máy bay vận chuyển: rời bản đồ, nằm trong máy bay (D-144)
     u.x = x; u.y = y; u.done = true;
@@ -284,6 +319,7 @@ export function thuOf(s: State, def: Unit, att: Unit): number {
 export function rawDamage(s: State, att: Unit, def: Unit, mult = 1, con = soCon(att)): number {
   const k = counterPct(sp(att), sp(def));
   if (k === null || !sp(att).cong) return 0;
+  if (hasSkill(s, 'tho-dia', att.side) && !buildingAt(s, att.x, att.y) && s.terrain[att.y][att.x] === regionTile(s)) mult *= 1.1; // Thổ địa: đứng trên ô đặc trưng của vùng đánh +10% (D-235)
   return con * sp(att).cong * (k / 100) * ((100 - thuOf(s, def, att)) / 100) * mult;
 }
 
@@ -344,21 +380,30 @@ export function approachTiles(s: State, u: Unit, reach: Map<string, number>): Ma
   return out;
 }
 
-export interface AttackResult { hit: HitResult; back: HitResult | null; killed: Unit[] }
+export interface AttackResult { hit: HitResult; back: HitResult | null; killed: Unit[]; ambush?: boolean } // ambush: bên bị đánh phục kích, back là đòn nó ra trước (D-235)
 export const lastAttack = new WeakMap<State, AttackResult>(); // đòn gần nhất của mỗi ván, để giao diện diễn lại đòn của máy (D-211); không lưu vào ván
 export function attack(s: State, att: Unit, def: Unit, rng: Rng = Math.random): AttackResult | null {
   if (att.done || att.fresh || att.side !== s.side || s.winner) return null;
   if (!attackTargets(s, att).includes(def)) return null;
-  const h = hit(s, att, def, 1, rng);
+  // Phục kích (D-235): đội phe mình đứng yên suốt lượt trước, lần đầu bị đánh sát trong lượt địch thì ra đòn trước bằng sức đánh trả; sau đó không trả đòn nữa
+  const ambush = s.side !== def.side && hasSkill(s, 'phuc-kich', def.side) && !!def.yen && !def.phucDung && canCounter(def, att);
   let back: HitResult | null = null;
-  if (canCounter(def, att)) back = hit(s, def, att, sp(def).phan / 100, rng);
+  if (ambush) { def.phucDung = true; back = hit(s, def, att, sp(def).phan / 100, rng); }
+  const h = att.hp > 0 ? hit(s, att, def, 1, rng) : { dmg: 0, dodged: false };
+  if (!ambush && canCounter(def, att)) back = hit(s, def, att, sp(def).phan / 100, rng);
   att.done = true;
+  att.dong = true;
+  if (att.hp > 0 && hasSkill(s, 'danh-lui', att.side) && sp(att).kind === 'Xe jeep') { // Đánh rồi lùi: xe jeep đánh xong còn lùi tối đa 2 ô trong số bước còn lại (D-235)
+    const rem = sp(att).buoc - (att.buocDung ?? 0);
+    if (rem > 0) att.lui = Math.min(2, rem);
+  }
   const killed = s.units.filter(u => u.hp <= 0);
   for (const k of killed) { leaveCapture(s, k); for (const c of k.cargo ?? []) log(s, `${sp(c).name} trên ${sp(k).name} cũng mất theo`); }
   s.units = s.units.filter(u => u.hp > 0);
-  log(s, `${sp(att).name} đánh ${sp(def).name}: -${h.dmg}${h.dodged ? ' (né)' : ''}${back ? `, bị trả -${back.dmg}${back.dodged ? ' (né)' : ''}` : ''}`);
+  if (ambush) log(s, `Phục kích! ${sp(def).name} ra đòn trước: -${back!.dmg}${back!.dodged ? ' (né)' : ''}; ${sp(att).name} đánh lại -${h.dmg}${h.dodged ? ' (né)' : ''}`);
+  else log(s, `${sp(att).name} đánh ${sp(def).name}: -${h.dmg}${h.dodged ? ' (né)' : ''}${back ? `, bị trả -${back.dmg}${back.dodged ? ' (né)' : ''}` : ''}`);
   if (killed.length) { checkKillAll(s); checkRout(s); } // màn "hạ hết quân địch là thắng" (D-159); bên kia hết đường gỡ (D-182); không gọi checkWin vì đánh không đổi chủ nhà
-  const result: AttackResult = { hit: h, back, killed };
+  const result: AttackResult = { hit: h, back, killed, ...(ambush ? { ambush } : {}) };
   lastAttack.set(s, result);
   return result;
 }
@@ -387,7 +432,8 @@ export function wait(s: State, u: Unit) { if (u.side === s.side) u.done = true; 
 
 // ---------- Gọi quân ----------
 export function buildable(s: State, b: Building): Species[] {
-  if (!BUILDING[b.kind].build || b.owner !== s.side || unitAt(s, b.x, b.y)) return [];
+  const tram = b.kind === 'nho' && skillReady(s, 'tram-tien-tieu'); // Trạm tiền tiêu: gọi một đội ở nhà nhỏ, một lần mỗi trận (D-235)
+  if (!(BUILDING[b.kind].build || tram) || b.owner !== s.side || unitAt(s, b.x, b.y)) return [];
   const from = s.side === 'ngoai-vuon' ? s.rules?.enemyBuildFrom : undefined; // D-169
   const all = s.rules?.buildFrom; // D-229
   return SPECIES.filter(x => x.side === s.side && !x.boss && s.canBuild[s.side].includes(x.kind) && !RULES.khongGoi.includes(x.kind) && (from?.[x.kind] ?? 0) <= s.round && (all?.[x.kind] ?? 0) <= s.round).map(x => speciesById(x.id)); // bản đã nâng nếu có (D-234)
@@ -401,7 +447,9 @@ export function buy(s: State, b: Building, id: string): Unit | null {
   s.fuel[s.side] -= S.xang;
   const u = spawn(s, id, s.side, b.x, b.y);
   u.fresh = true;
-  log(s, `Gọi ${S.name}`);
+  u.dong = true;
+  if (!BUILDING[b.kind].build) { markUsed(s, 'tram-tien-tieu'); log(s, `Trạm tiền tiêu: gọi ${S.name} ở ${BUILDING[b.kind].name}`); }
+  else log(s, `Gọi ${S.name}`);
   return u;
 }
 
@@ -480,34 +528,33 @@ export const fuelMax = (s: State, side: Side): number => Math.round(RULES.khoXan
 export function startTurn(s: State) {
   const side = s.side;
   const came = arrive(s);
-  let food = 0, fuel = 0;
-  const up = side === 'trong-nha' ? s.boost : undefined; // ô nhà của bảng sao: cho thêm lương thực (nguồn xăng thì xăng) mỗi lượt
-  for (const b of s.buildings) if (b.owner === side) {
-    const d = BUILDING[b.kind], more = up?.nha[b.kind] ?? 0;
-    food += d.food + (d.food ? more : 0); fuel += d.fuel + (d.fuel && !d.food ? more : 0);
-  }
+  const up = side === 'trong-nha' ? s.boost : undefined;
+  const { food, fuel } = incomeOf(s, side);
+  const bacSi = hasSkill(s, 'bac-si', side) ? 1 : 0, bangBo = hasSkill(s, 'bang-bo', side);
   s.food[side] += food;
   s.fuel[side] = Math.min(fuelMax(s, side), s.fuel[side] + fuel);
   for (const u of s.units) {
     if (u.side !== side) continue;
-    u.done = false; u.fresh = false; delete u.tha;
+    u.done = false; u.fresh = false; delete u.tha; delete u.lui; delete u.buocDung; delete u.phucDung;
     const b = buildingAt(s, u.x, u.y);
+    if (bangBo && u.yen && !sp(u).boss && (!b || b.owner !== side)) u.hp = Math.min(maxHp(sp(u)), u.hp + maxHp(sp(u)) / 10); // Băng bó: đứng yên cả lượt trước thì hồi 1 phần mười máu, không tốn lương thực (D-235)
     if (!b || b.owner !== side) continue;
     if (sp(u).boss) { // trùm không hồi máu bằng lương thực (D-067), trừ khi luật màn cho hồi cố định (D-104)
       if (s.rules?.bossHeal && u.hp < maxHp(sp(u))) u.hp = Math.min(maxHp(sp(u)), u.hp + s.rules.bossHeal);
       continue;
     }
     const S = sp(u), M = maxHp(S), tenth = M / 10, cost = (S.giaGoc ?? S.gia) * RULES.hoiMoiPhanMuoiGia * (1 - (up?.hoi ?? 0));
-    let n = Math.min(BUILDING[b.kind].heal, Math.ceil((M - u.hp) / tenth - 1e-9));
+    let n = Math.min(BUILDING[b.kind].heal + bacSi, Math.ceil((M - u.hp) / tenth - 1e-9)); // Bác sĩ thú y: hồi tối đa thêm 1 phần mười (D-235)
     while (n > 0 && s.food[side] < n * cost) n--;
     if (n > 0) { s.food[side] -= n * cost; u.hp = Math.min(M, u.hp + n * tenth); }
   }
-  for (const u of came) u.done = true; // quân vừa vào trận đã dùng lượt này để đi vào chỗ đứng, vòng sau mới đi và đánh (D-194)
+  for (const u of came) { u.done = true; u.dong = true; } // quân vừa vào trận đã dùng lượt này để đi vào chỗ đứng, vòng sau mới đi và đánh (D-194)
   log(s, `Vòng ${s.round}: ${side === 'trong-nha' ? 'Trong nhà' : 'Ngoài vườn'} +${food} lương thực, +${fuel} xăng`);
 }
 
 export function endTurn(s: State) {
   if (s.winner) return;
+  if (s.skills?.length) for (const u of s.units) if (u.side === s.side) { u.yen = !u.dong; delete u.dong; } // đứng yên cả lượt vừa xong (Băng bó, Phục kích)
   s.side = other(s.side);
   if (s.side === SIDES[0]) {
     s.round++;
@@ -560,6 +607,44 @@ export function checkRout(s: State) {
     log(s, `${other(side) === 'trong-nha' ? 'Địch' : 'Mình'} hết quân, hết nhà gọi quân: ${other(side) === 'trong-nha' ? 'thắng' : 'thua'}!`);
     return;
   }
+}
+
+/** Quân phe mình vừa gọi trong lượt này (đích của Hành quân gấp). */
+export const freshUnits = (s: State): Unit[] => s.units.filter(u => u.side === s.side && u.fresh);
+/** Hai đội đổi chỗ được không (Đổi chỗ): cùng phe Trong nhà, đứng sát nhau, mỗi đội đứng được ở ô của đội kia. */
+export function canSwap(s: State, a: Unit, b: Unit): boolean {
+  if (a === b || a.side !== 'trong-nha' || b.side !== 'trong-nha' || !s.units.includes(a) || !s.units.includes(b) || manhattan(a, b) !== 1) return false;
+  return moveCost(s, sp(a).kieuDi, b.x, b.y) !== null && moveCost(s, sp(b).kieuDi, a.x, a.y) !== null;
+}
+/**
+ * Dùng kỹ năng chủ động (D-091, D-235), mỗi trận một lần. a, b là đội được chọn nếu kỹ năng cần.
+ * hanh-quan: đội a vừa gọi đi và đánh được ngay. kho-du-tru: nhận ngay lương thực bằng thu nhập 1 lượt.
+ * tiep-te-xang: kho xăng nhận ngay xăng của 1 vòng. doi-cho: hai đội a, b đứng sát nhau đổi chỗ, không tính là đi.
+ * Trạm tiền tiêu dùng qua buy ở nhà nhỏ.
+ */
+export function useSkill(s: State, id: string, a?: Unit, b?: Unit): boolean {
+  if (!skillReady(s, id)) return false;
+  if (id === 'hanh-quan') {
+    if (!a || !a.fresh || a.side !== s.side) return false;
+    a.fresh = false; a.done = false;
+    log(s, `Hành quân gấp: ${sp(a).name} đi được ngay`);
+  } else if (id === 'kho-du-tru') {
+    const { food } = incomeOf(s, s.side);
+    s.food[s.side] += food;
+    log(s, `Kho dự trữ: +${food} lương thực`);
+  } else if (id === 'tiep-te-xang') {
+    const { fuel } = incomeOf(s, s.side), before = s.fuel[s.side];
+    s.fuel[s.side] = Math.min(fuelMax(s, s.side), before + fuel);
+    log(s, `Tiếp tế xăng: +${s.fuel[s.side] - before} xăng`);
+  } else if (id === 'doi-cho') {
+    if (!a || !b || !canSwap(s, a, b)) return false;
+    leaveCapture(s, a); leaveCapture(s, b);
+    const ax = a.x, ay = a.y;
+    a.x = b.x; a.y = b.y; b.x = ax; b.y = ay;
+    log(s, `Đổi chỗ: ${sp(a).name} và ${sp(b).name}`);
+  } else return false;
+  markUsed(s, id);
+  return true;
 }
 
 export const clone = (s: State): State => structuredClone(s);

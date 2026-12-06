@@ -1119,3 +1119,7 @@ Tài liệu nhiều lên, sắp không biết thông tin nằm ở trang nào.
 | I-880 | 2026-12-06 | Đặt lại bảng sao miễn phí: trả hết sao đã tiêu về túi để chia lại, chạm hai lần để chắc | đã làm (D-234) | Sao ít và không cày được; giống đổi nhánh miễn phí (D-077) |
 | I-881 | 2026-12-06 | Danh hiệu chỉ huy theo dải cấp (ví dụ cứ 10 cấp một tên gọi vui hợp chủ đề bầy thú), hiện ở thẻ cấp chỉ huy và sảnh | mới | Cho người chơi thấy mình lớn dần, không đổi sức mạnh |
 | I-882 | 2026-12-06 | Lên cấp chỉ huy thì hiện một bảng to có hiệu ứng (sao bay vào vòng cấp, liệt kê thứ vừa mở, nút "Xem bảng sao"), thay câu báo nhỏ hiện có | mới | Khoảnh khắc thưởng nên to hơn một dòng chữ |
+| I-883 | 2026-12-06 | Làm 14 kỹ năng mang theo chạy thật: chọn mang ở thẻ Kỹ năng, nút ✨ trong trận, kỹ năng chủ động mỗi trận một lần, kỹ năng bị động luôn có | đã làm (D-235) | Chủ dự án yêu cầu |
+| I-884 | 2026-12-06 | Máy đánh biết kỹ năng của người chơi: tránh đánh vào đội đang phục kích được, tính tới xe jeep đánh rồi lùi khi canh vùng nguy hiểm | mới | Hiện máy không biết nên hay đánh vào đội phục kích; có thể giữ như "bất ngờ" ở bản Thường, chỉ bản Khó mới biết |
+| I-885 | 2026-12-06 | Dấu nhỏ trên quân phe mình đang "đứng yên" (sẵn Phục kích, Băng bó) để người chơi thấy đội nào đang canh | mới | Giúp người chơi dùng hai kỹ năng này có chủ ý |
+| I-886 | 2026-12-06 | Hiệu ứng riêng khi dùng kỹ năng chủ động: dải sự kiện tím tên kỹ năng, quân được Hành quân gấp lóe sáng, Đổi chỗ có hai quân trượt qua nhau | mới | Khoảnh khắc dùng kỹ năng nên đã mắt hơn một dòng chữ |

@@ -146,13 +146,14 @@ export const ARMY_LEAD: Record<MapDef['variant'], number> = { de: 2, chung: 2, t
 export const tuneOf = (m: MapDef): AiTune => ({ armyLead: ARMY_LEAD[m.variant] ?? 2, ...m.aiTune });
 
 /** Dựng ván từ bản đồ. boost là phần cộng của cấp chỉ huy cho phe Trong nhà (D-234); bỏ trống là số gốc (bài thử, giả lập, công cụ vẽ). */
-export function stateFromMap(m: MapDef, boost?: Boost | null): State {
-  setBoost(boost); // luôn đặt lại, để ván trước còn nâng thì không rò sang ván này
+export function stateFromMap(m: MapDef, boost?: Boost | null, skills: string[] = []): State {
+  setBoost(boost, skills); // luôn đặt lại, để ván trước còn nâng thì không rò sang ván này
   const s: State = {
     w: m.w, h: m.h, terrain: [], buildings: [], units: [],
     side: SIDES[0], round: 1, food: { ...m.startFood }, fuel: { ...m.startFuel },
     nextUid: 1, winner: null, log: [], turnLimit: m.turnLimit, canBuild: m.canBuild, aiBuy: m.aiBuy ?? true, aiLevel: levelOf(m), aiTune: tuneOf(m), ...(Object.values(khonOf(m)).some(Boolean) ? { aiKhon: khonOf(m) } : {}), fog: fogOf(m), name: m.name, ...(m.rules ? { rules: { ...m.rules } } : {}),
     ...(boost && !boostEmpty(boost) ? { boost } : {}),
+    ...(skills.length ? { skills: [...skills], skillUsed: [], region: m.region ?? 1 } : {}), // kỹ năng mang vào trận (D-235)
   };
   if (s.boost) { s.food['trong-nha'] += s.boost.food0; s.fuel['trong-nha'] += s.boost.fuel0; }
   for (let y = 0; y < m.h; y++) {

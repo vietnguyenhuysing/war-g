@@ -112,7 +112,8 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Phá điều kiện của màn thì thua ngay, nói rõ lý do | D-107 |
 | Đường cấp địch 20 vùng (Dễ / Thường / Khó): vùng 1 là 1/3/5, vùng 20 là 6/11/13 | D-108 |
 | Thứ tự mở ô bảng sao ở vùng 1: binh chủng vừa ra mắt có ô Máu ngay, ô kinh tế lùi về sau | D-109 |
-| Cấp chỉ huy chạy thật trong game: bảng cấp 1 tới 70 (mỗi cấp mở gì), nâng ô bằng sao trong túi, đặt lại miễn phí, có tác dụng từ màn 3, chỉ cho phe mình; kỹ năng chưa dùng được trong trận | D-234 |
+| Cấp chỉ huy chạy thật trong game: bảng cấp 1 tới 70 (mỗi cấp mở gì), nâng ô bằng sao trong túi, đặt lại miễn phí, có tác dụng từ màn 3, chỉ cho phe mình | D-234 |
+| Kỹ năng mang theo chạy thật: chọn mang ở thẻ Kỹ năng, nút ✨ trong trận, 14 kỹ năng có luật chi tiết, từ màn 3, chỉ phe mình | D-235 |
 | Tiền nâng cấp binh chủng tên là hạt giống (trước gọi tạm là xu) | D-110 |
 | Công nghệ: Phaser 3 + TypeScript + Vite, code trong thư mục game/ | D-111 |
 | Đóng gói Android: bọc game web bằng Capacitor, APK debug dựng bằng `npm run apk --prefix game` | D-209 |

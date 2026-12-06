@@ -5,11 +5,11 @@
 import Phaser from 'phaser';
 import { SIDE_NAME, Side, speciesById } from '../core/data';
 import { MapDef, rulesBrief } from '../core/mapdef';
-import { STAGES, TIERS, TIER_NAME, Tier, baseOf, hasTiers, isStandIn, lastStage, newGame, rememberStage, stageTier, starText, starsOf, tierOf, tierOpen, totalStars, wonSet } from '../core/maps';
+import { STAGES, TIERS, TIER_NAME, Tier, baseOf, boostOpen, hasTiers, isStandIn, lastStage, newGame, rememberStage, stageTier, starText, starsOf, tierOf, tierOpen, totalStars, wonSet } from '../core/maps';
 import { buildingAt, canSee, sightOf } from '../core/rules';
 import { ART_FILES, UNIT_PNG, HOUSE_KEY, HOUSE_SETS, HOUSE_SET_NAME, ROOMS, TERRAIN_ART, lightOf, readHouseSet, roomName, roomOf } from './art';
 import { ART_KEY, BattleScene, COLOR, EMOJI, FONT, H, MODE_KEY, TERRAIN_COLOR, W, txt } from './BattleScene';
-import { levelOf, markSeenLevel, rewardsAt, seenLevel } from '../core/chihuy';
+import { SKILLS, carryNewSkills, carrySlots, levelOf, markSeenLevel, rewardsAt, seenLevel } from '../core/chihuy';
 import { peekSave } from './save';
 import { Page, SAMPLE, TABBAR_H, chip, drawAd, drawBayThu, drawGift, drawQuests, drawShop, drawTabBar, drawToast, stamp, boardOpen } from './lobbyPages';
 
@@ -106,6 +106,7 @@ export class LobbyScene extends Phaser.Scene {
     const lv = levelOf(totalStars()), seen = seenLevel();
     if (lv <= seen) return;
     markSeenLevel(lv);
+    carryNewSkills(seen, totalStars()); // kỹ năng vừa mở tự vào ô mang còn trống (D-235)
     const got: string[] = [];
     for (let n = seen + 1; n <= lv; n++) got.push(...rewardsAt(n));
     this.say(`🎖 Cấp chỉ huy ${lv}! ${got.slice(0, 3).join(', ')}${got.length > 3 ? ' …' : ''}`);
@@ -424,6 +425,14 @@ export class LobbyScene extends Phaser.Scene {
       this.layer.add(this.unitImage(id, ux, uy, 84));
     }));
     y += 96;
+    // Kỹ năng mang theo (D-235): ván dở giữ kỹ năng lúc bắt đầu; chạm để sang thẻ Kỹ năng đổi
+    const sk = saved ? saved.skills ?? [] : s.skills ?? [];
+    if (boostOpen(m) && carrySlots(levelOf(totalStars())) > 0 && (!saved || sk.length)) { // ván dở bắt đầu khi chưa mang gì thì thôi không ghi
+      const names = sk.map(id => SKILLS.find(k => k.id === id)?.name).filter(Boolean).join(' · ') || 'chưa mang';
+      const sy = y, o = text(L, y, `✨ Kỹ năng: ${names}${saved ? '' : '  ›'}`, txt(25, '#d2a8ff', true), IW);
+      y += o.height + 18;
+      if (!saved) later.push(top => this.hit({ x: L, y: top + sy - 10, w: IW, h: o.height + 20 }, 'brief-ky-nang', () => { this.bt.view = 'sao'; this.bt.sub = 'Kỹ năng'; this.openPage('bay-thu'); }));
+    }
     // Nút chính: Vào trận, hoặc Đánh tiếp khi bản này có ván dở
     if (saved) { y += text(L, y, `⏸ Bản này đang có ván dở: vòng ${saved.round}`, txt(26, '#e3b341', true)).height + 14; }
     const py = y, ph = 130;

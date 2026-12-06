@@ -1,7 +1,7 @@
 // Sảnh bản đầy đủ theo mock 4 (D-224): thanh trên, thanh vùng, nút nổi quà và quảng cáo, thanh tab Bầy thú, Đi, Nhiệm vụ, Shop.
 // Phần chưa có hệ thống là bản mẫu: chạm nút chỉ hiện câu báo, không đổi gì.
 import { test, expect, Page } from '@playwright/test';
-import { activeScene, openLobby, tapLobby } from './helpers';
+import { activeScene, gameToPage, openLobby, settle, tapBuyItem, tapLobby, tapTile } from './helpers';
 
 const L = (page: Page) => page.evaluate(() => {
   const l = (window as any).__game.scene.getScene('lobby');
@@ -132,8 +132,13 @@ test('bảng sao: cấp theo sao đã kiếm, nâng ô trừ sao trong túi, đ�
   await allInside(page);
   await tapLobby(page, 'sao-the-Kỹ năng');
   s = await L(page);
-  expect(s.texts).toContain('✓ Hành quân gấp');
+  expect(s.texts).toContain('★ Hành quân gấp'); // chưa chọn lần nào: mang sẵn kỹ năng đã mở (D-235)
   expect(s.texts.some(t => t.startsWith('Ô mang kỹ năng: 1/4'))).toBe(true);
+  await tapLobby(page, 'ky-nang-5'); // chạm: bỏ ra
+  await expect.poll(async () => (await L(page)).texts).toContain('✓ Hành quân gấp');
+  expect(s.texts.some(t => t.startsWith('Đang mang 1/1'))).toBe(true);
+  await tapLobby(page, 'ky-nang-5'); // chạm lần nữa: mang lại
+  await expect.poll(async () => (await L(page)).texts).toContain('★ Hành quân gấp');
   await tapLobby(page, 'sao-the-Bộ binh');
   await tapLobby(page, 'sao-dat-lai');
   await expect.poll(async () => (await L(page)).texts).toContain('Chạm lần nữa: trả ⭐ 2'); // chạm lần đầu chỉ hỏi lại
@@ -179,4 +184,53 @@ test('tab Nhiệm vụ, Shop là bản mẫu; tab Đi về lại sảnh', async 
   expect(s.page).toBe('di');
   await tapLobby(page, 'play');
   await expect.poll(() => activeScene(page)).toBe('battle');
+});
+
+// Kỹ năng mang theo vào trận (D-091, D-235): bảng trước trận ghi kỹ năng; trong trận nút ✨ mở bảng kỹ năng; Hành quân gấp cho đội vừa gọi đi ngay
+test('kỹ năng: bảng trước trận ghi Hành quân gấp; gọi kiến, bấm ✨ rồi Dùng thì kiến đi được ngay, kỹ năng hết lượt dùng', async ({ page }) => {
+  await openLobby(page);
+  await page.evaluate(() => {
+    localStorage.setItem('bay-thu-da-thang', JSON.stringify(['vung-1-man-1', 'vung-1-man-2', 'vung-1-man-3', 'vung-1-man-4']));
+    for (const k of ['bay-thu-chi-huy', 'bay-thu-ky-nang-mang']) localStorage.removeItem(k);
+    localStorage.setItem('bay-thu-man-dang-chon', 'vung-1-man-5');
+    for (const k of Object.keys(localStorage)) if (k.startsWith('bay-thu-van-dang-choi')) localStorage.removeItem(k);
+  });
+  await openLobby(page);
+  await tapLobby(page, 'play');
+  expect((await L(page)).texts).toContain('✨ Kỹ năng: Hành quân gấp  ›');
+  await tapLobby(page, 'go');
+  await page.waitForFunction(() => (window as any).__game.scene.isActive('battle'));
+  await settle(page);
+  const B = () => page.evaluate(() => {
+    const b = (window as any).__game.scene.getScene('battle');
+    return { mode: b.mode.k as string, skills: b.s.skills as string[], used: b.s.skillUsed as string[], fresh: b.s.units.filter((u: any) => u.side === 'trong-nha' && u.fresh).length as number };
+  });
+  expect((await B()).skills).toEqual(['hanh-quan']);
+  const lon = await page.evaluate(() => {
+    const s = (window as any).__game.scene.getScene('battle').s;
+    const b = s.buildings.find((x: any) => x.kind === 'lon' && x.owner === 'trong-nha' && !s.units.some((u: any) => u.x === x.x && u.y === x.y));
+    return { x: b.x, y: b.y };
+  });
+  await tapTile(page, lon.x, lon.y);
+  await expect.poll(async () => (await B()).mode).toBe('buy');
+  const count = await page.evaluate(() => { const b = (window as any).__game.scene.getScene('battle'); return b.layer.list.filter((o: any) => o.type === 'Text' && / · .*🌾/.test(o.text)).length as number; });
+  await tapBuyItem(page, 0, count); // kiến
+  await expect.poll(async () => (await B()).fresh).toBe(1);
+  const tapSk = async () => {
+    const L2 = await page.evaluate(() => (window as any).__game.scene.getScene('battle').layoutInfo());
+    const p = await gameToPage(page, L2.BX + 262 + 44, L2.H - L2.GAP - L2.BTN_H / 2);
+    await page.mouse.click(p.x, p.y);
+    await settle(page);
+  };
+  await tapSk();
+  await expect.poll(async () => (await B()).mode).toBe('skills');
+  const r = await page.evaluate(() => { const o = (window as any).__game.scene.getScene('battle').layer.list.find((x: any) => x.name === 'ky-nang-hanh-quan'); return o && { x: o.x + o.width / 2, y: o.y + o.height / 2 }; });
+  expect(r).toBeTruthy();
+  const p = await gameToPage(page, r!.x, r!.y);
+  await page.mouse.click(p.x, p.y);
+  await settle(page);
+  await expect.poll(async () => (await B()).mode).toBe('select'); // kiến được chọn sẵn, đi được ngay
+  const after = await B();
+  expect(after.fresh).toBe(0);
+  expect(after.used).toEqual(['hanh-quan']);
 });

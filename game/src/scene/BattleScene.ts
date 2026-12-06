@@ -10,8 +10,9 @@ import { SAVE_KEY, SAVE_VERSION, mapSig, peekSave, saveKeyOf } from './save';
 import {
   Approach, AttackResult, Building, State, Unit, approachTiles, attack, attackTargets, buildable, buildingAt, buy, canCapture, capture, clone, endTurn, entryPath,
   canBoard, canHit, canSee, choDung, dropCargo, dropTiles, forecast, key, maxHp, moveUnit, pathTo, reachable, roundsLeft, sightOf, soCon, sp, threatOf, thuOf, unitAt, wait,
-  lastAttack, fuelMax,
+  lastAttack, fuelMax, canSwap, freshUnits, incomeOf, skillReady, useSkill,
 } from '../core/rules';
+import { skillById } from '../core/chihuy';
 
 // Đo theo hướng dẫn chạm của Apple (44 điểm) và Google (48 dp): máy rộng 375 điểm thì 1 điểm khoảng 1,92 đơn vị game,
 // nên mọi nút cao ít nhất 88 đơn vị (khoảng 46 điểm), chữ thường ít nhất 26 đơn vị (khoảng 13,5 điểm). I-625.
@@ -67,6 +68,8 @@ type Mode =
   | { k: 'buy'; b: Building }
   | { k: 'drop'; u: Unit; tiles: { x: number; y: number }[]; i: number } // máy bay vận chuyển chọn ô thả đơn vị thứ i đang chở (D-144, D-218)
   | { k: 'menu' }
+  | { k: 'skills' } // bảng kỹ năng mang theo (D-235)
+  | { k: 'skillPick'; id: string; picks: Unit[]; first?: Unit } // chọn đội cho kỹ năng: Hành quân gấp, Đổi chỗ
   | { k: 'ai'; focus?: number } // lượt của máy; focus là quân đang được máy điều khiển (D-116)
   | { k: 'handoff' };
 
@@ -174,7 +177,7 @@ export class BattleScene extends Phaser.Scene {
 
   loadGame(): State | null {
     const st = peekSave(BattleScene.startMap ?? DEFAULT_MAP);
-    setBoost(st?.boost); // ván lưu giữ nguyên phần cộng cấp chỉ huy lúc dựng (D-234); không có ván lưu thì newGame sẽ đặt
+    setBoost(st?.boost, st?.skills); // ván lưu giữ nguyên phần cộng cấp chỉ huy lúc dựng (D-234); không có ván lưu thì newGame sẽ đặt
     if (st) st.fog = fogOf(BattleScene.startMap ?? DEFAULT_MAP); // sương mù là của bản đồ, không phải của ván: luôn theo bản đồ hiện tại (D-125)
     return st;
   }
@@ -925,10 +928,11 @@ export class BattleScene extends Phaser.Scene {
     this.drawInfo();
     this.drawButtons();
     this.tipRect = null;
-    if (this.mode.k !== 'menu') this.drawHand();
+    if (this.mode.k !== 'menu' && this.mode.k !== 'skills') this.drawHand();
     if (this.tip) this.drawTip();
     if (this.mode.k === 'buy') this.drawBuyMenu(this.mode.b);
     if (this.mode.k === 'menu') this.drawMenu();
+    if (this.mode.k === 'skills') this.drawSkills();
     if (this.mode.k === 'handoff') this.drawHandoff();
     else if (this.rulesCard && !this.s.winner && this.mode.k !== 'ai') this.drawRules();
     if (this.s.winner && !this.hits.some(h => h.s === this.s)) { // đòn quyết định: xem thanh máu tụt xong mới hiện bảng thắng thua (D-211)
@@ -982,7 +986,7 @@ export class BattleScene extends Phaser.Scene {
     const threat = showThreat ? this.threatMap(m.k === 'select' || m.k === 'action' || m.k === 'target' ? m.u : undefined) : null;
     this.lastThreat = threat;
     // Đang chọn quân: kẻ địch đánh được ngay từ chỗ đứng được viền đỏ, chạm vào là đánh (I-664)
-    const targets = m.k === 'target' ? m.targets : m.k === 'select' ? attackTargets(s, m.u) : [];
+    const targets = m.k === 'target' ? m.targets : m.k === 'select' && !m.u.done ? attackTargets(s, m.u) : []; // xe jeep đang lùi (D-235) thì không đánh nữa
     // Nền vùng bản đồ: khe giữa các ô thành đường kẻ ô; ngoài vùng này mới là nền game (trắng khi chạy dev, I-634)
     this.addB(this.add.rectangle(0, 0, s.w * TILE, s.h * TILE, 0xcfc4ab).setOrigin(0));
     const light = this.artOn ? lightOf(roomOf(BattleScene.startMap ?? DEFAULT_MAP)) : null;
@@ -1044,8 +1048,13 @@ export class BattleScene extends Phaser.Scene {
         this.addB(this.add.text(px + 4, py + 2, '⚔', { ...txt(26, '#ff9800', true), fontFamily: `${FONT}, ${EMOJI}` }).setStroke('#ffffff', 4));
       }
     }
+    if (m.k === 'skillPick') for (const u of m.picks) { // đội chọn được cho kỹ năng (D-235): viền tím
+      const { px, py } = this.tileXY(u.x, u.y);
+      this.addB(this.add.rectangle(px, py, TILE - 2, TILE - 2).setOrigin(0).setStrokeStyle(5, 0xa371f7));
+      this.addB(this.add.text(px + 4, py + 2, '✨', { ...txt(24, '#ffffff', true), fontFamily: `${FONT}, ${EMOJI}` }));
+    }
     const aiFocus = m.k === 'ai' && m.focus !== undefined ? s.units.find(u => u.uid === m.focus && this.seen(u)) : undefined;
-    const sel = m.k === 'select' || m.k === 'action' || m.k === 'target' || m.k === 'drop' ? m.u : aiFocus;
+    const sel = m.k === 'select' || m.k === 'action' || m.k === 'target' || m.k === 'drop' ? m.u : m.k === 'skillPick' ? m.first : aiFocus;
     if (sel && !this.slide) { // đang trượt thì chưa vẽ khung quanh quân
       const { px, py } = this.tileXY(sel.x, sel.y);
       this.addB(this.add.rectangle(px, py, TILE - 2, TILE - 2).setOrigin(0).setStrokeStyle(5, aiFocus ? 0xff9800 : 0xffd33d)); // cam là quân của máy, vàng là quân của người
@@ -1395,6 +1404,7 @@ export class BattleScene extends Phaser.Scene {
     };
     if (m.k === 'action') return row(this.actionItems(m.u));
     if (m.k === 'drop') return row([['← Quay lại', () => this.backToAction(m.u)]]);
+    if (m.k === 'skillPick') return row([['← Quay lại', () => { this.info = ''; this.setMode({ k: 'skills' }); }]]);
     if (m.k === 'target') {
       const items: [string, () => void, number?][] = this.guide ? [] : [['← Quay lại', () => this.backToAction(m.u)]]; // dắt tay: chỉ còn nút Đánh (D-159)
       if (m.pick) { const t = m.pick; items.push(['⚔ Đánh!', () => this.doAttack(m.u, t), 0xb62324]); }
@@ -1403,7 +1413,9 @@ export class BattleScene extends Phaser.Scene {
     const busy = m.k === 'handoff' || m.k === 'ai' || !!this.s.winner || !!this.guide; // đang dắt tay thì làm theo bàn tay chỉ, chưa kết thúc lượt
     this.button(BX, y, 150, BTN_H, '↶ Hoàn tác', () => this.doUndo(), { enabled: !busy && (this.undo.length > 0 || !!this.pendingUndo), size: 26 });
     this.button(BX + 162, y, 88, BTN_H, '⚠', () => this.toggleThreat(), { color: this.threatOn ? 0x9e2a2b : 0x30363d, enabled: !busy, size: 40 }); // bật tắt vùng nguy hiểm của địch (I-660)
-    this.button(BX + 262, y, VW - 262, BTN_H, 'Kết thúc lượt ▶', () => this.endTurn(), { color: 0x238636, enabled: !busy, size: 30 });
+    const sk = this.mySkills().length > 0, ex = sk ? 100 : 0; // nút ✨ kỹ năng mang theo (D-235): sáng tím khi còn kỹ năng chủ động dùng được
+    if (sk) this.button(BX + 262, y, 88, BTN_H, '✨', () => this.setMode({ k: 'skills' }), { color: this.mySkills().some(k => k.active && this.skillUsable(k.id)) ? 0x6e40c9 : 0x30363d, enabled: !busy, size: 40 });
+    this.button(BX + 262 + ex, y, VW - 262 - ex, BTN_H, 'Kết thúc lượt ▶', () => this.endTurn(), { color: 0x238636, enabled: !busy, size: 30 });
   }
 
   // ---------- menu ----------
@@ -1455,13 +1467,87 @@ export class BattleScene extends Phaser.Scene {
     items.forEach(([label, cb, color], i) => this.button(BX + 16, top + i * (BTN_H + 12), VW - 32, BTN_H, label, cb, { color: color ?? 0x30363d, size: 30 }));
   }
 
+  // ---------- kỹ năng mang theo (D-091, D-235) ----------
+  /** Kỹ năng phe đang đi mang vào trận (chỉ phe Trong nhà có). */
+  mySkills() { return this.s.side === 'trong-nha' ? (this.s.skills ?? []).map(id => skillById(id)).filter(k => !!k) : []; }
+
+  /** Kỹ năng chủ động id bấm dùng được ngay không: chưa dùng, và đang có chỗ để dùng. */
+  skillUsable(id: string): boolean { return skillReady(this.s, id) && !this.skillWhy(id); }
+
+  /** Vì sao kỹ năng chủ động id chưa dùng được lúc này (rỗng là dùng được), hiện thay nút "Dùng" mờ. */
+  skillWhy(id: string): string {
+    const s = this.s, mine = s.units.filter(u => u.side === s.side);
+    if (id === 'hanh-quan') return freshUnits(s).length ? '' : 'Gọi quân trước';
+    if (id === 'doi-cho') return mine.some(a => mine.some(b => canSwap(s, a, b))) ? '' : 'Chưa có hai đội đứng sát';
+    if (id === 'kho-du-tru') return incomeOf(s, s.side).food > 0 ? '' : 'Chưa giữ nhà nào';
+    if (id === 'tiep-te-xang') return !incomeOf(s, s.side).fuel ? 'Chưa giữ nguồn xăng' : s.fuel[s.side] >= fuelMax(s, s.side) ? 'Kho xăng đầy' : '';
+    if (id === 'tram-tien-tieu') return s.buildings.some(b => b.owner === s.side && b.kind === 'nho' && buildable(s, b).length > 0) ? '' : 'Chưa giữ nhà nhỏ trống';
+    return '';
+  }
+
+  drawSkills() {
+    const s = this.s, list = this.mySkills(), rowH = 150, gap = 12;
+    this.add2(this.add.rectangle(0, 0, W, H, 0x000000, 0.6).setOrigin(0).setInteractive().on('pointerup', () => this.setMode({ k: 'idle' })));
+    const ph = 76 + list.length * (rowH + gap) + BTN_H + 24;
+    const top = Math.max(BY, H - BTN_H - GAP - ph - 20);
+    this.add2(this.add.rectangle(BX, top, VW, ph, 0x22272e).setOrigin(0).setStrokeStyle(3, 0xa371f7).setInteractive());
+    this.add2(this.add.text(W / 2, top + 18, '✨ Kỹ năng mang theo', { ...txt(32, '#ffffff', true), fontFamily: `${FONT}, ${EMOJI}` }).setOrigin(0.5, 0));
+    list.forEach((k, i) => {
+      const y = top + 76 + i * (rowH + gap), used = !!s.skillUsed?.includes(k.id);
+      this.add2(this.add.rectangle(BX + 16, y, VW - 32, rowH, 0x30363d).setOrigin(0));
+      this.add2(this.add.text(BX + 32, y + 12, k.name, txt(28, used ? '#8b949e' : '#ffffff', true)));
+      this.add2(this.add.text(BX + 32, y + 52, k.text, { ...txt(22, '#c9d1d9'), wordWrap: { width: VW - 32 - 230 }, lineSpacing: 2, maxLines: 3 }));
+      const bx = BX + VW - 16 - 190, by = y + (rowH - 88) / 2;
+      if (!k.active) this.add2(this.add.text(bx + 95, y + rowH / 2, 'Luôn có', txt(24, '#7ee787', true)).setOrigin(0.5));
+      else if (used) this.add2(this.add.text(bx + 95, y + rowH / 2, 'Đã dùng', txt(24, '#8b949e', true)).setOrigin(0.5));
+      else if (this.skillWhy(k.id)) this.add2(this.add.text(bx + 95, y + rowH / 2, this.skillWhy(k.id), { ...txt(21, '#8b949e', true), align: 'center', wordWrap: { width: 180 } }).setOrigin(0.5));
+      else this.button(bx, by, 190, 88, 'Dùng', () => this.startSkill(k.id), { color: 0x6e40c9, size: 28 }).setName(`ky-nang-${k.id}`);
+    });
+    this.button(W / 2 - 150, top + ph - BTN_H - 16, 300, BTN_H, 'Đóng', () => this.setMode({ k: 'idle' }));
+  }
+
+  /** Bấm "Dùng" một kỹ năng chủ động: cần chọn đội thì chuyển sang chọn, không thì dùng ngay. */
+  startSkill(id: string) {
+    const s = this.s;
+    if (id === 'hanh-quan') {
+      const picks = freshUnits(s);
+      if (picks.length === 1) return this.doSkill(id, picks[0]);
+      this.info = 'Hành quân gấp: chạm đội vừa gọi (viền tím) để nó đi được ngay.';
+      return this.setMode({ k: 'skillPick', id, picks });
+    }
+    if (id === 'doi-cho') {
+      const mine = s.units.filter(u => u.side === s.side && this.seen(u));
+      this.info = 'Đổi chỗ: chạm đội thứ nhất (viền tím).';
+      return this.setMode({ k: 'skillPick', id, picks: mine.filter(a => mine.some(b => canSwap(s, a, b))) });
+    }
+    if (id === 'tram-tien-tieu') {
+      this.info = 'Trạm tiền tiêu: chạm nhà nhỏ của mình để gọi quân ở đó (một lần mỗi trận).';
+      return this.setMode({ k: 'idle' });
+    }
+    this.doSkill(id);
+  }
+
+  /** Dùng kỹ năng, hoàn tác được (không có may rủi). Hành quân gấp xong thì chọn luôn đội đó để đi. */
+  doSkill(id: string, a?: Unit, b?: Unit) {
+    const before = clone(this.s);
+    if (!useSkill(this.s, id, a, b)) { this.info = 'Chưa dùng được kỹ năng này lúc này.'; return this.setMode({ k: 'idle' }); }
+    this.undo.push(before);
+    this.pendingUndo = null;
+    this.saveGame();
+    const note = this.s.log[this.s.log.length - 1] ?? '';
+    if (id === 'hanh-quan' && a) { this.selectAt(a, undefined, a.x, a.y); this.info = `${note}. ${this.info}`; return this.redraw(); }
+    this.info = note;
+    this.setMode({ k: 'idle' });
+    this.maybeAutoEnd();
+  }
+
   drawBuyMenu(b: Building) {
     const s = this.s;
     this.add2(this.add.rectangle(0, 0, W, H, 0x000000, 0.55).setOrigin(0).setInteractive().on('pointerup', () => this.setMode({ k: 'idle' })));
     const list = buildable(s, b);
     const top = Math.max(BY + 20, H - BTN_H - GAP - (110 + list.length * 108) - 120);
     this.add2(this.add.rectangle(40, top, W - 80, 110 + list.length * 108, 0x22272e).setOrigin(0).setStrokeStyle(3, COLOR[s.side]).setInteractive());
-    this.add2(this.add.text(W / 2, top + 20, `Gọi quân ở ${BUILDING[b.kind].name}`, txt(32, '#ffffff', true)).setOrigin(0.5, 0));
+    this.add2(this.add.text(W / 2, top + 20, BUILDING[b.kind].build ? `Gọi quân ở ${BUILDING[b.kind].name}` : `✨ Trạm tiền tiêu: gọi ở ${BUILDING[b.kind].name}`, { ...txt(32, '#ffffff', true), fontFamily: `${FONT}, ${EMOJI}` }).setOrigin(0.5, 0)); // nhà nhỏ chỉ gọi được nhờ Trạm tiền tiêu (D-235)
     list.forEach((S, i) => {
       const ok = s.food[s.side] >= S.gia && s.fuel[s.side] >= S.xang;
       const label = `${S.icon} ${S.name} · ${S.kind}    🌾${S.gia.toLocaleString('vi-VN')}${S.xang ? `  ⛽${S.xang}` : ''}`;
@@ -1560,16 +1646,17 @@ export class BattleScene extends Phaser.Scene {
   movePlayer(mover: Unit, x: number, y: number, then: () => void) {
     const s = this.s;
     this.pendingUndo = clone(s);
-    const before = this.seenEnemyIds();
+    const before = this.seenEnemyIds(), retreat = !!mover.lui; // xe jeep lùi sau khi đánh (D-235): đã hết lượt từ trước
     const path = pathTo(s, mover, x, y);
     moveUnit(s, mover, x, y);
     const i = path ? path.findIndex(p => p.x === mover.x && p.y === mover.y) : -1;
     const shown = path && i >= 0 ? path.slice(0, i + 1) : null; // bị chặn thì chỉ trượt tới chỗ dừng
-    if (s.fog && (mover.done || [...this.seenEnemyIds()].some(id => !before.has(id)))) { this.pendingUndo = null; this.undo = []; }
+    if (s.fog && ((mover.done && !retreat) || [...this.seenEnemyIds()].some(id => !before.has(id)))) { this.pendingUndo = null; this.undo = []; }
     this.mode = { k: 'idle' };
     this.info = '';
     this.startSlide(mover, shown, { x: mover.x, y: mover.y }, () => {
       if (!s.units.includes(mover)) return this.commit(() => undefined, true); // vừa lên máy bay vận chuyển (D-144): xong việc, hoàn tác được
+      if (retreat) { this.commit(() => undefined, true); this.info = `${sp(mover).name} lùi xong.`; return this.redraw(); }
       if (mover.done) { // bị chặn
         this.info = `${sp(mover).name} bị chặn: gặp quân địch nấp trong sương mù, quân này hết lượt.`;
         this.setMode({ k: 'idle' });
@@ -1647,7 +1734,7 @@ export class BattleScene extends Phaser.Scene {
     const s = this.s, m = this.mode;
     this.confirmEnd = false;
     this.confirmNewGame = false;
-    if (s.winner || m.k === 'handoff' || m.k === 'buy' || m.k === 'menu' || m.k === 'ai') return;
+    if (s.winner || m.k === 'handoff' || m.k === 'buy' || m.k === 'menu' || m.k === 'skills' || m.k === 'ai') return;
     if (this.slide || performance.now() < this.swallowUntil) return;
     if (this.rulesCard) return; // bảng luật đang mở (D-168)
     if (this.tip && !this.tip.pass) { this.tip = null; return this.redraw(); } // đang mở bảng thông tin: chạm kế tiếp chỉ để tắt bảng, khỏi lỡ tay đi quân (D-142)
@@ -1657,7 +1744,7 @@ export class BattleScene extends Phaser.Scene {
     const u = found && this.seen(found) ? found : undefined; // quân địch nấp trong sương mù: coi như ô trống
     if (m.k === 'select') {
       this.tip = null; // bảng của quân đang chọn tắt khi chạm bất cứ đâu; chọn quân khác thì selectAt hiện bảng mới
-      const sat =u && u.side !== s.side ? attackTargets(s, m.u).find(t => t === u) : undefined;
+      const sat = u && u.side !== s.side && !m.u.done ? attackTargets(s, m.u).find(t => t === u) : undefined; // xe jeep đang lùi thì không đánh nữa
       if (sat) { // chạm thẳng kẻ địch đứng sát: đánh từ chỗ đang đứng, không cần đi hay chọn việc trước (I-664)
         this.pendingUndo = clone(s); // để "Quay lại" và "Huỷ" vẫn chạy như khi đi rồi mới đánh
         this.info = this.forecastInfo(m.u, sat);
@@ -1697,6 +1784,17 @@ export class BattleScene extends Phaser.Scene {
       if (!m.u.done && m.u.cargo) { this.info += '. Thả tiếp hoặc Chờ.'; this.setMode({ k: 'action', u: m.u }); } // còn quân và còn chỗ thả: thả tiếp trong lượt này (D-218)
       return;
     }
+    if (m.k === 'skillPick') { // chọn đội cho kỹ năng (D-235)
+      if (!u || !m.picks.includes(u)) return;
+      if (m.id === 'hanh-quan') return this.doSkill(m.id, u);
+      if (!m.first || m.first === u) {
+        const first = m.first === u ? undefined : u;
+        this.info = first ? `Đổi chỗ: chạm đội đứng sát ${sp(u).name} (viền tím) để đổi chỗ.` : 'Đổi chỗ: chạm đội thứ nhất (viền tím).';
+        const mine = s.units.filter(o => o.side === s.side && this.seen(o));
+        return this.setMode({ k: 'skillPick', id: m.id, picks: first ? mine.filter(o => canSwap(s, first, o)) : mine.filter(a => mine.some(o => canSwap(s, a, o))), first });
+      }
+      return this.doSkill(m.id, m.first, u);
+    }
     if (m.k === 'action') return;
     this.selectAt(u, b, x, y);
   }
@@ -1706,6 +1804,11 @@ export class BattleScene extends Phaser.Scene {
     const again = !!this.peek && this.peek.x === x && this.peek.y === y; // chạm lại đúng quân địch đang xem vùng đi thì tắt
     this.peek = null;
     this.tip = null;
+    if (u && u.side === s.side && u.lui && !u.fresh) { // Đánh rồi lùi (D-235): xe jeep vừa đánh còn lùi được
+      this.info = `Đánh rồi lùi: chạm ô xanh để lùi (tối đa ${u.lui} ô), chạm chỗ khác để đứng yên.`;
+      this.mode = { k: 'select', u, reach: reachable(s, u), soon: new Map() };
+      return this.redraw();
+    }
     if (u && u.side === s.side && !u.done && !u.fresh) {
       const reach = reachable(s, u), soon = approachTiles(s, u, reach), now = attackTargets(s, u).length > 0;
       for (const id of [...soon.keys()]) { const e = s.units.find(o => o.uid === id); if (!e || !this.seen(e)) soon.delete(id); } // sương mù: chỉ nhắm quân đang thấy
@@ -1807,7 +1910,7 @@ export class BattleScene extends Phaser.Scene {
 
   /** Câu sau đòn đánh: ai đánh ai, ai né, ai bị hạ. Máu mất bao nhiêu thì xem thanh máu tụt trên quân (D-211). */
   attackNote(a: Unit, d: Unit, r: AttackResult) {
-    const parts = [`${sp(a).name} đánh ${sp(d).name}.`];
+    const parts = r.ambush ? [`Phục kích! ${sp(d).name} ra đòn trước, rồi ${sp(a).name} mới đánh.`] : [`${sp(a).name} đánh ${sp(d).name}.`]; // D-235
     if (r.hit.dodged) parts.push(`${sp(d).name} né được.`);
     if (r.back?.dodged) parts.push(`${sp(a).name} né được đòn trả.`);
     for (const k of r.killed) parts.push(`${sp(k).name} bị hạ${k.cargo ? `, ${k.cargo.map(c => sp(c).name).join(', ')} trên đó mất theo` : ''}.`);
@@ -1838,8 +1941,12 @@ export class BattleScene extends Phaser.Scene {
       watch(r);
       this.info = this.attackNote(a, d, r);
     }
-    this.setMode({ k: 'idle' });
     this.saveGame();
+    if (r && a.lui && this.s.units.includes(a) && !this.s.winner) { // Đánh rồi lùi (D-235): chọn sẵn xe jeep để lùi
+      this.info += ` Đánh rồi lùi: chạm ô xanh để lùi (tối đa ${a.lui} ô), chạm chỗ khác để đứng yên.`;
+      return this.setMode({ k: 'select', u: a, reach: reachable(this.s, a), soon: new Map() });
+    }
+    this.setMode({ k: 'idle' });
     this.maybeAutoEnd();
   }
 
@@ -1872,7 +1979,7 @@ export class BattleScene extends Phaser.Scene {
   doBuy(b: Building, id: string) {
     this.undo.push(clone(this.s));
     const u = buy(this.s, b, id);
-    this.info = u ? `Đã gọi ${speciesById(id).name}. Quân mới gọi lượt sau mới đi được.` : 'Không đủ lương thực hoặc xăng.';
+    this.info = u ? `Đã gọi ${speciesById(id).name}. ${skillReady(this.s, 'hanh-quan') ? 'Bấm ✨ Hành quân gấp để nó đi ngay.' : 'Quân mới gọi lượt sau mới đi được.'}` : 'Không đủ lương thực hoặc xăng.'; // D-235
     this.setMode({ k: 'idle' });
     this.saveGame();
     this.maybeAutoEnd();
@@ -1883,7 +1990,7 @@ export class BattleScene extends Phaser.Scene {
     const s = this.s;
     if (s.winner || this.guide || this.mode.k !== 'idle' || this.pendingUndo || (this.aiSide && s.side === this.aiSide)) return false;
     if (this.idleUnits().length) return false;
-    return !s.buildings.some(b => b.owner === s.side && buildable(s, b).some(S => s.food[s.side] >= S.gia && s.fuel[s.side] >= S.xang));
+    return !s.buildings.some(b => b.owner === s.side && BUILDING[b.kind].build && buildable(s, b).some(S => s.food[s.side] >= S.gia && s.fuel[s.side] >= S.xang)); // nhà nhỏ của Trạm tiền tiêu (D-235) không giữ lượt lại
   }
 
   /** Hết việc thì tự kết thúc lượt sau một chút (I-843). Trong lúc chờ mà người chơi hoàn tác, mở bảng gọi quân hay làm gì khác thì thôi. Dùng setTimeout vì vòng vẽ có thể đang nghỉ (D-115). */

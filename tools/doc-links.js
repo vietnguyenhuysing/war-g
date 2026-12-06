@@ -20,7 +20,7 @@ const GROUPS = [
     ['chi-so-dot-dau.html', 'Chỉ số đơn vị', 'dung', 'Số đang dùng cho năm binh chủng của đợt đầu; số là đề xuất, chưa chốt.'],
     ['animals.html', 'Con vật', 'mot-phan', 'Vai của 8 loài vùng 1 chưa sửa theo đội hình mới (D-042); xem Chỉ số đơn vị.'],
     ['cong-trinh.html', 'Công trình', 'dung', 'Luật chung đã chốt (D-055); số từng loại nhà là đề xuất.'],
-    ['nang-cap.html', 'Nâng cấp', 'nhap', 'Cấp chỉ huy và bảng sao đã có trong game (D-234), bảng cấp 1 tới 70 ở phần 4. Hai nhánh sao và hạt giống, ba độ khó, trần cộng thêm, giá cấp tới 70, số xu, danh sách ô, thể lực, kỹ năng, đường cấp địch, thứ tự mở ô vùng 1 đã chốt (D-079 đến D-109).'],
+    ['nang-cap.html', 'Nâng cấp', 'nhap', 'Cấp chỉ huy và bảng sao đã có trong game (D-234), bảng cấp 1 tới 70 ở phần 4. Kỹ năng mang theo dùng được trong trận (D-235), luật chi tiết ở mục Kỹ năng trong trận. Hai nhánh sao và hạt giống, ba độ khó, trần cộng thêm, giá cấp tới 70, số xu, danh sách ô, thể lực, kỹ năng, đường cấp địch, thứ tự mở ô vùng 1 đã chốt (D-079 đến D-109).'],
     ['vung-1.html', 'Vùng 1', 'dung', 'Số màn đã chốt; cả 10 màn đã có bản đồ chơi được; màn 5 đến 10 là bản nháp, chưa chơi thử.'],
   ]],
   ['Cân bằng và máy', [

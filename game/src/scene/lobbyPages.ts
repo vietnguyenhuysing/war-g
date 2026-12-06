@@ -5,7 +5,7 @@ import type Phaser from 'phaser';
 import { RULES, SPECIES, Species, TERRAIN, applyBoost } from '../core/data';
 import { STAGES, totalStars, wonSet } from '../core/maps';
 import { counterPct } from '../core/rules';
-import { CARRY_AT, GROUPS, boostOf, MAX_LEVEL, SKILLS, SLOTS, Slot, Ups, canUpgrade, capOf, loadUps, pocketOf, progress, rewardsAt, saveUps, spentOf, upgradeCost } from '../core/chihuy';
+import { CARRY_AT, GROUPS, boostOf, MAX_LEVEL, SKILLS, SLOTS, Slot, Ups, canUpgrade, capOf, carriedSkills, carrySlots, toggleCarry, loadUps, pocketOf, progress, rewardsAt, saveUps, spentOf, upgradeCost } from '../core/chihuy';
 import { EMOJI, FONT, H, W, txt } from './BattleScene';
 import type { LobbyScene } from './LobbyScene';
 
@@ -397,23 +397,34 @@ function slotRow(l: LobbyScene, s: Slot, ry: number, rh: number, ups: Ups, stars
   }, { size: 24, fill: c.ok ? GOLD : 0xe9dfc8, color: c.ok ? INK_S : SUB_S });
 }
 
-/** Thẻ Kỹ năng (D-091): mở mỗi 5 cấp. Chạm một kỹ năng để đọc tác dụng. Kỹ năng chưa dùng được trong trận. */
+/** Thẻ Kỹ năng (D-091, D-235): mở mỗi 5 cấp. Chạm kỹ năng đã mở để mang hoặc bỏ (hết ô thì thay kỹ năng mang lâu nhất), kèm câu đọc tác dụng. */
 function drawSkills(l: LobbyScene, y: number, lv: number) {
+  const stars = totalStars(), slots = carrySlots(lv), carried = carriedSkills(stars);
+  const names = carried.map(id => SKILLS.find(k => k.id === id)?.name).filter(Boolean).join(', ');
+  T(l, 24, y, `Đang mang ${carried.length}/${slots}${names ? ': ' + names : ''}`, 24, INK_S, true).setWordWrapWidth(W - 48);
+  y += carried.length > 2 ? 84 : 48;
   let x = 24;
   for (const k of SKILLS) {
-    const on = lv >= k.level, label = `${on ? '✓' : '🔒'} ${k.name}${on ? '' : ` · cấp ${k.level}`}`;
+    const on = lv >= k.level, mang = carried.includes(k.id);
+    const label = `${mang ? '★' : on ? '✓' : '🔒'} ${k.name}${on ? '' : ` · cấp ${k.level}`}`;
     const probe = l.add.text(0, 0, label, txt(22, INK_S, true)); const w = probe.width + 28; probe.destroy();
     if (x + w > W - 24) { x = 24; y += 58; }
     const r = { x, y, w, h: 48 };
-    l.layer.add(l.add.graphics().fillStyle(on ? 0xdff2df : 0xe9dfc8, 1).fillRoundedRect(r.x, r.y, r.w, r.h, 24).lineStyle(3, INK, 1).strokeRoundedRect(r.x, r.y, r.w, r.h, 24));
+    l.layer.add(l.add.graphics().fillStyle(mang ? GOLD : on ? 0xdff2df : 0xe9dfc8, 1).fillRoundedRect(r.x, r.y, r.w, r.h, 24).lineStyle(mang ? 4 : 3, INK, 1).strokeRoundedRect(r.x, r.y, r.w, r.h, 24));
     T(l, r.x + r.w / 2, r.y + r.h / 2, label, 22, on ? INK_S : SUB_S, true).setOrigin(0.5);
-    l.hit(r, 'ky-nang-' + k.level, () => l.say(`${k.name} (${k.active ? 'chủ động, một lần mỗi trận' : 'bị động'}, cấp ${k.level}): ${k.text}`));
+    const kind = k.active ? 'chủ động, một lần mỗi trận' : 'bị động';
+    l.hit(r, 'ky-nang-' + k.level, () => {
+      if (!on) return l.say(`${k.name} (${kind}, mở ở cấp ${k.level}): ${k.text}`);
+      if (!slots) return l.say(`${k.name}: ${k.text}. Ô mang đầu tiên mở ở cấp ${CARRY_AT[0]}.`);
+      const now = toggleCarry(k.id, stars);
+      l.draw();
+      l.say(now.includes(k.id) ? `Mang ${k.name} (${kind}): ${k.text}` : `Bỏ ${k.name} ra.`);
+    });
     x += w + 8;
   }
   y += 76;
-  const carry = CARRY_AT.filter(c => lv >= c).length;
-  T(l, 24, y, `Ô mang kỹ năng: ${carry}/${CARRY_AT.length} (mở ở cấp ${CARRY_AT.join(', ')})`, 24, INK_S, true);
-  T(l, 24, y + 40, 'Kỹ năng chưa dùng được trong trận: đang làm.', 22, SUB_S);
+  T(l, 24, y, `Ô mang kỹ năng: ${slots}/${CARRY_AT.length} (mở ở cấp ${CARRY_AT.join(', ')})`, 24, INK_S, true);
+  T(l, 24, y + 40, 'Chạm kỹ năng đã mở để mang hoặc bỏ. Hết ô thì thay kỹ năng mang lâu nhất. Kỹ năng có tác dụng từ màn 3.', 22, SUB_S).setWordWrapWidth(W - 48);
 }
 
 // ---------- tab Nhiệm vụ (mock 21, mẫu) ----------

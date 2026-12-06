@@ -116,23 +116,25 @@ export function boostOf(ups: Ups, stars: number): Boost {
 }
 
 // ---------- kỹ năng và ô mang (D-091) ----------
-export interface Skill { level: number; name: string; active: boolean; text: string }
+export interface Skill { id: string; level: number; name: string; active: boolean; text: string }
+/** 14 kỹ năng mang theo (D-091). Chủ động: bấm dùng trong trận, mỗi trận một lần. Bị động: luôn có tác dụng khi mang. Luật chi tiết ở D-235. */
 export const SKILLS: Skill[] = [
-  { level: 5, name: 'Hành quân gấp', active: true, text: 'Một đội vừa gọi được đi và đánh ngay trong lượt đó' },
-  { level: 10, name: 'Bác sĩ thú y', active: false, text: 'Đứng trên nhà phe mình hồi thêm 1 phần mười máu' },
-  { level: 15, name: 'Thổ địa', active: false, text: 'Đánh khi đứng trên ô đặc trưng của vùng thì +10%' },
-  { level: 20, name: 'Chân quen đường', active: false, text: 'Một loại ô của vùng chỉ tốn 1 bước' },
-  { level: 25, name: 'Đánh rồi lùi', active: false, text: 'Xe jeep đánh xong được đi tiếp tối đa 2 ô' },
-  { level: 30, name: 'Kho dự trữ', active: true, text: 'Nhận ngay lương thực bằng thu nhập của 1 lượt' },
-  { level: 35, name: 'Chở khéo', active: false, text: 'Máy bay vận chuyển +1 bước' },
-  { level: 40, name: 'Cắn trả', active: false, text: 'Đánh trả +20%' },
-  { level: 45, name: 'Đổi chỗ', active: true, text: 'Hai đội phe mình đứng cạnh nhau đổi chỗ, không tính là đi' },
-  { level: 50, name: 'Trạm tiền tiêu', active: true, text: 'Gọi một đội ở nhà nhỏ' },
-  { level: 55, name: 'Băng bó', active: false, text: 'Đội đứng yên cả lượt hồi 1 phần mười máu' },
-  { level: 60, name: 'Phục kích', active: false, text: 'Đội đứng yên từ lượt trước, bị đánh lần đầu thì ra đòn trước' },
-  { level: 65, name: 'Mắt cú', active: false, text: 'Tầm nhìn +1 ở vùng có sương mù' },
-  { level: 70, name: 'Tiếp tế xăng', active: true, text: 'Kho xăng nhận ngay lượng xăng của 1 vòng' },
+  { id: 'hanh-quan', level: 5, name: 'Hành quân gấp', active: true, text: 'Một đội vừa gọi trong lượt này được đi và đánh ngay' },
+  { id: 'bac-si', level: 10, name: 'Bác sĩ thú y', active: false, text: 'Đội đứng trên nhà phe mình hồi thêm 1 phần mười máu mỗi lượt (vẫn trả lương thực như thường)' },
+  { id: 'tho-dia', level: 15, name: 'Thổ địa', active: false, text: 'Đội đứng trên ô đặc trưng của vùng đánh mạnh thêm 10% (vùng 1: thảm)' },
+  { id: 'chan-quen', level: 20, name: 'Chân quen đường', active: false, text: 'Ô đặc trưng của vùng chỉ tốn 1 bước với mọi đội phe mình (vùng 1: thảm)' },
+  { id: 'danh-lui', level: 25, name: 'Đánh rồi lùi', active: false, text: 'Xe jeep đánh xong được lùi tối đa 2 ô, trong số bước còn lại của lượt' },
+  { id: 'kho-du-tru', level: 30, name: 'Kho dự trữ', active: true, text: 'Nhận ngay lương thực bằng thu nhập của 1 lượt' },
+  { id: 'cho-kheo', level: 35, name: 'Chở khéo', active: false, text: 'Máy bay vận chuyển đi thêm 1 bước' },
+  { id: 'can-tra', level: 40, name: 'Cắn trả', active: false, text: 'Sức đánh trả của mọi đội phe mình +20 (tối đa 100%)' },
+  { id: 'doi-cho', level: 45, name: 'Đổi chỗ', active: true, text: 'Hai đội phe mình đứng sát nhau đổi chỗ, không tính là đi' },
+  { id: 'tram-tien-tieu', level: 50, name: 'Trạm tiền tiêu', active: true, text: 'Gọi một đội ở nhà nhỏ phe mình (bình thường nhà nhỏ không gọi được)' },
+  { id: 'bang-bo', level: 55, name: 'Băng bó', active: false, text: 'Đội đứng yên cả lượt (không đi, không đánh) mà không ở nhà phe mình thì hồi 1 phần mười máu, miễn phí' },
+  { id: 'phuc-kich', level: 60, name: 'Phục kích', active: false, text: 'Đội đứng yên cả lượt trước, lần đầu bị đánh sát trong lượt địch thì ra đòn trước, bằng sức đánh trả' },
+  { id: 'mat-cu', level: 65, name: 'Mắt cú', active: false, text: 'Màn có sương mù: mọi đội phe mình nhìn xa thêm 1 ô' },
+  { id: 'tiep-te-xang', level: 70, name: 'Tiếp tế xăng', active: true, text: 'Kho xăng nhận ngay lượng xăng của 1 vòng (không quá sức chứa)' },
 ];
+export const skillById = (id: string): Skill | undefined => SKILLS.find(k => k.id === id);
 /** Cấp mở thêm một ô mang kỹ năng (D-091). */
 export const CARRY_AT = [5, 15, 30, 50];
 
@@ -158,3 +160,34 @@ export function loadUps(): Ups {
 export function saveUps(u: Ups) { try { localStorage.setItem(UP_KEY, JSON.stringify(u)); } catch { /* không lưu được thì thôi */ } }
 export function seenLevel(): number { try { return Number(localStorage.getItem(SEEN_KEY)) || 0; } catch { return 0; } }
 export function markSeenLevel(n: number) { try { localStorage.setItem(SEEN_KEY, String(n)); } catch { /* bỏ qua */ } }
+
+// ---------- mang kỹ năng vào trận (D-091, D-235) ----------
+const CARRY_KEY = 'bay-thu-ky-nang-mang'; // id các kỹ năng người chơi chọn mang
+/** Số ô mang kỹ năng ở cấp lv: 1 ô ở cấp 5, 2 ở cấp 15, 3 ở cấp 30, 4 ở cấp 50. */
+export const carrySlots = (lv: number): number => CARRY_AT.filter(x => lv >= x).length;
+export const unlockedSkills = (lv: number): Skill[] => SKILLS.filter(k => k.level <= lv);
+function loadCarry(): string[] | null {
+  try { const v = JSON.parse(localStorage.getItem(CARRY_KEY) ?? 'null'); return Array.isArray(v) ? v.filter(x => typeof x === 'string') : null; } catch { return null; }
+}
+function saveCarry(ids: string[]) { try { localStorage.setItem(CARRY_KEY, JSON.stringify(ids)); } catch { /* bỏ qua */ } }
+/** Kỹ năng đang mang với tổng sao stars. Chưa chọn lần nào thì mang sẵn các kỹ năng đã mở, theo thứ tự mở. */
+export function carriedSkills(stars: number): string[] {
+  const lv = levelOf(stars), open = unlockedSkills(lv).map(k => k.id);
+  return (loadCarry() ?? open).filter(id => open.includes(id)).slice(0, carrySlots(lv));
+}
+/** Chạm một kỹ năng: đang mang thì bỏ ra; chưa mang thì mang vào, hết ô thì thay kỹ năng mang lâu nhất. Trả danh sách mới. */
+export function toggleCarry(id: string, stars: number): string[] {
+  const lv = levelOf(stars), n = carrySlots(lv), cur = carriedSkills(stars);
+  if (!unlockedSkills(lv).some(k => k.id === id) || !n) return cur;
+  const next = cur.includes(id) ? cur.filter(x => x !== id) : cur.length < n ? [...cur, id] : [...cur.slice(1), id];
+  saveCarry(next);
+  return next;
+}
+/** Lên cấp: kỹ năng vừa mở (cấp from+1 tới cấp mới) tự vào ô mang còn trống. */
+export function carryNewSkills(from: number, stars: number) {
+  const lv = levelOf(stars), saved = loadCarry();
+  if (!saved) return; // chưa chọn lần nào: carriedSkills đã tự mang theo thứ tự mở
+  const cur = carriedSkills(stars), n = carrySlots(lv);
+  for (const k of SKILLS) if (k.level > from && k.level <= lv && cur.length < n && !cur.includes(k.id)) cur.push(k.id);
+  saveCarry(cur);
+}

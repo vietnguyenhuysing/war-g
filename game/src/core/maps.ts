@@ -13,7 +13,7 @@ import man10 from '../../maps/vung-1-man-10.json';
 import { MapDef, levelOf, stateFromMap } from './mapdef';
 import { State } from './rules';
 import { Boost } from './data';
-import { boostOf, loadUps } from './chihuy';
+import { boostOf, carriedSkills, loadUps } from './chihuy';
 
 /** Màn mẫu của công cụ vẽ bản đồ và bài thử: màn 4 vùng 1. */
 export const DEFAULT_MAP = man4 as MapDef;
@@ -23,7 +23,9 @@ export const STAGES: MapDef[] = [man1, man2, man3, man4, man5, man6, man7, man8,
 export const boostOpen = (m: MapDef): boolean => !(m.region === 1 && (m.stage ?? 0) > 0 && (m.stage ?? 0) < 3);
 /** Phần cộng của cấp chỉ huy cho ván ở bản đồ m (D-234); null là chạy số gốc. */
 export function boostFor(m: MapDef): Boost | null { return boostOpen(m) ? boostOf(loadUps(), totalStars()) : null; }
-export const newGame = (m: MapDef = DEFAULT_MAP): State => stateFromMap(m, boostFor(m));
+/** Kỹ năng mang vào màn m (D-091, D-235): cùng mốc với bảng sao, màn 1, 2 vùng 1 không có. */
+export function skillsFor(m: MapDef): string[] { return boostOpen(m) ? carriedSkills(totalStars()) : []; }
+export const newGame = (m: MapDef = DEFAULT_MAP): State => stateFromMap(m, boostFor(m), skillsFor(m));
 
 // ---------- độ khó (D-183): mỗi màn từ màn 4 có bản Thường, Khó, Siêu khó; Khó và Siêu khó có bản đồ riêng ----------
 export type Tier = 'thuong' | 'kho' | 'sieu-kho';

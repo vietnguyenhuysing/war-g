@@ -73,19 +73,23 @@ export interface Boost {
 export const boostEmpty = (b: Boost | null | undefined): boolean => !b || (
   !b.food0 && !b.fuel0 && !b.khoXang && !b.hoi && ![b.mau, b.cong, b.thu, b.gia, b.nha].some(r => Object.values(r).some(v => v)));
 
-/** Bản đã cộng của một loài phe Trong nhà. */
-export function applyBoost(s: Species, b: Boost): Species {
+export const emptyBoost = (): Boost => ({ mau: {}, cong: {}, thu: {}, gia: {}, food0: 0, fuel0: 0, nha: {}, khoXang: 0, hoi: 0 });
+/** Bản đã cộng của một loài phe Trong nhà: phần cộng bảng sao, cộng kỹ năng bị động đổi chỉ số (Chở khéo, Cắn trả; D-091, D-235). */
+export function applyBoost(s: Species, b: Boost, skills: readonly string[] = []): Species {
   const r3 = (v: number) => Math.round(v * 1000) / 1000, k = s.kind;
+  const buoc = s.buoc + (skills.includes('cho-kheo') && s.kind === 'Máy bay vận chuyển' ? 1 : 0); // Chở khéo: máy bay vận chuyển +1 bước
+  const phan = skills.includes('can-tra') && s.phan > 0 ? Math.min(100, s.phan + 20) : s.phan; // Cắn trả: sức đánh trả +20, tối đa 100% (D-050)
   const total = Math.round(s.con * s.mauCon * (1 + (b.mau[k] ?? 0)));
   const cut = b.gia[k] ?? 0, gia = cut ? Math.round((s.gia * (1 - cut)) / 10) * 10 : s.gia;
-  return { ...s, mauCon: total / s.con, cong: r3(s.cong * (1 + (b.cong[k] ?? 0))), thu: s.thu + (b.thu[k] ?? 0), gia, giaGoc: s.gia };
+  return { ...s, mauCon: total / s.con, cong: r3(s.cong * (1 + (b.cong[k] ?? 0))), thu: s.thu + (b.thu[k] ?? 0), gia, giaGoc: s.gia, buoc, phan };
 }
 
 let BOOSTED: Map<string, Species> | null = null;
 /** Bật phần cộng cho phe Trong nhà (null là gốc). Gọi khi dựng ván mới hoặc mở ván lưu; mọi chỗ đọc loài qua speciesById đều thấy số đã cộng. */
-export function setBoost(b: Boost | null | undefined) {
-  if (boostEmpty(b)) { BOOSTED = null; return; }
-  BOOSTED = new Map(SPECIES.filter(s => s.side === 'trong-nha' && !s.boss).map(s => [s.id, applyBoost(s, b!)]));
+export function setBoost(b: Boost | null | undefined, skills: readonly string[] = []) {
+  const sk = skills.filter(x => x === 'cho-kheo' || x === 'can-tra'); // kỹ năng đổi chỉ số loài
+  if (boostEmpty(b) && !sk.length) { BOOSTED = null; return; }
+  BOOSTED = new Map(SPECIES.filter(s => s.side === 'trong-nha' && !s.boss).map(s => [s.id, applyBoost(s, b ?? emptyBoost(), sk)]));
 }
 export const speciesById = (id: string): Species => {
   const s = BOOSTED?.get(id) ?? SPECIES.find(x => x.id === id);

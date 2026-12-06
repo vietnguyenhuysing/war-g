@@ -195,7 +195,7 @@ Mỗi cấp mở một thứ, theo thứ tự người chơi vừa học. Cấp 
 - **Khi nào có tác dụng:** từ màn 3 vùng 1. Màn 1 và 2 chạy số gốc để học luật (D-080); trước màn 3 thẻ Bảng sao khoá, sao của màn 1, 2 vẫn tính.
 - **Áp vào trận:** chỉ phe Trong nhà, phe địch không có. Phần cộng ghi vào ván lúc bắt đầu, ván dở mở lại vẫn giữ số cũ; muốn ván dùng số mới thì chơi ván mới. Máu đã nâng làm tròn ra số nguyên cho cả đội (kiến 300 máu +2% thành 306); giá gọi quân đã giảm làm tròn tới 10 lương thực; hồi máu trên nhà tính theo giá gốc của loài.
 - **Báo lên cấp:** về sảnh mà vừa lên cấp thì hiện câu báo "Cấp chỉ huy N!" kèm thứ vừa mở; tab Bầy thú có chấm đỏ khi có ô nâng được ngay. Thẻ loài (tab Chỉ số) hiện số đã cộng, ví dụ "30 con × 10.2 (+0.2)".
-- **Kỹ năng:** thẻ Kỹ năng đã hiện 14 kỹ năng, cấp mở và tác dụng (chạm để đọc), cùng số ô mang. **Chưa dùng được trong trận**: chọn mang và tác dụng từng kỹ năng là phần việc sau.
+- **Kỹ năng:** chọn mang ở thẻ Kỹ năng và dùng được trong trận từ D-235, xem mục "Kỹ năng trong trận" ngay dưới danh sách kỹ năng.
 - **Dữ liệu:** code ở game/src/core/chihuy.ts (bảng cấp, 27 ô, giá, thứ tự mở); lưu trong máy ở hai khoá bay-thu-chi-huy (số lần nâng từng ô) và bay-thu-chi-huy-da-thay (cấp đã báo).
 
 ### Kỹ năng mang theo ô (D-091)
@@ -223,10 +223,10 @@ Hai loại:
 | 10 | Bác sĩ thú y | Bị động | Đứng trên nhà phe mình hồi thêm 1 phần mười máu |
 | 15 | Thổ địa | Bị động | Đánh khi đứng trên ô đặc trưng của vùng (vùng 1 là thảm) +10% |
 | 20 | Chân quen đường | Bị động | Một loại ô của vùng chỉ tốn 1 bước |
-| 25 | Đánh rồi lùi | Bị động | Xe jeep đánh xong được đi tiếp, tối đa 2 ô, trong số bước còn lại |
+| 25 | Đánh rồi lùi | Bị động | Xe jeep đánh xong được lùi, tối đa 2 ô, trong số bước còn lại |
 | 30 | Kho dự trữ | Chủ động | Nhận ngay lương thực bằng thu nhập của 1 lượt |
 | 35 | Chở khéo | Bị động | Máy bay vận chuyển +1 bước |
-| 40 | Cắn trả | Bị động | Đánh trả +20% (vẫn theo mức tối đa 100% của D-050) |
+| 40 | Cắn trả | Bị động | Sức đánh trả +20 điểm phần trăm, ví dụ chó 70% thành 90% (vẫn theo mức tối đa 100% của D-050) |
 | 45 | Đổi chỗ | Chủ động | Hai đội phe mình đứng cạnh nhau đổi chỗ cho nhau, không tính là đi |
 | 50 | Trạm tiền tiêu | Chủ động | Gọi một đội ở nhà nhỏ (bình thường nhà nhỏ không gọi được) |
 | 55 | Băng bó | Bị động | Đội đứng yên cả lượt (không đi, không đánh) hồi 1 phần mười máu dù không đứng trên nhà |
@@ -235,6 +235,39 @@ Hai loại:
 | 70 | Tiếp tế xăng | Chủ động | Kho xăng nhận ngay lượng xăng của 1 vòng |
 
 Mỗi vùng có cơ chế mới thì có thể thêm hoặc thay 1 kỹ năng gắn với cơ chế đó (I-556). Không có kỹ năng chiếm nhà nhanh (D-052).
+
+### Kỹ năng trong trận (D-235)
+
+**Chọn mang.** Tab Bầy thú, thẻ Bảng sao, thẻ Kỹ năng. Kỹ năng đã mang có dấu ★ nền vàng, đã mở mà chưa mang có dấu ✓, chưa mở có khoá và cấp mở. Chạm kỹ năng đã mở để mang hoặc bỏ; hết ô mang thì kỹ năng mới thay kỹ năng mang lâu nhất. Chưa chọn lần nào thì game mang sẵn các kỹ năng đã mở theo thứ tự mở. Lên cấp mà còn ô trống thì kỹ năng vừa mở tự vào ô. Bảng trước trận có dòng "✨ Kỹ năng: ..." ghi kỹ năng đang mang, chạm vào thì sang thẻ Kỹ năng để đổi.
+
+**Khi nào có.** Cùng mốc với bảng sao: từ màn 3 vùng 1 (màn 1, 2 không có, D-080). Chỉ phe Trong nhà. Kỹ năng ghi vào ván lúc bắt đầu, ván dở mở lại giữ đúng kỹ năng lúc đó; đổi kỹ năng thì có tác dụng từ ván mới.
+
+**Trong trận.** Hàng nút dưới có thêm nút ✨ (giữa ⚠ và Kết thúc lượt), sáng tím khi còn kỹ năng chủ động dùng được. Bấm ✨ mở bảng kỹ năng: kỹ năng bị động ghi "Luôn có"; kỹ năng chủ động có nút "Dùng", đã dùng thì ghi "Đã dùng", chưa dùng được thì ghi lý do (ví dụ "Gọi quân trước", "Kho xăng đầy"). Dùng kỹ năng hoàn tác được như một nước đi, vì không có may rủi.
+
+**Luật chi tiết từng kỹ năng:**
+
+| Kỹ năng | Luật trong game |
+|---|---|
+| Hành quân gấp | Chủ động. Chọn một đội vừa gọi trong lượt này (viền tím; chỉ có một thì khỏi chọn): đội đó hết "mới gọi", đi và đánh được ngay, game chọn sẵn đội đó. Gọi quân xong mà kỹ năng còn thì dòng thông báo nhắc "Bấm ✨ Hành quân gấp" |
+| Bác sĩ thú y | Bị động. Đầu lượt, đội đứng trên nhà phe mình hồi tối đa 3 phần mười máu thay vì 2, vẫn trả lương thực từng phần mười như thường |
+| Thổ địa | Bị động. Đội đứng trên ô đặc trưng của vùng (vùng 1: thảm; đứng trên nhà thì không tính) đánh mạnh thêm 10%, cả đòn đánh lẫn đòn đánh trả |
+| Chân quen đường | Bị động. Ô đặc trưng của vùng tốn 1 bước với mọi đội phe mình (vùng 1: thảm, xe jeep bình thường tốn 2). Ô không đi được thì vẫn không đi được |
+| Đánh rồi lùi | Bị động. Xe jeep đánh xong mà còn bước (tính cả bước đã đi trước khi đánh) thì được lùi tối đa 2 ô, không quá số bước còn lại. Đánh xong game chọn sẵn xe và hiện ô xanh; chạm ô xanh để lùi, chạm chỗ khác để đứng yên (chạm lại xe trong lượt đó vẫn lùi được). Lùi xong là hết lượt |
+| Kho dự trữ | Chủ động. Nhận ngay lương thực bằng thu nhập 1 lượt từ các nhà đang giữ, tính cả phần cộng bảng sao |
+| Chở khéo | Bị động. Máy bay vận chuyển phe mình đi thêm 1 bước (bồ câu 7 thành 8) |
+| Cắn trả | Bị động. Sức đánh trả của mọi đội phe mình +20 điểm phần trăm, tối đa 100% (chó 70% thành 90%, kiến đã 100% thì giữ) |
+| Đổi chỗ | Chủ động. Chạm đội thứ nhất rồi đội đứng sát nó (viền tím): hai đội đổi ô, không tính là đi, đội chưa đi vẫn đi được. Mỗi đội phải đứng được ở ô của đội kia (ví dụ xe không xuống nước). Đội đang chiếm nhà mà rời ô thì mất tiến độ chiếm như khi đi |
+| Trạm tiền tiêu | Chủ động. Chạm nhà nhỏ phe mình đang trống: bảng gọi quân hiện "✨ Trạm tiền tiêu", gọi được một đội như ở nhà gọi quân. Gọi xong là hết; nhà nhỏ không giữ lượt lại khi tính "hết việc thì tự kết thúc lượt" |
+| Băng bó | Bị động. Đội phe mình đứng yên suốt lượt vừa rồi (không đi, không đánh, không mới gọi) mà không đứng trên nhà phe mình thì đầu lượt sau hồi 1 phần mười máu, không tốn lương thực. Bị đánh và đánh trả không tính là động |
+| Phục kích | Bị động. Đội phe mình đứng yên suốt lượt vừa rồi, lần đầu bị đánh sát trong lượt địch thì ra đòn trước bằng sức đánh trả của nó; kẻ đánh còn sống mới đánh, và đòn đó không bị đánh trả nữa. Mỗi đội phục kích một lần mỗi lượt địch. Dòng báo ghi "Phục kích! ..." |
+| Mắt cú | Bị động. Màn có sương mù: mọi đội phe mình nhìn xa thêm 1 ô. Màn không sương mù thì không có tác dụng |
+| Tiếp tế xăng | Chủ động. Kho xăng nhận ngay xăng của 1 vòng từ nguồn xăng đang giữ, không quá sức chứa kho |
+
+**Ô đặc trưng của vùng:** vùng 1 là thảm. Các vùng sau ghi trong game/src/core/rules.ts (REGION_TILE) khi thiết kế vùng đó; chưa ghi thì dùng thảm.
+
+**Máy đánh** chưa biết Phục kích và Đánh rồi lùi khi tính nước (I-884).
+
+**Dữ liệu:** danh sách kỹ năng ở game/src/core/chihuy.ts (SKILLS), luật ở game/src/core/rules.ts; kỹ năng đang mang lưu trong máy ở khoá bay-thu-ky-nang-mang.
 
 ## 5. Nhánh hạt giống: cấp binh chủng và thăng hạng
 
@@ -406,5 +439,5 @@ Mỗi ngày hồi đủ khoảng 30 trận Thường, trong khi một trận th�
 ## 10. Còn để quyết
 
 - Cấp chỉ huy 43 tới 70 ngoài kỹ năng chưa có ô riêng (phần 4, I-879).
-- Kỹ năng mang theo: chọn mang trước trận và tác dụng trong trận chưa làm (D-234).
+- Kỹ năng: máy đánh chưa tính tới Phục kích, Đánh rồi lùi của người chơi (I-884); ô đặc trưng cho Thổ địa, Chân quen đường của vùng 2 trở đi chưa chọn.
 - Trợ lực khi kẹt: tạm chưa có (D-105), xét lại sau khi chơi thử.
