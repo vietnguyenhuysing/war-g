@@ -1,5 +1,5 @@
 // Luật trận của core game (D-112). Không phụ thuộc Phaser để chạy được bằng test.
-import { AiMode, BUILDING, BuildingKind, COUNTER, KieuDi, RULES, Side, SIDES, SPECIES, Species, TERRAIN, TerrainId, other, speciesById } from './data';
+import { AiMode, Boost, BUILDING, BuildingKind, COUNTER, KieuDi, RULES, Side, SIDES, SPECIES, Species, TERRAIN, TerrainId, other, speciesById } from './data';
 
 export interface Unit {
   uid: number;
@@ -42,6 +42,7 @@ export interface State {
   name: string;
   reserve?: Reserve[]; // quân chưa vào trận, xuất hiện từ vòng from (D-135, như sóc tới từ lượt 3 ở màn 3)
   rules?: MapRules; // luật thắng thua riêng của màn (D-146)
+  boost?: Boost; // phần cộng của cấp chỉ huy cho phe Trong nhà lúc dựng ván (D-234); không ghi là gốc
 }
 /** Luật thắng thua riêng của màn (D-146), thêm vào luật chung "chiếm hết nhà". Chỉ áp cho phe người chơi (Trong nhà). */
 export interface MapRules {
@@ -67,7 +68,7 @@ export type AiKhon = { donDon: boolean; rutVe: boolean; nhu: boolean; canThi: bo
 export type Rng = () => number;
 
 export const sp = (u: Unit): Species => speciesById(u.sp);
-export const maxHp = (s: Species) => s.con * s.mauCon;
+export const maxHp = (s: Species) => Math.round(s.con * s.mauCon * 1000) / 1000; // làm tròn để quân đã nâng máu (mauCon lẻ) vẫn ra số nguyên
 export const soCon = (u: Unit) => Math.ceil(u.hp / sp(u).mauCon - 1e-9); // D-033
 export const unitAt = (s: State, x: number, y: number) => s.units.find(u => u.x === x && u.y === y);
 export const buildingAt = (s: State, x: number, y: number) => s.buildings.find(b => b.x === x && b.y === y);
@@ -389,7 +390,7 @@ export function buildable(s: State, b: Building): Species[] {
   if (!BUILDING[b.kind].build || b.owner !== s.side || unitAt(s, b.x, b.y)) return [];
   const from = s.side === 'ngoai-vuon' ? s.rules?.enemyBuildFrom : undefined; // D-169
   const all = s.rules?.buildFrom; // D-229
-  return SPECIES.filter(x => x.side === s.side && !x.boss && s.canBuild[s.side].includes(x.kind) && !RULES.khongGoi.includes(x.kind) && (from?.[x.kind] ?? 0) <= s.round && (all?.[x.kind] ?? 0) <= s.round);
+  return SPECIES.filter(x => x.side === s.side && !x.boss && s.canBuild[s.side].includes(x.kind) && !RULES.khongGoi.includes(x.kind) && (from?.[x.kind] ?? 0) <= s.round && (all?.[x.kind] ?? 0) <= s.round).map(x => speciesById(x.id)); // bản đã nâng nếu có (D-234)
 }
 
 export function buy(s: State, b: Building, id: string): Unit | null {
@@ -473,13 +474,20 @@ export function arrive(s: State): Unit[] {
   return out;
 }
 
+/** Mức tối đa của kho xăng của phe side; ô bảng sao nâng được cho phe Trong nhà (D-087). */
+export const fuelMax = (s: State, side: Side): number => Math.round(RULES.khoXangMax * (1 + (side === 'trong-nha' ? s.boost?.khoXang ?? 0 : 0)));
+
 export function startTurn(s: State) {
   const side = s.side;
   const came = arrive(s);
   let food = 0, fuel = 0;
-  for (const b of s.buildings) if (b.owner === side) { food += BUILDING[b.kind].food; fuel += BUILDING[b.kind].fuel; }
+  const up = side === 'trong-nha' ? s.boost : undefined; // ô nhà của bảng sao: cho thêm lương thực (nguồn xăng thì xăng) mỗi lượt
+  for (const b of s.buildings) if (b.owner === side) {
+    const d = BUILDING[b.kind], more = up?.nha[b.kind] ?? 0;
+    food += d.food + (d.food ? more : 0); fuel += d.fuel + (d.fuel && !d.food ? more : 0);
+  }
   s.food[side] += food;
-  s.fuel[side] = Math.min(RULES.khoXangMax, s.fuel[side] + fuel);
+  s.fuel[side] = Math.min(fuelMax(s, side), s.fuel[side] + fuel);
   for (const u of s.units) {
     if (u.side !== side) continue;
     u.done = false; u.fresh = false; delete u.tha;
@@ -489,7 +497,7 @@ export function startTurn(s: State) {
       if (s.rules?.bossHeal && u.hp < maxHp(sp(u))) u.hp = Math.min(maxHp(sp(u)), u.hp + s.rules.bossHeal);
       continue;
     }
-    const S = sp(u), M = maxHp(S), tenth = M / 10, cost = S.gia * RULES.hoiMoiPhanMuoiGia;
+    const S = sp(u), M = maxHp(S), tenth = M / 10, cost = (S.giaGoc ?? S.gia) * RULES.hoiMoiPhanMuoiGia * (1 - (up?.hoi ?? 0));
     let n = Math.min(BUILDING[b.kind].heal, Math.ceil((M - u.hp) / tenth - 1e-9));
     while (n > 0 && s.food[side] < n * cost) n--;
     if (n > 0) { s.food[side] -= n * cost; u.hp = Math.min(M, u.hp + n * tenth); }

@@ -15,7 +15,7 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Từng con vật: tính cách, hình, tiếng, vùng xuất hiện | [Con vật](animals/README.md) |
 | Các binh chủng dành cho về sau (pháo binh, phòng không, ...), vũ khí, bước đi trên từng loại ô | [Binh chủng (kho)](thiet-ke/units.md) |
 | Từng loại công trình: máu, mấy lượt chiếm, lương thực, Thủ, hồi máu, gọi quân, hình ở từng vùng | [Công trình](thiet-ke/cong-trinh.md) |
-| Nâng cấp giữa các màn: huy hiệu, kỹ năng, ô mang (bản nháp) | [Nâng cấp](thiet-ke/nang-cap.md) |
+| Nâng cấp giữa các màn: cấp chỉ huy (cấp 1 tới 70 mở gì), bảng sao, kỹ năng, ô mang, hạt giống | [Nâng cấp](thiet-ke/nang-cap.md) |
 | Game mobile khác làm nâng cấp, độ khó, thể lực thế nào | [Game mobile](tham-khao-mobile.md) |
 | Luật nhà, chiếm nhà, tài nguyên, giữ chân người chơi | [Thiết kế tổng](thiet-ke/game-design.md), phần 5 đến 8 |
 | Một lượt chơi diễn ra thế nào, điều khiển trên điện thoại | [Gameplay](thiet-ke/gameplay.md), hai phần đầu |
@@ -77,7 +77,7 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Ba độ khó chênh cấp địch: Thường ít nhất +2, Khó ít nhất +4 so với Dễ; giãn dần theo vùng | D-082, D-108 |
 | Thứ tự mở độ khó: thắng Dễ mở màn sau và bản Thường, thắng Thường mở bản Khó; bản Khó thêm điều kiện khác ngoài cấp | D-083 |
 | Bảng nâng cấp bằng sao (cấp mở ô, sao nâng ô); máu, Công, Thủ nâng bằng cả sao và hạt giống, trần là tổng các trần nhỏ (+37% máu và Công, +5 Thủ) | D-084 |
-| Cấp bảng sao tối đa 70, giá mỗi cấp 2, 6, 9, 12, 15, 19 theo dải; đầy bảng ở cấp 50 | D-085 |
+| Cấp chỉ huy (cấp bảng sao) tối đa 70, giá mỗi cấp 2, 6, 9, 12, 15, 19 theo dải; tầng 2 mở hết ở cấp 42 (D-234) | D-085 |
 | Hạt giống mỗi lần thắng Dễ 100, Thường 150, Khó 200; cấp binh chủng 2 tới 10 tốn tổng 18.500 hạt giống, đã gồm thăng hạng; trần cấp binh chủng theo vùng, cấp 10 từ vùng 16 | D-086 |
 | Danh sách 23 ô của bảng sao, mỗi ô hai tầng, nâng đầy 385 sao; các ô không làm | D-087 |
 | Ô giảm lương thực gọi quân theo từng binh chủng (tối đa −10%), thay ô chung; bảng sao thành 27 ô, nâng đầy 399 sao | D-088 |
@@ -112,6 +112,7 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Phá điều kiện của màn thì thua ngay, nói rõ lý do | D-107 |
 | Đường cấp địch 20 vùng (Dễ / Thường / Khó): vùng 1 là 1/3/5, vùng 20 là 6/11/13 | D-108 |
 | Thứ tự mở ô bảng sao ở vùng 1: binh chủng vừa ra mắt có ô Máu ngay, ô kinh tế lùi về sau | D-109 |
+| Cấp chỉ huy chạy thật trong game: bảng cấp 1 tới 70 (mỗi cấp mở gì), nâng ô bằng sao trong túi, đặt lại miễn phí, có tác dụng từ màn 3, chỉ cho phe mình; kỹ năng chưa dùng được trong trận | D-234 |
 | Tiền nâng cấp binh chủng tên là hạt giống (trước gọi tạm là xu) | D-110 |
 | Công nghệ: Phaser 3 + TypeScript + Vite, code trong thư mục game/ | D-111 |
 | Đóng gói Android: bọc game web bằng Capacitor, APK debug dựng bằng `npm run apk --prefix game` | D-209 |
@@ -134,7 +135,7 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Mở game là vào sảnh: thẻ màn sắp chơi, nút to Chơi tiếp (có ván dở thì Đánh tiếp), Chọn màn, Cài đặt (hình thử, chơi với máy hay hai người); nền là phòng của màn sắp chơi; trong trận menu ⋯ có Về sảnh | D-191 |
 | Màn 1, 2, 3 vùng 1 chơi được; chọn màn ở sảnh (trước ở menu ⋯), mỗi màn một ván lưu, thắng thì sang màn sau | D-134, D-191 |
 | Bảng trước trận: bấm Chơi tiếp (không có ván dở) hoặc chạm một màn thì hiện hình nhỏ bản đồ, Thắng khi, Thua khi, chọn độ khó, địch đang chờ, nút Vào trận | D-212 |
-| Sảnh đầy đủ: thanh trên (thể lực, xu, hạt giống là số mẫu), thanh vùng mở danh sách màn, nút ⚙, nút nổi quà và quảng cáo (mẫu), thanh tab Bầy thú (loài, chỉ số, khắc chế thật; cấp, bảng sao mẫu), Đi, Nhiệm vụ và Shop (mẫu) | D-224 |
+| Sảnh đầy đủ: thanh trên (thể lực, xu, hạt giống là số mẫu), thanh vùng mở danh sách màn, nút ⚙, nút nổi quà và quảng cáo (mẫu), thanh tab Bầy thú (loài, chỉ số, khắc chế thật; cấp loài mẫu; bảng sao thật từ D-234), Đi, Nhiệm vụ và Shop (mẫu) | D-224 |
 | Quân vào trận muộn (ví dụ sóc tới từ vòng 3 ở màn 3), đặt bằng công cụ vẽ bản đồ; lượt vừa tới chỉ đi vào chỗ đứng, vòng sau mới đi và đánh | D-135, D-194 |
 | Màn thủ giữ một nhà chỉ định (màn 6: nhà to ở ô (5, 13)); máy chỉ gọi chim sẻ từ vòng 3 ở màn 6 | D-169, D-170 |
 | Công cụ vẽ bản đồ hỏi trước khi lưu đè bản đồ đã bị sửa ở chỗ khác | D-171 |

@@ -1,6 +1,6 @@
 # Nâng cấp
 
-**Trạng thái:** viết lại ngày 2026-11-16 theo hai nhánh sao và hạt giống. Đã chốt: có cày (D-076), thăng hạng (D-077), sao đổi ra cấp với giá giãn dần (D-079), vùng 1 mở nâng cấp từ màn 3 (D-080), sao theo ba độ khó (D-081 đến D-083), bảng nâng cấp bằng sao và trần cộng thêm (D-084), giá cấp tới cấp 70 (D-085), số hạt giống và trần cấp binh chủng theo vùng (D-086), danh sách ô (D-087, D-088), thể lực (D-089, D-090), kỹ năng mang theo (D-091), cứu trợ khi kẹt (D-093). Đường cấp địch qua 20 vùng (D-108), thứ tự mở ô ở vùng 1 (D-109). Mọi con số nằm trong file cấu hình và chỉnh được (D-032).
+**Trạng thái:** viết lại ngày 2026-11-16 theo hai nhánh sao và hạt giống. Đã chốt: có cày (D-076), thăng hạng (D-077), sao đổi ra cấp với giá giãn dần (D-079), vùng 1 mở nâng cấp từ màn 3 (D-080), sao theo ba độ khó (D-081 đến D-083), bảng nâng cấp bằng sao và trần cộng thêm (D-084), giá cấp tới cấp 70 (D-085), số hạt giống và trần cấp binh chủng theo vùng (D-086), danh sách ô (D-087, D-088), thể lực (D-089, D-090), kỹ năng mang theo (D-091), cứu trợ khi kẹt (D-093). Đường cấp địch qua 20 vùng (D-108), thứ tự mở ô ở vùng 1 (D-109). **Cấp chỉ huy đã có trong game** (D-234, ngày 2026-12-06): bảng cấp 1 tới 70 chi tiết ở phần 4, cách chạy trong game ở mục "Trong game". Mọi con số nằm trong file cấu hình và chỉnh được (D-032).
 
 Đây là chỗ game mình **cố ý khác game gốc**: game gốc không có cày, màn nào cũng chỉ so tài chiến thuật. Game mình là game điện thoại nên cần lý do để người chơi quay lại chơi tiếp mỗi ngày (D-076). Phần nào vẫn bám được game gốc thì bám (D-075). Các game mobile đã tra nằm ở trang [Game mobile](../tham-khao-mobile.md).
 
@@ -34,9 +34,9 @@ Người không cày vẫn đi hết cốt truyện bằng bản Dễ, chỉ v�
 
 Cả game có 247 màn x 3 sao = **741 sao**.
 
-## 4. Nhánh sao: bảng nâng cấp (D-079, D-080, D-084)
+## 4. Nhánh sao: cấp chỉ huy và bảng sao (D-079, D-080, D-084, D-234)
 
-Kiểu bảng "nghiên cứu" của nhiều game mobile.
+Kiểu bảng "nghiên cứu" của nhiều game mobile. Cấp tính từ tổng sao gọi là **cấp chỉ huy** (trước đây có chỗ gọi "cấp bảng sao", cùng một thứ); bảng các ô nâng gọi là **bảng sao**.
 
 - **Cấp** tính theo tổng sao đã kiếm, tiêu sao không làm tụt cấp. Giá giãn dần: vùng 1 là 2 sao một cấp (vùng 1 tối đa 15 cấp), các vùng sau đắt dần, tính sau.
 - **Mỗi cấp mới mở khoá 1 ô nâng**, theo thứ tự người chơi vừa học.
@@ -80,7 +80,7 @@ Cấp tối đa là **70** (chủ dự án yêu cầu ngày 2026-11-16). Giá m�
 | Sao mỗi cấp | 2 | 6 | 9 | 12 | 15 | 19 |
 | Tổng sao để đạt cấp cuối của dải | 30 | 90 | 180 | 300 | 450 | 735 |
 
-Cả game có 741 sao nên người lấy hết sao đạt đúng cấp 70 ở cuối game. Bảng dưới đã tính ba màn làm quen cho 3 sao với mọi người chơi (D-095). Thứ tự mở: cấp 1 tới 27 mở tầng 1 của 27 ô (15 ô ở vùng 1, 12 ô ở vùng 2 tới khoảng vùng 5); cấp 28 tới 50 mở tầng 2 của 15 ô; cấp 51 tới 70 mở kỹ năng, ô mang và ô theo cơ chế vùng. Nâng đầy bảng cần đủ hai điều: **đạt cấp 50** (375 sao, mở hết tầng 2) và **có 399 sao để tiêu** (D-088).
+Cả game có 741 sao nên người lấy hết sao đạt đúng cấp 70 ở cuối game. Bảng dưới đã tính ba màn làm quen cho 3 sao với mọi người chơi (D-095). Thứ tự mở: cấp 1 tới 27 mở tầng 1 của 27 ô (15 ô ở vùng 1, 12 ô ở vùng 2 tới khoảng vùng 5); cấp 28 tới 42 mở tầng 2 của 15 ô (D-234; trước ghi 28 tới 50); kỹ năng mở mỗi 5 cấp, ô mang ở cấp 5, 15, 30, 50 (D-091). Nâng đầy bảng cần đủ hai điều: **đạt cấp 42** (264 sao, mở hết tầng 2) và **có 399 sao để tiêu** (D-088). Sao để tiêu luôn là điều đến sau, nên các mốc đầy bảng ở bảng dưới không đổi.
 
 | Vùng | Chỉ thắng Dễ: sao, cấp | Thắng Dễ và Thường: sao, cấp | Thắng cả ba: sao, cấp |
 |---|---|---|---|
@@ -122,6 +122,81 @@ Nguyên tắc: binh chủng vừa ra mắt thì có ô Máu ngay, ô Công sau, 
 | 15 | Mức tối đa kho xăng | | Mốc 15: kỹ năng thứ ba |
 
 Chỉ thắng Dễ cả vùng 1 thì được 16 sao (9 sao của ba màn làm quen), cấp 8: có Máu cả bốn binh chủng chiến đấu, Công bộ binh, Công trực thăng, Công xe tăng. Thắng thêm Thường được cấp 11, thắng cả Khó được cấp 15.
+
+### Bảng cấp chỉ huy 1 tới 70 (D-234)
+
+Mỗi cấp mở một thứ, theo thứ tự người chơi vừa học. Cấp 1 tới 15 giữ đúng D-109. Cấp 16 tới 27 mở nốt 12 ô tầng 1 theo thứ tự đề xuất: ô người chơi đã quen trước (xăng đầu trận, Thủ xe jeep, giá hồi máu), ô của máy bay vận chuyển và ô giảm giá gọi quân lùi về sau. Cấp 28 tới 42 mở tầng 2 của 15 ô nâng 10 lần, theo đúng thứ tự các ô đó đã mở ở tầng 1. Lên cấp nào cũng cộng 1 thể lực tối đa và hồi đầy thể lực (D-090), khi thể lực có trong game.
+
+| Cấp | Sao cho cấp này | Tổng sao | Mở ra |
+|---|---|---|---|
+| 1 | 2 | 2 | ô Máu bộ binh |
+| 2 | 2 | 4 | ô Công bộ binh |
+| 3 | 2 | 6 | ô Lương thực đầu trận |
+| 4 | 2 | 8 | ô Máu xe jeep |
+| 5 | 2 | 10 | ô Máu xe tăng; kỹ năng Hành quân gấp; ô mang thứ nhất |
+| 6 | 2 | 12 | ô Máu trực thăng |
+| 7 | 2 | 14 | ô Công trực thăng |
+| 8 | 2 | 16 | ô Công xe tăng |
+| 9 | 2 | 18 | ô Nhà nhỏ cho thêm |
+| 10 | 2 | 20 | ô Công xe jeep; kỹ năng Bác sĩ thú y |
+| 11 | 2 | 22 | ô Nguồn xăng cho thêm |
+| 12 | 2 | 24 | ô Thủ bộ binh |
+| 13 | 2 | 26 | ô Nhà to cho thêm |
+| 14 | 2 | 28 | ô Giảm giá gọi bộ binh |
+| 15 | 2 | 30 | ô Kho xăng chứa thêm; kỹ năng Thổ địa; ô mang thứ hai |
+| 16 | 6 | 36 | ô Xăng đầu trận |
+| 17 | 6 | 42 | ô Thủ xe jeep |
+| 18 | 6 | 48 | ô Giá hồi máu trên nhà |
+| 19 | 6 | 54 | ô Thủ xe tăng |
+| 20 | 6 | 60 | ô Máu máy bay vận chuyển; kỹ năng Chân quen đường |
+| 21 | 6 | 66 | ô Giảm giá gọi xe jeep |
+| 22 | 6 | 72 | ô Nhà lớn cho thêm |
+| 23 | 6 | 78 | ô Thủ trực thăng |
+| 24 | 6 | 84 | ô Giảm giá gọi xe tăng |
+| 25 | 6 | 90 | ô Thủ máy bay vận chuyển; kỹ năng Đánh rồi lùi |
+| 26 | 9 | 99 | ô Giảm giá gọi trực thăng |
+| 27 | 9 | 108 | ô Giảm giá gọi máy bay vận chuyển |
+| 28 | 9 | 117 | tầng 2 Máu bộ binh |
+| 29 | 9 | 126 | tầng 2 Công bộ binh |
+| 30 | 9 | 135 | tầng 2 Lương thực đầu trận; kỹ năng Kho dự trữ; ô mang thứ ba |
+| 31 | 9 | 144 | tầng 2 Máu xe jeep |
+| 32 | 9 | 153 | tầng 2 Máu xe tăng |
+| 33 | 9 | 162 | tầng 2 Máu trực thăng |
+| 34 | 9 | 171 | tầng 2 Công trực thăng |
+| 35 | 9 | 180 | tầng 2 Công xe tăng; kỹ năng Chở khéo |
+| 36 | 12 | 192 | tầng 2 Nhà nhỏ cho thêm |
+| 37 | 12 | 204 | tầng 2 Công xe jeep |
+| 38 | 12 | 216 | tầng 2 Kho xăng chứa thêm |
+| 39 | 12 | 228 | tầng 2 Nhà to cho thêm |
+| 40 | 12 | 240 | tầng 2 Giá hồi máu trên nhà; kỹ năng Cắn trả |
+| 41 | 12 | 252 | tầng 2 Nhà lớn cho thêm |
+| 42 | 12 | 264 | tầng 2 Máu máy bay vận chuyển |
+| 43, 44 | 12 | 276, 288 | chưa có (xem dưới bảng) |
+| 45 | 12 | 300 | kỹ năng Đổi chỗ |
+| 46 tới 49 | 15 | 315 tới 360 | chưa có |
+| 50 | 15 | 375 | kỹ năng Trạm tiền tiêu; ô mang thứ tư |
+| 51 tới 54 | 15 | 390 tới 435 | chưa có |
+| 55 | 15 | 450 | kỹ năng Băng bó |
+| 56 tới 59 | 19 | 469 tới 526 | chưa có |
+| 60 | 19 | 545 | kỹ năng Phục kích |
+| 61 tới 64 | 19 | 564 tới 621 | chưa có |
+| 65 | 19 | 640 | kỹ năng Mắt cú |
+| 66 tới 69 | 19 | 659 tới 716 | chưa có |
+| 70 | 19 | 735 | kỹ năng Tiếp tế xăng |
+
+**Còn trống:** 22 cấp trong khoảng 43 tới 70 (trừ các mốc kỹ năng) chưa có ô riêng. Hướng lấp: ô theo cơ chế mới của từng vùng, như cây kỹ năng lớn dần theo game (I-556, I-879). Người chơi tới cấp 43 sớm nhất ở khoảng vùng 9 (thắng cả ba bản), nên còn thời gian thiết kế cùng các vùng đó.
+
+### Trong game (D-234)
+
+- **Nơi xem:** tab Bầy thú, thẻ Bảng sao. Trên cùng là cấp chỉ huy, thanh tiến độ tới cấp kế, sao đã kiếm, sao trong túi và cấp kế mở gì.
+- **Các thẻ:** Bộ binh, Xe jeep, Xe tăng, Trực thăng, Máy bay (Máu, Công, Thủ, giảm giá gọi của binh chủng đó), Lương thực (lương thực đầu trận, ba loại nhà cho thêm, giá hồi máu), Xăng (xăng đầu trận, nguồn xăng cho thêm, kho xăng chứa thêm), Kỹ năng. Chia theo binh chủng để mỗi thẻ vừa một màn hình điện thoại, không phải cuộn.
+- **Mỗi hàng ô:** chấm vàng là lần đã nâng, chấm xám là lần còn nâng được, chấm nhạt là tầng 2 chưa mở; số đang cộng màu xanh; nút giá ⭐ của lần nâng kế. Ô chưa mở ghi "mở ở cấp N".
+- **Đặt lại bảng:** trả hết sao đã tiêu về túi, miễn phí, chạm hai lần để chắc. Lý do: sao ít và không cày được, chọn sai mà không sửa được thì người chơi sợ tiêu sao (giống đổi nhánh miễn phí ở D-077).
+- **Khi nào có tác dụng:** từ màn 3 vùng 1. Màn 1 và 2 chạy số gốc để học luật (D-080); trước màn 3 thẻ Bảng sao khoá, sao của màn 1, 2 vẫn tính.
+- **Áp vào trận:** chỉ phe Trong nhà, phe địch không có. Phần cộng ghi vào ván lúc bắt đầu, ván dở mở lại vẫn giữ số cũ; muốn ván dùng số mới thì chơi ván mới. Máu đã nâng làm tròn ra số nguyên cho cả đội (kiến 300 máu +2% thành 306); giá gọi quân đã giảm làm tròn tới 10 lương thực; hồi máu trên nhà tính theo giá gốc của loài.
+- **Báo lên cấp:** về sảnh mà vừa lên cấp thì hiện câu báo "Cấp chỉ huy N!" kèm thứ vừa mở; tab Bầy thú có chấm đỏ khi có ô nâng được ngay. Thẻ loài (tab Chỉ số) hiện số đã cộng, ví dụ "30 con × 10.2 (+0.2)".
+- **Kỹ năng:** thẻ Kỹ năng đã hiện 14 kỹ năng, cấp mở và tác dụng (chạm để đọc), cùng số ô mang. **Chưa dùng được trong trận**: chọn mang và tác dụng từng kỹ năng là phần việc sau.
+- **Dữ liệu:** code ở game/src/core/chihuy.ts (bảng cấp, 27 ô, giá, thứ tự mở); lưu trong máy ở hai khoá bay-thu-chi-huy (số lần nâng từng ô) và bay-thu-chi-huy-da-thay (cấp đã báo).
 
 ### Kỹ năng mang theo ô (D-091)
 
@@ -330,4 +405,6 @@ Mỗi ngày hồi đủ khoảng 30 trận Thường, trong khi một trận th�
 
 ## 10. Còn để quyết
 
+- Cấp chỉ huy 43 tới 70 ngoài kỹ năng chưa có ô riêng (phần 4, I-879).
+- Kỹ năng mang theo: chọn mang trước trận và tác dụng trong trận chưa làm (D-234).
 - Trợ lực khi kẹt: tạm chưa có (D-105), xét lại sau khi chơi thử.

@@ -41,6 +41,7 @@ export interface Species {
   boss?: boolean; // trùm: không gọi được, không hồi máu trong ổ (D-067), máu được vượt trần
   counterOver?: Record<string, number>; // khắc chế riêng của loài này, thay cho bảng chung theo binh chủng (trùm có súng máy bắn quân bay, D-068)
   cho?: number; // máy bay vận chuyển: sức chở tính bằng chỗ (D-144, D-218); mỗi binh chủng chiếm số chỗ ở RULES.choTrenMayBay
+  giaGoc?: number; // giá trước khi giảm bằng ô bảng sao (D-088); chỉ có ở bản đã nâng của phe mình, giá hồi máu vẫn tính theo giá này
 }
 
 // Trùm không có thẻ ở trang Chỉ số đơn vị: số lấy từ doc/thiet-ke/vung-1.md (Gấu mèo đầu đàn, D-066, D-067, D-068; Công và Thủ là đề xuất)
@@ -54,8 +55,40 @@ export const SPECIES: Species[] = [
   ...BOSSES,
 ];
 export const COUNTER: Record<string, Record<string, number | null>> = (raw as { counter: Record<string, Record<string, number | null>> }).counter;
+/**
+ * Phần cộng của cấp chỉ huy (D-084, D-087, D-088, D-234): bảng sao nâng gì thì ghi vào đây, mỗi số là phần cộng đã tính sẵn.
+ * Chỉ áp cho phe Trong nhà. Ghi vào ván (State.boost) để ván lưu mở lại vẫn đúng số cũ.
+ */
+export interface Boost {
+  mau: Record<string, number>; // theo binh chủng: phần máu cộng thêm (0,05 là +5%)
+  cong: Record<string, number>; // phần Công cộng thêm
+  thu: Record<string, number>; // Thủ cộng thêm (điểm)
+  gia: Record<string, number>; // phần giảm lương thực để gọi quân (0,1 là −10%)
+  food0: number; // lương thực có sẵn thêm đầu trận
+  fuel0: number; // xăng có sẵn thêm đầu trận
+  nha: Record<string, number>; // loại nhà (nho, to, lon, xang) -> lương thực (xăng với nguồn xăng) cho thêm mỗi lượt
+  khoXang: number; // phần cộng thêm cho mức tối đa của kho xăng
+  hoi: number; // phần giảm lương thực hồi máu trên nhà
+}
+export const boostEmpty = (b: Boost | null | undefined): boolean => !b || (
+  !b.food0 && !b.fuel0 && !b.khoXang && !b.hoi && ![b.mau, b.cong, b.thu, b.gia, b.nha].some(r => Object.values(r).some(v => v)));
+
+/** Bản đã cộng của một loài phe Trong nhà. */
+export function applyBoost(s: Species, b: Boost): Species {
+  const r3 = (v: number) => Math.round(v * 1000) / 1000, k = s.kind;
+  const total = Math.round(s.con * s.mauCon * (1 + (b.mau[k] ?? 0)));
+  const cut = b.gia[k] ?? 0, gia = cut ? Math.round((s.gia * (1 - cut)) / 10) * 10 : s.gia;
+  return { ...s, mauCon: total / s.con, cong: r3(s.cong * (1 + (b.cong[k] ?? 0))), thu: s.thu + (b.thu[k] ?? 0), gia, giaGoc: s.gia };
+}
+
+let BOOSTED: Map<string, Species> | null = null;
+/** Bật phần cộng cho phe Trong nhà (null là gốc). Gọi khi dựng ván mới hoặc mở ván lưu; mọi chỗ đọc loài qua speciesById đều thấy số đã cộng. */
+export function setBoost(b: Boost | null | undefined) {
+  if (boostEmpty(b)) { BOOSTED = null; return; }
+  BOOSTED = new Map(SPECIES.filter(s => s.side === 'trong-nha' && !s.boss).map(s => [s.id, applyBoost(s, b!)]));
+}
 export const speciesById = (id: string): Species => {
-  const s = SPECIES.find(x => x.id === id);
+  const s = BOOSTED?.get(id) ?? SPECIES.find(x => x.id === id);
   if (!s) throw new Error('Không có loài ' + id);
   return s;
 };

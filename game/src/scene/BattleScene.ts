@@ -2,7 +2,7 @@
 // Từ trên xuống: thanh trạng thái, bản đồ, khung thông tin, hàng nút (doc/thiet-ke/gameplay.md phần Màn hình).
 import Phaser from 'phaser';
 import { AiAction, applyAction, nextAction } from '../core/ai';
-import { BUILDING, RULES, SIDE_NAME, Side, TERRAIN, other, speciesById } from '../core/data';
+import { BUILDING, RULES, SIDE_NAME, Side, TERRAIN, other, setBoost, speciesById } from '../core/data';
 import { DEFAULT_MAP, STAGES, TIERS, TIER_NAME, Tier, baseOf, hasTiers, isStandIn, markWon, newGame, nextStage, rememberStage, stageTier, starText, starsOf, tierOf, tierOpen, wonSet } from '../core/maps';
 import { MapDef, fogOf, guideNow, hintOf, rulesBrief } from '../core/mapdef';
 import { ART_FILES, HOUSE_SETS, HOUSE_TRY, HouseSet, ROOMS, TERRAIN_ART, UNIT_PNG, lightOf, readHouseSet, roomOf } from './art';
@@ -10,7 +10,7 @@ import { SAVE_KEY, SAVE_VERSION, mapSig, peekSave, saveKeyOf } from './save';
 import {
   Approach, AttackResult, Building, State, Unit, approachTiles, attack, attackTargets, buildable, buildingAt, buy, canCapture, capture, clone, endTurn, entryPath,
   canBoard, canHit, canSee, choDung, dropCargo, dropTiles, forecast, key, maxHp, moveUnit, pathTo, reachable, roundsLeft, sightOf, soCon, sp, threatOf, thuOf, unitAt, wait,
-  lastAttack,
+  lastAttack, fuelMax,
 } from '../core/rules';
 
 // Đo theo hướng dẫn chạm của Apple (44 điểm) và Google (48 dp): máy rộng 375 điểm thì 1 điểm khoảng 1,92 đơn vị game,
@@ -23,6 +23,7 @@ const BY = 112;
 const VW = 8 * TILE; // khung nhìn bản đồ rộng 8 ô; bản đồ lớn hơn thì kéo để cuộn (D-113)
 const INFO_H = 108; // khung thông tin
 const BTN_H = 96; // hàng nút dưới cùng
+const fmt = (v: number) => String(Math.round(v * 10) / 10); // máu, Công đã nâng có thể lẻ (D-234): chỉ hiện tới một số lẻ
 const GAP = 10;
 let VH = H - BY - INFO_H - BTN_H - 3 * GAP;
 export function setHeight(h: number) { H = h; VH = H - BY - INFO_H - BTN_H - 3 * GAP; }
@@ -173,6 +174,7 @@ export class BattleScene extends Phaser.Scene {
 
   loadGame(): State | null {
     const st = peekSave(BattleScene.startMap ?? DEFAULT_MAP);
+    setBoost(st?.boost); // ván lưu giữ nguyên phần cộng cấp chỉ huy lúc dựng (D-234); không có ván lưu thì newGame sẽ đặt
     if (st) st.fog = fogOf(BattleScene.startMap ?? DEFAULT_MAP); // sương mù là của bản đồ, không phải của ván: luôn theo bản đồ hiện tại (D-125)
     return st;
   }
@@ -959,7 +961,7 @@ export class BattleScene extends Phaser.Scene {
     const rx = W - BX - 88 - 14;
     const own = this.viewer; // tài nguyên luôn là của người chơi; chơi với máy thì không bao giờ hiện của máy (D-181)
     this.add2(this.add.text(rx, 12, `🌾 ${s.food[own].toLocaleString('vi-VN')}`, { ...txt(32, '#ffe08a', true), fontFamily: EMOJI }).setOrigin(1, 0));
-    this.add2(this.add.text(rx, 56, `⛽ ${s.fuel[own]}/${RULES.khoXangMax}`, { ...txt(28, '#c9d1d9'), fontFamily: EMOJI }).setOrigin(1, 0));
+    this.add2(this.add.text(rx, 56, `⛽ ${s.fuel[own]}/${fuelMax(s, own)}`, { ...txt(28, '#c9d1d9'), fontFamily: EMOJI }).setOrigin(1, 0));
     // Việc ít dùng (ván mới, bản đồ thu nhỏ) gom vào menu ⋯, không để cạnh nút chính
     this.button(W - BX - 88, 8, 88, 88, '⋯', () => { if (this.mode.k === 'action' || this.mode.k === 'target') this.cancelMove(); this.setMode({ k: 'menu' }); }, { size: 40, enabled: this.mode.k !== 'handoff' && this.mode.k !== 'ai' && !this.s.winner });
   }
@@ -1732,7 +1734,8 @@ export class BattleScene extends Phaser.Scene {
       const lines = [b.owner ? `Của ${SIDE_NAME[b.owner]}` : 'Chưa ai giữ', `Máu nhà ${b.hp}/${d.hp}`];
       const cap = this.captureLine(b);
       if (cap) lines.push(cap);
-      const gain = [d.food ? `+${d.food.toLocaleString('vi-VN')} lương thực` : '', d.fuel ? `+${d.fuel} xăng` : ''].filter(Boolean).join(', ');
+      const more = b.owner === 'trong-nha' ? s.boost?.nha[b.kind] ?? 0 : 0; // phần cộng của ô nhà ở bảng sao (D-087)
+      const gain = [d.food ? `+${(d.food + more).toLocaleString('vi-VN')} lương thực${more ? ` (đã cộng ${more})` : ''}` : '', d.fuel ? `+${d.fuel + (d.food ? 0 : more)} xăng` : ''].filter(Boolean).join(', ');
       if (gain) lines.push(`Mỗi lượt cho ${gain}`);
       lines.push(`Thủ +${d.thu} cho quân mặt đất đứng trên`, `Hồi ${d.heal} phần mười máu mỗi lượt cho quân của chủ nhà`, d.build ? 'Gọi được quân' : 'Không gọi được quân');
       return { x, y, title: `${d.icon} ${d.name}`, lines };
@@ -1780,13 +1783,13 @@ export class BattleScene extends Phaser.Scene {
     const S = sp(u), t = this.s.terrain[u.y][u.x], b = buildingAt(this.s, u.x, u.y);
     const where = b ? BUILDING[b.kind].name : TERRAIN[t].name;
     const lines = [
-      `Máu ${u.hp}/${maxHp(S)} (${soCon(u)} con)`,
-      `Công ${S.cong} · Thủ ${thuOf(this.s, u, { ...u, sp: 'kien' })} (ở ${where})`,
+      `Máu ${fmt(u.hp)}/${fmt(maxHp(S))} (${soCon(u)} con)`,
+      `Công ${fmt(S.cong)} · Thủ ${thuOf(this.s, u, { ...u, sp: 'kien' })} (ở ${where})`,
       `Bước ${S.buoc} (${S.kieuDi}) · Né ${Math.round(u.ne)}%`,
     ];
     const ex = [S.phan > 0 ? `Phản đòn ${S.phan}%` : '', S.xuyen > 0 ? `Xuyên che chắn ${S.xuyen}` : ''].filter(Boolean).join(' · ');
     if (ex) lines.push(ex);
-    if (u.cargo) lines.push(`Đang chở ${u.cargo.map(c => `${sp(c).name} (${c.hp}/${maxHp(sp(c))} máu)`).join(', ')}`);
+    if (u.cargo) lines.push(`Đang chở ${u.cargo.map(c => `${sp(c).name} (${fmt(c.hp)}/${fmt(maxHp(sp(c)))} máu)`).join(', ')}`);
     if (S.cho) lines.push(`Chở 3 bộ binh, 2 xe jeep hoặc 1 xe tăng (còn ${S.cho - choDung(u)}/${S.cho} chỗ): cho quân đi vào ô của nó`);
     const cap = b && b.capBy === u.uid ? this.captureLine(b) : '';
     if (cap) lines.push(cap); // quân đang đứng chiếm nhà (D-217)

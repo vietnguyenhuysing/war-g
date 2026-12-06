@@ -1,6 +1,6 @@
 // Định dạng file bản đồ (D-114). Công cụ vẽ bản đồ (editor.html) ghi file này vào game/maps/,
 // game đọc file này để dựng trận. Một file là một màn (hoặc một bản riêng của màn, ví dụ bản Khó).
-import { AiMode, BUILDING, BuildingKind, RULES, SIDES, Side, TerrainId, speciesById } from './data';
+import { AiMode, Boost, BUILDING, BuildingKind, RULES, SIDES, Side, TerrainId, boostEmpty, setBoost, speciesById } from './data';
 import { AiKhon, AiTune, MapRules, State, Unit, loadNew, spawn, startTurn } from './rules';
 
 export interface MapDef {
@@ -145,12 +145,16 @@ export const ARMY_LEAD: Record<MapDef['variant'], number> = { de: 2, chung: 2, t
 /** Bộ số gọi quân của bản đồ: giới hạn đông hơn theo bản độ khó, bản đồ ghi riêng trong chỉnh tay thì theo bản đồ. */
 export const tuneOf = (m: MapDef): AiTune => ({ armyLead: ARMY_LEAD[m.variant] ?? 2, ...m.aiTune });
 
-export function stateFromMap(m: MapDef): State {
+/** Dựng ván từ bản đồ. boost là phần cộng của cấp chỉ huy cho phe Trong nhà (D-234); bỏ trống là số gốc (bài thử, giả lập, công cụ vẽ). */
+export function stateFromMap(m: MapDef, boost?: Boost | null): State {
+  setBoost(boost); // luôn đặt lại, để ván trước còn nâng thì không rò sang ván này
   const s: State = {
     w: m.w, h: m.h, terrain: [], buildings: [], units: [],
     side: SIDES[0], round: 1, food: { ...m.startFood }, fuel: { ...m.startFuel },
     nextUid: 1, winner: null, log: [], turnLimit: m.turnLimit, canBuild: m.canBuild, aiBuy: m.aiBuy ?? true, aiLevel: levelOf(m), aiTune: tuneOf(m), ...(Object.values(khonOf(m)).some(Boolean) ? { aiKhon: khonOf(m) } : {}), fog: fogOf(m), name: m.name, ...(m.rules ? { rules: { ...m.rules } } : {}),
+    ...(boost && !boostEmpty(boost) ? { boost } : {}),
   };
+  if (s.boost) { s.food['trong-nha'] += s.boost.food0; s.fuel['trong-nha'] += s.boost.fuel0; }
   for (let y = 0; y < m.h; y++) {
     const row = m.terrain[y] ?? '';
     s.terrain[y] = [];

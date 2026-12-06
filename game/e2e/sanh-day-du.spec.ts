@@ -103,8 +103,61 @@ test('tab Bầy thú: lưới loài phe mình, loài chưa mở có khoá; chi t
   expect(s.detail).toBeNull();
   await tapLobby(page, 'bt-sao');
   s = await L(page);
-  expect(s.texts).toContain('Cấp bảng sao 7');
+  expect(s.texts).toContain('Cấp chỉ huy');
   await allInside(page);
+});
+
+// Bảng sao thật (D-084, D-085, D-087, D-234): cấp tính từ sao đã kiếm, sao trong túi, nâng ô, lưu trong máy
+test('bảng sao: cấp theo sao đã kiếm, nâng ô trừ sao trong túi, đặt lại trả sao; trước màn 3 bảng khoá', async ({ page }) => {
+  await withProgress(page, ['vung-1-man-1']); // 3 sao: chưa tới màn 3
+  await page.evaluate(() => { localStorage.removeItem('bay-thu-chi-huy'); });
+  await tapLobby(page, 'tab-bay-thu');
+  await tapLobby(page, 'bt-sao');
+  let s = await L(page);
+  expect(s.texts).toContain('🔒 Bảng sao mở khi tới màn 3');
+  await withProgress(page, ['vung-1-man-1', 'vung-1-man-2', 'vung-1-man-3', 'vung-1-man-4']); // 10 sao: cấp 5
+  await tapLobby(page, 'tab-bay-thu');
+  await tapLobby(page, 'bt-sao');
+  s = await L(page);
+  expect(s.texts).toContain('Túi ⭐ 10');
+  expect(s.texts).toContain('Đã kiếm ⭐ 10 · còn ⭐ 2 tới cấp 6');
+  expect(s.texts).toContain('Máu bộ binh');
+  expect(s.texts).toContain('mở ở cấp 12'); // Thủ bộ binh
+  await tapLobby(page, 'sao-mau:Bộ binh');
+  await tapLobby(page, 'sao-mau:Bộ binh');
+  s = await L(page);
+  expect(s.texts).toContain('Túi ⭐ 8');
+  expect(s.texts).toContain('+2%');
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('bay-thu-chi-huy') ?? '{}')['mau:Bộ binh'])).toBe(2);
+  await allInside(page);
+  await tapLobby(page, 'sao-the-Kỹ năng');
+  s = await L(page);
+  expect(s.texts).toContain('✓ Hành quân gấp');
+  expect(s.texts.some(t => t.startsWith('Ô mang kỹ năng: 1/4'))).toBe(true);
+  await tapLobby(page, 'sao-the-Bộ binh');
+  await tapLobby(page, 'sao-dat-lai');
+  await expect.poll(async () => (await L(page)).texts).toContain('Chạm lần nữa: trả ⭐ 2'); // chạm lần đầu chỉ hỏi lại
+  expect(await page.evaluate(() => localStorage.getItem('bay-thu-chi-huy'))).not.toBe('{}');
+  await tapLobby(page, 'sao-dat-lai'); // chạm lần hai mới trả sao
+  await expect.poll(async () => (await L(page)).texts).toContain('Túi ⭐ 10');
+  expect(await page.evaluate(() => localStorage.getItem('bay-thu-chi-huy'))).toBe('{}');
+});
+
+// Ván mới ở màn 4 chạy trên số đã nâng; màn 1 và 2 chạy số gốc (D-080)
+test('cấp chỉ huy vào trận: màn 5 kiến có 306 máu sau khi nâng 2 lần Máu bộ binh', async ({ page }) => {
+  await openLobby(page);
+  await page.evaluate(() => {
+    localStorage.setItem('bay-thu-da-thang', JSON.stringify(['vung-1-man-1', 'vung-1-man-2', 'vung-1-man-3', 'vung-1-man-4']));
+    localStorage.setItem('bay-thu-chi-huy', JSON.stringify({ 'mau:Bộ binh': 2 }));
+    localStorage.setItem('bay-thu-man-dang-chon', 'vung-1-man-5');
+    for (const k of Object.keys(localStorage)) if (k.startsWith('bay-thu-van-dang-choi')) localStorage.removeItem(k);
+  });
+  await openLobby(page);
+  const hp = (id: string) => page.evaluate((sp) => { const b = (window as any).__game.scene.getScene('battle'); return b.s.units.find((u: any) => u.sp === sp)?.hp as number; }, id);
+  await tapLobby(page, 'play');
+  await tapLobby(page, 'go'); // bảng trước trận: Vào trận
+  await page.waitForFunction(() => (window as any).__game.scene.isActive('battle'));
+  expect(await hp('kien')).toBe(306);
 });
 
 test('tab Nhiệm vụ, Shop là bản mẫu; tab Đi về lại sảnh', async ({ page }) => {

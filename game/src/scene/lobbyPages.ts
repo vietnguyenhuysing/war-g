@@ -2,9 +2,10 @@
 // Chủ dự án chọn làm giống hệt mock: phần game chưa có hệ thống (thể lực, xu, hạt giống, cấp loài, bảng sao, nhiệm vụ, shop, quà, quảng cáo)
 // dùng số mẫu, có dấu "BẢN MẪU"; chạm nút của các phần đó chỉ báo là bản mẫu. Phần có thật: danh sách loài, chỉ số, khắc chế (lấy từ dữ liệu game), tổng sao.
 import type Phaser from 'phaser';
-import { RULES, SPECIES, Species, TERRAIN } from '../core/data';
-import { STAGES, starsOf, wonSet } from '../core/maps';
+import { RULES, SPECIES, Species, TERRAIN, applyBoost } from '../core/data';
+import { STAGES, totalStars, wonSet } from '../core/maps';
 import { counterPct } from '../core/rules';
+import { CARRY_AT, GROUPS, boostOf, MAX_LEVEL, SKILLS, SLOTS, Slot, Ups, canUpgrade, capOf, loadUps, pocketOf, progress, rewardsAt, saveUps, spentOf, upgradeCost } from '../core/chihuy';
 import { EMOJI, FONT, H, W, txt } from './BattleScene';
 import type { LobbyScene } from './LobbyScene';
 
@@ -102,7 +103,7 @@ function header(l: LobbyScene, title: string) {
 
 // ---------- thanh tab (mock 4) ----------
 export function drawTabBar(l: LobbyScene) {
-  const y = H - TABBAR_H, tabs: [Page, string, string, string][] = [['bay-thu', '🐾', 'Bầy thú', '!'], ['di', '🗺️', 'Đi', ''], ['nhiem-vu', '📋', 'Nhiệm vụ', '2'], ['shop', '🛒', 'Shop', '']];
+  const y = H - TABBAR_H, tabs: [Page, string, string, string][] = [['bay-thu', '🐾', 'Bầy thú', canUpgradeAny() ? '!' : ''], ['di', '🗺️', 'Đi', ''], ['nhiem-vu', '📋', 'Nhiệm vụ', '2'], ['shop', '🛒', 'Shop', '']];
   l.layer.add(l.add.rectangle(0, y, W, TABBAR_H, 0x1f2328).setOrigin(0).setInteractive()); // chạm vào thanh tab không lọt xuống dưới
   l.layer.add(l.add.rectangle(0, y, W, 4, INK).setOrigin(0));
   const tw = W / tabs.length;
@@ -111,7 +112,7 @@ export function drawTabBar(l: LobbyScene) {
     if (on) l.layer.add(l.add.graphics().fillStyle(CREAM, 1).fillRoundedRect(x + 10, y + 10, tw - 20, TABBAR_H - 24, 22));
     T(l, x + tw / 2, y + 46, ic, 40).setOrigin(0.5);
     T(l, x + tw / 2, y + 92, label, 24, on ? INK_S : '#c9d1d9', true).setOrigin(0.5);
-    if (dot) { // chấm đỏ là số mẫu (tab Bầy thú: có loài đủ hạt giống để nâng; Nhiệm vụ: việc xong chưa nhận)
+    if (dot) { // chấm đỏ: tab Bầy thú là có ô bảng sao nâng được (thật); Nhiệm vụ là số mẫu (việc xong chưa nhận)
       l.layer.add(l.add.circle(x + tw / 2 + 30, y + 26, 16, RED).setStrokeStyle(3, 0xffffff));
       T(l, x + tw / 2 + 30, y + 26, dot, 20, '#ffffff', true).setOrigin(0.5);
     }
@@ -136,13 +137,12 @@ const QUOTE: Record<string, string> = {
 /** Màn xa nhất người chơi đã tới: màn đầu tiên chưa thắng bản Thường. */
 const reach = () => { const won = wonSet(); return STAGES.find(b => !won.has(b.id))?.stage ?? 99; };
 export const unlocked = (s: Species) => s.coTuMan <= reach();
-export const totalStars = () => { const won = wonSet(); return STAGES.reduce((k, b) => k + starsOf(b, won), 0); };
 
 export function drawBayThu(l: LobbyScene) {
   if (l.bt.detail) return drawSpecies(l, l.bt.detail);
   paperBg(l);
   header(l, 'Bầy thú');
-  const w2 = chip(l, W - 24, 34, `⭐ ${SAMPLE.saoTui}`, true);
+  const w2 = chip(l, W - 24, 34, `⭐ ${pocketOf(totalStars(), loadUps())}`, true);
   chip(l, W - 24 - w2 - 12, 34, `🌱 ${n(SAMPLE.hatGiong)}`, true);
   seg(l, 24, 118, W - 48, 80, [['Loài', 'bt-loai', l.bt.view === 'loai', () => { l.bt.view = 'loai'; l.draw(); }], ['Bảng sao', 'bt-sao', l.bt.view === 'sao', () => { l.bt.view = 'sao'; l.draw(); }]]);
   if (l.bt.view === 'sao') return drawStarBoard(l);
@@ -186,7 +186,7 @@ export function drawBayThu(l: LobbyScene) {
       l.bt.detail = s.id; l.bt.dtab = 'chi-so'; l.draw();
     });
   });
-  stamp(l, 336, 66, 'cấp, 🌱: số mẫu', 18);
+  stamp(l, 336, 66, 'cấp loài, 🌱: số mẫu', 18);
 }
 
 /** Trang chi tiết loài (mock 18, 19): hình to, tên, binh chủng, câu giới thiệu; ba tab Chỉ số, Khắc chế, Cường hoá; nút Nâng ghim ở đáy. */
@@ -239,13 +239,15 @@ function drawSpecies(l: LobbyScene, id: string) {
 }
 
 /** Tab Chỉ số: số thật của loài, thanh so với loài mạnh nhất cùng chỉ số. */
-function drawStats(l: LobbyScene, s: Species, y: number) {
+function drawStats(l: LobbyScene, base: Species, y: number) {
   const all = SPECIES.filter(x => !x.boss);
   const max = (f: (x: Species) => number) => Math.max(...all.map(f));
+  const up = boardOpen() ? boostOf(loadUps(), totalStars()) : null, s = up ? applyBoost(base, up) : base; // số đã cộng bảng sao (D-234)
+  const f1 = (v: number) => String(Math.round(v * 10) / 10), more = (a: number, b: number) => (a > b ? ` (+${f1(a - b)})` : '');
   const rows: [string, string, number][] = [
-    ['Máu', `${s.con} con × ${s.mauCon}`, (s.con * s.mauCon) / max(x => x.con * x.mauCon)],
-    ['Công', s.cong ? `${s.cong} mỗi con` : 'không đánh', (s.cong * s.con) / max(x => x.cong * x.con)],
-    ['Thủ', `${s.thu}`, s.thu / RULES.thuMax],
+    ['Máu', `${s.con} con × ${f1(s.mauCon)}${more(s.mauCon, base.mauCon)}`, (s.con * s.mauCon) / max(x => x.con * x.mauCon)],
+    ['Công', s.cong ? `${f1(s.cong)} mỗi con${more(s.cong, base.cong)}` : 'không đánh', (s.cong * s.con) / max(x => x.cong * x.con)],
+    ['Thủ', `${s.thu}${more(s.thu, base.thu)}`, s.thu / RULES.thuMax],
     ['Bước', `${s.buoc}`, s.buoc / max(x => x.buoc)],
     ['Tầm', s.tam ? `${s.tam}` : '0', s.tam / Math.max(1, max(x => x.tam))],
     ['Né', `${s.ne}%`, s.ne / RULES.neMax],
@@ -259,7 +261,7 @@ function drawStats(l: LobbyScene, s: Species, y: number) {
   });
   y += rows.length * rh + 14;
   const walk: Record<string, string> = { Chân: 'Trèo lên đồ đạc, chui gầm', Bánh: 'Không lên đồ đạc, không vào gầm', Xích: 'Không lên đồ đạc, không vào gầm', Bay: 'Bay qua đồ đạc' };
-  const tags = [`🍪 ${n(s.gia)} · ⛽ ${s.xang}`, s.chiemNha ? 'Chiếm được nhà' : 'Không chiếm nhà', walk[s.kieuDi] ?? s.kieuDi];
+  const tags = [`🍪 ${n(s.gia)}${s.giaGoc && s.giaGoc > s.gia ? ` (gốc ${n(s.giaGoc)})` : ''} · ⛽ ${s.xang}`, s.chiemNha ? 'Chiếm được nhà' : 'Không chiếm nhà', walk[s.kieuDi] ?? s.kieuDi];
   if (s.cho) tags.push(`Chở ${s.cho} chỗ`);
   if (TERRAIN.tham.cost[s.kieuDi] === 2) tags.push('Đi thảm chậm');
   let x = 24;
@@ -308,45 +310,110 @@ function drawUpgrade(l: LobbyScene, s: Species, y: number) {
   void s;
 }
 
-/** Bảng sao (mock 20, mẫu; D-084, D-087, D-091): cấp bảng sao, các ô nâng theo nhóm, kỹ năng mở theo cấp. Tổng sao đã kiếm là số thật. */
+/** Bảng sao đã mở cho người chơi chưa: từ màn 3 vùng 1 (D-080). */
+export const boardOpen = () => reach() >= 3;
+/** Có ô nào nâng được ngay không (chấm đỏ ở tab Bầy thú). */
+export const canUpgradeAny = (): boolean => {
+  if (!boardOpen()) return false;
+  const ups = loadUps(), stars = totalStars();
+  return SLOTS.some(s => canUpgrade(s, ups, stars).ok);
+};
+
+/** Bảng sao (mock 20; D-084, D-085, D-087, D-088, D-091, D-234): cấp chỉ huy, sao trong túi, các ô nâng theo thẻ, kỹ năng. Mọi số là số thật. */
 function drawStarBoard(l: LobbyScene) {
+  const stars = totalStars(), ups = loadUps(), pr = progress(stars), lv = pr.level, open = boardOpen();
+  const pocket = pocketOf(stars, ups);
   let y = 222;
-  note(l, 24, y, W - 48, 150);
-  l.layer.add(l.add.circle(100, y + 75, 50, GOLD).setStrokeStyle(4, INK));
-  T(l, 100, y + 75, '7', 48, INK_S, true).setOrigin(0.5);
-  T(l, 176, y + 22, 'Cấp bảng sao 7', 30, INK_S, true);
-  bar(l, 176, y + 68, W - 240, 24, 0.6, GOLD);
-  T(l, 176, y + 104, `Đã kiếm ⭐ ${totalStars()} · còn ⭐ 1 tới cấp 8`, 22, SUB_S);
-  y += 176;
+  // Thẻ cấp chỉ huy
+  note(l, 24, y, W - 48, 172);
+  l.layer.add(l.add.circle(100, y + 86, 52, GOLD).setStrokeStyle(4, INK));
+  T(l, 100, y + 86, String(lv), 50, INK_S, true).setOrigin(0.5);
+  T(l, 176, y + 20, 'Cấp chỉ huy', 30, INK_S, true);
+  T(l, W - 48, y + 22, `Túi ⭐ ${pocket}`, 28, INK_S, true).setOrigin(1, 0);
+  bar(l, 176, y + 66, W - 240, 24, pr.need ? pr.have / pr.need : 1, GOLD);
+  if (pr.need) {
+    T(l, 176, y + 100, `Đã kiếm ⭐ ${stars} · còn ⭐ ${pr.need - pr.have} tới cấp ${lv + 1}`, 22, SUB_S);
+    const next = rewardsAt(lv + 1).join(' · ');
+    if (next) T(l, 176, y + 130, `Cấp ${lv + 1} mở: ${next}`, 22, INK_S, true, { wordWrap: { width: W - 240 } });
+  } else T(l, 176, y + 100, `Đã kiếm ⭐ ${stars} · đủ cấp ${MAX_LEVEL}`, 22, SUB_S);
+  y += 196;
+  if (!open) {
+    note(l, 24, y, W - 48, 150);
+    T(l, 48, y + 24, '🔒 Bảng sao mở khi tới màn 3', 28, INK_S, true);
+    T(l, 48, y + 70, 'Màn 1 và 2 chơi trên số gốc để học luật.\nSao của hai màn đó vẫn được tính.', 24, SUB_S);
+    return;
+  }
+  // Thẻ chọn nhóm (năm binh chủng, lương thực, xăng) và kỹ năng
+  const tabs: string[] = [...GROUPS, 'Kỹ năng'];
+  if (!tabs.includes(l.bt.sub)) l.bt.sub = tabs[0];
   let x = 24;
-  ['Binh chủng', 'Kinh tế', 'Hồi máu'].forEach((t, i) => { x += tag(l, x, y, t, i === 0 ? GOLD : CREAM) + 10; });
-  T(l, W - 24, y + 6, `Túi ⭐ ${SAMPLE.saoTui}`, 26, INK_S, true).setOrigin(1, 0);
-  y += 70;
-  const ups: [string, string, number, number, string, string][] = [
-    ['🛡', 'Máu bộ binh', 3, 10, '+3%', '⭐ 1'], ['⚔', 'Công bộ binh', 1, 10, '+1%', '⭐ 1'], ['🛡', 'Máu xe jeep', 0, 10, '0%', '⭐ 1'],
-    ['⚔', 'Công xe tăng', 4, 10, '+4%', '⭐ 2'], ['🍪', 'Lương thực gọi bộ binh', 2, 5, '−4%', '⭐ 1'], ['🔒', 'Thủ trực thăng', -1, 10, '', 'cấp 9'],
-  ];
-  const rh = Math.min(92, (H - TABBAR_H - 130 - y) / ups.length);
-  ups.forEach(([ic, name, k, max, v, cost], i) => {
-    const ry = y + i * rh, lock = k < 0;
-    l.layer.add(l.add.graphics().fillStyle(lock ? 0xe9dfc8 : CREAM, 1).fillRoundedRect(24, ry, W - 48, rh - 12, 16).lineStyle(3, INK, 1).strokeRoundedRect(24, ry, W - 48, rh - 12, 16));
-    T(l, 44, ry + (rh - 12) / 2, ic, 34).setOrigin(0, 0.5);
-    T(l, 100, ry + 8, name, 24, lock ? SUB_S : INK_S, true);
-    if (!lock) {
-      for (let d = 0; d < max; d++) l.layer.add(l.add.circle(108 + d * 24, ry + rh - 34, 8, d < k ? GOLD : TRACK).setStrokeStyle(2, INK));
-      T(l, 108 + max * 24 + 10, ry + rh - 48, v, 22, '#2f8f3a', true);
-      pbtn(l, { x: W - 150, y: ry + (rh - 12) / 2 - 28, w: 110, h: 56 }, cost, 'sao-' + i, () => l.say(MAU), { size: 22, fill: GOLD });
-    } else T(l, W - 44, ry + (rh - 12) / 2, `mở ở ${cost}`, 22, SUB_S, true).setOrigin(1, 0.5);
-  });
-  y += ups.length * rh + 6;
-  T(l, 24, y, 'Kỹ năng', 26, INK_S, true);
-  x = 140;
-  [['✓ Hành quân gấp', 0xdff2df], ['🔒 Bác sĩ thú y · cấp 10', 0xe9dfc8], ['🔒 Thổ địa · cấp 15', 0xe9dfc8]].forEach(([t, f]) => {
-    const probe = l.add.text(0, 0, t as string, txt(20, INK_S, true)); const w = probe.width + 28; probe.destroy();
-    if (x + w > W - 24) { x = 140; y += 50; }
-    x += tag(l, x, y, t as string, f as number, 20) + 8;
-  });
-  stamp(l, 336, 66);
+  for (const k of tabs) {
+    const probe = l.add.text(0, 0, k, txt(24, INK_S, true)); const w = probe.width + 36; probe.destroy();
+    if (x + w > W - 24) { x = 24; y += 66; }
+    const r = { x, y, w, h: 56 }, on = l.bt.sub === k;
+    l.layer.add(l.add.graphics().fillStyle(on ? GOLD : CREAM, 1).fillRoundedRect(r.x, r.y, r.w, r.h, 28).lineStyle(3, INK, 1).strokeRoundedRect(r.x, r.y, r.w, r.h, 28));
+    T(l, r.x + r.w / 2, r.y + r.h / 2, k, 24, INK_S, true).setOrigin(0.5);
+    l.hit(r, 'sao-the-' + k, () => { l.bt.sub = k; l.bt.reset = false; l.draw(); });
+    x += w + 10;
+  }
+  y += 76;
+  if (l.bt.sub === 'Kỹ năng') return drawSkills(l, y, lv);
+  const rows = SLOTS.filter(s => s.group === l.bt.sub);
+  const rh = Math.min(96, Math.floor((H - TABBAR_H - 110 - y) / Math.max(rows.length, 1)));
+  rows.forEach((s, i) => slotRow(l, s, y + i * rh, rh, ups, stars, lv));
+  y += rows.length * rh + 6;
+  // Đặt lại: trả hết sao đã tiêu về túi (đổi ý miễn phí, như đổi nhánh ở D-077)
+  const spent = spentOf(ups);
+  pbtn(l, { x: 24, y, w: 380, h: 70 }, l.bt.reset ? `Chạm lần nữa: trả ⭐ ${spent}` : '↺ Đặt lại bảng', 'sao-dat-lai', () => {
+    if (!spent) return l.say('Chưa nâng ô nào.');
+    if (!l.bt.reset) { l.bt.reset = true; return l.draw(); }
+    saveUps({}); l.bt.reset = false; l.say(`Đã trả ⭐ ${spent} về túi.`);
+  }, { size: 24, fill: l.bt.reset ? 0xf6c7bf : CREAM, enabled: spent > 0 });
+  T(l, 428, y + 35, spent ? `đã tiêu ⭐ ${spent}` : 'chưa tiêu sao nào', 22, SUB_S).setOrigin(0, 0.5);
+}
+
+/** Một hàng ô nâng: hình, tên, các chấm lần nâng (vàng là đã nâng, nhạt là tầng chưa mở), số đang cộng, nút giá. */
+function slotRow(l: LobbyScene, s: Slot, ry: number, rh: number, ups: Ups, stars: number, lv: number) {
+  const n = ups[s.id] ?? 0, cap = capOf(s, lv), locked = cap === 0, h = rh - 10, c = canUpgrade(s, ups, stars);
+  l.layer.add(l.add.graphics().fillStyle(locked ? 0xe9dfc8 : CREAM, 1).fillRoundedRect(24, ry, W - 48, h, 16).lineStyle(3, INK, 1).strokeRoundedRect(24, ry, W - 48, h, 16));
+  T(l, 44, ry + h / 2, locked ? '🔒' : s.icon, 32).setOrigin(0, 0.5);
+  T(l, 100, ry + 8, s.name, 24, locked ? SUB_S : INK_S, true);
+  if (locked) {
+    T(l, 100, ry + h - 34, s.per, 20, SUB_S);
+    T(l, W - 44, ry + h / 2, `mở ở cấp ${s.open1}`, 22, SUB_S, true).setOrigin(1, 0.5);
+    return;
+  }
+  const py = ry + h - 18;
+  for (let d = 0; d < s.max; d++) l.layer.add(l.add.circle(108 + d * 22, py, 8, d < n ? GOLD : d < cap ? TRACK : 0xf3ead6).setStrokeStyle(2, d < cap ? INK : 0xcdbf9f));
+  T(l, 108 + s.max * 22 + 6, py - 12, n ? s.value(n) : s.per, 22, n ? '#2f8f3a' : SUB_S, !!n);
+  const br = { x: W - 150, y: ry + (h - 56) / 2, w: 110, h: 56 };
+  if (n >= s.max) T(l, W - 44, ry + h / 2, '✓ đủ', 24, '#2f8f3a', true).setOrigin(1, 0.5);
+  else if (n >= cap) T(l, W - 44, ry + h / 2, `🔒 cấp ${s.open2}`, 22, SUB_S, true).setOrigin(1, 0.5);
+  else pbtn(l, br, `⭐ ${c.cost || upgradeCost(n + 1)}`, 'sao-' + s.id, () => {
+    const now = loadUps(), cc = canUpgrade(s, now, totalStars());
+    if (!cc.ok) return l.say(cc.why);
+    now[s.id] = (now[s.id] ?? 0) + 1;
+    saveUps(now); l.bt.reset = false; l.draw();
+  }, { size: 24, fill: c.ok ? GOLD : 0xe9dfc8, color: c.ok ? INK_S : SUB_S });
+}
+
+/** Thẻ Kỹ năng (D-091): mở mỗi 5 cấp. Chạm một kỹ năng để đọc tác dụng. Kỹ năng chưa dùng được trong trận. */
+function drawSkills(l: LobbyScene, y: number, lv: number) {
+  let x = 24;
+  for (const k of SKILLS) {
+    const on = lv >= k.level, label = `${on ? '✓' : '🔒'} ${k.name}${on ? '' : ` · cấp ${k.level}`}`;
+    const probe = l.add.text(0, 0, label, txt(22, INK_S, true)); const w = probe.width + 28; probe.destroy();
+    if (x + w > W - 24) { x = 24; y += 58; }
+    const r = { x, y, w, h: 48 };
+    l.layer.add(l.add.graphics().fillStyle(on ? 0xdff2df : 0xe9dfc8, 1).fillRoundedRect(r.x, r.y, r.w, r.h, 24).lineStyle(3, INK, 1).strokeRoundedRect(r.x, r.y, r.w, r.h, 24));
+    T(l, r.x + r.w / 2, r.y + r.h / 2, label, 22, on ? INK_S : SUB_S, true).setOrigin(0.5);
+    l.hit(r, 'ky-nang-' + k.level, () => l.say(`${k.name} (${k.active ? 'chủ động, một lần mỗi trận' : 'bị động'}, cấp ${k.level}): ${k.text}`));
+    x += w + 8;
+  }
+  y += 76;
+  const carry = CARRY_AT.filter(c => lv >= c).length;
+  T(l, 24, y, `Ô mang kỹ năng: ${carry}/${CARRY_AT.length} (mở ở cấp ${CARRY_AT.join(', ')})`, 24, INK_S, true);
+  T(l, 24, y + 40, 'Kỹ năng chưa dùng được trong trận: đang làm.', 22, SUB_S);
 }
 
 // ---------- tab Nhiệm vụ (mock 21, mẫu) ----------

@@ -12,12 +12,18 @@ import man9 from '../../maps/vung-1-man-9.json';
 import man10 from '../../maps/vung-1-man-10.json';
 import { MapDef, levelOf, stateFromMap } from './mapdef';
 import { State } from './rules';
+import { Boost } from './data';
+import { boostOf, loadUps } from './chihuy';
 
 /** Màn mẫu của công cụ vẽ bản đồ và bài thử: màn 4 vùng 1. */
 export const DEFAULT_MAP = man4 as MapDef;
 /** Các màn người chơi chọn được ở menu ⋯, theo thứ tự (D-134). */
 export const STAGES: MapDef[] = [man1, man2, man3, man4, man5, man6, man7, man8, man9, man10] as MapDef[];
-export const newGame = (m: MapDef = DEFAULT_MAP): State => stateFromMap(m);
+/** Cấp chỉ huy chỉ áp từ màn 3 vùng 1; màn 1 và 2 chạy trên số gốc để dạy luật (D-080). */
+export const boostOpen = (m: MapDef): boolean => !(m.region === 1 && (m.stage ?? 0) > 0 && (m.stage ?? 0) < 3);
+/** Phần cộng của cấp chỉ huy cho ván ở bản đồ m (D-234); null là chạy số gốc. */
+export function boostFor(m: MapDef): Boost | null { return boostOpen(m) ? boostOf(loadUps(), totalStars()) : null; }
+export const newGame = (m: MapDef = DEFAULT_MAP): State => stateFromMap(m, boostFor(m));
 
 // ---------- độ khó (D-183): mỗi màn từ màn 4 có bản Thường, Khó, Siêu khó; Khó và Siêu khó có bản đồ riêng ----------
 export type Tier = 'thuong' | 'kho' | 'sieu-kho';
@@ -50,6 +56,8 @@ export function starsOf(base: MapDef, won: Set<string>): number {
   if (!hasTiers(base)) return won.has(base.id) ? 3 : 0;
   return TIERS.filter(t => won.has(stageTier(base, t).id)).length;
 }
+/** Tổng sao đã kiếm ở mọi màn (tính cấp chỉ huy). */
+export const totalStars = (): number => { const won = wonSet(); return STAGES.reduce((k, b) => k + starsOf(b, won), 0); };
 export const starText = (n: number): string => '⭐'.repeat(n) + '☆'.repeat(3 - n); // sao đã có màu vàng, sao chưa có viền rỗng: nhìn nhỏ trên điện thoại vẫn phân biệt được
 const WON_KEY = 'bay-thu-da-thang'; // id các bản đồ đã thắng (chơi với máy)
 export function wonSet(): Set<string> { try { return new Set(JSON.parse(localStorage.getItem(WON_KEY) ?? '[]') as string[]); } catch { return new Set(); } }

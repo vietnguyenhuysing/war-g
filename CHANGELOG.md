@@ -14,6 +14,8 @@ Cách ghi: mỗi lần làm xong hoặc chốt một việc thì thêm dòng và
 - Bồ câu và ngỗng chỉnh cho xêm xêm nhau: bồ câu 3 con x 150 máu (450), Thủ 10; ngỗng 2 con x 200 máu (400), Thủ 15; cả hai đi 7 bước, giá 4.000 lương thực (D-223, I-869).
 - Thêm luật màn `bossHeal` cho phép trùm tự hồi 75 máu đầu mỗi lượt của phe Ngoài vườn ở bản Khó và Siêu khó màn 10 (D-104); bản Thường giữ nguyên không hồi máu (D-067).
 - Bộ binh lội sông chậm: bước xuống nước là dừng lại, đang đứng dưới nước thì mỗi lượt chỉ đi được 1 ô; sông 1 hàng mất 2 lượt mới qua. Quân bay qua nước như cũ (D-227, I-871).
+- Cấp chỉ huy chạy thật: tổng sao đã kiếm cho cấp (tối đa 70); mỗi cấp mở một ô nâng, tầng hai của một ô hoặc kỹ năng theo bảng cấp 1 tới 70. Sao trong túi dùng nâng ô: Máu, Công, Thủ, giảm giá gọi quân của từng binh chủng, lương thực và xăng đầu trận, nhà cho thêm mỗi lượt, kho xăng chứa thêm, giá hồi máu. Phần cộng chỉ cho phe mình, có từ màn 3 (màn 1, 2 chạy số gốc), ván dở giữ số lúc bắt đầu (D-234, I-878).
+- Tầng hai của 15 ô nâng 10 lần mở ở cấp 28 tới 42 (trước ghi tới cấp 50); đặt lại bảng sao miễn phí, trả hết sao về túi (D-234, I-880).
 
 **Máy đánh**
 - Máy chấm điểm "rẻ, mạnh" khi gọi quân theo một giá chuẩn cố định, để đổi giá vẹt nhỏ không làm đổi cách gọi quân ở các màn (D-218).
@@ -30,6 +32,8 @@ Cách ghi: mỗi lần làm xong hoặc chốt một việc thì thêm dòng và
 - Tab Nhiệm vụ, Shop, bảng Quà mỗi ngày và bảng Xem quảng cáo là bản mẫu để xem trước: chạm nút chỉ báo "bản mẫu", không đổi gì (D-224).
 - Dải sự kiện trong game (xanh dương phe mình, xanh lá phe địch): "Hết lượt", "Lượt của địch", "Lượt của bạn" khi chuyển lượt; "Địch tới!" hoặc "Viện quân!" chia hai phần chữ rồi hình quân khi quân tới thêm; "Chiến thắng", "Thất bại" khi kết thúc màn. Chạm màn hình để bỏ qua (D-231, I-863).
 - Màn 6 thắng nhờ giữ đủ 10 vòng: trời sáng, vẹt nhỏ, bồ câu, chó, mèo nhà vào từ bốn phía, dội bom quét sạch quân Ngoài vườn còn lại (D-231, I-865).
+- Tab Bầy thú, thẻ Bảng sao là số thật: vòng cấp chỉ huy, thanh tới cấp kế, sao trong túi, cấp kế mở gì; thẻ Bộ binh, Xe jeep, Xe tăng, Trực thăng, Máy bay, Lương thực, Xăng, Kỹ năng; mỗi ô có chấm lần nâng và nút giá ⭐; nút Đặt lại bảng chạm hai lần. Trước màn 3 thẻ khoá. Về sảnh mà vừa lên cấp thì có câu báo; chấm đỏ ở tab Bầy thú khi có ô nâng được; thẻ loài hiện số đã cộng (D-234).
+- Trong trận: bảng thông tin quân hiện máu, Công đã cộng; bảng thông tin nhà ghi lương thực đã cộng; thanh trên hiện mức tối đa kho xăng đã cộng (D-234).
 
 **Màn chơi**
 - Màn 6: máy gọi 2 quân rẻ (chủ yếu chuột) mỗi lượt và gọi đều tới hết ván, dồn sức chiếm nhà phải giữ; trước đây chỉ gọi 1 quân nên dư tiền, quân chết dần. Thường gọi từ vòng 4, Khó từ vòng 5, Siêu khó từ vòng 6 (D-221, I-864).
@@ -49,6 +53,7 @@ Cách ghi: mỗi lần làm xong hoặc chốt một việc thì thêm dòng và
 **Công cụ**
 - Sửa logic bỏ qua chở quân ở `bot_antigravity/bot.ts` khi quân đã đi bộ được sang bờ mục tiêu (`dWalk <= 8`), hết vòng lặp chở quân ở Màn 8.
 - Thêm bài thử Vitest cho luật hồi máu trùm màn 10 Khó (D-104) và các cải tiến bot chiến thuật (`test/ai.test.ts`, `test/man-sau.test.ts`).
+- Bài thử cấp chỉ huy: 15 bài cho bảng cấp, 27 ô, giá, trần cộng thêm và phần cộng trong trận (game/test/chi-huy.test.ts); 2 bài thử giao diện cho bảng sao và kiến 306 máu trong trận (D-234). tools/tinh-sao.js tính mốc tầng 2 ở cấp 42.
 
 **Hình ảnh**
 - Trang Mock dải sự kiện (bản nháp chờ duyệt): dải màu xanh dương cho phe mình, xanh lá cho phe địch khi chuyển lượt, quân tới bất ngờ, kết thúc màn, và cảnh thắng màn 6 quân nhà bay vào bốn phía dội bom (I-863, I-865).
@@ -58,6 +63,7 @@ Cách ghi: mỗi lần làm xong hoặc chốt một việc thì thêm dòng và
 
 **Tài liệu**
 - Thanh menu đầu mọi trang tài liệu làm lại hai tầng: hàng trên là 8 nhóm (Bắt đầu, Luật chơi, Cân bằng và máy, Hình ảnh, App và giao diện, Sổ sách, Tham khảo, Bản cũ), bấm hoặc rê chuột vào nhóm thì hàng dưới hiện các trang của nhóm; nút "★ Brainstorm" luôn ở góc trái. Trang cũ, bản nháp có nhãn nhỏ cạnh tên. Các trang cũ gom hết vào nhóm "Bản cũ" cho menu gọn.
+- Trang Nâng cấp: bảng cấp chỉ huy 1 tới 70 (mỗi cấp cần bao nhiêu sao, mở gì) và mục "Trong game" (D-234).
 
 
 ## 2026-12-04

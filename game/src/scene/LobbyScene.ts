@@ -5,12 +5,13 @@
 import Phaser from 'phaser';
 import { SIDE_NAME, Side, speciesById } from '../core/data';
 import { MapDef, rulesBrief } from '../core/mapdef';
-import { STAGES, TIERS, TIER_NAME, Tier, baseOf, hasTiers, isStandIn, lastStage, newGame, rememberStage, stageTier, starText, starsOf, tierOf, tierOpen, wonSet } from '../core/maps';
+import { STAGES, TIERS, TIER_NAME, Tier, baseOf, hasTiers, isStandIn, lastStage, newGame, rememberStage, stageTier, starText, starsOf, tierOf, tierOpen, totalStars, wonSet } from '../core/maps';
 import { buildingAt, canSee, sightOf } from '../core/rules';
 import { ART_FILES, UNIT_PNG, HOUSE_KEY, HOUSE_SETS, HOUSE_SET_NAME, ROOMS, TERRAIN_ART, lightOf, readHouseSet, roomName, roomOf } from './art';
 import { ART_KEY, BattleScene, COLOR, EMOJI, FONT, H, MODE_KEY, TERRAIN_COLOR, W, txt } from './BattleScene';
+import { levelOf, markSeenLevel, rewardsAt, seenLevel } from '../core/chihuy';
 import { peekSave } from './save';
-import { Page, SAMPLE, TABBAR_H, chip, drawAd, drawBayThu, drawGift, drawQuests, drawShop, drawTabBar, drawToast, stamp, totalStars } from './lobbyPages';
+import { Page, SAMPLE, TABBAR_H, chip, drawAd, drawBayThu, drawGift, drawQuests, drawShop, drawTabBar, drawToast, stamp, boardOpen } from './lobbyPages';
 
 const IDLE_MS = 600; // như cảnh trận (I-641): không có thao tác thì vòng vẽ nghỉ
 const ROOM_T = 120; // cỡ một viên gạch của nền sảnh
@@ -31,7 +32,7 @@ export class LobbyScene extends Phaser.Scene {
   pick: MapDef | null = null; // màn đang xem ở bảng trước trận (I-778)
   back: LMode = 'home'; // đóng bảng trước trận thì về đúng chỗ cũ (I-302)
   page: Page = 'di'; // tab đang mở ở thanh tab (D-224)
-  bt = { view: 'loai' as 'loai' | 'sao', filter: 'all', detail: null as string | null, dtab: 'chi-so' as 'chi-so' | 'khac-che' | 'cuong-hoa' }; // tab Bầy thú
+  bt = { view: 'loai' as 'loai' | 'sao', sub: 'Bộ binh', reset: false, filter: 'all', detail: null as string | null, dtab: 'chi-so' as 'chi-so' | 'khac-che' | 'cuong-hoa' }; // tab Bầy thú
   toastMsg = '';
   toastUntil = 0;
   target!: MapDef;
@@ -96,6 +97,18 @@ export class LobbyScene extends Phaser.Scene {
       this.load.start();
     }
     this.draw();
+    this.announceLevel();
+  }
+
+  /** Báo lên cấp chỉ huy (D-234): chỉ khi bảng sao đã mở (từ màn 3), mỗi cấp báo một lần; lên nhiều cấp cùng lúc thì gộp. */
+  announceLevel() {
+    if (!boardOpen()) return;
+    const lv = levelOf(totalStars()), seen = seenLevel();
+    if (lv <= seen) return;
+    markSeenLevel(lv);
+    const got: string[] = [];
+    for (let n = seen + 1; n <= lv; n++) got.push(...rewardsAt(n));
+    this.say(`🎖 Cấp chỉ huy ${lv}! ${got.slice(0, 3).join(', ')}${got.length > 3 ? ' …' : ''}`);
   }
 
   art(id: string) {
