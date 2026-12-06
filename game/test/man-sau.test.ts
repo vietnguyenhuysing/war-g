@@ -379,13 +379,15 @@ describe('máy là phe tấn công ở màn thủ (D-172)', () => {
 });
 
 describe('máy chỉ gọi được binh chủng từ vòng ghi trong luật màn (D-169)', () => {
-  it('màn 6: nhà lớn của máy chưa gọi được chim sẻ ở vòng 1, 2; từ vòng 3 thì gọi được', () => {
+  it('màn 6: nhà lớn của máy chưa gọi được chim sẻ trước vòng ghi trong luật; từ vòng đó thì gọi được', () => {
     const s = newGame(man6);
     s.side = 'ngoai-vuon';
     const b = s.buildings.find(x => x.kind === 'lon' && x.owner === 'ngoai-vuon' && !unitAt(s, x.x, x.y))!;
     expect(b, 'có nhà lớn trống của máy').toBeTruthy();
-    for (const r of [1, 2]) { s.round = r; expect(buildable(s, b).map(x => x.id), `vòng ${r}`).not.toContain('chim-se'); }
-    s.round = 3;
+    const from = man6.rules!.enemyBuildFrom!['Trực thăng']; // vòng 4 từ I-864
+    expect(from).toBeGreaterThan(1);
+    for (let r = 1; r < from; r++) { s.round = r; expect(buildable(s, b).map(x => x.id), `vòng ${r}`).not.toContain('chim-se'); }
+    s.round = from;
     expect(buildable(s, b).map(x => x.id)).toContain('chim-se');
     expect(buildable(s, b).map(x => x.id)).toContain('chuot-cong');
   });

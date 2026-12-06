@@ -17,6 +17,11 @@ Cách ghi: mỗi lần làm xong hoặc chốt một việc thì thêm dòng và
 
 **Giao diện**
 - Máy bay đang chở có hình từng con được chở dọc mép trái ô; mỗi loài được chở có một nút "⬇ Thả" kèm hình con vật; bảng thông tin máy bay ghi đang chở những ai và còn mấy chỗ (D-218).
+- Số lượt đếm tăng dần, hiện "Lượt 05/99" thay cho "Còn 95 lượt"; còn 3 lượt trở xuống thì chữ đỏ (D-220, I-862).
+
+**Màn chơi**
+- Màn 6: máy gọi 2 quân rẻ (chủ yếu chuột) mỗi lượt và gọi đều tới hết ván, dồn sức chiếm nhà phải giữ; trước đây chỉ gọi 1 quân nên dư tiền, quân chết dần. Thường gọi từ vòng 4, Khó từ vòng 5, Siêu khó từ vòng 6 (D-221, I-864).
+
 
 ## 2026-12-04
 

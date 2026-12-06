@@ -97,6 +97,8 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Bản Khó màn 10 vùng 1: trùm hồi 75 máu mỗi lượt | D-104 |
 | Mỗi màn tối đa 99 lượt, hết lượt là thua; màn có giới hạn riêng thì dùng giới hạn riêng | D-102 |
 | Hiện số lượt còn lại, đếm lùi từ giới hạn lượt của màn | D-106 |
+| Số lượt đếm tăng dần kiểu "Lượt 05/99" | D-220 |
+| Màn 6: máy gọi 2 quân rẻ mỗi lượt, đều tới hết ván, dồn sức chiếm nhà | D-221 |
 | Phá điều kiện của màn thì thua ngay, nói rõ lý do | D-107 |
 | Đường cấp địch 20 vùng (Dễ / Thường / Khó): vùng 1 là 1/3/5, vùng 20 là 6/11/13 | D-108 |
 | Thứ tự mở ô bảng sao ở vùng 1: binh chủng vừa ra mắt có ô Máu ngay, ô kinh tế lùi về sau | D-109 |

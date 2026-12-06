@@ -753,7 +753,7 @@ export class BattleScene extends Phaser.Scene {
     }));
     const left = roundsLeft(s);
     if (this.mode.k === 'ai') this.add2(this.add.text(46, 56, '🤖 Máy đang chơi…', { ...txt(28, '#ffd33d', true), fontFamily: `${FONT}, ${EMOJI}` }));
-    else this.add2(this.add.text(46, 56, `Còn ${left} lượt${s.fog ? ' · có sương mù' : ''}`, txt(28, left <= 10 ? '#ff8a80' : '#c9d1d9'))); // biểu tượng sương mù không có trong phông emoji của nhiều máy nên ghi chữ
+    else this.add2(this.add.text(46, 56, `Lượt ${String(s.round).padStart(2, '0')}/${String(s.turnLimit).padStart(2, '0')}${s.fog ? ' · có sương mù' : ''}`, txt(28, left <= 3 ? '#ff8a80' : '#c9d1d9'))); // đếm tăng dần kiểu 01/99 (D-220, thay D-106); còn ít lượt thì đỏ. Biểu tượng sương mù không có trong phông emoji của nhiều máy nên ghi chữ
     const rx = W - BX - 88 - 14;
     const own = this.viewer; // tài nguyên luôn là của người chơi; chơi với máy thì không bao giờ hiện của máy (D-181)
     this.add2(this.add.text(rx, 12, `🌾 ${s.food[own].toLocaleString('vi-VN')}`, { ...txt(32, '#ffe08a', true), fontFamily: EMOJI }).setOrigin(1, 0));

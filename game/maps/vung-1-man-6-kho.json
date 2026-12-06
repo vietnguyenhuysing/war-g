@@ -224,7 +224,7 @@
   "aiBuy": true,
   "aiLevel": 1,
   "aiTune": {
-    "buysPerTurn": 1
+    "buysPerTurn": 2
   },
   "win": "Giữ nhà to giữa phòng, ô (6, 7), qua 10 lượt, hoặc chiếm hết nhà",
   "rules": {
@@ -234,10 +234,10 @@
       "y": 6
     },
     "enemyBuildFrom": {
-      "Trực thăng": 4,
-      "Bộ binh": 4,
-      "Xe jeep": 4,
-      "Xe tăng": 4
+      "Trực thăng": 5,
+      "Bộ binh": 5,
+      "Xe jeep": 5,
+      "Xe tăng": 5
     }
   },
   "hints": [

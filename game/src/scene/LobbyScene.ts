@@ -5,7 +5,7 @@ import Phaser from 'phaser';
 import { SIDE_NAME, Side, speciesById } from '../core/data';
 import { MapDef, rulesBrief } from '../core/mapdef';
 import { STAGES, TIERS, TIER_NAME, Tier, baseOf, hasTiers, isStandIn, lastStage, newGame, rememberStage, stageTier, starText, starsOf, tierOf, tierOpen, wonSet } from '../core/maps';
-import { buildingAt, canSee, roundsLeft, sightOf } from '../core/rules';
+import { buildingAt, canSee, sightOf } from '../core/rules';
 import { ART_FILES, HOUSE_KEY, HOUSE_SETS, HOUSE_SET_NAME, ROOMS, TERRAIN_ART, lightOf, readHouseSet, roomName, roomOf } from './art';
 import { ART_KEY, BattleScene, COLOR, EMOJI, FONT, H, MODE_KEY, TERRAIN_COLOR, W, txt } from './BattleScene';
 import { peekSave } from './save';
@@ -183,8 +183,7 @@ export class LobbyScene extends Phaser.Scene {
     });
     y += 160;
     if (saved) {
-      const left = roundsLeft(saved);
-      items.push(this.add.text(x0 + pad, y, `⏸ Ván dở: vòng ${saved.round}${left <= 30 ? `, còn ${left} lượt` : ''}`, { ...txt(28, '#9a6700', true), fontFamily: `${FONT}, ${EMOJI}` }));
+      items.push(this.add.text(x0 + pad, y, `⏸ Ván dở: lượt ${String(saved.round).padStart(2, '0')}/${String(saved.turnLimit).padStart(2, '0')}`, { ...txt(28, '#9a6700', true), fontFamily: `${FONT}, ${EMOJI}` }));
       y += 46;
     }
     const bottom = Math.min(maxBottom, y + pad - 10);

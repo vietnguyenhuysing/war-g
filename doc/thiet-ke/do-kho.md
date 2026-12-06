@@ -94,7 +94,7 @@ Tiêu chí:
 
 <!--ket-qua-->
 
-Lần chạy gần nhất: 2026-12-01, 40 ván mỗi bản. **2/23 bản đạt mục tiêu.**
+Lần chạy gần nhất: 2026-12-06, 80 ván mỗi bản. **1/23 bản đạt mục tiêu.**
 
 | Màn | Bản | Bản đồ | Mức máy | Thắng | Thua | Hoà (hết lượt) | Vòng ngã ngũ | Vòng khi thắng | Đạt |
 |---|---|---|---|---|---|---|---|---|---|
@@ -106,7 +106,7 @@ Lần chạy gần nhất: 2026-12-01, 40 ván mỗi bản. **2/23 bản đạt 
 | 5 | Thường | bản đồ thường | 2 | 96% | 0% | 4% | 7.7 | 21.1 | ✗ dễ quá, dài quá |
 | 5 | Khó | bản đồ riêng | 1 | 81% | 0% | 19% | 13.8 | 30.7 | ✗ hoà nhiều, dài quá |
 | 5 | Siêu khó | bản đồ riêng | 2 | 63% | 3% | 35% | 11.3 | 36.0 | ✗ dễ quá, hoà nhiều, dài quá |
-| 6 | Thường | bản đồ thường | 2 | 90% | 10% | 0% | - | 11.0 | ✓ |
+| 6 | Thường | bản đồ thường | 1 | 83% | 18% | 0% | - | 11.0 | ✗ khó quá |
 | 6 | Khó | bản đồ riêng | 1 | 71% | 29% | 0% | - | 11.0 | ✗ khó quá |
 | 6 | Siêu khó | bản đồ riêng | 1 | 59% | 41% | 0% | - | 13.0 | ✓ |
 | 7 | Thường | bản đồ thường | 3 | 5% | 95% | 0% | - | 7.0 | ✗ khó quá |
