@@ -172,6 +172,6 @@ test('bảng trước trận: đổi độ khó ngay trong bảng; bản chưa m
   await tapLobby(page, 'brief-kho');
   await tapLobby(page, 'go');
   await expect.poll(() => activeScene(page)).toBe('battle');
-  expect(await page.evaluate(() => (window as any).__game.scene.getScene('battle').s.name as string)).toBeTruthy();
+  await expect.poll(() => page.evaluate(() => !!(window as any).__game.scene.getScene('battle').s?.name), 'cảnh trận đã dựng xong').toBe(true);
   expect(await page.evaluate(() => localStorage.getItem('bay-thu-man-dang-chon'))).toBe('vung-1-man-4-kho');
 });

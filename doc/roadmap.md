@@ -92,6 +92,7 @@ Gộp phase 0 và phase 1: một ván trọn vẹn trên bản đồ màn 4 vùn
 | Máy cận thị (Thường), đoán nước, bao vây, đổi quân (Siêu khó) (D-200); trang Chơi thử | xong: 4 bài kiểm tra mới, bài thử giao diện 177/177; bảng độ khó chạy lại, chỉnh Siêu khó màn 4, 6; chờ chủ dự án chơi thử theo trang Chơi thử |
 | APK bản debug để chơi thử trên điện thoại thật (D-209, I-837): chủ dự án chọn làm ngay | xong: Claude đã cài trên máy ảo Android 15, vào sảnh, vào màn 1, chạm chọn quân được; chưa thử trên máy thật, chưa đo nóng máy và pin |
 | Bảng trước trận bản sớm (D-212, I-778): chủ dự án chọn làm ngay | xong: 2 bài giao diện mới x 3 cỡ điện thoại, cả bộ 207/207; Claude đã xem trên khung 375 x 812 và 320 x 568; chờ chủ dự án chơi thử |
+| Sảnh bản đầy đủ theo mock 4, số mẫu (D-224, I-870): chủ dự án chọn làm ngay | xong: 4 bài giao diện mới x 3 cỡ điện thoại; Claude đã xem sảnh và mọi tab trên khung 375 x 812 và 320 x 568; chờ chủ dự án chơi thử |
 | Bộ nhà thử vùng 1 (I-849): lon sữa, hộp bánh quy, hũ gạo, đèn dầu; bộ biệt thự Đà Lạt (I-851): ca men, hộp bánh mì men, nồi gang men, ấm moka; nút đổi vòng ở Cài đặt | xong bản thử: Claude đã xem trên điện thoại hẹp ở màn 4, 5; chờ chủ dự án chơi thử và chọn bộ |
 | Chủ dự án chơi thử, trả lời "đánh nhau có vui không, ván có nhịp không" | chờ |
 

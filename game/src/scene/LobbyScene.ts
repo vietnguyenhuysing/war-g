@@ -1,6 +1,7 @@
-// Sảnh khi mở game (D-191, I-754, I-749, I-750): bản đầu, gọn nhất.
-// Nền là phòng của màn sắp chơi; giữa là thẻ màn đó (tên, phòng, quân mình, địch, ván dở); dưới là nút Chơi tiếp to trong tầm ngón cái,
-// và hai nút Chọn màn, Cài đặt. Đang có ván dở thì nút là "Đánh tiếp", vẫn chỉ một lần chạm là vào trận.
+// Sảnh khi mở game (D-191, I-754, I-749, I-750), bản đầy đủ theo mock 4 (D-224).
+// Nền là phòng của màn sắp chơi. Trên cùng: thể lực, xu, hạt giống (số mẫu) và nút ⚙; dưới đó là thanh vùng có tổng sao và "Các vùng ›" (mở danh sách màn).
+// Giữa là thẻ màn sắp chơi; đội mình đứng trên thảm, hai nút nổi quà và quảng cáo bên phải (mẫu); nút Chơi tiếp to trong tầm ngón cái;
+// dưới cùng là thanh tab Bầy thú, Đi, Nhiệm vụ, Shop (các trang ở lobbyPages.ts). Đang có ván dở thì nút là "Đánh tiếp", vẫn chỉ một lần chạm là vào trận.
 import Phaser from 'phaser';
 import { SIDE_NAME, Side, speciesById } from '../core/data';
 import { MapDef, rulesBrief } from '../core/mapdef';
@@ -9,12 +10,13 @@ import { buildingAt, canSee, sightOf } from '../core/rules';
 import { ART_FILES, HOUSE_KEY, HOUSE_SETS, HOUSE_SET_NAME, ROOMS, TERRAIN_ART, lightOf, readHouseSet, roomName, roomOf } from './art';
 import { ART_KEY, BattleScene, COLOR, EMOJI, FONT, H, MODE_KEY, TERRAIN_COLOR, W, txt } from './BattleScene';
 import { peekSave } from './save';
+import { Page, SAMPLE, TABBAR_H, chip, drawAd, drawBayThu, drawGift, drawQuests, drawShop, drawTabBar, drawToast, stamp, totalStars } from './lobbyPages';
 
 const IDLE_MS = 600; // như cảnh trận (I-641): không có thao tác thì vòng vẽ nghỉ
 const ROOM_T = 120; // cỡ một viên gạch của nền sảnh
 const BTN_H = 96;
 type Rect = { x: number; y: number; w: number; h: number };
-type LMode = 'home' | 'stages' | 'settings' | 'brief';
+type LMode = 'home' | 'stages' | 'settings' | 'brief' | 'gift' | 'ad';
 
 /** Màn mà nút Chơi tiếp đưa vào: màn chơi gần nhất nếu còn ván dở hoặc chưa thắng; thắng rồi thì màn đầu tiên chưa thắng bản Thường. */
 export function continueStage(): MapDef {
@@ -28,6 +30,10 @@ export class LobbyScene extends Phaser.Scene {
   tab: Tier | null = null; // độ khó đang xem ở danh sách màn; null là theo màn sắp chơi
   pick: MapDef | null = null; // màn đang xem ở bảng trước trận (I-778)
   back: LMode = 'home'; // đóng bảng trước trận thì về đúng chỗ cũ (I-302)
+  page: Page = 'di'; // tab đang mở ở thanh tab (D-224)
+  bt = { view: 'loai' as 'loai' | 'sao', filter: 'all', detail: null as string | null, dtab: 'chi-so' as 'chi-so' | 'khac-che' | 'cuong-hoa' }; // tab Bầy thú
+  toastMsg = '';
+  toastUntil = 0;
   target!: MapDef;
   artOn = true;
   bg!: Phaser.GameObjects.Container;
@@ -68,6 +74,7 @@ export class LobbyScene extends Phaser.Scene {
 
   update() {
     if (this.load.isLoading()) this.wake(); // đang nạp hình phòng thì chưa cho vòng vẽ nghỉ
+    if (performance.now() < this.toastUntil) this.wake(); // đang hiện câu báo thì chờ nó tự tắt
     if (!this.input.activePointer.isDown && performance.now() - this.lastActive > IDLE_MS) this.game.loop.sleep();
   }
 
@@ -76,6 +83,9 @@ export class LobbyScene extends Phaser.Scene {
     this.mode = 'home';
     this.tab = null;
     this.pick = null;
+    this.page = 'di';
+    this.bt.detail = null;
+    this.toastUntil = 0;
     try { this.artOn = localStorage.getItem(ART_KEY) !== '0'; } catch { this.artOn = true; }
     this.target = continueStage();
     this.queueRoom(roomOf(this.target));
@@ -108,6 +118,17 @@ export class LobbyScene extends Phaser.Scene {
 
   setMode(m: LMode) { this.mode = m; this.draw(); }
 
+  /** Mở một tab ở thanh tab; tab Bầy thú mở lại từ lưới loài. */
+  openPage(p: Page) { this.page = p; this.mode = 'home'; this.bt.detail = null; this.draw(); }
+
+  /** Câu báo nhỏ, tự tắt sau chưa tới 2 giây. */
+  say(msg: string) {
+    this.toastMsg = msg;
+    this.toastUntil = performance.now() + 1800;
+    this.draw();
+    this.time.delayedCall(1850, () => { if (performance.now() >= this.toastUntil) this.draw(); });
+  }
+
   /** Mở bảng trước trận của màn m (I-778); back là chỗ về khi đóng bảng. */
   openBrief(m: MapDef, back: LMode) { this.pick = m; this.back = back; this.setMode('brief'); }
 
@@ -121,17 +142,26 @@ export class LobbyScene extends Phaser.Scene {
     this.layer = this.add.container(0, 0);
     this.rects = {};
     this.stageRects = [];
-    const cardTop = 250;
-    const playY = H - 330;
-    const cardBottom = this.drawCard(cardTop, playY - 40);
-    const squad = { top: cardBottom + 24, bottom: playY - 24 };
-    this.drawRoom(squad.top, squad.bottom);
-    this.drawSquad(squad.top, squad.bottom);
-    this.drawTitle();
-    this.drawPlay(playY);
+    if (this.page === 'di') {
+      const cardTop = 214;
+      const playY = H - TABBAR_H - 36 - 150;
+      const cardBottom = this.drawCard(cardTop, playY - 40);
+      const squad = { top: cardBottom + 24, bottom: playY - 24 };
+      this.drawRoom(squad.top, squad.bottom);
+      this.drawSquad(squad.top, squad.bottom);
+      this.drawTopBar();
+      this.drawFloats(squad.top, squad.bottom);
+      this.drawPlay(playY);
+    } else if (this.page === 'bay-thu') drawBayThu(this);
+    else if (this.page === 'nhiem-vu') drawQuests(this);
+    else drawShop(this);
+    if (!(this.page === 'bay-thu' && this.bt.detail)) drawTabBar(this); // trang chi tiết loài che cả thanh tab (mock 18)
     if (this.mode === 'stages') this.drawStages();
     if (this.mode === 'settings') this.drawSettings();
     if (this.mode === 'brief') this.drawBrief();
+    if (this.mode === 'gift') drawGift(this);
+    if (this.mode === 'ad') drawAd(this);
+    if (performance.now() < this.toastUntil) drawToast(this, this.toastMsg);
   }
 
   /** Nền: phòng của màn sắp chơi (I-749). Hàng trên là đồ đạc, hàng dưới nó là gầm, thảm trải chỗ đội mình đứng, còn lại là sàn. */
@@ -150,13 +180,37 @@ export class LobbyScene extends Phaser.Scene {
     if (light) this.bg.add(this.add.rectangle(0, 0, W, H, light.color, light.alpha).setOrigin(0));
   }
 
-  drawTitle() {
-    // Tên game còn tạm (I-101): "Bầy thú" theo tên đang dùng ở trang web
-    this.layer.add(this.add.text(W / 2, 60, 'Bầy thú', { ...txt(84, '#ffffff', true), stroke: '#1f2328', strokeThickness: 14 }).setOrigin(0.5, 0));
-    const won = wonSet(), total = STAGES.reduce((n, b) => n + starsOf(b, won), 0);
-    const t = this.add.text(W / 2, 178, `Vùng 1 · Bí ẩn trong khu phố · ⭐ ${total}/${STAGES.length * 3}`, { ...txt(26, '#ffffff', true), fontFamily: `${FONT}, ${EMOJI}` }).setOrigin(0.5, 0);
-    const pill = this.add.graphics().fillStyle(0x1f2328, 0.8).fillRoundedRect(W / 2 - t.width / 2 - 20, 170, t.width + 40, t.height + 16, 22);
-    this.layer.add([pill, t]);
+  /** Thanh trên (mock 4): thể lực, xu, hạt giống là số mẫu (có dấu MẪU), nút ⚙ mở Cài đặt; dưới là thanh vùng có tổng sao, chạm "Các vùng ›" mở danh sách màn.
+   *  Tên game và logo chưa có (I-101): theo mock, sảnh không có chữ tên game. */
+  drawTopBar() {
+    let x = 20;
+    x += chip(this, x, 24, `⚡ ${SAMPLE.theLuc}/${SAMPLE.theLucMax}`) + 10;
+    x += chip(this, x, 24, `🪙 ${SAMPLE.xu.toLocaleString('vi-VN')}`) + 10;
+    x += chip(this, x, 24, `🌱 ${SAMPLE.hatGiong}`) + 10;
+    stamp(this, x + 40, 56, 'MẪU', 20);
+    const gr = { x: W - 108, y: 12, w: 88, h: 88 };
+    this.layer.add(this.add.graphics().fillStyle(0x2a1a10, 1).fillCircle(gr.x + 44, gr.y + 49, 44).fillStyle(0xfffaf0, 1).fillCircle(gr.x + 44, gr.y + 44, 44).lineStyle(4, 0x2a1a10, 1).strokeCircle(gr.x + 44, gr.y + 44, 44));
+    this.layer.add(this.add.text(gr.x + 44, gr.y + 44, '⚙', { ...txt(44, '#2a1a10', true), fontFamily: `${FONT}, ${EMOJI}` }).setOrigin(0.5));
+    this.hit(gr, 'settings', () => this.setMode('settings'));
+    // Thanh vùng
+    const r = { x: 20, y: 112, w: W - 40, h: 88 };
+    this.layer.add(this.add.graphics().fillStyle(0x1f2328, 0.88).fillRoundedRect(r.x, r.y, r.w, r.h, 26).lineStyle(3, 0xffffff, 0.9).strokeRoundedRect(r.x, r.y, r.w, r.h, 26));
+    this.layer.add(this.add.text(r.x + 24, r.y + r.h / 2, `Vùng 1 · Bí ẩn trong khu phố  ⭐ ${totalStars()}/${STAGES.length * 3}`, { ...txt(25, '#ffffff', true), fontFamily: `${FONT}, ${EMOJI}` }).setOrigin(0, 0.5));
+    this.layer.add(this.add.text(r.x + r.w - 24, r.y + r.h / 2, 'Các vùng ›', txt(25, '#ffd33d', true)).setOrigin(1, 0.5));
+    this.hit(r, 'stages', () => this.setMode('stages'));
+  }
+
+  /** Hai nút nổi bên phải như nắp chai (mock 4, I-303): quà mỗi ngày có chấm đỏ, xem quảng cáo nhận thưởng. Không tự bật bảng lên. Bảng mở ra là bản mẫu. */
+  drawFloats(top: number, bottom: number) {
+    const x = W - 70, r = 46, y0 = top + 60;
+    if (bottom - top < 2 * r * 2 + 40) return;
+    ([['🎁', 0xe0523d, 'gift', '1'], ['📺', 0xf5b82e, 'ad', '']] as const).forEach(([ic, color, name, dot], i) => {
+      const y = y0 + i * (2 * r + 28);
+      this.layer.add(this.add.graphics().fillStyle(0x2a1a10, 1).fillCircle(x, y + 6, r).fillStyle(color, 1).fillCircle(x, y, r).lineStyle(5, 0xffffff, 1).strokeCircle(x, y, r));
+      this.layer.add(this.add.text(x, y, ic, { fontFamily: EMOJI, fontSize: '44px' }).setOrigin(0.5));
+      if (dot) { this.layer.add(this.add.circle(x + r - 6, y - r + 6, 16, 0xe0523d).setStrokeStyle(3, 0xffffff)); this.layer.add(this.add.text(x + r - 6, y - r + 6, dot, txt(20, '#ffffff', true)).setOrigin(0.5)); }
+      this.hit({ x: x - r - 6, y: y - r - 6, w: 2 * r + 12, h: 2 * r + 12 }, name, () => this.setMode(name));
+    });
   }
 
   /** Thẻ màn sắp chơi (I-750): tên, phòng, quân mình, địch (có trùm thì trùm đứng đầu), ván dở. Trả về đáy thẻ. */
@@ -172,7 +226,7 @@ export class LobbyScene extends Phaser.Scene {
     const name = this.add.text(x0 + pad, y, m.name, { ...txt(46, '#1f2328', true), wordWrap: { width: w - 2 * pad } });
     items.push(name);
     y += name.height + 8;
-    items.push(this.add.text(x0 + pad, y, `Phòng: ${roomName(m)}`, txt(28, '#57606a')));
+    items.push(this.add.text(x0 + pad, y, `Phòng: ${roomName(m)} · tốn ⚡${SAMPLE.tonTheLuc}`, { ...txt(28, '#57606a'), fontFamily: `${FONT}, ${EMOJI}` })); // thể lực là số mẫu (D-224)
     y += 54;
     // Địch của màn, kể cả quân tới sau (D-135); trùm đứng đầu
     items.push(this.add.text(x0 + pad, y, `Địch đang chờ · ${SIDE_NAME['ngoai-vuon']}`, txt(26, '#3d7a37', true)));
@@ -213,8 +267,9 @@ export class LobbyScene extends Phaser.Scene {
     const s = newGame(this.target);
     const mine = [...s.units.filter(u => u.side === 'trong-nha').map(u => u.sp), ...(s.reserve ?? []).filter(r => r.side === 'trong-nha').map(r => r.sp)].slice(0, 5);
     if (!mine.length || bottom - top < 150) return;
-    const size = Math.min(130, bottom - top - 70), step = Math.min(size + 6, (W - 80) / mine.length);
-    const cy = Math.min(bottom - size / 2 - 24, (top + bottom) / 2 + 30), x0 = W / 2 - ((mine.length - 1) * step) / 2;
+    const size = Math.min(130, bottom - top - 70), step = Math.min(size + 6, (W - 190) / mine.length);
+    const mid = (W - 130) / 2; // chừa bên phải cho hai nút nổi
+    const cy = Math.min(bottom - size / 2 - 24, (top + bottom) / 2 + 30), x0 = mid - ((mine.length - 1) * step) / 2;
     mine.forEach((id, i) => {
       const x = x0 + i * step;
       this.layer.add(this.add.ellipse(x, cy + size * 0.36, size * 0.86, size * 0.32, 0x1f2328, 0.7));
@@ -222,11 +277,11 @@ export class LobbyScene extends Phaser.Scene {
       this.layer.add(this.unitImage(id, x, cy, size));
     });
     if (bottom - top < size + 110) return;
-    const t = this.add.text(W / 2, cy - size / 2 - 50, `Đội của bạn · ${SIDE_NAME['trong-nha']}`, txt(26, '#ffffff', true)).setOrigin(0.5, 0);
-    this.layer.add([this.add.graphics().fillStyle(0x1f2328, 0.8).fillRoundedRect(W / 2 - t.width / 2 - 20, t.y - 8, t.width + 40, t.height + 16, 22), t]);
+    const t = this.add.text(mid, cy - size / 2 - 50, `Đội của bạn · ${SIDE_NAME['trong-nha']}`, txt(26, '#ffffff', true)).setOrigin(0.5, 0);
+    this.layer.add([this.add.graphics().fillStyle(0x1f2328, 0.8).fillRoundedRect(mid - t.width / 2 - 20, t.y - 8, t.width + 40, t.height + 16, 22), t]);
   }
 
-  /** Nút to "Chơi tiếp" ở một phần ba dưới (I-299, I-309), dưới nó là Chọn màn và Cài đặt. */
+  /** Nút to "Chơi tiếp" ở một phần ba dưới, ngay trên thanh tab (I-299, I-309, I-301). Chọn màn chuyển lên thanh vùng, Cài đặt lên nút ⚙ (mock 4). */
   drawPlay(y: number) {
     const m = this.target, saved = peekSave(m), fresh = !saved && !wonSet().size && m === STAGES[0];
     const w = W - 120, x = 60, h = 150;
@@ -242,9 +297,6 @@ export class LobbyScene extends Phaser.Scene {
       this.add.text(W / 2, y + 96, sub, txt(28, '#eafbe9', true)).setOrigin(0.5, 0)]);
     // Có ván dở thì một chạm là vào trận; lần đầu mở game (màn 1 có dắt tay) cũng vào thẳng; còn lại qua bảng trước trận, tối đa hai chạm (I-777, I-778)
     this.hit({ x, y, w, h }, 'play', () => (saved || fresh ? this.go(m) : this.openBrief(m, 'home')));
-    const bw = (w - 20) / 2, by = y + h + 34;
-    this.button({ x, y: by, w: bw, h: 104 }, '🏁 Chọn màn', 'stages', () => this.setMode('stages'));
-    this.button({ x: x + bw + 20, y: by, w: bw, h: 104 }, '⚙ Cài đặt', 'settings', () => this.setMode('settings'));
   }
 
   /** Vùng chạm vô hình; ghi chỗ vào rects cho bài thử. */

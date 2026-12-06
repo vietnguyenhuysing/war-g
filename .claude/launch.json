@@ -9,19 +9,41 @@
     {
       "name": "doc-serve",
       "runtimeExecutable": "node",
-      "runtimeArgs": ["tools/serve-doc.js", "8738"],
+      "runtimeArgs": [
+        "tools/serve-doc.js",
+        "8738"
+      ],
       "port": 8738
     },
     {
       "name": "game",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "dev", "--prefix", "game"],
+      "runtimeArgs": [
+        "run",
+        "dev",
+        "--prefix",
+        "game"
+      ],
       "port": 5173
     },
     {
       "name": "editor",
       "url": "http://localhost:5174",
       "port": 5174
+    },
+    {
+      "name": "game-2",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "game/node_modules/vite/bin/vite.js",
+        "game",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "5175",
+        "--strictPort"
+      ],
+      "port": 5175
     }
   ]
 }

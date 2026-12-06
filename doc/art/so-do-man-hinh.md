@@ -25,7 +25,7 @@ Mỗi ô là một màn hình hoặc một bảng nổi. Ô con là chỗ đi t�
 
 <!--so-do-->
 - Mở game · phase 4 · Lần đầu chạy cảnh hạ máy (I-748), lần sau vào thẳng sảnh. Cầm máy ngang thì nhắc xoay dọc (I-631). Bản có quảng cáo thì lần đầu hỏi đồng ý quảng cáo và quyền riêng tư, sau cảnh mở game (I-783, phase 8)
-  - Sảnh · đã có, bản gọn (D-191) · Tên game, dòng vùng và tổng sao, thẻ màn sắp chơi, đội mình đứng trên thảm, nút Chơi tiếp, Chọn màn, Cài đặt. Nền là phòng của màn sắp chơi. Phần lớn dần theo phase: xem phần 3
+  - Sảnh · đã có, bản đầy đủ với số mẫu (D-191, D-224) · Tên game, dòng vùng và tổng sao, thẻ màn sắp chơi, đội mình đứng trên thảm, nút Chơi tiếp, Chọn màn, Cài đặt. Nền là phòng của màn sắp chơi. Phần lớn dần theo phase: xem phần 3
     - Bảng trước trận · đã có, bản sớm (D-212); đủ ở phase 6 · Bảng trượt lên (I-302). Bản sớm: mục tiêu, luật màn (dời bảng luật D-168 ra trước trận), chọn độ khó, nút Vào trận. Phase 6 thêm cấp địch, ba sao, kỹ năng mang theo (D-091), thể lực tốn (D-090), nút Quét nhanh khi màn đã đủ 3 sao (I-778)
       - Trận · đã có · Bản đồ kéo và chụm, bản đồ thu nhỏ, gọi quân, Hoàn tác, Kết thúc lượt, lượt máy có khung cam
         - Bảng luật màn · đã có (D-168) · Vào từ bảng trước trận thì không hiện nữa (D-212); vẫn hiện khi bấm Màn sau hoặc Ván mới trong trận (I-842), và chạm dòng lượt để xem lại
@@ -57,6 +57,7 @@ Chỗ nút Chơi tiếp giữ nguyên qua mọi phase (I-300); mục mới chỉ
 | Mốc | Sảnh có thêm gì | Ý tưởng |
 |---|---|---|
 | Đã có | Tên game (tạm "Bầy thú"), dòng vùng và tổng sao, thẻ màn sắp chơi, đội mình, Chơi tiếp, Chọn màn, Cài đặt | D-191 |
+| Đã có, số mẫu (D-224) | Bố cục đầy đủ như mock 4: thanh trên thể lực, xu, hạt giống (số mẫu), nút ⚙, thanh vùng mở danh sách màn, nút nổi quà và quảng cáo, thanh tab bốn tab. Chưa có tên game to (chờ logo) | I-870 |
 | Phase 4 | Nền phòng bằng hình thật, quân làm trò khi chạm (ngủ gật khi để lâu), tên game ghép bằng đồ vật tí hon, nhạc | I-751, I-752 |
 | Phase 6 | Thanh trên: sao, xu, hạt giống, thể lực. Thanh tab dưới cùng, nút Chơi tiếp đứng ngay trên thanh tab | I-301, I-780 |
 | Phase 8 | Hai nút nổi bên phải: quà hằng ngày, xem quảng cáo nhận thưởng | I-303 |
@@ -72,7 +73,7 @@ Chỗ nút Chơi tiếp giữ nguyên qua mọi phase (I-300); mục mới chỉ
 
 ## 5. Còn để ngỏ
 
-- Thanh tab ở phase 6 nên có mấy tab. Ý cũ là năm tab: Shop, Bầy thú, Đi, Nhiệm vụ, Thêm (I-301). Ý mới là bắt đầu với ba tab Bầy thú, Đi, Nhiệm vụ; Cài đặt ở nút góc trên thay cho tab Thêm (I-780).
-- Bảng sao đặt trong tab Bầy thú (I-779) hay thành tab riêng.
+- Thanh tab ở phase 6 nên có mấy tab. Sảnh mẫu hiện dùng bốn tab như mock 4 (D-224). Ý cũ là năm tab: Shop, Bầy thú, Đi, Nhiệm vụ, Thêm (I-301). Ý mới là bắt đầu với ba tab Bầy thú, Đi, Nhiệm vụ; Cài đặt ở nút góc trên thay cho tab Thêm (I-780).
+- Bảng sao đặt trong tab Bầy thú (I-779) hay thành tab riêng. Sảnh mẫu hiện đặt trong tab Bầy thú (D-224).
 - Đã xong: bảng trước trận làm bản sớm ngày 2026-12-03 (I-778, D-212), không chờ tới phase 6.
 - Tên game và hình logo vẫn chờ chọn (I-101).

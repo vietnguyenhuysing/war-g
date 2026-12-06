@@ -15,14 +15,20 @@ Cách ghi: mỗi lần làm xong hoặc chốt một việc thì thêm dòng và
 
 **Máy đánh**
 - Máy chấm điểm "rẻ, mạnh" khi gọi quân theo một giá chuẩn cố định, để đổi giá vẹt nhỏ không làm đổi cách gọi quân ở các màn (D-218).
+- Máy biết chở quân bằng máy bay vận chuyển: quân không đi bộ tới đích (ví dụ xe bị nước chặn) thì máy bay tới đón, chở qua rồi thả; thiếu máy bay thì máy gọi thêm (D-225, I-867).
 
 **Giao diện**
 - Máy bay đang chở có hình từng con được chở dọc mép trái ô; mỗi loài được chở có một nút "⬇ Thả" kèm hình con vật; bảng thông tin máy bay ghi đang chở những ai và còn mấy chỗ (D-218).
 - Số lượt đếm tăng dần, hiện "Lượt 05/99" thay cho "Còn 95 lượt"; còn 3 lượt trở xuống thì chữ đỏ (D-220, I-862).
+- Sảnh bản đầy đủ như mock 4: trên cùng là thể lực, xu, hạt giống (số mẫu, có dấu MẪU) và nút ⚙ Cài đặt; thanh vùng có tổng sao, chạm "Các vùng ›" để chọn màn; nút nổi 🎁 quà và 📺 quảng cáo; nút Chơi tiếp nằm ngay trên thanh tab Bầy thú, Đi, Nhiệm vụ, Shop (D-224, I-870).
+- Tab Bầy thú: lưới các loài phe mình, lọc theo binh chủng, loài chưa mở có khoá và ghi màn sẽ gặp; chạm một loài để xem chỉ số và khắc chế thật (loài kỵ nhất khoanh đỏ), chuyển loài bằng mũi tên; cấp loài, nút Nâng và Bảng sao là bản mẫu (D-224, I-314 đến I-319, I-779).
+- Tab Nhiệm vụ, Shop, bảng Quà mỗi ngày và bảng Xem quảng cáo là bản mẫu để xem trước: chạm nút chỉ báo "bản mẫu", không đổi gì (D-224).
 
 **Màn chơi**
 - Màn 6: máy gọi 2 quân rẻ (chủ yếu chuột) mỗi lượt và gọi đều tới hết ván, dồn sức chiếm nhà phải giữ; trước đây chỉ gọi 1 quân nên dư tiền, quân chết dần. Thường gọi từ vòng 4, Khó từ vòng 5, Siêu khó từ vòng 6 (D-221, I-864).
 - Màn 7 bản Khó, Siêu khó có sương mù, không thấy địch đứng đâu; bản Khó còn 5 lượt; bản Siêu khó mọi quân địch tràn lên tấn công thay vì đứng giữ chỗ (D-222, I-866).
+- Màn 8: bồ câu, ngỗng không có từ đầu; vòng 2 bồ câu của mình bay vào từ mép dưới, 2 ngỗng của địch bay vào từ mép trên và chở quân địch sang bờ mình; số máy chỉnh lại cho ba bản (D-225).
+- Màn 9 thành màn thường: hai bên đủ năm binh chủng từ đầu, địch gọi được đủ năm binh chủng như người chơi; bản Thường máy gọi tự do, bản Khó máy dồn đòn, bản Siêu khó địch thêm 1 chim sẻ và đánh khôn hơn (D-226, I-868).
 
 **Hình ảnh**
 - Trang Mock dải sự kiện (bản nháp chờ duyệt): dải màu xanh dương cho phe mình, xanh lá cho phe địch khi chuyển lượt, quân tới bất ngờ, kết thúc màn, và cảnh thắng màn 6 quân nhà bay vào bốn phía dội bom (I-863, I-865).

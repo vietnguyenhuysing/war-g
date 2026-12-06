@@ -100,6 +100,8 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Số lượt đếm tăng dần kiểu "Lượt 05/99" | D-220 |
 | Màn 6: máy gọi 2 quân rẻ mỗi lượt, đều tới hết ván, dồn sức chiếm nhà | D-221 |
 | Màn 7 bản Khó, Siêu khó có sương mù; Siêu khó địch tràn lên tấn công | D-222 |
+| Máy biết chở quân bằng máy bay vận chuyển; màn 8 máy bay vận chuyển của hai bên bay vào ở vòng 2 | D-225 |
+| Màn 9 là màn thường: hai bên đủ năm binh chủng, địch gọi được mọi binh chủng | D-226 |
 | Phá điều kiện của màn thì thua ngay, nói rõ lý do | D-107 |
 | Đường cấp địch 20 vùng (Dễ / Thường / Khó): vùng 1 là 1/3/5, vùng 20 là 6/11/13 | D-108 |
 | Thứ tự mở ô bảng sao ở vùng 1: binh chủng vừa ra mắt có ô Máu ngay, ô kinh tế lùi về sau | D-109 |
@@ -125,6 +127,7 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Mở game là vào sảnh: thẻ màn sắp chơi, nút to Chơi tiếp (có ván dở thì Đánh tiếp), Chọn màn, Cài đặt (hình thử, chơi với máy hay hai người); nền là phòng của màn sắp chơi; trong trận menu ⋯ có Về sảnh | D-191 |
 | Màn 1, 2, 3 vùng 1 chơi được; chọn màn ở sảnh (trước ở menu ⋯), mỗi màn một ván lưu, thắng thì sang màn sau | D-134, D-191 |
 | Bảng trước trận: bấm Chơi tiếp (không có ván dở) hoặc chạm một màn thì hiện hình nhỏ bản đồ, Thắng khi, Thua khi, chọn độ khó, địch đang chờ, nút Vào trận | D-212 |
+| Sảnh đầy đủ: thanh trên (thể lực, xu, hạt giống là số mẫu), thanh vùng mở danh sách màn, nút ⚙, nút nổi quà và quảng cáo (mẫu), thanh tab Bầy thú (loài, chỉ số, khắc chế thật; cấp, bảng sao mẫu), Đi, Nhiệm vụ và Shop (mẫu) | D-224 |
 | Quân vào trận muộn (ví dụ sóc tới từ vòng 3 ở màn 3), đặt bằng công cụ vẽ bản đồ; lượt vừa tới chỉ đi vào chỗ đứng, vòng sau mới đi và đánh | D-135, D-194 |
 | Màn thủ giữ một nhà chỉ định (màn 6: nhà to ở ô (5, 13)); máy chỉ gọi chim sẻ từ vòng 3 ở màn 6 | D-169, D-170 |
 | Công cụ vẽ bản đồ hỏi trước khi lưu đè bản đồ đã bị sửa ở chỗ khác | D-171 |

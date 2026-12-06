@@ -195,5 +195,9 @@ export async function tapLobby(page: Page, name: string | number) {
   await settle(page);
 }
 
-/** Cảnh đang chạy: 'lobby' hay 'battle'. */
-export const activeScene = (page: Page) => page.evaluate(() => ((window as any).__game.scene.isActive('lobby') ? 'lobby' : 'battle'));
+/** Cảnh đang chạy: 'lobby' hay 'battle' (đã dựng xong ván); đang chuyển cảnh thì 'dang-mo'. */
+export const activeScene = (page: Page) => page.evaluate(() => {
+  const g = (window as any).__game;
+  if (g.scene.isActive('lobby')) return 'lobby';
+  return g.scene.isActive('battle') && g.scene.getScene('battle').s ? 'battle' : 'dang-mo'; // cảnh trận chưa dựng xong ván thì chưa tính là đã vào trận
+});
