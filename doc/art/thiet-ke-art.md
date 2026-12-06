@@ -75,7 +75,7 @@ Bố cục từng màn hình đã vẽ thử trong [Mock màn hình](../html/moc
 ### 1.3. Hướng nâng cấp giao diện
 
 - Giao diện làm từ đồ trong nhà (I-733): bảng là giấy note dán tủ lạnh, nút là nắp chai, lương thực là bánh quy, xăng là can nhựa nhỏ.
-- **Chỗ lệch hiện nay:** sảnh đã ấm và tròn (kem, nút kẹo), còn trong trận vẫn là khung tối kiểu công cụ. Hai nơi nhìn như hai game. Nên đưa chất của sảnh vào trận từng bước: nút và bảng trước, khung nền sau (I-844).
+- **Đã đồng bộ ngoài trận và trong trận (D-242, D-243):** cả Sảnh lẫn thanh trên, khay điều khiển dưới và mọi bảng nổi trong màn chơi (`Menu ⋯`, `Gọi quân`, `Kỹ năng`, `Luật màn`, `Thông tin ô`, `Kết quả trận`) đều dùng chung nền giấy kem ấm (`#f7ecd3` / `#fffaf0`), viền mực nâu (`#2a1a10`) và nút kẹo nổi khối (I-844).
 
 ## 2. Giao diện trong màn chơi
 

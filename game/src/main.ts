@@ -30,7 +30,7 @@ async function start() {
     width: W,
     height: H,
     // Bản dev để nền trắng: chỗ nào lộ trắng là giao diện bị hở
-    backgroundColor: import.meta.env.DEV ? '#ffffff' : '#1f2328',
+    backgroundColor: import.meta.env.DEV ? '#ffffff' : '#f7ecd3',
     scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
     // Tiết kiệm điện (I-643): game theo lượt không cần 60 khung mỗi giây; xin card đồ hoạ chế độ tiết kiệm
     fps: { target: FPS, limit: FPS },

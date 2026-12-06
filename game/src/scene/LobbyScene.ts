@@ -205,6 +205,7 @@ export class LobbyScene extends Phaser.Scene {
     if (this.mode === 'gift') drawGift(this);
     if (this.mode === 'ad') drawAd(this);
     if (performance.now() < this.toastUntil) drawToast(this, this.toastMsg);
+    (this.input as unknown as { preUpdate?: () => void }).preUpdate?.();
   }
 
   /** Nền: phòng của màn sắp chơi (I-749). Hàng trên là đồ đạc, hàng dưới nó là gầm, thảm trải chỗ đội mình đứng, còn lại là sàn. */

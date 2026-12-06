@@ -61,6 +61,10 @@ export const EMOJI = '"Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji",
 export const COLOR: Record<Side, number> = { 'trong-nha': 0x3d7be0, 'ngoai-vuon': 0x4f9d47 };
 const TINT: Record<Side, number> = { 'trong-nha': 0xb9d1f5, 'ngoai-vuon': 0xbfe3b9 };
 export const TERRAIN_COLOR = { san: 0xe8e0cc, tham: 0xd59a8f, gam: 0x8b7b66, dodac: 0x6d5338, nuoc: 0x86bfe0 } as const;
+// Bảng màu giấy kem & viền mực nâu đồng bộ với Sảnh (I-844, mock 7 đến 13)
+const UI_INK = 0x2a1a10, UI_PAPER = 0xf7ecd3, UI_CREAM = 0xfffaf0, UI_NOTE = 0xfff4bd, UI_PEACH = 0xffe8cc, UI_DISABLED = 0xe5d8be;
+const UI_GOLD = 0xf5c542, UI_GREEN = 0x2ea043, UI_GREEN_DK = 0x1a7f37, UI_RED = 0xe0523d, UI_RED_DK = 0xb03220, UI_PURPLE = 0x7c4dff;
+const UI_INK_S = '#2a1a10', UI_SUB_S = '#6e5d46', UI_DIS_S = '#98876c';
 
 type Mode =
   | { k: 'idle' }
@@ -841,7 +845,7 @@ export class BattleScene extends Phaser.Scene {
     this.mini = { x, y, x0: x, y0: y, k, w, h };
     const c = this.add2(this.add.container(0, 0));
     this.miniBox = c;
-    c.add(this.add.rectangle(x - 4, y - 4, w + 8, h + 8, 0x0d1117, 0.85).setOrigin(0).setStrokeStyle(2, 0x8b949e).setInteractive());
+    c.add(this.add.rectangle(x - 5, y - 5, w + 10, h + 10, UI_CREAM, 0.96).setOrigin(0).setStrokeStyle(3, UI_INK).setInteractive());
     const g = this.add.graphics();
     c.add(g);
     for (let ty = 0; ty < s.h; ty++) for (let tx = 0; tx < s.w; tx++) {
@@ -945,35 +949,85 @@ export class BattleScene extends Phaser.Scene {
       if (this.endFxFor !== this.s) this.startEndFx(); // dải kết thúc màn, cảnh thắng màn 6 (I-863, I-865), xong mới hiện bảng
       else if (this.endFxDone) this.drawWin();
     }
+    (this.input as unknown as { preUpdate?: () => void }).preUpdate?.(); // đưa nút mới vào danh sách nhận chạm ngay lập tức, không trễ nhịp 30 FPS
   }
 
   add2<T extends Phaser.GameObjects.GameObject>(o: T): T { this.layer.add(o); return o; }
   addB<T extends Phaser.GameObjects.GameObject>(o: T): T { this.board.add(o); return o; }
 
+  /** Hộp nền giấy viền mực hai lớp (không bị cựa 1px ở cạnh bo góc trên WebGL). */
+  uiBox(x: number, y: number, w: number, h: number, round: number, fill: number, border = 4, shadow = 5, lip?: number) {
+    const g = this.add2(this.add.graphics());
+    if (shadow > 0) g.fillStyle(UI_INK, 1).fillRoundedRect(x, y + shadow, w, h, round);
+    g.fillStyle(UI_INK, 1).fillRoundedRect(x, y, w, h, round);
+    const ir = Math.max(4, round - border);
+    if (lip !== undefined) {
+      g.fillStyle(lip, 1).fillRoundedRect(x + border, y + border, w - 2 * border, h - 2 * border, ir);
+      g.fillStyle(fill, 1).fillRoundedRect(x + border, y + border, w - 2 * border, h - 2 * border - 6, ir);
+    } else {
+      g.fillStyle(fill, 1).fillRoundedRect(x + border, y + border, w - 2 * border, h - 2 * border, ir);
+    }
+    return g;
+  }
+
   drawTop() {
-    const s = this.s, side = s.side;
-    const bg = 0x1f2328;
-    this.add2(this.add.rectangle(0, 0, W, BY, bg).setOrigin(0));
-    this.add2(this.add.rectangle(0, BY, BX, VH, bg).setOrigin(0));
-    this.add2(this.add.rectangle(BX + VW, BY, W - BX - VW, VH, bg).setOrigin(0));
-    this.add2(this.add.rectangle(0, BY + VH, W, H - BY - VH, bg).setOrigin(0));
-    this.add2(this.add.rectangle(0, 0, W, BY - 8, 0x2b3138).setOrigin(0));
-    this.add2(this.add.rectangle(16, 16, 18, 72, COLOR[side]).setOrigin(0));
+    const s = this.s, side = s.side, isAi = this.mode.k === 'ai';
+    // Khung bao quanh bản đồ và khay dưới: nền giấy ấm thay cho khung đen công cụ (I-844)
+    this.add2(this.add.rectangle(0, 0, W, BY, isAi ? UI_PEACH : UI_CREAM).setOrigin(0));
+    this.add2(this.add.rectangle(0, BY, BX, VH, UI_PAPER).setOrigin(0));
+    this.add2(this.add.rectangle(BX + VW, BY, W - BX - VW, VH, UI_PAPER).setOrigin(0));
+    this.add2(this.add.rectangle(0, BY + VH, W, H - BY - VH, isAi ? 0xfff1e0 : UI_PAPER).setOrigin(0));
+    // Viền mực ngăn thanh trên, khung bản đồ và khay điều khiển dưới
+    this.add2(this.add.rectangle(0, BY - 5, W, 5, UI_INK).setOrigin(0));
+    this.add2(this.add.rectangle(0, BY + VH, W, 5, UI_INK).setOrigin(0));
+    this.add2(this.add.rectangle(BX - 3, BY, 3, VH, UI_INK).setOrigin(0));
+    this.add2(this.add.rectangle(BX + VW, BY, 3, VH, UI_INK).setOrigin(0));
+    if (isAi) this.add2(this.add.rectangle(BX + 2, BY + 2, VW - 4, VH - 4).setOrigin(0).setStrokeStyle(5, 0xf08a24));
+
+    // Dải màu phe bo tròn bên trái thanh trên
+    this.uiBox(14, 16, 20, 74, 10, COLOR[side], 3, 0);
     const brief = this.brief;
-    this.add2(this.add.text(46, 12, (side === this.aiSide ? `Máy: ${SIDE_NAME[side]}` : `Lượt của ${SIDE_NAME[side]}`) + (brief ? ' 📜' : ''), { ...txt(32, '#ffffff', true), fontFamily: `${FONT}, ${EMOJI}` }));
-    if (brief) this.add2(this.add.rectangle(0, 0, W * 0.55, BY - 8, 0x000000, 0).setOrigin(0).setInteractive().on('pointerup', () => { // chạm vào đây để xem lại luật của màn (D-168)
+    this.add2(this.add.text(44, 14, (side === this.aiSide ? `Máy: ${SIDE_NAME[side]}` : `Lượt của ${SIDE_NAME[side]}`) + (brief ? ' 📜' : ''), {
+      ...txt(30, UI_INK_S, true), fontFamily: `${FONT}, ${EMOJI}`,
+    }));
+    if (brief) this.add2(this.add.rectangle(0, 0, W * 0.52, BY - 6, 0x000000, 0).setOrigin(0).setInteractive().on('pointerup', () => { // chạm vào đây để xem lại luật của màn (D-168)
       if (this.s.winner || this.mode.k === 'ai' || this.mode.k === 'handoff' || this.slide) return;
       this.rulesCard = true; this.redraw();
     }));
     const left = roundsLeft(s);
-    if (this.mode.k === 'ai') this.add2(this.add.text(46, 56, '🤖 Máy đang chơi…', { ...txt(28, '#ffd33d', true), fontFamily: `${FONT}, ${EMOJI}` }));
-    else this.add2(this.add.text(46, 56, `Lượt ${String(s.round).padStart(2, '0')}/${String(s.turnLimit).padStart(2, '0')}${s.fog ? ' · có sương mù' : ''}`, txt(28, left <= 3 ? '#ff8a80' : '#c9d1d9'))); // đếm tăng dần kiểu 01/99 (D-220, thay D-106); còn ít lượt thì đỏ. Biểu tượng sương mù không có trong phông emoji của nhiều máy nên ghi chữ
-    const rx = W - BX - 88 - 14;
-    const own = this.viewer; // tài nguyên luôn là của người chơi; chơi với máy thì không bao giờ hiện của máy (D-181)
-    this.add2(this.add.text(rx, 12, `🌾 ${s.food[own].toLocaleString('vi-VN')}`, { ...txt(32, '#ffe08a', true), fontFamily: EMOJI }).setOrigin(1, 0));
-    this.add2(this.add.text(rx, 56, `⛽ ${s.fuel[own]}/${fuelMax(s, own)}`, { ...txt(28, '#c9d1d9'), fontFamily: EMOJI }).setOrigin(1, 0));
-    // Việc ít dùng (ván mới, bản đồ thu nhỏ) gom vào menu ⋯, không để cạnh nút chính
-    this.button(W - BX - 88, 8, 88, 88, '⋯', () => { if (this.mode.k === 'action' || this.mode.k === 'target') this.cancelMove(); this.setMode({ k: 'menu' }); }, { size: 40, enabled: this.mode.k !== 'handoff' && this.mode.k !== 'ai' && !this.s.winner });
+    if (isAi) this.add2(this.add.text(44, 56, '🤖 Máy đang chơi…', { ...txt(25, '#c25e00', true), fontFamily: `${FONT}, ${EMOJI}` }));
+    else this.add2(this.add.text(44, 56, `Lượt ${String(s.round).padStart(2, '0')}/${String(s.turnLimit).padStart(2, '0')}${s.fog ? ' · sương mù' : ''}`, txt(25, left <= 3 ? '#c0392b' : UI_SUB_S, true)));
+
+    // Hai viên tài nguyên (lương thực, xăng) kiểu chip giấy kem & nút ⋯ kiểu nắp chai
+    const own = this.viewer; // tài nguyên luôn là của người chơi (D-181)
+    const rx = W - BX - 88 - 12;
+    const foodStr = `🌾 ${s.food[own].toLocaleString('vi-VN')}`;
+    const fuelStr = `⛽ ${s.fuel[own]}/${fuelMax(s, own)}`;
+    const ft = this.add.text(0, 0, foodStr, { ...txt(24, UI_INK_S, true), fontFamily: `${FONT}, ${EMOJI}` });
+    const ut = this.add.text(0, 0, fuelStr, { ...txt(22, UI_INK_S, true), fontFamily: `${FONT}, ${EMOJI}` });
+    const cw = Math.max(ft.width, ut.width) + 28;
+    this.uiBox(rx - cw, 10, cw, 42, 21, UI_NOTE, 3, 2);
+    ft.setPosition(rx - cw / 2, 31).setOrigin(0.5);
+    this.add2(ft);
+    this.uiBox(rx - cw, 56, cw, 40, 20, UI_CREAM, 3, 2);
+    ut.setPosition(rx - cw / 2, 76).setOrigin(0.5);
+    this.add2(ut);
+
+    // Nút ⋯ kiểu nắp chai ở góc trên phải
+    const moreEn = this.mode.k !== 'handoff' && this.mode.k !== 'ai' && !this.s.winner;
+    const mx = W - BX - 44, my = 52, mr = 41;
+    const mg = this.add2(this.add.graphics());
+    mg.fillStyle(UI_INK, 1).fillCircle(mx, my + (moreEn ? 4 : 2), mr);
+    mg.fillStyle(UI_INK, 1).fillCircle(mx, my, mr);
+    mg.fillStyle(moreEn ? UI_CREAM : UI_DISABLED, 1).fillCircle(mx, my, mr - 4);
+    this.add2(this.add.text(mx, my - 2, '⋯', txt(40, moreEn ? UI_INK_S : UI_DIS_S, true)).setOrigin(0.5));
+    const hitMore = this.add2(this.add.rectangle(W - BX - 88, 8, 88, 88, 0, 0).setOrigin(0));
+    if (moreEn) hitMore.setInteractive().on('pointerup', (_p: unknown, _x: unknown, _y: unknown, e: Phaser.Types.Input.EventData) => {
+      e?.stopPropagation();
+      if (this.slide || performance.now() < this.swallowUntil) return;
+      if (this.mode.k === 'action' || this.mode.k === 'target') this.cancelMove();
+      this.setMode({ k: 'menu' });
+    });
   }
 
   tileXY(x: number, y: number) { return { px: x * TILE, py: y * TILE }; }
@@ -1381,22 +1435,44 @@ export class BattleScene extends Phaser.Scene {
   }
 
   drawInfo() {
-    const y0 = BY + VH + GAP;
+    const y0 = BY + VH + GAP + 3;
+    const h = INFO_H - 4;
     const g = this.guide;
-    const box = this.add2(this.add.rectangle(BX, y0, VW, INFO_H, 0x2b3138).setOrigin(0));
-    if (!g && this.confirmEnd && this.mode.k === 'idle' && !this.s.winner) box.setStrokeStyle(3, 0xffd33d).setInteractive().on('pointerup', () => { if (!this.dragged) this.lookNext(); }); // viền vàng: chạm được
-    this.add2(this.add.text(BX + 14, y0 + 10, (g ? this.guideText(g) : '') || this.info ||'Chạm quân của mình để đi, chạm nhà gọi quân để gọi quân. Giữ ngón tay 1 giây trên ô để xem thông tin.', {
-      ...txt(27, '#e6edf3'), wordWrap: { width: VW - 28 }, lineSpacing: 4, maxLines: 3,
-    }));
+    const isNudge = !g && this.confirmEnd && this.mode.k === 'idle' && !this.s.winner;
+    const isTarget = this.mode.k === 'target';
+    const fill = g || isNudge ? UI_NOTE : isTarget ? 0xfff0e6 : this.mode.k === 'ai' ? UI_PEACH : UI_CREAM;
+    const accent = g || isNudge ? UI_GOLD : isTarget ? UI_RED : COLOR[this.s.side];
+    this.uiBox(BX, y0, VW, h, 18, fill, isNudge ? 4 : 3, 3);
+    // Thanh màu dọc bên trái thẻ thông tin giúp mắt phân biệt ngay lời nhắc, dự báo đòn hay hướng dẫn thường
+    this.add2(this.add.graphics().fillStyle(accent, 1).fillRoundedRect(BX + 12, y0 + 14, 8, h - 28, 4));
+    if (isNudge) {
+      this.add2(this.add.rectangle(BX, y0, VW, h, 0, 0).setOrigin(0).setInteractive().on('pointerup', () => { if (!this.dragged) this.lookNext(); }));
+    }
+    const msg = (g ? this.guideText(g) : '') || this.info || 'Chạm quân mình để đi, chạm nhà gọi quân để mua thêm. Giữ 1 giây trên ô để xem chi tiết.';
+    this.add2(this.add.text(BX + 30, y0 + h / 2, msg, {
+      ...txt(25, UI_INK_S, !!(g || isNudge || isTarget)),
+      fontFamily: `${FONT}, ${EMOJI}`,
+      wordWrap: { width: VW - 44 },
+      lineSpacing: 4,
+      maxLines: 3,
+    }).setOrigin(0, 0.5));
   }
 
-  button(x: number, y: number, w: number, h: number, label: string, cb: () => void, opts: { color?: number; enabled?: boolean; size?: number } = {}) {
-    const en = opts.enabled ?? true;
-    const r = this.add2(this.add.rectangle(x, y, w, h, en ? opts.color ?? 0x3b444f : 0x2a2f36).setOrigin(0).setStrokeStyle(2, 0x56606b));
-    this.add2(this.add.text(x + w / 2, y + h / 2, label, { ...txt(opts.size ?? 26, en ? '#ffffff' : '#6e7681', true), fontFamily: `${FONT}, ${EMOJI}`, align: 'center' }).setOrigin(0.5));
+  button(x: number, y: number, w: number, h: number, label: string, cb: () => void, opts: { color?: number; lip?: number; textColor?: string; enabled?: boolean; size?: number; round?: number; plainFont?: boolean } = {}) {
+    const en = opts.enabled ?? true, round = opts.round ?? 22;
+    const fill = en ? (opts.color ?? UI_CREAM) : UI_DISABLED;
+    const darkFill = en && (fill === UI_GREEN || fill === UI_RED || fill === UI_PURPLE || fill === 0xb62324 || fill === 0x238636 || fill === 0x6e40c9 || fill === 0x9e2a2b);
+    const tCol = en ? (opts.textColor ?? (darkFill ? '#ffffff' : UI_INK_S)) : UI_DIS_S;
+    this.uiBox(x, y, w, h - 4, round, fill, 4, en ? 4 : 2, en ? opts.lip : undefined);
+    this.add2(this.add.text(x + w / 2, y + (h - 4) / 2, label, {
+      ...txt(opts.size ?? 26, tCol, true),
+      fontFamily: opts.plainFont ? FONT : `${FONT}, ${EMOJI}`,
+      align: 'center',
+    }).setOrigin(0.5));
+    const r = this.add2(this.add.rectangle(x, y, w, h, 0, 0).setOrigin(0));
     if (en) r.setInteractive().on('pointerup', (_p: unknown, _x: unknown, _y: unknown, e: Phaser.Types.Input.EventData) => {
       e?.stopPropagation();
-      if (this.slide || performance.now() < this.swallowUntil) return; // quân đang đi, hoặc đây là lần chạm bỏ qua hiệu ứng
+      if (this.slide || performance.now() < this.swallowUntil) return;
       cb();
     });
     return r;
@@ -1404,49 +1480,103 @@ export class BattleScene extends Phaser.Scene {
 
   drawButtons() {
     const y = H - BTN_H - GAP, m = this.mode;
-    const row = (items: [string, () => void, number?][]) => {
+    const row = (items: [string, () => void, number?, string?, number?][]) => {
       const gap = 12, w = (VW - gap * (items.length - 1)) / items.length;
-      items.forEach(([label, cb, color], i) => this.button(BX + i * (w + gap), y, w, BTN_H, label, cb, { color: color ?? 0x30363d, size: items.length > 3 ? 26 : 28 }));
+      items.forEach(([label, cb, color, textColor, lip], i) =>
+        this.button(BX + i * (w + gap), y, w, BTN_H, label, cb, {
+          color: color ?? UI_CREAM,
+          textColor,
+          lip,
+          size: items.length > 3 ? 25 : 28,
+        }));
     };
     if (m.k === 'action') return row(this.actionItems(m.u));
-    if (m.k === 'drop') return row([['← Quay lại', () => this.backToAction(m.u)]]);
-    if (m.k === 'skillPick') return row([['← Quay lại', () => { this.info = ''; this.setMode({ k: 'skills' }); }]]);
+    if (m.k === 'drop') return row([['← Quay lại', () => this.backToAction(m.u), UI_CREAM, UI_INK_S]]);
+    if (m.k === 'skillPick') return row([['← Quay lại', () => { this.info = ''; this.setMode({ k: 'skills' }); }, UI_CREAM, UI_INK_S]]);
     if (m.k === 'target') {
-      const items: [string, () => void, number?][] = this.guide ? [] : [['← Quay lại', () => this.backToAction(m.u)]]; // dắt tay: chỉ còn nút Đánh (D-159)
-      if (m.pick) { const t = m.pick; items.push(['⚔ Đánh!', () => this.doAttack(m.u, t), 0xb62324]); }
+      const items: [string, () => void, number?, string?, number?][] = this.guide ? [] : [['← Quay lại', () => this.backToAction(m.u), UI_CREAM, UI_INK_S]];
+      if (m.pick) { const t = m.pick; items.push(['⚔ Đánh!', () => this.doAttack(m.u, t), UI_RED, '#ffffff', UI_RED_DK]); }
       return row(items);
     }
-    const busy = m.k === 'handoff' || m.k === 'ai' || !!this.s.winner || !!this.guide; // đang dắt tay thì làm theo bàn tay chỉ, chưa kết thúc lượt
-    this.button(BX, y, 150, BTN_H, '↶ Hoàn tác', () => this.doUndo(), { enabled: !busy && (this.undo.length > 0 || !!this.pendingUndo), size: 26 });
-    this.button(BX + 162, y, 88, BTN_H, '⚠', () => this.toggleThreat(), { color: this.threatOn ? 0x9e2a2b : 0x30363d, enabled: !busy, size: 40 }); // bật tắt vùng nguy hiểm của địch (I-660)
-    const sk = this.mySkills().length > 0, ex = sk ? 100 : 0; // nút ✨ kỹ năng mang theo (D-235): sáng tím khi còn kỹ năng chủ động dùng được
-    if (sk) this.button(BX + 262, y, 88, BTN_H, '✨', () => this.setMode({ k: 'skills' }), { color: this.mySkills().some(k => k.active && this.skillUsable(k.id)) ? 0x6e40c9 : 0x30363d, enabled: !busy, size: 40 });
-    this.button(BX + 262 + ex, y, VW - 262 - ex, BTN_H, 'Kết thúc lượt ▶', () => this.endTurn(), { color: 0x238636, enabled: !busy, size: 30 });
+    const busy = m.k === 'handoff' || m.k === 'ai' || !!this.s.winner || !!this.guide;
+    this.button(BX, y, 150, BTN_H, '↶ Hoàn tác', () => this.doUndo(), {
+      color: UI_CREAM,
+      enabled: !busy && (this.undo.length > 0 || !!this.pendingUndo),
+      size: 24,
+      plainFont: true,
+    });
+
+    // Nút ⚠ vùng nguy hiểm: vẽ biểu tượng tam giác cảnh báo bằng vector sắc nét thay vì emoji nhạt màu
+    const thEn = !busy;
+    this.uiBox(BX + 162, y, 88, BTN_H - 4, 22, thEn ? (this.threatOn ? UI_RED : UI_CREAM) : UI_DISABLED, 4, thEn ? 4 : 2, thEn && this.threatOn ? UI_RED_DK : undefined);
+    const tg = this.add2(this.add.graphics());
+    const tx = BX + 162 + 44, ty = y + (BTN_H - 4) / 2;
+    const triFill = !thEn ? 0xbdb097 : this.threatOn ? UI_GOLD : 0xf59e0b;
+    const triStroke = !thEn ? 0x8f8068 : UI_INK;
+    tg.fillStyle(triStroke, 1).fillTriangle(tx, ty - 23, tx - 25, ty + 20, tx + 25, ty + 20);
+    tg.fillStyle(triFill, 1).fillTriangle(tx, ty - 17, tx - 19, ty + 16, tx + 19, ty + 16);
+    this.add2(this.add.text(tx, ty + 3, '!', txt(26, !thEn ? UI_DIS_S : UI_INK_S, true)).setOrigin(0.5));
+    const hitThreat = this.add2(this.add.rectangle(BX + 162, y, 88, BTN_H, 0, 0).setOrigin(0));
+    if (thEn) hitThreat.setInteractive().on('pointerup', (_p: unknown, _x: unknown, _y: unknown, e: Phaser.Types.Input.EventData) => {
+      e?.stopPropagation();
+      if (this.slide || performance.now() < this.swallowUntil) return;
+      this.toggleThreat();
+    });
+
+    const sk = this.mySkills().length > 0, ex = sk ? 100 : 0;
+    if (sk) {
+      const ready = this.mySkills().some(k => k.active && this.skillUsable(k.id));
+      this.button(BX + 262, y, 88, BTN_H, '✨', () => this.setMode({ k: 'skills' }), {
+        color: ready ? UI_PURPLE : 0xf3ebff,
+        textColor: ready ? '#ffffff' : UI_INK_S,
+        enabled: !busy,
+        size: 36,
+      });
+    }
+
+    // Nút Kết thúc lượt kiểu kẹo nổi (dùng ▸ thuần chữ để không bị Windows đổi thành emoji ô vuông xanh ▶️)
+    const endX = BX + 262 + ex, endW = VW - 262 - ex;
+    this.button(
+      endX,
+      y,
+      endW,
+      BTN_H,
+      this.confirmEnd ? 'Chuyển lượt  ▸' : 'Kết thúc lượt  ▸',
+      () => this.endTurn(),
+      {
+        color: this.confirmEnd ? UI_GOLD : UI_GREEN,
+        lip: this.confirmEnd ? 0xd49b1a : UI_GREEN_DK,
+        textColor: this.confirmEnd ? UI_INK_S : '#ffffff',
+        enabled: !busy,
+        size: 29,
+        plainFont: true,
+      },
+    );
   }
 
   // ---------- menu ----------
-  actionItems(u: Unit): [string, () => void, number?][] {
-    const items: [string, () => void, number?][] = [];
+  actionItems(u: Unit): [string, () => void, number?, string?, number?][] {
+    const items: [string, () => void, number?, string?, number?][] = [];
     const targets = attackTargets(this.s, u);
-    if (targets.length) items.push(['⚔ Đánh', () => this.startTarget(u, targets), 0xb62324]);
+    if (targets.length) items.push(['⚔ Đánh', () => this.startTarget(u, targets), UI_RED, '#ffffff', UI_RED_DK]);
     if (targets.length && this.guide) return items; // dắt tay: chỉ còn nút Đánh (D-159)
     const b = canCapture(this.s, u);
     if (b) items.push([`🚩 Chiếm`, () => {
       this.commit(() => capture(this.s, u), true);
       const c = this.captureOf(b); // chiếm dở: báo luôn còn mấy lượt (D-217)
       if (c && this.s.side === u.side) { this.info = `${this.info.replace(/\.?$/, '.')} Đứng thêm ${c.turns} lượt nữa là xong.`; this.redraw(); }
-    }, 0x9a6700]);
-    const pick = new Map<string, number>(); // chở nhiều đơn vị (D-218): mỗi loài một nút Thả theo thứ tự lên máy bay; loài có nhiều đội thì thả đội còn nhiều máu nhất trước
+    }, UI_GOLD, UI_INK_S]);
+    const pick = new Map<string, number>();
     (u.cargo ?? []).forEach((c, i) => { const j = pick.get(c.sp); if (j === undefined || c.hp > u.cargo![j].hp) pick.set(c.sp, i); });
     for (const i of pick.values()) {
       const c = u.cargo![i];
       const drops = dropTiles(this.s, u, i);
       if (!drops.length) continue;
       const label = (u.cargo?.length ?? 0) > 1 ? `⬇ Thả ${sp(c).icon}` : '⬇ Thả';
-      items.push([label, () => { this.info = `Chạm ô xanh lá để thả ${sp(c).name} xuống.`; this.setMode({ k: 'drop', u, tiles: drops, i }); }, 0x1a7f37]);
+      items.push([label, () => { this.info = `Chạm ô xanh lá để thả ${sp(c).name} xuống.`; this.setMode({ k: 'drop', u, tiles: drops, i }); }, UI_GREEN, '#ffffff', UI_GREEN_DK]);
     }
-    items.push(['✋ Chờ', () => { this.commit(() => wait(this.s, u), true); this.info = ''; this.redraw(); }]);
-    if (this.pendingUndo) items.push(['✕ Huỷ', () => this.cancelMove()]); // sương mù: đi rồi thấy thêm địch thì không huỷ được (I-672)
+    items.push(['✋ Chờ', () => { this.commit(() => wait(this.s, u), true); this.info = ''; this.redraw(); }, UI_CREAM, UI_INK_S]);
+    if (this.pendingUndo) items.push(['✕ Huỷ', () => this.cancelMove(), 0xfff0ed, '#c0392b']);
     return items;
   }
 
@@ -1456,21 +1586,31 @@ export class BattleScene extends Phaser.Scene {
   }
 
   drawMenu() {
-    this.add2(this.add.rectangle(0, 0, W, H, 0x000000, 0.6).setOrigin(0).setInteractive().on('pointerup', () => this.setMode({ k: 'idle' })));
-    const items: [string, () => void, number?][] = [
-      [this.miniShown ? '🗺 Ẩn bản đồ thu nhỏ' : '🗺 Hiện bản đồ thu nhỏ', () => {
+    this.add2(this.add.rectangle(0, 0, W, H, 0x180e06, 0.58).setOrigin(0).setInteractive().on('pointerup', () => this.setMode({ k: 'idle' })));
+    const items: [string, () => void, number?, string?][] = [
+      [this.miniShown ? '🗺️ Ẩn bản đồ thu nhỏ' : '🗺️ Hiện bản đồ thu nhỏ', () => {
         this.miniShown = !this.miniShown;
         try { localStorage.setItem(MINI_SHOW_KEY, this.miniShown ? '1' : '0'); } catch { /* bỏ qua */ }
         this.setMode({ k: 'idle' });
       }],
-      [this.aiSide ? '👥 Chuyển sang chơi 2 người' : '🤖 Chơi với máy', () => this.setAiSide(this.aiSide ? null : 'ngoai-vuon')],
+      [this.aiSide ? '⚔ Chuyển sang chơi 2 người' : '🤖 Chuyển sang chơi với máy', () => this.setAiSide(this.aiSide ? null : 'ngoai-vuon')],
       ['🏠 Về sảnh (chọn màn, cài đặt)', () => this.toLobby()],
-      [this.confirmNewGame ? '↺ Chạm lần nữa: bỏ ván này' : '↺ Ván mới', () => this.confirmNew(), 0x6e2b2b],
-      ['Đóng', () => this.setMode({ k: 'idle' })],
+      [this.confirmNewGame ? '↺ Chạm lần nữa: bỏ ván này' : '↺ Bỏ ván, chơi lại từ đầu', () => this.confirmNew(), this.confirmNewGame ? UI_RED : 0xfde8e4, this.confirmNewGame ? '#ffffff' : '#b42318'],
+      ['Đóng', () => this.setMode({ k: 'idle' }), UI_GOLD, UI_INK_S],
     ];
-    const top = H - BTN_H - GAP - items.length * (BTN_H + 12) - 40; // menu mọc từ dưới lên, gần ngón cái
-    this.add2(this.add.rectangle(BX, top - 20, VW, items.length * (BTN_H + 12) + 28, 0x22272e).setOrigin(0).setStrokeStyle(2, 0x56606b).setInteractive());
-    items.forEach(([label, cb, color], i) => this.button(BX + 16, top + i * (BTN_H + 12), VW - 32, BTN_H, label, cb, { color: color ?? 0x30363d, size: 30 }));
+    // Giữ nguyên toạ độ top của 5 nút để tương thích mọi bài thử (tapMenu), mở rộng đầu bảng thêm tiêu đề Tạm dừng
+    const top = H - BTN_H - GAP - items.length * (BTN_H + 12) - 40;
+    const panelTop = top - 82, panelH = items.length * (BTN_H + 12) + 98;
+    this.uiBox(BX, panelTop, VW, panelH, 28, UI_PAPER, 5, 8);
+    this.add2(this.add.rectangle(BX, panelTop, VW, panelH, 0, 0).setOrigin(0).setInteractive());
+    const stg = BattleScene.startMap?.stage ? `Màn ${BattleScene.startMap.stage} · ` : '';
+    this.add2(this.add.text(W / 2, panelTop + 22, `⏸ Tạm dừng · ${stg}Lượt ${String(this.s.round).padStart(2, '0')}`, { ...txt(27, UI_INK_S, true), fontFamily: `${FONT}, ${EMOJI}` }).setOrigin(0.5, 0));
+    items.forEach(([label, cb, color, textColor], i) => this.button(BX + 20, top + i * (BTN_H + 12), VW - 40, BTN_H, label, cb, {
+      color: color ?? UI_CREAM,
+      textColor,
+      size: 27,
+      round: 20,
+    }));
   }
 
   // ---------- kỹ năng mang theo (D-091, D-235) ----------
@@ -1493,23 +1633,24 @@ export class BattleScene extends Phaser.Scene {
 
   drawSkills() {
     const s = this.s, list = this.mySkills(), rowH = 150, gap = 12;
-    this.add2(this.add.rectangle(0, 0, W, H, 0x000000, 0.6).setOrigin(0).setInteractive().on('pointerup', () => this.setMode({ k: 'idle' })));
-    const ph = 76 + list.length * (rowH + gap) + BTN_H + 24;
+    this.add2(this.add.rectangle(0, 0, W, H, 0x180e06, 0.58).setOrigin(0).setInteractive().on('pointerup', () => this.setMode({ k: 'idle' })));
+    const ph = 82 + list.length * (rowH + gap) + BTN_H + 28;
     const top = Math.max(BY, H - BTN_H - GAP - ph - 20);
-    this.add2(this.add.rectangle(BX, top, VW, ph, 0x22272e).setOrigin(0).setStrokeStyle(3, 0xa371f7).setInteractive());
-    this.add2(this.add.text(W / 2, top + 18, '✨ Kỹ năng mang theo', { ...txt(32, '#ffffff', true), fontFamily: `${FONT}, ${EMOJI}` }).setOrigin(0.5, 0));
+    this.uiBox(BX, top, VW, ph, 28, UI_PAPER, 5, 8);
+    this.add2(this.add.rectangle(BX, top, VW, ph, 0, 0).setOrigin(0).setInteractive());
+    this.add2(this.add.text(W / 2, top + 20, '✨ Kỹ năng mang theo', { ...txt(30, UI_INK_S, true), fontFamily: `${FONT}, ${EMOJI}` }).setOrigin(0.5, 0));
     list.forEach((k, i) => {
-      const y = top + 76 + i * (rowH + gap), used = !!s.skillUsed?.includes(k.id);
-      this.add2(this.add.rectangle(BX + 16, y, VW - 32, rowH, 0x30363d).setOrigin(0));
-      this.add2(this.add.text(BX + 32, y + 12, k.name, txt(28, used ? '#8b949e' : '#ffffff', true)));
-      this.add2(this.add.text(BX + 32, y + 52, k.text, { ...txt(22, '#c9d1d9'), wordWrap: { width: VW - 32 - 230 }, lineSpacing: 2, maxLines: 3 }));
-      const bx = BX + VW - 16 - 190, by = y + (rowH - 88) / 2;
-      if (!k.active) this.add2(this.add.text(bx + 95, y + rowH / 2, 'Luôn có', txt(24, '#7ee787', true)).setOrigin(0.5));
-      else if (used) this.add2(this.add.text(bx + 95, y + rowH / 2, 'Đã dùng', txt(24, '#8b949e', true)).setOrigin(0.5));
-      else if (this.skillWhy(k.id)) this.add2(this.add.text(bx + 95, y + rowH / 2, this.skillWhy(k.id), { ...txt(21, '#8b949e', true), align: 'center', wordWrap: { width: 180 } }).setOrigin(0.5));
-      else this.button(bx, by, 190, 88, 'Dùng', () => this.startSkill(k.id), { color: 0x6e40c9, size: 28 }).setName(`ky-nang-${k.id}`);
+      const y = top + 80 + i * (rowH + gap), used = !!s.skillUsed?.includes(k.id);
+      this.uiBox(BX + 18, y, VW - 36, rowH, 20, used ? UI_DISABLED : UI_CREAM, 3, 2);
+      this.add2(this.add.text(BX + 36, y + 14, k.name, txt(27, used ? UI_SUB_S : UI_INK_S, true)));
+      this.add2(this.add.text(BX + 36, y + 52, k.text, { ...txt(21, UI_SUB_S), wordWrap: { width: VW - 36 - 230 }, lineSpacing: 3, maxLines: 3 }));
+      const bx = BX + VW - 18 - 190, by = y + (rowH - 88) / 2;
+      if (!k.active) this.add2(this.add.text(bx + 95, y + rowH / 2, '✓ Luôn có', txt(23, '#1a7f37', true)).setOrigin(0.5));
+      else if (used) this.add2(this.add.text(bx + 95, y + rowH / 2, 'Đã dùng', txt(23, UI_SUB_S, true)).setOrigin(0.5));
+      else if (this.skillWhy(k.id)) this.add2(this.add.text(bx + 95, y + rowH / 2, this.skillWhy(k.id), { ...txt(20, UI_SUB_S, true), align: 'center', wordWrap: { width: 180 } }).setOrigin(0.5));
+      else this.button(bx, by, 190, 88, 'Dùng', () => this.startSkill(k.id), { color: UI_PURPLE, textColor: '#ffffff', size: 27 }).setName(`ky-nang-${k.id}`);
     });
-    this.button(W / 2 - 150, top + ph - BTN_H - 16, 300, BTN_H, 'Đóng', () => this.setMode({ k: 'idle' }));
+    this.button(W / 2 - 150, top + ph - BTN_H - 16, 300, BTN_H, 'Đóng', () => this.setMode({ k: 'idle' }), { color: UI_GOLD, textColor: UI_INK_S });
   }
 
   /** Bấm "Dùng" một kỹ năng chủ động: cần chọn đội thì chuyển sang chọn, không thì dùng ngay. */
@@ -1549,17 +1690,40 @@ export class BattleScene extends Phaser.Scene {
 
   drawBuyMenu(b: Building) {
     const s = this.s;
-    this.add2(this.add.rectangle(0, 0, W, H, 0x000000, 0.55).setOrigin(0).setInteractive().on('pointerup', () => this.setMode({ k: 'idle' })));
+    this.add2(this.add.rectangle(0, 0, W, H, 0x180e06, 0.56).setOrigin(0).setInteractive().on('pointerup', () => this.setMode({ k: 'idle' })));
     const list = buildable(s, b);
     const top = Math.max(BY + 20, H - BTN_H - GAP - (110 + list.length * 108) - 120);
-    this.add2(this.add.rectangle(40, top, W - 80, 110 + list.length * 108, 0x22272e).setOrigin(0).setStrokeStyle(3, COLOR[s.side]).setInteractive());
-    this.add2(this.add.text(W / 2, top + 20, BUILDING[b.kind].build ? `Gọi quân ở ${BUILDING[b.kind].name}` : `✨ Trạm tiền tiêu: gọi ở ${BUILDING[b.kind].name}`, { ...txt(32, '#ffffff', true), fontFamily: `${FONT}, ${EMOJI}` }).setOrigin(0.5, 0)); // nhà nhỏ chỉ gọi được nhờ Trạm tiền tiêu (D-235)
+    const panelH = 110 + list.length * 108 + BTN_H + 34;
+    this.uiBox(32, top, W - 64, panelH, 28, UI_PAPER, 5, 8);
+    this.add2(this.add.rectangle(32, top, W - 64, panelH, 0, 0).setOrigin(0).setInteractive());
+    const head = BUILDING[b.kind].build ? `🏠 Gọi quân · ${BUILDING[b.kind].name}` : `✨ Trạm tiền tiêu · ${BUILDING[b.kind].name}`;
+    this.add2(this.add.text(W / 2, top + 20, head, { ...txt(29, UI_INK_S, true), fontFamily: `${FONT}, ${EMOJI}` }).setOrigin(0.5, 0));
     list.forEach((S, i) => {
-      const ok = s.food[s.side] >= S.gia && s.fuel[s.side] >= S.xang;
-      const label = `${S.icon} ${S.name} · ${S.kind}    🌾${S.gia.toLocaleString('vi-VN')}${S.xang ? `  ⛽${S.xang}` : ''}`;
-      this.button(64, top + 80 + i * 108, W - 128, 96, label, () => this.doBuy(b, S.id), { enabled: ok, size: 25, color: 0x30363d });
+      const noFood = s.food[s.side] < S.gia, noFuel = s.fuel[s.side] < S.xang, ok = !noFood && !noFuel;
+      const ry = top + 80 + i * 108, rx = 56, rw = W - 112, rh = 96;
+      this.uiBox(rx, ry, rw, rh - 4, 20, ok ? UI_CREAM : UI_DISABLED, 4, ok ? 4 : 2);
+      const uArt = this.art(S.id);
+      if (uArt) {
+        this.add2(this.add.ellipse(rx + 50, ry + 64, 58, 20, COLOR[s.side], ok ? 0.9 : 0.45).setStrokeStyle(2, 0xffffff));
+        const im = this.add2(this.add.image(rx + 50, ry + 42, uArt).setDisplaySize(66, 66));
+        if (!ok) im.setAlpha(0.5);
+      } else {
+        this.add2(this.add.text(rx + 50, ry + 46, S.icon, { fontFamily: EMOJI, fontSize: '42px', resolution: 2 }).setOrigin(0.5));
+      }
+      const label = `${S.name} · ${S.kind}    🌾${S.gia.toLocaleString('vi-VN')}${S.xang ? `  ⛽${S.xang}` : ''}`;
+      this.add2(this.add.text(rx + 96, ok ? ry + 46 : ry + 32, label, { ...txt(24, ok ? UI_INK_S : UI_DIS_S, true), fontFamily: `${FONT}, ${EMOJI}` }).setOrigin(0, 0.5));
+      if (!ok) {
+        const lack = noFood && noFuel ? 'thiếu 🌾 & ⛽' : noFood ? 'thiếu 🌾 lương thực' : 'thiếu ⛽ xăng';
+        this.add2(this.add.text(rx + 96, ry + 66, lack, { ...txt(20, '#c0392b', true), fontFamily: `${FONT}, ${EMOJI}` }).setOrigin(0, 0.5));
+      }
+      const hit = this.add2(this.add.rectangle(rx, ry, rw, rh, 0, 0).setOrigin(0));
+      if (ok) hit.setInteractive().on('pointerup', (_p: unknown, _x: unknown, _y: unknown, e: Phaser.Types.Input.EventData) => {
+        e?.stopPropagation();
+        if (this.slide || performance.now() < this.swallowUntil) return;
+        this.doBuy(b, S.id);
+      });
     });
-    this.button(W / 2 - 150, top + 110 + list.length * 108 + 16, 300, BTN_H, 'Đóng', () => this.setMode({ k: 'idle' }));
+    this.button(W / 2 - 150, top + 110 + list.length * 108 + 12, 300, BTN_H, 'Đóng', () => this.setMode({ k: 'idle' }), { color: UI_GOLD, textColor: UI_INK_S });
   }
 
   // ---------- bảng luật của màn (D-168) ----------
@@ -1571,69 +1735,93 @@ export class BattleScene extends Phaser.Scene {
     const b = this.brief;
     if (!b) { this.rulesCard = false; return; }
     const close = () => { this.rulesCard = false; this.redraw(); };
-    this.add2(this.add.rectangle(0, 0, W, H, 0x000000, 0.65).setOrigin(0).setInteractive().on('pointerup', close));
+    this.add2(this.add.rectangle(0, 0, W, H, 0x180e06, 0.6).setOrigin(0).setInteractive().on('pointerup', close));
     const x0 = 40, w = W - 80, pad = 32;
-    const parts: [string, string, string[]][] = [['🏆 Thắng khi', '#7ee787', b.win], ['💀 Thua khi', '#ff8a80', b.lose]];
+    const parts: [string, string, string[]][] = [['🏆 Thắng khi', '#1a7f37', b.win], ['💀 Thua khi', '#c0392b', b.lose]];
     const items: Phaser.GameObjects.Text[] = [];
     let y = 0;
     const add = (t: string, size: number, color: string, bold = false, gap = 10) => {
-      const o = this.add.text(x0 + pad, y, t, { ...txt(size, color, bold), fontFamily: `${FONT}, ${EMOJI}`, wordWrap: { width: w - 2 * pad }, lineSpacing: 6 });
+      const o = this.add.text(x0 + pad, y, t, { ...txt(size, color, bold), fontFamily: `${FONT}, ${EMOJI}`, wordWrap: { width: w - 2 * pad }, lineSpacing: 5 });
       items.push(o); y += o.height + gap;
     };
-    add(b.title, 38, '#ffffff', true, 26);
+    add(b.title, 36, UI_INK_S, true, 24);
     for (const [head, color, lines] of parts) {
       if (!lines.length) continue;
-      add(head, 30, color, true, 8);
-      for (const l of lines) add('• ' + l, 28, '#e6edf3', false, 8);
-      y += 18;
+      add(head, 28, color, true, 8);
+      for (const l of lines) add('• ' + l, 25, UI_INK_S, false, 8);
+      y += 14;
     }
     const h = y + BTN_H + pad, top = Math.max(BY, (H - h) / 2);
-    this.add2(this.add.rectangle(x0, top - pad, w, h + pad, 0x22272e).setOrigin(0).setStrokeStyle(3, 0x56606b).setInteractive());
+    this.uiBox(x0, top - pad, w, h + pad + 12, 28, UI_PAPER, 5, 8);
+    this.add2(this.add.rectangle(x0, top - pad, w, h + pad + 12, 0, 0).setOrigin(0).setInteractive());
     for (const o of items) { o.y += top; this.add2(o); }
-    this.button(x0 + pad, top + y, w - 2 * pad, BTN_H, this.s.round === 1 && this.s.side === 'trong-nha' ? 'Bắt đầu' : 'Đóng', close, { color: 0x238636, size: 30 });
+    const startNow = this.s.round === 1 && this.s.side === 'trong-nha';
+    this.button(x0 + pad, top + y, w - 2 * pad, BTN_H, startNow ? '▶ Bắt đầu' : 'Đóng', close, {
+      color: startNow ? UI_GREEN : UI_GOLD,
+      lip: startNow ? UI_GREEN_DK : undefined,
+      textColor: startNow ? '#ffffff' : UI_INK_S,
+      size: 30,
+      plainFont: true,
+    });
   }
 
   drawHandoff() {
     const s = this.s;
-    this.add2(this.add.rectangle(0, 0, W, H, 0x0d1117, s.fog ? 1 : 0.92).setOrigin(0).setInteractive().on('pointerup', () => this.setMode({ k: 'idle' }))); // sương mù: che kín, người sau không nhìn được bản đồ của người trước
+    this.add2(this.add.rectangle(0, 0, W, H, 0x20150d, s.fog ? 1 : 0.94).setOrigin(0).setInteractive().on('pointerup', () => this.setMode({ k: 'idle' })));
     const cy = H / 2;
-    this.add2(this.add.circle(W / 2, cy - 140, 70, COLOR[s.side]));
-    this.add2(this.add.text(W / 2, cy - 10, `Vòng ${s.round}: lượt của ${SIDE_NAME[s.side]}`, txt(38, '#ffffff', true)).setOrigin(0.5));
-    this.add2(this.add.text(W / 2, cy + 50, `🌾 ${s.food[s.side].toLocaleString('vi-VN')}   ⛽ ${s.fuel[s.side]}`, { ...txt(32, '#ffe08a'), fontFamily: `${FONT}, ${EMOJI}` }).setOrigin(0.5));
-    this.add2(this.add.text(W / 2, cy + 130, 'Chuyền máy cho người chơi này\nrồi chạm để bắt đầu', { ...txt(28, '#8b949e'), align: 'center' }).setOrigin(0.5));
+    this.uiBox(44, cy - 230, W - 88, 440, 28, UI_PAPER, 5, 8);
+    this.add2(this.add.circle(W / 2, cy - 118, 62, COLOR[s.side]).setStrokeStyle(5, UI_INK));
+    this.add2(this.add.text(W / 2, cy - 14, `Lượt ${String(s.round).padStart(2, '0')} · ${SIDE_NAME[s.side]}`, txt(36, UI_INK_S, true)).setOrigin(0.5));
+    this.uiBox(W / 2 - 190, cy + 28, 380, 56, 28, UI_NOTE, 3, 2);
+    this.add2(this.add.text(W / 2, cy + 56, `🌾 ${s.food[s.side].toLocaleString('vi-VN')}   ·   ⛽ ${s.fuel[s.side]}`, { ...txt(28, UI_INK_S, true), fontFamily: `${FONT}, ${EMOJI}` }).setOrigin(0.5));
+    this.add2(this.add.text(W / 2, cy + 138, 'Chuyền máy cho người chơi này\nrồi chạm màn hình để bắt đầu', { ...txt(25, UI_SUB_S, true), align: 'center' }).setOrigin(0.5));
   }
 
   drawWin() {
     const s = this.s;
-    this.add2(this.add.rectangle(0, 0, W, H, 0x0d1117, 0.85).setOrigin(0).setInteractive());
+    this.add2(this.add.rectangle(0, 0, W, H, 0x180e06, 0.78).setOrigin(0).setInteractive());
+    const won = s.winner !== 'hoa' && (!this.aiSide || s.winner !== this.aiSide);
     const msg = s.winner === 'hoa' ? `Hết ${s.turnLimit} lượt: hoà`
       : this.aiSide ? (s.winner === this.aiSide ? 'Máy thắng, bạn thua' : 'Bạn thắng!')
       : `${SIDE_NAME[s.winner as Side]} thắng!`;
-    this.add2(this.add.text(W / 2, H / 2 - 90, msg, txt(48, '#ffffff', true)).setOrigin(0.5));
+
+    // Thẻ giấy kem kết quả trận (giữ msg cỡ 48px trực tiếp trên layer và giữ nguyên toạ độ các nút cuối cho bài thử)
+    const cardTop = H / 2 - 200, cardH = 420;
+    this.uiBox(36, cardTop, W - 72, cardH, 28, UI_PAPER, 5, 8);
+    this.uiBox(76, cardTop - 32, W - 152, 68, 20, won ? UI_GOLD : 0xfde2df, 4, 4);
+    this.add2(this.add.text(W / 2, cardTop + 2, won ? '🏆 KẾT QUẢ TRẬN' : '🏳️ KẾT QUẢ TRẬN', { ...txt(24, UI_INK_S, true), fontFamily: `${FONT}, ${EMOJI}` }).setOrigin(0.5));
+
+    this.add2(this.add.text(W / 2, H / 2 - 96, msg, txt(48, won ? '#1a7f37' : '#b42318', true)).setOrigin(0.5));
     const why = s.log[s.log.length - 1] ?? '';
-    this.add2(this.add.text(W / 2, H / 2 - 20, /thắng|thua/i.test(why) && why !== 'Thắng!' ? why : (BattleScene.startMap ?? DEFAULT_MAP).win, { ...txt(28, '#8b949e'), wordWrap: { width: W - 120 }, align: 'center' }).setOrigin(0.5, 0));
-    // Thắng màn này (chơi với máy: người thắng; hai người: ai thắng cũng được) thì mời sang màn sau (D-134)
+    this.add2(this.add.text(W / 2, H / 2 - 34, /thắng|thua/i.test(why) && why !== 'Thắng!' ? why : (BattleScene.startMap ?? DEFAULT_MAP).win, { ...txt(26, UI_SUB_S, true), wordWrap: { width: W - 136 }, align: 'center' }).setOrigin(0.5, 0));
+
     const next = nextStage(BattleScene.startMap);
-    const won = s.winner !== 'hoa' && (!this.aiSide || s.winner !== this.aiSide);
     const cm = BattleScene.startMap ?? DEFAULT_MAP;
-    if (won && this.aiSide) { // ghi thắng để mở bản khó hơn của màn này (D-183)
+    if (won && this.aiSide) {
       if (!wonSet().has(cm.id)) markWon(cm);
       const t = tierOf(cm), up: Tier | null = t === 'thuong' ? 'kho' : t === 'kho' ? 'sieu-kho' : null;
-      if (s.hatGiong === undefined) { s.hatGiong = SEED_WIN[t] ?? 0; addSeeds(s.hatGiong); } // hạt giống mỗi lần thắng máy, lần đầu hay chơi lại như nhau (D-086, D-236)
+      if (s.hatGiong === undefined) { s.hatGiong = SEED_WIN[t] ?? 0; addSeeds(s.hatGiong); }
       const opened = !!up && hasTiers(baseOf(cm));
-      if (opened) this.add2(this.add.text(W / 2, H / 2 + 90, `🔓 Đã mở bản ${TIER_NAME[up!]} của màn ${cm.stage}`, txt(30, '#ffd33d', true)).setOrigin(0.5, 0));
-      if (s.hatGiong) this.add2(this.add.text(W / 2, H / 2 + (opened ? 140 : 90), `🌱 +${s.hatGiong} hạt giống`, { ...txt(30, '#7ee787', true), fontFamily: `${FONT}, ${EMOJI}` }).setOrigin(0.5, 0));
+      if (opened) this.add2(this.add.text(W / 2, H / 2 + 64, `🔓 Đã mở bản ${TIER_NAME[up!]} của màn ${cm.stage}`, { ...txt(26, '#b54708', true), fontFamily: `${FONT}, ${EMOJI}` }).setOrigin(0.5, 0));
+      if (s.hatGiong) {
+        const sy = H / 2 + (opened ? 114 : 74);
+        this.uiBox(W / 2 - 150, sy - 8, 300, 52, 26, UI_NOTE, 3, 2);
+        this.add2(this.add.text(W / 2, sy + 18, `🌱 +${s.hatGiong} hạt giống`, { ...txt(26, '#1a7f37', true), fontFamily: `${FONT}, ${EMOJI}` }).setOrigin(0.5));
+      }
     }
-    if (!won && this.aiSide && s.theLuc) { // thua hoặc hoà với máy: trả lại thể lực, trừ 1 (D-090)
+    if (!won && this.aiSide && s.theLuc) {
       this.refundStamina();
-      if (s.traLai) this.add2(this.add.text(W / 2, H / 2 + 90, `⚡ +${s.traLai} thể lực trả lại`, { ...txt(30, '#e3b341', true), fontFamily: `${FONT}, ${EMOJI}` }).setOrigin(0.5, 0));
+      if (s.traLai) {
+        this.uiBox(W / 2 - 180, H / 2 + 66, 360, 52, 26, UI_NOTE, 3, 2);
+        this.add2(this.add.text(W / 2, H / 2 + 92, `⚡ +${s.traLai} thể lực trả lại`, { ...txt(26, UI_INK_S, true), fontFamily: `${FONT}, ${EMOJI}` }).setOrigin(0.5));
+      }
     }
-    if (this.winNote) this.add2(this.add.text(W / 2, H - 2 * BTN_H - GAP - 90, this.winNote, { ...txt(24, '#ff8a80', true), fontFamily: `${FONT}, ${EMOJI}`, wordWrap: { width: W - 120 }, align: 'center' }).setOrigin(0.5, 1));
-    this.button(W / 2 - 160, H - 2 * BTN_H - GAP - 64, 320, BTN_H, '🏠 Về sảnh', () => this.toLobby(), { color: 0x30363d, size: 30 });
+    if (this.winNote) this.add2(this.add.text(W / 2, H - 2 * BTN_H - GAP - 84, this.winNote, { ...txt(23, '#fffaf0', true), fontFamily: `${FONT}, ${EMOJI}`, wordWrap: { width: W - 100 }, align: 'center' }).setOrigin(0.5, 1));
+    this.button(W / 2 - 160, H - 2 * BTN_H - GAP - 64, 320, BTN_H, '🏠 Về sảnh', () => this.toLobby(), { color: UI_CREAM, size: 28 });
     if (next && won) {
-      this.button(W / 2 - 300, H - BTN_H - GAP - 40, 280, BTN_H, '↺ Chơi lại', () => this.newGame(), { color: 0x30363d, size: 30 });
-      this.button(W / 2 + 20, H - BTN_H - GAP - 40, 280, BTN_H, `▶ Màn ${next.stage}`, () => (peekSave(next) || this.canPay(next) ? this.switchMap(next) : this.noStamina(next)), { color: 0x238636, size: 30 });
-    } else this.button(W / 2 - 160, H - BTN_H - GAP - 40, 320, BTN_H, '↺ Ván mới', () => this.newGame(), { color: 0x238636, size: 30 });
+      this.button(W / 2 - 300, H - BTN_H - GAP - 40, 280, BTN_H, '↺ Chơi lại', () => this.newGame(), { color: UI_CREAM, size: 28 });
+      this.button(W / 2 + 20, H - BTN_H - GAP - 40, 280, BTN_H, `▶ Màn ${next.stage}`, () => (peekSave(next) || this.canPay(next) ? this.switchMap(next) : this.noStamina(next)), { color: UI_GREEN, lip: UI_GREEN_DK, textColor: '#ffffff', size: 28, plainFont: true });
+    } else this.button(W / 2 - 160, H - BTN_H - GAP - 40, 320, BTN_H, '↺ Ván mới', () => this.newGame(), { color: UI_GREEN, lip: UI_GREEN_DK, textColor: '#ffffff', size: 28, plainFont: true });
   }
 
   // ---------- sương mù (I-669 đến I-672) ----------
@@ -1873,11 +2061,10 @@ export class BattleScene extends Phaser.Scene {
   drawTip() {
     const t = this.tip!;
     const { px, py, size } = this.screenXY(t.x, t.y);
-    const w = 380, pad = 14;
-    const title = this.add.text(0, 0, t.title, { ...txt(28, '#ffffff', true), fontFamily: `${FONT}, ${EMOJI}` });
-    const body = this.add.text(0, 0, t.lines.join('\n'), { ...txt(22, '#d0d7de'), wordWrap: { width: w - 2 * pad }, lineSpacing: 4 });
+    const w = 388, pad = 16;
+    const title = this.add.text(0, 0, t.title, { ...txt(26, UI_INK_S, true), fontFamily: `${FONT}, ${EMOJI}` });
+    const body = this.add.text(0, 0, t.lines.join('\n'), { ...txt(21, UI_SUB_S, true), wordWrap: { width: w - 2 * pad }, lineSpacing: 4 });
     const h = pad * 2 + title.height + 8 + body.height;
-    // Đặt bên phải ô; hết chỗ thì bên trái; hết chỗ cả hai bên thì ngay dưới ô, hết chỗ nữa thì phía trên. Không bao giờ đè lên ô vừa chạm.
     let x: number, y: number;
     if (px + size + 8 + w <= BX + VW) { x = px + size + 8; y = py; }
     else if (px - w - 8 >= BX) { x = px - w - 8; y = py; }
@@ -1887,11 +2074,15 @@ export class BattleScene extends Phaser.Scene {
     }
     x = Phaser.Math.Clamp(x, BX, BX + VW - w);
     y = Phaser.Math.Clamp(y, BY, BY + VH - h);
-    const bg = this.add.rectangle(x, y, w, h, 0x22272e, t.pass ? 0.9 : 0.97).setOrigin(0).setStrokeStyle(2, 0x8b949e);
-    if (!t.pass) bg.setInteractive().on('pointerup', () => { if (!this.dragged) { this.tip = null; this.redraw(); } }); // chạm vào bảng thì tắt bảng
+    const card = this.add.graphics();
+    card.fillStyle(UI_INK, t.pass ? 0.85 : 0.96).fillRoundedRect(x, y + 4, w, h, 18);
+    card.fillStyle(UI_INK, t.pass ? 0.9 : 1).fillRoundedRect(x, y, w, h, 18);
+    card.fillStyle(UI_NOTE, t.pass ? 0.92 : 0.99).fillRoundedRect(x + 3, y + 3, w - 6, h - 6, 15);
+    const bg = this.add.rectangle(x, y, w, h, 0x000000, 0).setOrigin(0);
+    if (!t.pass) bg.setInteractive().on('pointerup', () => { if (!this.dragged) { this.tip = null; this.redraw(); } });
     title.setPosition(x + pad, y + pad);
     body.setPosition(x + pad, y + pad + title.height + 8);
-    this.layer.add([bg, title, body]);
+    this.layer.add([card, bg, title, body]);
     this.tipRect = { x, y, w, h };
   }
 
