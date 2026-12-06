@@ -39,15 +39,15 @@ Mỗi loài một thẻ, xếp theo cặp cùng binh chủng: bên trái là phe
 | Phe | Trong nhà | Ngoài vườn | Trong nhà | Ngoài vườn | Trong nhà | Ngoài vườn | Trong nhà | Ngoài vườn | Trong nhà | Ngoài vườn |
 | Binh chủng | Bộ binh | Bộ binh | Xe jeep | Xe jeep | Xe tăng | Xe tăng | Trực thăng | Trực thăng | Máy bay vận chuyển | Máy bay vận chuyển |
 | Có từ màn | 1 | 1 | 3 | 3 | 4 | 4 | 5 | 6 | 8 | 9 |
-| Số cá thể | ▲ 30 (chuột 20) | ▼ 20 (kiến 30) | 4 | 6 | 4 | 4 | 3 | 10 | 2 | 2 |
-| Máu mỗi cá thể | 10 | 15 | 70 | 45 | 80 | 100 | 80 | 20 | 200 | 200 |
-| Tổng máu | 300 (chuột 300) | 300 (kiến 300) | ▲ 280 (sóc 270) | ▼ 270 (chó 280) | ▼ 320 (gấu mèo 400) | ▲ 400 (mèo 320) | ▲ 240 (chim sẻ 200) | ▼ 200 (vẹt nhỏ 240) | 400 (ngỗng 400) | 400 (bồ câu 400) |
+| Số cá thể | ▲ 30 (chuột 20) | ▼ 20 (kiến 30) | 4 | 6 | 4 | 4 | 3 | 10 | 3 | 2 |
+| Máu mỗi cá thể | 10 | 15 | 70 | 45 | 80 | 100 | 80 | 20 | 150 | 200 |
+| Tổng máu | 300 (chuột 300) | 300 (kiến 300) | ▲ 280 (sóc 270) | ▼ 270 (chó 280) | ▼ 320 (gấu mèo 400) | ▲ 400 (mèo 320) | ▲ 240 (chim sẻ 200) | ▼ 200 (vẹt nhỏ 240) | ▲ 450 (ngỗng 400) | ▼ 400 (bồ câu 450) |
 | Công mỗi cá thể | ▼ 6 (chuột 10) | ▲ 10 (kiến 6) | ▲ 45 (sóc 25) | ▼ 25 (chó 45) | ▲ 50 (gấu mèo 40) | ▼ 40 (mèo 50) | ▲ 80 (chim sẻ 18) | ▼ 18 (vẹt nhỏ 80) | 0 | 0 |
 | Sức đánh khi đủ quân | ▼ 180 (chuột 200) | ▲ 200 (kiến 180) | ▲ 180 (sóc 150) | ▼ 150 (chó 180) | ▲ 200 (gấu mèo 160) | ▼ 160 (mèo 200) | ▲ 240 (chim sẻ 180) | ▼ 180 (vẹt nhỏ 240) | 0 | 0 |
-| Thủ gốc | ▼ 10 (chuột 14) | ▲ 14 (kiến 10) | ▲ 15 (sóc 10) | ▼ 10 (chó 15) | ▼ 25 (gấu mèo 30) | ▲ 30 (mèo 25) | ▲ 15 (chim sẻ 10) | ▼ 10 (vẹt nhỏ 15) | 20 (ngỗng 20) | 20 (bồ câu 20) |
-| Bước đi | ▼ 4 (chuột 5) | ▲ 5 (kiến 4) | ▼ 6 (sóc 9) | ▲ 9 (chó 6) | ▲ 5 (gấu mèo 4) | ▼ 4 (mèo 5) | ▼ 5 (chim sẻ 8) | ▲ 8 (vẹt nhỏ 5) | ▲ 9 (ngỗng 6) | ▼ 6 (bồ câu 9) |
+| Thủ gốc | ▼ 10 (chuột 14) | ▲ 14 (kiến 10) | ▲ 15 (sóc 10) | ▼ 10 (chó 15) | ▼ 25 (gấu mèo 30) | ▲ 30 (mèo 25) | ▲ 15 (chim sẻ 10) | ▼ 10 (vẹt nhỏ 15) | ▼ 10 (ngỗng 15) | ▲ 15 (bồ câu 10) |
+| Bước đi | ▼ 4 (chuột 5) | ▲ 5 (kiến 4) | ▼ 6 (sóc 9) | ▲ 9 (chó 6) | ▲ 5 (gấu mèo 4) | ▼ 4 (mèo 5) | ▼ 5 (chim sẻ 8) | ▲ 8 (vẹt nhỏ 5) | 7 (ngỗng 7) | 7 (bồ câu 7) |
 | Né gốc | ▲ 6% (chuột 4%) | ▼ 4% (kiến 6%) | ▼ 4% (sóc 15%) | ▲ 15% (chó 4%) | ▲ 3% (gấu mèo 0%) | ▼ 0% (mèo 3%) | ▼ 3% (chim sẻ 12%) | ▲ 12% (vẹt nhỏ 3%) | ▲ 8% (ngỗng 0%) | ▼ 0% (bồ câu 8%) |
-| Giá: lương thực | ▲ 1.000 (chuột 2.000) | ▼ 2.000 (kiến 1.000) | ▼ 4.000 (sóc 3.000) | ▲ 3.000 (chó 4.000) | ▲ 5.000 (gấu mèo 6.000) | ▼ 6.000 (mèo 5.000) | ▼ 6.000 (chim sẻ 4.000) | ▲ 4.000 (vẹt nhỏ 6.000) | ▲ 3.000 (ngỗng 5.000) | ▼ 5.000 (bồ câu 3.000) |
+| Giá: lương thực | ▲ 1.000 (chuột 2.000) | ▼ 2.000 (kiến 1.000) | ▼ 4.000 (sóc 3.000) | ▲ 3.000 (chó 4.000) | ▲ 5.000 (gấu mèo 6.000) | ▼ 6.000 (mèo 5.000) | ▼ 6.000 (chim sẻ 4.000) | ▲ 4.000 (vẹt nhỏ 6.000) | 4.000 (ngỗng 4.000) | 4.000 (bồ câu 4.000) |
 | Chiếm nhà | Có: đủ quân trừ 30 máu nhà mỗi lượt | Có: đủ quân trừ 20 máu nhà mỗi lượt | Không | Không | Không | Không | Không | Không | Không | Không |
 | Vũ khí | Súng trường | Súng trường | Súng máy | Súng máy | Pháo xe tăng | Pháo xe tăng | Tên lửa | Tên lửa | Không có | Không có |
 | Lớp giáp | Không giáp | Không giáp | Giáp nhẹ | Giáp nhẹ | Giáp nặng | Giáp nặng | Bay thấp | Bay thấp | Bay | Bay |
@@ -62,7 +62,7 @@ Mỗi loài một thẻ, xếp theo cặp cùng binh chủng: bên trái là phe
 | Tầm nhìn (để dành) | 2 ô | 2 ô | 4 ô | 4 ô | 2 ô | 2 ô | 4 ô | 4 ô | 3 ô | 3 ô |
 | Chỗ (để dành) | 1 | 1 | 2 | 2 | 3 | 3 | 3 | 3 | 2 | 2 |
 | Trang con vật | kien | chuot-cong | cho | soc | meo | gau-meo | vet | chim-se | bo-cau | ngong |
-| Nét riêng | Đông, rẻ, chiếm nhà nhanh; từng con nhỏ xíu nên đánh tay đôi là thua, phải bu đông mới hạ được chuột | Ít con mà lì, cắn đau: một đội chuột hạ được hai đội kiến; nhưng đắt hơn và chiếm nhà chậm | To, cắn đau, lì: đụng mặt sóc là thắng; nhưng chậm hơn sóc 3 ô và đắt hơn | Nhanh nhất bản đồ, né giỏi, rẻ: chạy vòng ra sau cắn bộ binh; đụng mặt chó là thua | Nhanh, đánh mạnh, rẻ hơn gấu mèo: tới nơi trước để nghiền xe jeep; nhưng mỏng, đụng mặt gấu mèo là thua | Pháo đài: lì đòn, đứng giữ chỗ, thắng mèo khi đụng mặt; nhưng chậm, đắt, đánh xe jeep và bộ binh yếu hơn mèo | Săn xe tăng: ít con nhưng mổ rất đau; chậm và đắt | Bầy 10 con bay nhanh, né giỏi, rẻ: quấy rối khắp nơi; mổ nhẹ, đụng mặt vẹt nhỏ là thua | Bay xa nhất, rẻ, né được; to và chắc (2 x 200 máu, Thủ 20, D-218) | To, chắc (2 x 200 máu, Thủ 20, D-219); bay chậm và đắt |
+| Nét riêng | Đông, rẻ, chiếm nhà nhanh; từng con nhỏ xíu nên đánh tay đôi là thua, phải bu đông mới hạ được chuột | Ít con mà lì, cắn đau: một đội chuột hạ được hai đội kiến; nhưng đắt hơn và chiếm nhà chậm | To, cắn đau, lì: đụng mặt sóc là thắng; nhưng chậm hơn sóc 3 ô và đắt hơn | Nhanh nhất bản đồ, né giỏi, rẻ: chạy vòng ra sau cắn bộ binh; đụng mặt chó là thua | Nhanh, đánh mạnh, rẻ hơn gấu mèo: tới nơi trước để nghiền xe jeep; nhưng mỏng, đụng mặt gấu mèo là thua | Pháo đài: lì đòn, đứng giữ chỗ, thắng mèo khi đụng mặt; nhưng chậm, đắt, đánh xe jeep và bộ binh yếu hơn mèo | Săn xe tăng: ít con nhưng mổ rất đau; chậm và đắt | Bầy 10 con bay nhanh, né giỏi, rẻ: quấy rối khắp nơi; mổ nhẹ, đụng mặt vẹt nhỏ là thua | Nhỏ hơn ngỗng nên đông hơn: 3 con x 150 máu, Thủ 10, né được (D-223) | To hơn bồ câu nên ít con hơn: 2 con x 200 máu, Thủ 15, không né (D-223) |
 
 Dev đọc bảng trên như sau: mỗi cột là một loài; ô có ▲ hoặc ▼ là điểm mạnh hoặc yếu; trong ngoặc là số để so: "gốc x" là số gốc của binh chủng, "chuột x" hay "kiến x" là số của con cùng cặp. Dòng "Trang con vật" là tên file trong doc/animals/, để trang Con vật gắn đúng thẻ vào đúng loài. Đổi số gốc của binh chủng hoặc đặc tính loài thì sửa cả bảng này, bảng số gốc và bảng đặc tính ở dưới.
 
@@ -92,7 +92,7 @@ Ba chỉ số này không tính bằng phần trăm. Mức tối đa đặt cho 
 
 Hệ quả cho từng cá thể: máu mỗi cá thể tối đa = 600 chia số con (kiến 30 con thì tối đa 20 máu mỗi con); Công mỗi cá thể tối đa = 300 chia số con (kiến tối đa 10, chuột 15 con tối đa 20, xe tăng 3 con tối đa 100).
 
-Máy bay vận chuyển trước đây mỏng có chủ ý (bồ câu 200 máu, Thủ 0: chim sẻ đánh hai đòn là rơi). Từ 2026-12-06 bồ câu lên 2 x 200 = 400 máu, Thủ 20 (D-218) vì nó chở được tới 3 đơn vị, rơi một lần là mất cả chuyến; vẫn cần quân đi kèm vì không phản đòn.
+Máy bay vận chuyển trước đây mỏng có chủ ý (bồ câu 200 máu, Thủ 0: chim sẻ đánh hai đòn là rơi). Từ 2026-12-06 bồ câu lên 3 x 150 = 450 máu, Thủ 10 (D-218, D-223) vì nó chở được tới 3 đơn vị, rơi một lần là mất cả chuyến; vẫn cần quân đi kèm vì không phản đòn.
 
 Bước đi chưa đề xuất mức tối đa; để tới lúc thiết kế cường hoá (I-456).
 
@@ -148,7 +148,7 @@ Bảng số gốc ở trên chỉ còn để tham khảo và để đọc bảng
 | Xe jeep | Chó: 280 máu, sức đánh 180, Thủ 15, giá 4.000 | Sóc: bước 8, né 15%, giá 3.000 |
 | Xe tăng | Gấu mèo: 400 máu, Thủ 30, giá 6.000 | Mèo: 4 x 80 = 320 máu, Thủ 25, bước 4, sức đánh 200, giá 5.000 (D-070, D-133) |
 | Trực thăng | Vẹt nhỏ: sức đánh 240 (D-165), giá 6.000 (D-218; trước 7.000) | Chim sẻ: 10 con, bước 7, né 12%, giá 4.000 |
-| Máy bay vận chuyển | Ngỗng: 400 máu, Thủ 20, giá 5.000 (D-219) | Bồ câu: 400 máu, Thủ 20, bước 9, né 8%, giá 3.000 (D-218). Hai con nay bằng máu, bằng Thủ; bồ câu vẫn nhanh hơn, né hơn, rẻ hơn, nên cặp này chưa có con nặng con nhẹ rõ (I-858) |
+| Máy bay vận chuyển | Ngỗng: 2 x 200 = 400 máu, Thủ 15 (D-223) | Bồ câu: 3 x 150 = 450 máu, Thủ 10, né 8% (D-223). Cặp này cố ý xêm xêm nhau: cùng bước 7, cùng giá 4.000; khác ở dáng (bồ câu nhỏ nên đông con, ngỗng to nên ít con), không chia nặng nhẹ như các cặp khác |
 
 Giả lập bằng tools/sim-loai.js (đủ quân, đứng trên sàn, có né, 4000 lần mỗi trận):
 
@@ -304,7 +304,7 @@ Lợi thế của từng binh chủng:
 | Xe jeep | Bộ binh, trực thăng, máy bay vận chuyển; con nặng (chó) thắng con nhẹ (sóc) | Xe tăng | Toàn diện nhất: đánh được cả năm loại, nhanh. Chó thắng 4 trên 5 loài địch khi đánh trước |
 | Xe tăng | Xe jeep, bộ binh; gấu mèo thắng mèo | Trực thăng (không với tới quân bay) | Lì đòn: gấu mèo bền nhất tính theo giá sau bộ binh. Nhưng gây ít sát thương nhất theo giá |
 | Trực thăng | Xe tăng, bộ binh; vẹt nhỏ thắng chim sẻ | Xe jeep | Đánh mạnh, bay qua đồ đạc, nhưng mỏng và đắt nhất tính theo độ bền |
-| Máy bay vận chuyển | Không đánh | Mọi loại đánh được nó | Đi xa nhất (bồ câu 9 bước), chở tới 3 đội bộ binh, 2 xe jeep hoặc 1 xe tăng qua chỗ đi bộ không tới (D-218) |
+| Máy bay vận chuyển | Không đánh | Mọi loại đánh được nó | Bay 7 bước, chở tới 3 đội bộ binh, 2 xe jeep hoặc 1 xe tăng qua chỗ đi bộ không tới (D-218) |
 
 Điểm cần để ý khi chơi thử:
 

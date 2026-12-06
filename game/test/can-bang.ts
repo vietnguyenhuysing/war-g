@@ -150,11 +150,11 @@ export const GOALS: Goal[] = [
   // ---- Giới hạn chung ----
   { nhom: 'Giới hạn', text: 'Không đòn nào (đủ quân, không né, trên sàn) hạ trọn một đội đầy máu', can: 'đòn đau nhất dưới 100%', run: () => { const h = hardestHit(); return { ok: h.pct < 100, now: `${Math.round(h.pct)}% (${h.who})` }; } },
   {
-    nhom: 'Giá', text: 'Trong mỗi cặp, con nhẹ rẻ hơn con nặng', can: 'cả 5 cặp',
+    nhom: 'Giá', text: 'Trong mỗi cặp đánh nhau, con nhẹ rẻ hơn con nặng (máy bay vận chuyển không chia nặng nhẹ, bồ câu và ngỗng cùng giá, D-223)', can: 'cả 4 cặp',
     run: () => {
-      const pairs = [['kien', 'chuot-cong'], ['soc', 'cho'], ['meo', 'gau-meo'], ['chim-se', 'vet'], ['bo-cau', 'ngong']];
+      const pairs = [['kien', 'chuot-cong'], ['soc', 'cho'], ['meo', 'gau-meo'], ['chim-se', 'vet']];
       const bad = pairs.filter(([l, h]) => speciesById(l).gia >= speciesById(h).gia).map(([l, h]) => `${name(l)} ${speciesById(l).gia} / ${name(h)} ${speciesById(h).gia}`);
-      return { ok: bad.length === 0, now: bad.length ? 'sai: ' + bad.join('; ') : 'đúng cả 5 cặp' };
+      return { ok: bad.length === 0, now: bad.length ? 'sai: ' + bad.join('; ') : 'đúng cả 4 cặp' };
     },
   },
 ];

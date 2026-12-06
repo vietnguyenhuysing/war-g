@@ -11,6 +11,7 @@ Cách ghi: mỗi lần làm xong hoặc chốt một việc thì thêm dòng và
 - Máy bay vận chuyển (bồ câu, ngỗng) chở được mọi quân mặt đất: 3 đội bộ binh, 2 xe jeep hoặc 1 xe tăng, trộn được khi còn chỗ (1 xe jeep + 1 bộ binh). Chở nhiều thì thả lần lượt trong cùng lượt; máy bay rơi thì mọi quân trên đó mất theo (D-218, I-859).
 - Vẹt nhỏ giảm giá còn 6.000 lương thực, giữ 20 xăng (D-218, I-860).
 - Ngỗng 2 con x 200 máu (400, trước 300), giữ Thủ 20, bằng máu bồ câu (D-219, I-858).
+- Bồ câu và ngỗng chỉnh cho xêm xêm nhau: bồ câu 3 con x 150 máu (450), Thủ 10; ngỗng 2 con x 200 máu (400), Thủ 15; cả hai đi 7 bước, giá 4.000 lương thực (D-223, I-869).
 
 **Máy đánh**
 - Máy chấm điểm "rẻ, mạnh" khi gọi quân theo một giá chuẩn cố định, để đổi giá vẹt nhỏ không làm đổi cách gọi quân ở các màn (D-218).
