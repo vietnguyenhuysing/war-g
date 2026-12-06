@@ -44,6 +44,12 @@ const SLIDE_STEP_MS = 90; // quân trượt qua một ô mất chừng này (I-6
 const SLIDE_MAX_MS = 600; // đường dài thì đi nhanh hơn để tổng thời gian không quá chừng này
 const ARRIVE_STEP_MS = 170; // quân mới tới đi vào từ mép bản đồ chậm hơn để người chơi kịp thấy (D-161)
 const ARRIVE_MAX_MS = 1800;
+// Dải sự kiện (I-863): xanh dương phe mình, xanh lá phe địch, cùng màu đế quân
+const BAND_COLOR: Record<Side, number> = { 'trong-nha': 0x2f6fed, 'ngoai-vuon': 0x2ea043 };
+const BAND_IN_MS = 300; // dải lao vào
+const BAND_OUT_MS = 260; // dải lao ra
+const BAND_SWAP_MS = 1300; // dải hai phần: chữ đứng chừng này rồi lướt sang hình quân
+interface BandOpts { side: Side; title: string; sub?: string; icons?: string[]; iconLabel?: string; holdMs?: number; stay?: boolean }
 const PT_MIN = 34, PT_START = 48, PT_MAX = 72; // cỡ ô nhỏ nhất, lúc vào trận, lớn nhất (điểm trên màn hình)
 export const FONT = '"Segoe UI", Roboto, "Noto Sans", sans-serif';
 export const EMOJI = '"Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif';
@@ -183,6 +189,7 @@ export class BattleScene extends Phaser.Scene {
   /** Đổi sang màn khác (D-134): lưu ván đang chơi của màn cũ, mở ván dở của màn mới nếu có, không thì ván mới. */
   switchMap(m: MapDef) {
     this.saveGame();
+    this.clearFx(); // bỏ dải sự kiện, cảnh thắng đang chạy (I-863)
     this.aiToken++; // ngắt lượt máy đang chạy dở
     this.aiResume = null;
     BattleScene.startMap = m;
@@ -224,9 +231,195 @@ export class BattleScene extends Phaser.Scene {
     return a.length ? ` ${a.join('. ')}!` : '';
   }
 
+  // ---------- dải sự kiện (I-863) và cảnh thắng màn 6 (I-865) ----------
+  fxSkip: (() => void) | null = null; // đang chạy hiệu ứng: gọi để bỏ qua ngay (chạm màn hình)
+  fxObjs: Phaser.GameObjects.GameObject[] = []; // hình của hiệu ứng: nằm ngoài các lớp redraw nên tự dọn
+  fxHidden = new Set<number>(); // quân địch đã bị dội bom: không vẽ nữa
+  endFxFor: State | null = null; // ván đã chạy hiệu ứng kết thúc màn
+  endFxDone = false;
+
+  /** Dọn mọi hình của hiệu ứng (đổi màn, ván mới). */
+  clearFx() {
+    this.fxSkip = null;
+    for (const o of this.fxObjs) o.destroy();
+    this.fxObjs = [];
+    this.fxHidden.clear();
+    this.endFxFor = null;
+    this.endFxDone = false;
+  }
+
+  /** Lớp hình của hiệu ứng trên giao diện (không theo bản đồ), nằm trên mọi thứ. */
+  fxLayer() {
+    const c = this.add.container(0, 0).setDepth(1000);
+    this.cameras.main.ignore(c);
+    this.fxObjs.push(c);
+    return c;
+  }
+
+  /**
+   * Dải màu lao ngang màn hình (I-863). Có icons thì là dải hai phần: chữ trước, rồi lướt sang hình quân to.
+   * stay: dải đứng lại giữa màn hình (kết thúc màn). Tắt hiệu ứng (?anim=0) thì gọi done ngay. Chạm màn hình để bỏ qua.
+   */
+  banner(o: BandOpts, done: () => void) {
+    if (!BattleScene.animOn) return done();
+    this.wake();
+    const root = this.fxLayer();
+    const bw = W * 1.5, bh = o.icons ? 270 : 210, cy = BY + VH * 0.42;
+    root.add(this.add.rectangle(0, 0, W, H, 0x000000, 0.32).setOrigin(0));
+    const band = this.add.container(-W, cy).setRotation(-0.07);
+    root.add(band);
+    band.add(this.add.rectangle(W / 2, 0, bw, bh, BAND_COLOR[o.side]));
+    const g = this.add.graphics();
+    g.lineStyle(16, 0xffffff, 0.08);
+    for (let x = W / 2 - bw / 2; x < W / 2 + bw / 2; x += 40) g.lineBetween(x, -bh / 2, x + bh * 0.45, bh / 2);
+    band.add(g);
+    band.add(this.add.rectangle(W / 2, -bh / 2, bw, 6, 0xffffff, 0.85));
+    band.add(this.add.rectangle(W / 2, bh / 2, bw, 6, 0xffffff, 0.85));
+    const big = { fontFamily: `${FONT}, ${EMOJI}`, fontSize: '76px', fontStyle: 'bold', color: '#ffffff', stroke: '#0d1117', strokeThickness: 8 };
+    const ph1 = this.add.container(W / 2, 0);
+    ph1.add(this.add.text(0, o.sub ? -26 : 0, o.title, big).setOrigin(0.5));
+    if (o.sub) ph1.add(this.add.text(0, 44, o.sub, { ...txt(30, '#ffffff', true), wordWrap: { width: W - 80 }, align: 'center' }).setOrigin(0.5, 0));
+    band.add(ph1);
+    let ph2: Phaser.GameObjects.Container | null = null;
+    if (o.icons?.length) {
+      ph2 = this.add.container(W / 2 + W, 0);
+      const size = 150, step = size + 30, x0 = -((o.icons.length - 1) * step) / 2;
+      o.icons.forEach((id, i) => {
+        const k = this.art(id);
+        ph2!.add(k ? this.add.image(x0 + i * step, -24, k).setDisplaySize(size, size) : this.add.text(x0 + i * step, -24, speciesById(id).icon, { fontFamily: EMOJI, fontSize: '110px' }).setOrigin(0.5));
+      });
+      if (o.iconLabel) ph2.add(this.add.text(0, 70, o.iconLabel, txt(30, '#ffffff', true)).setOrigin(0.5, 0));
+      band.add(ph2);
+    }
+    const tweens: Phaser.Tweens.Tween[] = [];
+    let finished = false;
+    const finish = () => {
+      if (finished) return;
+      finished = true;
+      for (const t of tweens) t.remove();
+      if (this.fxSkip === finish) this.fxSkip = null;
+      root.destroy();
+      this.fxObjs = this.fxObjs.filter(x => x !== root);
+      this.wake();
+      done();
+    };
+    this.fxSkip = finish;
+    const hold = (o.holdMs ?? 900) + (ph2 ? BAND_SWAP_MS : 0);
+    tweens.push(this.tweens.add({ targets: band, x: 0, duration: BAND_IN_MS, ease: 'Cubic.easeOut' }));
+    if (ph2) {
+      tweens.push(this.tweens.add({ targets: ph1, x: W / 2 - W * 1.2, alpha: 0, duration: 300, delay: BAND_IN_MS + BAND_SWAP_MS, ease: 'Cubic.easeIn' }));
+      tweens.push(this.tweens.add({ targets: ph2, x: W / 2, duration: 340, delay: BAND_IN_MS + BAND_SWAP_MS + 120, ease: 'Cubic.easeOut' }));
+    }
+    if (o.stay) tweens.push(this.tweens.add({ targets: root, alpha: 0, duration: 250, delay: BAND_IN_MS + hold, onComplete: finish }));
+    else tweens.push(this.tweens.add({ targets: band, x: W, duration: BAND_OUT_MS, delay: BAND_IN_MS + hold, ease: 'Cubic.easeIn', onComplete: finish }));
+  }
+
+  /** Ván vừa ngã ngũ: màn thủ thắng nhờ giữ đủ lượt thì có cảnh trời sáng dội bom (I-865), rồi dải thắng hoặc thua (I-863), rồi bảng thắng thua. */
+  startEndFx() {
+    const s = this.s;
+    this.endFxFor = s;
+    this.endFxDone = false;
+    const done = () => { if (this.endFxFor === s) { this.endFxDone = true; this.redraw(); } };
+    if (!BattleScene.animOn || s.winner === 'hoa') return done();
+    const iWon = !this.aiSide || s.winner !== this.aiSide;
+    const why = s.log[s.log.length - 1] ?? '';
+    const side = this.aiSide ? (iWon ? this.viewer : this.aiSide) : (s.winner as Side);
+    const title = this.aiSide ? (iWon ? 'CHIẾN THẮNG' : 'THẤT BẠI') : `${SIDE_NAME[s.winner as Side].toUpperCase()} THẮNG`;
+    const band = (sub: string) => this.banner({ side, title, sub, holdMs: 1500, stay: true }, done);
+    const dawn = iWon && this.aiSide && !!s.rules?.surviveRounds && s.round > s.rules.surviveRounds && s.units.some(u => u.side === this.aiSide);
+    if (dawn) this.dawnFx(() => band('Trời sáng! Quân nhà quét sạch Ngoài vườn'));
+    else band(/thắng|thua/i.test(why) ? why : '');
+  }
+
+  /**
+   * Cảnh thắng màn thủ (I-865): trời sáng dần; vẹt nhỏ, bồ câu, chó, mèo của nhà kéo vào từ bốn phía, mỗi con đứng một ô trống;
+   * bom rơi xuống từng quân Ngoài vườn còn lại, nổ, quân đó biến mất. Chỉ là cảnh diễn sau khi đã thắng, không đổi luật.
+   */
+  dawnFx(done: () => void) {
+    const s = this.s, cam = this.cameras.main, enemy = other(this.viewer);
+    this.wake();
+    cam.setZoom(this.minZoom);
+    this.fitBounds();
+    cam.centerOn((s.w * TILE) / 2, (s.h * TILE) / 2);
+    const ui = this.fxLayer();
+    const sun = this.add.rectangle(BX, BY, VW, VH, 0xffd678, 0).setOrigin(0);
+    ui.add(sun);
+    const world = this.add.container(0, 0).setDepth(1000);
+    this.ui.ignore(world);
+    this.fxObjs.push(world);
+    // ô trống: không có quân, không có nhà, quân mặt đất đứng được
+    const empty: { x: number; y: number }[] = [];
+    for (let y = 0; y < s.h; y++) for (let x = 0; x < s.w; x++) {
+      if (s.units.some(u => u.x === x && u.y === y) || s.buildings.some(b => b.x === x && b.y === y)) continue;
+      if (TERRAIN[s.terrain[y][x]].cost['Chân'] === null || s.terrain[y][x] === 'nuoc') continue;
+      empty.push({ x, y });
+    }
+    const used = new Set<string>();
+    const pick = (score: (p: { x: number; y: number }) => number) => {
+      let best: { x: number; y: number } | null = null, bs = Infinity;
+      for (const p of empty) { const k = `${p.x},${p.y}`; if (used.has(k)) continue; const v = score(p); if (v < bs) { bs = v; best = p; } }
+      if (best) used.add(`${best.x},${best.y}`);
+      return best;
+    };
+    const midX = (s.w - 1) / 2, midY = (s.h - 1) / 2;
+    const sides: { from: (p: { x: number; y: number }) => { x: number; y: number }; score: (p: { x: number; y: number }) => number; who: string[] }[] = [
+      { from: p => ({ x: -1.5, y: p.y }), score: p => p.x * 2 + Math.abs(p.y - midY), who: ['vet', 'cho'] },
+      { from: p => ({ x: s.w + 0.5, y: p.y }), score: p => (s.w - 1 - p.x) * 2 + Math.abs(p.y - midY), who: ['bo-cau', 'meo'] },
+      { from: p => ({ x: p.x, y: -1.5 }), score: p => p.y * 2 + Math.abs(p.x - midX), who: ['vet', 'cho'] },
+      { from: p => ({ x: p.x, y: s.h + 0.5 }), score: p => (s.h - 1 - p.y) * 2 + Math.abs(p.x - midX), who: ['bo-cau', 'meo'] },
+    ];
+    const tweens: Phaser.Tweens.Tween[] = [];
+    let finished = false;
+    const finish = () => {
+      if (finished) return;
+      finished = true;
+      for (const t of tweens) t.remove();
+      if (this.fxSkip === finish) this.fxSkip = null;
+      for (const e of s.units) if (e.side === enemy) this.fxHidden.add(e.uid);
+      this.redraw();
+      done();
+    };
+    this.fxSkip = finish;
+    tweens.push(this.tweens.add({ targets: sun, fillAlpha: 0.28, duration: 1200 }));
+    let n = 0;
+    for (const side of sides) for (const id of side.who) {
+      const p = pick(side.score);
+      if (!p) continue;
+      const f = side.from(p), k = this.art(id);
+      const img = k ? this.add.image((f.x + 0.5) * TILE, (f.y + 0.5) * TILE, k).setDisplaySize(TILE * 0.9, TILE * 0.9) : this.add.text((f.x + 0.5) * TILE, (f.y + 0.5) * TILE, speciesById(id).icon, { fontFamily: EMOJI, fontSize: '60px' }).setOrigin(0.5);
+      world.add(img);
+      tweens.push(this.tweens.add({ targets: img, x: (p.x + 0.5) * TILE, y: (p.y + 0.5) * TILE, duration: 900, delay: 250 + n++ * 70, ease: 'Cubic.easeOut' }));
+    }
+    const foes = s.units.filter(u => u.side === enemy && this.seen(u));
+    const t0 = 1400;
+    foes.forEach((e, i) => {
+      const x = (e.x + 0.5) * TILE, y = (e.y + 0.5) * TILE, d = t0 + i * 160;
+      const bomb = this.add.text(x, y - TILE * 1.6, '💣', { fontFamily: EMOJI, fontSize: '56px' }).setOrigin(0.5).setAlpha(0);
+      const boom = this.add.circle(x, y, TILE * 0.75, 0xff7a1f, 1).setScale(0.1).setAlpha(0);
+      const core = this.add.circle(x, y, TILE * 0.35, 0xfff2b0, 1).setScale(0.1).setAlpha(0);
+      world.add([bomb, boom, core]);
+      tweens.push(this.tweens.add({ targets: bomb, y, alpha: { from: 1, to: 1 }, duration: 450, delay: d, ease: 'Quad.easeIn', onComplete: () => { bomb.setVisible(false); this.fxHidden.add(e.uid); this.redraw(); } }));
+      tweens.push(this.tweens.add({ targets: [boom, core], scale: 1.25, alpha: { from: 1, to: 0 }, duration: 550, delay: d + 430, ease: 'Cubic.easeOut' }));
+    });
+    const end = t0 + foes.length * 160 + 1100;
+    tweens.push(this.tweens.add({ targets: sun, fillAlpha: 0.28, duration: 1, delay: end, onComplete: () => { if (!finished) { finished = true; if (this.fxSkip === finish) this.fxSkip = null; done(); } } }));
+  }
+
   /** Quân vừa vào trận (có trong ván, không có trong before) đi từ ngoài mép bản đồ tới chỗ đứng, lần lượt từng con, khung nhìn đi theo (D-161). Chạm màn hình thì tới nơi ngay. */
-  playArrivals(before: Set<number>, then: () => void) {
+  playArrivals(before: Set<number>, then: () => void, bannered = false) {
     const list = this.s.units.filter(u => !before.has(u.uid) && this.seenNow(u)); // quân địch trong sương mù thì không lộ
+    if (list.length && !this.s.winner && !bannered && BattleScene.animOn) { // dải hai phần báo quân tới (I-863): địch trước, quân mình sau; xong mới cho quân đi vào
+      const sides = [...new Set(list.map(u => u.side))].sort((a, b) => (a === this.viewer ? 1 : 0) - (b === this.viewer ? 1 : 0));
+      const show = (i: number): void => {
+        if (i >= sides.length) return this.playArrivals(before, then, true);
+        const side = sides[i], mine = side === this.viewer, units = list.filter(u => u.side === side);
+        const count = new Map<string, number>();
+        for (const u of units) count.set(u.sp, (count.get(u.sp) ?? 0) + 1);
+        const names = [...count].map(([id, n]) => `${n} đội ${speciesById(id).name.toLowerCase()}`).join(', ');
+        this.banner({ side, title: mine ? 'VIỆN QUÂN!' : '⚠ ĐỊCH TỚI!', sub: `${names} vào trận`, icons: units.slice(0, 4).map(u => u.sp), iconLabel: [...count].map(([id, n]) => `${n} × ${speciesById(id).name}`).join('  '), holdMs: 1300 }, () => show(i + 1));
+      };
+      return show(0);
+    }
     const next = (i: number): void => {
       if (i >= list.length) return then();
       const u = list[i];
@@ -257,6 +450,7 @@ export class BattleScene extends Phaser.Scene {
     for (const ev of ['pointerdown', 'pointermove', 'wheel', 'touchstart', 'touchmove']) this.game.canvas.addEventListener(ev, () => this.wake(), { passive: true });
     // Chạm vào màn hình trong lúc quân đang đi thì quân tới đích ngay (I-668)
     this.game.canvas.addEventListener('pointerdown', () => { if (this.slide) { this.swallowUntil = performance.now() + 350; this.endSlide(); } }, { passive: true });
+    this.game.canvas.addEventListener('pointerdown', () => { if (this.fxSkip) { this.swallowUntil = performance.now() + 350; this.fxSkip(); } }, { passive: true }); // chạm thì bỏ qua dải sự kiện (I-863)
     if (import.meta.env.DEV) {
       const q = new URLSearchParams(location.search);
       if (q.get('anim') === '0') BattleScene.animOn = false;
@@ -517,7 +711,9 @@ export class BattleScene extends Phaser.Scene {
     this.focusHome();
     this.setMode({ k: 'idle' });
     this.saveGame();
-    this.playArrivals(before, () => undefined); // hiện dòng báo trước, rồi quân mới tới đi vào từ mép bản đồ (D-161)
+    if (s.winner) return this.playArrivals(before, () => undefined);
+    this.banner({ side: this.viewer, title: 'LƯỢT CỦA BẠN', sub: `Lượt ${String(s.round).padStart(2, '0')}/${String(s.turnLimit).padStart(2, '0')}`, holdMs: 900 }, // dải chuyển lượt (I-863)
+      () => this.playArrivals(before, () => undefined)); // rồi quân mới tới đi vào từ mép bản đồ (D-161)
   }
 
   /** Số đo bố cục, cho bài thử giao diện tự động (game/e2e) tính chỗ chạm. */
@@ -657,6 +853,7 @@ export class BattleScene extends Phaser.Scene {
   /** Mỗi khung hình: vẽ khung chữ nhật phần đang thấy; thấy trọn bản đồ thì ẩn bản đồ thu nhỏ. */
   update() {
     if (this.slide) { this.wake(); this.stepSlide(); }
+    if (this.fxSkip) this.wake(); // dải sự kiện, cảnh thắng đang chạy (I-863, I-865)
     if (this.handTween) this.wake(); // bàn tay dắt tay đang nhún (D-159)
     if (this.blinkTween) this.wake(); // thanh máu dự báo đang nháy (D-210)
     if (this.hits.length) { this.wake(); if (!this.dropHits()) { const now = performance.now(); for (const f of this.hitViews) f(now); } } // thanh máu tụt sau đòn (D-211)
@@ -730,7 +927,10 @@ export class BattleScene extends Phaser.Scene {
     if (this.mode.k === 'menu') this.drawMenu();
     if (this.mode.k === 'handoff') this.drawHandoff();
     else if (this.rulesCard && !this.s.winner && this.mode.k !== 'ai') this.drawRules();
-    if (this.s.winner && !this.hits.some(h => h.s === this.s)) this.drawWin(); // đòn quyết định: xem thanh máu tụt xong mới hiện bảng thắng thua (D-211)
+    if (this.s.winner && !this.hits.some(h => h.s === this.s)) { // đòn quyết định: xem thanh máu tụt xong mới hiện bảng thắng thua (D-211)
+      if (this.endFxFor !== this.s) this.startEndFx(); // dải kết thúc màn, cảnh thắng màn 6 (I-863, I-865), xong mới hiện bảng
+      else if (this.endFxDone) this.drawWin();
+    }
   }
 
   add2<T extends Phaser.GameObjects.GameObject>(o: T): T { this.layer.add(o); return o; }
@@ -829,7 +1029,7 @@ export class BattleScene extends Phaser.Scene {
         this.addB(this.add.circle(px + TILE / 2, py + TILE / 2, r, 0xffe2a0, a).setBlendMode(Phaser.BlendModes.ADD));
     }
     const losses = this.forecastLosses();
-    for (const u of s.units) if (this.seen(u)) this.drawUnit(u, targets.includes(u), m.k === 'target' && m.pick === u, losses.has(u) || this.hits.some(h => h.u === u));
+    for (const u of s.units) if (this.seen(u) && !this.fxHidden.has(u.uid)) this.drawUnit(u, targets.includes(u), m.k === 'target' && m.pick === u, losses.has(u) || this.hits.some(h => h.u === u));
     this.drawCaptures(); // vẽ sau quân: quân đang chiếm luôn đứng trên nhà, vẽ trước thì bị che (D-217)
     if (m.k === 'select') { // viền cam: địch ở xa, chạm vào thì quân tự đi tới đánh (I-666)
       for (const uid of m.soon.keys()) {
@@ -1713,7 +1913,10 @@ export class BattleScene extends Phaser.Scene {
       if (this.s.side !== this.aiSide) this.focusHome();
       this.setMode({ k: 'idle' });
       this.saveGame();
-      this.playArrivals(before, () => this.maybeRunAi()); // quân mới tới đi vào trước rồi máy mới chơi (D-161)
+      const ended = other(this.s.side), go = () => this.playArrivals(before, () => this.maybeRunAi()); // quân mới tới đi vào trước rồi máy mới chơi (D-161)
+      if (this.s.winner) return go();
+      this.banner({ side: ended, title: 'HẾT LƯỢT', sub: `${SIDE_NAME[ended]} · vòng ${String(this.s.round).padStart(2, '0')}`, holdMs: 500 }, // dải chuyển lượt (I-863)
+        () => this.banner({ side: this.aiSide!, title: 'LƯỢT CỦA ĐỊCH', sub: `${SIDE_NAME[this.aiSide!]} đang đi…`, holdMs: 900 }, go));
       return;
     }
     this.focusHome();
@@ -1748,6 +1951,7 @@ export class BattleScene extends Phaser.Scene {
 
   newGame() {
     this.confirmNewGame = false;
+    this.clearFx(); // bỏ dải sự kiện, cảnh thắng đang chạy (I-863)
     this.aiToken++; // ngắt lượt máy đang chạy dở
     this.s = newGame(BattleScene.startMap);
     this.focusHome();

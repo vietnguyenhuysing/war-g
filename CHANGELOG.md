@@ -28,6 +28,8 @@ Cách ghi: mỗi lần làm xong hoặc chốt một việc thì thêm dòng và
 - Sảnh bản đầy đủ như mock 4: trên cùng là thể lực, xu, hạt giống (số mẫu, có dấu MẪU) và nút ⚙ Cài đặt; thanh vùng có tổng sao, chạm "Các vùng ›" để chọn màn; nút nổi 🎁 quà và 📺 quảng cáo; nút Chơi tiếp nằm ngay trên thanh tab Bầy thú, Đi, Nhiệm vụ, Shop (D-224, I-870).
 - Tab Bầy thú: lưới các loài phe mình, lọc theo binh chủng, loài chưa mở có khoá và ghi màn sẽ gặp; chạm một loài để xem chỉ số và khắc chế thật (loài kỵ nhất khoanh đỏ), chuyển loài bằng mũi tên; cấp loài, nút Nâng và Bảng sao là bản mẫu (D-224, I-314 đến I-319, I-779).
 - Tab Nhiệm vụ, Shop, bảng Quà mỗi ngày và bảng Xem quảng cáo là bản mẫu để xem trước: chạm nút chỉ báo "bản mẫu", không đổi gì (D-224).
+- Dải sự kiện trong game (xanh dương phe mình, xanh lá phe địch): "Hết lượt", "Lượt của địch", "Lượt của bạn" khi chuyển lượt; "Địch tới!" hoặc "Viện quân!" chia hai phần chữ rồi hình quân khi quân tới thêm; "Chiến thắng", "Thất bại" khi kết thúc màn. Chạm màn hình để bỏ qua (D-231, I-863).
+- Màn 6 thắng nhờ giữ đủ 10 vòng: trời sáng, vẹt nhỏ, bồ câu, chó, mèo nhà vào từ bốn phía, dội bom quét sạch quân Ngoài vườn còn lại (D-231, I-865).
 
 **Màn chơi**
 - Màn 6: máy gọi 2 quân rẻ (chủ yếu chuột) mỗi lượt và gọi đều tới hết ván, dồn sức chiếm nhà phải giữ; trước đây chỉ gọi 1 quân nên dư tiền, quân chết dần. Thường gọi từ vòng 4, Khó từ vòng 5, Siêu khó từ vòng 6 (D-221, I-864).

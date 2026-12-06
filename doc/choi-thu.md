@@ -64,6 +64,8 @@ Số dưới đây là của máy chơi thay ("người chơi chuẩn"). Cần b
 |---|---|
 | Bấm "Kết thúc lượt" khi còn quân chưa đi: bàn tay chọc vào từng quân đó, có thấy ngay quân nào còn sót không; quân ngoài khung nhìn có mũi tên ở mép, chạm mũi tên thì tới quân đó; chạm câu nhắc thì khung nhìn lướt lần lượt tới từng quân, có biết là câu nhắc chạm được không; bấm lần nữa thì sang lượt (D-203, D-204, D-205) | Mọi màn trừ lúc dắt tay ở màn 1 |
 | Quân cuối đi xong, không còn gọi được quân: lượt tự kết thúc sau chừng 1 giây, có kịp nhìn kết quả không, có bị bất ngờ không; còn lương thực gọi quân thì không tự kết thúc (D-213) | Mọi màn |
+| Dải sự kiện: hết lượt, lượt của địch, lượt của bạn; địch tới (chữ rồi hình quân); chiến thắng, thất bại. Có rõ, có lâu quá không, chạm có bỏ qua được không (D-231) | Mọi màn chơi với máy; quân tới thêm ở màn 6, 8 |
+| Cảnh thắng màn 6: trời sáng, quân nhà vào bốn phía, dội bom (D-231) | Màn 6, giữ đủ 10 vòng |
 | Dự báo đòn đánh bằng thanh máu trên quân: nhìn có hiểu ngay ai mất bao nhiêu không, phần đỏ nhấp nháy đủ nổi chưa, có thiếu con số cũ không (D-210) | Mọi màn, chọn quân rồi chạm địch |
 | Sau đòn đánh: thanh máu tụt có kịp thấy không, 1,2 giây là nhanh hay chậm, lượt máy có thấy lê thê không, chữ "né!" có rõ không (D-211) | Mọi màn |
 | Ba bộ nhà: đang dùng; thử (lon sữa, hộp bánh quy, hũ gạo, đèn dầu, I-849); biệt thự (ca men, hộp bánh mì men, nồi gang men, ấm moka, I-851). Chạm "Bộ nhà" ở sảnh, Cài đặt để đổi vòng. Nhìn có biết ngay nhà nào gọi được quân không; bộ nào hợp với nhà Việt; thích bộ nào hơn ([bảng so sánh](art/art-mau/nha-so-sanh.png)) | Màn 1, 4, 5, 9 |
