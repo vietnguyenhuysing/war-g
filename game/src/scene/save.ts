@@ -19,6 +19,8 @@ export const saveKeyOf = (m: MapDef) => `${SAVE_KEY}:${m.id}`;
 export function peekSave(m: MapDef): State | null {
   try {
     const v = JSON.parse(localStorage.getItem(saveKeyOf(m)) ?? localStorage.getItem(SAVE_KEY) ?? 'null'); // bản cũ lưu chung một chỗ: dấu vân tay (sig) bảo đảm đúng màn
-    return v && v.v === SAVE_VERSION && v.sig === mapSig(m) && v.state && !v.state.winner ? (v.state as State) : null;
+    const st = v && v.v === SAVE_VERSION && v.sig === mapSig(m) && v.state && !v.state.winner ? (v.state as State) : null;
+    for (const u of st?.units ?? []) if (u.cargo && !Array.isArray(u.cargo)) u.cargo = [u.cargo]; // ván lưu trước D-218: máy bay chở đúng một đơn vị
+    return st;
   } catch { return null; }
 }

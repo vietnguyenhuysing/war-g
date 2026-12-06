@@ -41,6 +41,7 @@ export const AI_CONFIG = {
   buyCheap: 0.4, // gọi quân: thưởng cho quân rẻ
   buyStrong: 0, // gọi quân: thưởng cho quân đắt, mạnh
   buyMinScore: 0.05, // điểm tối thiểu để chịu gọi một quân
+  giaChuan: 7000, // giá để chia điểm "rẻ" và "mạnh" khi gọi quân; cố định (trước là giá loài đắt nhất, tức vẹt nhỏ 7.000) để đổi giá một loài không làm lệch cách gọi quân của mọi mức máy (D-218)
   patienceFromRound: 8, // từ vòng này, máy bớt sợ rủi ro dần để không đứng nhìn nhau tới hết 99 lượt
   patienceStep: 0.07,
   // Mức máy (D-187, I-719): phe Ngoài vườn gọi quân theo mức của bản đồ (chọn trong công cụ vẽ). Mức 1 dùng các số ở trên (giới hạn D-130); mức 2, 3 dùng các số này thay vào
@@ -80,7 +81,7 @@ export const AI_CONFIG = {
   },
 };
 
-type Then = { t: 'wait' } | { t: 'capture' } | { t: 'attack'; target: number } | { t: 'drop'; x: number; y: number }; // drop: máy bay vận chuyển thả quân xuống ô (x, y) (D-144)
+type Then = { t: 'wait' } | { t: 'capture' } | { t: 'attack'; target: number } | { t: 'drop'; x: number; y: number; i?: number }; // drop: máy bay vận chuyển thả đơn vị thứ i đang chở xuống ô (x, y) (D-144, D-218)
 export type AiAction =
   | { k: 'unit'; uid: number; x: number; y: number; then: Then; score: number }
   | { k: 'buy'; x: number; y: number; sp: string; score: number }
@@ -468,12 +469,12 @@ function evalUnit(ctx: Ctx, u: Unit): Cand | null {
         const net = gain - (f.back / mh(u)) * value(S) * AI_CONFIG.lossWeight;
         if (net > opt.net) opt = { then: { t: 'attack', target: e.uid }, net, back: f.back, trade };
       }
-      if (u.cargo) for (const p of dropTiles(s, u)) { // thả quân: gần nhà chưa của mình thì đáng (D-144)
+      if (u.cargo) for (let ci = 0; ci < u.cargo.length; ci++) for (const p of dropTiles(s, u, ci)) { // thả quân: gần nhà chưa của mình thì đáng (D-144); chở nhiều thì xét từng đơn vị (D-218)
         let near = Infinity, nb: Building | null = null;
         for (const t of s.buildings) if (t.owner !== side) { const d = dist(p.x, p.y, t.x, t.y); if (d < near) { near = d; nb = t; } }
         if (!nb) continue;
         const net = buildingValue(nb) * AI_CONFIG.dropWeight / (1 + near);
-        if (net > opt.net) opt = { then: { t: 'drop', x: p.x, y: p.y }, net, back: 0 };
+        if (net > opt.net) opt = { then: { t: 'drop', x: p.x, y: p.y, i: ci }, net, back: 0 };
       }
       const hpAfter = u.hp - opt.back;
       let score = opt.net - risk(ctx, u, hpAfter) * riskW * (opt.trade ? K.tradeRisk : 1);
@@ -520,7 +521,7 @@ function bestBuy(ctx: Ctx): AiAction | null {
   const targets = s.buildings.filter(b => b.owner !== side).length;
   const capN = mine.filter(u => sp(u).chiemNha).length;
   const need = Math.max(0, targets - capN); // còn thiếu bao nhiêu quân chiếm nhà
-  const maxGia = Math.max(...SPECIES.filter(x => !x.boss).map(x => x.gia));
+  const maxGia = AI_CONFIG.giaChuan;
   let wsum = 0;
   for (const e of enemies) wsum += value(sp(e)) * hpFrac(e);
   let best: { score: number; b: Building; S: Species } | null = null;
@@ -590,7 +591,7 @@ export function applyAction(s: State, a: AiAction, rng: Rng = Math.random): bool
   const t = a.then;
   if (t.t === 'capture') { if (!capture(s, u)) wait(s, u); }
   else if (t.t === 'attack') { const d = s.units.find(x => x.uid === t.target); if (!d || !attack(s, u, d, rng)) wait(s, u); }
-  else if (t.t === 'drop') { if (!dropCargo(s, u, t.x, t.y)) wait(s, u); }
+  else if (t.t === 'drop') { if (!dropCargo(s, u, t.x, t.y, t.i ?? 0)) wait(s, u); }
   else wait(s, u);
   return true;
 }

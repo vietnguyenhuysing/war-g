@@ -14,7 +14,8 @@ export interface Unit {
   ai?: AiMode; // hành vi khi do máy điều khiển; không ghi thì là tấn công (D-116)
   hx?: number; // ô nhà của quân (nơi xuất hiện), để quân giữ chỗ biết quay về
   hy?: number;
-  cargo?: Unit; // máy bay vận chuyển đang chở đơn vị này (D-144); đơn vị được chở không nằm trong s.units
+  cargo?: Unit[]; // máy bay vận chuyển đang chở các đơn vị này (D-144, D-218), không bao giờ là mảng rỗng; đơn vị được chở không nằm trong s.units
+  tha?: boolean; // máy bay vận chuyển đã thả một đơn vị lượt này: không đi nữa, chỉ thả tiếp hoặc chờ (D-218)
 }
 export interface Building { kind: BuildingKind; x: number; y: number; owner: Side | null; hp: number; capBy: number | null }
 export interface State {
@@ -51,7 +52,7 @@ export interface MapRules {
   killAll?: boolean; // hạ hết quân địch (kể cả quân chưa vào trận) là thắng (màn 1, D-159)
   enemyBuildFrom?: Record<string, number>; // binh chủng -> vòng: phe Ngoài vườn chỉ gọi được binh chủng này từ vòng đó (màn 6: chim sẻ sau khi viện quân chim sẻ bay vào, D-169)
 }
-export interface Reserve { sp: string; side: Side; x: number; y: number; ai?: AiMode; from: number; cargo?: string }
+export interface Reserve { sp: string; side: Side; x: number; y: number; ai?: AiMode; from: number; cargo?: string | string[] }
 
 /** Chỉnh tay cách máy gọi quân của một bản đồ, đè lên số của mức máy (D-187). */
 export type AiTune = { buysPerTurn?: number; armyLead?: number };
@@ -126,6 +127,7 @@ function explore(s: State, u: Unit) {
   const S = sp(u), out = new Map<string, number>(), best = new Map<string, number>(), prev = new Map<string, string>();
   const q: [number, number, number][] = [[u.x, u.y, 0]];
   best.set(key(u.x, u.y), 0);
+  if (u.tha) { out.set(key(u.x, u.y), 0); return { out, prev }; } // máy bay đã thả quân lượt này: đứng yên (D-218)
   // Sương mù: quân địch mình không thấy thì coi như không có (đi vào thì bị chặn, xem moveUnit)
   let sight: Set<string> | null | undefined;
   const seen = (o: Unit) => { if (!s.fog) return true; if (sight === undefined) sight = sightOf(s, u.side); return canSee(s, u.side, o, sight); };
@@ -151,8 +153,15 @@ function explore(s: State, u: Unit) {
   return { out, prev };
 }
 
-/** Bộ binh u lên được máy bay vận chuyển t (cùng phe, còn chỗ). */
-export const canBoard = (u: Unit, t: Unit) => t !== u && t.side === u.side && !!sp(t).cho && !t.cargo && sp(u).kind === 'Bộ binh';
+/** Số chỗ loài S chiếm trên máy bay vận chuyển (D-218); null là không lên được (quân bay, trùm). */
+export const choCan = (S: Species): number | null => (S.boss ? null : RULES.choTrenMayBay[S.kind] ?? null);
+/** Số chỗ đã dùng trên máy bay vận chuyển t. */
+export const choDung = (t: Unit) => (t.cargo ?? []).reduce((a, c) => a + (choCan(sp(c)) ?? 0), 0);
+/** Đơn vị mặt đất u lên được máy bay vận chuyển t (cùng phe, còn đủ chỗ cho u) (D-144, D-218). */
+export const canBoard = (u: Unit, t: Unit) => {
+  const need = choCan(sp(u)), cap = sp(t).cho;
+  return t !== u && t.side === u.side && !!cap && need !== null && choDung(t) + need <= cap;
+};
 
 /** Các ô đi tới được (kể cả ô đang đứng), giá trị là số bước đã tốn. Đi xuyên quân mình, không xuyên quân địch. */
 export function reachable(s: State, u: Unit): Map<string, number> { return explore(s, u).out; }
@@ -207,7 +216,7 @@ export function moveUnit(s: State, u: Unit, x: number, y: number): boolean {
   if (t && canBoard(u, t)) { // lên máy bay vận chuyển: rời bản đồ, nằm trong máy bay (D-144)
     u.x = x; u.y = y; u.done = true;
     s.units = s.units.filter(o => o !== u);
-    t.cargo = u;
+    (t.cargo ??= []).push(u);
     log(s, `${sp(u).name} lên ${sp(t).name}`);
     return true;
   }
@@ -216,10 +225,10 @@ export function moveUnit(s: State, u: Unit, x: number, y: number): boolean {
   return true;
 }
 
-// ---------- Chở quân (D-144) ----------
-/** Các ô sát máy bay vận chuyển t mà đơn vị đang chở đứng xuống được (đi bộ vào được, không có quân). */
-export function dropTiles(s: State, t: Unit): { x: number; y: number }[] {
-  const c = t.cargo;
+// ---------- Chở quân (D-144, D-218) ----------
+/** Các ô sát máy bay vận chuyển t mà đơn vị thứ i đang chở đứng xuống được (loài đó đi vào được, không có quân). */
+export function dropTiles(s: State, t: Unit, i = 0): { x: number; y: number }[] {
+  const c = t.cargo?.[i];
   if (!c) return [];
   const out: { x: number; y: number }[] = [];
   for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
@@ -229,15 +238,20 @@ export function dropTiles(s: State, t: Unit): { x: number; y: number }[] {
   return out;
 }
 
-/** Thả đơn vị đang chở xuống ô (x, y) sát máy bay; máy bay hết lượt, đơn vị vừa thả cũng hết lượt (như game gốc). */
-export function dropCargo(s: State, t: Unit, x: number, y: number): boolean {
-  const c = t.cargo;
+/**
+ * Thả đơn vị thứ i đang chở xuống ô (x, y) sát máy bay; đơn vị vừa thả hết lượt (như game gốc).
+ * Máy bay còn quân và còn chỗ thả thì thả tiếp được trong lượt này nhưng không đi nữa (như tàu đổ bộ game gốc thả hai quân một lần, D-218); hết thì hết lượt.
+ */
+export function dropCargo(s: State, t: Unit, x: number, y: number, i = 0): boolean {
+  const c = t.cargo?.[i];
   if (!c || t.side !== s.side || t.done || t.fresh || s.winner) return false;
-  if (!dropTiles(s, t).some(p => p.x === x && p.y === y)) return false;
+  if (!dropTiles(s, t, i).some(p => p.x === x && p.y === y)) return false;
   c.x = x; c.y = y; c.done = true; c.fresh = false;
-  t.cargo = undefined;
-  t.done = true;
+  t.cargo!.splice(i, 1);
+  if (!t.cargo!.length) t.cargo = undefined;
   s.units.push(c);
+  t.tha = true;
+  t.done = !t.cargo || !t.cargo.some((_, j) => dropTiles(s, t, j).length > 0);
   log(s, `${sp(t).name} thả ${sp(c).name} xuống ô (${x + 1}, ${y + 1})`);
   return true;
 }
@@ -332,7 +346,7 @@ export function attack(s: State, att: Unit, def: Unit, rng: Rng = Math.random): 
   if (canCounter(def, att)) back = hit(s, def, att, sp(def).phan / 100, rng);
   att.done = true;
   const killed = s.units.filter(u => u.hp <= 0);
-  for (const k of killed) { leaveCapture(s, k); if (k.cargo) log(s, `${sp(k.cargo).name} trên ${sp(k).name} cũng mất theo`); }
+  for (const k of killed) { leaveCapture(s, k); for (const c of k.cargo ?? []) log(s, `${sp(c).name} trên ${sp(k).name} cũng mất theo`); }
   s.units = s.units.filter(u => u.hp > 0);
   log(s, `${sp(att).name} đánh ${sp(def).name}: -${h.dmg}${h.dodged ? ' (né)' : ''}${back ? `, bị trả -${back.dmg}${back.dodged ? ' (né)' : ''}` : ''}`);
   if (killed.length) { checkKillAll(s); checkRout(s); } // màn "hạ hết quân địch là thắng" (D-159); bên kia hết đường gỡ (D-182); không gọi checkWin vì đánh không đổi chủ nhà
@@ -394,10 +408,11 @@ export function spawn(s: State, id: string, side: Side, x: number, y: number, ai
 /** Đầu lượt: nhận lương thực, xăng (D-073), hồi máu trên nhà phe mình (D-029), làm mới đơn vị. */
 /** Đặt sẵn một đơn vị mới (loài id, cùng phe) vào máy bay vận chuyển t, dùng khi dựng màn (D-144). */
 export function loadNew(s: State, t: Unit, id: string): Unit | null {
-  if (!sp(t).cho || t.cargo) return null;
+  const need = choCan(speciesById(id)), cap = sp(t).cho;
+  if (!cap || need === null || choDung(t) + need > cap) return null; // hết chỗ (D-218)
   const c = spawn(s, id, t.side, t.x, t.y);
   s.units = s.units.filter(o => o !== c);
-  t.cargo = c;
+  (t.cargo ??= []).push(c);
   return c;
 }
 
@@ -442,7 +457,7 @@ export function arrive(s: State): Unit[] {
   s.reserve = s.reserve.filter(r => {
     if (r.from > s.round || unitAt(s, r.x, r.y)) return true;
     const u = spawn(s, r.sp, r.side, r.x, r.y, r.ai);
-    if (r.cargo) loadNew(s, u, r.cargo);
+    for (const id of [r.cargo ?? []].flat()) loadNew(s, u, id);
     out.push(u);
     log(s, `${sp(u).name} xuất hiện ở ô (${r.x + 1}, ${r.y + 1})`);
     return false;
@@ -459,7 +474,7 @@ export function startTurn(s: State) {
   s.fuel[side] = Math.min(RULES.khoXangMax, s.fuel[side] + fuel);
   for (const u of s.units) {
     if (u.side !== side) continue;
-    u.done = false; u.fresh = false;
+    u.done = false; u.fresh = false; delete u.tha;
     const b = buildingAt(s, u.x, u.y);
     if (!b || b.owner !== side || sp(u).boss) continue; // trùm không hồi máu trong ổ (D-067)
     const S = sp(u), M = maxHp(S), tenth = M / 10, cost = S.gia * RULES.hoiMoiPhanMuoiGia;

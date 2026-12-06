@@ -9,7 +9,7 @@ import { ART_FILES, HOUSE_SETS, HOUSE_TRY, HouseSet, ROOMS, TERRAIN_ART, lightOf
 import { SAVE_KEY, SAVE_VERSION, mapSig, peekSave, saveKeyOf } from './save';
 import {
   Approach, AttackResult, Building, State, Unit, approachTiles, attack, attackTargets, buildable, buildingAt, buy, canCapture, capture, clone, endTurn, entryPath,
-  canBoard, canHit, canSee, dropCargo, dropTiles, forecast, key, maxHp, moveUnit, pathTo, reachable, roundsLeft, sightOf, soCon, sp, threatOf, thuOf, unitAt, wait,
+  canBoard, canHit, canSee, choDung, dropCargo, dropTiles, forecast, key, maxHp, moveUnit, pathTo, reachable, roundsLeft, sightOf, soCon, sp, threatOf, thuOf, unitAt, wait,
   lastAttack,
 } from '../core/rules';
 
@@ -58,7 +58,7 @@ type Mode =
   | { k: 'action'; u: Unit }
   | { k: 'target'; u: Unit; targets: Unit[]; pick: Unit | null }
   | { k: 'buy'; b: Building }
-  | { k: 'drop'; u: Unit; tiles: { x: number; y: number }[] } // máy bay vận chuyển chọn ô thả quân (D-144)
+  | { k: 'drop'; u: Unit; tiles: { x: number; y: number }[]; i: number } // máy bay vận chuyển chọn ô thả đơn vị thứ i đang chở (D-144, D-218)
   | { k: 'menu' }
   | { k: 'ai'; focus?: number } // lượt của máy; focus là quân đang được máy điều khiển (D-116)
   | { k: 'handoff' };
@@ -1021,10 +1021,11 @@ export class BattleScene extends Phaser.Scene {
     g.add(this.add.rectangle(px + 8, py + TILE - 12, (TILE - 18) * frac, 8, frac > 0.5 ? 0x3fb950 : frac > 0.25 ? 0xd29922 : 0xf85149).setOrigin(0));
     g.add(this.add.text(px + TILE - 4, py + TILE - (forecasted ? 22 : 10), `${soCon(u)}`, txt(26, '#ffffff', true)).setOrigin(1, 1).setStroke('#000000', 5));
     if (S.boss && !uArt) g.add(this.add.text(cx, py - 6, '👑', { fontFamily: EMOJI, fontSize: '30px', resolution: 2 }).setOrigin(0.5, 0)); // trùm có vương miện, khác gấu mèo thường (I-676)
-    if (u.cargo) { // máy bay đang chở quân: hình quân được chở ở góc trên trái (D-144)
-      g.add(this.add.circle(px + 18, py + 18, 16, COLOR[u.side]).setStrokeStyle(2, 0xffffff));
-      g.add(this.add.text(px + 18, py + 18, sp(u.cargo).icon, { fontFamily: EMOJI, fontSize: '20px', resolution: 2 }).setOrigin(0.5));
-    }
+    (u.cargo ?? []).forEach((c, i) => { // máy bay đang chở quân: hình từng đơn vị được chở dọc mép trái, từ góc trên xuống (D-144, D-218)
+      const ky = py + 18 + i * 26;
+      g.add(this.add.circle(px + 18, ky, 14, COLOR[u.side]).setStrokeStyle(2, 0xffffff));
+      g.add(this.add.text(px + 18, ky, sp(c).icon, { fontFamily: EMOJI, fontSize: '17px', resolution: 2 }).setOrigin(0.5));
+    });
     if (dim && uArt) { // hình thử: quân đã đi thì ngủ gật (I-728), mờ ít hơn để vẫn nhìn rõ con gì
       g.setAlpha(0.62);
       this.addB(this.add.text(px + TILE - 8, py + 4, 'z', txt(30, '#ffffff', true)).setOrigin(1, 0).setStroke('#1f2328', 6));
@@ -1213,8 +1214,15 @@ export class BattleScene extends Phaser.Scene {
       const c = this.captureOf(b); // chiếm dở: báo luôn còn mấy lượt (D-217)
       if (c && this.s.side === u.side) { this.info = `${this.info.replace(/\.?$/, '.')} Đứng thêm ${c.turns} lượt nữa là xong.`; this.redraw(); }
     }, 0x9a6700]);
-    const drops = dropTiles(this.s, u);
-    if (drops.length) items.push(['⬇ Thả', () => { this.info = `Chạm ô xanh lá để thả ${sp(u.cargo!).name} xuống.`; this.setMode({ k: 'drop', u, tiles: drops }); }, 0x1a7f37]);
+    const pick = new Map<string, number>(); // chở nhiều đơn vị (D-218): mỗi loài một nút Thả theo thứ tự lên máy bay; loài có nhiều đội thì thả đội còn nhiều máu nhất trước
+    (u.cargo ?? []).forEach((c, i) => { const j = pick.get(c.sp); if (j === undefined || c.hp > u.cargo![j].hp) pick.set(c.sp, i); });
+    for (const i of pick.values()) {
+      const c = u.cargo![i];
+      const drops = dropTiles(this.s, u, i);
+      if (!drops.length) continue;
+      const label = (u.cargo?.length ?? 0) > 1 ? `⬇ Thả ${sp(c).icon}` : '⬇ Thả';
+      items.push([label, () => { this.info = `Chạm ô xanh lá để thả ${sp(c).name} xuống.`; this.setMode({ k: 'drop', u, tiles: drops, i }); }, 0x1a7f37]);
+    }
     items.push(['✋ Chờ', () => { this.commit(() => wait(this.s, u), true); this.info = ''; this.redraw(); }]);
     if (this.pendingUndo) items.push(['✕ Huỷ', () => this.cancelMove()]); // sương mù: đi rồi thấy thêm địch thì không huỷ được (I-672)
     return items;
@@ -1480,7 +1488,9 @@ export class BattleScene extends Phaser.Scene {
       return;
     }
     if (m.k === 'drop') {
-      if (m.tiles.some(p => p.x === x && p.y === y)) this.commit(() => dropCargo(s, m.u, x, y), true);
+      if (!m.tiles.some(p => p.x === x && p.y === y)) return;
+      this.commit(() => dropCargo(s, m.u, x, y, m.i), true);
+      if (!m.u.done && m.u.cargo) { this.info += '. Thả tiếp hoặc Chờ.'; this.setMode({ k: 'action', u: m.u }); } // còn quân và còn chỗ thả: thả tiếp trong lượt này (D-218)
       return;
     }
     if (m.k === 'action') return;
@@ -1573,8 +1583,8 @@ export class BattleScene extends Phaser.Scene {
     ];
     const ex = [S.phan > 0 ? `Phản đòn ${S.phan}%` : '', S.xuyen > 0 ? `Xuyên che chắn ${S.xuyen}` : ''].filter(Boolean).join(' · ');
     if (ex) lines.push(ex);
-    if (u.cargo) lines.push(`Đang chở ${sp(u.cargo).name} (${u.cargo.hp}/${maxHp(sp(u.cargo))} máu)`);
-    else if (S.cho) lines.push('Chở được 1 đội bộ binh: cho bộ binh đi vào ô của nó');
+    if (u.cargo) lines.push(`Đang chở ${u.cargo.map(c => `${sp(c).name} (${c.hp}/${maxHp(sp(c))} máu)`).join(', ')}`);
+    if (S.cho) lines.push(`Chở 3 bộ binh, 2 xe jeep hoặc 1 xe tăng (còn ${S.cho - choDung(u)}/${S.cho} chỗ): cho quân đi vào ô của nó`);
     const cap = b && b.capBy === u.uid ? this.captureLine(b) : '';
     if (cap) lines.push(cap); // quân đang đứng chiếm nhà (D-217)
     if (note) lines.push(note);
@@ -1594,7 +1604,7 @@ export class BattleScene extends Phaser.Scene {
     const parts = [`${sp(a).name} đánh ${sp(d).name}.`];
     if (r.hit.dodged) parts.push(`${sp(d).name} né được.`);
     if (r.back?.dodged) parts.push(`${sp(a).name} né được đòn trả.`);
-    for (const k of r.killed) parts.push(`${sp(k).name} bị hạ${k.cargo ? `, ${sp(k.cargo).name} trên đó mất theo` : ''}.`);
+    for (const k of r.killed) parts.push(`${sp(k).name} bị hạ${k.cargo ? `, ${k.cargo.map(c => sp(c).name).join(', ')} trên đó mất theo` : ''}.`);
     return parts.join(' ');
   }
 

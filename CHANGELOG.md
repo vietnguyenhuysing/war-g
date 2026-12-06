@@ -4,6 +4,19 @@ Những gì đã làm xong và đã chốt, theo ngày, mới nhất ở trên. 
 
 Cách ghi: mỗi lần làm xong hoặc chốt một việc thì thêm dòng vào ngày hôm đó, trong cùng commit với việc đó (quy tắc ở CLAUDE.md). Mỗi ngày chia nhóm: **Luật chơi**, **Màn chơi**, **Máy đánh**, **Giao diện**, **Hình ảnh**, **Công cụ**, **Tài liệu**; nhóm nào không có thì bỏ.
 
+## 2026-12-06
+
+**Luật chơi**
+- Bồ câu to và chắc hơn: 2 con x 200 máu (400), Thủ 20; trước 200 máu, Thủ 0 nên chim sẻ đánh 2 đòn là rơi. Nay chim sẻ gây khoảng 33% một đòn, chuột khoảng 12% (D-218, I-857).
+- Máy bay vận chuyển (bồ câu, ngỗng) chở được mọi quân mặt đất: 3 đội bộ binh, 2 xe jeep hoặc 1 xe tăng, trộn được khi còn chỗ (1 xe jeep + 1 bộ binh). Chở nhiều thì thả lần lượt trong cùng lượt; máy bay rơi thì mọi quân trên đó mất theo (D-218, I-859).
+- Vẹt nhỏ giảm giá còn 6.000 lương thực, giữ 20 xăng (D-218, I-860).
+
+**Máy đánh**
+- Máy chấm điểm "rẻ, mạnh" khi gọi quân theo một giá chuẩn cố định, để đổi giá vẹt nhỏ không làm đổi cách gọi quân ở các màn (D-218).
+
+**Giao diện**
+- Máy bay đang chở có hình từng con được chở dọc mép trái ô; mỗi loài được chở có một nút "⬇ Thả" kèm hình con vật; bảng thông tin máy bay ghi đang chở những ai và còn mấy chỗ (D-218).
+
 ## 2026-12-04
 
 **Giao diện**

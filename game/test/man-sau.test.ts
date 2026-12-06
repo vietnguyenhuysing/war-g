@@ -11,7 +11,7 @@ import { testGame } from './ban-do-bai-thu';
 const [, , , , man5, man6, man7, man8, man9, man10] = STAGES;
 const empty = (): State => { const s = testGame(); s.fog = false; s.units = []; s.side = 'trong-nha'; return s; };
 
-describe('chở quân bằng máy bay vận chuyển (D-144)', () => {
+describe('chở quân bằng máy bay vận chuyển (D-144, D-218)', () => {
   it('kiến đi vào ô bồ câu thì lên máy bay; bồ câu bay đi rồi thả kiến xuống ô sát, cả hai hết lượt', () => {
     const s = empty();
     const bc = spawn(s, 'bo-cau', 'trong-nha', 5, 5);
@@ -20,8 +20,9 @@ describe('chở quân bằng máy bay vận chuyển (D-144)', () => {
     expect(reachable(s, k).has('5,5'), 'ô bồ câu nằm trong vùng đi của kiến').toBe(true);
     expect(moveUnit(s, k, 5, 5)).toBe(true);
     expect(s.units.includes(k), 'kiến rời bản đồ').toBe(false);
-    expect(bc.cargo).toBe(k);
-    expect(canBoard(spawn(s, 'kien', 'trong-nha', 4, 7), bc), 'đầy chỗ thì không lên thêm').toBe(false);
+    expect(bc.cargo).toEqual([k]);
+    expect(canBoard(spawn(s, 'meo', 'trong-nha', 4, 7), bc), 'còn 4 chỗ, xe tăng cần 6 thì không lên được').toBe(false);
+    s.units = s.units.filter(u => u.sp !== 'meo');
     expect(moveUnit(s, bc, 5, 2)).toBe(true);
     const tiles = dropTiles(s, bc);
     expect(tiles.length).toBeGreaterThan(0);
@@ -31,23 +32,55 @@ describe('chở quân bằng máy bay vận chuyển (D-144)', () => {
     expect(k.done && bc.done).toBe(true);
   });
 
-  it('xe không lên máy bay được; quân phe kia không lên được', () => {
+  it('sức chở (D-218): 3 bộ binh, 2 xe jeep hoặc 1 xe tăng; trộn được khi còn chỗ', () => {
+    const s = empty();
+    const fill = (ids: string[]) => { const bc = spawn(s, 'bo-cau', 'trong-nha', 0, 0); const ok = ids.map(id => !!loadNew(s, bc, id)); s.units = s.units.filter(u => u !== bc); return ok; };
+    expect(fill(['kien', 'kien', 'kien', 'kien'])).toEqual([true, true, true, false]);
+    expect(fill(['cho', 'soc', 'cho'])).toEqual([true, true, false]);
+    expect(fill(['meo', 'kien'])).toEqual([true, false]);
+    expect(fill(['cho', 'kien', 'kien'])).toEqual([true, true, false]);
+    const bc = spawn(s, 'bo-cau', 'trong-nha', 5, 5);
+    expect(canBoard(spawn(s, 'gau-meo', 'trong-nha', 5, 6), bc), 'xe tăng lên được').toBe(true);
+    expect(canBoard(spawn(s, 'vet', 'trong-nha', 6, 5), bc), 'quân bay không lên được').toBe(false);
+    expect(canBoard(spawn(s, 'chuot-cong', 'ngoai-vuon', 4, 5), bc), 'quân phe kia không lên được').toBe(false);
+  });
+
+  it('chở nhiều thì thả lần lượt trong cùng lượt; đã thả thì máy bay không bay nữa; hết quân thì hết lượt', () => {
     const s = empty();
     const bc = spawn(s, 'bo-cau', 'trong-nha', 5, 5);
-    expect(canBoard(spawn(s, 'cho', 'trong-nha', 5, 6), bc)).toBe(false);
-    expect(canBoard(spawn(s, 'chuot-cong', 'ngoai-vuon', 4, 5), bc)).toBe(false);
+    const a = loadNew(s, bc, 'cho')!, b = loadNew(s, bc, 'kien')!;
+    expect(dropCargo(s, bc, 5, 4, 1)).toBe(true);
+    expect(unitAt(s, 5, 4)).toBe(b);
+    expect(bc.cargo).toEqual([a]);
+    expect(bc.done, 'còn chó, còn chỗ thả: chưa hết lượt').toBe(false);
+    expect([...reachable(s, bc).keys()], 'đã thả thì đứng yên').toEqual(['5,5']);
+    expect(moveUnit(s, bc, 5, 2)).toBe(false);
+    expect(dropTiles(s, bc, 0).some(p => p.x === 5 && p.y === 4), 'ô vừa thả đã có quân').toBe(false);
+    expect(dropCargo(s, bc, 6, 5, 0)).toBe(true);
+    expect(bc.cargo).toBeUndefined();
+    expect(bc.done).toBe(true);
+    endTurn(s); endTurn(s);
+    expect(bc.tha, 'sang lượt mới thì bay lại được').toBeUndefined();
+  });
+
+  it('xe không thả xuống ô xe không đi được (nước)', () => {
+    const s = empty();
+    const bc = spawn(s, 'bo-cau', 'trong-nha', 5, 5);
+    loadNew(s, bc, 'meo');
+    s.terrain[4][5] = 'nuoc';
+    expect(dropTiles(s, bc).some(p => p.x === 5 && p.y === 4)).toBe(false);
   });
 
   it('bắn rơi máy bay thì quân trên đó mất theo', () => {
     const s = empty();
     s.side = 'ngoai-vuon';
     const ng = spawn(s, 'bo-cau', 'trong-nha', 5, 5);
-    loadNew(s, ng, 'kien');
+    loadNew(s, ng, 'kien'); loadNew(s, ng, 'kien');
     ng.hp = 1;
     const soc = spawn(s, 'soc', 'ngoai-vuon', 5, 4);
     const r = attack(s, soc, ng, () => 0.99)!;
     expect(r.killed).toContain(ng);
-    expect(s.log.some(l => l.includes('mất theo'))).toBe(true);
+    expect(s.log.filter(l => l.includes('mất theo')).length, 'cả hai đội kiến mất theo').toBe(2);
     expect(s.units.some(u => u.sp === 'kien')).toBe(false);
   });
 
@@ -56,7 +89,7 @@ describe('chở quân bằng máy bay vận chuyển (D-144)', () => {
     s.side = 'ngoai-vuon';
     const ng = spawn(s, 'ngong', 'ngoai-vuon', 5, 5);
     const c = loadNew(s, ng, 'chuot-cong')!;
-    expect(ng.cargo).toBe(c);
+    expect(ng.cargo).toEqual([c]);
     for (let i = 0; i < 6 && ng.cargo; i++) { runAiTurn(s, seeded(i + 1)); endTurn(s); }
     expect(ng.cargo, 'ngỗng đã thả chuột').toBeUndefined();
     expect(s.units.includes(c)).toBe(true);
@@ -156,7 +189,7 @@ describe('màn 5 đến 10', () => {
     expect(s.units.some(u => u.sp === 'ngong')).toBe(false);
     s.round = 4; startTurn(s);
     const ng = s.units.find(u => u.sp === 'ngong')!;
-    expect(ng.cargo?.sp).toBe('chuot-cong');
+    expect(ng.cargo?.map(c => c.sp)).toEqual(['chuot-cong']);
   });
 
   it('máy tự chơi cả hai phe ở màn 5 đến 10 không lỗi, mỗi nước nghĩ nhanh', () => {

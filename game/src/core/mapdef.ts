@@ -13,7 +13,7 @@ export interface MapDef {
   h: number;
   terrain: string[]; // mỗi hàng một chuỗi, mỗi ký tự một ô (TERRAIN_CHAR)
   buildings: { kind: BuildingKind; x: number; y: number; owner: Side | null }[];
-  units: { sp: string; x: number; y: number; ai?: AiMode; from?: number; cargo?: string }[]; // cargo: máy bay vận chuyển chở sẵn đơn vị loài này (D-144) // ai: hành vi khi do máy điều khiển, không ghi là tấn công (D-116); from: xuất hiện từ vòng này, không ghi là có từ đầu (D-135)
+  units: { sp: string; x: number; y: number; ai?: AiMode; from?: number; cargo?: string | string[] }[]; // cargo: máy bay vận chuyển chở sẵn đơn vị loài này, nhiều loài thì ghi mảng (D-144, D-218) // ai: hành vi khi do máy điều khiển, không ghi là tấn công (D-116); from: xuất hiện từ vòng này, không ghi là có từ đầu (D-135)
   startFood: Record<Side, number>; // lương thực có sẵn đầu màn, cộng thêm phần nhận ở lượt 1
   startFuel: Record<Side, number>;
   turnLimit: number; // giới hạn lượt (D-102)
@@ -154,7 +154,7 @@ export function stateFromMap(m: MapDef): State {
     const side = u.sp && spSide(u.sp);
     if (!side) continue;
     if (u.from && u.from > 1) (s.reserve ??= []).push({ sp: u.sp, side, x: u.x, y: u.y, ai: u.ai, from: u.from, ...(u.cargo ? { cargo: u.cargo } : {}) });
-    else { const n = spawn(s, u.sp, side, u.x, u.y, u.ai); if (u.cargo) loadNew(s, n, u.cargo); }
+    else { const n = spawn(s, u.sp, side, u.x, u.y, u.ai); for (const id of [u.cargo ?? []].flat()) loadNew(s, n, id); }
   }
   startTurn(s); // lượt 1 nhận phần của lượt đó (D-073)
   return s;

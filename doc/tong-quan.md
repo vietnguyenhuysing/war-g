@@ -142,7 +142,8 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Bảng thông tin quân, nhà, địa hình: giữ ngón tay 1 giây trên ô; chạm thường không hiện | D-142 |
 | Màn 2 vẽ lại bàn ăn, còn 5 nhà | D-143 |
 | Màn 2: nhà sát mình là nhà to | D-147 |
-| Máy bay vận chuyển chở 1 đội bộ binh: đi vào ô máy bay để lên, nút Thả để xuống | D-144 |
+| Máy bay vận chuyển chở mọi quân mặt đất: 3 bộ binh, 2 xe jeep hoặc 1 xe tăng (6 chỗ, trộn được); đi vào ô máy bay để lên, nút Thả từng con để xuống, thả lần lượt trong cùng lượt | D-218 (thay một phần D-144) |
+| Bồ câu 2 x 200 = 400 máu, Thủ 20; vẹt nhỏ giá 6.000 | D-218 |
 | Màn 5 đến 10 vùng 1 có bản đồ nháp, chọn được ở sảnh (hai cột); trùm gấu mèo đầu đàn ở màn 10 | D-145 |
 | Luật thắng thua riêng: màn 6 giữ nhà lớn 10 lượt, màn 7 quá giới hạn lượt là thua (Thường 7, Khó 6, Siêu khó 7; D-207), màn 10 chiếm ổ trùm là thắng | D-146 |
 | Chuột: 20 x 15 = 300 máu, Công 10, Thủ 14 | D-150 (thay D-148, D-149) |
