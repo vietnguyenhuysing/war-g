@@ -198,8 +198,8 @@ a.dl-code{white-space:nowrap;text-decoration:none;border-bottom:1px dotted curre
 <tr><td>5</td><td>mức 2, đông hơn tối đa 3 con</td><td>mức 1, gọi 2 quân mỗi lượt, từ vòng 4</td><td>mức 2, gọi 3 quân mỗi lượt, đông hơn tối đa 3 con, từ vòng 3</td></tr>
 <tr><td>6</td><td>mức 2, gọi 1 quân mỗi lượt, từ vòng 3</td><td>mức 1, gọi 1 quân mỗi lượt, từ vòng 4</td><td>mức 1, gọi 1 quân mỗi lượt, từ vòng 5</td></tr>
 <tr><td>7</td><td>máy không gọi quân</td><td>máy không gọi quân</td><td>máy không gọi quân</td></tr>
-<tr><td>8</td><td>mặc định (mức 3)</td><td>mặc định (mức 3)</td><td>mặc định (mức 3)</td></tr>
-<tr><td>9</td><td>mức 2, đông hơn tối đa 5 con, từ vòng 3</td><td>mức 2, gọi quân từ vòng 3</td><td>mức 3, gọi 1 quân mỗi lượt, đông hơn tối đa 5 con, từ vòng 3</td></tr>
+<tr><td>8</td><td>mức 1</td><td>mức 1, đông hơn tối đa 4 con</td><td>mức 1, gọi 2 quân mỗi lượt, đông hơn tối đa 2 con</td></tr>
+<tr><td>9</td><td>mức 3 (gọi tự do như người chơi)</td><td>mức 2, máy dồn đòn</td><td>mức 3, đủ cách đánh khôn</td></tr>
 </tbody></table></div>
 <p>Thêm lương thực đầu màn cho máy không làm khó hơn: máy bị giới hạn ở số quân gọi, không thiếu tiền (thử ở màn 6, 9 Siêu khó, <a class="code" href="decisions.html#D-199">D-199</a>).</p>
 <p>Màn 3 thắng 100% ở cả ba mức (máy gần như không gọi quân), nên muốn khó hơn thì phải sửa bản đồ.</p>
@@ -210,13 +210,13 @@ a.dl-code{white-space:nowrap;text-decoration:none;border-bottom:1px dotted curre
 <div class="tw"><table><thead><tr><th>Màn</th><th>Bài học</th><th>Bản Khó</th><th>Bản Siêu khó</th></tr></thead><tbody>
 <tr><td>6</td><td>Phòng thủ; chó bắn chim sẻ</td><td>Địch chiếm sẵn 2 nhà to sát phòng, ô (3, 4) và (9, 10), gọi quân ngay cạnh: giữ nhà hay đánh ra chiếm lại</td><td>Chiếm sẵn cả 4 nhà to quanh phòng; giữ 12 lượt; thêm 2 sóc vòng 7 vào từ hai bên tường</td></tr>
 <tr><td>7</td><td>Câu đố: đúng con đánh đúng con, đúng thứ tự</td><td>Chỉ 1 đội kiến (<a class="code" href="decisions.html#D-099">D-099</a>): kiến không được mất quân; có sương mù, 5 lượt (<a class="code" href="decisions.html#D-222">D-222</a>)</td><td>1 đội kiến, có sương mù, mọi quân địch tràn lên tấn công, 7 lượt (<a class="code" href="decisions.html#D-222">D-222</a>)</td></tr>
-<tr><td>8</td><td>Chở quân qua nước bằng bồ câu</td><td>Không gọi thêm bồ câu (<a class="code" href="decisions.html#D-100">D-100</a>): mất bồ câu là chỉ còn lội nước</td><td>Chỉ 1 bồ câu; địch giữ sẵn 2 nhà sát mép nước bờ bên kia</td></tr>
-<tr><td>9</td><td>Canh sau lưng, bắn rơi ngỗng</td><td>Ngỗng tới vòng 2 thay vì vòng 4 (<a class="code" href="decisions.html#D-103">D-103</a>)</td><td>Thêm ngỗng thứ hai vòng 4 từ góc dưới bên phải nhắm nhà lớn; địch giữ sẵn nhà nhỏ giữa sân</td></tr>
+<tr><td>8</td><td>Chở quân qua nước bằng bồ câu</td><td>Không gọi thêm bồ câu (<a class="code" href="decisions.html#D-100">D-100</a>): 2 bồ câu bay tới ở vòng 2, mất là chỉ còn lội nước</td><td>Chỉ 1 bồ câu bay tới ở vòng 2; địch giữ sẵn 2 nhà sát mép nước bờ bên kia. Mọi bản: địch có 2 ngỗng tới vòng 2 và biết chở quân (<a class="code" href="decisions.html#D-225">D-225</a>)</td></tr>
+<tr><td>9</td><td>Màn thường, đủ năm binh chủng cả hai bên (<a class="code" href="decisions.html#D-226">D-226</a>)</td><td>Máy dồn đòn, mức 2</td><td>Máy đủ cách đánh khôn, mức 3, địch thêm 1 chim sẻ</td></tr>
 </tbody></table></div>
 <p>Đo được:</p>
 <ul><li>Màn 6, 9: bảng độ khó (bảng dưới).</li><li>Màn 7: bộ giải câu đố (<code>npx vite-node scripts/giai-man-7.ts -- 20 40 8 --ban=kho</code>; thêm <code>--luot=6</code> để thử giới hạn lượt khác, <code>--them=gau-meo@5,9</code> để thử thêm quân), chơi như người giỏi. Từ <a class="code" href="decisions.html#D-207">D-207</a> (mọi quân đi thêm 1 ô): Thường 7 lượt thắng 90%, Khó 6 lượt 60%, Siêu khó 7 lượt 35%. Trước đó (8 lượt): 17/20, 7/10, khoảng 5/9. Máy chơi thay của bảng dưới chơi câu đố kém hơn bộ giải nhiều.</li><li>Màn 8: chưa đo được, máy chơi thay không biết chở quân (ván nào cũng hoà). Cần chơi thử.</li><li>Màn 9: khúc mắc (ngỗng) gần như không làm máy chơi thay thua thêm, nên độ khó màn 9 hiện chủ yếu nhờ số máy. Cần chơi thử xem người thật có thấy khác không.</li></ul>
 <h2 id="ket-qua"><a class="anchor" href="#ket-qua">#</a>Kết quả</h2>
-<p>Lần chạy gần nhất: 2026-12-06, 40 ván mỗi bản. <strong>1/23 bản đạt mục tiêu.</strong></p>
+<p>Lần chạy gần nhất: 2026-12-06, 60 ván mỗi bản. <strong>1/23 bản đạt mục tiêu.</strong></p>
 <div class="tw wide"><table><thead><tr><th>Màn</th><th>Bản</th><th>Bản đồ</th><th>Mức máy</th><th>Thắng</th><th>Thua</th><th>Hoà (hết lượt)</th><th>Vòng ngã ngũ</th><th>Vòng khi thắng</th><th>Đạt</th></tr></thead><tbody>
 <tr><td>2</td><td>Thường</td><td>bản đồ thường</td><td>1</td><td>100%</td><td>0%</td><td>0%</td><td>7.6</td><td>14.9</td><td>✗ dễ quá</td></tr>
 <tr><td>3</td><td>Thường</td><td>bản đồ thường</td><td>1</td><td>100%</td><td>0%</td><td>0%</td><td>6.3</td><td>14.4</td><td>✗ dễ quá</td></tr>
@@ -232,12 +232,12 @@ a.dl-code{white-space:nowrap;text-decoration:none;border-bottom:1px dotted curre
 <tr><td>7</td><td>Thường</td><td>bản đồ thường</td><td>3</td><td>5%</td><td>95%</td><td>0%</td><td class="c-none">–</td><td>7.0</td><td>✗ khó quá</td></tr>
 <tr><td>7</td><td>Khó</td><td>bản đồ riêng</td><td>3</td><td>25%</td><td>75%</td><td>0%</td><td class="c-none">–</td><td>6.0</td><td>✗ khó quá</td></tr>
 <tr><td>7</td><td>Siêu khó</td><td>bản đồ riêng</td><td>3</td><td>0%</td><td>100%</td><td>0%</td><td class="c-none">–</td><td class="c-none">–</td><td>✗ khó quá</td></tr>
-<tr><td>8</td><td>Thường</td><td>bản đồ thường</td><td>3</td><td>15%</td><td>8%</td><td>78%</td><td>37.5</td><td>45.8</td><td>✗ khó quá, hoà nhiều, dài quá</td></tr>
-<tr><td>8</td><td>Khó</td><td>bản đồ riêng</td><td>3</td><td>0%</td><td>85%</td><td>15%</td><td class="c-none">–</td><td class="c-none">–</td><td>✗ khó quá, hoà nhiều</td></tr>
-<tr><td>8</td><td>Siêu khó</td><td>bản đồ riêng</td><td>3</td><td>0%</td><td>70%</td><td>30%</td><td class="c-none">–</td><td class="c-none">–</td><td>✗ khó quá, hoà nhiều</td></tr>
-<tr><td>9</td><td>Thường</td><td>bản đồ thường</td><td>2</td><td>100%</td><td>0%</td><td>0%</td><td>9.9</td><td>16.6</td><td>✗ dễ quá</td></tr>
-<tr><td>9</td><td>Khó</td><td>bản đồ riêng</td><td>3</td><td>8%</td><td>93%</td><td>0%</td><td>21.7</td><td>26.3</td><td>✗ khó quá, dài quá</td></tr>
-<tr><td>9</td><td>Siêu khó</td><td>bản đồ riêng</td><td>3</td><td>0%</td><td>100%</td><td>0%</td><td class="c-none">–</td><td class="c-none">–</td><td>✗ khó quá</td></tr>
+<tr><td>8</td><td>Thường</td><td>bản đồ thường</td><td>1</td><td>100%</td><td>0%</td><td>0%</td><td>17.1</td><td>26.7</td><td>✗ dễ quá, dài quá</td></tr>
+<tr><td>8</td><td>Khó</td><td>bản đồ riêng</td><td>1</td><td>82%</td><td>3%</td><td>15%</td><td>27.0</td><td>40.0</td><td>✗ hoà nhiều, dài quá</td></tr>
+<tr><td>8</td><td>Siêu khó</td><td>bản đồ riêng</td><td>1</td><td>53%</td><td>0%</td><td>47%</td><td>40.5</td><td>57.0</td><td>✗ hoà nhiều, dài quá</td></tr>
+<tr><td>9</td><td>Thường</td><td>bản đồ thường</td><td>3</td><td>77%</td><td>23%</td><td>0%</td><td>14.3</td><td>22.0</td><td>✗ khó quá, dài quá</td></tr>
+<tr><td>9</td><td>Khó</td><td>bản đồ riêng</td><td>2</td><td>82%</td><td>2%</td><td>17%</td><td>22.0</td><td>30.8</td><td>✗ hoà nhiều, dài quá</td></tr>
+<tr><td>9</td><td>Siêu khó</td><td>bản đồ riêng</td><td>3</td><td>45%</td><td>53%</td><td>2%</td><td>17.6</td><td>32.4</td><td>✗ dài quá</td></tr>
 <tr><td>10</td><td>Thường</td><td>bản đồ thường</td><td>3</td><td>0%</td><td>100%</td><td>0%</td><td class="c-none">–</td><td class="c-none">–</td><td>✗ khó quá</td></tr>
 <tr><td>10</td><td>Khó</td><td>tạm dùng bản đồ thường</td><td>3</td><td>0%</td><td>100%</td><td>0%</td><td class="c-none">–</td><td class="c-none">–</td><td>✗ khó quá</td></tr>
 <tr><td>10</td><td>Siêu khó</td><td>tạm dùng bản đồ thường</td><td>3</td><td>0%</td><td>100%</td><td>0%</td><td class="c-none">–</td><td class="c-none">–</td><td>✗ khó quá</td></tr>

@@ -38,7 +38,7 @@ Mỗi loài một thẻ, xếp theo cặp cùng binh chủng: bên trái là phe
 | Biểu tượng | 🐜 | 🐭 | 🐕 | 🐿️ | 🐈 | 🦝 | 🦜 | 🐦 | 🕊️ | 🪿 |
 | Phe | Trong nhà | Ngoài vườn | Trong nhà | Ngoài vườn | Trong nhà | Ngoài vườn | Trong nhà | Ngoài vườn | Trong nhà | Ngoài vườn |
 | Binh chủng | Bộ binh | Bộ binh | Xe jeep | Xe jeep | Xe tăng | Xe tăng | Trực thăng | Trực thăng | Máy bay vận chuyển | Máy bay vận chuyển |
-| Có từ màn | 1 | 1 | 3 | 3 | 4 | 4 | 5 | 6 | 8 | 9 |
+| Có từ màn | 1 | 1 | 3 | 3 | 4 | 4 | 5 | 6 | 8 | 8 |
 | Số cá thể | ▲ 30 (chuột 20) | ▼ 20 (kiến 30) | 4 | 6 | 4 | 4 | 3 | 10 | 3 | 2 |
 | Máu mỗi cá thể | 10 | 15 | 70 | 45 | 80 | 100 | 80 | 20 | 150 | 200 |
 | Tổng máu | 300 (chuột 300) | 300 (kiến 300) | ▲ 280 (sóc 270) | ▼ 270 (chó 280) | ▼ 320 (gấu mèo 400) | ▲ 400 (mèo 320) | ▲ 240 (chim sẻ 200) | ▼ 200 (vẹt nhỏ 240) | ▲ 450 (ngỗng 400) | ▼ 400 (bồ câu 450) |

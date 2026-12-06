@@ -470,3 +470,48 @@ describe('cách đánh mới của máy (D-200)', () => {
     expect(d.a.k === 'unit' && t.a.k === 'unit' && d.a.score - t.a.score).toBeGreaterThan(0.4 * 4000);
   });
 });
+
+describe('máy chở quân bằng máy bay vận chuyển (I-867)', () => {
+  // bản đồ sàn trống, nước chắn ngang hàng 7; sóc (xe, không qua nước) ở bờ trên, nhà người chơi ở bờ dưới
+  const ferryState = (): State => {
+    const s = aiTurn();
+    s.aiBuy = false;
+    s.terrain = s.terrain.map((r, y) => r.map(() => (y === 7 ? 'nuoc' : 'san') as never));
+    s.buildings = [{ kind: 'lon', x: 5, y: 12, owner: 'trong-nha', hp: 70, capBy: null }];
+    return s;
+  };
+  it('quân không qua nước được thì lên máy bay của mình; máy bay chở qua nước', () => {
+    const s = ferryState();
+    const soc = spawn(s, 'soc', 'ngoai-vuon', 5, 3);
+    const goose = spawn(s, 'ngong', 'ngoai-vuon', 2, 2);
+    spawn(s, 'kien', 'trong-nha', 5, 11); // địch ở bờ bên kia: sóc nhắm tới mà xe không qua nước được
+    const seen: string[] = [];
+    for (let turn = 0; turn < 4 && !s.winner; turn++) {
+      runAiTurn(s, seeded(turn + 1)); // lượt máy
+      seen.push(goose.cargo?.some(c => c.uid === soc.uid) ? 'chở' : s.units.includes(soc) ? `sóc ${soc.x},${soc.y}` : 'mất');
+      endTurn(s); // lượt người chơi: bỏ qua
+    }
+    // xe không lội nước được: sóc chỉ sang được bờ dưới (hàng > 7) nhờ ngỗng chở; lên máy bay và được thả có thể xong trong cùng một lượt
+    expect(seen.some(x => x === 'chở' || (x.startsWith('sóc ') && +x.split(',')[1] > 7)), `sóc đã qua nước: ${seen.join(' | ')}`).toBe(true);
+  });
+  it('quân cần chở mà chưa có máy bay: máy gọi ngỗng (I-867)', () => {
+    const s = ferryState();
+    s.aiBuy = true;
+    s.canBuild['ngoai-vuon'] = ['Bộ binh', 'Xe jeep', 'Xe tăng', 'Trực thăng', 'Máy bay vận chuyển'];
+    s.buildings.push({ kind: 'lon', x: 2, y: 1, owner: 'ngoai-vuon', hp: 70, capBy: null });
+    s.food['ngoai-vuon'] = 20000; s.fuel['ngoai-vuon'] = 100;
+    spawn(s, 'soc', 'ngoai-vuon', 5, 3);
+    spawn(s, 'kien', 'trong-nha', 5, 11);
+    const buys = runAiTurn(s, seeded(1)).filter(a => a.k === 'buy');
+    expect(buys.map(a => a.k === 'buy' && a.sp)).toContain('ngong');
+  });
+    it('quân đi bộ tới đích được thì không lên máy bay', () => {
+    const s = ferryState();
+    s.terrain = s.terrain.map(r => r.map(() => 'san' as never)); // không có nước
+    const soc = spawn(s, 'soc', 'ngoai-vuon', 5, 3);
+    const goose = spawn(s, 'ngong', 'ngoai-vuon', 5, 4);
+    runAiTurn(s, seeded(1));
+    expect(goose.cargo?.length ?? 0).toBe(0);
+    expect(s.units.includes(soc)).toBe(true);
+  });
+});

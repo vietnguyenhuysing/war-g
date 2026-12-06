@@ -227,9 +227,9 @@ Số đơn vị ghi theo đội đủ quân. "Gọi được" là binh chủng m
 |---|---|
 | Chuyện | Nước bồn tắm tràn ra chia đôi phòng tắm. Đồ ăn bị giấu bên kia vũng nước. Bồ câu tới giúp chở quân |
 | Bản đồ | Phòng tắm: một dải nước ngang giữa bản đồ (bộ binh lội tốn 2 bước, D-162; xe không qua được), hai bên là sàn gạch |
-| Mình có sẵn | 2 đội kiến, 1 xe jeep chó, 2 máy bay vận chuyển bồ câu (D-100), nhà lớn |
+| Mình có sẵn | Kiến, chó, vẹt nhỏ, nhà lớn; 2 bồ câu bay vào từ mép dưới ở vòng 2 (D-225; trước là có sẵn từ đầu, D-100) |
 | Gọi được | Bộ binh, xe jeep, xe tăng, trực thăng, máy bay vận chuyển |
-| Địch | 2 đội chuột, 1 xe jeep sóc, giữ 3 nhà ở bờ bên kia |
+| Địch | Chuột, sóc, chim sẻ, gấu mèo, giữ nhà ở bờ bên kia; 2 ngỗng bay vào từ mép trên ở vòng 2, máy biết chở quân qua nước (D-225) |
 | Nhà | 5: nhà lớn của mình và 1 nhà nhỏ ở bờ này; 1 nhà to, 2 nhà nhỏ ở bờ kia |
 | Lương thực đầu màn | Lượt 1 nhận 3.000 lương thực và 10 xăng (nhà lớn, D-073) |
 | Thắng | Chiếm hết nhà |
@@ -241,16 +241,16 @@ Số đơn vị ghi theo đội đủ quân. "Gọi được" là binh chủng m
 
 | Mục | Nội dung |
 |---|---|
-| Chuyện | Cửa sau bị mở toang. Phe ngoài vườn kéo vào đủ mặt, có cả ngỗng chở chuột đánh tập hậu |
+| Chuyện | Cửa sau bị mở toang. Phe ngoài vườn kéo vào đủ mặt, hai bên đánh nhau bằng đủ mọi binh chủng (D-226; trước là ngỗng chở chuột đánh tập hậu) |
 | Bản đồ | Hiên sau: bậc thềm, chậu cây (đồ đạc), vài vũng nước mưa. Nhà của mình ở hai đầu bản đồ |
-| Mình có sẵn | 1 đội kiến, 1 xe jeep chó, 1 xe tăng mèo, nhà lớn, 1 nhà to ở đầu kia |
+| Mình có sẵn | Đủ năm binh chủng: kiến, chó, mèo, vẹt nhỏ, bồ câu; nhà lớn, 1 nhà to ở đầu kia (D-226) |
 | Gọi được | Đủ năm binh chủng |
-| Địch | Đủ bốn binh chủng chiến đấu, và từ lượt 4 một máy bay vận chuyển ngỗng chở chuột thả sau lưng mình |
+| Địch | Đủ năm binh chủng: chuột, sóc, gấu mèo, chim sẻ, ngỗng; gọi quân tự do như người chơi (D-226) |
 | Nhà | 7 |
 | Lương thực đầu màn | Lượt 1 nhận 5.000 lương thực và 10 xăng (nhà lớn, nhà to; D-073) |
 | Thắng | Chiếm hết nhà |
 | Giới hạn lượt | 99 |
-| Dạy | Canh nhà sau lưng; dùng xe jeep hoặc trực thăng bắn hạ máy bay vận chuyển trước khi nó thả quân (bắn hạ là mất luôn đội chuột trên đó) |
+| Dạy | Dùng đủ mọi binh chủng cùng lúc, đúng con đánh đúng con; bắn rơi ngỗng trước khi nó thả quân (D-226) |
 | Ghi chú thiết kế | Người chơi bị máy bay vận chuyển của địch dùng lên mình trước, rồi mới tới màn cuối dùng tự do. Bắn rơi ngỗng (300 máu) trong một lượt cần dồn 2 đến 3 đơn vị: chó 48%, vẹt nhỏ 47%, kiến 12%; nên ngỗng báo trước một lượt (I-514) |
 
 ### Màn 10: Ổ gấu mèo (trùm)

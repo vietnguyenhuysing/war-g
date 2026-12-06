@@ -89,13 +89,6 @@
       "y": 4
     },
     {
-      "sp": "ngong",
-      "x": 8,
-      "y": 0,
-      "from": 2,
-      "cargo": "chuot-cong"
-    },
-    {
       "sp": "kien",
       "x": 3,
       "y": 11
@@ -109,6 +102,21 @@
       "sp": "meo",
       "x": 3,
       "y": 12
+    },
+    {
+      "sp": "vet",
+      "x": 1,
+      "y": 12
+    },
+    {
+      "sp": "bo-cau",
+      "x": 2,
+      "y": 13
+    },
+    {
+      "sp": "ngong",
+      "x": 11,
+      "y": 6
     }
   ],
   "startFood": {
@@ -137,26 +145,13 @@
     ]
   },
   "aiBuy": true,
-  "aiLevel": 2,
   "win": "Chiếm hết nhà",
-  "rules": {
-    "enemyBuildFrom": {
-      "Bộ binh": 3,
-      "Xe jeep": 3,
-      "Xe tăng": 3,
-      "Trực thăng": 3,
-      "Máy bay vận chuyển": 3
-    }
-  },
   "hints": [
     {
       "round": 1,
-      "text": "Nhà to ở góc trên cũng là của bạn, đừng bỏ trống."
-    },
-    {
-      "round": 3,
-      "text": "Ngỗng chở chuột đã bay tới sau lưng, gần nhà to góc trên: bắn rơi nó bằng chó hoặc vẹt."
+      "text": "Bản Khó: máy dồn nhiều quân đánh một con của bạn cho chết hẳn. Hai bên đều đủ năm binh chủng. Nhớ khắc chế: chó bắn chim sẻ, vẹt đánh gấu mèo, mèo đánh sóc; bồ câu chở kiến đi chiếm nhà xa. Nhà to ở góc trên cũng là của bạn, đừng bỏ trống."
     }
   ],
-  "note": "Bản Khó (D-103, thiết kế 2026-11-27): ngỗng chở chuột tới từ vòng 2 thay vì vòng 4, phải canh sau lưng ngay từ đầu."
+  "note": "Bản Khó (I-868): bố trí như bản Thường; máy dồn đòn (D-198), mức máy 2 (mức 3 cộng dồn đòn chỉ thắng khoảng 25%).",
+  "aiLevel": 2
 }

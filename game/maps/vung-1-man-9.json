@@ -89,13 +89,6 @@
       "y": 4
     },
     {
-      "sp": "ngong",
-      "x": 8,
-      "y": 0,
-      "from": 4,
-      "cargo": "chuot-cong"
-    },
-    {
       "sp": "kien",
       "x": 3,
       "y": 11
@@ -109,6 +102,21 @@
       "sp": "meo",
       "x": 3,
       "y": 12
+    },
+    {
+      "sp": "vet",
+      "x": 1,
+      "y": 12
+    },
+    {
+      "sp": "bo-cau",
+      "x": 2,
+      "y": 13
+    },
+    {
+      "sp": "ngong",
+      "x": 11,
+      "y": 6
     }
   ],
   "startFood": {
@@ -137,29 +145,13 @@
     ]
   },
   "aiBuy": true,
-  "aiLevel": 2,
-  "aiTune": {
-    "armyLead": 5
-  },
+  "aiLevel": 3,
   "win": "Chiếm hết nhà",
-  "rules": {
-    "enemyBuildFrom": {
-      "Bộ binh": 3,
-      "Xe jeep": 3,
-      "Xe tăng": 3,
-      "Trực thăng": 3,
-      "Máy bay vận chuyển": 3
-    }
-  },
   "hints": [
     {
       "round": 1,
-      "text": "Nhà to ở góc trên cũng là của bạn, đừng bỏ trống. Địch kéo vào từ vườn bên phải."
-    },
-    {
-      "round": 5,
-      "text": "Ngỗng chở chuột đã bay tới sau lưng: bắn rơi nó bằng chó hoặc vẹt; nó thả chuột rồi thì đánh chuột trước khi chuột chiếm nhà."
+      "text": "Hai bên đều đủ năm binh chủng. Nhớ khắc chế: chó bắn chim sẻ, vẹt đánh gấu mèo, mèo đánh sóc; bồ câu chở kiến đi chiếm nhà xa. Nhà to ở góc trên cũng là của bạn, đừng bỏ trống."
     }
   ],
-  "note": "Canh nhà sau lưng (vung-1.md màn 9): ngỗng chở chuột tới vòng 4 (D-135, D-144). Máy được gọi quân."
+  "note": "Màn thường (I-868): hai bên đủ năm binh chủng ngay từ đầu (mình kiến, chó, mèo, vẹt nhỏ, bồ câu; địch chuột, sóc, gấu mèo, chim sẻ, ngỗng), máy biết dùng ngỗng chở quân (I-867). Trước đây là màn \"Cửa sau bỏ ngỏ\" với ngỗng chở chuột tới vòng 4 (D-135, D-144). Máy được gọi quân."
 }

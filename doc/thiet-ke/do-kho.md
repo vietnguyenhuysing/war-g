@@ -57,8 +57,8 @@ Số máy đã chọn (ngày 2026-11-27; Siêu khó màn 4, 5, 6, 9 sửa ngày 
 | 5 | mức 2, đông hơn tối đa 3 con | mức 1, gọi 2 quân mỗi lượt, từ vòng 4 | mức 2, gọi 3 quân mỗi lượt, đông hơn tối đa 3 con, từ vòng 3 |
 | 6 | mức 2, gọi 1 quân mỗi lượt, từ vòng 3 | mức 1, gọi 1 quân mỗi lượt, từ vòng 4 | mức 1, gọi 1 quân mỗi lượt, từ vòng 5 |
 | 7 | máy không gọi quân | máy không gọi quân | máy không gọi quân |
-| 8 | mặc định (mức 3) | mặc định (mức 3) | mặc định (mức 3) |
-| 9 | mức 2, đông hơn tối đa 5 con, từ vòng 3 | mức 2, gọi quân từ vòng 3 | mức 3, gọi 1 quân mỗi lượt, đông hơn tối đa 5 con, từ vòng 3 |
+| 8 | mức 1 | mức 1, đông hơn tối đa 4 con | mức 1, gọi 2 quân mỗi lượt, đông hơn tối đa 2 con |
+| 9 | mức 3 (gọi tự do như người chơi) | mức 2, máy dồn đòn | mức 3, đủ cách đánh khôn |
 
 Thêm lương thực đầu màn cho máy không làm khó hơn: máy bị giới hạn ở số quân gọi, không thiếu tiền (thử ở màn 6, 9 Siêu khó, D-199).
 
@@ -80,8 +80,8 @@ Tiêu chí:
 |---|---|---|---|
 | 6 | Phòng thủ; chó bắn chim sẻ | Địch chiếm sẵn 2 nhà to sát phòng, ô (3, 4) và (9, 10), gọi quân ngay cạnh: giữ nhà hay đánh ra chiếm lại | Chiếm sẵn cả 4 nhà to quanh phòng; giữ 12 lượt; thêm 2 sóc vòng 7 vào từ hai bên tường |
 | 7 | Câu đố: đúng con đánh đúng con, đúng thứ tự | Chỉ 1 đội kiến (D-099): kiến không được mất quân; có sương mù, 5 lượt (D-222) | 1 đội kiến, có sương mù, mọi quân địch tràn lên tấn công, 7 lượt (D-222) |
-| 8 | Chở quân qua nước bằng bồ câu | Không gọi thêm bồ câu (D-100): mất bồ câu là chỉ còn lội nước | Chỉ 1 bồ câu; địch giữ sẵn 2 nhà sát mép nước bờ bên kia |
-| 9 | Canh sau lưng, bắn rơi ngỗng | Ngỗng tới vòng 2 thay vì vòng 4 (D-103) | Thêm ngỗng thứ hai vòng 4 từ góc dưới bên phải nhắm nhà lớn; địch giữ sẵn nhà nhỏ giữa sân |
+| 8 | Chở quân qua nước bằng bồ câu | Không gọi thêm bồ câu (D-100): 2 bồ câu bay tới ở vòng 2, mất là chỉ còn lội nước | Chỉ 1 bồ câu bay tới ở vòng 2; địch giữ sẵn 2 nhà sát mép nước bờ bên kia. Mọi bản: địch có 2 ngỗng tới vòng 2 và biết chở quân (D-225) |
+| 9 | Màn thường, đủ năm binh chủng cả hai bên (D-226) | Máy dồn đòn, mức 2 | Máy đủ cách đánh khôn, mức 3, địch thêm 1 chim sẻ |
 
 Đo được:
 
@@ -94,7 +94,7 @@ Tiêu chí:
 
 <!--ket-qua-->
 
-Lần chạy gần nhất: 2026-12-06, 40 ván mỗi bản. **1/23 bản đạt mục tiêu.**
+Lần chạy gần nhất: 2026-12-06, 60 ván mỗi bản. **1/23 bản đạt mục tiêu.**
 
 | Màn | Bản | Bản đồ | Mức máy | Thắng | Thua | Hoà (hết lượt) | Vòng ngã ngũ | Vòng khi thắng | Đạt |
 |---|---|---|---|---|---|---|---|---|---|
@@ -112,12 +112,12 @@ Lần chạy gần nhất: 2026-12-06, 40 ván mỗi bản. **1/23 bản đạt 
 | 7 | Thường | bản đồ thường | 3 | 5% | 95% | 0% | - | 7.0 | ✗ khó quá |
 | 7 | Khó | bản đồ riêng | 3 | 25% | 75% | 0% | - | 6.0 | ✗ khó quá |
 | 7 | Siêu khó | bản đồ riêng | 3 | 0% | 100% | 0% | - | - | ✗ khó quá |
-| 8 | Thường | bản đồ thường | 3 | 15% | 8% | 78% | 37.5 | 45.8 | ✗ khó quá, hoà nhiều, dài quá |
-| 8 | Khó | bản đồ riêng | 3 | 0% | 85% | 15% | - | - | ✗ khó quá, hoà nhiều |
-| 8 | Siêu khó | bản đồ riêng | 3 | 0% | 70% | 30% | - | - | ✗ khó quá, hoà nhiều |
-| 9 | Thường | bản đồ thường | 2 | 100% | 0% | 0% | 9.9 | 16.6 | ✗ dễ quá |
-| 9 | Khó | bản đồ riêng | 3 | 8% | 93% | 0% | 21.7 | 26.3 | ✗ khó quá, dài quá |
-| 9 | Siêu khó | bản đồ riêng | 3 | 0% | 100% | 0% | - | - | ✗ khó quá |
+| 8 | Thường | bản đồ thường | 1 | 100% | 0% | 0% | 17.1 | 26.7 | ✗ dễ quá, dài quá |
+| 8 | Khó | bản đồ riêng | 1 | 82% | 3% | 15% | 27.0 | 40.0 | ✗ hoà nhiều, dài quá |
+| 8 | Siêu khó | bản đồ riêng | 1 | 53% | 0% | 47% | 40.5 | 57.0 | ✗ hoà nhiều, dài quá |
+| 9 | Thường | bản đồ thường | 3 | 77% | 23% | 0% | 14.3 | 22.0 | ✗ khó quá, dài quá |
+| 9 | Khó | bản đồ riêng | 2 | 82% | 2% | 17% | 22.0 | 30.8 | ✗ hoà nhiều, dài quá |
+| 9 | Siêu khó | bản đồ riêng | 3 | 45% | 53% | 2% | 17.6 | 32.4 | ✗ dài quá |
 | 10 | Thường | bản đồ thường | 3 | 0% | 100% | 0% | - | - | ✗ khó quá |
 | 10 | Khó | tạm dùng bản đồ thường | 3 | 0% | 100% | 0% | - | - | ✗ khó quá |
 | 10 | Siêu khó | tạm dùng bản đồ thường | 3 | 0% | 100% | 0% | - | - | ✗ khó quá |

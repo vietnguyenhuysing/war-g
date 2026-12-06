@@ -41,6 +41,9 @@ const tu = Number(args.find(a => a.startsWith('--tu='))?.slice(5) ?? 0); // th�
 const banOnly = args.find(a => a.startsWith('--ban='))?.slice(6) as Tier | undefined; // thử: chỉ đo bản này
 const buoc = Number(args.find(a => a.startsWith('--buoc='))?.slice(7) ?? 0); // thử: mọi quân (trừ trùm) đi thêm chừng này ô, chỉ in ra
 if (buoc) for (const S of SPECIES) if (!S.boss && (!args.includes('--cham') || S.buoc <= 4)) S.buoc += buoc; // --cham: chỉ quân đi tối đa 4 ô
+const them = args.find(a => a.startsWith('--them='))?.slice(7);
+const bo = args.find(a => a.startsWith('--bo='))?.slice(5);
+const chiem = args.find(a => a.startsWith('--chiem='))?.slice(8);
 const only = args.filter(a => /^\d+$/.test(a)).map(Number);
 const stages = only.length ? only : [2, 3, 4, 5, 6, 7, 8, 9, 10];
 const BASE = { armyLead: AI_CONFIG.armyLead, buysPerTurn: AI_CONFIG.buysPerTurn };
@@ -54,6 +57,9 @@ for (const n of stages) {
     if (banOnly && tier !== banOnly) continue; // --ban=kho: chỉ đo một bản
     const m0 = stageTier(base, tier);
     let m = muc ? { ...m0, aiLevel: muc, aiTune: undefined } : m0; // thử mức máy: bỏ chỉnh tay của bản đồ, để --so có tác dụng
+    if (them) m = { ...m, units: [...m.units, ...them.split(";").map(t => { const [sp, xy] = t.split("@"); const [x, y] = xy.split(",").map(Number); return { sp, x, y }; })] }; // thử thêm quân: loài@x,y;...
+    if (bo) m = { ...m, units: m.units.filter(u => !bo.split(";").includes(`${u.x},${u.y}`)) }; // thử bỏ quân ở ô: x,y;...
+    if (chiem) m = { ...m, buildings: m.buildings.map(b => (chiem.split(";").includes(`${b.x},${b.y}`) ? { ...b, owner: "ngoai-vuon" as const } : b)) }; // thử cho địch giữ sẵn nhà ở ô: x,y;...
     if (tu) { // thử cho máy chỉ gọi quân từ vòng tu (mọi binh chủng)
       const from = { ...(m.rules?.enemyBuildFrom ?? {}) };
       for (const k of m.canBuild['ngoai-vuon']) from[k] = Math.max(from[k] ?? 1, tu);
@@ -91,7 +97,7 @@ for (const n of stages) {
   }
 }
 
-if (muc || tu || buoc) process.exit(0); // thử mức máy: không ghi vào trang
+if (muc || tu || buoc || them || bo || chiem) process.exit(0); // thử mức máy: không ghi vào trang
 // Ghi vào trang: chạy vài màn thì giữ dòng cũ của các màn khác
 const DOC = path.resolve(__dirname, '../../doc/thiet-ke/do-kho.md');
 const doc = fs.readFileSync(DOC, 'utf8').replace(/\r\n/g, '\n');

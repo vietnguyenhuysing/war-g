@@ -57,7 +57,7 @@
       "kind": "nho",
       "x": 5,
       "y": 4,
-      "owner": "ngoai-vuon"
+      "owner": null
     },
     {
       "kind": "nho",
@@ -89,13 +89,6 @@
       "y": 4
     },
     {
-      "sp": "ngong",
-      "x": 8,
-      "y": 0,
-      "from": 2,
-      "cargo": "chuot-cong"
-    },
-    {
       "sp": "kien",
       "x": 3,
       "y": 11
@@ -111,11 +104,24 @@
       "y": 12
     },
     {
+      "sp": "vet",
+      "x": 1,
+      "y": 12
+    },
+    {
+      "sp": "bo-cau",
+      "x": 2,
+      "y": 13
+    },
+    {
       "sp": "ngong",
       "x": 11,
-      "y": 13,
-      "from": 4,
-      "cargo": "chuot-cong"
+      "y": 6
+    },
+    {
+      "sp": "chim-se",
+      "x": 11,
+      "y": 4
     }
   ],
   "startFood": {
@@ -144,34 +150,13 @@
     ]
   },
   "aiBuy": true,
-  "aiLevel": 3,
-  "aiTune": {
-    "buysPerTurn": 1,
-    "armyLead": 5
-  },
   "win": "Chiếm hết nhà",
-  "rules": {
-    "enemyBuildFrom": {
-      "Bộ binh": 3,
-      "Xe jeep": 3,
-      "Xe tăng": 3,
-      "Trực thăng": 3,
-      "Máy bay vận chuyển": 3
-    }
-  },
   "hints": [
     {
       "round": 1,
-      "text": "Nhà to ở góc trên cũng là của bạn, đừng bỏ trống."
-    },
-    {
-      "round": 3,
-      "text": "Ngỗng chở chuột đã bay tới sau lưng, gần nhà to góc trên: bắn rơi nó bằng chó hoặc vẹt."
-    },
-    {
-      "round": 5,
-      "text": "Ngỗng thứ hai bay vào từ góc dưới bên phải, nhắm nhà lớn: chia quân canh nhà lớn."
+      "text": "Bản Siêu khó: địch có thêm 1 chim sẻ, gọi quân tự do và đánh khôn hơn. Hai bên đều đủ năm binh chủng. Nhớ khắc chế: chó bắn chim sẻ, vẹt đánh gấu mèo, mèo đánh sóc; bồ câu chở kiến đi chiếm nhà xa. Nhà to ở góc trên cũng là của bạn, đừng bỏ trống."
     }
   ],
-  "note": "Bản Siêu khó (thiết kế 2026-11-27): ngỗng thứ nhất tới vòng 2; thêm ngỗng thứ hai chở chuột vòng 4 từ ô (12, 14) nhắm nhà lớn; địch giữ sẵn nhà nhỏ ô (6, 5)."
+  "note": "Bản Siêu khó (I-868): như bản Thường, địch thêm 1 chim sẻ ở ô (12, 5); máy gọi quân tự do (mức 3) và đủ cách đánh khôn của bản Siêu khó.",
+  "aiLevel": 3
 }

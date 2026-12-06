@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { speciesById } from '../src/core/data';
 import { STAGES, newGame } from '../src/core/maps';
 import {
-  State, attack, buildable, buildingAt, canBoard, checkWin, counterPct, dropCargo, dropTiles, endTurn, loadNew, moveUnit, reachable, spawn, startTurn, unitAt,
+  State, attack, buildable, buildingAt, canBoard, checkWin, counterPct, dropCargo, dropTiles, endTurn, loadNew, moveUnit, reachable, sp, spawn, startTurn, unitAt,
 } from '../src/core/rules';
 import { AI_CONFIG, nextAction, runAiTurn, seeded } from '../src/core/ai';
 import { testGame } from './ban-do-bai-thu';
@@ -176,20 +176,24 @@ describe('luật thắng thua riêng của màn (D-146)', () => {
 });
 
 describe('màn 5 đến 10', () => {
-  it('màn 8: có 2 bồ câu, nước chia đôi bản đồ, gọi được máy bay vận chuyển', () => {
+  it('màn 8: chưa có bồ câu, ngỗng từ đầu; vòng 2 mỗi bên 2 chiếc bay vào (I-867); nước chia đôi bản đồ, gọi được máy bay vận chuyển', () => {
     const s = newGame(man8);
-    expect(s.units.filter(u => u.sp === 'bo-cau')).toHaveLength(2);
+    expect(s.units.filter(u => u.sp === 'bo-cau' || u.sp === 'ngong')).toHaveLength(0);
+    const late = man8.units.filter(u => u.from === 2);
+    expect(late.filter(u => u.sp === 'bo-cau').map(u => u.y), 'bồ câu vào từ mép dưới').toEqual([man8.h - 1, man8.h - 1]);
+    expect(late.filter(u => u.sp === 'ngong').map(u => u.y), 'ngỗng vào từ mép trên').toEqual([0, 0]);
     expect(s.terrain.some(r => r.every(t => t === 'nuoc'))).toBe(true);
     const lon = s.buildings.find(b => b.kind === 'lon' && b.owner === 'trong-nha')!;
     expect(buildable(s, lon).some(x => x.id === 'bo-cau')).toBe(true);
   });
 
-  it('màn 9: ngỗng tới vòng 4, chở sẵn chuột', () => {
+  it('màn 9 là màn thường (I-868): hai bên đủ năm binh chủng từ đầu, không có quân tới muộn', () => {
     const s = newGame(man9);
-    expect(s.units.some(u => u.sp === 'ngong')).toBe(false);
-    s.round = 4; startTurn(s);
-    const ng = s.units.find(u => u.sp === 'ngong')!;
-    expect(ng.cargo?.map(c => c.sp)).toEqual(['chuot-cong']);
+    for (const side of ['trong-nha', 'ngoai-vuon'] as const) {
+      const kinds = new Set(s.units.filter(u => u.side === side).map(u => sp(u).kind));
+      expect(kinds.size, side).toBe(5);
+    }
+    expect(man9.units.some(u => u.from)).toBe(false);
   });
 
   it('máy tự chơi cả hai phe ở màn 5 đến 10 không lỗi, mỗi nước nghĩ nhanh', () => {
