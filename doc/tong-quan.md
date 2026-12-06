@@ -103,7 +103,7 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Máy biết chở quân bằng máy bay vận chuyển; màn 8 máy bay vận chuyển của hai bên bay vào ở vòng 2 | D-225 |
 | Màn 9 là màn thường: hai bên đủ năm binh chủng, địch gọi được mọi binh chủng | D-226 |
 | Dải sự kiện xanh dương, xanh lá khi chuyển lượt, quân tới thêm, kết thúc màn; cảnh trời sáng dội bom khi thắng màn 6 | D-231 |
-| Hình quân vẽ mới cho 8 loài (kiến, chuột, chó, mèo, gấu mèo, vẹt nhỏ, chim sẻ, bồ câu) trong game/public/art/quan/ | D-232 |
+| Hình quân vẽ mới cho 10 loài (kiến, chuột, chó, sóc, mèo, gấu mèo, vẹt nhỏ, chim sẻ, bồ câu, ngỗng) trong game/public/art/quan/; trùm còn hình thử | D-232, D-233 |
 | Bộ binh lội nước: bước xuống là dừng, đang lội thì mỗi lượt 1 ô | D-227 |
 | Máy chở quân sang bờ người chơi khi hết nhà trống bên mình; máy bay chở tới đúng đích mới thả | D-228 |
 | Màn 8: hai bên gọi được bồ câu, ngỗng từ vòng 2, khi chúng bay vào | D-229 |

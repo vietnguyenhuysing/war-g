@@ -54,6 +54,7 @@ Cách ghi: mỗi lần làm xong hoặc chốt một việc thì thêm dòng và
 - Trang Mock dải sự kiện (bản nháp chờ duyệt): dải màu xanh dương cho phe mình, xanh lá cho phe địch khi chuyển lượt, quân tới bất ngờ, kết thúc màn, và cảnh thắng màn 6 quân nhà bay vào bốn phía dội bom (I-863, I-865).
 - Mock dải sự kiện sửa theo góp ý: dải địch tới, viện quân chia hai phần (chữ rồi lướt sang hình quân to); cảnh thắng màn 6 thêm chó, mèo vào từ bốn phía, chỉ đứng vào ô trống (I-863, I-865).
 - Quân trong game dùng hình vẽ mới cho kiến, chuột, chó, mèo, gấu mèo, vẹt nhỏ, chim sẻ, bồ câu (tách nền, thu về 256 x 256); sóc, ngỗng, trùm vẫn hình cũ (D-232, I-876).
+- Thêm hình vẽ mới cho ngỗng (máy bay thùng các-tông đắp băng keo) và sóc (xe jeep băng keo, hai chú sóc, súng máy hạt dẻ), thay hình bồ câu bằng bản mới (máy bay trắng cánh xanh, kính phi công); chỉ còn trùm dùng hình thử (D-233, I-877).
 
 **Tài liệu**
 - Thanh menu đầu mọi trang tài liệu làm lại hai tầng: hàng trên là 8 nhóm (Bắt đầu, Luật chơi, Cân bằng và máy, Hình ảnh, App và giao diện, Sổ sách, Tham khảo, Bản cũ), bấm hoặc rê chuột vào nhóm thì hàng dưới hiện các trang của nhóm; nút "★ Brainstorm" luôn ở góc trái. Trang cũ, bản nháp có nhãn nhỏ cạnh tên. Các trang cũ gom hết vào nhóm "Bản cũ" cho menu gọn.
