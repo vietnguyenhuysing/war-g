@@ -109,10 +109,10 @@ export const levelDefault = (m: Pick<MapDef, 'region' | 'stage'> & { variant?: M
   m.variant === 'sieu-kho' || (m.region ?? 1) > 1 || (m.stage ?? 0) >= AGGRO_FROM_STAGE ? 3 : 1;
 /** Tên các mức máy để hiện trong công cụ vẽ. */
 export const LEVEL_NAME: Record<1 | 2 | 3, string> = {
-  1: 'Mức 1, hiền: mỗi lượt gọi 1 quân, ưu tiên quân rẻ',
-  2: 'Mức 2, vừa: mỗi lượt gọi 2 quân, quân rẻ quân mạnh lẫn lộn',
-  3: 'Mức 3, hung hăng: mỗi lượt gọi bao nhiêu cũng được, gọi quân mạnh nhất',
-  // đông hơn người chơi tối đa bao nhiêu con thì theo bản độ khó, không theo mức máy (ARMY_LEAD, D-230)
+  1: 'Mức 1, hiền: ưu tiên quân rẻ',
+  2: 'Mức 2, vừa: quân rẻ quân mạnh lẫn lộn',
+  3: 'Mức 3, hung hăng: gọi quân mạnh nhất',
+  // máy gọi liên tục, chỉ dừng khi đông hơn người chơi đủ số con theo bản độ khó (ARMY_LEAD, D-230, D-231); mức máy chỉ còn quyết chọn quân nào
 };
 /** Tên bản độ khó của bản đồ để ghi cạnh tên màn (D-183): bản Thường thì rỗng. */
 export const tierLabel = (m: Pick<MapDef, 'variant'>): string => (m.variant === 'kho' ? 'Khó' : m.variant === 'sieu-kho' ? 'Siêu khó' : '');

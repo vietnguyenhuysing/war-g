@@ -30,9 +30,10 @@ export const AI_CONFIG = {
   buildingBase: 3000, // giá nhà = số này + lương thực và xăng nhà cho mỗi lượt
   leash: 3, // quân giữ chỗ không rời ô nhà quá chừng này ô
   dropWeight: 0.6, // máy bay vận chuyển thả quân sát nhà chưa của mình: thưởng chừng này phần giá nhà, giảm theo khoảng cách (D-144)
-  maxUnits: 14, // trần số quân của máy khi được gọi thêm (màn thường; màn máy hung hăng xem aggro)
-  buysPerTurn: 1, // mỗi lượt máy gọi tối đa chừng này quân (D-130): không dồn tiền gọi cả đàn xe tăng cùng lúc
-  armyLead: 1, // máy chỉ gọi thêm khi số quân của nó chưa hơn quân người chơi quá chừng này con (D-130): người chơi ít quân thì máy cũng không ào ào
+  maxUnits: 99, // trần số quân của máy; giới hạn thật là đông hơn người chơi bao nhiêu con theo bản độ khó (D-230, D-231)
+  buysPerTurn: 99, // mỗi lượt máy gọi tối đa chừng này quân; từ D-231 máy gọi liên tục, chỉ bị chặn theo tổng quân (trước là 1 quân, D-130)
+  armyLead: 2, // máy chỉ gọi thêm khi số quân của nó chưa hơn quân người chơi quá chừng này con; bản đồ dùng số theo bản độ khó (ARMY_LEAD trong mapdef.ts, D-230)
+  weakHp: 0.25, // quân máy còn dưới chừng này phần máu thì không tính vào số quân khi xét đông hơn người chơi (D-231)
   winBonus: 1_000_000, // chiếm nốt nhà cuối cùng là thắng
   moveCost: 30, // mỗi lần đổi ô tốn chừng này điểm: không có lý do thì đứng yên, khỏi nhích qua nhích lại (lớn hơn nhiễu)
   coverWeight: 3, // thưởng nhẹ theo Thủ của ô đứng (Thảm, Gầm, Nhà) cho quân nhận che chắn (I-775)
@@ -48,9 +49,9 @@ export const AI_CONFIG = {
   giaChuan: 7000, // giá để chia điểm "rẻ" và "mạnh" khi gọi quân; cố định (trước là giá loài đắt nhất, tức vẹt nhỏ 7.000) để đổi giá một loài không làm lệch cách gọi quân của mọi mức máy (D-218)
   patienceFromRound: 8, // từ vòng này, máy bớt sợ rủi ro dần để không đứng nhìn nhau tới hết 99 lượt
   patienceStep: 0.07,
-  // Mức máy (D-187, I-719): phe Ngoài vườn gọi quân theo mức của bản đồ (chọn trong công cụ vẽ). Mức 1 dùng các số ở trên (giới hạn D-130); mức 2, 3 dùng các số này thay vào
+  // Mức máy (D-187, I-719): phe Ngoài vườn gọi quân theo mức của bản đồ (chọn trong công cụ vẽ). Mức 1 dùng các số ở trên; mức 2, 3 dùng các số này thay vào. Từ D-231 mức máy chỉ còn quyết cách chọn quân (rẻ hay mạnh) và số quân gọi mỗi lượt ở màn thủ
   levels: {
-    2: { maxUnits: 20, buysPerTurn: 2, armyLead: 3, attackerBuysPerTurn: 3, buyCheap: 0.2, buyStrong: 0.3 }, // nấc giữa: mỗi lượt gọi 2 quân, đông hơn người chơi tối đa 3 con, quân rẻ quân mạnh lẫn lộn
+    2: { maxUnits: 99, buysPerTurn: 99, armyLead: 2, attackerBuysPerTurn: 3, buyCheap: 0.2, buyStrong: 0.3 }, // nấc giữa: quân rẻ quân mạnh lẫn lộn (gọi liên tục, D-231; màn thủ mỗi lượt 3 quân)
     3: { maxUnits: 99, buysPerTurn: 99, armyLead: 99, attackerBuysPerTurn: 99, buyCheap: 0, buyStrong: 0.6 }, // máy hung hăng (D-179, D-180): bỏ giới hạn gọi quân, gọi quân mạnh nhất hợp khắc chế
   } as Record<number, LevelCfg>,
   // Phe tấn công ở màn thủ (D-172): máy là phe Ngoài vườn, người chơi phải giữ nhà (holdAt hoặc nhà lớn)
@@ -628,7 +629,10 @@ function bestBuy(ctx: Ctx): AiAction | null {
   if (!s.aiBuy || mine.length >= C.maxUnits) return null;
   const attacker = ctx.keys.length > 0; // màn thủ, máy là phe tấn công (D-172): dồn quân, không giới hạn theo quân người chơi
   if (mine.filter(u => u.fresh).length >= (attacker ? C.attackerBuysPerTurn : C.buysPerTurn)) return null;
-  const overLead = !attacker && mine.length >= s.units.filter(u => u.side !== side).length + C.armyLead; // D-130: đông hơn người chơi quá mức thì thôi gọi, trừ máy bay chở quân còn thiếu (D-228)
+  // D-230, D-231: quân máy (kể cả quân đang ngồi trên máy bay, trừ quân còn dưới 25% máu) không quá quân người chơi cộng 2, 4, 6 con theo bản; máy bay vận chuyển cũng tính (D-231, thay ngoại lệ của D-228)
+  const army = (sd: Side, skipWeak: boolean) => s.units.filter(u => u.side === sd).flatMap(u => [u, ...(u.cargo ?? [])])
+    .filter(u => !skipWeak || u.hp >= maxHp(sp(u)) * AI_CONFIG.weakHp).length;
+  if (!attacker && army(side, true) >= army(side === 'ngoai-vuon' ? 'trong-nha' : 'ngoai-vuon', false) + C.armyLead) return null;
   const targets = s.buildings.filter(b => b.owner !== side).length;
   const capN = mine.filter(u => sp(u).chiemNha).length;
   const need = Math.max(0, targets - capN); // còn thiếu bao nhiêu quân chiếm nhà
@@ -639,13 +643,11 @@ function bestBuy(ctx: Ctx): AiAction | null {
   // chỗ trên máy bay còn thiếu cho các quân đang cần chở (I-867)
   const ferryShort = [...ctx.ferry].reduce((a, id) => { const u = mine.find(x => x.uid === id); return a + (u ? choCan(sp(u)) ?? 0 : 0); }, 0)
     - mine.filter(u => sp(u).cho).reduce((a, p) => a + (sp(p).cho ?? 0) - choDung(p), 0);
-  if (overLead && ferryShort <= 0) return null;
   const ferrySpare = mine.filter(u => sp(u).cho).reduce((a, p) => a + (sp(p).cho ?? 0) - choDung(p), 0);
   const landTargets = [...s.buildings.filter(b => b.owner !== side), ...enemies.filter(e => sp(e).kieuDi !== 'Bay')];
   const rich = s.food[side] >= AI_CONFIG.richFoodThreshold && (!attacker || capN >= AI_CONFIG.attackerCapturers);
   for (const b of s.buildings) for (const S of buildable(s, b)) {
     if (s.food[side] < S.gia || s.fuel[side] < S.xang) continue;
-    if (overLead && !S.cho) continue; // đã đông quân: chỉ gọi thêm máy bay chở quân (máy bay không đánh được)
     let fit = 0;
     if (wsum > 0) {
       for (const e of enemies) {

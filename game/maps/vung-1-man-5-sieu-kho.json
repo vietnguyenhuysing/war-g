@@ -195,9 +195,6 @@
   },
   "aiBuy": true,
   "aiLevel": 3,
-  "aiTune": {
-    "buysPerTurn": 2
-  },
   "win": "Chiếm hết nhà",
   "rules": {
     "enemyBuildFrom": {

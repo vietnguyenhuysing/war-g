@@ -78,7 +78,7 @@ Cộng thêm một chút ngẫu nhiên (tối đa 25 điểm) để máy không 
 | 2, vừa | 2 | 3 con | 20 | rẻ và mạnh lẫn lộn |
 | 3, hung hăng | không giới hạn | không giới hạn | 99 | quân mạnh nhất |
 
-**Đông hơn người chơi tối đa (D-230):** không còn theo mức máy mà theo bản độ khó: Thường 2 con, Khó 4 con, Siêu khó 6 con. Mức máy chỉ còn quyết số quân gọi mỗi lượt và cách chọn quân.
+**Máy gọi quân bao nhiêu (D-230, D-231):** máy gọi liên tục, mỗi lượt không giới hạn, chỉ dừng khi quân của nó bằng quân người chơi cộng 2 con (Thường), 4 con (Khó), 6 con (Siêu khó). Ví dụ bản Thường người chơi có 4 quân thì máy có tối đa 6. Quân máy còn dưới 25% máu không tính. Mức máy chỉ còn quyết cách chọn quân; bảng mức máy dưới đây chỉ còn đúng cột chọn quân, và số quân gọi mỗi lượt ở màn thủ.
 
 Ô **Chỉnh tay** trong công cụ vẽ ghi đè hai cột "mỗi lượt gọi" và "đông hơn". Ở màn thủ (màn 6, máy là bên tấn công) không có giới hạn đông hơn; núm chỉnh là số quân gọi mỗi lượt và vòng bắt đầu được gọi từng loại quân.
 

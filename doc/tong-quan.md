@@ -107,6 +107,7 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Máy chở quân sang bờ người chơi khi hết nhà trống bên mình; máy bay chở tới đúng đích mới thả | D-228 |
 | Màn 8: hai bên gọi được bồ câu, ngỗng từ vòng 2, khi chúng bay vào | D-229 |
 | Máy đông quân hơn người chơi tối đa: Thường 2, Khó 4, Siêu khó 6 con | D-230 |
+| Máy gọi quân liên tục tới giới hạn trên; quân máy dưới 25% máu không tính | D-231 |
 | Phá điều kiện của màn thì thua ngay, nói rõ lý do | D-107 |
 | Đường cấp địch 20 vùng (Dễ / Thường / Khó): vùng 1 là 1/3/5, vùng 20 là 6/11/13 | D-108 |
 | Thứ tự mở ô bảng sao ở vùng 1: binh chủng vừa ra mắt có ô Máu ngay, ô kinh tế lùi về sau | D-109 |

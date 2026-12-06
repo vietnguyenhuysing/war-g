@@ -3,7 +3,7 @@ import { AI_CONFIG, applyAction, baitScoreAt, nextAction, riskScoresAt, runAiTur
 import { BUILDING, SPECIES, speciesById } from '../src/core/data';
 import { STAGES, newGame, stageTier } from '../src/core/maps';
 import { testGame } from './ban-do-bai-thu';
-import { AiKhon, Building, State, Unit, buildingAt, endTurn, spawn, unitAt } from '../src/core/rules';
+import { AiKhon, Building, State, Unit, buildingAt, endTurn, maxHp, sp, spawn, unitAt } from '../src/core/rules';
 
 // Bản đồ màn 4 (12 x 16). Ô dùng trong bài thử: sàn ở (5,5), (5,6), (4,5), (2,6), (10,1), (10,2); nguồn xăng trung lập ở (2,7) và (9,8)
 const aiTurn = (): State => {
@@ -222,24 +222,36 @@ describe('gọi quân', () => {
     expect(buys.some(a => a.k === 'buy' && speciesById(a.sp).gia > cheapest), 'có gọi quân đắt hơn loại rẻ nhất').toBe(true);
   });
 
-  it('mức máy 2 (D-187): mỗi lượt gọi tối đa 2 quân, ngừng gọi khi đã đông hơn người chơi 3 con', () => {
-    const rich = (n: number) => {
-      const s = buyState(true);
-      s.aiLevel = 2;
+  it('máy gọi liên tục trong một lượt tới khi bằng quân người chơi cộng 2 con (bản Thường), mức máy nào cũng vậy (D-230, D-231)', () => {
+    const rich = (n: number, level: 1 | 2) => {
+      const s = buyState(true); // người chơi có 1 quân
+      s.aiLevel = level;
       s.food['ngoai-vuon'] = 200000; s.fuel['ngoai-vuon'] = 2000;
       for (let i = 0; i < n; i++) spawn(s, 'chuot-cong', 'ngoai-vuon', i, 15);
       return s;
     };
-    const s = rich(1); // người chơi 1 con, máy 1 con: còn gọi được
-    const free = s.buildings.filter(b => b.owner === 'ngoai-vuon' && BUILDING[b.kind].build && !unitAt(s, b.x, b.y)).length;
-    const buys = runAiTurn(s, seeded(2)).filter(a => a.k === 'buy').length;
-    expect(buys).toBeLessThanOrEqual(2);
-    expect(buys).toBeGreaterThanOrEqual(Math.min(2, free));
-    expect(runAiTurn(rich(4), seeded(2)).filter(a => a.k === 'buy').length).toBe(0); // máy 4 con, người chơi 1 con
-    const one = rich(1); one.aiTune = { buysPerTurn: 1 }; // chỉnh tay đè lên mức máy
+    expect(rich(0, 1).aiTune?.armyLead, 'bản đồ thử là bản Thường').toBe(2);
+    for (const level of [1, 2] as const) {
+      const s = rich(0, level); // máy 0 con, người chơi 1 con: gọi được tới 3 con
+      const free = s.buildings.filter(b => b.owner === 'ngoai-vuon' && BUILDING[b.kind].build && !unitAt(s, b.x, b.y)).length;
+      const buys = runAiTurn(s, seeded(2)).filter(a => a.k === 'buy').length;
+      expect(buys, `mức ${level}: gọi nhiều quân trong một lượt`).toBe(Math.min(3, free));
+      expect(runAiTurn(rich(3, level), seeded(2)).filter(a => a.k === 'buy').length, `mức ${level}: máy 3 con, người chơi 1 con: thôi gọi`).toBe(0);
+    }
+    const one = rich(0, 1); one.aiTune = { armyLead: 2, buysPerTurn: 1 }; // chỉnh tay vẫn đặt được số quân gọi mỗi lượt
     expect(runAiTurn(one, seeded(2)).filter(a => a.k === 'buy').length).toBe(1);
-    const none = rich(1); none.aiTune = { armyLead: 0 }; // máy đã bằng quân người chơi
-    expect(runAiTurn(none, seeded(2)).filter(a => a.k === 'buy').length).toBe(0);
+  });
+
+  it('quân máy còn dưới 25% máu không tính vào giới hạn đông hơn người chơi (D-231)', () => {
+    const s = buyState(true); // người chơi có 1 quân, bản Thường: máy tối đa 3 con
+    s.food['ngoai-vuon'] = 200000; s.fuel['ngoai-vuon'] = 2000;
+    const rats = [0, 1, 2].map(i => spawn(s, 'chuot-cong', 'ngoai-vuon', i, 15));
+    for (const u of rats) u.done = true;
+    expect(act(s).k, 'máy 3 con khoẻ: đủ giới hạn, thôi gọi').toBe('end');
+    rats[0].hp = Math.floor(maxHp(sp(rats[0])) * 0.2);
+    expect(act(s).k, '1 con còn 20% máu không tính: gọi được thêm 1 con').toBe('buy');
+    rats[0].hp = Math.ceil(maxHp(sp(rats[0])) * 0.25);
+    expect(act(s).k, 'đúng 25% máu thì vẫn tính').toBe('end');
   });
 });
 
