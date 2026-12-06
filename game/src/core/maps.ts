@@ -14,6 +14,7 @@ import { MapDef, levelOf, stateFromMap } from './mapdef';
 import { State } from './rules';
 import { Boost } from './data';
 import { boostOf, carriedSkills, loadUps } from './chihuy';
+import { addLevels, levelCap, loadLevels } from './hatgiong';
 
 /** Màn mẫu của công cụ vẽ bản đồ và bài thử: màn 4 vùng 1. */
 export const DEFAULT_MAP = man4 as MapDef;
@@ -21,8 +22,10 @@ export const DEFAULT_MAP = man4 as MapDef;
 export const STAGES: MapDef[] = [man1, man2, man3, man4, man5, man6, man7, man8, man9, man10] as MapDef[];
 /** Cấp chỉ huy chỉ áp từ màn 3 vùng 1; màn 1 và 2 chạy trên số gốc để dạy luật (D-080). */
 export const boostOpen = (m: MapDef): boolean => !(m.region === 1 && (m.stage ?? 0) > 0 && (m.stage ?? 0) < 3);
-/** Phần cộng của cấp chỉ huy cho ván ở bản đồ m (D-234); null là chạy số gốc. */
-export function boostFor(m: MapDef): Boost | null { return boostOpen(m) ? boostOf(loadUps(), totalStars()) : null; }
+/** Phần cộng cho phe Trong nhà lúc này: bảng sao của cấp chỉ huy (D-234) cộng cấp binh chủng bằng hạt giống (D-236). */
+export function boostNow(): Boost { return addLevels(boostOf(loadUps(), totalStars()), loadLevels()); }
+/** Phần cộng cho ván ở bản đồ m; null là chạy số gốc (màn 1, 2 vùng 1). */
+export function boostFor(m: MapDef): Boost | null { return boostOpen(m) ? boostNow() : null; }
 /** Kỹ năng mang vào màn m (D-091, D-235): cùng mốc với bảng sao, màn 1, 2 vùng 1 không có. */
 export function skillsFor(m: MapDef): string[] { return boostOpen(m) ? carriedSkills(totalStars()) : []; }
 export const newGame = (m: MapDef = DEFAULT_MAP): State => stateFromMap(m, boostFor(m), skillsFor(m));
@@ -63,6 +66,10 @@ export const totalStars = (): number => { const won = wonSet(); return STAGES.re
 export const starText = (n: number): string => '⭐'.repeat(n) + '☆'.repeat(3 - n); // sao đã có màu vàng, sao chưa có viền rỗng: nhìn nhỏ trên điện thoại vẫn phân biệt được
 const WON_KEY = 'bay-thu-da-thang'; // id các bản đồ đã thắng (chơi với máy)
 export function wonSet(): Set<string> { try { return new Set(JSON.parse(localStorage.getItem(WON_KEY) ?? '[]') as string[]); } catch { return new Set(); } }
+/** Vùng người chơi đã tới: vùng của màn đầu tiên chưa thắng bản Thường; thắng hết thì vùng của màn cuối. */
+export const reachRegion = (): number => { const won = wonSet(); return (STAGES.find(b => !won.has(b.id)) ?? STAGES[STAGES.length - 1]).region ?? 1; };
+/** Trần cấp binh chủng lúc này, theo vùng đã tới (D-086). */
+export const levelCapNow = (): number => levelCap(reachRegion());
 export function markWon(m: MapDef) { try { const w = wonSet(); w.add(m.id); localStorage.setItem(WON_KEY, JSON.stringify([...w])); } catch { /* bỏ qua */ } }
 /** Tìm bản đồ theo id: màn thường, bản đồ riêng của bản Khó, Siêu khó, hoặc bản dùng tạm. */
 export function findMap(id: string | null): MapDef | null {

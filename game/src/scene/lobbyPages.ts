@@ -1,11 +1,13 @@
 // Các trang của sảnh bản đầy đủ (mock 4, 17 đến 23 ở trang Mock màn hình; D-224): thanh tab, Bầy thú, Nhiệm vụ, Shop, bảng Quà, bảng Quảng cáo.
-// Chủ dự án chọn làm giống hệt mock: phần game chưa có hệ thống (thể lực, xu, hạt giống, cấp loài, bảng sao, nhiệm vụ, shop, quà, quảng cáo)
-// dùng số mẫu, có dấu "BẢN MẪU"; chạm nút của các phần đó chỉ báo là bản mẫu. Phần có thật: danh sách loài, chỉ số, khắc chế (lấy từ dữ liệu game), tổng sao.
+// Chủ dự án chọn làm giống hệt mock: phần game chưa có hệ thống (thể lực, xu, nhiệm vụ, shop, quà, quảng cáo)
+// dùng số mẫu, có dấu "BẢN MẪU"; chạm nút của các phần đó chỉ báo là bản mẫu. Phần có thật: danh sách loài, chỉ số, khắc chế (lấy từ dữ liệu game), tổng sao,
+// bảng sao và kỹ năng (D-234, D-235), hạt giống và cấp binh chủng (D-236).
 import type Phaser from 'phaser';
 import { RULES, SPECIES, Species, TERRAIN, applyBoost } from '../core/data';
-import { STAGES, totalStars, wonSet } from '../core/maps';
+import { STAGES, boostNow, levelCapNow, reachRegion, totalStars, wonSet } from '../core/maps';
+import { LEVEL_MAX, LEVEL_PRICE, PROMOTE_AT, bonusAt, canLevel, levelOf, levelUp, loadLevels, loadSeeds } from '../core/hatgiong';
 import { counterPct } from '../core/rules';
-import { CARRY_AT, GROUPS, boostOf, MAX_LEVEL, SKILLS, SLOTS, Slot, Ups, canUpgrade, capOf, carriedSkills, carrySlots, toggleCarry, loadUps, pocketOf, progress, rewardsAt, saveUps, spentOf, upgradeCost } from '../core/chihuy';
+import { CARRY_AT, GROUPS, MAX_LEVEL, SKILLS, SLOTS, Slot, Ups, canUpgrade, capOf, carriedSkills, carrySlots, toggleCarry, loadUps, pocketOf, progress, rewardsAt, saveUps, spentOf, upgradeCost } from '../core/chihuy';
 import { EMOJI, FONT, H, W, txt } from './BattleScene';
 import type { LobbyScene } from './LobbyScene';
 
@@ -126,9 +128,12 @@ const groupOf = (kind: string) => (kind === 'Bộ binh' ? 'bo' : kind === 'Xe je
 /** Loài phe mình (Trong nhà), theo màn bắt đầu có. */
 export const MINE = SPECIES.filter(s => s.side === 'trong-nha' && !s.boss).sort((a, b) => a.coTuMan - b.coTuMan);
 const ENEMIES = SPECIES.filter(s => s.side === 'ngoai-vuon');
-/** Cấp mẫu và mũi tên "đủ hạt giống để nâng" của mock 17. */
-const SAMPLE_LV: Record<string, [number, boolean]> = { kien: [3, true], cho: [2, false], meo: [2, true], vet: [1, false], 'bo-cau': [1, false] };
-const lvOf = (id: string) => SAMPLE_LV[id] ?? [1, false];
+/** Cấp binh chủng của loài (D-236) và có lên cấp được ngay không (mũi tên ▲ của mock 17). Mỗi binh chủng phe mình có đúng một loài. */
+const lvOf = (id: string): [number, boolean] => {
+  const s = SPECIES.find(x => x.id === id), lv = loadLevels();
+  if (!s) return [1, false];
+  return [levelOf(lv, s.kind), unlocked(s) && canLevel(lv, s.kind, loadSeeds(), levelCapNow()).ok];
+};
 /** Câu giới thiệu một dòng (I-319), chép từ doc/animals/<loài>.md. */
 const QUOTE: Record<string, string> = {
   kien: 'Đông, rẻ, và lúc nào cũng đói.', cho: 'Sủa trước, hỏi sau.', meo: 'Ta không chạy trốn. Ta chạy trước.',
@@ -143,7 +148,7 @@ export function drawBayThu(l: LobbyScene) {
   paperBg(l);
   header(l, 'Bầy thú');
   const w2 = chip(l, W - 24, 34, `⭐ ${pocketOf(totalStars(), loadUps())}`, true);
-  chip(l, W - 24 - w2 - 12, 34, `🌱 ${n(SAMPLE.hatGiong)}`, true);
+  chip(l, W - 24 - w2 - 12, 34, `🌱 ${n(loadSeeds())}`, true);
   seg(l, 24, 118, W - 48, 80, [['Loài', 'bt-loai', l.bt.view === 'loai', () => { l.bt.view = 'loai'; l.draw(); }], ['Bảng sao', 'bt-sao', l.bt.view === 'sao', () => { l.bt.view = 'sao'; l.draw(); }]]);
   if (l.bt.view === 'sao') return drawStarBoard(l);
   // Lọc theo binh chủng (I-315)
@@ -186,7 +191,6 @@ export function drawBayThu(l: LobbyScene) {
       l.bt.detail = s.id; l.bt.dtab = 'chi-so'; l.draw();
     });
   });
-  stamp(l, 336, 66, 'cấp loài, 🌱: số mẫu', 18);
 }
 
 /** Trang chi tiết loài (mock 18, 19): hình to, tên, binh chủng, câu giới thiệu; ba tab Chỉ số, Khắc chế, Cường hoá; nút Nâng ghim ở đáy. */
@@ -228,21 +232,34 @@ function drawSpecies(l: LobbyScene, id: string) {
   if (l.bt.dtab === 'chi-so') drawStats(l, s, y);
   else if (l.bt.dtab === 'khac-che') drawCounters(l, s, y);
   else drawUpgrade(l, s, y);
-  // Thanh Nâng ghim ở đáy (mẫu): báo trước cấp 4 thăng hạng (D-077)
-  const by = H - 150;
+  // Thanh Nâng ghim ở đáy (D-236): lên cấp binh chủng bằng hạt giống
+  const by = H - 150, cap = levelCapNow(), c = canLevel(loadLevels(), s.kind, loadSeeds(), cap);
   l.layer.add(l.add.rectangle(0, by, W, 150, CREAM).setOrigin(0).setInteractive());
   l.layer.add(l.add.rectangle(0, by, W, 4, INK).setOrigin(0));
-  T(l, 24, by + 26, `Cấp ${lv} → ${lv + 1}`, 30, INK_S, true);
-  T(l, 24, by + 70, lv + 1 === 4 || lv + 1 === 7 ? `Cấp ${lv + 1}: thăng hạng, chọn một nhánh` : `Cấp ${lv + 1}: Máu và Công tăng thêm`, 24, SUB_S);
-  pbtn(l, { x: W - 224, y: by + 24, w: 200, h: 96 }, `Nâng\n🌱 ${n(120 * lv)}`, 'nang', () => l.say(MAU), { fill: GREEN, color: '#ffffff', size: 26 });
-  stamp(l, W - 300, by + 30, 'MẪU', 20);
+  const what = s.kind === 'Máy bay vận chuyển' ? 'Máu' : 'Máu và Công';
+  if (lv >= LEVEL_MAX) {
+    T(l, 24, by + 26, `Cấp ${lv}: tối đa`, 30, INK_S, true);
+    T(l, 24, by + 70, `${what} +${pct(bonusAt(lv))}`, 24, SUB_S);
+  } else {
+    T(l, 24, by + 26, `Cấp ${lv} → ${lv + 1}`, 30, INK_S, true);
+    const sub = lv >= cap ? `Trần cấp ${cap} ở vùng ${reachRegion()}; vùng sau mở trần cao hơn`
+      : PROMOTE_AT.includes(lv + 1) ? `Cấp ${lv + 1}: ${what} +${pct(bonusAt(lv + 1))}, thăng hạng (chưa có)` : `Cấp ${lv + 1}: ${what} +${pct(bonusAt(lv + 1))} cả đội`;
+    T(l, 24, by + 70, sub, 22, SUB_S, false, { wordWrap: { width: W - 280 } });
+    pbtn(l, { x: W - 224, y: by + 24, w: 200, h: 96 }, lv >= cap ? `🔒 Trần ${cap}` : `Nâng\n🌱 ${n(c.cost)}`, 'nang', () => {
+      if (!c.ok) return l.say(c.why === `Trần cấp ${cap} ở vùng này` ? `${s.name} đã tới trần cấp ${cap} của vùng ${reachRegion()}. Qua vùng sau thì nâng tiếp được.` : `Chưa đủ hạt giống: cần 🌱 ${n(c.cost)}, đang có 🌱 ${n(loadSeeds())}. Thắng máy để kiếm thêm, chơi lại màn cũ cũng được.`);
+      const now = levelUp(s.kind, cap);
+      l.draw();
+      if (now) l.say(`${s.name} lên cấp ${now}! ${what} cả đội +${pct(bonusAt(now))}${boardOpen() ? '' : ' (có tác dụng từ màn 3)'}.`);
+    }, { fill: c.ok ? GREEN : 0xd8ccb2, color: c.ok ? '#ffffff' : SUB_S, size: 26 });
+  }
 }
+const pct = (v: number) => `${Math.round(v * 1000) / 10}%`;
 
 /** Tab Chỉ số: số thật của loài, thanh so với loài mạnh nhất cùng chỉ số. */
 function drawStats(l: LobbyScene, base: Species, y: number) {
   const all = SPECIES.filter(x => !x.boss);
   const max = (f: (x: Species) => number) => Math.max(...all.map(f));
-  const up = boardOpen() ? boostOf(loadUps(), totalStars()) : null, s = up ? applyBoost(base, up) : base; // số đã cộng bảng sao (D-234)
+  const up = boardOpen() ? boostNow() : null, s = up ? applyBoost(base, up) : base; // số đã cộng bảng sao (D-234) và cấp binh chủng (D-236)
   const f1 = (v: number) => String(Math.round(v * 10) / 10), more = (a: number, b: number) => (a > b ? ` (+${f1(a - b)})` : '');
   const rows: [string, string, number][] = [
     ['Máu', `${s.con} con × ${f1(s.mauCon)}${more(s.mauCon, base.mauCon)}`, (s.con * s.mauCon) / max(x => x.con * x.mauCon)],
@@ -298,22 +315,36 @@ function drawCounters(l: LobbyScene, s: Species, y: number) {
   col(24 + colW + 20, `Ai đánh ${s.name.toLowerCase()}`, def, true);
 }
 
-/** Tab Cường hoá (mẫu): các mốc cấp theo D-077. */
+/** Tab Cường hoá (D-236): cấp binh chủng 1 tới 10, mỗi cấp +3% máu và Công; trần theo vùng; giá từng cấp; thăng hạng ở cấp 4 và 7 (D-077) chưa có. */
 function drawUpgrade(l: LobbyScene, s: Species, y: number) {
-  const [lv] = lvOf(s.id);
-  note(l, 24, y, W - 48, 330);
-  T(l, 48, y + 24, `Cấp ${lv} / 10`, 30, INK_S, true);
-  for (let i = 0; i < 10; i++) l.layer.add(l.add.circle(60 + i * 58, y + 100, 20, i < lv ? GOLD : TRACK).setStrokeStyle(3, INK));
-  const lines = ['Mỗi cấp: Máu và Công tăng thêm', 'Cấp 4: thăng hạng lần một, chọn một nhánh', 'Cấp 7: thăng hạng lần hai', 'Nâng bằng hạt giống 🌱 kiếm từ thắng trận'];
-  lines.forEach((t, i) => T(l, 48, y + 150 + i * 42, '• ' + t, 24, INK_S));
-  stamp(l, W - 130, y + 40);
-  void s;
+  const [lv] = lvOf(s.id), cap = levelCapNow();
+  const box = Math.min(390, H - 170 - y);
+  note(l, 24, y, W - 48, box);
+  T(l, 48, y + 20, `${s.kind}: cấp ${lv} / ${LEVEL_MAX}`, 30, INK_S, true);
+  T(l, W - 48, y + 26, `🌱 ${n(loadSeeds())}`, 26, INK_S, true).setOrigin(1, 0);
+  const dx = (W - 96 - 40) / 9;
+  for (let i = 1; i <= LEVEL_MAX; i++) { // chấm vàng là cấp đã có; chấm xám là nâng được ở vùng này; chấm sẫm chữ nhạt là quá trần; viền đỏ là cấp thăng hạng
+    const cx = 68 + (i - 1) * dx, cy = y + 96;
+    l.layer.add(l.add.circle(cx, cy, 20, i <= lv ? GOLD : i <= cap ? TRACK : 0xcfc2a6).setStrokeStyle(PROMOTE_AT.includes(i) ? 4 : 3, PROMOTE_AT.includes(i) ? 0xc0392b : INK));
+    T(l, cx, cy, String(i), 18, i > cap ? SUB_S : INK_S, true).setOrigin(0.5);
+  }
+  const what = s.kind === 'Máy bay vận chuyển' ? 'Máu' : 'Máu và Công';
+  const lines = [
+    lv > 1 ? `Đang cộng: ${what} +${pct(bonusAt(lv))} cho mọi đội ${s.name.toLowerCase()}` : `Cấp 1: chưa cộng gì; mỗi cấp thêm ${what} +3%`,
+    lv < LEVEL_MAX ? `Cấp kế: +${pct(bonusAt(lv + 1))}, giá 🌱 ${n(LEVEL_PRICE[lv + 1])}` : 'Đã cấp tối đa',
+    `Trần ở vùng ${reachRegion()}: cấp ${cap} (vùng 2, 3 trần 3; cứ hai vùng thêm 1)`,
+    'Cấp 4 và 7: thăng hạng, chọn nhánh (chưa có trong game)',
+    'Thắng máy được 🌱: Thường 100, Khó 150, Siêu khó 200; chơi lại màn cũ cũng được',
+  ];
+  lines.forEach((t2, i) => T(l, 48, y + 140 + i * 46, '• ' + t2, 22, INK_S, false, { wordWrap: { width: W - 120 } }));
+  if (!boardOpen()) T(l, 48, y + 140 + lines.length * 46, 'Cấp binh chủng có tác dụng từ màn 3.', 22, SUB_S);
 }
 
 /** Bảng sao đã mở cho người chơi chưa: từ màn 3 vùng 1 (D-080). */
 export const boardOpen = () => reach() >= 3;
 /** Có ô nào nâng được ngay không (chấm đỏ ở tab Bầy thú). */
 export const canUpgradeAny = (): boolean => {
+  if (MINE.some(s => lvOf(s.id)[1])) return true; // lên cấp binh chủng được (D-236)
   if (!boardOpen()) return false;
   const ups = loadUps(), stars = totalStars();
   return SLOTS.some(s => canUpgrade(s, ups, stars).ok);

@@ -308,6 +308,17 @@ Cả năm binh chủng lên cấp 10: 92.500 hạt giống.
 
 Đọc bảng: người chơi vừa phải chơi lại khoảng 3 lần mỗi màn ở các vùng chẵn, vùng lẻ không cần; người giỏi gần như không phải cày vì quét nhanh bản Khó; người chỉ chơi Dễ phải cày nhiều, đúng ý "không cày thì khó" (D-076). Ai chỉ lo vài binh chủng mình hay dùng thì cày ít hơn nhiều. Trần là mức tối đa, không phải mức bắt buộc: không chạm trần vẫn chơi được, chỉ vất vả hơn.
 
+### Trong game (D-236)
+
+Cấp binh chủng và hạt giống chạy thật từ ngày 2026-12-06; thăng hạng chưa có.
+
+- **Kiếm hạt giống:** mỗi lần thắng máy, lần đầu hay chơi lại như nhau: bản Thường 100, Khó 150, Siêu khó 200. Bảng số D-086 ghi theo ba bản cũ Dễ, Thường, Khó; từ D-183 ba bản là Thường, Khó, Siêu khó nên số chuyển theo thứ tự đó. Chơi hai người chung máy không có hạt giống. Bảng thắng ghi "🌱 +150 hạt giống". Quét nhanh chưa có.
+- **Nơi nâng:** tab Bầy thú, chạm thẻ loài, thẻ Cường hoá; nút Nâng ghim ở đáy trang loài. Mỗi binh chủng phe mình hiện có đúng một loài (kiến, chó, mèo, vẹt nhỏ, bồ câu), nên cấp của loài cũng là cấp binh chủng. Thẻ loài ở lưới ghi "Cấp N", có ▲ xanh khi lên cấp được ngay; tab Bầy thú có chấm đỏ khi có binh chủng lên cấp được.
+- **Thẻ Cường hoá:** 10 chấm cấp (vàng là đã có, xám là nâng được ở vùng này, sẫm là quá trần, viền đỏ là cấp thăng hạng), số đang cộng, giá cấp kế, trần của vùng.
+- **Trần:** theo vùng người chơi đã tới (vùng của màn đầu tiên chưa thắng bản Thường). Hiện game chỉ có vùng 1 nên trần là cấp 2: mỗi binh chủng lên được một cấp, +3%. Chạm trần thì nút Nâng thành "🔒 Trần 2".
+- **Áp vào trận:** cộng vào phần cộng của bảng sao theo phép cộng (D-084): kiến có Máu bộ binh +2% ở bảng sao và cấp 2 thì +5%, 315 máu. Máy bay vận chuyển không đánh nên chỉ cộng máu. Có từ màn 3 vùng 1 như bảng sao (D-080), chỉ phe Trong nhà, ghi vào ván lúc bắt đầu nên ván dở giữ số cũ.
+- **Dữ liệu:** code ở game/src/core/hatgiong.ts; lưu trong máy ở hai khoá bay-thu-hat-giong (số hạt giống đang có) và bay-thu-cap-binh-chung (cấp từng binh chủng). Thanh trên của sảnh và tab Bầy thú hiện số hạt giống thật; thể lực, xu vẫn là số mẫu.
+
 ### Thăng hạng ở cấp 4 và cấp 7 (D-077)
 
 Binh chủng lên tới cấp 4 thì chọn một trong hai **nhánh**; tới cấp 7 thì nhánh đó lên bậc 2. **Đổi nhánh miễn phí trước mỗi màn**, nên chọn nhánh là quyết định chiến thuật theo màn. Giá thăng hạng đã gồm trong giá lên cấp 4 và cấp 7 (D-086).
@@ -440,4 +451,5 @@ Mỗi ngày hồi đủ khoảng 30 trận Thường, trong khi một trận th�
 
 - Cấp chỉ huy 43 tới 70 ngoài kỹ năng chưa có ô riêng (phần 4, I-879).
 - Kỹ năng: máy đánh chưa tính tới Phục kích, Đánh rồi lùi của người chơi (I-884); ô đặc trưng cho Thổ địa, Chân quen đường của vùng 2 trở đi chưa chọn.
+- Thăng hạng ở cấp 4 và 7 (D-077) chưa có trong game: trần vùng 1 là cấp 2, người chơi chỉ tới cấp 4 khi có vùng 4. Nhánh mẫu và số vẫn là đề xuất.
 - Trợ lực khi kẹt: tạm chưa có (D-105), xét lại sau khi chơi thử.

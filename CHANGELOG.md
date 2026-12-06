@@ -17,6 +17,7 @@ Cách ghi: mỗi lần làm xong hoặc chốt một việc thì thêm dòng và
 - Cấp chỉ huy chạy thật: tổng sao đã kiếm cho cấp (tối đa 70); mỗi cấp mở một ô nâng, tầng hai của một ô hoặc kỹ năng theo bảng cấp 1 tới 70. Sao trong túi dùng nâng ô: Máu, Công, Thủ, giảm giá gọi quân của từng binh chủng, lương thực và xăng đầu trận, nhà cho thêm mỗi lượt, kho xăng chứa thêm, giá hồi máu. Phần cộng chỉ cho phe mình, có từ màn 3 (màn 1, 2 chạy số gốc), ván dở giữ số lúc bắt đầu (D-234, I-878).
 - Tầng hai của 15 ô nâng 10 lần mở ở cấp 28 tới 42 (trước ghi tới cấp 50); đặt lại bảng sao miễn phí, trả hết sao về túi (D-234, I-880).
 - Kỹ năng mang theo dùng được trong trận, từ màn 3, chỉ phe mình. Chủ động, mỗi trận một lần: Hành quân gấp (đội vừa gọi đi ngay), Kho dự trữ (lương thực 1 lượt), Đổi chỗ (hai đội sát nhau đổi ô), Trạm tiền tiêu (gọi một đội ở nhà nhỏ), Tiếp tế xăng (xăng 1 vòng). Bị động: Bác sĩ thú y (hồi 3 phần mười trên nhà), Thổ địa (đứng trên thảm đánh +10%), Chân quen đường (thảm tốn 1 bước), Đánh rồi lùi (xe jeep đánh xong lùi tối đa 2 ô), Chở khéo (máy bay vận chuyển +1 bước), Cắn trả (đánh trả +20), Băng bó (đứng yên cả lượt hồi 1 phần mười, miễn phí), Phục kích (đứng yên cả lượt, bị đánh lần đầu thì ra đòn trước), Mắt cú (sương mù nhìn xa +1) (D-235, I-883).
+- Cấp binh chủng chạy thật: thắng máy nhận hạt giống (bản Thường 100, Khó 150, Siêu khó 200, chơi lại vẫn nhận); mỗi binh chủng phe mình lên cấp bằng hạt giống (cấp 2 giá 900), mỗi cấp +3% máu và Công cả đội (bồ câu chỉ máu). Trần theo vùng: vùng 1 tới cấp 2. Có tác dụng từ màn 3, cộng chung với bảng sao (D-236, I-887).
 
 **Máy đánh**
 - Máy chấm điểm "rẻ, mạnh" khi gọi quân theo một giá chuẩn cố định, để đổi giá vẹt nhỏ không làm đổi cách gọi quân ở các màn (D-218).
@@ -37,6 +38,7 @@ Cách ghi: mỗi lần làm xong hoặc chốt một việc thì thêm dòng và
 - Trong trận: bảng thông tin quân hiện máu, Công đã cộng; bảng thông tin nhà ghi lương thực đã cộng; thanh trên hiện mức tối đa kho xăng đã cộng (D-234).
 - Thẻ Kỹ năng của bảng sao: chạm kỹ năng đã mở để mang (★ nền vàng) hoặc bỏ, ghi "Đang mang 2/2: ..."; hết ô thì thay kỹ năng mang lâu nhất; lên cấp còn ô trống thì kỹ năng mới tự vào. Bảng trước trận có dòng "✨ Kỹ năng: ...", chạm để sang thẻ Kỹ năng (D-235).
 - Trong trận: nút ✨ cạnh ⚠ mở bảng kỹ năng (sáng tím khi còn kỹ năng dùng được); kỹ năng chủ động có nút Dùng, đã dùng hoặc chưa dùng được thì ghi lý do; chọn đội bằng viền tím cho Hành quân gấp, Đổi chỗ; xe jeep đánh xong hiện ô xanh để lùi; nhà nhỏ mở bảng gọi quân "✨ Trạm tiền tiêu"; đòn phục kích ghi "Phục kích!". Dùng kỹ năng hoàn tác được (D-235).
+- Hạt giống ở thanh trên sảnh và tab Bầy thú là số thật; thẻ loài ghi cấp thật, ▲ khi lên cấp được; trang loài có nút Nâng (giá 🌱, "🔒 Trần 2" khi chạm trần) và thẻ Cường hoá ghi 10 chấm cấp, số đang cộng, giá cấp kế, trần của vùng; bảng thắng ghi "🌱 +150 hạt giống" (D-236).
 
 **Màn chơi**
 - Màn 6: máy gọi 2 quân rẻ (chủ yếu chuột) mỗi lượt và gọi đều tới hết ván, dồn sức chiếm nhà phải giữ; trước đây chỉ gọi 1 quân nên dư tiền, quân chết dần. Thường gọi từ vòng 4, Khó từ vòng 5, Siêu khó từ vòng 6 (D-221, I-864).
@@ -58,6 +60,7 @@ Cách ghi: mỗi lần làm xong hoặc chốt một việc thì thêm dòng và
 - Thêm bài thử Vitest cho luật hồi máu trùm màn 10 Khó (D-104) và các cải tiến bot chiến thuật (`test/ai.test.ts`, `test/man-sau.test.ts`).
 - Bài thử cấp chỉ huy: 15 bài cho bảng cấp, 27 ô, giá, trần cộng thêm và phần cộng trong trận (game/test/chi-huy.test.ts); 2 bài thử giao diện cho bảng sao và kiến 306 máu trong trận (D-234). tools/tinh-sao.js tính mốc tầng 2 ở cấp 42.
 - Bài thử kỹ năng: 21 bài cho chọn mang và từng kỹ năng (game/test/ky-nang.test.ts); bài thử giao diện chọn mang ở thẻ Kỹ năng và dùng Hành quân gấp trong trận trên 3 cỡ máy (D-235).
+- Bài thử cấp binh chủng: 9 bài cho giá, trần theo vùng, lên cấp, cộng vào trận (game/test/cap-binh-chung.test.ts); bài thử giao diện lên cấp kiến ở trang loài rồi vào màn 5 kiến 309 máu (D-236).
 
 **Hình ảnh**
 - Trang Mock dải sự kiện (bản nháp chờ duyệt): dải màu xanh dương cho phe mình, xanh lá cho phe địch khi chuyển lượt, quân tới bất ngờ, kết thúc màn, và cảnh thắng màn 6 quân nhà bay vào bốn phía dội bom (I-863, I-865).
@@ -69,6 +72,7 @@ Cách ghi: mỗi lần làm xong hoặc chốt một việc thì thêm dòng và
 - Thanh menu đầu mọi trang tài liệu làm lại hai tầng: hàng trên là 8 nhóm (Bắt đầu, Luật chơi, Cân bằng và máy, Hình ảnh, App và giao diện, Sổ sách, Tham khảo, Bản cũ), bấm hoặc rê chuột vào nhóm thì hàng dưới hiện các trang của nhóm; nút "★ Brainstorm" luôn ở góc trái. Trang cũ, bản nháp có nhãn nhỏ cạnh tên. Các trang cũ gom hết vào nhóm "Bản cũ" cho menu gọn.
 - Trang Nâng cấp: bảng cấp chỉ huy 1 tới 70 (mỗi cấp cần bao nhiêu sao, mở gì) và mục "Trong game" (D-234).
 - Trang Nâng cấp: mục "Kỹ năng trong trận" ghi cách chọn mang, nút ✨ và luật chi tiết 14 kỹ năng (D-235).
+- Trang Nâng cấp, phần 5: mục "Trong game" của cấp binh chủng; D-086 ghi chuyển số hạt giống sang ba bản Thường, Khó, Siêu khó (D-236).
 
 
 ## 2026-12-04

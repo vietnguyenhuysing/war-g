@@ -47,7 +47,8 @@ export interface State {
   name: string;
   reserve?: Reserve[]; // quân chưa vào trận, xuất hiện từ vòng from (D-135, như sóc tới từ lượt 3 ở màn 3)
   rules?: MapRules; // luật thắng thua riêng của màn (D-146)
-  boost?: Boost; // phần cộng của cấp chỉ huy cho phe Trong nhà lúc dựng ván (D-234); không ghi là gốc
+  boost?: Boost; // phần cộng cho phe Trong nhà lúc dựng ván: bảng sao (D-234) và cấp binh chủng (D-236); không ghi là gốc
+  hatGiong?: number; // hạt giống đã nhận khi thắng ván này (D-236), ghi để không nhận hai lần
   skills?: string[]; // kỹ năng phe Trong nhà mang vào trận (D-091, D-235)
   skillUsed?: string[]; // kỹ năng chủ động đã dùng trong trận (mỗi trận một lần)
   region?: number; // vùng của bản đồ: quyết định ô đặc trưng (Thổ địa, Chân quen đường)

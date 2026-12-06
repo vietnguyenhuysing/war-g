@@ -34,7 +34,7 @@ test('sảnh đầy đủ: thanh trên số mẫu, thanh vùng mở danh sách m
   await openLobby(page);
   const s = await L(page);
   expect(s.page).toBe('di');
-  for (const t of ['⚡ 86/100', '🪙 1.250', '🌱 340', 'Các vùng ›', 'Bầy thú', 'Đi', 'Nhiệm vụ', 'Shop']) expect(s.texts, t).toContain(t);
+  for (const t of ['⚡ 86/100', '🪙 1.250', '🌱 0', 'Các vùng ›', 'Bầy thú', 'Đi', 'Nhiệm vụ', 'Shop']) expect(s.texts, t).toContain(t);
   for (const k of ['play', 'stages', 'settings', 'gift', 'ad', 'tab-bay-thu', 'tab-di', 'tab-nhiem-vu', 'tab-shop']) {
     expect(s.rects[k], k).toBeTruthy();
     expect(s.rects[k].h, k).toBeGreaterThanOrEqual(88);
@@ -233,4 +233,39 @@ test('kỹ năng: bảng trước trận ghi Hành quân gấp; gọi kiến, b�
   const after = await B();
   expect(after.fresh).toBe(0);
   expect(after.used).toEqual(['hanh-quan']);
+});
+
+// Cấp binh chủng bằng hạt giống (D-086, D-236): lên cấp trừ hạt giống, trần cấp 2 ở vùng 1; ván mới cộng 3% máu
+test('cấp binh chủng: kiến lên cấp 2 tốn 🌱 900, chạm trần vùng 1 thì khoá; vào màn 5 kiến 309 máu', async ({ page }) => {
+  await openLobby(page);
+  await page.evaluate(() => {
+    localStorage.setItem('bay-thu-da-thang', JSON.stringify(['vung-1-man-1', 'vung-1-man-2', 'vung-1-man-3', 'vung-1-man-4']));
+    localStorage.setItem('bay-thu-hat-giong', '1000');
+    for (const k of ['bay-thu-chi-huy', 'bay-thu-cap-binh-chung']) localStorage.removeItem(k);
+    localStorage.setItem('bay-thu-man-dang-chon', 'vung-1-man-5');
+    for (const k of Object.keys(localStorage)) if (k.startsWith('bay-thu-van-dang-choi')) localStorage.removeItem(k);
+  });
+  await openLobby(page);
+  expect((await L(page)).texts).toContain('🌱 1.000');
+  await tapLobby(page, 'tab-bay-thu');
+  expect((await L(page)).texts).toContain('Cấp 1 ▲');
+  await tapLobby(page, 'card-kien');
+  await tapLobby(page, 'dt-cuong-hoa');
+  let s = await L(page);
+  expect(s.texts).toContain('Bộ binh: cấp 1 / 10');
+  await allInside(page);
+  await tapLobby(page, 'nang');
+  await expect.poll(async () => (await L(page)).texts).toContain('Bộ binh: cấp 2 / 10');
+  s = await L(page);
+  expect(s.texts).toContain('🌱 100');
+  expect(s.texts).toContain('🔒 Trần 2');
+  expect(await page.evaluate(() => localStorage.getItem('bay-thu-hat-giong'))).toBe('100');
+  await tapLobby(page, 'nang'); // trần: không trừ thêm
+  expect(await page.evaluate(() => localStorage.getItem('bay-thu-hat-giong'))).toBe('100');
+  await tapLobby(page, 'back');
+  await tapLobby(page, 'tab-di');
+  await tapLobby(page, 'play');
+  await tapLobby(page, 'go');
+  await page.waitForFunction(() => (window as any).__game.scene.isActive('battle'));
+  expect(await page.evaluate(() => (window as any).__game.scene.getScene('battle').s.units.find((u: any) => u.sp === 'kien')?.hp)).toBe(309);
 });

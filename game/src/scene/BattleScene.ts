@@ -13,6 +13,7 @@ import {
   lastAttack, fuelMax, canSwap, freshUnits, incomeOf, skillReady, useSkill,
 } from '../core/rules';
 import { skillById } from '../core/chihuy';
+import { SEED_WIN, addSeeds } from '../core/hatgiong';
 
 // Đo theo hướng dẫn chạm của Apple (44 điểm) và Google (48 dp): máy rộng 375 điểm thì 1 điểm khoảng 1,92 đơn vị game,
 // nên mọi nút cao ít nhất 88 đơn vị (khoảng 46 điểm), chữ thường ít nhất 26 đơn vị (khoảng 13,5 điểm). I-625.
@@ -1613,7 +1614,10 @@ export class BattleScene extends Phaser.Scene {
     if (won && this.aiSide) { // ghi thắng để mở bản khó hơn của màn này (D-183)
       if (!wonSet().has(cm.id)) markWon(cm);
       const t = tierOf(cm), up: Tier | null = t === 'thuong' ? 'kho' : t === 'kho' ? 'sieu-kho' : null;
-      if (up && hasTiers(baseOf(cm))) this.add2(this.add.text(W / 2, H / 2 + 90, `🔓 Đã mở bản ${TIER_NAME[up]} của màn ${cm.stage}`, txt(30, '#ffd33d', true)).setOrigin(0.5, 0));
+      if (s.hatGiong === undefined) { s.hatGiong = SEED_WIN[t] ?? 0; addSeeds(s.hatGiong); } // hạt giống mỗi lần thắng máy, lần đầu hay chơi lại như nhau (D-086, D-236)
+      const opened = !!up && hasTiers(baseOf(cm));
+      if (opened) this.add2(this.add.text(W / 2, H / 2 + 90, `🔓 Đã mở bản ${TIER_NAME[up!]} của màn ${cm.stage}`, txt(30, '#ffd33d', true)).setOrigin(0.5, 0));
+      if (s.hatGiong) this.add2(this.add.text(W / 2, H / 2 + (opened ? 140 : 90), `🌱 +${s.hatGiong} hạt giống`, { ...txt(30, '#7ee787', true), fontFamily: `${FONT}, ${EMOJI}` }).setOrigin(0.5, 0));
     }
     this.button(W / 2 - 160, H - 2 * BTN_H - GAP - 64, 320, BTN_H, '🏠 Về sảnh', () => this.toLobby(), { color: 0x30363d, size: 30 });
     if (next && won) {

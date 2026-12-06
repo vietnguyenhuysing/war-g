@@ -11,6 +11,7 @@ import { ART_FILES, UNIT_PNG, HOUSE_KEY, HOUSE_SETS, HOUSE_SET_NAME, ROOMS, TERR
 import { ART_KEY, BattleScene, COLOR, EMOJI, FONT, H, MODE_KEY, TERRAIN_COLOR, W, txt } from './BattleScene';
 import { SKILLS, carryNewSkills, carrySlots, levelOf, markSeenLevel, rewardsAt, seenLevel } from '../core/chihuy';
 import { peekSave } from './save';
+import { loadSeeds } from '../core/hatgiong';
 import { Page, SAMPLE, TABBAR_H, chip, drawAd, drawBayThu, drawGift, drawQuests, drawShop, drawTabBar, drawToast, stamp, boardOpen } from './lobbyPages';
 
 const IDLE_MS = 600; // như cảnh trận (I-641): không có thao tác thì vòng vẽ nghỉ
@@ -202,8 +203,8 @@ export class LobbyScene extends Phaser.Scene {
     let x = 20;
     x += chip(this, x, 24, `⚡ ${SAMPLE.theLuc}/${SAMPLE.theLucMax}`) + 10;
     x += chip(this, x, 24, `🪙 ${SAMPLE.xu.toLocaleString('vi-VN')}`) + 10;
-    x += chip(this, x, 24, `🌱 ${SAMPLE.hatGiong}`) + 10;
-    stamp(this, x + 40, 56, 'MẪU', 20);
+    stamp(this, x - 70, 56, 'MẪU', 20); // thể lực, xu còn là số mẫu
+    x += chip(this, x, 24, `🌱 ${loadSeeds().toLocaleString('vi-VN')}`) + 10; // hạt giống thật (D-236)
     const gr = { x: W - 108, y: 12, w: 88, h: 88 };
     this.layer.add(this.add.graphics().fillStyle(0x2a1a10, 1).fillCircle(gr.x + 44, gr.y + 49, 44).fillStyle(0xfffaf0, 1).fillCircle(gr.x + 44, gr.y + 44, 44).lineStyle(4, 0x2a1a10, 1).strokeCircle(gr.x + 44, gr.y + 44, 44));
     this.layer.add(this.add.text(gr.x + 44, gr.y + 44, '⚙', { ...txt(44, '#2a1a10', true), fontFamily: `${FONT}, ${EMOJI}` }).setOrigin(0.5));
