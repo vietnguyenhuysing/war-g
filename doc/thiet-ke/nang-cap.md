@@ -282,7 +282,7 @@ Mỗi binh chủng phe mình (bộ binh, xe jeep, xe tăng, trực thăng, máy 
 
 ### Số hạt giống (D-086, tính bằng tools/tinh-xu.js)
 
-**Hạt giống mỗi lần thắng**, lần đầu hay chơi lại như nhau: Dễ 100, Thường 150, Khó 200; quét nhanh nhận như thắng Khó. Thưởng riêng cho lần thắng đầu là sao, còn hạt giống là thưởng cho mỗi lần chơi.
+**Hạt giống mỗi lần thắng**, lần đầu hay chơi lại như nhau: Dễ 100, Thường 150, Khó 200; quét nhanh nhận như thắng Khó. Trong game nay là Thường 100, Khó 150, Siêu khó 200 (D-236, theo ba bản mới của D-183). Thưởng riêng cho lần thắng đầu là sao, còn hạt giống là thưởng cho mỗi lần chơi.
 
 **Giá lên cấp** của một binh chủng (giá cấp 4 và cấp 7 đã gồm thăng hạng, không tốn thêm thứ gì):
 
@@ -298,17 +298,29 @@ Cả năm binh chủng lên cấp 10: 92.500 hạt giống.
 |---|---|---|---|---|---|---|---|---|
 | Trần | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 
-**Muốn cả năm binh chủng chạm trần thì phải chơi lại bao nhiêu** (chỉ ở vùng trần vừa tăng; vùng còn lại thắng màn mới là đủ):
+**Muốn cả năm binh chủng chạm trần thì phải chơi lại bao nhiêu** (tính bằng tools/tinh-xu.js theo số trong game ngày 2026-12-06: hạt giống D-236, trần D-238; ba màn làm quen vùng 1 chỉ có bản Thường; chưa có quét nhanh). Mỗi ô là số lần chơi lại thêm mỗi màn của vùng, sau khi đã thắng mỗi màn một lần ở các bản người chơi thắng được; hạt giống dư mang sang vùng sau.
 
-| Kiểu người chơi | Mỗi màn của vùng trần tăng | Tổng cả game | Max cả năm binh chủng |
-|---|---|---|---|
-| Thắng cả ba, quét nhanh | khoảng 0 tới 0,5 lần (vùng 2 khoảng 3) | khoảng 40 lần | vùng 16 |
-| Thắng Dễ và Thường, cày ở Thường | khoảng 3 lần | khoảng 300 lần | vùng 16 |
-| Chỉ thắng Dễ, cày ở Dễ | khoảng 7 tới 9 lần | khoảng 740 lần | vùng 16 nếu chịu cày |
+| Vùng | Trần | Cần thêm cho 5 binh chủng | Chỉ thắng Thường, cày Thường (100) | Thắng Thường và Khó, cày Khó (150) | Thắng cả ba, cày Siêu khó (200) |
+|---|---|---|---|---|---|
+| 1 (10 màn) | 3 | 11.500 | 10,5 | 6,3 | 4,1 |
+| 2 (7 màn) | 4 | 9.000 | 11,9 | 7,0 | 4,1 |
+| 4 | 5 | 10.000 | 8,0 | 3,3 | 0,5 |
+| 6 | 6 | 11.000 | 9,0 | 4,0 | 1,0 |
+| 8 | 7 | 12.000 | 8,0 | 3,3 | 0,5 |
+| 10 | 8 | 12.500 | 8,4 | 3,6 | 0,7 |
+| 12 | 9 | 13.000 | 7,4 | 3,1 | 0,5 |
+| 14 | 10 | 13.500 | 7,6 | 3,1 | 0,3 |
+| 3, 5, 7, 9, 11, 13, 15 tới 20 | không tăng | 0 | 0 | 0 | 0 |
+| Cả game: chơi lại thêm | | 92.500 | 766 lần | 355 lần | 110 lần |
+| Cả game: tổng lượt thắng | | | 1.013 | 846 | 845 |
 
-Đọc bảng: người chơi vừa phải chơi lại khoảng 3 lần mỗi màn ở các vùng chẵn, vùng lẻ không cần; người giỏi gần như không phải cày vì quét nhanh bản Khó; người chỉ chơi Dễ phải cày nhiều, đúng ý "không cày thì khó" (D-076). Ai chỉ lo vài binh chủng mình hay dùng thì cày ít hơn nhiều. Trần là mức tối đa, không phải mức bắt buộc: không chạm trần vẫn chơi được, chỉ vất vả hơn.
+Đọc bảng:
 
-Từ D-237 và D-238 cả bảng trần dời lên một nấc so với D-086: vùng 1 trần 3 (trước là 2), vùng 2 và 3 trần 4, cứ hai vùng thêm 1, cấp 10 mở từ vùng 14 (trước là 16). Mỗi vùng mới vẫn có lần tăng trần như bảng cũ, chỉ cao hơn một cấp. Bảng "chơi lại bao nhiêu" ở trên tính theo trần cũ, chưa tính lại. Ở vùng 1: lên cấp 3 một binh chủng tốn 2.300 hạt giống, cả năm binh chủng 11.500; vùng 1 có 10 màn (màn 1 tới 3 chỉ có bản Thường), thắng mỗi màn một lần ở mọi bản được 3.450, nên muốn cả năm binh chủng chạm trần thì phải thắng thêm chừng 55 lần bản Khó. Lo hai, ba binh chủng hay dùng thì 4.600 tới 6.900, gần như không phải cày.
+- Từ vùng 4 trở đi nhịp giống bảng cũ của D-086: vùng tăng trần phải chơi lại khoảng 8 lần mỗi màn nếu chỉ thắng Thường, khoảng 3 lần nếu thắng thêm Khó, gần như không nếu thắng cả ba; vùng không tăng trần thì không cần. Đúng ý "không cày thì khó" (D-076).
+- Vùng 1 và 2 nặng nhất cả game. Vùng 1 trần nhảy hai cấp (1 lên 3, D-237), vùng 2 chỉ có 7 màn mà trần lại tăng. Người chỉ thắng Thường phải chơi lại 10 tới 12 lần mỗi màn, người thắng cả ba cũng 4 lần. Trước D-237 (trần vùng 1 là 2) vùng 1 chỉ cần 4.500: chỉ thắng Thường chơi lại 35 lần, thắng cả ba 6 lần. Cày dồn vào đầu game là chỗ cần xem lại (I-891).
+- Trần là mức tối đa, không phải mức bắt buộc: không chạm trần vẫn chơi được, chỉ vất vả hơn. Lo hai, ba binh chủng hay dùng thì vùng 1 cần 4.600 tới 6.900: chỉ thắng Thường thì chơi lại 36 tới 59 lần, thắng thêm Khó thì 17 tới 33 lần, thắng cả ba thì 6 tới 18 lần.
+
+Bảng trần dời lên một nấc so với D-086 (D-237, D-238): vùng 1 trần 3 (trước là 2), vùng 2 và 3 trần 4, cứ hai vùng thêm 1, cấp 10 mở từ vùng 14 (trước là 16). Mỗi vùng mới vẫn có lần tăng trần như bảng cũ, chỉ cao hơn một cấp.
 
 ### Trong game (D-236)
 

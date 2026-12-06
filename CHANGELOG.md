@@ -65,6 +65,7 @@ Cách ghi: mỗi lần làm xong hoặc chốt một việc thì thêm dòng và
 - Bài thử kỹ năng: 21 bài cho chọn mang và từng kỹ năng (game/test/ky-nang.test.ts); bài thử giao diện chọn mang ở thẻ Kỹ năng và dùng Hành quân gấp trong trận trên 3 cỡ máy (D-235).
 - Bài thử cấp binh chủng: 9 bài cho giá, trần theo vùng, lên cấp, cộng vào trận (game/test/cap-binh-chung.test.ts); bài thử giao diện lên cấp kiến ở trang loài rồi vào màn 5 kiến 309 máu (D-236).
 - Bài thử trần theo vùng sửa theo bảng trần mới (D-238); bài thử giao diện nâng kiến hai lần (🌱 2.400 còn 100), chạm "🔒 Trần 3", vào màn 5 kiến 318 máu (D-237).
+- Công cụ tính hạt giống (tools/tinh-xu.js) dùng số trong game: Thường 100, Khó 150, Siêu khó 200, bảng trần mới, ba màn làm quen chỉ có bản Thường (D-236, D-238).
 
 **Hình ảnh**
 - Trang Mock dải sự kiện (bản nháp chờ duyệt): dải màu xanh dương cho phe mình, xanh lá cho phe địch khi chuyển lượt, quân tới bất ngờ, kết thúc màn, và cảnh thắng màn 6 quân nhà bay vào bốn phía dội bom (I-863, I-865).
@@ -77,6 +78,7 @@ Cách ghi: mỗi lần làm xong hoặc chốt một việc thì thêm dòng và
 - Trang Nâng cấp: bảng cấp chỉ huy 1 tới 70 (mỗi cấp cần bao nhiêu sao, mở gì) và mục "Trong game" (D-234).
 - Trang Nâng cấp: mục "Kỹ năng trong trận" ghi cách chọn mang, nút ✨ và luật chi tiết 14 kỹ năng (D-235).
 - Trang Nâng cấp, phần 5: mục "Trong game" của cấp binh chủng; D-086 ghi chuyển số hạt giống sang ba bản Thường, Khó, Siêu khó (D-236).
+- Trang Nâng cấp, phần 5: tính lại bảng số lần chơi lại để cả năm binh chủng chạm trần theo từng vùng; vùng 1 và 2 nặng nhất (chỉ thắng Thường phải chơi lại 10 tới 12 lần mỗi màn), ghi ý tưởng I-891 để bớt cày đầu game.
 
 
 ## 2026-12-04
