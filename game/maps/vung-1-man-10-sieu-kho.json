@@ -1,0 +1,197 @@
+{
+  "id": "vung-1-man-10-sieu-kho",
+  "name": "Ổ gấu mèo",
+  "region": 1,
+  "stage": 10,
+  "variant": "sieu-kho",
+  "w": 12,
+  "h": 16,
+  "terrain": [
+    "##........##",
+    "#..........#",
+    "............",
+    "..t......t..",
+    "....#..#....",
+    "............",
+    ".~~......~~.",
+    "............",
+    "...tt..tt...",
+    "............",
+    "....#..#....",
+    "............",
+    "............",
+    "............",
+    "............",
+    "............"
+  ],
+  "buildings": [
+    {
+      "kind": "lon",
+      "x": 6,
+      "y": 0,
+      "owner": "ngoai-vuon"
+    },
+    {
+      "kind": "to",
+      "x": 2,
+      "y": 3,
+      "owner": "ngoai-vuon"
+    },
+    {
+      "kind": "to",
+      "x": 9,
+      "y": 3,
+      "owner": "ngoai-vuon"
+    },
+    {
+      "kind": "lon",
+      "x": 6,
+      "y": 14,
+      "owner": "trong-nha"
+    },
+    {
+      "kind": "nho",
+      "x": 1,
+      "y": 8,
+      "owner": null
+    },
+    {
+      "kind": "nho",
+      "x": 10,
+      "y": 8,
+      "owner": null
+    },
+    {
+      "kind": "xang",
+      "x": 6,
+      "y": 7,
+      "owner": null
+    },
+    {
+      "kind": "nho",
+      "x": 6,
+      "y": 11,
+      "owner": "trong-nha"
+    },
+    {
+      "kind": "to",
+      "x": 2,
+      "y": 11,
+      "owner": null
+    },
+    {
+      "kind": "xang",
+      "x": 8,
+      "y": 11,
+      "owner": null
+    }
+  ],
+  "units": [
+    {
+      "sp": "gau-meo-dau-dan",
+      "x": 6,
+      "y": 0,
+      "ai": "dung-yen"
+    },
+    {
+      "sp": "gau-meo",
+      "x": 5,
+      "y": 1,
+      "ai": "giu-cho"
+    },
+    {
+      "sp": "chim-se",
+      "x": 6,
+      "y": 1,
+      "ai": "giu-cho"
+    },
+    {
+      "sp": "soc",
+      "x": 7,
+      "y": 2,
+      "ai": "giu-cho"
+    },
+    {
+      "sp": "ngong",
+      "x": 8,
+      "y": 1,
+      "ai": "giu-cho"
+    },
+    {
+      "sp": "chuot-cong",
+      "x": 3,
+      "y": 4
+    },
+    {
+      "sp": "chuot-cong",
+      "x": 9,
+      "y": 4
+    },
+    {
+      "sp": "kien",
+      "x": 5,
+      "y": 13
+    },
+    {
+      "sp": "cho",
+      "x": 7,
+      "y": 13
+    },
+    {
+      "sp": "meo",
+      "x": 6,
+      "y": 12
+    },
+    {
+      "sp": "vet",
+      "x": 5,
+      "y": 12
+    }
+  ],
+  "startFood": {
+    "trong-nha": 0,
+    "ngoai-vuon": 0
+  },
+  "startFuel": {
+    "trong-nha": 0,
+    "ngoai-vuon": 0
+  },
+  "turnLimit": 99,
+  "canBuild": {
+    "trong-nha": [
+      "Bộ binh",
+      "Xe jeep",
+      "Xe tăng",
+      "Trực thăng",
+      "Máy bay vận chuyển"
+    ],
+    "ngoai-vuon": [
+      "Bộ binh",
+      "Xe jeep",
+      "Xe tăng",
+      "Trực thăng",
+      "Máy bay vận chuyển"
+    ]
+  },
+  "aiBuy": true,
+  "aiLevel": 3,
+  "aiTune": {
+    "buysPerTurn": 2,
+    "armyLead": 5
+  },
+  "win": "Hạ gấu mèo đầu đàn và chiếm ổ",
+  "rules": {
+    "winAt": {
+      "x": 6,
+      "y": 0
+    },
+    "bossHeal": 75
+  },
+  "hints": [
+    {
+      "round": 1,
+      "text": "Bản Siêu khó: trùm hồi 75 máu mỗi lượt, quân gác ổ giữ chặt vòng bảo vệ và địch gọi quân mạnh từ 2 nhà to."
+    }
+  ],
+  "note": "Bản Siêu khó màn trùm: trùm hồi 75 máu đầu mỗi lượt (D-104), địch mức 3 có thêm chuột gác nhà to phải."
+}

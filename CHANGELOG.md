@@ -12,10 +12,14 @@ Cách ghi: mỗi lần làm xong hoặc chốt một việc thì thêm dòng và
 - Vẹt nhỏ giảm giá còn 6.000 lương thực, giữ 20 xăng (D-218, I-860).
 - Ngỗng 2 con x 200 máu (400, trước 300), giữ Thủ 20, bằng máu bồ câu (D-219, I-858).
 - Bồ câu và ngỗng chỉnh cho xêm xêm nhau: bồ câu 3 con x 150 máu (450), Thủ 10; ngỗng 2 con x 200 máu (400), Thủ 15; cả hai đi 7 bước, giá 4.000 lương thực (D-223, I-869).
+- Thêm luật màn `bossHeal` cho phép trùm tự hồi 75 máu đầu mỗi lượt của phe Ngoài vườn ở bản Khó và Siêu khó màn 10 (D-104); bản Thường giữ nguyên không hồi máu (D-067).
+- Bộ binh lội sông chậm: bước xuống nước là dừng lại, đang đứng dưới nước thì mỗi lượt chỉ đi được 1 ô; sông 1 hàng mất 2 lượt mới qua. Quân bay qua nước như cũ (D-227, I-871).
 
 **Máy đánh**
 - Máy chấm điểm "rẻ, mạnh" khi gọi quân theo một giá chuẩn cố định, để đổi giá vẹt nhỏ không làm đổi cách gọi quân ở các màn (D-218).
 - Máy biết chở quân bằng máy bay vận chuyển: quân không đi bộ tới đích (ví dụ xe bị nước chặn) thì máy bay tới đón, chở qua rồi thả; thiếu máy bay thì máy gọi thêm (D-225, I-867).
+- Nâng cấp bot địch (`game/src/core/ai.ts`): cộng điểm che chắn địa hình khi hành quân (I-775); không đứng lì chắn trên nhà chưa chiếm hoặc bỏ trống chốt bảo vệ ổ trùm bằng `doiQuan`; sửa kẹt giằng co sau vòng 8 khi hết kèo lời; kiểm tra đường đi qua nước và ưu tiên gọi quân mạnh khi dư từ 12.000 lương thực trở lên (I-765); tránh thả quân vận chuyển vào ô nguy hiểm; quân rẻ đánh phá né trước khi dồn đòn; giảm nhiễu bản Thường (`nearJitter` 600 xuống 320).
+- Máy chiếm hết nhà trống bên mình rồi mới dùng ngỗng chở quân sang bờ người chơi đánh nhà; ngỗng đang chở bay thẳng tới chỗ quân cần tới mới thả, hết cảnh chở quân qua lại bên bờ địch rồi đứng yên. Cần chở mà thiếu ngỗng thì máy gọi thêm dù đang đông quân hơn người chơi (D-228, I-872).
 
 **Giao diện**
 - Máy bay đang chở có hình từng con được chở dọc mép trái ô; mỗi loài được chở có một nút "⬇ Thả" kèm hình con vật; bảng thông tin máy bay ghi đang chở những ai và còn mấy chỗ (D-218).
@@ -29,6 +33,19 @@ Cách ghi: mỗi lần làm xong hoặc chốt một việc thì thêm dòng và
 - Màn 7 bản Khó, Siêu khó có sương mù, không thấy địch đứng đâu; bản Khó còn 5 lượt; bản Siêu khó mọi quân địch tràn lên tấn công thay vì đứng giữ chỗ (D-222, I-866).
 - Màn 8: bồ câu, ngỗng không có từ đầu; vòng 2 bồ câu của mình bay vào từ mép dưới, 2 ngỗng của địch bay vào từ mép trên và chở quân địch sang bờ mình; số máy chỉnh lại cho ba bản (D-225).
 - Màn 9 thành màn thường: hai bên đủ năm binh chủng từ đầu, địch gọi được đủ năm binh chủng như người chơi; bản Thường máy gọi tự do, bản Khó máy dồn đòn, bản Siêu khó địch thêm 1 chim sẻ và đánh khôn hơn (D-226, I-868).
+- Cân bằng lại Màn 4 đến 10 theo tiêu chí độ dài ván và tỉ lệ thắng:
+  - Màn 4 (Thường, Khó, Siêu khó): mở lối thông giữa các dãy kệ, giảm số công trình từ 16 xuống 8–9 nhà để rút ngắn đuôi ván; chỉnh mức máy và thêm 1 mèo khởi đầu ở Siêu khó.
+  - Màn 5 (Thường, Khó, Siêu khó): kéo 2 nguồn xăng ra gần tầm với để không bị kẹt xăng khi gọi vẹt nhỏ, nâng mức máy Khó/Siêu khó (mức 3, giảm nhà góc thừa).
+  - Màn 6 (Thường, Khó, Siêu khó): đưa 2 nguồn xăng trung lập lại gần cụm phòng thủ và chỉnh vòng bắt đầu gọi quân bản Thường lên vòng 5.
+  - Màn 7 (Khó, Siêu khó): làm rõ lời nhắc bản Khó 5 lượt phải hạ hết quân địch (`checkRout`, D-208/D-222); nâng bản Siêu khó lên 9 lượt để có cửa thắng hợp lý trong sương mù.
+  - Màn 8 (Thường, Khó, Siêu khó): khôi phục dải nước ngang toàn hàng 7 để qua bài thử `man-sau.test.ts` và giữ đúng bài học chở quân qua nước; thu gọn số nhà còn 7–9 công trình, trả lại nhà lớn có xăng cho người chơi ở Siêu khó và bỏ `canThi` bị bật nhầm ở bản Khó.
+  - Màn 9 (Thường, Khó, Siêu khó): thêm 1 nguồn xăng tranh chấp ở giữa bản đồ để giảm tình trạng thiếu xăng giữa trận.
+  - Màn 10 (Thường, Khó, Siêu khó): cân lại bản Thường (mức 2, thêm nhà to và nguồn xăng gần người chơi, địch bớt 1 nhà to gọi quân), và tạo 2 bản đồ riêng cho Khó (`vung-1-man-10-kho.json`) và Siêu khó (`vung-1-man-10-sieu-kho.json`) kèm luật trùm hồi 75 máu/lượt (D-104).
+- Màn 8 cả ba bản: hai bên chỉ gọi được bồ câu, ngỗng từ vòng 2, khi bồ câu, ngỗng đầu tiên bay vào; địch nay cũng gọi được ngỗng. Bản Khó, Siêu khó trước đây không gọi thêm được máy bay vận chuyển (D-229, I-873).
+
+**Công cụ**
+- Sửa logic bỏ qua chở quân ở `bot_antigravity/bot.ts` khi quân đã đi bộ được sang bờ mục tiêu (`dWalk <= 8`), hết vòng lặp chở quân ở Màn 8.
+- Thêm bài thử Vitest cho luật hồi máu trùm màn 10 Khó (D-104) và các cải tiến bot chiến thuật (`test/ai.test.ts`, `test/man-sau.test.ts`).
 
 **Hình ảnh**
 - Trang Mock dải sự kiện (bản nháp chờ duyệt): dải màu xanh dương cho phe mình, xanh lá cho phe địch khi chuyển lượt, quân tới bất ngờ, kết thúc màn, và cảnh thắng màn 6 quân nhà bay vào bốn phía dội bom (I-863, I-865).

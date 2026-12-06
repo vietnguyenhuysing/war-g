@@ -119,6 +119,16 @@ describe('trùm gấu mèo đầu đàn (màn 10)', () => {
     runAiTurn(s, seeded(2));
     expect([boss.x, boss.y]).toEqual([6, 0]);
   });
+
+  it('bản Khó màn 10: trùm tự hồi 75 máu đầu mỗi lượt của phe Ngoài vườn (D-104)', async () => {
+    const { stageTier } = await import('../src/core/maps');
+    const s = newGame(stageTier(man10, 'kho'));
+    const boss = s.units.find(u => u.sp === 'gau-meo-dau-dan')!;
+    boss.hp = 300;
+    s.side = 'ngoai-vuon';
+    startTurn(s);
+    expect(boss.hp).toBe(375);
+  });
 });
 
 describe('luật thắng thua riêng của màn (D-146)', () => {
@@ -184,7 +194,24 @@ describe('màn 5 đến 10', () => {
     expect(late.filter(u => u.sp === 'ngong').map(u => u.y), 'ngỗng vào từ mép trên').toEqual([0, 0]);
     expect(s.terrain.some(r => r.every(t => t === 'nuoc'))).toBe(true);
     const lon = s.buildings.find(b => b.kind === 'lon' && b.owner === 'trong-nha')!;
-    expect(buildable(s, lon).some(x => x.id === 'bo-cau')).toBe(true);
+    expect(buildable(s, lon).some(x => x.id === 'bo-cau'), 'vòng 1 chưa gọi được bồ câu (D-229)').toBe(false);
+    s.round = 2;
+    expect(buildable(s, lon).some(x => x.id === 'bo-cau'), 'vòng 2 bồ câu bay vào thì gọi được').toBe(true);
+  });
+
+  it('màn 8 cả ba bản: hai phe chỉ gọi được bồ câu, ngỗng từ vòng 2, khi bồ câu, ngỗng đầu tiên bay vào (D-229)', async () => {
+    const { stageTier } = await import('../src/core/maps');
+    for (const tier of ['thuong', 'kho', 'sieu-kho'] as const) {
+      const s = newGame(stageTier(man8, tier));
+      for (const side of ['trong-nha', 'ngoai-vuon'] as const) {
+        const nha = s.buildings.find(b => b.owner === side && (b.kind === 'lon' || b.kind === 'to'))!;
+        const may = side === 'trong-nha' ? 'bo-cau' : 'ngong';
+        s.side = side; s.round = 1;
+        expect(buildable(s, nha).some(x => x.id === may), `${tier} ${side} vòng 1`).toBe(false);
+        s.round = 2;
+        expect(buildable(s, nha).some(x => x.id === may), `${tier} ${side} vòng 2`).toBe(true);
+      }
+    }
   });
 
   it('màn 9 là màn thường (I-868): hai bên đủ năm binh chủng từ đầu, không có quân tới muộn', () => {

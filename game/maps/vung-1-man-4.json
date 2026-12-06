@@ -10,14 +10,14 @@
     "............",
     "............",
     "............",
-    "..........g.",
+    "............",
     ".g.#....#...",
-    "...#....#...",
+    "............",
     "...#..g.#...",
     ".....tt.....",
     ".....tt.....",
     "...#.g..#...",
-    "...#....#...",
+    "............",
     "...#....#.g.",
     ".g..........",
     "............",
@@ -56,33 +56,15 @@
       "owner": "trong-nha"
     },
     {
-      "kind": "to",
-      "x": 2,
-      "y": 11,
+      "kind": "xang",
+      "x": 1,
+      "y": 7,
       "owner": null
     },
     {
       "kind": "xang",
-      "x": 1,
-      "y": 5,
-      "owner": null
-    },
-    {
-      "kind": "to",
       "x": 10,
-      "y": 5,
-      "owner": null
-    },
-    {
-      "kind": "xang",
-      "x": 7,
-      "y": 6,
-      "owner": null
-    },
-    {
-      "kind": "to",
-      "x": 0,
-      "y": 9,
+      "y": 8,
       "owner": null
     },
     {
@@ -95,30 +77,6 @@
       "kind": "to",
       "x": 9,
       "y": 7,
-      "owner": null
-    },
-    {
-      "kind": "to",
-      "x": 11,
-      "y": 9,
-      "owner": null
-    },
-    {
-      "kind": "to",
-      "x": 6,
-      "y": 12,
-      "owner": null
-    },
-    {
-      "kind": "xang",
-      "x": 1,
-      "y": 10,
-      "owner": null
-    },
-    {
-      "kind": "xang",
-      "x": 9,
-      "y": 9,
       "owner": null
     }
   ],
@@ -204,7 +162,8 @@
   "aiBuy": true,
   "aiLevel": 2,
   "aiTune": {
-    "armyLead": 4
+    "armyLead": 2,
+    "buysPerTurn": 1
   },
   "win": "Chiếm hết nhà",
   "note": "Bản Dễ và Thường: hai nguồn xăng cách đều hai phe (D-096). Gấu mèo đứng giữ nhà to."

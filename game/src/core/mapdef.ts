@@ -70,7 +70,8 @@ export function guideNow(m: MapDef, s: State): { i: number; step: GuideStep; uni
  */
 export function rulesBrief(m: MapDef, s: State): { title: string; win: string[]; lose: string[] } | null {
   const r = m.rules;
-  if (!r || !Object.keys(r).length || m.guide?.length) return null;
+  const khongBao = ['buildFrom', 'enemyBuildFrom', 'bossHeal']; // luật không đổi cách thắng thua thì không bật bảng luật (D-229)
+  if (!r || !Object.keys(r).some(k => !khongBao.includes(k)) || m.guide?.length) return null;
   const win: string[] = [], lose: string[] = [];
   const at = (p: { x: number; y: number }) => { const b = s.buildings.find(x => x.x === p.x && x.y === p.y); return `${b ? BUILDING[b.kind].name.toLowerCase() : 'nhà'} ở ô (${p.x + 1}, ${p.y + 1})`; };
   if (r.surviveRounds) win.push(r.holdAt ? `Giữ được ${at(r.holdAt)} tới hết vòng ${r.surviveRounds}.` : `Giữ được ít nhất một nhà lớn tới hết vòng ${r.surviveRounds}.`);

@@ -102,6 +102,9 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Màn 7 bản Khó, Siêu khó có sương mù; Siêu khó địch tràn lên tấn công | D-222 |
 | Máy biết chở quân bằng máy bay vận chuyển; màn 8 máy bay vận chuyển của hai bên bay vào ở vòng 2 | D-225 |
 | Màn 9 là màn thường: hai bên đủ năm binh chủng, địch gọi được mọi binh chủng | D-226 |
+| Bộ binh lội nước: bước xuống là dừng, đang lội thì mỗi lượt 1 ô | D-227 |
+| Máy chở quân sang bờ người chơi khi hết nhà trống bên mình; máy bay chở tới đúng đích mới thả | D-228 |
+| Màn 8: hai bên gọi được bồ câu, ngỗng từ vòng 2, khi chúng bay vào | D-229 |
 | Phá điều kiện của màn thì thua ngay, nói rõ lý do | D-107 |
 | Đường cấp địch 20 vùng (Dễ / Thường / Khó): vùng 1 là 1/3/5, vùng 20 là 6/11/13 | D-108 |
 | Thứ tự mở ô bảng sao ở vùng 1: binh chủng vừa ra mắt có ô Máu ngay, ô kinh tế lùi về sau | D-109 |

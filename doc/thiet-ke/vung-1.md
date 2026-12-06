@@ -226,10 +226,10 @@ Số đơn vị ghi theo đội đủ quân. "Gọi được" là binh chủng m
 | Mục | Nội dung |
 |---|---|
 | Chuyện | Nước bồn tắm tràn ra chia đôi phòng tắm. Đồ ăn bị giấu bên kia vũng nước. Bồ câu tới giúp chở quân |
-| Bản đồ | Phòng tắm: một dải nước ngang giữa bản đồ (bộ binh lội tốn 2 bước, D-162; xe không qua được), hai bên là sàn gạch |
+| Bản đồ | Phòng tắm: một dải nước ngang giữa bản đồ (bộ binh lội: bước xuống là dừng, mỗi lượt 1 ô, D-227; xe không qua được), hai bên là sàn gạch |
 | Mình có sẵn | Kiến, chó, vẹt nhỏ, nhà lớn; 2 bồ câu bay vào từ mép dưới ở vòng 2 (D-225; trước là có sẵn từ đầu, D-100) |
-| Gọi được | Bộ binh, xe jeep, xe tăng, trực thăng, máy bay vận chuyển |
-| Địch | Chuột, sóc, chim sẻ, gấu mèo, giữ nhà ở bờ bên kia; 2 ngỗng bay vào từ mép trên ở vòng 2, máy biết chở quân qua nước (D-225) |
+| Gọi được | Bộ binh, xe jeep, xe tăng, trực thăng; máy bay vận chuyển từ vòng 2, khi bồ câu bay vào (D-229). Địch gọi được bộ binh, xe jeep; ngỗng từ vòng 2 |
+| Địch | Chuột, sóc, chim sẻ, gấu mèo, giữ nhà ở bờ bên kia; 2 ngỗng bay vào từ mép trên ở vòng 2, máy biết chở quân qua nước (D-225); chiếm hết nhà trống bên mình thì chở quân sang đánh nhà mình (D-228) |
 | Nhà | 5: nhà lớn của mình và 1 nhà nhỏ ở bờ này; 1 nhà to, 2 nhà nhỏ ở bờ kia |
 | Lương thực đầu màn | Lượt 1 nhận 3.000 lương thực và 10 xăng (nhà lớn, D-073) |
 | Thắng | Chiếm hết nhà |

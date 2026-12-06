@@ -3,7 +3,7 @@ import { AI_CONFIG, applyAction, baitScoreAt, nextAction, riskScoresAt, runAiTur
 import { BUILDING, SPECIES, speciesById } from '../src/core/data';
 import { STAGES, newGame, stageTier } from '../src/core/maps';
 import { testGame } from './ban-do-bai-thu';
-import { AiKhon, State, Unit, buildingAt, endTurn, spawn, unitAt } from '../src/core/rules';
+import { AiKhon, Building, State, Unit, buildingAt, endTurn, spawn, unitAt } from '../src/core/rules';
 
 // Bản đồ màn 4 (12 x 16). Ô dùng trong bài thử: sàn ở (5,5), (5,6), (4,5), (2,6), (10,1), (10,2); nguồn xăng trung lập ở (2,7) và (9,8)
 const aiTurn = (): State => {
@@ -513,5 +513,60 @@ describe('máy chở quân bằng máy bay vận chuyển (I-867)', () => {
     runAiTurn(s, seeded(1));
     expect(goose.cargo?.length ?? 0).toBe(0);
     expect(s.units.includes(soc)).toBe(true);
+  });
+  it('còn nhà trống bên mình đi bộ tới được thì chưa chở quân sang; chiếm xong mới chở (D-228)', () => {
+    const s = ferryState();
+    const nha: Building = { kind: 'nho', x: 8, y: 2, owner: null, hp: 35, capBy: null };
+    s.buildings.push(nha);
+    spawn(s, 'chuot-cong', 'ngoai-vuon', 9, 0);
+    const soc = spawn(s, 'soc', 'ngoai-vuon', 5, 3);
+    const goose = spawn(s, 'ngong', 'ngoai-vuon', 2, 2);
+    spawn(s, 'kien', 'trong-nha', 5, 11);
+    runAiTurn(s, seeded(1));
+    expect(goose.cargo?.length ?? 0, 'còn nhà trống: sóc chưa lên ngỗng').toBe(0);
+    expect(soc.dich).toBeUndefined();
+    endTurn(s);
+    nha.owner = 'ngoai-vuon';
+    runAiTurn(s, seeded(2));
+    expect(goose.cargo?.some(c => c.uid === soc.uid) || soc.y > 7, 'hết nhà trống: sóc lên ngỗng sang bờ bên kia').toBe(true);
+  });
+  it('máy bay đang chở bay về đích của quân được chở, không thả ở bờ bên này (D-228)', () => {
+    const s = ferryState();
+    s.buildings.push({ kind: 'nho', x: 0, y: 0, owner: 'ngoai-vuon', hp: 35, capBy: null });
+    const goose = spawn(s, 'ngong', 'ngoai-vuon', 5, 2);
+    const chuot = spawn(s, 'chuot-cong', 'ngoai-vuon', 0, 0);
+    s.units.splice(s.units.indexOf(chuot), 1);
+    chuot.dich = { x: 5, y: 12 }; // nhà lớn của người chơi bên kia sông
+    goose.cargo = [chuot];
+    for (let turn = 0; turn < 3 && goose.cargo; turn++) { runAiTurn(s, seeded(turn + 1)); endTurn(s); }
+    expect(s.units.includes(chuot), 'chuột đã được thả').toBe(true);
+    expect(chuot.y, 'thả ở bờ có nhà người chơi').toBeGreaterThan(7);
+  });
+});
+
+describe('nâng cấp bot chiến thuật', () => {
+  it('quân đánh không đứng lì trên nhà chưa chiếm để nhường cho quân chiếm nhà', () => {
+    const s = aiTurn();
+    s.aiBuy = false;
+    const b = s.buildings.find(x => x.owner === null && x.kind === 'to')!;
+    const meo = spawn(s, 'meo', 'ngoai-vuon', b.x, b.y);
+    spawn(s, 'kien', 'trong-nha', 11, 15);
+    const a = nextAction(s, seeded(1));
+    expect(a.k === 'unit' && a.uid === meo.uid && (a.x !== b.x || a.y !== b.y)).toBe(true);
+  });
+
+  it('không gọi xe tăng ở nhà bị nước chặn nếu không có máy bay chở', () => {
+    const s = aiTurn();
+    s.aiBuy = true;
+    s.terrain = s.terrain.map((r, y) => r.map(() => (y === 7 ? 'nuoc' : 'san') as never));
+    s.buildings = [
+      { kind: 'lon', x: 5, y: 1, owner: 'ngoai-vuon', hp: 70, capBy: null },
+      { kind: 'lon', x: 5, y: 12, owner: 'trong-nha', hp: 70, capBy: null },
+    ];
+    s.canBuild['ngoai-vuon'] = ['Bộ binh', 'Xe tăng'];
+    s.food['ngoai-vuon'] = 10000; s.fuel['ngoai-vuon'] = 100;
+    spawn(s, 'cho', 'trong-nha', 5, 11);
+    const a = nextAction(s, seeded(1));
+    expect(a.k === 'buy' && a.sp).toBe('chuot-cong');
   });
 });

@@ -133,5 +133,8 @@
       "text": "Còn 3 lượt: dồn kiến vào nhà, mỗi nhà nhỏ kiến đủ quân chiếm mất 2 lượt."
     }
   ],
-  "note": "Màn câu đố (vung-1.md màn 7, D-146): quá 7 lượt là thua (8 lượt trước khi mọi quân đi thêm 1 ô, I-835). Chưa tính lời giải gọn; chỉnh sau khi chơi thử."
+  "note": "Màn câu đố (vung-1.md màn 7, D-146): quá 7 lượt là thua (8 lượt trước khi mọi quân đi thêm 1 ô, I-835). Chưa tính lời giải gọn; chỉnh sau khi chơi thử.",
+  "aiKhon": {
+    "donDon": true
+  }
 }

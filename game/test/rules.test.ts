@@ -76,6 +76,28 @@ describe('di chuyển', () => {
     const cho = spawn(s, 'cho', 'trong-nha', 5, 8);
     expect([...reachable(s, cho).keys()].some(k => Number(k.split(',')[1]) < 6), 'xe không qua gầm').toBe(false);
   });
+
+  it('bộ binh lội sông mỗi lượt 1 ô: bước xuống nước là dừng, đang dưới nước thì chỉ đi 1 ô (D-227)', () => {
+    const s = blank();
+    s.buildings = [];
+    for (let x = 0; x < s.w; x++) { s.terrain[5][x] = 'nuoc'; s.terrain[6][x] = 'nuoc'; } // sông rộng 2 hàng
+    const kien = spawn(s, 'kien', 'trong-nha', 3, 8); // kiến đi 4 bước: 1 sàn + 2 nước
+    const r = reachable(s, kien);
+    expect(r.has('3,6'), 'xuống nước ở hàng sát bờ').toBe(true);
+    expect(r.has('3,5'), 'không đi tiếp trong nước').toBe(false);
+    expect(r.has('2,6') && r.has('4,6'), 'đi trên bờ rồi mới xuống nước cũng được').toBe(true);
+    expect([...r.keys()].some(k => Number(k.split(',')[1]) < 6), 'không sang được bờ bên kia trong 1 lượt').toBe(false);
+    expect(moveUnit(s, kien, 3, 6)).toBe(true);
+    kien.done = false;
+    const r2 = reachable(s, kien);
+    expect([...r2.keys()].sort(), 'dưới nước: chỉ 1 ô quanh mình').toEqual(['2,6', '3,5', '3,6', '3,7', '4,6']);
+    expect(moveUnit(s, kien, 3, 5)).toBe(true);
+    kien.done = false;
+    expect(reachable(s, kien).has('3,4'), 'bước lên bờ 1 ô').toBe(true);
+    expect(reachable(s, kien).has('3,3'), 'không đi thêm sau khi lên bờ').toBe(false);
+    const vet = spawn(s, 'vet', 'trong-nha', 6, 8);
+    expect(reachable(s, vet).has('6,4'), 'quân bay qua nước bình thường').toBe(true);
+  });
 });
 
 describe('chiếm nhà, gọi quân, lượt', () => {

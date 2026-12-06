@@ -14,8 +14,8 @@
     "..........",
     "ttttt.....",
     "~~~~~~~~~~",
-    "~~~~~~~~~~",
-    ".....ttttt",
+    "....tttttt",
+    "....tttttt",
     "..........",
     "..........",
     "..........",
@@ -42,6 +42,30 @@
       "owner": "ngoai-vuon"
     },
     {
+      "kind": "xang",
+      "x": 3,
+      "y": 4,
+      "owner": null
+    },
+    {
+      "kind": "xang",
+      "x": 6,
+      "y": 11,
+      "owner": "trong-nha"
+    },
+    {
+      "kind": "to",
+      "x": 0,
+      "y": 4,
+      "owner": null
+    },
+    {
+      "kind": "to",
+      "x": 9,
+      "y": 5,
+      "owner": null
+    },
+    {
       "kind": "lon",
       "x": 4,
       "y": 12,
@@ -49,81 +73,15 @@
     },
     {
       "kind": "to",
-      "x": 2,
-      "y": 10,
-      "owner": null
-    },
-    {
-      "kind": "to",
-      "x": 8,
-      "y": 10,
-      "owner": null
-    },
-    {
-      "kind": "xang",
-      "x": 3,
-      "y": 4,
-      "owner": null
-    },
-    {
-      "kind": "xang",
-      "x": 6,
-      "y": 4,
-      "owner": null
-    },
-    {
-      "kind": "xang",
-      "x": 3,
-      "y": 9,
-      "owner": null
-    },
-    {
-      "kind": "xang",
-      "x": 6,
-      "y": 9,
-      "owner": null
-    },
-    {
-      "kind": "lon",
-      "x": 0,
-      "y": 5,
-      "owner": null
-    },
-    {
-      "kind": "lon",
-      "x": 9,
-      "y": 8,
-      "owner": null
-    },
-    {
-      "kind": "to",
-      "x": 0,
-      "y": 8,
-      "owner": null
-    },
-    {
-      "kind": "to",
-      "x": 9,
-      "y": 5,
-      "owner": null
-    },
-    {
-      "kind": "lon",
       "x": 5,
       "y": 12,
-      "owner": null
+      "owner": "trong-nha"
     },
     {
-      "kind": "nho",
-      "x": 0,
-      "y": 11,
-      "owner": null
-    },
-    {
-      "kind": "nho",
-      "x": 9,
-      "y": 11,
-      "owner": null
+      "kind": "to",
+      "x": 5,
+      "y": 1,
+      "owner": "ngoai-vuon"
     }
   ],
   "units": [
@@ -146,16 +104,6 @@
       "sp": "cho",
       "x": 6,
       "y": 10
-    },
-    {
-      "sp": "bo-cau",
-      "x": 2,
-      "y": 12
-    },
-    {
-      "sp": "bo-cau",
-      "x": 7,
-      "y": 12
     },
     {
       "sp": "cho",
@@ -216,6 +164,30 @@
       "sp": "soc",
       "x": 4,
       "y": 3
+    },
+    {
+      "sp": "bo-cau",
+      "x": 2,
+      "y": 13,
+      "from": 2
+    },
+    {
+      "sp": "bo-cau",
+      "x": 7,
+      "y": 13,
+      "from": 2
+    },
+    {
+      "sp": "ngong",
+      "x": 2,
+      "y": 0,
+      "from": 2
+    },
+    {
+      "sp": "ngong",
+      "x": 7,
+      "y": 0,
+      "from": 2
     }
   ],
   "startFood": {
@@ -232,20 +204,36 @@
       "Bộ binh",
       "Xe jeep",
       "Xe tăng",
-      "Trực thăng"
+      "Trực thăng",
+      "Máy bay vận chuyển"
     ],
     "ngoai-vuon": [
       "Bộ binh",
-      "Xe jeep"
+      "Xe jeep",
+      "Máy bay vận chuyển"
     ]
   },
   "aiBuy": true,
+  "aiLevel": 2,
+  "aiTune": {
+    "armyLead": 2,
+    "buysPerTurn": 1
+  },
   "win": "Chiếm hết nhà",
+  "rules": {
+    "buildFrom": {
+      "Máy bay vận chuyển": 2
+    }
+  },
   "hints": [
     {
       "round": 1,
-      "text": "Bản Khó: không gọi thêm được bồ câu. Mất cả 2 con thì chỉ còn cách lội nước, mỗi lượt 1 ô. Thả quân xa chỗ sóc và chim sẻ với tới."
+      "text": "Bản Khó: chỉ có 2 bồ câu đang trên đường tới, và không gọi thêm được bồ câu. Mất cả 2 con thì chỉ còn cách lội nước."
+    },
+    {
+      "round": 2,
+      "text": "Bồ câu vừa bay tới: cho quân đi vào ô bồ câu để lên máy bay, bay qua nước rồi chọn Thả; thả xa chỗ sóc, chim sẻ với tới. Địch cũng có ngỗng chở quân sang: bắn rơi ngỗng thì mất luôn quân trên đó."
     }
   ],
-  "note": "Bản Khó (D-100, D-101, thiết kế 2026-11-27): không gọi thêm được máy bay vận chuyển; chỉ có 2 bồ câu sẵn có, phải giữ chúng sống."
+  "note": "Bản Khó (D-100, D-101, thiết kế 2026-11-27): 2 bồ câu bay tới ở vòng 2; từ vòng 2 hai bên mới gọi được bồ câu, ngỗng (D-229). Địch có 2 ngỗng tới vòng 2 (I-867)."
 }

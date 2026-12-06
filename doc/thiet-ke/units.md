@@ -247,7 +247,7 @@ Bốn kiểu di chuyển (I-353), thay cho phần di chuyển trong bảng khả
 - **Bộ binh** đi được mọi chỗ, kể cả leo đồ đạc (chậm) và chui gầm tủ. Gầm tủ là chỗ bộ binh trốn xe và máy bay.
 - **Xe bánh** nhanh trên sàn nhưng sa lầy trên thảm. **Xe xích** đi thảm bình thường nhưng không leo được gì.
 - **Quân bay** bay qua đồ đạc. Gầm thì bay ngang qua được (qua mặt bàn, tốn 1) nhưng không đáp xuống đứng trong gầm (D-164). Quân bay không được che chắn.
-- **Nước** (I-365): bộ binh thường lội được, tốn 2 như đồ đạc (D-162, giống núi và sông với bộ binh ở game gốc; trước là 3); xe không vào được. Con vật có đặc tính bơi thì khác, xem phần 12.
+- **Nước** (I-365): bộ binh thường lội được, tốn 2 như đồ đạc (D-162, giống núi và sông với bộ binh ở game gốc; trước là 3); xe không vào được. Lội chậm (D-227): bước xuống nước là dừng, đang đứng dưới nước thì mỗi lượt chỉ đi 1 ô. Con vật có đặc tính bơi thì khác, xem phần 12.
 - So với bản nháp cũ: trước đây chỉ mèo leo được đồ đạc. Sau D-035 leo trèo là việc của kiểu di chuyển, không của loài.
 
 ## 8. Khắc chế

@@ -43,14 +43,14 @@
     },
     {
       "kind": "xang",
-      "x": 3,
-      "y": 7,
+      "x": 1,
+      "y": 9,
       "owner": null
     },
     {
       "kind": "xang",
-      "x": 7,
-      "y": 7,
+      "x": 9,
+      "y": 9,
       "owner": null
     },
     {
@@ -69,12 +69,6 @@
       "kind": "to",
       "x": 7,
       "y": 2,
-      "owner": null
-    },
-    {
-      "kind": "to",
-      "x": 9,
-      "y": 11,
       "owner": null
     },
     {
@@ -200,10 +194,10 @@
     ]
   },
   "aiBuy": true,
-  "aiLevel": 2,
+  "aiLevel": 3,
   "aiTune": {
     "armyLead": 3,
-    "buysPerTurn": 3
+    "buysPerTurn": 2
   },
   "win": "Chiếm hết nhà",
   "rules": {

@@ -7,7 +7,7 @@
 //  - Mỗi nước được chấm điểm bằng "giá trị": máu gây cho địch, hạ quân, chiếm nhà, trừ máu mình mất, trừ rủi ro bị đánh
 //    ở ô đứng cuối nước, cộng điểm đi gần mục tiêu hơn. Nước điểm cao nhất của mọi quân chưa đi được chọn.
 //  - Ba hành vi cho từng quân (AiMode): tấn công, giữ chỗ (quanh nhà mình), đứng yên (như trùm, D-066).
-import { AiMode, BUILDING, KieuDi, SPECIES, Side, Species } from './data';
+import { AiMode, BUILDING, KieuDi, SPECIES, Side, Species, TERRAIN } from './data';
 import {
   AiKhon, AiTune, Building, Rng, State, Unit, attack, buildable, buildingAt, buy, canHit, capture, counterPct, endTurn, forecast, inside, key,
   canBoard, canSee, choCan, choDung, dropCargo, dropTiles, maxHp, moveCost, moveUnit, passCost, rawDamage, reachable, sightOf, soCon, sp, threatOf, unitAt, wait,
@@ -35,6 +35,10 @@ export const AI_CONFIG = {
   armyLead: 1, // máy chỉ gọi thêm khi số quân của nó chưa hơn quân người chơi quá chừng này con (D-130): người chơi ít quân thì máy cũng không ào ào
   winBonus: 1_000_000, // chiếm nốt nhà cuối cùng là thắng
   moveCost: 30, // mỗi lần đổi ô tốn chừng này điểm: không có lý do thì đứng yên, khỏi nhích qua nhích lại (lớn hơn nhiễu)
+  coverWeight: 3, // thưởng nhẹ theo Thủ của ô đứng (Thảm, Gầm, Nhà) cho quân nhận che chắn (I-775)
+  bossGuardWeight: 500, // quân giữ chỗ gần ô phải chiếm của địch (ổ trùm) giữ vòng bảo vệ quanh ổ
+  dropRiskWeight: 0.5, // máy bay vận chuyển tránh thả quân vào ô bị đánh chết ngay
+  richFoodThreshold: 12_000, // khi dư nhiều lương thực (I-765), ưu tiên gọi quân mạnh thay vì dồn quân rẻ
   blockFactoryCost: 400, // đứng yên trên nhà gọi quân của mình thì bị trừ chừng này khi màn cho máy gọi quân: nhường chỗ để gọi quân mới (nhà có quân đứng thì không gọi được, I-509)
   guardIdleCost: 1500, // quân giữ chỗ đổi ô mà không để đánh, chiếm hay quay về nhà thì bị trừ chừng này: đứng vững ở vị trí, không trốn qua lại
   jitter: 25, // nhiễu nhỏ để máy không đi y hệt mỗi ván và để phá thế hoà điểm
@@ -66,6 +70,7 @@ export const AI_CONFIG = {
   ferryRatio: 1.8,
   boardBonus: 4000, // quân cần chở lên được máy bay của mình trong lượt này: cộng chừng này điểm
   ferryWait: 4, // máy bay đã chở quân mà còn chỗ, còn quân cần chở trong chừng này ô thì đón thêm rồi mới đi
+  loiCost: 5, // tìm đường: một ô phải lội (bộ binh xuống nước, D-227) tính như chừng này bước, vì lội mỗi lượt chỉ được 1 ô
   ferryBuy: 1.5, // có quân cần chở mà máy bay hiện có không đủ chỗ: cộng chừng này điểm khi gọi máy bay vận chuyển
   // Máy khôn (D-198, I-767): chỉ phe Ngoài vườn, từng hành vi bật theo bản đồ (mặc định Khó dồn đòn, Siêu khó dồn đòn và nhử)
   khon: {
@@ -76,7 +81,7 @@ export const AI_CONFIG = {
     baitWeight: 0.5, // nhử: đứng chỗ địch đánh tới được mà mọi ô địch phải đứng để đánh đều bị quân mình canh thì thưởng chừng này phần giá con địch bị nhử
     baitCover: 2, // ... mỗi ô đó phải có từ chừng này quân mình đánh tới được ở lượt sau
     nearRisk: 0.35, // cận thị (D-200, I-772): chỉ sợ rủi ro ở ô đứng chừng này phần so với máy thường
-    nearJitter: 600, // cận thị: nhiễu lớn (giá quân 1.000 đến 7.000), thỉnh thoảng chọn nước kém hơn nước tốt nhất
+    nearJitter: 320, // cận thị: nhiễu vừa phải để thỉnh thoảng đi nước hớ mà không đánh quá vô lý
     predictSlack: 0.8, // đoán nước (D-200, I-770): kẻ địch được coi là sẽ đánh quân này nếu đòn vào nó đáng ít nhất chừng này phần đòn tốt nhất của kẻ đó
     tradeKill: 0.4, // đổi quân (D-200, I-773): hạ được quân đắt hơn mình hoặc quân đang chiếm nhà thì thưởng thêm chừng này phần giá nó
     tradeRisk: 0.4, // ... và rủi ro bị đánh ở ô đứng sau đòn đó chỉ tính chừng này phần
@@ -158,8 +163,9 @@ function field(ctx: Ctx, kieu: KieuDi, goals: { x: number; y: number }[]): Map<s
   for (let d = 0; d < buckets.length; d++) {
     for (const [x, y] of buckets[d] ?? []) {
       if (dist0.get(key(x, y)) !== d) continue;
-      const c = passCost(s, kieu, x, y) ?? (goalKeys.has(key(x, y)) ? 1 : null); // đi vào ô này tốn c bước (quân bay tính cả ô bay qua được, D-164)
+      let c = passCost(s, kieu, x, y) ?? (goalKeys.has(key(x, y)) ? 1 : null); // đi vào ô này tốn c bước (quân bay tính cả ô bay qua được, D-164)
       if (c === null) continue;
+      if (!buildingAt(s, x, y) && TERRAIN[s.terrain[y][x]].loi?.includes(kieu)) c = Math.max(c, AI_CONFIG.loiCost); // lội nước mỗi lượt 1 ô (D-227): tính như mất cả lượt
       for (const [dx, dy] of DIRS) {
         const nx = x + dx, ny = y + dy;
         if (!inside(s, nx, ny)) continue;
@@ -182,6 +188,16 @@ const threatensMine = (ctx: Ctx, e: Unit) => {
 function isFactory(ctx: Ctx, x: number, y: number): boolean {
   const b = buildingAt(ctx.s, x, y);
   return !!b && b.owner === ctx.side && BUILDING[b.kind].build;
+}
+
+function nearestEnemy(ctx: Ctx, u: Unit): { x: number; y: number } | null {
+  let best: Unit | null = null, bd = Infinity;
+  for (const e of ctx.enemies) {
+    if (!canHit(u, e)) continue;
+    const d = field(ctx, sp(u).kieuDi, [e]).get(key(u.x, u.y)) ?? Infinity;
+    if (d < bd) { bd = d; best = e; }
+  }
+  return best ? { x: best.x, y: best.y } : null;
 }
 
 /** Nhà chưa của mình gần u nhất (theo đường đi), dùng khi sương mù che hết địch. */
@@ -248,11 +264,11 @@ function assignGoals(ctx: Ctx) {
   const blockable = ctx.keys.length ? s.buildings.filter(b => b.owner && b.owner !== side && BUILDING[b.kind].build && !ctx.claim.has(key(b.x, b.y))) : [];
   for (const u of mine) {
     if (ctx.goals.has(u.uid)) continue;
-    if (u.cargo) { ctx.goals.set(u.uid, nearestTarget(ctx, u, targets)); continue; } // máy bay đang chở quân: bay về phía nhà chưa của mình để thả quân chiếm
+    if (u.cargo) { ctx.goals.set(u.uid, cargoGoal(ctx, u, targets)); continue; } // máy bay đang chở quân: bay về chỗ quân được chở cần tới (D-228)
     const m = modeOf(u);
     if (m === 'dung-yen') ctx.goals.set(u.uid, null);
     else if (m === 'giu-cho') ctx.goals.set(u.uid, { x: u.hx ?? u.x, y: u.hy ?? u.y });
-    else ctx.goals.set(u.uid, pickEnemyGoal(ctx, u) ?? (ctx.keys.length ? nearestTarget(ctx, u, blockable) ?? nearestTarget(ctx, u, ctx.keys) : null) ?? (s.fog ? nearestTarget(ctx, u, targets) : null) ?? { x: u.hx ?? u.x, y: u.hy ?? u.y }); // màn thủ: hết địch để đánh thì kéo về phía nhà phải chiếm, đỡ cho chuột (D-172) // không có mục tiêu hợp thì về nhà, không đi lang thang; có sương mù thì đi về phía nhà chưa của mình để dò địch
+    else ctx.goals.set(u.uid, pickEnemyGoal(ctx, u) ?? (ctx.keys.length ? nearestTarget(ctx, u, blockable) ?? nearestTarget(ctx, u, ctx.keys) : null) ?? (ctx.enemies.length && s.round >= AI_CONFIG.patienceFromRound ? nearestEnemy(ctx, u) : null) ?? (s.fog ? nearestTarget(ctx, u, targets) : null) ?? { x: u.hx ?? u.x, y: u.hy ?? u.y }); // màn thủ: hết địch để đánh thì kéo về phía nhà phải chiếm, đỡ cho chuột (D-172) // từ vòng kiên nhẫn: hết kèo lời vẫn tiến tới địch để phá thế giằng co; có sương mù thì đi về phía nhà chưa của mình để dò địch
   }
   planFerry(ctx);
 }
@@ -261,17 +277,42 @@ function assignGoals(ctx: Ctx) {
  * Chở quân (I-867): quân mặt đất tấn công mà đi bộ không tới đích (hoặc phải đi vòng quá xa, ví dụ qua nước) thì cần máy bay.
  * Máy bay của mình còn chỗ thì nhận đón con gần nhất; đã chở mà còn chỗ, còn quân cần chở ở gần thì đón thêm, không thì bay đi thả.
  */
+/** Quân kiểu đi kieu đứng ở from đi bộ tới g không được, hoặc phải đi vòng quá xa (qua nước, D-227): đáng chở bằng máy bay (I-867). */
+function ferryWorth(ctx: Ctx, kieu: KieuDi, from: { x: number; y: number }, g: { x: number; y: number }): boolean {
+  const d = field(ctx, kieu, [g]).get(key(from.x, from.y)) ?? Infinity;
+  return d === Infinity || d > dist(from.x, from.y, g.x, g.y) * AI_CONFIG.ferryRatio + 2;
+}
+
+/**
+ * Máy bay đang chở quân bay về đâu (D-228): về đích mà quân được chở cần tới (ghi lúc nó lên máy bay); đích đó đã thành nhà mình
+ * thì chọn nhà chưa của mình gần nhất mà quân được chở đi bộ từ đây không tới được (bên kia sông), không còn thì nhà gần nhất.
+ */
+function cargoGoal(ctx: Ctx, p: Unit, targets: Building[]): { x: number; y: number } | null {
+  const { s, side } = ctx;
+  for (const c of p.cargo ?? []) {
+    const g = c.dich;
+    if (!g) continue;
+    const b = buildingAt(s, g.x, g.y);
+    if (b ? b.owner !== side : ctx.enemies.some(e => dist(e.x, e.y, g.x, g.y) <= 3)) return g;
+  }
+  const c = p.cargo![0], kieu = sp(c).kieuDi;
+  const far = targets.filter(b => ferryWorth(ctx, kieu, p, b));
+  return nearestTarget(ctx, p, far) ?? nearestTarget(ctx, p, targets);
+}
+
 function planFerry(ctx: Ctx) {
   const { mine } = ctx;
   const planes = mine.filter(u => sp(u).cho);
   // chưa có máy bay vẫn tìm quân cần chở: để biết mà gọi máy bay (bestBuy)
   const needs: Unit[] = [];
+  // chiếm hết nhà trống đi bộ tới được rồi mới chở quân sang đánh (D-228): trước đó quân lo chiếm nhà bên mình
+  const capturers = mine.filter(u => sp(u).chiemNha && !sp(u).cho);
+  const ferryOn = !ctx.keys.length ? !ctx.s.buildings.some(b => b.owner === null && capturers.some(c => !ferryWorth(ctx, sp(c).kieuDi, c, b))) : true;
   for (const u of mine) {
-    if (sp(u).cho || choCan(sp(u)) === null || modeOf(u) !== 'tan-cong') continue;
+    if (sp(u).cho || choCan(sp(u)) === null || modeOf(u) !== 'tan-cong' || !ferryOn) { delete u.dich; continue; }
     const g = ctx.goals.get(u.uid);
-    if (!g) continue;
-    const d = field(ctx, sp(u).kieuDi, [g]).get(key(u.x, u.y)) ?? Infinity;
-    if (d === Infinity || d > dist(u.x, u.y, g.x, g.y) * AI_CONFIG.ferryRatio + 2) needs.push(u);
+    if (g && ferryWorth(ctx, sp(u).kieuDi, u, g)) { needs.push(u); u.dich = { x: g.x, y: g.y }; } // nhớ đích để máy bay chở tới đúng chỗ (D-228)
+    else delete u.dich;
   }
   for (const u of needs) ctx.ferry.add(u.uid);
   const taken = new Set<number>();
@@ -454,6 +495,7 @@ function evalUnit(ctx: Ctx, u: Unit): Cand | null {
   const goal = ctx.goals.get(u.uid) ?? null;
   const fld = goal ? field(ctx, S.kieuDi, [goal]) : null;
   const d0 = fld?.get(key(ox, oy));
+  const dropGoal = u.cargo ? cargoGoal(ctx, u, s.buildings.filter(b => b.owner !== side)) : null; // chỗ quân được chở cần tới (D-228)
   const hx = u.hx ?? ox, hy = u.hy ?? oy;
   const riskW = AI_CONFIG.riskWeight[m] * ctx.patience * (ctx.keys.length ? (S.chiemNha ? AI_CONFIG.attackerCapturerRisk : AI_CONFIG.attackerRisk) : 1) // màn thủ: tấn công liên tục (D-176)
     * (ctx.khon.canThi ? K.nearRisk : 1); // cận thị (D-200): ít tính rủi ro chỗ đứng
@@ -504,25 +546,48 @@ function evalUnit(ctx: Ctx, u: Unit): Cand | null {
           const cv = Math.max(...guarded.map(c => value(sp(c)) * hpFrac(c)));
           gain += cv * AI_CONFIG.escortWeight * (f.kill ? 1 : f.dmg / mh(e));
         }
-        if (ctx.khon.donDon) { // dồn đòn (D-198): ưu tiên kẻ đã mất máu; đòn mở đường cho quân sau hạ nốt cũng đáng
+        if (ctx.khon.donDon) { // dồn đòn (D-198): ưu tiên kẻ đã mất máu; đòn mở đường cho quân sau hạ nốt cũng đáng; quân rẻ đánh phá né trước
           gain *= 1 + K.focusWounded * (1 - hpFrac(e));
           if (!f.kill && canFinish(ctx, u, e, e.hp - f.dmg)) gain += K.focusSetup * value(sp(e));
+          if (!f.kill && e.ne >= 12 && value(S) <= 3000 && canFinish(ctx, u, e, e.hp - f.dmg)) gain += 0.12 * value(sp(e));
         }
-        // đổi quân (D-200): hạ chắc được quân đắt hơn mình hoặc quân đang chiếm nhà mình thì đáng chịu rủi ro sau đòn
-        const trade = ctx.khon.doiQuan && f.kill && (value(sp(e)) >= value(S) || threatensMine(ctx, e));
+        // đổi quân (D-200): hạ chắc được quân đắt hơn mình hoặc quân đang chiếm nhà mình thì đáng chịu rủi ro sau đòn; không áp cho quân giữ chốt
+        const trade = ctx.khon.doiQuan && m !== 'giu-cho' && f.kill && (value(sp(e)) >= value(S) || threatensMine(ctx, e));
         if (trade) gain += K.tradeKill * value(sp(e));
         const net = gain - (f.back / mh(u)) * value(S) * AI_CONFIG.lossWeight;
         if (net > opt.net) opt = { then: { t: 'attack', target: e.uid }, net, back: f.back, trade };
       }
       if (u.cargo) for (let ci = 0; ci < u.cargo.length; ci++) for (const p of dropTiles(s, u, ci)) { // thả quân: gần nhà chưa của mình thì đáng (D-144); chở nhiều thì xét từng đơn vị (D-218)
-        let near = Infinity, nb: Building | null = null;
-        for (const t of s.buildings) if (t.owner !== side) { const d = dist(p.x, p.y, t.x, t.y); if (d < near) { near = d; nb = t; } }
-        if (!nb) continue;
-        const net = buildingValue(nb) * AI_CONFIG.dropWeight / (1 + near);
+        const c = u.cargo[ci];
+        let near = Infinity, val = 0;
+        if (dropGoal) { // có đích (D-228): tính đường quân được chở đi bộ từ ô thả tới đích; còn phải lội, đi vòng thì chưa thả
+          if (ferryWorth(ctx, sp(c).kieuDi, p, dropGoal)) continue;
+          near = field(ctx, sp(c).kieuDi, [dropGoal]).get(key(p.x, p.y)) ?? Infinity;
+          const gb = buildingAt(s, dropGoal.x, dropGoal.y);
+          val = gb && gb.owner !== side ? buildingValue(gb) : value(sp(c));
+        } else {
+          let nb: Building | null = null;
+          for (const t of s.buildings) if (t.owner !== side) { const d = dist(p.x, p.y, t.x, t.y); if (d < near) { near = d; nb = t; } }
+          if (!nb) continue;
+          val = buildingValue(nb);
+        }
+        const cox = c.x, coy = c.y;
+        c.x = p.x; c.y = p.y;
+        const dropRisk = risk(ctx, c, c.hp) * AI_CONFIG.dropRiskWeight;
+        c.x = cox; c.y = coy;
+        const rawNet = val * AI_CONFIG.dropWeight / (1 + near);
+        const net = Math.max(near <= 2 ? 100 : 0, rawNet - dropRisk);
         if (net > opt.net) opt = { then: { t: 'drop', x: p.x, y: p.y, i: ci }, net, back: 0 };
       }
       const hpAfter = u.hp - opt.back;
       let score = opt.net - risk(ctx, u, hpAfter) * riskW * (opt.trade ? K.tradeRisk : 1);
+      if (S.nhanThuO) {
+        const oThu = b ? BUILDING[b.kind].thu : TERRAIN[s.terrain[ty][tx]].thu;
+        score += oThu * AI_CONFIG.coverWeight;
+      }
+      if (side === 'ngoai-vuon' && m === 'giu-cho' && !S.boss && s.rules?.winAt && dist(tx, ty, s.rules.winAt.x, s.rules.winAt.y) <= 2) {
+        score += AI_CONFIG.bossGuardWeight;
+      }
       if (ctx.khon.baoVay) score += surroundGain(ctx, u); // bao vây (D-200)
       if (b && b.owner === side && hpAfter < maxHp(S)) { // hồi máu trên nhà mình vào đầu lượt sau
         const tenth = maxHp(S) / 10, n = Math.min(BUILDING[b.kind].heal, Math.ceil((maxHp(S) - hpAfter) / tenth - 1e-9));
@@ -530,6 +595,7 @@ function evalUnit(ctx: Ctx, u: Unit): Cand | null {
       }
       if (ctx.claim.has(k) && opt.then.t !== 'capture') score -= AI_CONFIG.blockClaimCost; // không đứng chắn nhà chuột cần chiếm (D-173)
       else if (ctx.keys.length && b && b.owner && b.owner !== side && BUILDING[b.kind].build && opt.then.t !== 'capture') score += AI_CONFIG.blockFactoryBonus; // đứng lên nhà gọi quân của người chơi để chặn (D-176)
+      else if (!S.chiemNha && b && b.owner !== side && opt.then.t === 'wait') score -= 2000; // quân không chiếm nhà không đứng lì chắn trên nhà chưa của mình
       if (retreat && b && b.owner === side) score += value(S) * K.retreatWeight; // rút về nhà hồi máu (D-198)
       if (bait && opt.then.t !== 'capture') score += baitGain(ctx, u, enemyReach); // nhử (D-198)
       const dt = fld?.get(k);
@@ -562,7 +628,7 @@ function bestBuy(ctx: Ctx): AiAction | null {
   if (!s.aiBuy || mine.length >= C.maxUnits) return null;
   const attacker = ctx.keys.length > 0; // màn thủ, máy là phe tấn công (D-172): dồn quân, không giới hạn theo quân người chơi
   if (mine.filter(u => u.fresh).length >= (attacker ? C.attackerBuysPerTurn : C.buysPerTurn)) return null;
-  if (!attacker && mine.length >= s.units.filter(u => u.side !== side).length + C.armyLead) return null;
+  const overLead = !attacker && mine.length >= s.units.filter(u => u.side !== side).length + C.armyLead; // D-130: đông hơn người chơi quá mức thì thôi gọi, trừ máy bay chở quân còn thiếu (D-228)
   const targets = s.buildings.filter(b => b.owner !== side).length;
   const capN = mine.filter(u => sp(u).chiemNha).length;
   const need = Math.max(0, targets - capN); // còn thiếu bao nhiêu quân chiếm nhà
@@ -573,8 +639,13 @@ function bestBuy(ctx: Ctx): AiAction | null {
   // chỗ trên máy bay còn thiếu cho các quân đang cần chở (I-867)
   const ferryShort = [...ctx.ferry].reduce((a, id) => { const u = mine.find(x => x.uid === id); return a + (u ? choCan(sp(u)) ?? 0 : 0); }, 0)
     - mine.filter(u => sp(u).cho).reduce((a, p) => a + (sp(p).cho ?? 0) - choDung(p), 0);
+  if (overLead && ferryShort <= 0) return null;
+  const ferrySpare = mine.filter(u => sp(u).cho).reduce((a, p) => a + (sp(p).cho ?? 0) - choDung(p), 0);
+  const landTargets = [...s.buildings.filter(b => b.owner !== side), ...enemies.filter(e => sp(e).kieuDi !== 'Bay')];
+  const rich = s.food[side] >= AI_CONFIG.richFoodThreshold && (!attacker || capN >= AI_CONFIG.attackerCapturers);
   for (const b of s.buildings) for (const S of buildable(s, b)) {
     if (s.food[side] < S.gia || s.fuel[side] < S.xang) continue;
+    if (overLead && !S.cho) continue; // đã đông quân: chỉ gọi thêm máy bay chở quân (máy bay không đánh được)
     let fit = 0;
     if (wsum > 0) {
       for (const e of enemies) {
@@ -585,8 +656,17 @@ function bestBuy(ctx: Ctx): AiAction | null {
     }
     let front = 0;
     if (enemies.length) front = Math.min(...enemies.map(e => dist(b.x, b.y, e.x, e.y)));
+    if ((S.kieuDi === 'Bánh' || S.kieuDi === 'Xích') && landTargets.length) {
+      const hasPath = field(ctx, S.kieuDi, landTargets).has(key(b.x, b.y));
+      if (!hasPath && ferrySpare < (choCan(S) ?? Infinity)) {
+        const nearFly = S.kind === 'Xe jeep' && enemies.some(e => sp(e).kieuDi === 'Bay' && dist(b.x, b.y, e.x, e.y) <= 7);
+        if (!nearFly) fit -= 2.0; // tránh gọi xe bị kẹt sông khi chưa có máy bay chở (I-867)
+      }
+    }
     if (S.cho && ferryShort > 0) fit += AI_CONFIG.ferryBuy; // máy bay không đánh được nên điểm khắc chế thấp; cần chở quân thì vẫn đáng gọi (I-867)
-    let score = fit + (S.chiemNha ? Math.min(1, need) * 0.6 + (need > 1 ? 0.2 : 0) : 0) + C.buyCheap * (1 - S.gia / maxGia) + C.buyStrong * Math.min(1, S.gia / maxGia) - 0.01 * front + ctx.rng() * 0.02;
+    const cheapW = rich ? 0 : C.buyCheap;
+    const strongW = rich ? Math.max(C.buyStrong, 0.3) : C.buyStrong;
+    let score = fit + (S.chiemNha ? Math.min(1, need) * 0.6 + (need > 1 ? 0.2 : 0) : 0) + cheapW * (1 - S.gia / maxGia) + strongW * Math.min(1, S.gia / maxGia) - 0.01 * front + ctx.rng() * 0.02;
     if (attacker) { // gọi chuột trước khi thiếu quân chiếm nhà, gọi ở nhà gần nhà phải chiếm (D-172)
       if (S.chiemNha && capN < AI_CONFIG.attackerCapturers) score += 0.6;
       score -= AI_CONFIG.attackerFront * Math.min(...ctx.keys.map(k => dist(b.x, b.y, k.x, k.y)));

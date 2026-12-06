@@ -12,12 +12,12 @@
     "............",
     "..........g.",
     ".g.#....#...",
-    "...#....#...",
+    "............",
     "...#..g.#...",
     ".....tt.....",
     ".....tt.....",
     "...#.g..#...",
-    "...#....#...",
+    "............",
     "...#....#.g.",
     ".g..........",
     "............",
@@ -58,7 +58,7 @@
     {
       "kind": "xang",
       "x": 7,
-      "y": 6,
+      "y": 5,
       "owner": null
     },
     {
@@ -68,32 +68,8 @@
       "owner": null
     },
     {
-      "kind": "to",
-      "x": 9,
-      "y": 7,
-      "owner": null
-    },
-    {
-      "kind": "xang",
-      "x": 9,
-      "y": 9,
-      "owner": null
-    },
-    {
       "kind": "xang",
       "x": 1,
-      "y": 5,
-      "owner": "ngoai-vuon"
-    },
-    {
-      "kind": "nho",
-      "x": 6,
-      "y": 12,
-      "owner": "trong-nha"
-    },
-    {
-      "kind": "to",
-      "x": 10,
       "y": 5,
       "owner": "ngoai-vuon"
     }
@@ -124,6 +100,11 @@
       "sp": "kien",
       "x": 4,
       "y": 14
+    },
+    {
+      "sp": "meo",
+      "x": 4,
+      "y": 11
     },
     {
       "sp": "cho",
@@ -178,9 +159,9 @@
     ]
   },
   "aiBuy": true,
-  "aiLevel": 1,
-  "aiTune": {"armyLead": 3},
+  "aiLevel": 2,
+  "aiTune": {"armyLead": 3, "buysPerTurn": 1},
   "aiKhon": {"doanNuoc": false},
   "win": "Chiếm hết nhà",
-  "note": "Bản Dễ và Thường: hai nguồn xăng cách đều hai phe (D-096). Gấu mèo đứng giữ nhà to."
+  "note": "Bản Siêu khó: địch có nhiều sóc và nguồn xăng gần địch, người chơi chỉ có 1 mèo khởi đầu."
 }

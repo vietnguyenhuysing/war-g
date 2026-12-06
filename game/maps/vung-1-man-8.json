@@ -12,9 +12,9 @@
     "..t....t..",
     "..........",
     "..........",
-    "ttttt.....",
+    "tttttt....",
     "~~~~~~~~~~",
-    "~~~~~~~~~~",
+    ".....ttttt",
     ".....ttttt",
     "..........",
     "..........",
@@ -51,13 +51,7 @@
       "kind": "to",
       "x": 2,
       "y": 10,
-      "owner": null
-    },
-    {
-      "kind": "to",
-      "x": 8,
-      "y": 10,
-      "owner": null
+      "owner": "trong-nha"
     },
     {
       "kind": "xang",
@@ -68,37 +62,13 @@
     {
       "kind": "xang",
       "x": 6,
-      "y": 4,
-      "owner": null
-    },
-    {
-      "kind": "xang",
-      "x": 3,
-      "y": 9,
-      "owner": null
-    },
-    {
-      "kind": "xang",
-      "x": 6,
-      "y": 9,
-      "owner": null
-    },
-    {
-      "kind": "lon",
-      "x": 0,
-      "y": 5,
-      "owner": null
-    },
-    {
-      "kind": "lon",
-      "x": 9,
-      "y": 8,
-      "owner": null
+      "y": 11,
+      "owner": "trong-nha"
     },
     {
       "kind": "to",
       "x": 0,
-      "y": 8,
+      "y": 4,
       "owner": null
     },
     {
@@ -111,19 +81,7 @@
       "kind": "lon",
       "x": 5,
       "y": 12,
-      "owner": null
-    },
-    {
-      "kind": "nho",
-      "x": 0,
-      "y": 11,
-      "owner": null
-    },
-    {
-      "kind": "nho",
-      "x": 9,
-      "y": 11,
-      "owner": null
+      "owner": "trong-nha"
     }
   ],
   "units": [
@@ -146,16 +104,6 @@
       "sp": "cho",
       "x": 6,
       "y": 10
-    },
-    {
-      "sp": "bo-cau",
-      "x": 2,
-      "y": 12
-    },
-    {
-      "sp": "bo-cau",
-      "x": 7,
-      "y": 12
     },
     {
       "sp": "cho",
@@ -216,6 +164,30 @@
       "sp": "soc",
       "x": 4,
       "y": 3
+    },
+    {
+      "sp": "bo-cau",
+      "x": 2,
+      "y": 13,
+      "from": 2
+    },
+    {
+      "sp": "bo-cau",
+      "x": 7,
+      "y": 13,
+      "from": 2
+    },
+    {
+      "sp": "ngong",
+      "x": 2,
+      "y": 0,
+      "from": 2
+    },
+    {
+      "sp": "ngong",
+      "x": 7,
+      "y": 0,
+      "from": 2
     }
   ],
   "startFood": {
@@ -237,16 +209,30 @@
     ],
     "ngoai-vuon": [
       "Bộ binh",
-      "Xe jeep"
+      "Xe jeep",
+      "Máy bay vận chuyển"
     ]
   },
   "aiBuy": true,
+  "aiLevel": 1,
+  "aiTune": {
+    "armyLead": 2
+  },
   "win": "Chiếm hết nhà",
+  "rules": {
+    "buildFrom": {
+      "Máy bay vận chuyển": 2
+    }
+  },
   "hints": [
     {
       "round": 1,
-      "text": "Cho kiến đi vào ô bồ câu để lên máy bay. Bồ câu bay qua nước rồi chọn Thả; thả xa chỗ sóc với tới."
+      "text": "Nước chia đôi phòng tắm, xe không qua được. Bồ câu của bạn đang trên đường tới chở quân."
+    },
+    {
+      "round": 2,
+      "text": "Bồ câu vừa bay tới: cho quân đi vào ô bồ câu để lên máy bay, bay qua nước rồi chọn Thả; thả xa chỗ sóc, chim sẻ với tới. Địch cũng có ngỗng chở quân sang: bắn rơi ngỗng thì mất luôn quân trên đó."
     }
   ],
-  "note": "Dạy máy bay vận chuyển (vung-1.md màn 8, D-144): nước ngang giữa, bộ binh lội mỗi lượt 1 ô, xe không qua. Máy không gọi quân."
+  "note": "Dạy máy bay vận chuyển (vung-1.md màn 8, D-144): nước ngang giữa, bộ binh lội tốn 2 bước, xe không qua. Bồ câu, ngỗng không có từ đầu: vòng 2 mỗi bên 2 chiếc bay vào, bồ câu từ mép dưới, ngỗng từ mép trên; máy biết cho quân lên ngỗng chở qua nước (I-867). Hai bên chỉ gọi được bồ câu, ngỗng từ vòng 2 (D-229)."
 }

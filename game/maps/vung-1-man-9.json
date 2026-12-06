@@ -64,6 +64,12 @@
       "x": 6,
       "y": 9,
       "owner": null
+    },
+    {
+      "kind": "xang",
+      "x": 6,
+      "y": 6,
+      "owner": null
     }
   ],
   "units": [

@@ -1542,6 +1542,7 @@ export class BattleScene extends Phaser.Scene {
       lines: [
         t.thu ? `Thủ +${t.thu} cho quân mặt đất đứng trên` : 'Không che chắn',
         `Bước tốn: chân ${step(c.Chân)}, bánh ${step(c.Bánh)}, xích ${step(c.Xích)}, bay ${step(c.Bay)}`,
+        ...(t.loi?.includes('Chân') ? ['Bộ binh lội: bước xuống là dừng, mỗi lượt chỉ đi 1 ô'] : []), // lội nước (D-227)
         'Dấu – là không vào được. Quân bay không nhận Thủ từ ô.',
       ],
     };

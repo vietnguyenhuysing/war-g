@@ -73,14 +73,14 @@
     },
     {
       "kind": "xang",
-      "x": 2,
-      "y": 7,
+      "x": 4,
+      "y": 8,
       "owner": null
     },
     {
       "kind": "xang",
-      "x": 8,
-      "y": 5,
+      "x": 6,
+      "y": 4,
       "owner": null
     },
     {
@@ -234,10 +234,10 @@
       "y": 6
     },
     "enemyBuildFrom": {
-      "Trực thăng": 4,
-      "Bộ binh": 4,
-      "Xe jeep": 4,
-      "Xe tăng": 4
+      "Trực thăng": 5,
+      "Bộ binh": 5,
+      "Xe jeep": 5,
+      "Xe tăng": 5
     }
   },
   "hints": [

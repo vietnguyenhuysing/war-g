@@ -64,6 +64,12 @@
       "x": 6,
       "y": 9,
       "owner": null
+    },
+    {
+      "kind": "xang",
+      "x": 6,
+      "y": 6,
+      "owner": null
     }
   ],
   "units": [
@@ -117,6 +123,11 @@
       "sp": "ngong",
       "x": 11,
       "y": 6
+    },
+    {
+      "sp": "soc",
+      "x": 8,
+      "y": 7
     }
   ],
   "startFood": {
