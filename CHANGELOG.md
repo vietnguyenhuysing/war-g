@@ -10,6 +10,7 @@ Cách ghi: mỗi lần làm xong hoặc chốt một việc thì thêm dòng và
 - Bồ câu to và chắc hơn: 2 con x 200 máu (400), Thủ 20; trước 200 máu, Thủ 0 nên chim sẻ đánh 2 đòn là rơi. Nay chim sẻ gây khoảng 33% một đòn, chuột khoảng 12% (D-218, I-857).
 - Máy bay vận chuyển (bồ câu, ngỗng) chở được mọi quân mặt đất: 3 đội bộ binh, 2 xe jeep hoặc 1 xe tăng, trộn được khi còn chỗ (1 xe jeep + 1 bộ binh). Chở nhiều thì thả lần lượt trong cùng lượt; máy bay rơi thì mọi quân trên đó mất theo (D-218, I-859).
 - Vẹt nhỏ giảm giá còn 6.000 lương thực, giữ 20 xăng (D-218, I-860).
+- Ngỗng 2 con x 200 máu (400, trước 300), giữ Thủ 20, bằng máu bồ câu (D-219, I-858).
 
 **Máy đánh**
 - Máy chấm điểm "rẻ, mạnh" khi gọi quân theo một giá chuẩn cố định, để đổi giá vẹt nhỏ không làm đổi cách gọi quân ở các màn (D-218).

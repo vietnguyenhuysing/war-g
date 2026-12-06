@@ -40,8 +40,8 @@ Mỗi loài một thẻ, xếp theo cặp cùng binh chủng: bên trái là phe
 | Binh chủng | Bộ binh | Bộ binh | Xe jeep | Xe jeep | Xe tăng | Xe tăng | Trực thăng | Trực thăng | Máy bay vận chuyển | Máy bay vận chuyển |
 | Có từ màn | 1 | 1 | 3 | 3 | 4 | 4 | 5 | 6 | 8 | 9 |
 | Số cá thể | ▲ 30 (chuột 20) | ▼ 20 (kiến 30) | 4 | 6 | 4 | 4 | 3 | 10 | 2 | 2 |
-| Máu mỗi cá thể | 10 | 15 | 70 | 45 | 80 | 100 | 80 | 20 | 200 | 150 |
-| Tổng máu | 300 (chuột 300) | 300 (kiến 300) | ▲ 280 (sóc 270) | ▼ 270 (chó 280) | ▼ 320 (gấu mèo 400) | ▲ 400 (mèo 320) | ▲ 240 (chim sẻ 200) | ▼ 200 (vẹt nhỏ 240) | ▲ 400 (ngỗng 300) | ▼ 300 (bồ câu 400) |
+| Máu mỗi cá thể | 10 | 15 | 70 | 45 | 80 | 100 | 80 | 20 | 200 | 200 |
+| Tổng máu | 300 (chuột 300) | 300 (kiến 300) | ▲ 280 (sóc 270) | ▼ 270 (chó 280) | ▼ 320 (gấu mèo 400) | ▲ 400 (mèo 320) | ▲ 240 (chim sẻ 200) | ▼ 200 (vẹt nhỏ 240) | 400 (ngỗng 400) | 400 (bồ câu 400) |
 | Công mỗi cá thể | ▼ 6 (chuột 10) | ▲ 10 (kiến 6) | ▲ 45 (sóc 25) | ▼ 25 (chó 45) | ▲ 50 (gấu mèo 40) | ▼ 40 (mèo 50) | ▲ 80 (chim sẻ 18) | ▼ 18 (vẹt nhỏ 80) | 0 | 0 |
 | Sức đánh khi đủ quân | ▼ 180 (chuột 200) | ▲ 200 (kiến 180) | ▲ 180 (sóc 150) | ▼ 150 (chó 180) | ▲ 200 (gấu mèo 160) | ▼ 160 (mèo 200) | ▲ 240 (chim sẻ 180) | ▼ 180 (vẹt nhỏ 240) | 0 | 0 |
 | Thủ gốc | ▼ 10 (chuột 14) | ▲ 14 (kiến 10) | ▲ 15 (sóc 10) | ▼ 10 (chó 15) | ▼ 25 (gấu mèo 30) | ▲ 30 (mèo 25) | ▲ 15 (chim sẻ 10) | ▼ 10 (vẹt nhỏ 15) | 20 (ngỗng 20) | 20 (bồ câu 20) |
@@ -62,7 +62,7 @@ Mỗi loài một thẻ, xếp theo cặp cùng binh chủng: bên trái là phe
 | Tầm nhìn (để dành) | 2 ô | 2 ô | 4 ô | 4 ô | 2 ô | 2 ô | 4 ô | 4 ô | 3 ô | 3 ô |
 | Chỗ (để dành) | 1 | 1 | 2 | 2 | 3 | 3 | 3 | 3 | 2 | 2 |
 | Trang con vật | kien | chuot-cong | cho | soc | meo | gau-meo | vet | chim-se | bo-cau | ngong |
-| Nét riêng | Đông, rẻ, chiếm nhà nhanh; từng con nhỏ xíu nên đánh tay đôi là thua, phải bu đông mới hạ được chuột | Ít con mà lì, cắn đau: một đội chuột hạ được hai đội kiến; nhưng đắt hơn và chiếm nhà chậm | To, cắn đau, lì: đụng mặt sóc là thắng; nhưng chậm hơn sóc 3 ô và đắt hơn | Nhanh nhất bản đồ, né giỏi, rẻ: chạy vòng ra sau cắn bộ binh; đụng mặt chó là thua | Nhanh, đánh mạnh, rẻ hơn gấu mèo: tới nơi trước để nghiền xe jeep; nhưng mỏng, đụng mặt gấu mèo là thua | Pháo đài: lì đòn, đứng giữ chỗ, thắng mèo khi đụng mặt; nhưng chậm, đắt, đánh xe jeep và bộ binh yếu hơn mèo | Săn xe tăng: ít con nhưng mổ rất đau; chậm và đắt | Bầy 10 con bay nhanh, né giỏi, rẻ: quấy rối khắp nơi; mổ nhẹ, đụng mặt vẹt nhỏ là thua | Bay xa nhất, rẻ, né được; to và chắc (2 x 200 máu, Thủ 20, D-218) | To, chắc, khó bắn rơi; bay chậm và đắt |
+| Nét riêng | Đông, rẻ, chiếm nhà nhanh; từng con nhỏ xíu nên đánh tay đôi là thua, phải bu đông mới hạ được chuột | Ít con mà lì, cắn đau: một đội chuột hạ được hai đội kiến; nhưng đắt hơn và chiếm nhà chậm | To, cắn đau, lì: đụng mặt sóc là thắng; nhưng chậm hơn sóc 3 ô và đắt hơn | Nhanh nhất bản đồ, né giỏi, rẻ: chạy vòng ra sau cắn bộ binh; đụng mặt chó là thua | Nhanh, đánh mạnh, rẻ hơn gấu mèo: tới nơi trước để nghiền xe jeep; nhưng mỏng, đụng mặt gấu mèo là thua | Pháo đài: lì đòn, đứng giữ chỗ, thắng mèo khi đụng mặt; nhưng chậm, đắt, đánh xe jeep và bộ binh yếu hơn mèo | Săn xe tăng: ít con nhưng mổ rất đau; chậm và đắt | Bầy 10 con bay nhanh, né giỏi, rẻ: quấy rối khắp nơi; mổ nhẹ, đụng mặt vẹt nhỏ là thua | Bay xa nhất, rẻ, né được; to và chắc (2 x 200 máu, Thủ 20, D-218) | To, chắc (2 x 200 máu, Thủ 20, D-219); bay chậm và đắt |
 
 Dev đọc bảng trên như sau: mỗi cột là một loài; ô có ▲ hoặc ▼ là điểm mạnh hoặc yếu; trong ngoặc là số để so: "gốc x" là số gốc của binh chủng, "chuột x" hay "kiến x" là số của con cùng cặp. Dòng "Trang con vật" là tên file trong doc/animals/, để trang Con vật gắn đúng thẻ vào đúng loài. Đổi số gốc của binh chủng hoặc đặc tính loài thì sửa cả bảng này, bảng số gốc và bảng đặc tính ở dưới.
 
@@ -148,7 +148,7 @@ Bảng số gốc ở trên chỉ còn để tham khảo và để đọc bảng
 | Xe jeep | Chó: 280 máu, sức đánh 180, Thủ 15, giá 4.000 | Sóc: bước 8, né 15%, giá 3.000 |
 | Xe tăng | Gấu mèo: 400 máu, Thủ 30, giá 6.000 | Mèo: 4 x 80 = 320 máu, Thủ 25, bước 4, sức đánh 200, giá 5.000 (D-070, D-133) |
 | Trực thăng | Vẹt nhỏ: sức đánh 240 (D-165), giá 6.000 (D-218; trước 7.000) | Chim sẻ: 10 con, bước 7, né 12%, giá 4.000 |
-| Máy bay vận chuyển | Ngỗng: 300 máu, Thủ 20, giá 5.000 | Bồ câu: bước 9, né 8%, giá 3.000. Từ D-218 bồ câu 400 máu, Thủ 20: hơn ngỗng ở mọi mặt, cặp này đang lệch, chờ xét lại ngỗng (I-858) |
+| Máy bay vận chuyển | Ngỗng: 400 máu, Thủ 20, giá 5.000 (D-219) | Bồ câu: 400 máu, Thủ 20, bước 9, né 8%, giá 3.000 (D-218). Hai con nay bằng máu, bằng Thủ; bồ câu vẫn nhanh hơn, né hơn, rẻ hơn, nên cặp này chưa có con nặng con nhẹ rõ (I-858) |
 
 Giả lập bằng tools/sim-loai.js (đủ quân, đứng trên sàn, có né, 4000 lần mỗi trận):
 

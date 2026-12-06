@@ -64,7 +64,7 @@ Kiến ở từng mức nâng cấp đánh xe chưa nâng cấp. Mỗi ô ghi ha
 | Tối đa (+37%, Thủ +5) | 2% / 97% | 42% / 76% | 0% / 0% | 0% / 0% |
 | Tối đa và nhánh Lì (+37%, Thủ +10) | 8% / 97% | 51% / 76% | 0% / 0% | 0% / 0% |
 
-Chỉ số dùng để tính: Kiến 30x10, Công 6, Thủ 10; Chuột 20x15, Công 10, Thủ 14; Chó 4x70, Công 45, Thủ 15; Sóc 6x45, Công 25, Thủ 10; Mèo 4x80, Công 50, Thủ 25; Gấu mèo 4x100, Công 40, Thủ 30; Vẹt nhỏ 3x80, Công 80, Thủ 15; Chim sẻ 10x20, Công 18, Thủ 10; Bồ câu 2x200, Công 0, Thủ 20; Ngỗng 2x150, Công 0, Thủ 20.
+Chỉ số dùng để tính: Kiến 30x10, Công 6, Thủ 10; Chuột 20x15, Công 10, Thủ 14; Chó 4x70, Công 45, Thủ 15; Sóc 6x45, Công 25, Thủ 10; Mèo 4x80, Công 50, Thủ 25; Gấu mèo 4x100, Công 40, Thủ 30; Vẹt nhỏ 3x80, Công 80, Thủ 15; Chim sẻ 10x20, Công 18, Thủ 10; Bồ câu 2x200, Công 0, Thủ 20; Ngỗng 2x200, Công 0, Thủ 20.
 
 <!--/ket-qua-->
 
