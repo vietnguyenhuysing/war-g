@@ -14,8 +14,6 @@ const path = require('path');
 const links = require('./doc-links.js');
 
 const ROOT = path.resolve(__dirname, '..');
-const SRC = path.join(ROOT, 'doc', 'art', 'mockup-app.html');
-const OUT = path.join(ROOT, 'doc', 'html', 'mockup-app.html');
 const ART = path.join(ROOT, 'game', 'public', 'art');
 
 function svgFiles(dir, base = '') {
@@ -28,15 +26,22 @@ function svgFiles(dir, base = '') {
   return out;
 }
 
-function build() {
-  let html = fs.readFileSync(SRC, 'utf8');
+// Các trang mock viết tay trong doc/art/: [tên file, ảnh png nhúng thay cho chữ {{tên}} trong trang]
+const PAGES = [
+  ['mockup-app.html', {}],
+  ['mock-su-kien.html', { nen: 'mock-su-kien-nen.png' }], // mock dải sự kiện (I-863, I-865)
+];
+
+function build(page, imgs) {
+  let html = fs.readFileSync(path.join(ROOT, 'doc', 'art', page), 'utf8');
   // Nhúng mọi hình (bản đồ trong trang dựng tên class bằng script nên không lọc theo chữ trong file được)
   const css = svgFiles(ART).map(([name, p]) =>
     `.a-${name}{background-image:url("data:image/svg+xml;base64,${fs.readFileSync(p).toString('base64')}")}`).join('\n');
   html = html.replace('/*{{art-css}}*/', css);
-  html = html.replace('<!--{{nguon}}-->', '<!-- Sinh từ doc/art/mockup-app.html bằng: node tools/gen-mockup-html.js. Đừng sửa tay. -->');
-  fs.writeFileSync(OUT, links.finish(html, 'mockup-app.html'));
-  console.log('wrote doc/html/mockup-app.html');
+  for (const [k, f] of Object.entries(imgs)) html = html.split(`{{${k}}}`).join(`data:image/png;base64,${fs.readFileSync(path.join(ROOT, 'doc', 'art', f)).toString('base64')}`);
+  html = html.replace('<!--{{nguon}}-->', `<!-- Sinh từ doc/art/${page} bằng: node tools/gen-mockup-html.js. Đừng sửa tay. -->`);
+  fs.writeFileSync(path.join(ROOT, 'doc', 'html', page), links.finish(html, page));
+  console.log(`wrote doc/html/${page}`);
 }
 
-build();
+for (const [page, imgs] of PAGES) build(page, imgs);

@@ -37,6 +37,7 @@ const GROUPS = [
     ['hinh-anh-vung-1.html', 'Hình ảnh vùng 1', 'dung', 'Hướng đã chốt (D-190): phòng, sàn, đồ đạc, ánh sáng của 10 màn, hình nhà và quân; có bản thử trong game (I-741 đến I-747).'],
     ['so-do-man-hinh.html', 'Sơ đồ màn hình', 'nhap', 'Mọi màn hình của app: cái nào đã có, cái nào để phase nào làm; chỉ là ý tưởng, chưa code (I-776 đến I-783).'],
     ['mockup-app.html', 'Mock màn hình', 'nhap', 'Bộ mock 26 màn hình của app hoàn chỉnh, từ màn tải tới góp ý, dùng hình tạm của game; chưa code, chưa chốt (I-820).'],
+    ['mock-su-kien.html', 'Mock dải sự kiện', 'nhap', 'Mock dải màu xanh dương, xanh lá khi chuyển lượt, quân tới bất ngờ, kết thúc màn, và cảnh thắng màn 6; chưa làm vào game (I-863, I-865).'],
     ['prompt-hinh-quan.html', 'Prompt hình quân', 'cu', 'Đã thay bởi trang Quy chuẩn art (D-215). Giữ lại để xem lịch sử và bài học lần thử I-740.'],
   ]],
   ['Sổ sách', [

@@ -47,32 +47,27 @@
     {
       "sp": "chuot-cong",
       "x": 3,
-      "y": 1,
-      "ai": "giu-cho"
+      "y": 1
     },
     {
       "sp": "chuot-cong",
       "x": 1,
-      "y": 5,
-      "ai": "giu-cho"
+      "y": 5
     },
     {
       "sp": "soc",
       "x": 4,
-      "y": 8,
-      "ai": "giu-cho"
+      "y": 8
     },
     {
       "sp": "gau-meo",
       "x": 3,
-      "y": 6,
-      "ai": "giu-cho"
+      "y": 6
     },
     {
       "sp": "chim-se",
       "x": 2,
-      "y": 3,
-      "ai": "giu-cho"
+      "y": 3
     },
     {
       "sp": "kien",
@@ -97,8 +92,7 @@
     {
       "sp": "gau-meo",
       "x": 5,
-      "y": 9,
-      "ai": "giu-cho"
+      "y": 9
     }
   ],
   "startFood": {
@@ -122,8 +116,9 @@
   "hints": [
     {
       "round": 1,
-      "text": "Chỉ có 1 đội kiến, và gấu mèo đứng giữ nhà nhỏ thứ ba: phải hạ nó trước kiến mới vào chiếm được. Tính kỹ thứ tự để kịp trong 7 lượt; hạ hết quân địch cũng thắng."
+      "text": "Có sương mù, và quân địch không đứng yên mà tràn lên đánh. Chỉ có 1 đội kiến: giữ kiến sau lưng các con khác, kịp chiếm 3 nhà trong 7 lượt; hạ hết quân địch cũng thắng."
     }
   ],
-  "note": "Bản Siêu khó (thiết kế 2026-11-27, sửa khi mọi quân đi thêm 1 ô, I-835): 1 đội kiến, 7 lượt, thêm gấu mèo giữ chỗ đứng trên nhà nhỏ ô (6, 10). Bản đầu thêm 1 sóc ở ô (3, 10) nhưng sóc lao lên chết sớm nên lại dễ hơn bản Khó."
+  "note": "Bản Siêu khó (I-866): 1 đội kiến, có sương mù, 7 lượt; mọi quân địch tấn công (không giữ chỗ), có thêm gấu mèo ở ô (6, 10).",
+  "fog": true
 }

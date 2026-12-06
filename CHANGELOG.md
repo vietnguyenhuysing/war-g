@@ -21,6 +21,10 @@ Cách ghi: mỗi lần làm xong hoặc chốt một việc thì thêm dòng và
 
 **Màn chơi**
 - Màn 6: máy gọi 2 quân rẻ (chủ yếu chuột) mỗi lượt và gọi đều tới hết ván, dồn sức chiếm nhà phải giữ; trước đây chỉ gọi 1 quân nên dư tiền, quân chết dần. Thường gọi từ vòng 4, Khó từ vòng 5, Siêu khó từ vòng 6 (D-221, I-864).
+- Màn 7 bản Khó, Siêu khó có sương mù, không thấy địch đứng đâu; bản Khó còn 5 lượt; bản Siêu khó mọi quân địch tràn lên tấn công thay vì đứng giữ chỗ (D-222, I-866).
+
+**Hình ảnh**
+- Trang Mock dải sự kiện (bản nháp chờ duyệt): dải màu xanh dương cho phe mình, xanh lá cho phe địch khi chuyển lượt, quân tới bất ngờ, kết thúc màn, và cảnh thắng màn 6 quân nhà bay vào bốn phía dội bom (I-863, I-865).
 
 
 ## 2026-12-04
