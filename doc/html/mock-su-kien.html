@@ -41,6 +41,17 @@ h1 { font-size: 26px; margin: 8px 0 6px; }
 .band .icons { position: relative; display: flex; gap: 2cqw; transform: skewY(4deg); margin-top: 1cqw; }
 .band .icons i { width: 9cqw; aspect-ratio: 1; background-position: center; background-size: contain; background-repeat: no-repeat; display: block; }
 .stars { letter-spacing: .1em; font-size: 7cqw; }
+/* dải hai phần (địch tới, viện quân): phần 1 là chữ, rồi lướt sang phần 2 là hình quân to */
+.band.two { min-height: 22%; }
+.band .ph { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.band .ph2 { position: absolute; inset: 0; transform: translateX(110%); }
+.band .ph2 .icons i { width: 17cqw; }
+.band .ph2 .icons { gap: 4cqw; }
+.play .band.two { animation: sweep 4s cubic-bezier(.2,.8,.2,1) forwards; }
+.play .band.two .ph1 { animation: phOut .4s ease-in 1.6s forwards; }
+.play .band.two .ph2 { animation: phIn .45s cubic-bezier(.2,.8,.2,1) 1.75s forwards; }
+@keyframes phOut { to { transform: translateX(-110%); opacity: 0; } }
+@keyframes phIn { from { transform: translateX(110%); } to { transform: translateX(0); } }
 
 /* chạy: dải lao vào từ trái, dừng, lao ra bên phải */
 .play .band.once { animation: sweep 2.4s cubic-bezier(.2,.8,.2,1) forwards; }
@@ -248,26 +259,32 @@ var c=bar.querySelector('.dl-tabs button.cur');if(c){var t=c.parentNode;t.scroll
 
   <section class="card" data-dur="4200">
     <h2>3. Địch xuất hiện bất ngờ</h2>
-    <p>Quân đặc biệt của địch vào trận: dải xanh lá báo ai tới, vòng sáng nhấp nháy ở chỗ chúng xuất hiện.</p>
+    <p>Quân đặc biệt của địch vào trận: dải xanh lá chia hai phần, chữ báo ai tới rồi lướt sang hình quân to; vòng sáng nhấp nháy ở chỗ chúng xuất hiện.</p>
     <div class="phone"><div class="dim"></div>
       <div class="u a-chim-se newcomer" style="left:79.5%;top:7.4%"></div>
       <div class="u a-chim-se newcomer" style="left:31.8%;top:84%"></div>
       <div class="ring" style="left:79.5%;top:7.4%"></div>
       <div class="ring" style="left:31.8%;top:84%"></div>
-      <div class="band ng once"><div class="big">⚠ ĐỊCH TỚI!</div><div class="small">2 đội chim sẻ bay vào qua cửa sổ</div><div class="icons"><i class="a-chim-se"></i><i class="a-chim-se"></i></div></div>
+      <div class="band ng two">
+        <div class="ph ph1"><div class="big">⚠ ĐỊCH TỚI!</div><div class="small">2 đội chim sẻ bay vào qua cửa sổ</div></div>
+        <div class="ph ph2"><div class="icons"><i class="a-chim-se"></i><i class="a-chim-se"></i></div><div class="small">2 × Chim sẻ</div></div>
+      </div>
     </div>
     <button class="replay">▶ Xem lại</button>
   </section>
 
   <section class="card" data-dur="4200">
     <h2>4. Quân mình tới thêm</h2>
-    <p>Quân đặc biệt của mình vào trận (ví dụ bồ câu ở màn 8): dải xanh dương, vòng sáng xanh ở chỗ xuất hiện.</p>
+    <p>Quân đặc biệt của mình vào trận (ví dụ bồ câu ở màn 8): dải xanh dương chia hai phần như trên, vòng sáng xanh ở chỗ xuất hiện.</p>
     <div class="phone"><div class="dim"></div>
       <div class="u a-bo-cau newcomer" style="left:31.8%;top:84%"></div>
       <div class="u a-bo-cau newcomer" style="left:79.5%;top:84%"></div>
       <div class="ring ta" style="left:31.8%;top:84%"></div>
       <div class="ring ta" style="left:79.5%;top:84%"></div>
-      <div class="band ta once"><div class="big">VIỆN QUÂN!</div><div class="small">2 bồ câu bay vào từ mép dưới</div><div class="icons"><i class="a-bo-cau"></i><i class="a-bo-cau"></i></div></div>
+      <div class="band ta two">
+        <div class="ph ph1"><div class="big">VIỆN QUÂN!</div><div class="small">2 bồ câu bay vào từ mép dưới</div></div>
+        <div class="ph ph2"><div class="icons"><i class="a-bo-cau"></i><i class="a-bo-cau"></i></div><div class="small">2 × Bồ câu</div></div>
+      </div>
     </div>
     <button class="replay">▶ Xem lại</button>
   </section>
@@ -292,13 +309,17 @@ var c=bar.querySelector('.dl-tabs button.cur');if(c){var t=c.parentNode;t.scroll
 
   <section class="card wide" data-dur="5200">
     <h2>7. Màn 6 thắng: trời sáng, quân nhà dội bom</h2>
-    <p>Hết vòng 10 mà còn giữ nhà (I-865): trời sáng dần, vẹt nhỏ và bồ câu nhà mình bay vào từ bốn phía, thả bom xuống từng quân Ngoài vườn còn lại, nổ, quân địch biến mất, rồi dải "Chiến thắng".</p>
+    <p>Hết vòng 10 mà còn giữ nhà (I-865): trời sáng dần, vẹt nhỏ, bồ câu, chó, mèo nhà mình kéo vào từ bốn phía (chỉ đứng vào ô trống, không chồng lên quân đang có), thả bom xuống từng quân Ngoài vườn còn lại, nổ, quân địch biến mất, rồi dải "Chiến thắng".</p>
     <div class="phone"><div class="dim" style="background:rgba(0,0,0,.15)"></div><div class="sunrise"></div>
-      <!-- quân nhà bay vào từ bốn phía -->
-      <div class="u a-vet flyer" style="left:20%;top:40%;--fly:fromL"></div>
-      <div class="u a-bo-cau flyer" style="left:82%;top:40%;--fly:fromR"></div>
-      <div class="u a-vet flyer" style="left:50%;top:22%;--fly:fromT"></div>
-      <div class="u a-bo-cau flyer" style="left:50%;top:62%;--fly:fromB"></div>
+      <!-- quân nhà vào từ bốn phía, mỗi con đứng vào một ô trống (tâm ô: x = 4 + 48 cột + 24, y = 61 + 48 hàng + 24, trên ảnh 390 x 844) -->
+      <div class="u a-vet flyer" style="left:19.5%;top:32.8%;--fly:fromL"></div>
+      <div class="u a-bo-cau flyer" style="left:81%;top:61.3%;--fly:fromR"></div>
+      <div class="u a-vet flyer" style="left:44.1%;top:27.1%;--fly:fromT"></div>
+      <div class="u a-bo-cau flyer" style="left:44.1%;top:66.9%;--fly:fromB"></div>
+      <div class="u a-cho flyer" style="left:7.2%;top:44.2%;--fly:fromL"></div>
+      <div class="u a-meo flyer" style="left:93.3%;top:61.3%;--fly:fromR"></div>
+      <div class="u a-cho flyer" style="left:68.7%;top:21.4%;--fly:fromT"></div>
+      <div class="u a-meo flyer" style="left:68.7%;top:66.9%;--fly:fromB"></div>
       <!-- bom và nổ ở từng quân địch (toạ độ quân địch trên ảnh) -->
       <div class="cover" style="left:44.1%;top:15.2%;--d:2.0s"></div><div class="bomb" style="left:44.1%;top:15.2%;--d:2.0s">💣</div><div class="boom" style="left:44.1%;top:15.2%;--d:2.0s"></div>
       <div class="cover" style="left:56.4%;top:15.2%;--d:2.15s"></div><div class="bomb" style="left:56.4%;top:15.2%;--d:2.15s">💣</div><div class="boom" style="left:56.4%;top:15.2%;--d:2.15s"></div>
