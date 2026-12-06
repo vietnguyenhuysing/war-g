@@ -22,8 +22,8 @@ describe('số của nhánh hạt giống (D-086)', () => {
     expect(sum).toBe(18500);
     expect(sum * KINDS.length).toBe(92500);
   });
-  it('trần theo vùng (D-237): vùng 1, 2, 3 là 3, vùng 4 và 5 là 4, ..., vùng 14 và 15 là 9, vùng 16 trở đi là 10', () => {
-    expect([1, 2, 3, 4, 5, 10, 11, 14, 15, 16, 20].map(levelCap)).toEqual([3, 3, 3, 4, 4, 7, 7, 9, 9, 10, 10]);
+  it('trần theo vùng (D-238): vùng 1 là 3, vùng 2 và 3 là 4, ..., vùng 12 và 13 là 9, vùng 14 trở đi là 10', () => {
+    expect([1, 2, 3, 4, 5, 10, 11, 12, 13, 14, 15, 20].map(levelCap)).toEqual([3, 4, 4, 5, 5, 8, 8, 9, 9, 10, 10, 10]);
   });
   it('mỗi cấp trên 1 cộng 3%: cấp 1 là 0, cấp 2 là 3%, cấp 10 là 27% (trần D-084)', () => {
     expect([1, 2, 5, 10].map(bonusAt)).toEqual([0, 0.03, 0.12, 0.27]);

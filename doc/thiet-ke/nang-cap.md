@@ -292,9 +292,9 @@ Mỗi binh chủng phe mình (bộ binh, xe jeep, xe tăng, trực thăng, máy 
 
 Cả năm binh chủng lên cấp 10: 92.500 hạt giống.
 
-**Trần cấp binh chủng theo vùng** (D-086, vùng 1 sửa theo D-237): cày bao nhiêu cũng không vượt trần, để đầu game không cày quá tay.
+**Trần cấp binh chủng theo vùng** (D-086, dời lên một nấc theo D-237, D-238): cày bao nhiêu cũng không vượt trần, để đầu game không cày quá tay.
 
-| Vùng | 1, 2, 3 | 4, 5 | 6, 7 | 8, 9 | 10, 11 | 12, 13 | 14, 15 | 16 tới 20 |
+| Vùng | 1 | 2, 3 | 4, 5 | 6, 7 | 8, 9 | 10, 11 | 12, 13 | 14 tới 20 |
 |---|---|---|---|---|---|---|---|---|
 | Trần | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 
@@ -308,7 +308,7 @@ Cả năm binh chủng lên cấp 10: 92.500 hạt giống.
 
 Đọc bảng: người chơi vừa phải chơi lại khoảng 3 lần mỗi màn ở các vùng chẵn, vùng lẻ không cần; người giỏi gần như không phải cày vì quét nhanh bản Khó; người chỉ chơi Dễ phải cày nhiều, đúng ý "không cày thì khó" (D-076). Ai chỉ lo vài binh chủng mình hay dùng thì cày ít hơn nhiều. Trần là mức tối đa, không phải mức bắt buộc: không chạm trần vẫn chơi được, chỉ vất vả hơn.
 
-Từ D-237 vùng 1 trần 3 (trước là 2), vùng 2 và 3 không tăng trần nữa, trần tăng lần kế ở vùng 4. Bảng trên tính theo trần cũ, chưa tính lại. Phần cày dời từ vùng 2 về vùng 1: lên cấp 3 một binh chủng tốn 2.300 hạt giống, cả năm binh chủng 11.500; vùng 1 có 10 màn (màn 1 tới 3 chỉ có bản Thường), thắng mỗi màn một lần ở mọi bản được 3.450, nên muốn cả năm binh chủng chạm trần thì phải thắng thêm chừng 55 lần bản Khó. Lo hai, ba binh chủng hay dùng thì 4.600 tới 6.900, gần như không phải cày.
+Từ D-237 và D-238 cả bảng trần dời lên một nấc so với D-086: vùng 1 trần 3 (trước là 2), vùng 2 và 3 trần 4, cứ hai vùng thêm 1, cấp 10 mở từ vùng 14 (trước là 16). Mỗi vùng mới vẫn có lần tăng trần như bảng cũ, chỉ cao hơn một cấp. Bảng "chơi lại bao nhiêu" ở trên tính theo trần cũ, chưa tính lại. Ở vùng 1: lên cấp 3 một binh chủng tốn 2.300 hạt giống, cả năm binh chủng 11.500; vùng 1 có 10 màn (màn 1 tới 3 chỉ có bản Thường), thắng mỗi màn một lần ở mọi bản được 3.450, nên muốn cả năm binh chủng chạm trần thì phải thắng thêm chừng 55 lần bản Khó. Lo hai, ba binh chủng hay dùng thì 4.600 tới 6.900, gần như không phải cày.
 
 ### Trong game (D-236)
 
@@ -453,5 +453,5 @@ Mỗi ngày hồi đủ khoảng 30 trận Thường, trong khi một trận th�
 
 - Cấp chỉ huy 43 tới 70 ngoài kỹ năng chưa có ô riêng (phần 4, I-879).
 - Kỹ năng: máy đánh chưa tính tới Phục kích, Đánh rồi lùi của người chơi (I-884); ô đặc trưng cho Thổ địa, Chân quen đường của vùng 2 trở đi chưa chọn.
-- Thăng hạng ở cấp 4 và 7 (D-077) chưa có trong game: trần vùng 1 là cấp 3, người chơi chỉ tới cấp 4 khi có vùng 4. Nhánh mẫu và số vẫn là đề xuất.
+- Thăng hạng ở cấp 4 và 7 (D-077) chưa có trong game: trần vùng 1 là cấp 3, người chơi tới cấp 4 ngay khi có vùng 2 (D-238), nên thăng hạng phải có cùng lúc với vùng 2; cấp 7 tới ở vùng 8. Nhánh mẫu và số vẫn là đề xuất.
 - Trợ lực khi kẹt: tạm chưa có (D-105), xét lại sau khi chơi thử.
