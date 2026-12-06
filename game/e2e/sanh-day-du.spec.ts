@@ -235,18 +235,18 @@ test('kỹ năng: bảng trước trận ghi Hành quân gấp; gọi kiến, b�
   expect(after.used).toEqual(['hanh-quan']);
 });
 
-// Cấp binh chủng bằng hạt giống (D-086, D-236): lên cấp trừ hạt giống, trần cấp 2 ở vùng 1; ván mới cộng 3% máu
-test('cấp binh chủng: kiến lên cấp 2 tốn 🌱 900, chạm trần vùng 1 thì khoá; vào màn 5 kiến 309 máu', async ({ page }) => {
+// Cấp binh chủng bằng hạt giống (D-086, D-236): lên cấp trừ hạt giống, trần cấp 3 ở vùng 1 (D-237); ván mới cộng 6% máu
+test('cấp binh chủng: kiến lên cấp 2 tốn 🌱 900, cấp 3 tốn 🌱 1.400, chạm trần vùng 1 thì khoá; vào màn 5 kiến 318 máu', async ({ page }) => {
   await openLobby(page);
   await page.evaluate(() => {
     localStorage.setItem('bay-thu-da-thang', JSON.stringify(['vung-1-man-1', 'vung-1-man-2', 'vung-1-man-3', 'vung-1-man-4']));
-    localStorage.setItem('bay-thu-hat-giong', '1000');
+    localStorage.setItem('bay-thu-hat-giong', '2400');
     for (const k of ['bay-thu-chi-huy', 'bay-thu-cap-binh-chung']) localStorage.removeItem(k);
     localStorage.setItem('bay-thu-man-dang-chon', 'vung-1-man-5');
     for (const k of Object.keys(localStorage)) if (k.startsWith('bay-thu-van-dang-choi')) localStorage.removeItem(k);
   });
   await openLobby(page);
-  expect((await L(page)).texts).toContain('🌱 1.000');
+  expect((await L(page)).texts).toContain('🌱 2.400');
   await tapLobby(page, 'tab-bay-thu');
   expect((await L(page)).texts).toContain('Cấp 1 ▲');
   await tapLobby(page, 'card-kien');
@@ -256,9 +256,12 @@ test('cấp binh chủng: kiến lên cấp 2 tốn 🌱 900, chạm trần vùn
   await allInside(page);
   await tapLobby(page, 'nang');
   await expect.poll(async () => (await L(page)).texts).toContain('Bộ binh: cấp 2 / 10');
+  expect(await page.evaluate(() => localStorage.getItem('bay-thu-hat-giong'))).toBe('1500');
+  await tapLobby(page, 'nang');
+  await expect.poll(async () => (await L(page)).texts).toContain('Bộ binh: cấp 3 / 10');
   s = await L(page);
   expect(s.texts).toContain('🌱 100');
-  expect(s.texts).toContain('🔒 Trần 2');
+  expect(s.texts).toContain('🔒 Trần 3');
   expect(await page.evaluate(() => localStorage.getItem('bay-thu-hat-giong'))).toBe('100');
   await tapLobby(page, 'nang'); // trần: không trừ thêm
   expect(await page.evaluate(() => localStorage.getItem('bay-thu-hat-giong'))).toBe('100');
@@ -267,5 +270,5 @@ test('cấp binh chủng: kiến lên cấp 2 tốn 🌱 900, chạm trần vùn
   await tapLobby(page, 'play');
   await tapLobby(page, 'go');
   await page.waitForFunction(() => (window as any).__game.scene.isActive('battle'));
-  expect(await page.evaluate(() => (window as any).__game.scene.getScene('battle').s.units.find((u: any) => u.sp === 'kien')?.hp)).toBe(309);
+  expect(await page.evaluate(() => (window as any).__game.scene.getScene('battle').s.units.find((u: any) => u.sp === 'kien')?.hp)).toBe(318);
 });

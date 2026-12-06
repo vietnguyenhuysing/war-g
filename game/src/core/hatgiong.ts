@@ -16,8 +16,8 @@ export const SEED_WIN: Record<string, number> = { thuong: 100, kho: 150, 'sieu-k
 /** Cấp thăng hạng (D-077): tới cấp này thì chọn nhánh. Nhánh chưa có trong game. */
 export const PROMOTE_AT = [4, 7];
 
-/** Trần cấp binh chủng ở vùng r (D-086): vùng 1 là 2, vùng 2 và 3 là 3, ..., vùng 14 và 15 là 9, vùng 16 trở đi là 10. */
-export const levelCap = (r: number): number => Math.min(LEVEL_MAX, Math.floor(Math.max(1, r) / 2) + 2);
+/** Trần cấp binh chủng ở vùng r (D-086, D-237): vùng 1, 2, 3 là 3; vùng 4 và 5 là 4, ..., vùng 14 và 15 là 9, vùng 16 trở đi là 10. Vùng 1 nâng từ 2 lên 3 (D-237). */
+export const levelCap = (r: number): number => Math.min(LEVEL_MAX, Math.max(3, Math.floor(Math.max(1, r) / 2) + 2));
 /** Phần máu và Công cộng thêm ở cấp lv. */
 export const bonusAt = (lv: number): number => Math.round(PER_LEVEL * (Math.max(1, lv) - 1) * 1000) / 1000;
 

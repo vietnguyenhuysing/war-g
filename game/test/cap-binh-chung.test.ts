@@ -22,8 +22,8 @@ describe('số của nhánh hạt giống (D-086)', () => {
     expect(sum).toBe(18500);
     expect(sum * KINDS.length).toBe(92500);
   });
-  it('trần theo vùng: vùng 1 là 2, vùng 2 và 3 là 3, ..., vùng 14 và 15 là 9, vùng 16 trở đi là 10', () => {
-    expect([1, 2, 3, 4, 5, 10, 11, 14, 15, 16, 20].map(levelCap)).toEqual([2, 3, 3, 4, 4, 7, 7, 9, 9, 10, 10]);
+  it('trần theo vùng (D-237): vùng 1, 2, 3 là 3, vùng 4 và 5 là 4, ..., vùng 14 và 15 là 9, vùng 16 trở đi là 10', () => {
+    expect([1, 2, 3, 4, 5, 10, 11, 14, 15, 16, 20].map(levelCap)).toEqual([3, 3, 3, 4, 4, 7, 7, 9, 9, 10, 10]);
   });
   it('mỗi cấp trên 1 cộng 3%: cấp 1 là 0, cấp 2 là 3%, cấp 10 là 27% (trần D-084)', () => {
     expect([1, 2, 5, 10].map(bonusAt)).toEqual([0, 0.03, 0.12, 0.27]);
@@ -40,7 +40,7 @@ describe('lên cấp (D-236)', () => {
     expect(levelUp('Bộ binh', 2)).toBe(2);
     expect(loadSeeds()).toBe(1100);
     expect(levelOf(loadLevels(), 'Bộ binh')).toBe(2);
-    expect(levelUp('Bộ binh', 2)).toBeNull(); // trần vùng 1 là cấp 2
+    expect(levelUp('Bộ binh', 2)).toBeNull(); // với trần cấp 2 thì dừng
     expect(canLevel(loadLevels(), 'Bộ binh', 1100, 2).why).toMatch(/Trần cấp 2/);
     expect(loadSeeds()).toBe(1100);
     expect(levelUp('Bộ binh', 3)).toBeNull(); // trần 3 nhưng thiếu 300
@@ -48,11 +48,11 @@ describe('lên cấp (D-236)', () => {
     expect(levelUp('Bộ binh', 3)).toBe(3);
     expect(loadSeeds()).toBe(0);
   });
-  it('vùng đã tới là vùng của màn đầu chưa thắng; hiện chỉ có vùng 1 nên trần là 2', () => {
+  it('vùng đã tới là vùng của màn đầu chưa thắng; hiện chỉ có vùng 1 nên trần là 3 (D-237)', () => {
     expect(reachRegion()).toBe(1);
     store.set('bay-thu-da-thang', JSON.stringify(STAGES.map(m => m.id)));
     expect(reachRegion()).toBe(1);
-    expect(levelCapNow()).toBe(2);
+    expect(levelCapNow()).toBe(3);
   });
 });
 

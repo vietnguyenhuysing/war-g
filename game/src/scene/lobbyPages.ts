@@ -332,7 +332,7 @@ function drawUpgrade(l: LobbyScene, s: Species, y: number) {
   const lines = [
     lv > 1 ? `Đang cộng: ${what} +${pct(bonusAt(lv))} cho mọi đội ${s.name.toLowerCase()}` : `Cấp 1: chưa cộng gì; mỗi cấp thêm ${what} +3%`,
     lv < LEVEL_MAX ? `Cấp kế: +${pct(bonusAt(lv + 1))}, giá 🌱 ${n(LEVEL_PRICE[lv + 1])}` : 'Đã cấp tối đa',
-    `Trần ở vùng ${reachRegion()}: cấp ${cap} (vùng 2, 3 trần 3; cứ hai vùng thêm 1)`,
+    `Trần vùng ${reachRegion()}: cấp ${cap}; từ vùng 4, hai vùng +1`,
     'Cấp 4 và 7: thăng hạng, chọn nhánh (chưa có trong game)',
     'Thắng máy được 🌱: Thường 100, Khó 150, Siêu khó 200; chơi lại màn cũ cũng được',
   ];
