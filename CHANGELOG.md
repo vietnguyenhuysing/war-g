@@ -66,6 +66,7 @@ Cách ghi: mỗi lần làm xong hoặc chốt một việc thì thêm dòng và
 - Bài thử cấp binh chủng: 9 bài cho giá, trần theo vùng, lên cấp, cộng vào trận (game/test/cap-binh-chung.test.ts); bài thử giao diện lên cấp kiến ở trang loài rồi vào màn 5 kiến 309 máu (D-236).
 - Bài thử trần theo vùng sửa theo bảng trần mới (D-238); bài thử giao diện nâng kiến hai lần (🌱 2.400 còn 100), chạm "🔒 Trần 3", vào màn 5 kiến 318 máu (D-237).
 - Công cụ tính hạt giống (tools/tinh-xu.js) dùng số trong game: Thường 100, Khó 150, Siêu khó 200, bảng trần mới, ba màn làm quen chỉ có bản Thường (D-236, D-238).
+- Công cụ tính hạt giống thử được giá lên cấp nhân lên: node tools/tinh-xu.js 5 tính số lần chơi lại khi giá gấp 5 (I-892).
 
 **Hình ảnh**
 - Trang Mock dải sự kiện (bản nháp chờ duyệt): dải màu xanh dương cho phe mình, xanh lá cho phe địch khi chuyển lượt, quân tới bất ngờ, kết thúc màn, và cảnh thắng màn 6 quân nhà bay vào bốn phía dội bom (I-863, I-865).
