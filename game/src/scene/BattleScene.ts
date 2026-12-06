@@ -5,7 +5,7 @@ import { AiAction, applyAction, nextAction } from '../core/ai';
 import { BUILDING, RULES, SIDE_NAME, Side, TERRAIN, other, speciesById } from '../core/data';
 import { DEFAULT_MAP, STAGES, TIERS, TIER_NAME, Tier, baseOf, hasTiers, isStandIn, markWon, newGame, nextStage, rememberStage, stageTier, starText, starsOf, tierOf, tierOpen, wonSet } from '../core/maps';
 import { MapDef, fogOf, guideNow, hintOf, rulesBrief } from '../core/mapdef';
-import { ART_FILES, HOUSE_SETS, HOUSE_TRY, HouseSet, ROOMS, TERRAIN_ART, lightOf, readHouseSet, roomOf } from './art';
+import { ART_FILES, HOUSE_SETS, HOUSE_TRY, HouseSet, ROOMS, TERRAIN_ART, UNIT_PNG, lightOf, readHouseSet, roomOf } from './art';
 import { SAVE_KEY, SAVE_VERSION, mapSig, peekSave, saveKeyOf } from './save';
 import {
   Approach, AttackResult, Building, State, Unit, approachTiles, attack, attackTargets, buildable, buildingAt, buy, canCapture, capture, clone, endTurn, entryPath,
@@ -124,7 +124,9 @@ export class BattleScene extends Phaser.Scene {
 
   /** Nạp gấp đôi cỡ ô để phóng to vẫn nét. */
   queueArt(key: string, file: string) {
-    if (!this.textures.exists(key)) this.load.svg(key, `${import.meta.env.BASE_URL}art/${file}.svg`, { width: TILE * 2, height: TILE * 2 });
+    if (this.textures.exists(key)) return;
+    if (UNIT_PNG.includes(file)) this.load.image(key, `${import.meta.env.BASE_URL}art/quan/${file}.png`); // hình quân chính thức (I-876)
+    else this.load.svg(key, `${import.meta.env.BASE_URL}art/${file}.svg`, { width: TILE * 2, height: TILE * 2 });
   }
 
   queueRoom(room: string | null) {

@@ -7,7 +7,7 @@ import { SIDE_NAME, Side, speciesById } from '../core/data';
 import { MapDef, rulesBrief } from '../core/mapdef';
 import { STAGES, TIERS, TIER_NAME, Tier, baseOf, hasTiers, isStandIn, lastStage, newGame, rememberStage, stageTier, starText, starsOf, tierOf, tierOpen, wonSet } from '../core/maps';
 import { buildingAt, canSee, sightOf } from '../core/rules';
-import { ART_FILES, HOUSE_KEY, HOUSE_SETS, HOUSE_SET_NAME, ROOMS, TERRAIN_ART, lightOf, readHouseSet, roomName, roomOf } from './art';
+import { ART_FILES, UNIT_PNG, HOUSE_KEY, HOUSE_SETS, HOUSE_SET_NAME, ROOMS, TERRAIN_ART, lightOf, readHouseSet, roomName, roomOf } from './art';
 import { ART_KEY, BattleScene, COLOR, EMOJI, FONT, H, MODE_KEY, TERRAIN_COLOR, W, txt } from './BattleScene';
 import { peekSave } from './save';
 import { Page, SAMPLE, TABBAR_H, chip, drawAd, drawBayThu, drawGift, drawQuests, drawShop, drawTabBar, drawToast, stamp, totalStars } from './lobbyPages';
@@ -52,7 +52,9 @@ export class LobbyScene extends Phaser.Scene {
   }
 
   queueArt(key: string, file: string) {
-    if (!this.textures.exists(key)) this.load.svg(key, `${import.meta.env.BASE_URL}art/${file}.svg`, { width: 176, height: 176 });
+    if (this.textures.exists(key)) return;
+    if (UNIT_PNG.includes(file)) this.load.image(key, `${import.meta.env.BASE_URL}art/quan/${file}.png`); // hình quân chính thức (I-876)
+    else this.load.svg(key, `${import.meta.env.BASE_URL}art/${file}.svg`, { width: 176, height: 176 });
   }
 
   queueRoom(room: string | null) {

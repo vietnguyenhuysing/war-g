@@ -11,6 +11,9 @@ export const ART_FILES = [
   'kien', 'chuot-cong', 'cho', 'soc', 'meo', 'gau-meo', 'vet', 'chim-se', 'bo-cau', 'ngong', 'gau-meo-dau-dan',
 ];
 
+/** Quân đã có hình vẽ chính thức (PNG 256 x 256 trong art/quan/, tách nền từ media/, I-876): dùng thay hình thử SVG cùng tên. */
+export const UNIT_PNG = ['kien', 'chuot-cong', 'cho', 'meo', 'gau-meo', 'vet', 'chim-se', 'bo-cau'];
+
 /** Bộ nhà để thử, cùng tên file với bộ đang dùng: 'thu' (I-849) lon sữa, hộp bánh quy, hũ gạo, đèn dầu trong art/nha-thu/;
  *  'tay' (I-851) biệt thự Đà Lạt: ca men, hộp bánh mì men, nồi gang men, ấm moka trong art/nha-tay/. */
 export const HOUSE_TRY = ['nha-nho', 'nha-to', 'nha-lon', 'nha-xang'];
