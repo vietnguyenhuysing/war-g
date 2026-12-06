@@ -17,10 +17,11 @@ beforeEach(() => {
 afterEach(() => { setBoost(null); delete (globalThis as { localStorage?: unknown }).localStorage; });
 
 describe('số của nhánh hạt giống (D-086)', () => {
-  it('giá lên cấp 2 tới 10 đúng bảng, tổng 18.500; cả năm binh chủng 92.500', () => {
+  it('giá lên cấp 2 tới 10 gấp ba bảng D-086 (D-239), tổng 55.500; cả năm binh chủng 277.500', () => {
     const sum = Object.values(LEVEL_PRICE).reduce((a, b) => a + b, 0);
-    expect(sum).toBe(18500);
-    expect(sum * KINDS.length).toBe(92500);
+    expect(sum).toBe(55500);
+    expect(sum * KINDS.length).toBe(277500);
+    expect([LEVEL_PRICE[2], LEVEL_PRICE[3], LEVEL_PRICE[10]]).toEqual([2700, 4200, 8100]);
   });
   it('trần theo vùng (D-238): vùng 1 là 3, vùng 2 và 3 là 4, ..., vùng 12 và 13 là 9, vùng 14 trở đi là 10', () => {
     expect([1, 2, 3, 4, 5, 10, 11, 12, 13, 14, 15, 20].map(levelCap)).toEqual([3, 4, 4, 5, 5, 8, 8, 9, 9, 10, 10, 10]);
@@ -35,16 +36,16 @@ describe('số của nhánh hạt giống (D-086)', () => {
 
 describe('lên cấp (D-236)', () => {
   it('chưa đủ hạt giống thì báo thiếu; đủ thì trừ đúng giá và lên cấp; chạm trần thì dừng', () => {
-    expect(canLevel({}, 'Bộ binh', 500, 2)).toMatchObject({ ok: false, cost: 900, why: 'Thiếu 🌱 400' });
-    addSeeds(2000);
+    expect(canLevel({}, 'Bộ binh', 500, 2)).toMatchObject({ ok: false, cost: 2700, why: 'Thiếu 🌱 2200' });
+    addSeeds(6000);
     expect(levelUp('Bộ binh', 2)).toBe(2);
-    expect(loadSeeds()).toBe(1100);
+    expect(loadSeeds()).toBe(3300);
     expect(levelOf(loadLevels(), 'Bộ binh')).toBe(2);
     expect(levelUp('Bộ binh', 2)).toBeNull(); // với trần cấp 2 thì dừng
-    expect(canLevel(loadLevels(), 'Bộ binh', 1100, 2).why).toMatch(/Trần cấp 2/);
-    expect(loadSeeds()).toBe(1100);
-    expect(levelUp('Bộ binh', 3)).toBeNull(); // trần 3 nhưng thiếu 300
-    addSeeds(300);
+    expect(canLevel(loadLevels(), 'Bộ binh', 3300, 2).why).toMatch(/Trần cấp 2/);
+    expect(loadSeeds()).toBe(3300);
+    expect(levelUp('Bộ binh', 3)).toBeNull(); // trần 3 nhưng thiếu 900
+    addSeeds(900);
     expect(levelUp('Bộ binh', 3)).toBe(3);
     expect(loadSeeds()).toBe(0);
   });

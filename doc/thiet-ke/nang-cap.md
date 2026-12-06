@@ -288,9 +288,10 @@ Mỗi binh chủng phe mình (bộ binh, xe jeep, xe tăng, trực thăng, máy 
 
 | Lên cấp | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | Tổng |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Hạt giống | 900 | 1.400 | 1.800 | 2.000 | 2.200 | 2.400 | 2.500 | 2.600 | 2.700 | 18.500 |
+| Hạt giống (D-086, cũ) | 900 | 1.400 | 1.800 | 2.000 | 2.200 | 2.400 | 2.500 | 2.600 | 2.700 | 18.500 |
+| Hạt giống (D-239, trong game) | 2.700 | 4.200 | 5.400 | 6.000 | 6.600 | 7.200 | 7.500 | 7.800 | 8.100 | 55.500 |
 
-Cả năm binh chủng lên cấp 10: 92.500 hạt giống.
+Cả năm binh chủng lên cấp 10: 277.500 hạt giống (giá gấp ba D-086 theo D-239; trước là 92.500).
 
 **Trần cấp binh chủng theo vùng** (D-086, dời lên một nấc theo D-237, D-238): cày bao nhiêu cũng không vượt trần, để đầu game không cày quá tay.
 
@@ -298,27 +299,28 @@ Cả năm binh chủng lên cấp 10: 92.500 hạt giống.
 |---|---|---|---|---|---|---|---|---|
 | Trần | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 
-**Muốn cả năm binh chủng chạm trần thì phải chơi lại bao nhiêu** (tính bằng tools/tinh-xu.js theo số trong game ngày 2026-12-06: hạt giống D-236, trần D-238; ba màn làm quen vùng 1 chỉ có bản Thường; chưa có quét nhanh). Mỗi ô là số lần chơi lại thêm mỗi màn của vùng, sau khi đã thắng mỗi màn một lần ở các bản người chơi thắng được; hạt giống dư mang sang vùng sau.
+**Muốn cả năm binh chủng chạm trần thì phải chơi lại bao nhiêu** (tính bằng tools/tinh-xu.js theo số trong game ngày 2026-12-06: hạt giống D-236, trần D-238, giá D-239; ba màn làm quen vùng 1 chỉ có bản Thường). Quét nhanh mở khi đã thắng bản Khó (D-240), nên người thắng được Khó chơi lại bằng quét nhanh, người chỉ thắng Thường phải đánh thật. Mỗi ô là số lần chơi lại thêm mỗi màn của vùng, sau khi đã thắng mỗi màn một lần ở các bản người chơi thắng được; hạt giống dư mang sang vùng sau. Số trong ngoặc là số ngày thể lực cho phần chơi lại (bản Thường 6, Khó 8, Siêu khó 10; hồi 240 mỗi ngày).
 
-| Vùng | Trần | Cần thêm cho 5 binh chủng | Chỉ thắng Thường, cày Thường (100) | Thắng Thường và Khó, cày Khó (150) | Thắng cả ba, cày Siêu khó (200) |
+| Vùng | Trần | Cần thêm cho 5 binh chủng | Chỉ thắng Thường, đánh lại Thường (100) | Thắng Thường và Khó, quét Khó (150) | Thắng cả ba, quét Siêu khó (200) |
 |---|---|---|---|---|---|
-| 1 (10 màn) | 3 | 11.500 | 10,5 | 6,3 | 4,1 |
-| 2 (7 màn) | 4 | 9.000 | 11,9 | 7,0 | 4,1 |
-| 4 | 5 | 10.000 | 8,0 | 3,3 | 0,5 |
-| 6 | 6 | 11.000 | 9,0 | 4,0 | 1,0 |
-| 8 | 7 | 12.000 | 8,0 | 3,3 | 0,5 |
-| 10 | 8 | 12.500 | 8,4 | 3,6 | 0,7 |
-| 12 | 9 | 13.000 | 7,4 | 3,1 | 0,5 |
-| 14 | 10 | 13.500 | 7,6 | 3,1 | 0,3 |
+| 1 (10 màn) | 3 | 34.500 | 33,5 (8,4 ngày) | 21,7 (7,2 ngày) | 15,6 (6,5 ngày) |
+| 2 (7 màn) | 4 | 27.000 | 37,6 (6,6 ngày) | 24,0 (5,6 ngày) | 17,0 (5,0 ngày) |
+| 4 | 5 | 30.000 | 28,0 (7,0 ngày) | 16,7 (5,6 ngày) | 10,5 (4,4 ngày) |
+| 6 | 6 | 33.000 | 31,0 (7,8 ngày) | 18,6 (6,2 ngày) | 12,0 (5,0 ngày) |
+| 8 | 7 | 36.000 | 28,0 (8,4 ngày) | 16,7 (6,7 ngày) | 10,5 (5,3 ngày) |
+| 10 | 8 | 37.500 | 29,3 (8,8 ngày) | 17,5 (7,0 ngày) | 11,1 (5,5 ngày) |
+| 12 | 9 | 39.000 | 26,0 (9,1 ngày) | 15,5 (7,2 ngày) | 9,8 (5,7 ngày) |
+| 14 | 10 | 40.500 | 26,9 (9,4 ngày) | 15,9 (7,4 ngày) | 9,9 (5,8 ngày) |
 | 3, 5, 7, 9, 11, 13, 15 tới 20 | không tăng | 0 | 0 | 0 | 0 |
-| Cả game: chơi lại thêm | | 92.500 | 766 lần | 355 lần | 110 lần |
-| Cả game: tổng lượt thắng | | | 1.013 | 846 | 845 |
+| Cả game: chơi lại thêm | | 277.500 | 2.616 lần (65 ngày) | 1.588 lần (53 ngày) | 1.035 lần (43 ngày) |
+| Cả game: tổng lượt thắng | | | 2.863 | 2.079 | 1.770 |
 
 Đọc bảng:
 
-- Từ vùng 4 trở đi nhịp giống bảng cũ của D-086: vùng tăng trần phải chơi lại khoảng 8 lần mỗi màn nếu chỉ thắng Thường, khoảng 3 lần nếu thắng thêm Khó, gần như không nếu thắng cả ba; vùng không tăng trần thì không cần. Đúng ý "không cày thì khó" (D-076).
-- Vùng 1 và 2 nặng nhất cả game. Vùng 1 trần nhảy hai cấp (1 lên 3, D-237), vùng 2 chỉ có 7 màn mà trần lại tăng. Người chỉ thắng Thường phải chơi lại 10 tới 12 lần mỗi màn, người thắng cả ba cũng 4 lần. Trước D-237 (trần vùng 1 là 2) vùng 1 chỉ cần 4.500: chỉ thắng Thường chơi lại 35 lần, thắng cả ba 6 lần. Cày dồn vào đầu game là chỗ cần xem lại (I-891).
-- Trần là mức tối đa, không phải mức bắt buộc: không chạm trần vẫn chơi được, chỉ vất vả hơn. Lo hai, ba binh chủng hay dùng thì vùng 1 cần 4.600 tới 6.900: chỉ thắng Thường thì chơi lại 36 tới 59 lần, thắng thêm Khó thì 17 tới 33 lần, thắng cả ba thì 6 tới 18 lần.
+- Vùng tăng trần nào cũng cần khoảng một tuần thể lực nếu muốn cả năm binh chủng chạm trần; vùng không tăng trần thì không cần chơi lại. Thể lực là thứ giữ nhịp, không phải số lần đánh.
+- Người thắng được bản Khó quét nhanh nên gần như không tốn giờ đánh; người chỉ thắng Thường phải đánh thật 26 tới 38 lần mỗi màn, khoảng 40 giờ đánh mỗi vùng tăng trần nếu một trận 8 phút. Đây là cái giá của "không cày thì khó" (D-076): muốn đỡ cày thì thắng bản Khó để mở quét nhanh.
+- Vùng 1 và 2 vẫn nặng nhất tính theo mỗi màn: vùng 1 trần nhảy hai cấp, vùng 2 chỉ có 7 màn (I-891).
+- Trần là mức tối đa, không phải mức bắt buộc: không chạm trần vẫn chơi được, chỉ vất vả hơn. Lo hai, ba binh chủng hay dùng thì vùng 1 cần 13.800 tới 20.700.
 
 Bảng trần dời lên một nấc so với D-086 (D-237, D-238): vùng 1 trần 3 (trước là 2), vùng 2 và 3 trần 4, cứ hai vùng thêm 1, cấp 10 mở từ vùng 14 (trước là 16). Mỗi vùng mới vẫn có lần tăng trần như bảng cũ, chỉ cao hơn một cấp.
 
@@ -436,7 +438,7 @@ Trước khi vào màn, màn hình chuẩn bị hiện "Địch cấp 4, bầy c
 
 ## 8. Quét nhanh và thể lực
 
-- **Quét nhanh** chỉ khi màn đã đủ 3 sao, tức đã thắng bản Khó (I-550): nhận phần thưởng chơi lại mà không cần đánh. Bản Khó nên cho nhiều hạt giống nhất để quét nhanh đáng giá.
+- **Quét nhanh** mở khi đã thắng bản Khó của màn, không cần thắng Siêu khó (D-240; trước đây cần đủ 3 sao, I-550): nhận phần thưởng chơi lại mà không cần đánh. Quét nhận hạt giống và tốn thể lực như bản cao nhất đã thắng: đã thắng Khó thì 150 hạt giống, 8 thể lực; đã thắng Siêu khó thì 200, 10. Thắng Siêu khó vẫn có lợi vì mỗi lần quét được nhiều hơn. Ba màn làm quen vẫn không quét (D-095). Quét nhanh chưa có trong game.
 - **Thể lực** (D-089): mỗi lần chơi đều tốn, cả đánh thật lẫn quét nhanh. Số đã chốt (D-090), học từ các game ở trang [Game mobile](../tham-khao-mobile.md) phần 6:
 
 | | Số |
@@ -444,7 +446,7 @@ Trước khi vào màn, màn hình chuẩn bị hiện "Địch cấp 4, bầy c
 | Hồi | 1 điểm mỗi 6 phút (240 mỗi ngày) |
 | Tối đa | 100, cộng 1 mỗi cấp bảng sao (170 ở cấp 70) |
 | Lên cấp bảng sao | hồi đầy |
-| Mỗi trận | Dễ 6, Thường 8, Khó 10; quét nhanh 10 |
+| Mỗi trận | Dễ 6, Thường 8, Khó 10 (nay là Thường, Khó, Siêu khó theo D-183); quét nhanh như bản cao nhất đã thắng (D-240) |
 | Thua hoặc bỏ giữa trận | trả lại hết, trừ 1 điểm |
 | Màn 1 và 2 vùng 1 | không tốn |
 

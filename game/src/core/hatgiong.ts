@@ -7,8 +7,8 @@ import { Boost } from './data';
 export const LEVEL_MAX = 10;
 /** Phần máu và Công cộng thêm mỗi cấp trên 1. */
 export const PER_LEVEL = 0.03;
-/** Giá lên cấp n (n = 2 tới 10), bằng hạt giống (D-086). Giá cấp 4 và 7 đã gồm thăng hạng. */
-export const LEVEL_PRICE: Record<number, number> = { 2: 900, 3: 1400, 4: 1800, 5: 2000, 6: 2200, 7: 2400, 8: 2500, 9: 2600, 10: 2700 };
+/** Giá lên cấp n (n = 2 tới 10), bằng hạt giống: gấp ba bảng D-086 (D-239). Giá cấp 4 và 7 đã gồm thăng hạng. */
+export const LEVEL_PRICE: Record<number, number> = { 2: 2700, 3: 4200, 4: 5400, 5: 6000, 6: 6600, 7: 7200, 8: 7500, 9: 7800, 10: 8100 };
 /** Năm binh chủng phe mình có cấp. */
 export const KINDS = ['Bộ binh', 'Xe jeep', 'Xe tăng', 'Trực thăng', 'Máy bay vận chuyển'] as const;
 /** Hạt giống mỗi lần thắng máy, lần đầu hay chơi lại như nhau (D-086; ba bản nay là Thường, Khó, Siêu khó theo D-183). */

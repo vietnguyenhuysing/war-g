@@ -80,6 +80,8 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Cấp chỉ huy (cấp bảng sao) tối đa 70, giá mỗi cấp 2, 6, 9, 12, 15, 19 theo dải; tầng 2 mở hết ở cấp 42 (D-234) | D-085 |
 | Hạt giống mỗi lần thắng Dễ 100, Thường 150, Khó 200; cấp binh chủng 2 tới 10 tốn tổng 18.500 hạt giống, đã gồm thăng hạng; trần cấp binh chủng theo vùng, cấp 10 từ vùng 16 | D-086 |
 | Cấp binh chủng chạy thật: thắng máy nhận hạt giống (Thường 100, Khó 150, Siêu khó 200), nâng ở trang loài, +3% máu và Công mỗi cấp, trần vùng 1 là cấp 3, vùng 2 và 3 là 4, cứ hai vùng thêm 1, cấp 10 từ vùng 14; thăng hạng chưa có | D-236, D-237, D-238 |
+| Giá lên cấp binh chủng gấp ba D-086: cấp 2 là 2.700, cấp 3 là 4.200, tới cấp 10 tốn 55.500 mỗi binh chủng | D-239 |
+| Quét nhanh mở khi đã thắng bản Khó, nhận và tốn thể lực như bản cao nhất đã thắng; chưa có trong game | D-240 |
 | Danh sách 23 ô của bảng sao, mỗi ô hai tầng, nâng đầy 385 sao; các ô không làm | D-087 |
 | Ô giảm lương thực gọi quân theo từng binh chủng (tối đa −10%), thay ô chung; bảng sao thành 27 ô, nâng đầy 399 sao | D-088 |
 | Có thể lực, mỗi lần chơi đều tốn | D-089 |

@@ -20,6 +20,8 @@ Cách ghi: mỗi lần làm xong hoặc chốt một việc thì thêm dòng và
 - Cấp binh chủng chạy thật: thắng máy nhận hạt giống (bản Thường 100, Khó 150, Siêu khó 200, chơi lại vẫn nhận); mỗi binh chủng phe mình lên cấp bằng hạt giống (cấp 2 giá 900), mỗi cấp +3% máu và Công cả đội (bồ câu chỉ máu). Trần theo vùng: vùng 1 tới cấp 2. Có tác dụng từ màn 3, cộng chung với bảng sao (D-236, I-887).
 - Trần cấp binh chủng ở vùng 1 nâng từ cấp 2 lên cấp 3: mỗi binh chủng lên được hai cấp (900 rồi 1.400 hạt giống), tới +6% máu và Công (D-237, I-889).
 - Cả bảng trần cấp binh chủng dời lên một nấc để vùng nào cũng có thêm cấp để lên: vùng 2, 3 trần 4, vùng 4, 5 trần 5, rồi cứ hai vùng thêm 1; cấp 10 mở từ vùng 14 (trước là vùng 16) (D-238, I-890).
+- Giá lên cấp binh chủng gấp ba: cấp 2 là 🌱 2.700 (trước 900), cấp 3 là 🌱 4.200 (trước 1.400), tới cấp 10 tốn 55.500 mỗi binh chủng; hạt giống mỗi lần thắng giữ nguyên (D-239, I-892).
+- Chốt quét nhanh mở khi đã thắng bản Khó của màn, không cần Siêu khó; quét nhận và tốn thể lực như bản cao nhất đã thắng. Quét nhanh chưa có trong game (D-240, I-893).
 
 **Máy đánh**
 - Máy chấm điểm "rẻ, mạnh" khi gọi quân theo một giá chuẩn cố định, để đổi giá vẹt nhỏ không làm đổi cách gọi quân ở các màn (D-218).
@@ -67,6 +69,7 @@ Cách ghi: mỗi lần làm xong hoặc chốt một việc thì thêm dòng và
 - Bài thử trần theo vùng sửa theo bảng trần mới (D-238); bài thử giao diện nâng kiến hai lần (🌱 2.400 còn 100), chạm "🔒 Trần 3", vào màn 5 kiến 318 máu (D-237).
 - Công cụ tính hạt giống (tools/tinh-xu.js) dùng số trong game: Thường 100, Khó 150, Siêu khó 200, bảng trần mới, ba màn làm quen chỉ có bản Thường (D-236, D-238).
 - Công cụ tính hạt giống thử được giá lên cấp nhân lên: node tools/tinh-xu.js 5 tính số lần chơi lại khi giá gấp 5 (I-892).
+- Công cụ tính hạt giống (tools/tinh-xu.js) theo giá mới, tính người thắng Khó chơi lại bằng quét nhanh, và số ngày thể lực cho phần chơi lại (D-239, D-240).
 
 **Hình ảnh**
 - Trang Mock dải sự kiện (bản nháp chờ duyệt): dải màu xanh dương cho phe mình, xanh lá cho phe địch khi chuyển lượt, quân tới bất ngờ, kết thúc màn, và cảnh thắng màn 6 quân nhà bay vào bốn phía dội bom (I-863, I-865).
@@ -80,6 +83,7 @@ Cách ghi: mỗi lần làm xong hoặc chốt một việc thì thêm dòng và
 - Trang Nâng cấp: mục "Kỹ năng trong trận" ghi cách chọn mang, nút ✨ và luật chi tiết 14 kỹ năng (D-235).
 - Trang Nâng cấp, phần 5: mục "Trong game" của cấp binh chủng; D-086 ghi chuyển số hạt giống sang ba bản Thường, Khó, Siêu khó (D-236).
 - Trang Nâng cấp, phần 5: tính lại bảng số lần chơi lại để cả năm binh chủng chạm trần theo từng vùng; vùng 1 và 2 nặng nhất (chỉ thắng Thường phải chơi lại 10 tới 12 lần mỗi màn), ghi ý tưởng I-891 để bớt cày đầu game.
+- Trang Nâng cấp: bảng giá lên cấp mới, bảng số lần chơi lại tính lại theo giá gấp ba và quét nhanh từ bản Khó (vùng tăng trần nào cũng khoảng một tuần thể lực), luật quét nhanh ở phần 8 (D-239, D-240).
 
 
 ## 2026-12-04
