@@ -197,7 +197,17 @@ test('kỹ năng: bảng trước trận ghi Hành quân gấp; gọi kiến, b�
   });
   await openLobby(page);
   await tapLobby(page, 'play');
-  expect((await L(page)).texts).toContain('✨ Kỹ năng: Hành quân gấp  ›');
+  expect((await L(page)).texts).toContain('★ Hành quân gấp');
+  // Đổi kỹ năng trực tiếp ngay trong bảng trước trận, không văng sang tab Bầy thú
+  await tapLobby(page, 'brief-ky-nang');
+  expect((await L(page)).mode).toBe('brief-skills');
+  await allInside(page);
+  await tapLobby(page, 'chon-ky-nang-hanh-quan'); // bỏ ra
+  expect((await L(page)).texts).toContain('+ Chọn kỹ năng');
+  await tapLobby(page, 'chon-ky-nang-hanh-quan'); // mang lại
+  await tapLobby(page, 'brief-skills-close');
+  expect((await L(page)).mode).toBe('brief');
+  expect((await L(page)).texts).toContain('★ Hành quân gấp');
   await tapLobby(page, 'go');
   await page.waitForFunction(() => (window as any).__game.scene.isActive('battle'));
   await settle(page);
@@ -311,4 +321,40 @@ test('thể lực và quét nhanh: quét ×5 màn 4 được 🌱 750 tốn ⚡4
   await page.waitForFunction(() => (window as any).__game.scene.isActive('battle'));
   expect(await page.evaluate(() => (window as any).__game.scene.getScene('battle').s.theLuc)).toBe(6);
   expect(await v()).toBe(44);
+});
+
+test('thẻ giấy note mở bảng trước trận, chạm thú trên thảm hiện thoại, sổ tay Ngoài vườn xem chỉ số và khắc tinh của địch', async ({ page }) => {
+  await withProgress(page, ['vung-1-man-1', 'vung-1-man-2', 'vung-1-man-3', 'vung-1-man-4']); // tới màn 5: đã gặp Chuột, Sóc, Gấu mèo; chưa gặp Chim sẻ (màn 6)
+  // Chạm thú trên thảm hiện câu thoại tính cách của quân đứng đầu màn 5
+  await tapLobby(page, 'squad-0');
+  let s = await L(page);
+  expect(s.texts.some(t => t.includes(': "')) || s.toast).toBe(true);
+  await allInside(page);
+  // Chạm thẻ giấy note mở thẳng bảng trước trận
+  await tapLobby(page, 'card-brief');
+  expect((await L(page)).mode).toBe('brief');
+  await tapLobby(page, 'brief-close');
+  expect((await L(page)).mode).toBe('home');
+  // Sổ tay Ngoài vườn trong Bầy thú
+  await tapLobby(page, 'tab-bay-thu');
+  await tapLobby(page, 'bt-dich');
+  s = await L(page);
+  for (const t of ['Chuột', 'Sóc', 'Gấu mèo', '🔒 Màn 6', '🔒 Màn 10']) expect(s.texts, t).toContain(t);
+  await allInside(page);
+  await tapLobby(page, 'card-chim-se'); // chưa gặp ở màn 5
+  expect((await L(page)).detail).toBeNull();
+  expect((await L(page)).toast).toBe(true);
+  await tapLobby(page, 'card-gau-meo');
+  s = await L(page);
+  expect(s.detail).toBe('gau-meo');
+  expect(s.texts).toContain('4 con × 100');
+  expect(s.texts.some(t => t.includes('Khắc tinh bên bạn: Vẹt nhỏ'))).toBe(true);
+  expect(s.rects['dt-cuong-hoa'], 'quân địch không có tab Cường hoá').toBeFalsy();
+  await allInside(page);
+  await tapLobby(page, 'dt-khac-che');
+  s = await L(page);
+  expect(s.texts).toContain('Gấu mèo đánh ai');
+  expect(s.texts).toContain('Ai đánh gấu mèo');
+  expect(s.texts).toContain('130%'); // Vẹt nhỏ khắc xe tăng Gấu mèo
+  await allInside(page);
 });

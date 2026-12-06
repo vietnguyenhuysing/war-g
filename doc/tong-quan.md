@@ -139,8 +139,8 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Bảng luật khi vào màn chỉ có Thắng khi, Thua khi; không báo trước địch tới thêm, để địch xuất hiện bất ngờ. Câu nhắc đầu vòng cũng không báo trước (trừ màn 3), chỉ nhắc cách đối phó khi địch vừa tới | D-192 (bỏ một phần D-168), D-193 |
 | Mở game là vào sảnh: thẻ màn sắp chơi, nút to Chơi tiếp (có ván dở thì Đánh tiếp), Chọn màn, Cài đặt (hình thử, chơi với máy hay hai người); nền là phòng của màn sắp chơi; trong trận menu ⋯ có Về sảnh | D-191 |
 | Màn 1, 2, 3 vùng 1 chơi được; chọn màn ở sảnh (trước ở menu ⋯), mỗi màn một ván lưu, thắng thì sang màn sau | D-134, D-191 |
-| Bảng trước trận: bấm Chơi tiếp (không có ván dở) hoặc chạm một màn thì hiện hình nhỏ bản đồ, Thắng khi, Thua khi, chọn độ khó, địch đang chờ, nút Vào trận | D-212 |
-| Sảnh đầy đủ: thanh trên (xu là số mẫu; hạt giống thật từ D-236, thể lực thật từ D-241), thanh vùng mở danh sách màn, nút ⚙, nút nổi quà và quảng cáo (mẫu), thanh tab Bầy thú (loài, chỉ số, khắc chế thật; cấp loài mẫu; bảng sao thật từ D-234), Đi, Nhiệm vụ và Shop (mẫu) | D-224 |
+| Bảng trước trận: bấm Chơi tiếp (không có ván dở), chạm thẻ giấy note ở sảnh hoặc chạm một màn thì hiện bảng giấy kem trượt lên: hình nhỏ bản đồ, Thắng khi, Thua khi, chọn độ khó kèm thưởng 🌱, địch đang chờ, khe Kỹ năng đổi ngay tại chỗ, Quét nhanh, nút Vào trận | D-212, D-241, D-242 |
+| Sảnh đầy đủ đồng bộ giấy kem & viền mực: thanh trên (xu là số mẫu; hạt giống thật từ D-236, thể lực thật từ D-241), thanh vùng mở sơ đồ màn theo phòng, nút ⚙, thẻ giấy note, chạm thú trên thảm hiện thoại, nút Đánh tiếp xanh lam khi có ván dở, nút nổi quà và quảng cáo (mẫu), thanh tab nền kem đế vàng gồm Bầy thú (Đội nhà, Sổ tay Ngoài vườn, Bảng sao thật từ D-234), Đi, Nhiệm vụ và Shop (mẫu) | D-224, D-242 |
 | Quân vào trận muộn (ví dụ sóc tới từ vòng 3 ở màn 3), đặt bằng công cụ vẽ bản đồ; lượt vừa tới chỉ đi vào chỗ đứng, vòng sau mới đi và đánh | D-135, D-194 |
 | Màn thủ giữ một nhà chỉ định (màn 6: nhà to ở ô (5, 13)); máy chỉ gọi chim sẻ từ vòng 3 ở màn 6 | D-169, D-170 |
 | Công cụ vẽ bản đồ hỏi trước khi lưu đè bản đồ đã bị sửa ở chỗ khác | D-171 |
