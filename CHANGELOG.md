@@ -22,6 +22,8 @@ Cách ghi: mỗi lần làm xong hoặc chốt một việc thì thêm dòng và
 - Cả bảng trần cấp binh chủng dời lên một nấc để vùng nào cũng có thêm cấp để lên: vùng 2, 3 trần 4, vùng 4, 5 trần 5, rồi cứ hai vùng thêm 1; cấp 10 mở từ vùng 14 (trước là vùng 16) (D-238, I-890).
 - Giá lên cấp binh chủng gấp ba: cấp 2 là 🌱 2.700 (trước 900), cấp 3 là 🌱 4.200 (trước 1.400), tới cấp 10 tốn 55.500 mỗi binh chủng; hạt giống mỗi lần thắng giữ nguyên (D-239, I-892).
 - Chốt quét nhanh mở khi đã thắng bản Khó của màn, không cần Siêu khó; quét nhận và tốn thể lực như bản cao nhất đã thắng. Quét nhanh chưa có trong game (D-240, I-893).
+- Thể lực chạy thật: mỗi ván mới với máy tốn ⚡ (bản Thường 6, Khó 8, Siêu khó 10; màn 1, 2 không tốn), không đủ thì không vào trận; thua, hoà hoặc bỏ ván được trả lại trừ 1; hồi 1 điểm mỗi 6 phút, tối đa 100 cộng cấp chỉ huy, lên cấp chỉ huy hồi đầy (D-241, I-894).
+- Quét nhanh chạy thật: màn đã thắng bản Khó quét được ×1 hoặc ×5 ở bảng trước trận, nhận hạt giống và tốn thể lực như bản cao nhất đã thắng (Khó 🌱 150 và ⚡ 8, Siêu khó 🌱 200 và ⚡ 10) (D-240, D-241).
 
 **Máy đánh**
 - Máy chấm điểm "rẻ, mạnh" khi gọi quân theo một giá chuẩn cố định, để đổi giá vẹt nhỏ không làm đổi cách gọi quân ở các màn (D-218).
@@ -44,6 +46,7 @@ Cách ghi: mỗi lần làm xong hoặc chốt một việc thì thêm dòng và
 - Trong trận: nút ✨ cạnh ⚠ mở bảng kỹ năng (sáng tím khi còn kỹ năng dùng được); kỹ năng chủ động có nút Dùng, đã dùng hoặc chưa dùng được thì ghi lý do; chọn đội bằng viền tím cho Hành quân gấp, Đổi chỗ; xe jeep đánh xong hiện ô xanh để lùi; nhà nhỏ mở bảng gọi quân "✨ Trạm tiền tiêu"; đòn phục kích ghi "Phục kích!". Dùng kỹ năng hoàn tác được (D-235).
 - Hạt giống ở thanh trên sảnh và tab Bầy thú là số thật; thẻ loài ghi cấp thật, ▲ khi lên cấp được; trang loài có nút Nâng (giá 🌱, "🔒 Trần 2" khi chạm trần) và thẻ Cường hoá ghi 10 chấm cấp, số đang cộng, giá cấp kế, trần của vùng; bảng thắng ghi "🌱 +150 hạt giống" (D-236).
 - Chạm trần ở vùng 1 nay nút Nâng ghi "🔒 Trần 3"; thẻ Cường hoá ghi gọn "Trần vùng 1: cấp 3; cứ hai vùng +1, tối đa 10" (D-237, D-238).
+- Thanh trên sảnh hiện thể lực thật "⚡ 50/105"; thẻ màn ghi "tốn ⚡6" hoặc "không tốn ⚡"; nút "▶ Vào trận ⚡6"; hai nút vàng "⚡ Quét nhanh ×1", "×5" ghi sẵn hạt giống nhận và thể lực tốn; câu báo thiếu thể lực kèm giờ hồi điểm kế; bảng thua ghi "⚡ +5 thể lực trả lại" (D-241).
 
 **Màn chơi**
 - Màn 6: máy gọi 2 quân rẻ (chủ yếu chuột) mỗi lượt và gọi đều tới hết ván, dồn sức chiếm nhà phải giữ; trước đây chỉ gọi 1 quân nên dư tiền, quân chết dần. Thường gọi từ vòng 4, Khó từ vòng 5, Siêu khó từ vòng 6 (D-221, I-864).
@@ -70,6 +73,7 @@ Cách ghi: mỗi lần làm xong hoặc chốt một việc thì thêm dòng và
 - Công cụ tính hạt giống (tools/tinh-xu.js) dùng số trong game: Thường 100, Khó 150, Siêu khó 200, bảng trần mới, ba màn làm quen chỉ có bản Thường (D-236, D-238).
 - Công cụ tính hạt giống thử được giá lên cấp nhân lên: node tools/tinh-xu.js 5 tính số lần chơi lại khi giá gấp 5 (I-892).
 - Công cụ tính hạt giống (tools/tinh-xu.js) theo giá mới, tính người thắng Khó chơi lại bằng quét nhanh, và số ngày thể lực cho phần chơi lại (D-239, D-240).
+- Bài thử thể lực và quét nhanh: 9 bài cho giá, hồi, trả lại, hồi đầy, quét (game/test/the-luc.test.ts); bài thử giao diện quét ×5 màn 4, thiếu thể lực thì ở lại sảnh, vào trận trừ ⚡6 (D-241).
 
 **Hình ảnh**
 - Trang Mock dải sự kiện (bản nháp chờ duyệt): dải màu xanh dương cho phe mình, xanh lá cho phe địch khi chuyển lượt, quân tới bất ngờ, kết thúc màn, và cảnh thắng màn 6 quân nhà bay vào bốn phía dội bom (I-863, I-865).
@@ -84,6 +88,7 @@ Cách ghi: mỗi lần làm xong hoặc chốt một việc thì thêm dòng và
 - Trang Nâng cấp, phần 5: mục "Trong game" của cấp binh chủng; D-086 ghi chuyển số hạt giống sang ba bản Thường, Khó, Siêu khó (D-236).
 - Trang Nâng cấp, phần 5: tính lại bảng số lần chơi lại để cả năm binh chủng chạm trần theo từng vùng; vùng 1 và 2 nặng nhất (chỉ thắng Thường phải chơi lại 10 tới 12 lần mỗi màn), ghi ý tưởng I-891 để bớt cày đầu game.
 - Trang Nâng cấp: bảng giá lên cấp mới, bảng số lần chơi lại tính lại theo giá gấp ba và quét nhanh từ bản Khó (vùng tăng trần nào cũng khoảng một tuần thể lực), luật quét nhanh ở phần 8 (D-239, D-240).
+- Trang Nâng cấp, phần 8: mục "Trong game" của thể lực và quét nhanh (D-241).
 
 
 ## 2026-12-04

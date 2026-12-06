@@ -438,7 +438,7 @@ Trước khi vào màn, màn hình chuẩn bị hiện "Địch cấp 4, bầy c
 
 ## 8. Quét nhanh và thể lực
 
-- **Quét nhanh** mở khi đã thắng bản Khó của màn, không cần thắng Siêu khó (D-240; trước đây cần đủ 3 sao, I-550): nhận phần thưởng chơi lại mà không cần đánh. Quét nhận hạt giống và tốn thể lực như bản cao nhất đã thắng: đã thắng Khó thì 150 hạt giống, 8 thể lực; đã thắng Siêu khó thì 200, 10. Thắng Siêu khó vẫn có lợi vì mỗi lần quét được nhiều hơn. Ba màn làm quen vẫn không quét (D-095). Quét nhanh chưa có trong game.
+- **Quét nhanh** mở khi đã thắng bản Khó của màn, không cần thắng Siêu khó (D-240; trước đây cần đủ 3 sao, I-550): nhận phần thưởng chơi lại mà không cần đánh. Quét nhận hạt giống và tốn thể lực như bản cao nhất đã thắng: đã thắng Khó thì 150 hạt giống, 8 thể lực; đã thắng Siêu khó thì 200, 10. Thắng Siêu khó vẫn có lợi vì mỗi lần quét được nhiều hơn. Ba màn làm quen vẫn không quét (D-095). Có trong game từ D-241.
 - **Thể lực** (D-089): mỗi lần chơi đều tốn, cả đánh thật lẫn quét nhanh. Số đã chốt (D-090), học từ các game ở trang [Game mobile](../tham-khao-mobile.md) phần 6:
 
 | | Số |
@@ -451,6 +451,18 @@ Trước khi vào màn, màn hình chuẩn bị hiện "Địch cấp 4, bầy c
 | Màn 1 và 2 vùng 1 | không tốn |
 
 Mỗi ngày hồi đủ khoảng 30 trận Thường, trong khi một trận thật mất 5 đến 15 phút, nên đánh thật gần như không bị chặn; cái bị chặn chủ yếu là quét nhanh. Người thắng Dễ và Thường cả game đánh khoảng 800 trận, tốn khoảng 6.000 điểm, tức khoảng 25 ngày hồi.
+### Trong game (D-241)
+
+Thể lực và quét nhanh chạy thật từ ngày 2026-12-06.
+
+- **Mỗi ván mới với máy:** bản Thường 6, Khó 8, Siêu khó 10 (số D-090 chuyển theo ba bản mới của D-183, như hạt giống). Màn 1, 2 vùng 1 không tốn; màn 3 tốn như bản Thường. Chơi hai người chung máy không tốn. Mở lại ván dở không tốn thêm.
+- **Trừ lúc nào:** lúc ván mới được dựng (nút Vào trận ở bảng trước trận, Ván mới, Chơi lại, Màn sau ở bảng thắng). Không đủ thì không vào: sảnh báo "Không đủ thể lực: cần ⚡6, đang có ⚡3. Hồi 1 điểm mỗi 6 phút; điểm kế hồi sau 3:59.", bảng thắng thua báo ngay trên nút.
+- **Trả lại:** thua hoặc hoà với máy, hoặc bỏ ván đang chơi (Ván mới giữa trận): trả lại số đã trả trừ 1 điểm. Bảng thua ghi "⚡ +5 thể lực trả lại". Về sảnh giữa trận thì ván được lưu, không trả lại.
+- **Hồi và tối đa:** 1 điểm mỗi 6 phút, tối đa 100 cộng cấp chỉ huy (cấp 5 là 105). Lên cấp chỉ huy thì hồi đầy. Thể lực trả lại được vượt mức tối đa, nhưng trên mức tối đa thì không hồi thêm. Người mới bắt đầu đầy.
+- **Quét nhanh:** ở bảng trước trận của màn đã thắng bản Khó có hai nút "⚡ Quét nhanh ×1" và "×5", ghi sẵn hạt giống nhận và thể lực tốn (ví dụ "🌱 +750 · ⚡ −40"). Nhận và tốn theo bản cao nhất đã thắng, bản đang chọn ở hàng Độ khó không ảnh hưởng. Không đủ thể lực cho cả năm lần thì không quét lần nào. Màn chưa thắng Khó ghi "⚡ Quét nhanh: thắng bản Khó của màn này để mở".
+- **Hiện ở đâu:** thanh trên sảnh "⚡ 50/105"; thẻ màn "tốn ⚡6" hoặc "không tốn ⚡"; nút "▶ Vào trận ⚡6".
+- **Dữ liệu:** code ở game/src/core/theluc.ts; lưu trong máy ở khoá bay-thu-the-luc (số đang có và mốc thời gian để tính phần hồi).
+
 - **Bản Khó tối đa 3 lần mỗi ngày** (I-543): bỏ, vì bản Khó không còn nguyên liệu hiếm và thể lực đã giữ nhịp.
 - **Cứu trợ khi kẹt** (D-093): thua cùng một màn 3 lần thì màn hình thua hiện gợi ý miễn phí (binh chủng nên nâng, màn nên cày, kỹ năng nên mang). **Tạm thời chưa có trợ lực** (D-105), thêm sau khi chơi thử. Hướng đã bàn (D-093): riêng bản Dễ có **trợ lực** cho lần đánh sau (ví dụ địch thấp hơn 1 cấp hoặc thêm lương thực đầu trận), bật bằng cách **xem một quảng cáo tự nguyện**, mỗi ngày có 1 lần bật miễn phí để người không xem được quảng cáo vẫn không bị khoá. Bản Thường, bản Khó không có trợ lực. Độ khó không bao giờ được thiết kế để ép xem quảng cáo.
 

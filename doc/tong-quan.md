@@ -81,7 +81,8 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Hạt giống mỗi lần thắng Dễ 100, Thường 150, Khó 200; cấp binh chủng 2 tới 10 tốn tổng 18.500 hạt giống, đã gồm thăng hạng; trần cấp binh chủng theo vùng, cấp 10 từ vùng 16 | D-086 |
 | Cấp binh chủng chạy thật: thắng máy nhận hạt giống (Thường 100, Khó 150, Siêu khó 200), nâng ở trang loài, +3% máu và Công mỗi cấp, trần vùng 1 là cấp 3, vùng 2 và 3 là 4, cứ hai vùng thêm 1, cấp 10 từ vùng 14; thăng hạng chưa có | D-236, D-237, D-238 |
 | Giá lên cấp binh chủng gấp ba D-086: cấp 2 là 2.700, cấp 3 là 4.200, tới cấp 10 tốn 55.500 mỗi binh chủng | D-239 |
-| Quét nhanh mở khi đã thắng bản Khó, nhận và tốn thể lực như bản cao nhất đã thắng; chưa có trong game | D-240 |
+| Quét nhanh mở khi đã thắng bản Khó, nhận và tốn thể lực như bản cao nhất đã thắng; nút ×1 và ×5 ở bảng trước trận | D-240, D-241 |
+| Thể lực chạy thật: ván mới Thường 6, Khó 8, Siêu khó 10; thua, bỏ ván trả lại trừ 1; hồi 1 điểm mỗi 6 phút; tối đa 100 cộng cấp chỉ huy | D-241 |
 | Danh sách 23 ô của bảng sao, mỗi ô hai tầng, nâng đầy 385 sao; các ô không làm | D-087 |
 | Ô giảm lương thực gọi quân theo từng binh chủng (tối đa −10%), thay ô chung; bảng sao thành 27 ô, nâng đầy 399 sao | D-088 |
 | Có thể lực, mỗi lần chơi đều tốn | D-089 |
@@ -139,7 +140,7 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Mở game là vào sảnh: thẻ màn sắp chơi, nút to Chơi tiếp (có ván dở thì Đánh tiếp), Chọn màn, Cài đặt (hình thử, chơi với máy hay hai người); nền là phòng của màn sắp chơi; trong trận menu ⋯ có Về sảnh | D-191 |
 | Màn 1, 2, 3 vùng 1 chơi được; chọn màn ở sảnh (trước ở menu ⋯), mỗi màn một ván lưu, thắng thì sang màn sau | D-134, D-191 |
 | Bảng trước trận: bấm Chơi tiếp (không có ván dở) hoặc chạm một màn thì hiện hình nhỏ bản đồ, Thắng khi, Thua khi, chọn độ khó, địch đang chờ, nút Vào trận | D-212 |
-| Sảnh đầy đủ: thanh trên (thể lực, xu là số mẫu; hạt giống thật từ D-236), thanh vùng mở danh sách màn, nút ⚙, nút nổi quà và quảng cáo (mẫu), thanh tab Bầy thú (loài, chỉ số, khắc chế thật; cấp loài mẫu; bảng sao thật từ D-234), Đi, Nhiệm vụ và Shop (mẫu) | D-224 |
+| Sảnh đầy đủ: thanh trên (xu là số mẫu; hạt giống thật từ D-236, thể lực thật từ D-241), thanh vùng mở danh sách màn, nút ⚙, nút nổi quà và quảng cáo (mẫu), thanh tab Bầy thú (loài, chỉ số, khắc chế thật; cấp loài mẫu; bảng sao thật từ D-234), Đi, Nhiệm vụ và Shop (mẫu) | D-224 |
 | Quân vào trận muộn (ví dụ sóc tới từ vòng 3 ở màn 3), đặt bằng công cụ vẽ bản đồ; lượt vừa tới chỉ đi vào chỗ đứng, vòng sau mới đi và đánh | D-135, D-194 |
 | Màn thủ giữ một nhà chỉ định (màn 6: nhà to ở ô (5, 13)); máy chỉ gọi chim sẻ từ vòng 3 ở màn 6 | D-169, D-170 |
 | Công cụ vẽ bản đồ hỏi trước khi lưu đè bản đồ đã bị sửa ở chỗ khác | D-171 |

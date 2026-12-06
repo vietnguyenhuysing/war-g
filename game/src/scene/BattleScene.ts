@@ -14,6 +14,7 @@ import {
 } from '../core/rules';
 import { skillById } from '../core/chihuy';
 import { SEED_WIN, addSeeds } from '../core/hatgiong';
+import { addStamina, costOf, loadStamina, spendStamina, staminaMaxNow } from '../core/theluc';
 
 // Đo theo hướng dẫn chạm của Apple (44 điểm) và Google (48 dp): máy rộng 375 điểm thì 1 điểm khoảng 1,92 đơn vị game,
 // nên mọi nút cao ít nhất 88 đơn vị (khoảng 46 điểm), chữ thường ít nhất 26 đơn vị (khoảng 13,5 điểm). I-625.
@@ -84,6 +85,7 @@ export class BattleScene extends Phaser.Scene {
   undo: State[] = []; // hoàn tác (I-043): chỉ lùi được các lệnh không có may rủi
   pendingUndo: State | null = null; // ảnh chụp trước khi đi, để huỷ nước đi
   info = '';
+  winNote = ''; // câu báo trên bảng thắng thua (thiếu thể lực để chơi lại)
   layer!: Phaser.GameObjects.Container; // giao diện, không cuộn
   board!: Phaser.GameObjects.Container; // bản đồ, cuộn được
   ui!: Phaser.Cameras.Scene2D.Camera;
@@ -205,6 +207,8 @@ export class BattleScene extends Phaser.Scene {
     this.loadRoom(roomOf(m));
     const saved = this.loadGame();
     this.s = saved ?? newGame(m);
+    this.winNote = '';
+    if (!saved) this.payStamina(m); // D-090
     this.undo = []; this.pendingUndo = null; this.tip = null;
     this.confirmNewGame = false; this.confirmEnd = false;
     const cam = this.cameras.main;
@@ -476,6 +480,7 @@ export class BattleScene extends Phaser.Scene {
     try { this.miniShown = localStorage.getItem(MINI_SHOW_KEY) === '1'; } catch { /* để ẩn */ }
     if (import.meta.env.DEV) { const q = new URLSearchParams(location.search).get('mini'); if (q === '0' || q === '1') this.miniShown = q === '1'; } // khi chạy dev: ?mini=1 hiện (bài thử bản đồ thu nhỏ)
     this.aiSide = this.readAiSide();
+    if (!saved) this.payStamina(BattleScene.startMap ?? DEFAULT_MAP); // ván mới lúc mở cảnh trận (D-090)
     if (import.meta.env.DEV) { const ms = new URLSearchParams(location.search).get('aiMs'); if (ms !== null) BattleScene.aiStepMs = Math.max(0, Number(ms) || 0); }
     if (import.meta.env.DEV) { const ms = new URLSearchParams(location.search).get('autoEnd'); if (ms !== null) BattleScene.autoEndMs = Number(ms) === 0 ? -1 : Number(ms) || BattleScene.autoEndMs; } // ?autoEnd=0 tắt tự kết thúc lượt (bài thử cũ)
     this.mode = this.aiSide ? { k: 'idle' } : { k: 'handoff' };
@@ -1619,10 +1624,15 @@ export class BattleScene extends Phaser.Scene {
       if (opened) this.add2(this.add.text(W / 2, H / 2 + 90, `🔓 Đã mở bản ${TIER_NAME[up!]} của màn ${cm.stage}`, txt(30, '#ffd33d', true)).setOrigin(0.5, 0));
       if (s.hatGiong) this.add2(this.add.text(W / 2, H / 2 + (opened ? 140 : 90), `🌱 +${s.hatGiong} hạt giống`, { ...txt(30, '#7ee787', true), fontFamily: `${FONT}, ${EMOJI}` }).setOrigin(0.5, 0));
     }
+    if (!won && this.aiSide && s.theLuc) { // thua hoặc hoà với máy: trả lại thể lực, trừ 1 (D-090)
+      this.refundStamina();
+      if (s.traLai) this.add2(this.add.text(W / 2, H / 2 + 90, `⚡ +${s.traLai} thể lực trả lại`, { ...txt(30, '#e3b341', true), fontFamily: `${FONT}, ${EMOJI}` }).setOrigin(0.5, 0));
+    }
+    if (this.winNote) this.add2(this.add.text(W / 2, H - 2 * BTN_H - GAP - 90, this.winNote, { ...txt(24, '#ff8a80', true), fontFamily: `${FONT}, ${EMOJI}`, wordWrap: { width: W - 120 }, align: 'center' }).setOrigin(0.5, 1));
     this.button(W / 2 - 160, H - 2 * BTN_H - GAP - 64, 320, BTN_H, '🏠 Về sảnh', () => this.toLobby(), { color: 0x30363d, size: 30 });
     if (next && won) {
       this.button(W / 2 - 300, H - BTN_H - GAP - 40, 280, BTN_H, '↺ Chơi lại', () => this.newGame(), { color: 0x30363d, size: 30 });
-      this.button(W / 2 + 20, H - BTN_H - GAP - 40, 280, BTN_H, `▶ Màn ${next.stage}`, () => this.switchMap(next), { color: 0x238636, size: 30 });
+      this.button(W / 2 + 20, H - BTN_H - GAP - 40, 280, BTN_H, `▶ Màn ${next.stage}`, () => (peekSave(next) || this.canPay(next) ? this.switchMap(next) : this.noStamina(next)), { color: 0x238636, size: 30 });
     } else this.button(W / 2 - 160, H - BTN_H - GAP - 40, 320, BTN_H, '↺ Ván mới', () => this.newGame(), { color: 0x238636, size: 30 });
   }
 
@@ -2065,11 +2075,43 @@ export class BattleScene extends Phaser.Scene {
     this.switchMap(m);
   }
 
+  // ---------- thể lực (D-089, D-090) ----------
+  /** Ván mới với máy có đủ thể lực không (hai người chung máy không tốn). */
+  canPay(m: MapDef): boolean { return !this.aiSide || loadStamina(staminaMaxNow()) >= costOf(m); }
+
+  /** Trả thể lực cho ván vừa dựng; ghi vào ván để thua hay bỏ thì trả lại đúng số. */
+  payStamina(m: MapDef) {
+    const c = this.aiSide ? costOf(m) : 0;
+    if (c && spendStamina(c, staminaMaxNow())) this.s.theLuc = c;
+  }
+
+  /** Thua, hoà hoặc bỏ ván với máy: trả lại thể lực đã trả, trừ 1 điểm (D-090). Trả về số đã trả lại. */
+  refundStamina(): number {
+    const s = this.s;
+    if (!s?.theLuc || s.traLai !== undefined) return 0;
+    s.traLai = Math.max(0, s.theLuc - 1);
+    if (s.traLai) addStamina(s.traLai, staminaMaxNow());
+    return s.traLai;
+  }
+
+  /** Không đủ thể lực để mở ván mới: báo, ở lại chỗ cũ. */
+  noStamina(m: MapDef) {
+    const need = costOf(m), have = loadStamina(staminaMaxNow());
+    const msg = `Không đủ thể lực: ván này cần ⚡${need}, đang có ⚡${have}. Thể lực hồi 1 điểm mỗi 6 phút.`;
+    if (this.s.winner) this.winNote = msg; else this.info = msg;
+    this.redraw();
+  }
+
   newGame() {
     this.confirmNewGame = false;
+    const m = BattleScene.startMap ?? DEFAULT_MAP;
+    if (!this.s.winner) this.refundStamina(); // bỏ ván đang chơi: trả lại thể lực, trừ 1 (D-090)
+    if (!this.canPay(m)) return this.noStamina(m);
     this.clearFx(); // bỏ dải sự kiện, cảnh thắng đang chạy (I-863)
     this.aiToken++; // ngắt lượt máy đang chạy dở
     this.s = newGame(BattleScene.startMap);
+    this.winNote = '';
+    this.payStamina(m);
     this.focusHome();
     this.undo = []; this.pendingUndo = null; this.info = this.openNote(false);
     this.rulesCard = !!this.brief; // D-168

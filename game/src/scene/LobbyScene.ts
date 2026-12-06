@@ -11,7 +11,8 @@ import { ART_FILES, UNIT_PNG, HOUSE_KEY, HOUSE_SETS, HOUSE_SET_NAME, ROOMS, TERR
 import { ART_KEY, BattleScene, COLOR, EMOJI, FONT, H, MODE_KEY, TERRAIN_COLOR, W, txt } from './BattleScene';
 import { SKILLS, carryNewSkills, carrySlots, levelOf, markSeenLevel, rewardsAt, seenLevel } from '../core/chihuy';
 import { peekSave } from './save';
-import { loadSeeds } from '../core/hatgiong';
+import { SEED_WIN, loadSeeds } from '../core/hatgiong';
+import { STAMINA_COST, costOf, loadStamina, nextRegenMs, refillStamina, staminaMaxNow, sweep, sweepTier } from '../core/theluc';
 import { Page, SAMPLE, TABBAR_H, chip, drawAd, drawBayThu, drawGift, drawQuests, drawShop, drawTabBar, drawToast, stamp, boardOpen } from './lobbyPages';
 
 const IDLE_MS = 600; // như cảnh trận (I-641): không có thao tác thì vòng vẽ nghỉ
@@ -107,10 +108,11 @@ export class LobbyScene extends Phaser.Scene {
     const lv = levelOf(totalStars()), seen = seenLevel();
     if (lv <= seen) return;
     markSeenLevel(lv);
+    refillStamina(staminaMaxNow()); // lên cấp chỉ huy thì hồi đầy thể lực (D-090)
     carryNewSkills(seen, totalStars()); // kỹ năng vừa mở tự vào ô mang còn trống (D-235)
     const got: string[] = [];
     for (let n = seen + 1; n <= lv; n++) got.push(...rewardsAt(n));
-    this.say(`🎖 Cấp chỉ huy ${lv}! ${got.slice(0, 3).join(', ')}${got.length > 3 ? ' …' : ''}`);
+    this.say(`🎖 Cấp chỉ huy ${lv}! Thể lực hồi đầy. ${got.slice(0, 3).join(', ')}${got.length > 3 ? ' …' : ''}`);
   }
 
   art(id: string) {
@@ -120,6 +122,7 @@ export class LobbyScene extends Phaser.Scene {
 
   /** Vào trận ở màn m (D-191): cảnh trận đã mở thì đổi màn ở đó, chưa thì mở cảnh trận lần đầu. */
   go(m: MapDef, rulesSeen = false) {
+    if (!peekSave(m) && this.vsAi() && loadStamina(staminaMaxNow()) < costOf(m)) return this.say(this.noStaminaMsg(costOf(m))); // D-090
     rememberStage(m);
     BattleScene.rulesSeen = rulesSeen; // đã đọc luật ở bảng trước trận thì trận không bật lại bảng luật (I-778)
     const b = this.scene.get('battle') as BattleScene;
@@ -134,6 +137,23 @@ export class LobbyScene extends Phaser.Scene {
   }
 
   setMode(m: LMode) { this.mode = m; this.draw(); }
+
+  /** Đang chơi với máy (không phải hai người chung máy): chỉ khi đó ván mới tốn thể lực. */
+  vsAi(): boolean { try { return localStorage.getItem(MODE_KEY) !== 'hai-nguoi'; } catch { return true; } }
+
+  /** Câu báo thiếu thể lực, kèm lúc hồi điểm kế. */
+  noStaminaMsg(need: number): string {
+    const max = staminaMaxNow(), have = loadStamina(max), ms = nextRegenMs(max);
+    const wait = ms ? `; điểm kế hồi sau ${Math.floor(ms / 60000)}:${String(Math.floor(ms / 1000) % 60).padStart(2, '0')}` : '';
+    return `Không đủ thể lực: cần ⚡${need}, đang có ⚡${have}. Hồi 1 điểm mỗi 6 phút${wait}.`;
+  }
+
+  /** Quét nhanh màn base times lần (D-240): báo kết quả, vẽ lại số. */
+  doSweep(base: MapDef, times: number) {
+    const r = sweep(base, wonSet(), times, staminaMaxNow());
+    if (!r.ok) return this.say(r.why.startsWith('Thiếu ⚡') ? this.noStaminaMsg(r.cost) : r.why);
+    this.say(`⚡ Quét nhanh màn ${base.stage} ×${times} (bản ${TIER_NAME[r.tier!]}): 🌱 +${r.seeds.toLocaleString('vi-VN')}, ⚡ −${r.cost}`);
+  }
 
   /** Mở một tab ở thanh tab; tab Bầy thú mở lại từ lưới loài. */
   openPage(p: Page) { this.page = p; this.mode = 'home'; this.bt.detail = null; this.draw(); }
@@ -197,13 +217,14 @@ export class LobbyScene extends Phaser.Scene {
     if (light) this.bg.add(this.add.rectangle(0, 0, W, H, light.color, light.alpha).setOrigin(0));
   }
 
-  /** Thanh trên (mock 4): thể lực, xu, hạt giống là số mẫu (có dấu MẪU), nút ⚙ mở Cài đặt; dưới là thanh vùng có tổng sao, chạm "Các vùng ›" mở danh sách màn.
+  /** Thanh trên (mock 4): thể lực (D-090) và hạt giống (D-236) là số thật, xu là số mẫu (có dấu MẪU), nút ⚙ mở Cài đặt; dưới là thanh vùng có tổng sao, chạm "Các vùng ›" mở danh sách màn.
    *  Tên game và logo chưa có (I-101): theo mock, sảnh không có chữ tên game. */
   drawTopBar() {
     let x = 20;
-    x += chip(this, x, 24, `⚡ ${SAMPLE.theLuc}/${SAMPLE.theLucMax}`) + 10;
+    const max = staminaMaxNow();
+    x += chip(this, x, 24, `⚡ ${loadStamina(max)}/${max}`) + 10; // thể lực thật (D-090)
     x += chip(this, x, 24, `🪙 ${SAMPLE.xu.toLocaleString('vi-VN')}`) + 10;
-    stamp(this, x - 70, 56, 'MẪU', 20); // thể lực, xu còn là số mẫu
+    stamp(this, x - 70, 56, 'MẪU', 20); // xu còn là số mẫu
     x += chip(this, x, 24, `🌱 ${loadSeeds().toLocaleString('vi-VN')}`) + 10; // hạt giống thật (D-236)
     const gr = { x: W - 108, y: 12, w: 88, h: 88 };
     this.layer.add(this.add.graphics().fillStyle(0x2a1a10, 1).fillCircle(gr.x + 44, gr.y + 49, 44).fillStyle(0xfffaf0, 1).fillCircle(gr.x + 44, gr.y + 44, 44).lineStyle(4, 0x2a1a10, 1).strokeCircle(gr.x + 44, gr.y + 44, 44));
@@ -243,7 +264,7 @@ export class LobbyScene extends Phaser.Scene {
     const name = this.add.text(x0 + pad, y, m.name, { ...txt(46, '#1f2328', true), wordWrap: { width: w - 2 * pad } });
     items.push(name);
     y += name.height + 8;
-    items.push(this.add.text(x0 + pad, y, `Phòng: ${roomName(m)} · tốn ⚡${SAMPLE.tonTheLuc}`, { ...txt(28, '#57606a'), fontFamily: `${FONT}, ${EMOJI}` })); // thể lực là số mẫu (D-224)
+    items.push(this.add.text(x0 + pad, y, `Phòng: ${roomName(m)} · ${costOf(m) ? `tốn ⚡${costOf(m)}` : 'không tốn ⚡'}`, { ...txt(28, '#57606a'), fontFamily: `${FONT}, ${EMOJI}` })); // thể lực mỗi ván (D-090)
     y += 54;
     // Địch của màn, kể cả quân tới sau (D-135); trùm đứng đầu
     items.push(this.add.text(x0 + pad, y, `Địch đang chờ · ${SIDE_NAME['ngoai-vuon']}`, txt(26, '#3d7a37', true)));
@@ -365,7 +386,7 @@ export class LobbyScene extends Phaser.Scene {
   }
 
   /** Bảng trước trận (I-778, bản sớm; mock số 6): trượt lên đè sảnh. Hình nhỏ bản đồ, thắng khi, thua khi, chọn độ khó, địch đang chờ, nút Vào trận.
-   *  Luật màn đọc ở đây nên vào trận không bật lại bảng luật (D-168 dời ra trước trận). Phase 6 thêm cấp địch, ba sao, kỹ năng mang theo, thể lực, Quét nhanh. */
+   *  Luật màn đọc ở đây nên vào trận không bật lại bảng luật (D-168 dời ra trước trận). Có thể lực trên nút Vào trận (D-090) và nút Quét nhanh (D-240). */
   drawBrief() {
     const m = this.pick ?? this.target, base = baseOf(m), won = wonSet(), saved = peekSave(m), s = newGame(m);
     const close = () => this.setMode(this.back);
@@ -434,6 +455,16 @@ export class LobbyScene extends Phaser.Scene {
       y += o.height + 18;
       if (!saved) later.push(top => this.hit({ x: L, y: top + sy - 10, w: IW, h: o.height + 20 }, 'brief-ky-nang', () => { this.bt.view = 'sao'; this.bt.sub = 'Kỹ năng'; this.openPage('bay-thu'); }));
     }
+    // Quét nhanh (D-240): màn đã thắng bản Khó; nhận và tốn như bản cao nhất đã thắng
+    if (hasTiers(base)) {
+      const st = sweepTier(base, won);
+      if (st) {
+        const qy = y, gap = 12, qw = (IW - gap) / 2;
+        ([1, 5] as const).forEach((n, i) => later.push(top => this.button({ x: L + i * (qw + gap), y: top + qy, w: qw, h: 96 },
+          `⚡ Quét nhanh ×${n}\n🌱 +${(SEED_WIN[st] * n).toLocaleString('vi-VN')} · ⚡ −${STAMINA_COST[st] * n}`, 'quet-' + n, () => this.doSweep(base, n), { color: 0x9a6700, size: 23, round: 18 })));
+        y += 96 + 18;
+      } else y += text(L, y, '⚡ Quét nhanh: thắng bản Khó của màn này để mở', txt(24, '#8b949e', true), IW).height + 18;
+    }
     // Nút chính: Vào trận, hoặc Đánh tiếp khi bản này có ván dở
     if (saved) { y += text(L, y, `⏸ Bản này đang có ván dở: vòng ${saved.round}`, txt(26, '#e3b341', true)).height + 14; }
     const py = y, ph = 130;
@@ -442,7 +473,7 @@ export class LobbyScene extends Phaser.Scene {
       g.fillStyle(0x1a7f37, 1).fillRoundedRect(L, top + py + 8, IW, ph, 36);
       g.fillStyle(0x2ea043, 1).fillRoundedRect(L, top + py, IW, ph, 36);
       g.lineStyle(4, 0xffffff, 1).strokeRoundedRect(L, top + py, IW, ph, 36);
-      this.layer.add([g, this.add.text(W / 2, top + py + ph / 2, saved ? '▶ Đánh tiếp' : '▶ Vào trận', { ...txt(50, '#ffffff', true), stroke: '#1a7f37', strokeThickness: 6 }).setOrigin(0.5)]);
+      this.layer.add([g, this.add.text(W / 2, top + py + ph / 2, saved ? '▶ Đánh tiếp' : `▶ Vào trận${this.vsAi() && costOf(m) ? `  ⚡${costOf(m)}` : ''}`, { ...txt(50, '#ffffff', true), stroke: '#1a7f37', strokeThickness: 6, fontFamily: `${FONT}, ${EMOJI}` }).setOrigin(0.5)]);
       this.hit({ x: L, y: top + py, w: IW, h: ph }, 'go', () => this.go(m, true));
     });
     y += ph + 8 + pad;

@@ -34,7 +34,7 @@ test('sảnh đầy đủ: thanh trên số mẫu, thanh vùng mở danh sách m
   await openLobby(page);
   const s = await L(page);
   expect(s.page).toBe('di');
-  for (const t of ['⚡ 86/100', '🪙 1.250', '🌱 0', 'Các vùng ›', 'Bầy thú', 'Đi', 'Nhiệm vụ', 'Shop']) expect(s.texts, t).toContain(t);
+  for (const t of ['⚡ 100/100', '🪙 1.250', '🌱 0', 'Các vùng ›', 'Bầy thú', 'Đi', 'Nhiệm vụ', 'Shop']) expect(s.texts, t).toContain(t);
   for (const k of ['play', 'stages', 'settings', 'gift', 'ad', 'tab-bay-thu', 'tab-di', 'tab-nhiem-vu', 'tab-shop']) {
     expect(s.rects[k], k).toBeTruthy();
     expect(s.rects[k].h, k).toBeGreaterThanOrEqual(88);
@@ -271,4 +271,44 @@ test('cấp binh chủng: kiến lên cấp 2 tốn 🌱 2.700, cấp 3 tốn �
   await tapLobby(page, 'go');
   await page.waitForFunction(() => (window as any).__game.scene.isActive('battle'));
   expect(await page.evaluate(() => (window as any).__game.scene.getScene('battle').s.units.find((u: any) => u.sp === 'kien')?.hp)).toBe(318);
+});
+
+// Thể lực và quét nhanh (D-090, D-240): quét màn đã thắng bản Khó; thiếu thể lực thì không vào trận; vào trận trừ thể lực
+test('thể lực và quét nhanh: quét ×5 màn 4 được 🌱 750 tốn ⚡40; thiếu thể lực thì ở lại sảnh; vào trận trừ ⚡6', async ({ page }) => {
+  await openLobby(page);
+  await page.evaluate(() => {
+    localStorage.setItem('bay-thu-da-thang', JSON.stringify(['vung-1-man-1', 'vung-1-man-2', 'vung-1-man-3', 'vung-1-man-4', 'vung-1-man-4-kho']));
+    localStorage.setItem('bay-thu-hat-giong', '0');
+    for (const k of Object.keys(localStorage)) if (k.startsWith('bay-thu-van-dang-choi')) localStorage.removeItem(k);
+  });
+  await openLobby(page);
+  expect((await L(page)).texts).toContain('⚡ 105/105'); // 11 sao là cấp chỉ huy 5: tối đa 105; vừa lên cấp nên hồi đầy
+  await page.evaluate(() => localStorage.setItem('bay-thu-the-luc', JSON.stringify({ v: 50, t: Date.now() })));
+  await openLobby(page);
+  expect((await L(page)).texts).toContain('⚡ 50/105');
+  await tapLobby(page, 'stages');
+  await tapLobby(page, 3); // màn 4
+  let s = await L(page);
+  expect(s.mode).toBe('brief');
+  expect(s.texts).toContain('⚡ Quét nhanh ×5\n🌱 +750 · ⚡ −40');
+  await allInside(page);
+  const v = () => page.evaluate(() => JSON.parse(localStorage.getItem('bay-thu-the-luc') ?? '{}').v);
+  await tapLobby(page, 'quet-5');
+  expect(await page.evaluate(() => localStorage.getItem('bay-thu-hat-giong'))).toBe('750');
+  expect(await v()).toBe(10);
+  await tapLobby(page, 'quet-1');
+  expect(await v()).toBe(2);
+  await tapLobby(page, 'quet-1'); // thiếu thể lực: không quét
+  expect(await v()).toBe(2);
+  expect(await page.evaluate(() => localStorage.getItem('bay-thu-hat-giong'))).toBe('900');
+  await tapLobby(page, 'go'); // cần 6, có 2
+  s = await L(page);
+  expect(s.mode).toBe('brief');
+  expect(s.toast).toBe(true);
+  expect(await page.evaluate(() => (window as any).__game.scene.isActive('battle'))).toBe(false);
+  await page.evaluate(() => localStorage.setItem('bay-thu-the-luc', JSON.stringify({ v: 50, t: Date.now() })));
+  await tapLobby(page, 'go');
+  await page.waitForFunction(() => (window as any).__game.scene.isActive('battle'));
+  expect(await page.evaluate(() => (window as any).__game.scene.getScene('battle').s.theLuc)).toBe(6);
+  expect(await v()).toBe(44);
 });

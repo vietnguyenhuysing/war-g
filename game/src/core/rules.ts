@@ -49,6 +49,8 @@ export interface State {
   rules?: MapRules; // luật thắng thua riêng của màn (D-146)
   boost?: Boost; // phần cộng cho phe Trong nhà lúc dựng ván: bảng sao (D-234) và cấp binh chủng (D-236); không ghi là gốc
   hatGiong?: number; // hạt giống đã nhận khi thắng ván này (D-236), ghi để không nhận hai lần
+  theLuc?: number; // thể lực đã trả khi bắt đầu ván này với máy (D-090)
+  traLai?: number; // thể lực đã trả lại khi thua hoặc bỏ ván (D-090), ghi để không trả hai lần
   skills?: string[]; // kỹ năng phe Trong nhà mang vào trận (D-091, D-235)
   skillUsed?: string[]; // kỹ năng chủ động đã dùng trong trận (mỗi trận một lần)
   region?: number; // vùng của bản đồ: quyết định ô đặc trưng (Thổ địa, Chân quen đường)
