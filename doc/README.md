@@ -75,6 +75,7 @@
 | `tinh-xu.js` | Tính nhánh hạt giống (trước gọi là xu) của trang Nâng cấp theo số trong game: hạt giống kiếm được qua từng vùng so với xu cần để năm binh chủng chạm trần, và phải chơi lại bao nhiêu lần, cho ba kiểu người chơi (I-571) |
 | `sim-vung-1.js` | Giả lập các trận đụng độ chính của vùng 1 ở ba độ khó và ba mức nâng cấp của người chơi, kèm điều kiện thử cho bản Khó (I-587) |
 | `duong-cap-dich.js` | Tính sức mạnh ba kiểu người chơi ở đầu mỗi vùng và đề xuất cấp địch ba độ khó qua 20 vùng (I-607) |
+| `gen-hinh-anh-game.js` | Sinh doc/html/hinh-anh-game.html: mọi file hình trong dự án chia 5 nhóm (vật phẩm, đơn vị, khối môi trường, app, khác); chạy lại khi thêm hoặc đổi hình |
 | `gen-art-vung-1.js` | Sinh hình thử SVG cho năm loại ô của 9 phòng vùng 1 vào game/public/art/<phong>/ (doc/art/hinh-anh-vung-1.md) |
 | `gen-game-data.js` | Sinh dữ liệu loài và bảng khắc chế cho game (`game/src/data/units.json`) từ trang Chỉ số đơn vị (D-111) |
 | `game/editor.html` | Công cụ vẽ bản đồ (D-114): chạy `npm run dev --prefix game` rồi mở http://localhost:5173/editor.html; lưu vào `game/maps/` |

@@ -32,6 +32,7 @@ const GROUPS = [
     ['thiet-ke-art.html', 'Thiết kế art', 'dung', 'Sổ art: giao diện ngoài trận, giao diện trong màn chơi, hình từng đơn vị; phần ghi đề xuất là chưa làm, chưa chốt.'],
     ['quy-chuan-art.html', 'Quy chuẩn art', 'dung', 'Quy chuẩn và prompt chuẩn để tạo hình bằng AI cho đồng nhất: quân, tư thế, nhà, ô địa hình, giao diện (D-215).'],
     ['hinh-anh-vung-1.html', 'Hình ảnh vùng 1', 'dung', 'Hướng đã chốt (D-190): phòng, sàn, đồ đạc, ánh sáng của 10 màn, hình nhà và quân; có bản thử trong game (I-741 đến I-747).'],
+    ['hinh-anh-game.html', 'Kho hình trong game', 'dung', 'Mọi file hình của dự án chia 5 nhóm: vật phẩm, đơn vị, khối môi trường, app, khác; sinh bằng tools/gen-hinh-anh-game.js.'],
     ['cong-cu-art.html', 'Công cụ art', 'dung', 'Trang web, phần mềm, công cụ AI để làm hình, kèm quyền dùng thương mại; tra ngày 2026-12-04, giá và điều khoản cần xem lại trước khi dùng.'],
   ]],
   ['App và giao diện', [

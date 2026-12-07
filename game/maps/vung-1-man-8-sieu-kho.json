@@ -13,9 +13,9 @@
     "..........",
     "..........",
     "tttttt....",
-    "~~~~~~~~~~",
-    ".....ttttt",
-    ".....ttttt",
+    "t~~~~~~~~t",
+    "t~~~~~~~~t",
+    "t...tttttt",
     "..........",
     "..........",
     "..........",
@@ -42,12 +42,6 @@
       "owner": null
     },
     {
-      "kind": "xang",
-      "x": 6,
-      "y": 11,
-      "owner": "trong-nha"
-    },
-    {
       "kind": "to",
       "x": 0,
       "y": 4,
@@ -60,33 +54,45 @@
       "owner": "trong-nha"
     },
     {
-      "kind": "to",
-      "x": 5,
-      "y": 12,
-      "owner": "trong-nha"
-    },
-    {
-      "kind": "lon",
-      "x": 5,
-      "y": 1,
-      "owner": "ngoai-vuon"
-    },
-    {
       "kind": "lon",
       "x": 4,
       "y": 1,
       "owner": "ngoai-vuon"
     },
     {
-      "kind": "to",
+      "kind": "lon",
       "x": 0,
       "y": 5,
-      "owner": "ngoai-vuon"
+      "owner": null
+    },
+    {
+      "kind": "lon",
+      "x": 9,
+      "y": 8,
+      "owner": null
+    },
+    {
+      "kind": "xang",
+      "x": 1,
+      "y": 11,
+      "owner": null
     },
     {
       "kind": "to",
       "x": 9,
       "y": 5,
+      "owner": null
+    },
+    {
+      "kind": "to",
+      "x": 0,
+      "y": 8,
+      "owner": null
+    },
+    {
+      "kind": "xang",
+      "x": 0,
+      "y": 1,
       "owner": "ngoai-vuon"
     }
   ],
@@ -95,36 +101,6 @@
       "sp": "soc",
       "x": 5,
       "y": 3
-    },
-    {
-      "sp": "kien",
-      "x": 3,
-      "y": 11
-    },
-    {
-      "sp": "kien",
-      "x": 5,
-      "y": 11
-    },
-    {
-      "sp": "cho",
-      "x": 6,
-      "y": 10
-    },
-    {
-      "sp": "cho",
-      "x": 3,
-      "y": 10
-    },
-    {
-      "sp": "kien",
-      "x": 4,
-      "y": 11
-    },
-    {
-      "sp": "kien",
-      "x": 6,
-      "y": 11
     },
     {
       "sp": "chuot-cong",
@@ -188,6 +164,36 @@
       "x": 7,
       "y": 0,
       "from": 2
+    },
+    {
+      "sp": "kien",
+      "x": 3,
+      "y": 10
+    },
+    {
+      "sp": "kien",
+      "x": 5,
+      "y": 10
+    },
+    {
+      "sp": "kien",
+      "x": 6,
+      "y": 10
+    },
+    {
+      "sp": "kien",
+      "x": 4,
+      "y": 10
+    },
+    {
+      "sp": "cho",
+      "x": 0,
+      "y": 9
+    },
+    {
+      "sp": "cho",
+      "x": 9,
+      "y": 9
     }
   ],
   "startFood": {

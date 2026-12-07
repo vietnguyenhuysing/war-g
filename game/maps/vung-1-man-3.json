@@ -120,6 +120,11 @@
       "sp": "kien",
       "x": 8,
       "y": 7
+    },
+    {
+      "sp": "chuot-cong",
+      "x": 4,
+      "y": 2
     }
   ],
   "startFood": {

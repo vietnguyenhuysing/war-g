@@ -48,12 +48,6 @@
     },
     {
       "kind": "to",
-      "x": 1,
-      "y": 10,
-      "owner": null
-    },
-    {
-      "kind": "to",
       "x": 7,
       "y": 10,
       "owner": null

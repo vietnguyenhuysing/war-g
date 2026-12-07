@@ -13,9 +13,9 @@
     "..........",
     "..........",
     "tttttt....",
-    "~~~~~~~~~~",
-    ".....ttttt",
-    ".....ttttt",
+    "~~~~tt~~~~",
+    "~~~~tt~~~~",
+    "....tttttt",
     "..........",
     "..........",
     "..........",
@@ -48,12 +48,6 @@
       "owner": "trong-nha"
     },
     {
-      "kind": "to",
-      "x": 2,
-      "y": 10,
-      "owner": "trong-nha"
-    },
-    {
       "kind": "xang",
       "x": 3,
       "y": 4,
@@ -66,22 +60,40 @@
       "owner": "trong-nha"
     },
     {
-      "kind": "to",
-      "x": 0,
-      "y": 4,
+      "kind": "lon",
+      "x": 9,
+      "y": 9,
       "owner": null
     },
     {
-      "kind": "to",
+      "kind": "xang",
+      "x": 1,
+      "y": 10,
+      "owner": null
+    },
+    {
+      "kind": "nho",
       "x": 9,
       "y": 5,
       "owner": null
     },
     {
+      "kind": "nho",
+      "x": 0,
+      "y": 8,
+      "owner": null
+    },
+    {
       "kind": "lon",
-      "x": 5,
-      "y": 12,
-      "owner": "trong-nha"
+      "x": 0,
+      "y": 4,
+      "owner": null
+    },
+    {
+      "kind": "xang",
+      "x": 9,
+      "y": 1,
+      "owner": null
     }
   ],
   "units": [
