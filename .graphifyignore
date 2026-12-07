@@ -1,0 +1,30 @@
+# Phạm vi quét của Graphify: chỉ code và tài liệu gốc (md).
+# Ảnh, âm thanh, bản build, thư viện, trang HTML sinh ra thì bỏ qua.
+node_modules/
+dist/
+art/
+img/
+media/
+assets/
+game/public/
+game/android/
+game/e2e-out/
+game/dist/
+game/node_modules/
+playwright-report/
+doc/html/
+doc/art/
+bot_antigravity/
+game/maps/
+package-lock.json
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+*.mp3
+*.ogg
+*.wav
+*.mp4
+*.zip
+*.rar

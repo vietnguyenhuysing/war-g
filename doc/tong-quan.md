@@ -237,6 +237,7 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Mọi ý tưởng ghi vào sổ ý tưởng, không xoá | D-002 |
 | Tài liệu không ghi ý tưởng đến từ ai | D-039, D-040 |
 | Chơi thử được mới coi là xong | D-005 |
+| Tra code và tài liệu bằng đồ thị Graphify (`graphify query`, `graphify update .`); đồ thị ở `graphify-out/`, không vào git | D-244 |
 
 ## 7. Trang nào còn dùng, trang nào đã cũ
 

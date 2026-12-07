@@ -6,3 +6,6 @@ playwright-report/
 # File nén do chủ dự án tự tạo để gửi tài liệu, không đưa vào git
 *.rar
 *.zip
+
+# Đồ thị Graphify dựng lại được bằng graphify update .
+graphify-out/

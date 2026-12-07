@@ -4,6 +4,11 @@ Những gì đã làm xong và đã chốt, theo ngày, mới nhất ở trên. 
 
 Cách ghi: mỗi lần làm xong hoặc chốt một việc thì thêm dòng vào ngày hôm đó, trong cùng commit với việc đó (quy tắc ở CLAUDE.md). Mỗi ngày chia nhóm: **Luật chơi**, **Màn chơi**, **Máy đánh**, **Giao diện**, **Hình ảnh**, **Công cụ**, **Tài liệu**; nhóm nào không có thì bỏ.
 
+## 2026-12-07
+
+**Công cụ**
+- Cài Graphify để Claude tra code và tài liệu bằng đồ thị tri thức: đã dựng đồ thị code (3.021 nút, 5.939 cạnh, không tốn token), có `.graphifyignore` loại ảnh, build và trang HTML sinh ra; đồ thị ở `graphify-out/` không đưa vào git; sau khi sửa code chạy `graphify update .` (D-244, I-900, I-901).
+
 ## 2026-12-06
 
 **Luật chơi**
