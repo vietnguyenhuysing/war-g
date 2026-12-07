@@ -8,6 +8,7 @@ Cách ghi: mỗi lần làm xong hoặc chốt một việc thì thêm dòng và
 
 **Công cụ**
 - Cài Graphify để Claude tra code và tài liệu bằng đồ thị tri thức: đã dựng đồ thị code (3.021 nút, 5.939 cạnh, không tốn token), có `.graphifyignore` loại ảnh, build và trang HTML sinh ra; đồ thị ở `graphify-out/` không đưa vào git; sau khi sửa code chạy `graphify update .` (D-244, I-900, I-901).
+- Đã đọc ngữ nghĩa 144 trang md trong `doc/` vào đồ thị: nay 4.624 nút, 10.429 cạnh, hỏi "luật thể lực ở đâu, do quyết định nào" ra cả code, quyết định D-xxx và ý tưởng I-xxx (I-901).
 
 ## 2026-12-06
 
