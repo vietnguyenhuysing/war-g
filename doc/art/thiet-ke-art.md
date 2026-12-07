@@ -76,6 +76,7 @@ Bố cục từng màn hình đã vẽ thử trong [Mock màn hình](../html/moc
 
 - Giao diện làm từ đồ trong nhà (I-733): bảng là giấy note dán tủ lạnh, nút là nắp chai, lương thực là bánh quy, xăng là can nhựa nhỏ.
 - **Đã đồng bộ ngoài trận và trong trận (D-242, D-243):** cả Sảnh lẫn thanh trên, khay điều khiển dưới và mọi bảng nổi trong màn chơi (`Menu ⋯`, `Gọi quân`, `Kỹ năng`, `Luật màn`, `Thông tin ô`, `Kết quả trận`) đều dùng chung nền giấy kem ấm (`#f7ecd3` / `#fffaf0`), viền mực nâu (`#2a1a10`) và nút kẹo nổi khối (I-844).
+- **Hướng sa bàn 2.5D cho bàn cờ (D-245, I-902, I-905):** mặt bàn nghiêng **50%** có phối cảnh trong khung gỗ; sông, thảm, cầu tự nối ô; tủ, nhà, gầm, cây là khối có chiều cao và bóng đổ; mũi tên đường đi đỏ và con trỏ 4 góc. Giữ bối cảnh 10 phòng. Bản mẫu xem ở [Sa bàn 2.5D](../html/sa-ban-2-5d.html) (chưa vào game).
 
 ## 2. Giao diện trong màn chơi
 
