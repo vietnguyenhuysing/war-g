@@ -7,6 +7,7 @@ Cách ghi: mỗi lần làm xong hoặc chốt một việc thì thêm dòng và
 ## 2026-12-08
 
 **Luật chơi**
+- Sóc đi 7 bước (trước 9), chim sẻ đi 6 bước (trước 8): vùng nguy hiểm của chim sẻ không còn phủ gần kín bàn cờ; vẫn nhanh hơn chó, vẹt nhỏ 1 bước (D-268, I-929).
 - Mỗi màn hai bên có 1 nhà chính 👑 (nhà lớn lúc vào màn): chiếm được nhà chính của địch là thắng ngay, không phải chiếm hết nhà; mất nhà chính của mình là thua. Màn 1, 6, 7, 10 giữ luật riêng. Bảng luật đầu màn và bảng thông tin khi chạm vào nhà ghi rõ luật này (D-248, I-909).
 
 **Màn chơi**

@@ -1162,3 +1162,4 @@ Tài liệu nhiều lên, sắp không biết thông tin nằm ở trang nào.
 | I-923 | 2026-12-08 | Ở sảnh, thay hàng đội quân bằng bản đồ thu nhỏ của màn, giống màn chọn bản đồ của game gốc | đã làm (D-262) | |
 | I-924 | 2026-12-08 | Bày sa bàn trong trận theo game gốc: nhìn chính giữa (hai cạnh bàn xiên đều), ô gần như vuông, mỗi ô một mảng màu dễ đếm, nhà và quân gọn trong một ô, quân đủ máu thì không hiện số và thanh máu | đã làm (D-263) | Đụng tới D-249 (nhà to), D-253 (độ nghiêng), D-260 (xéo một bên) |
 | I-925 | 2026-12-08 | Thẻ màn ở sảnh đổi "Địch chờ" thành "Phe Ta": các đơn vị mình có trong ván, mỗi loại một hình | đã làm (D-264) | |
+| I-929 | 2026-12-08 | Giảm bước đi của sóc (9 xuống 7) và chim sẻ (8 xuống 6): chim sẻ đi 8 ô rồi đánh thêm 1 ô thì vùng nguy hiểm vươn 9 ô, gần kín bàn cờ | đã làm (D-268) | Chủ dự án chốt số |
