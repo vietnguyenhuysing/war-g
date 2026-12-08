@@ -30,6 +30,10 @@ function svgFiles(dir, base = '') {
 const PAGES = [
   ['mockup-app.html', {}],
   ['mock-su-kien.html', { nen: 'mock-su-kien-nen.png' }], // mock dải sự kiện (I-863, I-865)
+  // mock nhà vùng 1 (I-907): quân lấy hình đang dùng trong game, nhà trỏ thẳng ../art/nha-vung-1/
+  ['mock-nha-vung-1.html', Object.fromEntries(
+    [['kien', 'kien'], ['chuot', 'chuot-cong'], ['meo', 'meo'], ['cho', 'cho'], ['ngong', 'ngong'], ['soc', 'soc']]
+      .map(([k, f]) => [k, `../../game/public/art/quan/${f}.png`]))],
 ];
 
 function build(page, imgs) {

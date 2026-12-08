@@ -6,6 +6,9 @@ Cách ghi: mỗi lần làm xong hoặc chốt một việc thì thêm dòng và
 
 ## 2026-12-08
 
+**Hình ảnh**
+- Trang mới [Mock nhà vùng 1](doc/html/mock-nha-vung-1.html): tách nền 20 hình nhà bánh ngọt, đồ uống trong `art/Vung_1` và đặt thử lên bàn cờ đúng cỡ điện thoại, chọn hình cho từng loại nhà, so được với bộ đang dùng; chưa đưa vào game (I-907).
+
 **Công cụ**
 - Đặt tên tiếng Việt cho 232 nhóm trong đồ thị Graphify (ví dụ "Sao, thể lực và quét nhanh", "Code: màn đánh"); tên giữ được khi chạy `graphify update .` (D-244).
 

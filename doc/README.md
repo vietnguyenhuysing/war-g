@@ -51,6 +51,7 @@
 |---|---|
 | [mockup-app.html](html/mockup-app.html) | Mock 26 màn hình của app hoàn chỉnh trong khung điện thoại (bản nháp). Bản gốc viết tay là `doc/art/mockup-app.html`; `node tools/gen-mockup-html.js` (gen-doc-html.js cũng gọi) nhúng hình tạm trong `game/public/art/` vào rồi ghi ra `doc/html/` |
 | [mock-su-kien.html](html/mock-su-kien.html) | Mock dải sự kiện: dải màu khi chuyển lượt, quân tới bất ngờ, kết thúc màn, cảnh thắng màn 6 (bản gốc doc/art/mock-su-kien.html, I-863, I-865) |
+| [mock-nha-vung-1.html](html/mock-nha-vung-1.html) | Mock 20 hình nhà bánh ngọt, đồ uống của `art/Vung_1` trên bàn cờ cỡ điện thoại, chưa vào game (bản gốc doc/art/mock-nha-vung-1.html, hình tách nền ở doc/art/nha-vung-1/, I-907) |
 | [brainstorm.html](html/brainstorm.html) | **Trang gốc.** Bảng brainstorm, viết tay: 15 chủ đề thiết kế, từ "Thế nào là 1 game hay?" tới "Chỉ số của binh lính", có sơ đồ hình khối cho các màn hình |
 
 ## Script trong `tools/` (chỉ cần Node)
