@@ -68,11 +68,11 @@ button[aria-pressed="true"] { background: var(--ta); border-color: #8fb4ff; }
 <body>
 <main>
 <h1>Mock nhà vùng 1</h1>
-<p class="lead">Hai bộ nhà tách từ hình trong <b>art/Vung_1</b> (bộ <b>doanh trại</b> 5 căn từ nha_v2, bộ <b>bánh ngọt</b> 20 căn), đặt lên bàn cờ <b>đúng cỡ trên điện thoại</b> (một ô 48 điểm). Chọn loại nhà ở bên phải rồi chạm một hình để đặt thử. Đây là mock: game chưa dùng các hình này. Vị trí nhà và quân trên bàn là bày minh hoạ, không phải màn thật.</p>
+<p class="lead">Hai bộ nhà tách từ hình trong <b>art/Vung_1</b> (bộ <b>doanh trại</b> 5 căn: bản v3 không nền đất và bản v2 có nền, bộ <b>bánh ngọt</b> 20 căn), đặt lên bàn cờ <b>đúng cỡ trên điện thoại</b> (một ô 48 điểm). Chọn loại nhà ở bên phải rồi chạm một hình để đặt thử. Đây là mock: game chưa dùng các hình này. Vị trí nhà và quân trên bàn là bày minh hoạ, không phải màn thật.</p>
 
 <div class="cols">
 <div class="left">
-  <div class="bar" data-key="bo"><span>Bộ nhà</span><button data-v="doanh">Doanh trại (nha_v2)</button><button data-v="banh">Bánh ngọt</button><button data-v="cu">Đang dùng trong game</button></div>
+  <div class="bar" data-key="bo"><span>Bộ nhà</span><button data-v="v3">Doanh trại v3 (không nền)</button><button data-v="doanh">Doanh trại v2</button><button data-v="banh">Bánh ngọt</button><button data-v="cu">Đang dùng trong game</button></div>
   <div class="bar" data-key="k"><span>Cỡ hình</span><button data-v="loai">To theo loại</button><button data-v="1">Vừa ô</button><button data-v="1.25">Tràn 125%</button><button data-v="1.5">Tràn 150%</button></div>
   <div class="bar" data-key="phe"><span>Dấu phe</span><button data-v="de">Đế màu</button><button data-v="co">Cờ</button><button data-v="khong">Không</button></div>
   <div class="bar" data-key="san"><span>Sàn</span><button data-v="phong-an">Phòng ăn</button><button data-v="phong-khach">Phòng khách</button><button data-v="goc-vuon">Góc vườn</button></div>
@@ -92,6 +92,12 @@ button[aria-pressed="true"] { background: var(--ta); border-color: #8fb4ff; }
 <script>
 // Mỗi bộ: hình của bộ, hình đặt sẵn cho bốn loại nhà, cỡ hình hợp nhất
 const BO = {
+  v3: {
+    k: 'loai',
+    co: { nho: 1.2, to: 1.3, lon: 1.5, xang: 1.2 }, // không có đế đất, hình lại bề ngang nên cho tràn nhiều hơn
+    mac: { nho: 'v3-nha-linh', to: 'v3-may-bay', lon: 'v3-chi-huy', xang: 'v3-bon-xang' },
+    nha: [['v3-chi-huy', 'Nhà chỉ huy'], ['v3-nha-linh', 'Nhà lính'], ['v3-may-bay', 'Nhà máy bay'], ['v3-kho-dan', 'Kho đạn dược'], ['v3-bon-xang', 'Bồn nhiên liệu']],
+  },
   doanh: {
     k: '1.25',
     mac: { nho: 'v2-nha-linh', to: 'v2-may-bay', lon: 'v2-chi-huy', xang: 'v2-bon-xang' },
@@ -109,7 +115,8 @@ const BO = {
     ],
   },
 };
-const TEN = Object.fromEntries([...BO.doanh.nha, ...BO.banh.nha]);
+const TEN = Object.fromEntries(Object.values(BO).flatMap((b) => b.nha));
+const TEN_BO = { v3: 'doanh trại v3', doanh: 'doanh trại v2', banh: 'bánh ngọt' };
 const LOAI = { nho: 'Nhà nhỏ', to: 'Nhà to', lon: 'Nhà lớn', xang: 'Trạm xăng' };
 const src = (id) => `../art/nha-vung-1/${id}.png`;
 
@@ -135,10 +142,10 @@ const NHA_O = { l: 'lon', t: 'to', n: 'nho', x: 'xang', 3: 'lon', 2: 'to', 1: 'n
 const QUAN = { k: 'u-kien', c: 'u-chuot', m: 'u-meo', h: 'u-cho', g: 'u-ngong', s: 'u-soc' };
 const DAT = { d: 'dodac', w: 'nuoc', r: 'tham' };
 
-const KHO = 'mock-nha-vung-1/2';
+const KHO = 'mock-nha-vung-1/3';
 // bo: bộ đang vẽ trên bàn; xem: bộ đang bày hình để chọn (giữ nguyên khi so với bộ trong game)
-const cfg = { bo: 'doanh', xem: 'doanh', k: BO.doanh.k, phe: 'de', san: 'phong-an', zoom: '1', o: 'nho',
-  nha: { doanh: { ...BO.doanh.mac }, banh: { ...BO.banh.mac } } };
+const cfg = { bo: 'v3', xem: 'v3', k: BO.v3.k, phe: 'de', san: 'phong-an', zoom: '1', o: 'nho',
+  nha: Object.fromEntries(Object.entries(BO).map(([id, b]) => [id, { ...b.mac }])) };
 try { Object.assign(cfg, JSON.parse(localStorage.getItem(KHO) || '{}')); } catch (e) { /* trang vẫn chạy khi không lưu được */ }
 const chon = () => cfg.nha[cfg.xem];
 
@@ -162,7 +169,7 @@ function draw() {
       o.classList.add('house-o');
       const h = document.createElement('i');
       h.className = 'house';
-      h.style.setProperty('--k', cfg.k === 'loai' ? CO[NHA_O[low]] : cfg.k);
+      h.style.setProperty('--k', cfg.k === 'loai' ? (BO[cfg.bo]?.co || CO)[NHA_O[low]] : cfg.k);
       if (cfg.bo !== 'cu') h.style.backgroundImage = `url("${src(cfg.nha[cfg.bo][NHA_O[low]])}")`;
       else h.classList.add(`a-nha-${NHA_O[low]}`);
       o.append(h);
@@ -219,7 +226,7 @@ for (const bar of document.querySelectorAll('.bar[data-key]')) {
   };
 }
 document.getElementById('chep').onclick = () => {
-  const text = `Nhà vùng 1 (${cfg.xem === 'doanh' ? 'doanh trại' : 'bánh ngọt'}): ` + Object.keys(LOAI).map((k) => `${LOAI[k]} = ${TEN[chon()[k]]}`).join('; ') +
+  const text = `Nhà vùng 1 (${TEN_BO[cfg.xem]}): ` + Object.keys(LOAI).map((k) => `${LOAI[k]} = ${TEN[chon()[k]]}`).join('; ') +
     `; cỡ hình ${cfg.k === 'loai' ? 'to theo loại' : cfg.k}; dấu phe ${({ de: 'đế màu', co: 'cờ', khong: 'không' })[cfg.phe]}`;
   const note = document.getElementById('chep-xong');
   const fail = () => { note.textContent = text; };

@@ -32,6 +32,10 @@ const SHEETS = [
   { file: 'nha_v2.png', bg: 'trong', dai: [440, 1000], minPart: 1500, size: 384, cells: [
     ['v2-chi-huy', 0, 0, 562, 4000], ['v2-nha-linh', 562, 0, 1095, 4000], ['v2-may-bay', 1095, 0, 1628, 4000],
     ['v2-kho-dan', 1628, 0, 2160, 4000], ['v2-bon-xang', 2160, 0, 4000, 4000]] },
+  // bản không nền đất; minPart nhỏ để giữ que diêm, quả sồi nằm rời
+  { file: 'nha_v3.png', bg: 'trong', dai: [470, 995], minPart: 150, size: 384, cells: [
+    ['v3-chi-huy', 0, 0, 530, 4000], ['v3-nha-linh', 530, 0, 1088, 4000], ['v3-may-bay', 1088, 0, 1642, 4000],
+    ['v3-kho-dan', 1642, 0, 2190, 4000], ['v3-bon-xang', 2190, 0, 4000, 4000]] },
 ];
 
 function cut({ url, bg, cells, size, bo, tol = 16, dai, minPart = 220 }) {
