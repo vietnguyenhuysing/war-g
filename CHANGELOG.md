@@ -4,6 +4,11 @@ Những gì đã làm xong và đã chốt, theo ngày, mới nhất ở trên. 
 
 Cách ghi: mỗi lần làm xong hoặc chốt một việc thì thêm dòng vào ngày hôm đó, trong cùng commit với việc đó (quy tắc ở CLAUDE.md). Mỗi ngày chia nhóm: **Luật chơi**, **Màn chơi**, **Máy đánh**, **Giao diện**, **Hình ảnh**, **Công cụ**, **Tài liệu**; nhóm nào không có thì bỏ.
 
+## 2026-12-08
+
+**Công cụ**
+- Đặt tên tiếng Việt cho 232 nhóm trong đồ thị Graphify (ví dụ "Sao, thể lực và quét nhanh", "Code: màn đánh"); tên giữ được khi chạy `graphify update .` (D-244).
+
 ## 2026-12-07
 
 **Hình ảnh**
