@@ -237,7 +237,7 @@ var c=bar.querySelector('.dl-tabs button.cur');if(c){var t=c.parentNode;t.scroll
 <p>Đo được:</p>
 <ul><li>Màn 6, 9: bảng độ khó (bảng dưới).</li><li>Màn 7: bộ giải câu đố (<code>npx vite-node scripts/giai-man-7.ts -- 20 40 8 --ban=kho</code>; thêm <code>--luot=6</code> để thử giới hạn lượt khác, <code>--them=gau-meo@5,9</code> để thử thêm quân), chơi như người giỏi. Từ <a class="code" href="decisions.html#D-207">D-207</a> (mọi quân đi thêm 1 ô): Thường 7 lượt thắng 90%, Khó 6 lượt 60%, Siêu khó 7 lượt 35%. Trước đó (8 lượt): 17/20, 7/10, khoảng 5/9. Máy chơi thay của bảng dưới chơi câu đố kém hơn bộ giải nhiều.</li><li>Màn 8: chưa đo được, máy chơi thay không biết chở quân (ván nào cũng hoà). Cần chơi thử.</li><li>Màn 9: khúc mắc (ngỗng) gần như không làm máy chơi thay thua thêm, nên độ khó màn 9 hiện chủ yếu nhờ số máy. Cần chơi thử xem người thật có thấy khác không.</li></ul>
 <h2 id="ket-qua"><a class="anchor" href="#ket-qua">#</a>Kết quả</h2>
-<p>Lần chạy gần nhất: 2026-12-06, 20 ván mỗi bản. <strong>4/23 bản đạt mục tiêu.</strong></p>
+<p>Lần chạy gần nhất: 2026-12-08, 40 ván mỗi bản. <strong>4/23 bản đạt mục tiêu.</strong></p>
 <div class="tw wide"><table><thead><tr><th>Màn</th><th>Bản</th><th>Bản đồ</th><th>Mức máy</th><th>Thắng</th><th>Thua</th><th>Hoà (hết lượt)</th><th>Vòng ngã ngũ</th><th>Vòng khi thắng</th><th>Đạt</th></tr></thead><tbody>
 <tr><td>2</td><td>Thường</td><td>bản đồ thường</td><td>1</td><td>100%</td><td>0%</td><td>0%</td><td>8.8</td><td>18.4</td><td>✗ dễ quá</td></tr>
 <tr><td>3</td><td>Thường</td><td>bản đồ thường</td><td>1</td><td>100%</td><td>0%</td><td>0%</td><td>6.2</td><td>15.1</td><td>✗ dễ quá</td></tr>
@@ -253,9 +253,9 @@ var c=bar.querySelector('.dl-tabs button.cur');if(c){var t=c.parentNode;t.scroll
 <tr><td>7</td><td>Thường</td><td>bản đồ thường</td><td>3</td><td>30%</td><td>70%</td><td>0%</td><td class="c-none">–</td><td>6.8</td><td>✗ khó quá</td></tr>
 <tr><td>7</td><td>Khó</td><td>bản đồ riêng</td><td>3</td><td>15%</td><td>85%</td><td>0%</td><td class="c-none">–</td><td>5.0</td><td>✗ khó quá</td></tr>
 <tr><td>7</td><td>Siêu khó</td><td>bản đồ riêng</td><td>3</td><td>0%</td><td>100%</td><td>0%</td><td class="c-none">–</td><td class="c-none">–</td><td>✗ khó quá</td></tr>
-<tr><td>8</td><td>Thường</td><td>bản đồ thường</td><td>1</td><td>80%</td><td>0%</td><td>20%</td><td>30.9</td><td>34.3</td><td>✗ khó quá, hoà nhiều, dài quá</td></tr>
-<tr><td>8</td><td>Khó</td><td>bản đồ riêng</td><td>2</td><td>90%</td><td>0%</td><td>10%</td><td>30.6</td><td>36.4</td><td>✗ dễ quá, dài quá</td></tr>
-<tr><td>8</td><td>Siêu khó</td><td>bản đồ riêng</td><td>2</td><td>60%</td><td>0%</td><td>40%</td><td>28.3</td><td>35.4</td><td>✗ hoà nhiều, dài quá</td></tr>
+<tr><td>8</td><td>Thường</td><td>bản đồ thường</td><td>1</td><td>100%</td><td>0%</td><td>0%</td><td>23.9</td><td>28.9</td><td>✗ dễ quá, dài quá</td></tr>
+<tr><td>8</td><td>Khó</td><td>bản đồ riêng</td><td>2</td><td>100%</td><td>0%</td><td>0%</td><td>28.9</td><td>33.2</td><td>✗ dễ quá, dài quá</td></tr>
+<tr><td>8</td><td>Siêu khó</td><td>bản đồ riêng</td><td>2</td><td>100%</td><td>0%</td><td>0%</td><td>25.1</td><td>28.0</td><td>✗ dễ quá</td></tr>
 <tr><td>9</td><td>Thường</td><td>bản đồ thường</td><td>3</td><td>90%</td><td>5%</td><td>5%</td><td>12.3</td><td>20.3</td><td>✗ dài quá</td></tr>
 <tr><td>9</td><td>Khó</td><td>bản đồ riêng</td><td>2</td><td>85%</td><td>0%</td><td>15%</td><td>20.4</td><td>31.0</td><td>✗ hoà nhiều, dài quá</td></tr>
 <tr><td>9</td><td>Siêu khó</td><td>bản đồ riêng</td><td>3</td><td>35%</td><td>65%</td><td>0%</td><td>12.3</td><td>25.6</td><td>✗ khó quá</td></tr>

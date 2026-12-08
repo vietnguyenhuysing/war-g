@@ -12,6 +12,10 @@ Cách ghi: mỗi lần làm xong hoặc chốt một việc thì thêm dòng và
 **Công cụ**
 - Đặt tên tiếng Việt cho 232 nhóm trong đồ thị Graphify (ví dụ "Sao, thể lực và quét nhanh", "Code: màn đánh"); tên giữ được khi chạy `graphify update .` (D-244).
 
+**Màn chơi**
+- Màn 8 qua sông được bằng lối thảm: bản Thường rộng 2 ô ở giữa, bản Khó 1 ô ở giữa, bản Siêu khó hai lối sát hai bên tường; câu nhắc đầu màn sửa theo (D-247).
+
+
 ## 2026-12-07
 
 **Hình ảnh**

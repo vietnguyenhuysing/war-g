@@ -143,6 +143,7 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Sảnh đầy đủ đồng bộ giấy kem & viền mực: thanh trên (xu là số mẫu; hạt giống thật từ D-236, thể lực thật từ D-241), thanh vùng mở sơ đồ màn theo phòng, nút ⚙, thẻ giấy note, chạm thú trên thảm hiện thoại, nút Đánh tiếp xanh lam khi có ván dở, nút nổi quà và quảng cáo (mẫu), thanh tab nền kem đế vàng gồm Bầy thú (Đội nhà, Sổ tay Ngoài vườn, Bảng sao thật từ D-234), Đi, Nhiệm vụ và Shop (mẫu) | D-224, D-242 |
 | Giao diện trong màn chơi đồng bộ giấy kem & viền mực với Sảnh: thanh trên có chip tài nguyên và nút `⋯` nắp chai (lượt máy nền cam nhạt); khay dưới có thẻ thông tin bo tròn căn giữa chữ và dãy nút kẹo (`↶ Hoàn tác`, `⚠`, `✨`, `Kết thúc lượt  ▸`); mọi bảng nổi trong trận (`Menu ⋯`, `Gọi quân` có hình quân và báo thiếu `🌾`/`⛽`, `Kỹ năng`, `Luật màn`, `Thông tin ô` giấy note, `Chuyền máy`, `Thắng/Thua`) đều dùng giấy kem viền mực | D-243 |
 | Sa bàn 2.5D cho bản đồ trận | Đã chốt hướng làm bản đồ nghiêng 50%, giữ 10 phòng trong nhà (D-245, I-905); mới có bản mẫu [Sa bàn 2.5D](html/sa-ban-2-5d.html), chưa vào game |
+| Màn 8 qua sông bằng lối thảm: Thường 2 ô giữa, Khó 1 ô giữa, Siêu khó 2 lối sát tường | D-247 |
 | Quân vào trận muộn (ví dụ sóc tới từ vòng 3 ở màn 3), đặt bằng công cụ vẽ bản đồ; lượt vừa tới chỉ đi vào chỗ đứng, vòng sau mới đi và đánh | D-135, D-194 |
 | Màn thủ giữ một nhà chỉ định (màn 6: nhà to ở ô (5, 13)); máy chỉ gọi chim sẻ từ vòng 3 ở màn 6 | D-169, D-170 |
 | Công cụ vẽ bản đồ hỏi trước khi lưu đè bản đồ đã bị sửa ở chỗ khác | D-171 |

@@ -230,12 +230,12 @@
   "hints": [
     {
       "round": 1,
-      "text": "Bản Khó: chỉ có 2 bồ câu đang trên đường tới, và không gọi thêm được bồ câu. Mất cả 2 con thì chỉ còn cách lội nước."
+      "text": "Bản Khó: lối qua sông hẹp lại còn 1 ô ở giữa, dễ bị chặn. Bồ câu đang trên đường tới: chở quân bay qua chỗ địch không canh."
     },
     {
       "round": 2,
       "text": "Bồ câu vừa bay tới: cho quân đi vào ô bồ câu để lên máy bay, bay qua nước rồi chọn Thả; thả xa chỗ sóc, chim sẻ với tới. Địch cũng có ngỗng chở quân sang: bắn rơi ngỗng thì mất luôn quân trên đó."
     }
   ],
-  "note": "Bản Khó (D-100, D-101, thiết kế 2026-11-27): 2 bồ câu bay tới ở vòng 2; từ vòng 2 hai bên mới gọi được bồ câu, ngỗng (D-229). Địch có 2 ngỗng tới vòng 2 (I-867)."
+  "note": "Bản Khó: lối thảm qua sông chỉ rộng 1 ô ở giữa (D-247), dễ bị chặn. Bồ câu, ngỗng không có từ đầu: vòng 2 bay vào, bồ câu từ mép dưới, ngỗng từ mép trên; hai bên chỉ gọi được bồ câu, ngỗng từ vòng 2 (I-867, D-229)."
 }

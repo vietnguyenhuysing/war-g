@@ -186,17 +186,27 @@ describe('luật thắng thua riêng của màn (D-146)', () => {
 });
 
 describe('màn 5 đến 10', () => {
-  it('màn 8: chưa có bồ câu, ngỗng từ đầu; vòng 2 mỗi bên 2 chiếc bay vào (I-867); nước chia đôi bản đồ, gọi được máy bay vận chuyển', () => {
+  it('màn 8: chưa có bồ câu, ngỗng từ đầu; vòng 2 mỗi bên 2 chiếc bay vào (I-867); gọi được máy bay vận chuyển', () => {
     const s = newGame(man8);
     expect(s.units.filter(u => u.sp === 'bo-cau' || u.sp === 'ngong')).toHaveLength(0);
     const late = man8.units.filter(u => u.from === 2);
     expect(late.filter(u => u.sp === 'bo-cau').map(u => u.y), 'bồ câu vào từ mép dưới').toEqual([man8.h - 1, man8.h - 1]);
     expect(late.filter(u => u.sp === 'ngong').map(u => u.y), 'ngỗng vào từ mép trên').toEqual([0, 0]);
-    expect(s.terrain.some(r => r.every(t => t === 'nuoc'))).toBe(true);
     const lon = s.buildings.find(b => b.kind === 'lon' && b.owner === 'trong-nha')!;
     expect(buildable(s, lon).some(x => x.id === 'bo-cau'), 'vòng 1 chưa gọi được bồ câu (D-229)').toBe(false);
     s.round = 2;
     expect(buildable(s, lon).some(x => x.id === 'bo-cau'), 'vòng 2 bồ câu bay vào thì gọi được').toBe(true);
+  });
+
+  it('màn 8 (D-247): sông chia đôi, lối qua thảm: Thường 2 ô ở giữa, Khó 1 ô ở giữa, Siêu khó mỗi bên tường 1 ô', async () => {
+    const { stageTier } = await import('../src/core/maps');
+    const want = { thuong: [4, 5], kho: [5], 'sieu-kho': [0, 9] } as const;
+    for (const [tier, cols] of Object.entries(want)) {
+      const s = newGame(stageTier(man8, tier as keyof typeof want));
+      const river = s.terrain.filter(r => r.filter(t => t === 'nuoc').length >= r.length - 2); // các hàng sông
+      expect(river.length, `${tier}: số hàng sông`).toBe(2);
+      for (const r of river) expect(r.map((t, x) => (t === 'nuoc' ? -1 : x)).filter(x => x >= 0), `${tier}: cột có lối qua`).toEqual([...cols]);
+    }
   });
 
   it('màn 8 cả ba bản: hai phe chỉ gọi được bồ câu, ngỗng từ vòng 2, khi bồ câu, ngỗng đầu tiên bay vào (D-229)', async () => {

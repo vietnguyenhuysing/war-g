@@ -236,12 +236,12 @@
   "hints": [
     {
       "round": 1,
-      "text": "Nước chia đôi phòng tắm, xe không qua được. Bồ câu của bạn đang trên đường tới chở quân."
+      "text": "Nước chia đôi phòng tắm, chỉ có một lối thảm rộng 2 ô ở giữa. Bồ câu của bạn đang trên đường tới chở quân bay qua."
     },
     {
       "round": 2,
       "text": "Bồ câu vừa bay tới: cho quân đi vào ô bồ câu để lên máy bay, bay qua nước rồi chọn Thả; thả xa chỗ sóc, chim sẻ với tới. Địch cũng có ngỗng chở quân sang: bắn rơi ngỗng thì mất luôn quân trên đó."
     }
   ],
-  "note": "Dạy máy bay vận chuyển (vung-1.md màn 8, D-144): nước ngang giữa, bộ binh lội tốn 2 bước, xe không qua. Bồ câu, ngỗng không có từ đầu: vòng 2 mỗi bên 2 chiếc bay vào, bồ câu từ mép dưới, ngỗng từ mép trên; máy biết cho quân lên ngỗng chở qua nước (I-867). Hai bên chỉ gọi được bồ câu, ngỗng từ vòng 2 (D-229)."
+  "note": "Dạy máy bay vận chuyển (vung-1.md màn 8, D-144): sông ngang giữa, một lối thảm rộng 2 ô ở giữa (D-247); bộ binh lội mỗi lượt 1 ô, xe chỉ qua được bằng lối thảm hoặc nhờ máy bay. Bồ câu, ngỗng không có từ đầu: vòng 2 bay vào, bồ câu từ mép dưới, ngỗng từ mép trên; hai bên chỉ gọi được bồ câu, ngỗng từ vòng 2 (I-867, D-229)."
 }
