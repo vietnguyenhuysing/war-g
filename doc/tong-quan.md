@@ -108,6 +108,7 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Màn 9 là màn thường: hai bên đủ năm binh chủng, địch gọi được mọi binh chủng | D-226 |
 | Dải sự kiện xanh dương, xanh lá khi chuyển lượt, quân tới thêm, kết thúc màn; cảnh trời sáng dội bom khi thắng màn 6 | D-231 |
 | Hình quân vẽ mới cho 10 loài (kiến, chuột, chó, sóc, mèo, gấu mèo, vẹt nhỏ, chim sẻ, bồ câu, ngỗng) trong game/public/art/quan/; trùm còn hình thử | D-232, D-233 |
+| Trên sa bàn dùng hình quân mini (game/public/art/saban/); hình vẽ lớn chỉ còn ở sảnh, bảng gọi quân, dải sự kiện; trùm chưa có hình mini | D-250 |
 | Bộ binh lội nước: bước xuống là dừng, đang lội thì mỗi lượt 1 ô | D-227 |
 | Máy chở quân sang bờ người chơi khi hết nhà trống bên mình; máy bay chở tới đúng đích mới thả | D-228 |
 | Màn 8: hai bên gọi được bồ câu, ngỗng từ vòng 2, khi chúng bay vào | D-229 |
@@ -191,7 +192,9 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 |---|---|
 | ~~Thắng khi chiếm hết nhà trên bản đồ; nhà chính chỉ là loại nhà mạnh, không phải điều kiện thắng riêng~~ (đã thay bởi D-248) | D-017 |
 | Mỗi phe có 1 nhà chính 👑 là nhà lớn lúc vào màn: chiếm được nhà chính của địch là thắng ngay, mất nhà chính của mình là thua; chiếm hết nhà vẫn thắng. Màn 1, 6, 7, 10 giữ luật riêng | D-248 |
-| Hình nhà vẽ to, được tràn sang ô bên cạnh, loại to hơn vẽ to hơn (mới thử trên [Mock nhà vùng 1](html/mock-nha-vung-1.html), chưa vào game) | D-249 |
+| Hình nhà vẽ to, được tràn sang ô bên cạnh, loại to hơn vẽ to hơn | D-249 |
+| Nhà trong game là bộ doanh trại đồ chơi (lều, nhà máy bay, nhà chỉ huy, bồn lon nước); chủ nhà hiện bằng đế màu phe dưới chân; xem trước ở [Mock nhà vùng 1](html/mock-nha-vung-1.html) | D-251 |
+| Quanh bản đồ trận có viền rộng nửa ô, lấy mặt của ô sát mép; phía trên một ô khi hàng đầu có nhà | D-252 |
 | Không kết thúc sớm: phải chiếm hết mới thắng (đã thay bởi D-182: hết đường gỡ là thua) | D-018, D-182 |
 | Chỉ bộ binh chiếm được nhà | D-026 (thay D-022) |
 | Chiếm theo game gốc: chiếm là lệnh riêng, mỗi lượt trừ máu nhà bằng số cá thể, rời đi thì nhà đầy lại | D-027 |

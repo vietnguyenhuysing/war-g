@@ -7,12 +7,6 @@
 <!--{{nguon}}-->
 <style>
 /*{{art-css}}*/
-.u-kien{background-image:url("{{kien}}")}
-.u-chuot{background-image:url("{{chuot}}")}
-.u-meo{background-image:url("{{meo}}")}
-.u-cho{background-image:url("{{cho}}")}
-.u-ngong{background-image:url("{{ngong}}")}
-.u-soc{background-image:url("{{soc}}")}
 
 :root {
   --bg: #0d1117; --panel: #161b22; --text: #e6edf3; --muted: #8b949e; --line: #30363d;
@@ -42,9 +36,11 @@ button[aria-pressed="true"] { background: var(--ta); border-color: #8fb4ff; }
 .o > i { position: absolute; display: block; background-size: contain; background-repeat: no-repeat; background-position: center bottom; }
 .o > .thing { inset: 0; }
 .o > .house { width: calc(var(--t) * var(--k)); height: calc(var(--t) * var(--k)); left: calc(var(--t) * (1 - var(--k)) / 2); bottom: 2px; z-index: 1; }
-.o > .unit { width: 86%; height: 86%; left: 7%; bottom: 8%; z-index: 3; }
-.o > .unit.tren-nha { width: 73%; height: 73%; left: 4%; bottom: 0; } /* đứng trên nhà thì nhỏ lại, lệch xuống trái như trong game */
-.o.ta > .unit, .o.ng > .unit { filter: drop-shadow(0 0 1px var(--c)) drop-shadow(0 0 1px var(--c)); }
+.o > .de { left: 2%; width: 96%; bottom: 8%; height: 32%; z-index: 2; background: var(--c); border: 2px solid #fff; box-shadow: 0 0 0 1px #1f2328; }
+.o > .de.tron { border-radius: 50%; }
+.o > .de.vuong { border-radius: 22%; }
+.o > .unit { width: 114%; height: 114%; left: -7%; bottom: 12%; z-index: 3; }
+.o > .unit.tren-nha { width: 93%; height: 93%; left: -6%; bottom: 9%; } /* đứng trên nhà thì nhỏ lại, lệch xuống trái như trong game */
 .o.ta { --c: var(--ta); } .o.ng { --c: var(--ng); }
 .base-mark .o.house-o.ta::before, .base-mark .o.house-o.ng::before {
   content: ""; position: absolute; width: calc(var(--t) * var(--k) * .94); left: calc(var(--t) * (1 - var(--k) * .94) / 2); bottom: 0; height: calc(var(--t) * var(--k) * .34); border-radius: 50%; z-index: 1;
@@ -69,11 +65,11 @@ button[aria-pressed="true"] { background: var(--ta); border-color: #8fb4ff; }
 <body>
 <main>
 <h1>Mock nhà vùng 1</h1>
-<p class="lead">Hai bộ nhà tách từ hình trong <b>art/Vung_1</b> (bộ <b>doanh trại</b> 5 căn: bản v3 không nền đất và bản v2 có nền, bộ <b>bánh ngọt</b> 20 căn), đặt lên bàn cờ <b>đúng cỡ trên điện thoại</b> (một ô 48 điểm). Chọn loại nhà ở bên phải rồi chạm một hình để đặt thử. Đây là mock: game chưa dùng các hình này. Vị trí nhà và quân trên bàn là bày minh hoạ, không phải màn thật.</p>
+<p class="lead">Hai bộ nhà tách từ hình trong <b>art/Vung_1</b> (bộ <b>doanh trại</b> 5 căn: bản v3 không nền đất và bản v2 có nền, bộ <b>bánh ngọt</b> 20 căn), đặt lên bàn cờ <b>đúng cỡ trên điện thoại</b> (một ô 48 điểm). Chọn loại nhà ở bên phải rồi chạm một hình để đặt thử. Bộ doanh trại v3 đã vào game (D-251); các bộ khác chỉ để so. Vị trí nhà và quân trên bàn là bày minh hoạ, không phải màn thật.</p>
 
 <div class="cols">
 <div class="left">
-  <div class="bar" data-key="bo"><span>Bộ nhà</span><button data-v="v3">Doanh trại v3 (không nền)</button><button data-v="doanh">Doanh trại v2</button><button data-v="banh">Bánh ngọt</button><button data-v="cu">Đang dùng trong game</button></div>
+  <div class="bar" data-key="bo"><span>Bộ nhà</span><button data-v="v3">Doanh trại v3 (không nền)</button><button data-v="doanh">Doanh trại v2</button><button data-v="banh">Bánh ngọt</button><button data-v="cu">Bộ cũ (đồ trong nhà)</button></div>
   <div class="bar" data-key="k"><span>Cỡ hình</span><button data-v="loai">To theo loại</button><button data-v="1">Vừa ô</button><button data-v="1.25">Tràn 125%</button><button data-v="1.5">Tràn 150%</button></div>
   <div class="bar"><span>Phóng thêm</span><input type="range" id="phong" min="0.7" max="1.4" step="0.05" aria-label="Phóng thêm"><b id="phong-so"></b></div>
   <div class="bar" data-key="phe"><span>Dấu phe</span><button data-v="de">Đế màu</button><button data-v="co">Cờ</button><button data-v="khong">Không</button></div>
@@ -143,7 +139,9 @@ const TREN_NHA = [[10, 6, 'K'], [2, 5, 's']];
 // Cỡ hình khi chọn "To theo loại": nhìn cỡ là biết loại nhà
 const CO = { nho: 1, to: 1.2, lon: 1.45, xang: 1.1 };
 const NHA_O = { l: 'lon', t: 'to', n: 'nho', x: 'xang', 3: 'lon', 2: 'to', 1: 'nho', 4: 'xang' };
-const QUAN = { k: 'u-kien', c: 'u-chuot', m: 'u-meo', h: 'u-cho', g: 'u-ngong', s: 'u-soc' };
+const QUAN = { k: 'a-saban-kien', c: 'a-saban-chuot-cong', m: 'a-saban-meo', h: 'a-saban-cho', g: 'a-saban-ngong', s: 'a-saban-soc' };
+// đế phe dưới chân quân: tròn là phe mình, vuông là phe địch (như trong game)
+const de = (side) => { const d = document.createElement('i'); d.className = 'de ' + (side === 'ta' ? 'tron' : 'vuong'); return d; };
 const DAT = { d: 'dodac', w: 'nuoc', r: 'tham' };
 
 const KHO = 'mock-nha-vung-1/4';
@@ -183,7 +181,7 @@ function draw() {
       o.classList.add(side || 'ng');
       const u = document.createElement('i');
       u.className = 'unit ' + QUAN[low];
-      o.append(u);
+      o.append(de(side || 'ng'), u);
     }
     board.append(o);
   }
@@ -192,7 +190,7 @@ function draw() {
     o.classList.add(q === q.toUpperCase() ? 'ta' : 'ng');
     const u = document.createElement('i');
     u.className = 'unit tren-nha ' + QUAN[q.toLowerCase()];
-    o.append(u);
+    o.append(de(q === q.toUpperCase() ? 'ta' : 'ng'), u);
   }
   document.getElementById('phong').value = cfg.phong;
   document.getElementById('phong-so').textContent = Math.round(cfg.phong * 100) + '%';

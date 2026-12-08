@@ -151,4 +151,11 @@ function cut({ url, bg, cells, size, bo, tol = 16, dai, minPart = 220 }) {
     }
   }
   await browser.close();
+  // Bộ nhà đang dùng trong game (D-251): doanh trại bản không nền đất
+  const GAME = path.join(ROOT, 'game', 'public', 'art', 'nha-trai');
+  fs.mkdirSync(GAME, { recursive: true });
+  for (const [to, from] of [['nha-nho', 'v3-nha-linh'], ['nha-to', 'v3-may-bay'], ['nha-lon', 'v3-chi-huy'], ['nha-xang', 'v3-bon-xang']]) {
+    fs.copyFileSync(path.join(OUT, from + '.png'), path.join(GAME, to + '.png'));
+    console.log(`wrote game/public/art/nha-trai/${to}.png`);
+  }
 })();

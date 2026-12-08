@@ -16,6 +16,9 @@ Cách ghi: mỗi lần làm xong hoặc chốt một việc thì thêm dòng và
 - Máy biết chiếm nhà chính của người chơi là thắng, nhắm tới nó sớm hơn (nhà trung lập gần vẫn chiếm trước), và dồn đánh quân đang chiếm nhà chính của máy (D-248).
 
 **Hình ảnh**
+- Quanh bản đồ trận có viền rộng nửa ô cùng kiểu mặt sàn với ô sát mép, các ô và nhà sát mép không còn khít vào khung (D-252, I-915).
+- Nhà trong game đổi sang bộ doanh trại đồ chơi: lều, nhà máy bay, nhà chỉ huy, bồn lon nước, vẽ to tràn sang ô bên cạnh. Chủ nhà là đế màu phe dưới chân (tròn Trong nhà, vuông Ngoài vườn), nhà có quân đứng thì mờ bớt, vương miện nhà chính rõ hơn. Bộ nhà cũ vẫn đổi lại được ở Cài đặt (D-251, I-910, I-911, I-912).
+- Quân trên sa bàn đổi sang bộ hình mini mới, to và đậm nét hơn, đế phe rộng ra cho dễ phân biệt; sảnh và bảng gọi quân vẫn dùng hình vẽ lớn. Trang [Sa bàn 2.5D](doc/html/sa-ban-2-5d.html) và [Mock nhà vùng 1](doc/html/mock-nha-vung-1.html) đổi theo (D-250, I-913).
 - Chốt: hình nhà được vẽ to, tràn sang ô bên cạnh (D-249, I-912). Trang [Mock nhà vùng 1](doc/html/mock-nha-vung-1.html) phóng nhà to hơn, thêm thanh phóng thêm và hai quân đứng trên nhà để xem; chưa đưa vào game.
 - Trang [Mock nhà vùng 1](doc/html/mock-nha-vung-1.html) thêm bộ doanh trại v3 không còn nền đất (từ hình nha_v3), nhà đọc to và rõ hơn; trang mở bộ này trước. Chưa đưa vào game (I-911).
 - Trang [Mock nhà vùng 1](doc/html/mock-nha-vung-1.html) thêm bộ doanh trại đồ chơi 5 căn (nhà chỉ huy, lều lính, nhà máy bay, kho đạn, bồn nhiên liệu), chuyển qua lại với bộ bánh ngọt; chưa đưa vào game.

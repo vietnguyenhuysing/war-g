@@ -14,15 +14,21 @@ export const ART_FILES = [
 /** Quân đã có hình vẽ chính thức (PNG 256 x 256 trong art/quan/, tách nền từ media/, I-876): dùng thay hình thử SVG cùng tên. */
 export const UNIT_PNG = ['kien', 'chuot-cong', 'cho', 'meo', 'gau-meo', 'vet', 'chim-se', 'bo-cau', 'ngong', 'soc'];
 
-/** Bộ nhà để thử, cùng tên file với bộ đang dùng: 'thu' (I-849) lon sữa, hộp bánh quy, hũ gạo, đèn dầu trong art/nha-thu/;
- *  'tay' (I-851) biệt thự Đà Lạt: ca men, hộp bánh mì men, nồi gang men, ấm moka trong art/nha-tay/. */
+/** Quân khi đứng trên sa bàn dùng hình mini (art/saban/, chép từ media/ bằng tools/gen-quan-sa-ban.js, D-250).
+ *  Chỗ ngoài sa bàn (sảnh, bảng gọi quân, dải sự kiện) vẫn dùng hình lớn. Trùm chưa có hình mini. */
+export const BOARD_UNITS = ['kien', 'chuot-cong', 'cho', 'soc', 'meo', 'gau-meo', 'vet', 'chim-se', 'bo-cau', 'ngong'];
+
+/** Bộ nhà, cùng bốn tên file. Bộ đang dùng ('') là doanh trại đồ chơi trong art/nha-trai/ (D-251), vẽ to, tràn sang ô bên cạnh.
+ *  Các bộ còn lại để so, vẽ vừa ô: 'cu' đồ trong nhà (art/); 'thu' (I-849) lon sữa, hũ gạo (art/nha-thu/); 'tay' (I-851) ca men, nồi gang (art/nha-tay/). */
 export const HOUSE_TRY = ['nha-nho', 'nha-to', 'nha-lon', 'nha-xang'];
-export const HOUSE_SETS = ['', 'thu', 'tay'] as const;
+export const HOUSE_SETS = ['', 'cu', 'thu', 'tay'] as const;
 export type HouseSet = (typeof HOUSE_SETS)[number];
-export const HOUSE_SET_NAME: Record<HouseSet, string> = { '': 'đang dùng (thùng, nồi cơm)', thu: 'thử (lon sữa, hũ gạo)', tay: 'biệt thự (ca men, nồi gang)' };
+export const HOUSE_SET_NAME: Record<HouseSet, string> = { '': 'doanh trại', cu: 'đồ trong nhà (thùng, nồi cơm)', thu: 'thử (lon sữa, hũ gạo)', tay: 'biệt thự (ca men, nồi gang)' };
+/** Cỡ hình bộ doanh trại so với cạnh ô, theo loại nhà: loại to hơn vẽ to hơn (D-249). */
+export const HOUSE_SCALE: Record<string, number> = { nho: 1.5, to: 1.65, lon: 1.9, xang: 1.5 };
 export const HOUSE_KEY = 'bay-thu-bo-nha'; // bộ nhà người chơi chọn ở Cài đặt của sảnh; không có là bộ đang dùng
 export const readHouseSet = (): HouseSet => {
-  try { const v = localStorage.getItem(HOUSE_KEY); return v === 'thu' || v === 'tay' ? v : ''; } catch { return ''; }
+  try { const v = localStorage.getItem(HOUSE_KEY); return v === 'cu' || v === 'thu' || v === 'tay' ? v : ''; } catch { return ''; }
 };
 
 /** Phòng của từng màn vùng 1 (doc/art/hinh-anh-vung-1.md phần 2). Mỗi phòng một thư mục art/<phong>/ có đủ năm ô địa hình; bếp dùng art/. */

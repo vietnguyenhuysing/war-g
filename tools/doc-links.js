@@ -39,7 +39,7 @@ const GROUPS = [
     ['so-do-man-hinh.html', 'Sơ đồ màn hình', 'nhap', 'Mọi màn hình của app: cái nào đã có, cái nào để phase nào làm; chỉ là ý tưởng, chưa code (I-776 đến I-783).'],
     ['mockup-app.html', 'Mock màn hình', 'nhap', 'Bộ mock 26 màn hình của app hoàn chỉnh, từ màn tải tới góp ý, dùng hình tạm của game; chưa code, chưa chốt (I-820).'],
     ['mock-su-kien.html', 'Mock dải sự kiện', 'nhap', 'Mock dải màu xanh dương, xanh lá khi chuyển lượt, quân tới bất ngờ, kết thúc màn, và cảnh thắng màn 6; chưa làm vào game (I-863, I-865).'],
-    ['mock-nha-vung-1.html', 'Mock nhà vùng 1', 'nhap', 'Hai bộ nhà (doanh trại đồ chơi, bánh ngọt) đặt thử lên bàn cờ cỡ điện thoại: chọn hình cho từng loại nhà, cỡ hình, dấu phe; chưa vào game (I-907).'],
+    ['mock-nha-vung-1.html', 'Mock nhà vùng 1', 'nhap', 'Hai bộ nhà (doanh trại đồ chơi, bánh ngọt) đặt thử lên bàn cờ cỡ điện thoại: chọn hình cho từng loại nhà, cỡ hình, dấu phe; bộ doanh trại v3 đã vào game (I-907, D-251).'],
     ['toi-uu-mobile.html', 'Tối ưu điện thoại', 'nhap', 'Kế hoạch tối ưu chống nóng máy và danh sách kiểm tra game mobile; việc ưu tiên 1 đã làm (D-115), còn lại là kế hoạch.'],
   ]],
   ['Sổ sách', [

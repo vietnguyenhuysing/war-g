@@ -144,6 +144,8 @@ Nguyên tắc: **bàn cờ là nhân vật chính**. Thông tin nào đọc đư
 
 ## 3. Art từng đơn vị
 
+> **Trên sa bàn (D-250):** quân vẽ bằng bộ hình mini trong `game/public/art/saban/` (chép từ `media/sa-ban-11-loai-svg-128px/` bằng `node tools/gen-quan-sa-ban.js`). Phần dưới đây tả hình lớn, dùng ở sảnh, bảng gọi quân, dải sự kiện.
+
 ### 3.1. Khuôn chung
 
 | Mục | Quy định |

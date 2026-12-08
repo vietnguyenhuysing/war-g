@@ -5,7 +5,7 @@ import { AiAction, applyAction, nextAction } from '../core/ai';
 import { BUILDING, RULES, SIDE_NAME, Side, TERRAIN, other, setBoost, speciesById } from '../core/data';
 import { DEFAULT_MAP, STAGES, TIERS, TIER_NAME, Tier, baseOf, hasTiers, isStandIn, markWon, newGame, nextStage, rememberStage, stageTier, starText, starsOf, tierOf, tierOpen, wonSet } from '../core/maps';
 import { MapDef, fogOf, guideNow, hintOf, rulesBrief } from '../core/mapdef';
-import { ART_FILES, HOUSE_SETS, HOUSE_TRY, HouseSet, ROOMS, TERRAIN_ART, UNIT_PNG, lightOf, readHouseSet, roomOf } from './art';
+import { ART_FILES, BOARD_UNITS, HOUSE_SCALE, HOUSE_TRY,HouseSet, ROOMS, TERRAIN_ART, UNIT_PNG, lightOf, readHouseSet, roomOf } from './art';
 import { SAVE_KEY, SAVE_VERSION, mapSig, peekSave, saveKeyOf } from './save';
 import {
   Approach, AttackResult, Building, State, Unit, approachTiles, attack, attackTargets, buildable, buildingAt, buy, canCapture, capture, clone, endTurn, entryPath,
@@ -43,6 +43,7 @@ const BLINKS = 6; // nháy chừng này nhịp rồi đứng ở màu đỏ, đ�
 const HIT_HOLD_MS = 250; // sau đòn, phần máu vừa mất đứng yên chừng này cho mắt kịp thấy (D-211)
 const HIT_DRAIN_MS = 550; // rồi tụt hết trong chừng này
 const HIT_MS = 1200; // cả hiệu ứng, gồm chữ "né!" bay lên và quân bị hạ mờ đi
+const EDGE = TILE / 2; // viền quanh bản đồ: kéo tới mép vẫn còn nửa ô trống, bản đồ không khít vào khung (D-252)
 const IDLE_MS = 600; // không có thao tác quá lâu chừng này thì vòng vẽ nghỉ (I-641)
 const SLIDE_STEP_MS = 90; // quân trượt qua một ô mất chừng này (I-668)
 const SLIDE_MAX_MS = 600; // đường dài thì đi nhanh hơn để tổng thời gian không quá chừng này
@@ -124,12 +125,16 @@ export class BattleScene extends Phaser.Scene {
   readArtPrefs() {
     try { this.artOn = localStorage.getItem(ART_KEY) !== '0'; } catch { /* để nguyên */ }
     this.houseSet = readHouseSet();
+    const dev = import.meta.env.DEV ? new URLSearchParams(location.search).get('nha') : null; // khi chạy dev: ?nha=cu, ?nha=thu, ?nha=tay xem bộ nhà khác
+    if (dev === 'cu' || dev === 'thu' || dev === 'tay') this.houseSet = dev;
   }
 
   preload() {
     this.load.maxParallelDownloads = 64; // nạp một lượt, không phải chờ vòng vẽ (vòng vẽ nghỉ khi app chạy ngầm)
     for (const f of ART_FILES) this.queueArt('art-' + f, f);
-    for (const set of HOUSE_SETS) if (set) for (const f of HOUSE_TRY) this.queueArt(`art-${set}-${f}`, `nha-${set}/${f}`); // các bộ nhà thử: file nhỏ, nạp luôn để đổi ở Cài đặt là thấy ngay
+    for (const f of BOARD_UNITS) this.queueArt('art-saban-' + f, `saban/${f}`); // hình quân trên sa bàn (D-250)
+    this.readArtPrefs();
+    this.queueHouses();
     this.queueRoom(roomOf(BattleScene.startMap ?? DEFAULT_MAP)); // chỉ nạp phòng của màn đang chơi; đổi màn thì nạp thêm (loadRoom)
   }
 
@@ -140,6 +145,15 @@ export class BattleScene extends Phaser.Scene {
     else this.load.svg(key, `${import.meta.env.BASE_URL}art/${file}.svg`, { width: TILE * 2, height: TILE * 2 });
   }
 
+  /** Chỉ nạp bộ nhà đang chọn; bộ 'cu' đã có trong ART_FILES. Đổi bộ ở Cài đặt của sảnh thì lúc vào trận nạp thêm. */
+  queueHouses() {
+    if (this.houseSet === 'cu') return;
+    for (const f of HOUSE_TRY) {
+      if (this.houseSet) this.queueArt(`art-${this.houseSet}-${f}`, `nha-${this.houseSet}/${f}`);
+      else if (!this.textures.exists(`art-trai-${f}`)) this.load.image(`art-trai-${f}`, `${import.meta.env.BASE_URL}art/nha-trai/${f}.png`); // bộ đang dùng (D-251)
+    }
+  }
+
   queueRoom(room: string | null) {
     if (room && ROOMS.includes(room)) for (const t of TERRAIN_ART) this.queueArt(`art-${room}-${t}`, `${room}/${t}`);
   }
@@ -147,6 +161,7 @@ export class BattleScene extends Phaser.Scene {
   /** Đổi sang màn ở phòng chưa nạp: vẽ tạm bằng hình bếp, nạp xong thì vẽ lại. */
   loadRoom(room: string | null) {
     this.queueRoom(room);
+    this.queueHouses();
     if (!this.load.list.size) return;
     this.load.once(Phaser.Loader.Events.COMPLETE, () => this.redraw());
     this.load.start();
@@ -161,10 +176,16 @@ export class BattleScene extends Phaser.Scene {
   /** Có hình thử cho mã này (đang bật hình thử và file đã nạp được) thì trả về khoá hình, không thì null. */
   art(id: string) {
     if (!this.artOn) return null;
-    if (this.houseSet && HOUSE_TRY.includes(id) && this.textures.exists(`art-${this.houseSet}-${id}`)) return `art-${this.houseSet}-${id}`; // bộ nhà thử (I-849, I-851)
+    if (this.houseSet !== 'cu' && HOUSE_TRY.includes(id)) { // 'cu' dùng hình art-<mã nhà> như các hình khác
+      const h = `art-${this.houseSet || 'trai'}-${id}`;
+      if (this.textures.exists(h)) return h;
+    }
     const k = 'art-' + id;
     return this.textures.exists(k) ? k : null;
   }
+
+  /** Hình của loài khi đứng trên sa bàn: hình mini nếu có (D-250), không thì hình lớn. */
+  boardArt(id: string) { return this.art('saban-' + id) ?? this.art(id); }
 
   /** Dấu vân tay của bản đồ đang chơi: sửa bản đồ (công cụ vẽ bản đồ) thì ván lưu cũ không còn đúng nữa và bị bỏ qua. */
   get mapSig() { return mapSig(BattleScene.startMap ?? DEFAULT_MAP); }
@@ -401,7 +422,7 @@ export class BattleScene extends Phaser.Scene {
     for (const side of sides) for (const id of side.who) {
       const p = pick(side.score);
       if (!p) continue;
-      const f = side.from(p), k = this.art(id);
+      const f = side.from(p), k = this.boardArt(id);
       const img = k ? this.add.image((f.x + 0.5) * TILE, (f.y + 0.5) * TILE, k).setDisplaySize(TILE * 0.9, TILE * 0.9) : this.add.text((f.x + 0.5) * TILE, (f.y + 0.5) * TILE, speciesById(id).icon, { fontFamily: EMOJI, fontSize: '60px' }).setOrigin(0.5);
       world.add(img);
       tweens.push(this.tweens.add({ targets: img, x: (p.x + 0.5) * TILE, y: (p.y + 0.5) * TILE, duration: 900, delay: 250 + n++ * 70, ease: 'Cubic.easeOut' }));
@@ -478,7 +499,6 @@ export class BattleScene extends Phaser.Scene {
     this.game.events.on(Phaser.Core.Events.VISIBLE, () => { this.wake(); const r = this.aiResume; this.aiResume = null; r?.(); });
     try { this.threatOn = localStorage.getItem(THREAT_KEY) === '1'; } catch { /* không đọc được thì để tắt */ }
     this.readArtPrefs();
-    if (import.meta.env.DEV) { const q = new URLSearchParams(location.search).get('nha'); if (q === 'thu' || q === 'tay') this.houseSet = q; } // khi chạy dev: ?nha=thu hoặc ?nha=tay xem bộ nhà thử
     if (import.meta.env.DEV) { const q = new URLSearchParams(location.search).get('art'); if (q === '0' || q === '1') this.artOn = q === '1'; } // khi chạy dev: ?art=0 tắt hình thử
     try { const c = Number(localStorage.getItem(MINI_KEY)); if (c >= 0 && c <= 3) this.miniCorner = Math.floor(c); } catch { /* để góc mặc định */ }
     try { this.miniShown = localStorage.getItem(MINI_SHOW_KEY) === '1'; } catch { /* để ẩn */ }
@@ -888,14 +908,16 @@ export class BattleScene extends Phaser.Scene {
   /** Một đơn vị game bằng bao nhiêu điểm trên màn hình máy. */
   get pt() { return this.scale.displaySize.width / W || 0.52; }
   /** Thu nhỏ tới khi thấy trọn bản đồ, nhưng ô không nhỏ hơn PT_MIN điểm để còn chạm trúng. */
-  // Thu nhỏ tới khi bản đồ vừa phủ kín khung nhìn (không để hở), và ô không nhỏ hơn PT_MIN điểm. Xem toàn cảnh thì dùng bản đồ thu nhỏ.
-  get minZoom() { return Math.max(VW / (this.s.w * TILE), VH / (this.s.h * TILE), PT_MIN / (TILE * this.pt)); }
+  // Thu nhỏ tới khi bản đồ kèm viền vừa phủ kín khung nhìn (không để hở), và ô không nhỏ hơn PT_MIN điểm. Xem toàn cảnh thì dùng bản đồ thu nhỏ.
+  get minZoom() { return Math.max(VW / (this.s.w * TILE + 2 * EDGE), VH / (this.s.h * TILE + this.topEdge + EDGE), PT_MIN / (TILE * this.pt)); }
   get maxZoom() { return Math.max(1, PT_MAX / (TILE * this.pt), this.minZoom); }
-  /** Giới hạn cuộn; bản đồ nhỏ hơn khung nhìn (bản đồ rất nhỏ) thì đặt vào giữa. */
+  /** Viền phía trên: nhà to ở hàng đầu nhô lên khỏi bản đồ (D-249) thì chừa hẳn một ô để kéo lên xem trọn nóc. */
+  get topEdge() { return this.artOn && !this.houseSet && this.s.buildings.some(b => b.y === 0) ? TILE : EDGE; }
+  /** Giới hạn cuộn gồm cả viền; bản đồ nhỏ hơn khung nhìn (bản đồ rất nhỏ) thì đặt vào giữa. */
   fitBounds() {
-    const cam = this.cameras.main, mw = this.s.w * TILE, mh = this.s.h * TILE;
+    const cam = this.cameras.main, top = this.topEdge, mw = this.s.w * TILE + 2 * EDGE, mh = this.s.h * TILE + top + EDGE;
     const px = Math.max(0, (VW / cam.zoom - mw) / 2), py = Math.max(0, (VH / cam.zoom - mh) / 2);
-    cam.setBounds(-px, -py, mw + 2 * px, mh + 2 * py);
+    cam.setBounds(-EDGE - px, -top - py, mw + 2 * px, mh + 2 * py);
   }
   get startZoom() { return Phaser.Math.Clamp(PT_START / (TILE * this.pt), this.minZoom, this.maxZoom); }
 
@@ -1047,9 +1069,12 @@ export class BattleScene extends Phaser.Scene {
     this.lastThreat = threat;
     // Đang chọn quân: kẻ địch đánh được ngay từ chỗ đứng được viền đỏ, chạm vào là đánh (I-664)
     const targets = m.k === 'target' ? m.targets : m.k === 'select' && !m.u.done ? attackTargets(s, m.u) : []; // xe jeep đang lùi (D-235) thì không đánh nữa
-    // Nền vùng bản đồ: khe giữa các ô thành đường kẻ ô; ngoài vùng này mới là nền game (trắng khi chạy dev, I-634)
-    this.addB(this.add.rectangle(0, 0, s.w * TILE, s.h * TILE, 0xcfc4ab).setOrigin(0));
     const light = this.artOn ? lightOf(roomOf(BattleScene.startMap ?? DEFAULT_MAP)) : null;
+    // Nền vùng bản đồ kèm viền: khe giữa các ô thành đường kẻ ô; ngoài viền mới là nền game (trắng khi chạy dev, I-634)
+    const mw = s.w * TILE, mh = s.h * TILE;
+    this.addB(this.add.rectangle(-TILE, -TILE, mw + 2 * TILE, mh + 2 * TILE, 0xcfc4ab).setOrigin(0));
+    this.drawEdge(light);
+    // Ba lượt vẽ: nền mọi ô, rồi nhà, rồi dấu và lớp tô. Nhà to tràn sang ô bên cạnh (D-249) nên phải vẽ sau mọi nền ô mới không bị che.
     for (let y = 0; y < s.h; y++) for (let x = 0; x < s.w; x++) {
       const { px, py } = this.tileXY(x, y);
       const t = s.terrain[y][x], b = buildingAt(s, x, y);
@@ -1064,26 +1089,17 @@ export class BattleScene extends Phaser.Scene {
       if (!tArt && t === 'tham' && !b) this.addB(this.add.rectangle(px + 8, py + 8, TILE - 18, TILE - 18).setOrigin(0).setStrokeStyle(2, 0xb8776c));
       if (!tArt && t === 'gam' && !b) this.addB(this.add.text(px + TILE / 2, py + TILE / 2, '📦', { fontFamily: EMOJI, fontSize: '34px', resolution: 2 }).setOrigin(0.5).setAlpha(0.8));
       if (!tArt && t === 'dodac' && !b) this.addB(this.add.rectangle(px + 6, py + 6, TILE - 14, TILE - 14, 0x5a4330).setOrigin(0).setStrokeStyle(2, 0x3e2e20));
-      if (b) {
-        if (bArt) { // hình thử: thùng carton, cờ que kem màu phe (I-730)
-          this.addB(this.add.image(px, py, bArt).setOrigin(0).setDisplaySize(TILE, TILE));
-          if (b.owner) {
-            this.addB(this.add.rectangle(px, py, TILE - 2, TILE - 2).setOrigin(0).setStrokeStyle(3, COLOR[b.owner]));
-            this.drawFlag(px, py, b.owner);
-          }
-        } else {
-          if (b.owner) {
-            this.addB(this.add.rectangle(px, py, TILE - 2, TILE - 2).setOrigin(0).setStrokeStyle(4, COLOR[b.owner]));
-            // Dấu chủ nhà ở góc trên phải, cùng hình với quân của phe đó (I-629)
-            const mx = px + TILE - 16, my = py + 14;
-            if (b.owner === 'trong-nha') this.addB(this.add.circle(mx, my, 10, COLOR[b.owner]).setStrokeStyle(2, 0xffffff));
-            else this.addB(this.add.rectangle(mx, my, 19, 19, COLOR[b.owner]).setStrokeStyle(2, 0xffffff));
-          }
-          this.addB(this.add.text(px + 3, py + 1, BUILDING[b.kind].icon, { fontFamily: EMOJI, fontSize: '30px', resolution: 2 }));
-        }
-        if (isMainHouse(this.s, b)) this.addB(this.add.text(px + 1, py - 2, '👑', { fontFamily: EMOJI, fontSize: '30px', resolution: 2 })); // nhà chính (D-248)
-      }
       if (light) this.addB(this.add.rectangle(px, py, TILE, TILE, light.color, light.alpha).setOrigin(0)); // ánh sáng của phòng: phủ nền, quân vẽ sau nên vẫn rõ
+    }
+    this.addB(this.add.rectangle(0, 0, mw - 1, mh - 1).setOrigin(0).setStrokeStyle(3, 0x4a3b28, 0.55)); // ranh giới bàn cờ: trong vạch mới đi được
+    for (const b of [...s.buildings].sort((p, q) => p.y - q.y || p.x - q.x)) this.drawHouse(b, light); // hàng dưới vẽ sau, che chân hàng trên
+    for (let y = 0; y < s.h; y++) for (let x = 0; x < s.w; x++) {
+      const { px, py } = this.tileXY(x, y);
+      const b = buildingAt(s, x, y);
+      if (b && isMainHouse(this.s, b)) { // nhà chính (D-248); đĩa trắng lót dưới để vương miện không chìm vào hình nhà
+        this.addB(this.add.circle(px + 18, py + 17, 17, 0xfffaf0).setStrokeStyle(3, 0x3e2e20));
+        this.addB(this.add.text(px + 18, py + 16, '👑', { fontFamily: EMOJI, fontSize: '23px', resolution: 2 }).setOrigin(0.5));
+      }
       if (m.k === 'drop' && m.tiles.some(p => p.x === x && p.y === y)) this.addB(this.add.rectangle(px, py, TILE - 2, TILE - 2, 0x3fb950, 0.45).setOrigin(0).setStrokeStyle(4, 0x1a7f37)); // ô thả quân
       if (reach?.has(key(x, y))) this.addB(this.add.rectangle(px, py, TILE - 2, TILE - 2, 0x2f81f7, 0.35).setOrigin(0));
       else if (enemyReach?.has(key(x, y))) this.addB(this.add.rectangle(px, py, TILE - 2, TILE - 2, 0xe5534b, 0.25).setOrigin(0));
@@ -1122,6 +1138,61 @@ export class BattleScene extends Phaser.Scene {
     }
     this.drawForecast(losses); // vẽ sau cùng để khung chọn không đè lên thanh máu
     this.drawHits();
+  }
+
+  /** Viền quanh bản đồ (D-252): mỗi đoạn lấy mặt của ô sát mép bên trong, tối hơn một chút để biết là ngoài bàn.
+   *  Vẽ trọn một ô quanh bản đồ, giới hạn cuộn chỉ cho thấy nửa ô (phía trên một ô khi hàng đầu có nhà). */
+  drawEdge(light: ReturnType<typeof lightOf>) {
+    const s = this.s;
+    for (let y = -1; y <= s.h; y++) for (let x = -1; x <= s.w; x++) {
+      if (x >= 0 && x < s.w && y >= 0 && y < s.h) continue;
+      const inX = Phaser.Math.Clamp(x, 0, s.w - 1), inY = Phaser.Math.Clamp(y, 0, s.h - 1);
+      const t = s.terrain[inY][inX], tArt = this.terrainArt(t);
+      const { px, py } = this.tileXY(x, y);
+      this.addB(this.add.rectangle(px, py, TILE - 2, TILE - 2, TERRAIN_COLOR[t]).setOrigin(0));
+      if (tArt) this.addB(this.add.image(px, py, tArt).setOrigin(0).setDisplaySize(TILE, TILE));
+      if (light) this.addB(this.add.rectangle(px, py, TILE, TILE, light.color, light.alpha).setOrigin(0));
+      if (this.sight && !this.sight.has(key(inX, inY))) this.addB(this.add.rectangle(px, py, TILE, TILE, 0x1b1f24, 0.55).setOrigin(0)); // sương mù theo ô sát mép
+      this.addB(this.add.rectangle(px, py, TILE, TILE, 0x2b2013, 0.2).setOrigin(0));
+    }
+  }
+
+  /** Hình một công trình. Bộ doanh trại (D-251) vẽ to theo loại, chủ nhà là đế màu dưới chân: tròn Trong nhà, vuông Ngoài vườn (I-629).
+   *  Bộ khác vẽ vừa ô, chủ nhà là khung màu và cờ que kem (I-730). Chưa có hình thì biểu tượng. */
+  drawHouse(b: Building, light: ReturnType<typeof lightOf>) {
+    const { px, py } = this.tileXY(b.x, b.y);
+    const bArt = this.art('nha-' + b.kind);
+    if (!bArt) {
+      if (b.owner) {
+        this.addB(this.add.rectangle(px, py, TILE - 2, TILE - 2).setOrigin(0).setStrokeStyle(4, COLOR[b.owner]));
+        // Dấu chủ nhà ở góc trên phải, cùng hình với quân của phe đó (I-629)
+        const mx = px + TILE - 16, my = py + 14;
+        if (b.owner === 'trong-nha') this.addB(this.add.circle(mx, my, 10, COLOR[b.owner]).setStrokeStyle(2, 0xffffff));
+        else this.addB(this.add.rectangle(mx, my, 19, 19, COLOR[b.owner]).setStrokeStyle(2, 0xffffff));
+      }
+      this.addB(this.add.text(px + 3, py + 1, BUILDING[b.kind].icon, { fontFamily: EMOJI, fontSize: '30px', resolution: 2 }));
+      return;
+    }
+    const big = !this.houseSet;
+    const size = big ? TILE * HOUSE_SCALE[b.kind] : TILE;
+    const cx = px + TILE / 2;
+    if (big && b.owner) {
+      const w = size * 0.92, h = size * 0.32, cy = py + TILE - h / 2, col = COLOR[b.owner];
+      if (b.owner === 'trong-nha') this.addB(this.add.ellipse(cx, cy, w, h, col, 0.75).setStrokeStyle(4, col));
+      else this.addB(this.add.graphics().fillStyle(col, 0.75).fillRoundedRect(cx - w / 2, cy - h / 2, w, h, 14).lineStyle(4, col, 1).strokeRoundedRect(cx - w / 2, cy - h / 2, w, h, 14));
+    }
+    const img = this.addB(this.add.image(cx, py + TILE - (big ? 3 : 0), bArt).setOrigin(0.5, 1).setDisplaySize(size, size));
+    if (light) { // lớp tối của phòng chỉ phủ nền ô; nhà tự ngả màu theo, cả phần tràn ra ngoài ô
+      const c = Phaser.Display.Color.IntegerToColor(light.color), mix = (v: number) => Math.round(255 + (v - 255) * light.alpha);
+      img.setTint(Phaser.Display.Color.GetColor(mix(c.red), mix(c.green), mix(c.blue)));
+    }
+    if (big) {
+      const u = unitAt(this.s, b.x, b.y);
+      if (u && this.seen(u)) img.setAlpha(0.7); // có quân đứng trên thì mờ bớt cho quân nổi lên
+    } else if (b.owner) {
+      this.addB(this.add.rectangle(px, py, TILE - 2, TILE - 2).setOrigin(0).setStrokeStyle(3, COLOR[b.owner]));
+      this.drawFlag(px, py, b.owner);
+    }
   }
 
   // ---------- nhà đang bị chiếm (D-217, I-854) ----------
@@ -1272,19 +1343,21 @@ export class BattleScene extends Phaser.Scene {
     const S = sp(u);
     const dim = (u.done || u.fresh) && u.side === this.s.side;
     const g = this.addB(this.add.container(0, 0));
-    const uArt = this.art(S.id);
+    const uArt = this.boardArt(S.id), mini = !!this.art('saban-' + S.id);
     if (uArt) { // hình thử: đế màu phe dưới chân (tròn là Trong nhà, vuông là Ngoài vườn, I-629), con vật kiểu nhãn dán đứng trên (I-725)
-      const by = py + TILE - 26;
+      // Hình mini to hơn và có viền trắng dày: đế phải rộng và thấp hơn thì màu phe mới còn thấy
+      const by = py + TILE - (mini ? 21 : 26), bw = mini ? 84 : 70;
       // Viền tối ngoài viền trắng: đế nổi trên mọi nền, kể cả đế xanh lá trên cỏ (màn 10)
       if (u.side === 'trong-nha') {
-        g.add(this.add.ellipse(cx, by, 76, 34).setStrokeStyle(3, 0x1f2328, 0.7));
-        g.add(this.add.ellipse(cx, by, 70, 28, COLOR[u.side], 0.95).setStrokeStyle(3, 0xffffff));
-      } else g.add(this.add.graphics().lineStyle(3, 0x1f2328, 0.7).strokeRoundedRect(cx - 36, by - 16, 72, 32, 8)
-        .fillStyle(COLOR[u.side], 0.95).fillRoundedRect(cx - 33, by - 13, 66, 26, 6).lineStyle(3, 0xffffff, 1).strokeRoundedRect(cx - 33, by - 13, 66, 26, 6));
+        g.add(this.add.ellipse(cx, by, bw + 6, 34).setStrokeStyle(3, 0x1f2328, 0.7));
+        g.add(this.add.ellipse(cx, by, bw, 28, COLOR[u.side], 0.95).setStrokeStyle(3, 0xffffff));
+      } else g.add(this.add.graphics().lineStyle(3, 0x1f2328, 0.7).strokeRoundedRect(cx - bw / 2 - 3, by - 16, bw + 6, 32, 8)
+        .fillStyle(COLOR[u.side], 0.95).fillRoundedRect(cx - bw / 2, by - 13, bw, 26, 6).lineStyle(3, 0xffffff, 1).strokeRoundedRect(cx - bw / 2, by - 13, bw, 26, 6));
       // Đứng trên nhà có hình thì nhỏ lại, lệch xuống dưới trái để vẫn thấy nóc thùng và cờ; trùm thì luôn to cho oai
       const onHouse = !S.boss && !!this.art('nha-' + (buildingAt(this.s, u.x, u.y)?.kind ?? ''));
-      if (onHouse) g.add(this.add.image(cx - 8, cy + 8, uArt).setDisplaySize(64, 64));
-      else g.add(this.add.image(cx, cy - 6, uArt).setDisplaySize(82, 82));
+      // Hình mini có lề quanh con vật nên vẽ khung lớn hơn và nhích lên cho chân chạm đúng đế
+      if (onHouse) g.add(this.add.image(cx - 8, mini ? cy - 5 : cy + 8, uArt).setDisplaySize(mini ? 82 : 64, mini ? 82 : 64));
+      else g.add(this.add.image(cx, mini ? cy - 17 : cy - 6, uArt).setDisplaySize(mini ? 100 : 82, mini ? 100 : 82)); // nhô lên ô trên một chút cho dễ nhìn
     } else {
       if (u.side === 'trong-nha') g.add(this.add.circle(cx, cy - 2, 34, COLOR[u.side]).setStrokeStyle(3, 0xffffff));
       else g.add(this.add.graphics().fillStyle(COLOR[u.side], 1).fillRoundedRect(cx - 32, cy - 34, 64, 64, 12).lineStyle(3, 0xffffff, 1).strokeRoundedRect(cx - 32, cy - 34, 64, 64, 12)); // I-629
