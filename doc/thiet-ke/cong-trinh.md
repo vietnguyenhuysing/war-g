@@ -16,7 +16,7 @@ Vì sao đây là luật tốt:
 
 | Giữ cố định | Cách làm |
 |---|---|
-| Cỡ hình theo loại | Nhà nhỏ chiếm một phần ô, nhà to gần kín ô, nhà lớn tràn lên ô phía trên. Vùng nào cũng vậy |
+| Cỡ hình theo loại | Nhà nhỏ chiếm một phần ô, nhà to gần kín ô, nhà lớn tràn lên ô phía trên. Vùng nào cũng vậy. Hướng mới (D-249, chưa vào game): mọi nhà vẽ to hơn, tràn sang ô bên cạnh được, loại to hơn vẫn to hơn |
 | Huy hiệu chức năng | Góc hình có huy hiệu nhỏ: số lương thực mỗi lượt, biểu tượng gọi quân nếu gọi được. Huy hiệu giống nhau ở mọi vùng |
 | Màu chủ nhà | Cờ hoặc viền màu của phe đang giữ (nối với I-293: quân đứng trên nhà che mất nhà) |
 

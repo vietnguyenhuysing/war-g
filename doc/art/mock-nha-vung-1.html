@@ -37,16 +37,17 @@ button[aria-pressed="true"] { background: var(--ta); border-color: #8fb4ff; }
 
 .screen { width: calc(var(--t) * 8 + 8px); max-width: 100%; overflow: auto; border: 4px solid #000; border-radius: 14px; background: #000; }
 .screen.zoom { --t: 96px; width: min(100%, 392px); max-height: 640px; }
-#board { padding-top: calc(var(--t) * .45); display: grid; grid-template-columns: repeat(8, var(--t)); grid-auto-rows: var(--t); width: calc(var(--t) * 8); }
+#board { padding-top: calc(var(--t) * 1); display: grid; grid-template-columns: repeat(8, var(--t)); grid-auto-rows: var(--t); width: calc(var(--t) * 8); }
 .o { position: relative; background-size: 100% 100%; }
 .o > i { position: absolute; display: block; background-size: contain; background-repeat: no-repeat; background-position: center bottom; }
 .o > .thing { inset: 0; }
 .o > .house { width: calc(var(--t) * var(--k)); height: calc(var(--t) * var(--k)); left: calc(var(--t) * (1 - var(--k)) / 2); bottom: 2px; z-index: 1; }
 .o > .unit { width: 86%; height: 86%; left: 7%; bottom: 8%; z-index: 3; }
+.o > .unit.tren-nha { width: 73%; height: 73%; left: 4%; bottom: 0; } /* đứng trên nhà thì nhỏ lại, lệch xuống trái như trong game */
 .o.ta > .unit, .o.ng > .unit { filter: drop-shadow(0 0 1px var(--c)) drop-shadow(0 0 1px var(--c)); }
 .o.ta { --c: var(--ta); } .o.ng { --c: var(--ng); }
 .base-mark .o.house-o.ta::before, .base-mark .o.house-o.ng::before {
-  content: ""; position: absolute; left: 3%; right: 3%; bottom: 0; height: 36%; border-radius: 50%;
+  content: ""; position: absolute; width: calc(var(--t) * var(--k) * .94); left: calc(var(--t) * (1 - var(--k) * .94) / 2); bottom: 0; height: calc(var(--t) * var(--k) * .34); border-radius: 50%; z-index: 1;
   background: color-mix(in srgb, var(--c) 70%, transparent); border: 2px solid var(--c);
 }
 .flag-mark .o.house-o.ta::after, .flag-mark .o.house-o.ng::after {
@@ -74,6 +75,7 @@ button[aria-pressed="true"] { background: var(--ta); border-color: #8fb4ff; }
 <div class="left">
   <div class="bar" data-key="bo"><span>Bộ nhà</span><button data-v="v3">Doanh trại v3 (không nền)</button><button data-v="doanh">Doanh trại v2</button><button data-v="banh">Bánh ngọt</button><button data-v="cu">Đang dùng trong game</button></div>
   <div class="bar" data-key="k"><span>Cỡ hình</span><button data-v="loai">To theo loại</button><button data-v="1">Vừa ô</button><button data-v="1.25">Tràn 125%</button><button data-v="1.5">Tràn 150%</button></div>
+  <div class="bar"><span>Phóng thêm</span><input type="range" id="phong" min="0.7" max="1.4" step="0.05" aria-label="Phóng thêm"><b id="phong-so"></b></div>
   <div class="bar" data-key="phe"><span>Dấu phe</span><button data-v="de">Đế màu</button><button data-v="co">Cờ</button><button data-v="khong">Không</button></div>
   <div class="bar" data-key="san"><span>Sàn</span><button data-v="phong-an">Phòng ăn</button><button data-v="phong-khach">Phòng khách</button><button data-v="goc-vuon">Góc vườn</button></div>
   <div class="bar" data-key="zoom"><span>Nhìn</span><button data-v="1">Cỡ điện thoại</button><button data-v="2">Phóng 2 lần</button></div>
@@ -94,7 +96,7 @@ button[aria-pressed="true"] { background: var(--ta); border-color: #8fb4ff; }
 const BO = {
   v3: {
     k: 'loai',
-    co: { nho: 1.2, to: 1.3, lon: 1.5, xang: 1.2 }, // không có đế đất, hình lại bề ngang nên cho tràn nhiều hơn
+    co: { nho: 1.5, to: 1.65, lon: 1.9, xang: 1.5 }, // cho tràn qua ô bên cạnh, nhà đọc rõ hơn
     mac: { nho: 'v3-nha-linh', to: 'v3-may-bay', lon: 'v3-chi-huy', xang: 'v3-bon-xang' },
     nha: [['v3-chi-huy', 'Nhà chỉ huy'], ['v3-nha-linh', 'Nhà lính'], ['v3-may-bay', 'Nhà máy bay'], ['v3-kho-dan', 'Kho đạn dược'], ['v3-bon-xang', 'Bồn nhiên liệu']],
   },
@@ -136,15 +138,17 @@ const MAP = [
   '.N..H...',
   'd.X.L.N.',
 ];
+// Quân đang đứng trên nhà: [hàng, cột, mã quân], để xem nhà to có làm khó nhìn quân không
+const TREN_NHA = [[10, 6, 'K'], [2, 5, 's']];
 // Cỡ hình khi chọn "To theo loại": nhìn cỡ là biết loại nhà
 const CO = { nho: 1, to: 1.2, lon: 1.45, xang: 1.1 };
 const NHA_O = { l: 'lon', t: 'to', n: 'nho', x: 'xang', 3: 'lon', 2: 'to', 1: 'nho', 4: 'xang' };
 const QUAN = { k: 'u-kien', c: 'u-chuot', m: 'u-meo', h: 'u-cho', g: 'u-ngong', s: 'u-soc' };
 const DAT = { d: 'dodac', w: 'nuoc', r: 'tham' };
 
-const KHO = 'mock-nha-vung-1/3';
+const KHO = 'mock-nha-vung-1/4';
 // bo: bộ đang vẽ trên bàn; xem: bộ đang bày hình để chọn (giữ nguyên khi so với bộ trong game)
-const cfg = { bo: 'v3', xem: 'v3', k: BO.v3.k, phe: 'de', san: 'phong-an', zoom: '1', o: 'nho',
+const cfg = { bo: 'v3', xem: 'v3', k: BO.v3.k, phe: 'de', san: 'phong-an', zoom: '1', o: 'nho', phong: 1,
   nha: Object.fromEntries(Object.entries(BO).map(([id, b]) => [id, { ...b.mac }])) };
 try { Object.assign(cfg, JSON.parse(localStorage.getItem(KHO) || '{}')); } catch (e) { /* trang vẫn chạy khi không lưu được */ }
 const chon = () => cfg.nha[cfg.xem];
@@ -169,7 +173,8 @@ function draw() {
       o.classList.add('house-o');
       const h = document.createElement('i');
       h.className = 'house';
-      h.style.setProperty('--k', cfg.k === 'loai' ? (BO[cfg.bo]?.co || CO)[NHA_O[low]] : cfg.k);
+      const k = (cfg.k === 'loai' ? (BO[cfg.bo]?.co || CO)[NHA_O[low]] : +cfg.k) * cfg.phong;
+      o.style.setProperty('--k', k.toFixed(2));
       if (cfg.bo !== 'cu') h.style.backgroundImage = `url("${src(cfg.nha[cfg.bo][NHA_O[low]])}")`;
       else h.classList.add(`a-nha-${NHA_O[low]}`);
       o.append(h);
@@ -182,6 +187,15 @@ function draw() {
     }
     board.append(o);
   }
+  for (const [row, col, q] of TREN_NHA) {
+    const o = board.children[row * 8 + col];
+    o.classList.add(q === q.toUpperCase() ? 'ta' : 'ng');
+    const u = document.createElement('i');
+    u.className = 'unit tren-nha ' + QUAN[q.toLowerCase()];
+    o.append(u);
+  }
+  document.getElementById('phong').value = cfg.phong;
+  document.getElementById('phong-so').textContent = Math.round(cfg.phong * 100) + '%';
 
   for (const bar of document.querySelectorAll('.bar[data-key]')) {
     for (const b of bar.querySelectorAll('button')) b.setAttribute('aria-pressed', String(cfg[bar.dataset.key] === b.dataset.v));
@@ -225,9 +239,10 @@ for (const bar of document.querySelectorAll('.bar[data-key]')) {
     draw();
   };
 }
+document.getElementById('phong').oninput = (e) => { cfg.phong = +e.target.value; draw(); };
 document.getElementById('chep').onclick = () => {
   const text = `Nhà vùng 1 (${TEN_BO[cfg.xem]}): ` + Object.keys(LOAI).map((k) => `${LOAI[k]} = ${TEN[chon()[k]]}`).join('; ') +
-    `; cỡ hình ${cfg.k === 'loai' ? 'to theo loại' : cfg.k}; dấu phe ${({ de: 'đế màu', co: 'cờ', khong: 'không' })[cfg.phe]}`;
+    `; cỡ hình ${cfg.k === 'loai' ? 'to theo loại' : cfg.k}; phóng thêm ${Math.round(cfg.phong * 100)}%; dấu phe ${({ de: 'đế màu', co: 'cờ', khong: 'không' })[cfg.phe]}`;
   const note = document.getElementById('chep-xong');
   const fail = () => { note.textContent = text; };
   try { navigator.clipboard.writeText(text).then(() => { note.textContent = 'Đã chép, dán vào khung chat cho mình.'; }, fail); } catch (e) { fail(); }
