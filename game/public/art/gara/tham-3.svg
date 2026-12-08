@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Gara (Màn 4): tham mask=3 (N=1 E=1 S=0 W=0) -->
+  <defs><clipPath id="tc-gara-3"><path d="M 8 0 H 100 V 88 H 15 Q 8 88 8 81 V 0 Z"/></clipPath></defs>
+
+  
+  <rect width="100" height="100" fill="#c6cacc"/>
+
+  <!-- Drop shadow onto floor -->
+  <path d="M 10 0 H 102 V 97 H 17 Q 10 97 10 90 V 0 Z" fill="#1F160F" opacity="0.24"/>
+
+  <!-- 3D raised thickness edge along bottom -->
+  <path d="M 8 5 H 100 V 94 H 15 Q 8 94 8 87 V 5 Z" fill="#23272C" stroke="#2A1A10" stroke-width="2"/>
+
+  <!-- Raised top mat surface -->
+  <path d="M 8 0 H 100 V 88 H 15 Q 8 88 8 81 V 0 Z" fill="#464C54"/>
+  <g clip-path="url(#tc-gara-3)">
+    
+    <g fill="#383D44">
+      <rect x="0" y="14" width="100" height="8"/><rect x="0" y="38" width="100" height="8"/>
+      <rect x="0" y="62" width="100" height="8"/><rect x="0" y="84" width="100" height="8"/>
+    </g>
+    <g stroke="#FACC15" stroke-width="3" opacity="0.85">
+      <path d="M12 18 L24 18 M54 42 L68 42 M26 66 L40 66 M72 18 L84 18"/>
+    </g>
+    <!-- Bright sunlit top/left bevel -->
+    
+    <rect x="8" y="0" width="3.5" height="88" fill="#646C76" opacity="0.65"/>
+    <!-- Stitched gold/cream border on exposed outer sides only -->
+    
+    <path d="M12 83 H96" stroke="#EAB308" stroke-width="2.2" stroke-dasharray="5 3"/>
+    <path d="M13.5 4 V84" stroke="#EAB308" stroke-width="2.2" stroke-dasharray="5 3"/>
+    
+  </g>
+  <path d="M 8 0 H 100 V 88 H 15 Q 8 88 8 81 V 0 Z" fill="none" stroke="#23272C" stroke-width="2.2"/>
+</svg>

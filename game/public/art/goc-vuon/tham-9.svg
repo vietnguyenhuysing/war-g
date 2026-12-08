@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Góc vườn (Màn 10): tham mask=9 (N=1 E=0 S=0 W=1) -->
+  <defs><clipPath id="tc-goc-vuon-9"><path d="M 0 0 H 92 V 81 Q 92 88 85 88 H 0 V 0 Z"/></clipPath></defs>
+
+  
+  <rect width="100" height="100" fill="#9ccf59"/>
+
+  <!-- Drop shadow onto floor -->
+  <path d="M 0 0 H 92 V 90 Q 92 97 85 97 H 0 V 0 Z" fill="#1F160F" opacity="0.24"/>
+
+  <!-- 3D raised thickness edge along bottom -->
+  <path d="M 0 5 H 92 V 87 Q 92 94 85 94 H 0 V 5 Z" fill="#54351A" stroke="#2A1A10" stroke-width="2"/>
+
+  <!-- Raised top mat surface -->
+  <path d="M 0 0 H 92 V 81 Q 92 88 85 88 H 0 V 0 Z" fill="#8F633B"/>
+  <g clip-path="url(#tc-goc-vuon-9)">
+    
+    <g fill="#B88A5D" opacity="0.65">
+      <rect x="6" y="14" width="88" height="13" rx="6.5"/>
+      <rect x="6" y="44" width="88" height="13" rx="6.5"/>
+      <rect x="6" y="72" width="88" height="13" rx="6.5"/>
+    </g>
+    <g fill="#63B844" stroke="#2A5C1B" stroke-width="1.6" stroke-linejoin="round">
+      <ellipse cx="26" cy="20" rx="6" ry="3.5" transform="rotate(-25 26 20)"/>
+      <ellipse cx="34" cy="20" rx="6" ry="3.5" transform="rotate(25 34 20)"/>
+      <ellipse cx="64" cy="50" rx="6" ry="3.5" transform="rotate(-25 64 50)"/>
+      <ellipse cx="72" cy="50" rx="6" ry="3.5" transform="rotate(25 72 50)"/>
+      <ellipse cx="38" cy="78" rx="6" ry="3.5" transform="rotate(-25 38 78)"/>
+    </g>
+    <!-- Bright sunlit top/left bevel -->
+    
+    
+    <!-- Stitched gold/cream border on exposed outer sides only -->
+    
+    <path d="M4 83 H88" stroke="#A87A4E" stroke-width="2.2" stroke-dasharray="5 3"/>
+    
+    <path d="M86.5 4 V84" stroke="#A87A4E" stroke-width="2.2" stroke-dasharray="5 3"/>
+  </g>
+  <path d="M 0 0 H 92 V 81 Q 92 88 85 88 H 0 V 0 Z" fill="none" stroke="#54351A" stroke-width="2.2"/>
+</svg>

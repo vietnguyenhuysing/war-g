@@ -1,7 +1,9 @@
 // Sinh hình thử cho các ô địa hình theo phòng của vùng 1 (doc/art/hinh-anh-vung-1.md).
 // Mỗi phòng một thư mục trong game/public/art/<phong>/ gồm san, tham, gam, dodac, nuoc (.svg).
 // Phòng bếp (màn 1) dùng các file ở thẳng game/public/art/, không sinh ở đây.
-// Chạy: node tools/gen-art-vung-1.js. Hoạ sĩ thay hình thì sửa file SVG rồi đừng chạy lại script này nữa.
+// ĐÃ THAY (D-255): ô của 9 phòng giờ là bộ tự nối, chép bằng tools/gen-o-dia-hinh.js. Script này dừng ngay để không đè mất.
+console.error('Đã thay bằng tools/gen-o-dia-hinh.js (D-255). Không sinh gì.');
+process.exit(1);
 const fs = require('fs');
 const path = require('path');
 

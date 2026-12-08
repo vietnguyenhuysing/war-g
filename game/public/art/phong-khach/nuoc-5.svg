@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Phòng khách (Màn 3): nuoc mask=5 (N=1 E=0 S=1 W=0) -->
+  <defs>
+    <clipPath id="wc-phong-khach-5"><path d="M 8 0 H 92 V 100 H 8 V 0 Z"/></clipPath>
+    
+    <linearGradient id="w-ao-w-phong-khach-5" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1E82BF" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#1E82BF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="w-ao-e-phong-khach-5" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0%" stop-color="#1E82BF" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#1E82BF" stop-opacity="0"/>
+    </linearGradient>
+    </defs>
+
+  <!-- Underlying floor visible around banks -->
+  
+  <rect width="100" height="100" fill="#daaf6d"/>
+
+  <!-- Raised 2.5D coping lip around exposed dry edges -->
+  
+  
+  
+  <rect x="3.5" y="0" width="5.5" height="100" rx="0" fill="#C99853"/>
+  <rect x="91" y="0" width="5.5" height="100" rx="0" fill="#C99853"/>
+  
+  
+
+  <!-- Recessed 2.5D water basin (completely seam-free on connected edges!) -->
+  <g clip-path="url(#wc-phong-khach-5)">
+    <!-- Vertical cliff bank wall visible ONLY when North edge is dry -->
+    
+
+    <!-- Uniform luminous water surface (identical hex across connected edges!) -->
+    <path d="M 8 0 H 92 V 100 H 8 V 0 Z" fill="#3DB8EE"/>
+
+    <!-- Narrow recessed inner vertical bank bevel on exposed West / East edges -->
+    <rect x="8" y="0" width="3" height="100" fill="#8A5D2A" opacity="0.88"/>
+    <rect x="89" y="0" width="3" height="100" fill="#8A5D2A" opacity="0.88"/>
+
+    <!-- Depth & ambient bank shadow ONLY next to exposed dry banks -->
+    
+    <rect x="11" y="0" width="16" height="100" fill="url(#w-ao-w-phong-khach-5)"/>
+    <rect x="73" y="0" width="16" height="100" fill="url(#w-ao-e-phong-khach-5)"/>
+    
+
+    <!-- Subtle organic water caustics & sunlit ripples -->
+    
+    <g fill="none" stroke="#E5F7FF" stroke-linecap="round" opacity="0.54">
+      <path d="M26 28 Q44 24.5 60 28" stroke-width="1.9"/>
+      <path d="M40 70 Q56 66.5 74 70" stroke-width="1.8"/>
+    </g>
+    <path d="M32 50 Q50 47 68 50" fill="none" stroke="#9BE1FF" stroke-width="3.6" stroke-linecap="round" opacity="0.2"/>
+
+    <!-- Crisp luminous double-layer shoreline foam ONLY along exposed dry edges -->
+    
+    
+    <line x1="12.4" y1="0" x2="12.4" y2="100" stroke="#E5F7FF" stroke-width="3.4" opacity="0.3"/>
+    <line x1="12.2" y1="0" x2="12.2" y2="100" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" opacity="0.82"/>
+    
+    <line x1="87.6" y1="0" x2="87.6" y2="100" stroke="#E5F7FF" stroke-width="3.4" opacity="0.3"/>
+    <line x1="87.8" y1="0" x2="87.8" y2="100" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" opacity="0.82"/>
+    
+  </g>
+
+  <!-- Crisp perimeter bank contour ONLY on exposed dry edges -->
+  
+  <g fill="none" stroke="#593916" stroke-width="2.2" stroke-linecap="round">
+    
+    
+    <line x1="8" y1="0" x2="8" y2="100"/>
+    <line x1="92" y1="0" x2="92" y2="100"/>
+    
+    
+    
+    
+  </g>
+</svg>

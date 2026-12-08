@@ -4,6 +4,80 @@
 import type { MapDef } from '../core/mapdef';
 
 export const TERRAIN_ART = ['san', 'tham', 'gam', 'dodac', 'nuoc'];
+/** Phòng có bộ ô tự nối (D-255, chép từ media/ bằng tools/gen-o-dia-hinh.js): bốn loại này vẽ liền thành mảng với ô kề cùng loại. */
+export const CONNECT = ['nuoc', 'tham', 'dodac', 'gam'];
+/** Tên các lớp hình của ô (x, y), vẽ từ dưới lên: sàn, hình nối theo mặt nạ (trên 1, phải 2, dưới 4, trái 8), rồi miếng góc trong của nước. */
+export function autoTiles(terrain: readonly (readonly string[])[], x: number, y: number): string[] {
+  const t = terrain[y][x];
+  if (!CONNECT.includes(t)) return [t];
+  const same = (dx: number, dy: number) => terrain[y + dy]?.[x + dx] === t;
+  const n = same(0, -1), e = same(1, 0), s = same(0, 1), w = same(-1, 0);
+  const mask = (n ? 1 : 0) | (e ? 2 : 0) | (s ? 4 : 0) | (w ? 8 : 0);
+  const out = ['san', mask ? `${t}-${mask}` : t];
+  if (t === 'nuoc') { // hai cạnh kề đều là nước mà ô chéo giữa chúng không phải: bờ lồi vào ở góc đó
+    if (n && w && !same(-1, -1)) out.push('nuoc-goc-tl');
+    if (n && e && !same(1, -1)) out.push('nuoc-goc-tr');
+    if (s && e && !same(1, 1)) out.push('nuoc-goc-br');
+    if (s && w && !same(-1, 1)) out.push('nuoc-goc-bl');
+  }
+  return out;
+}
+
+/** Bồn tắm (D-258, chỉ phòng tắm; mảnh vẽ bằng tools/gen-bon-tam.js). Dải nước ngang cao đúng 2 ô là lòng bồn; thảm ở hàng ngay trên và ngay dưới
+ *  là thành bồn đứng được; thảm bắc ngang dải nước là cầu ván, đầu cầu gác lên hai thành. Hai đầu bồn luôn là nước, nên thảm sát tường vẫn là thảm.
+ *  Trả về phần của bồn và các lớp hình của ô (x, y), hoặc null nếu ô không thuộc bồn. */
+export function tubTile(terrain: readonly (readonly string[])[], x: number, y: number): { part: 'nuoc' | 'thanh' | 'cau'; files: string[] } | null {
+  for (const top of [y, y - 1, y + 1, y - 2]) { // y là hàng nước trên, hàng nước dưới, thành trên hay thành dưới
+    const a = terrain[top], b = terrain[top + 1];
+    if (!a || !b) continue;
+    const in2 = (i: number) => a[i] === b[i] && (a[i] === 'nuoc' || a[i] === 'tham');
+    if (!in2(x)) continue;
+    let l = x, r = x;
+    while (in2(l - 1)) l--;
+    while (in2(r + 1)) r++;
+    while (l <= r && a[l] !== 'nuoc') l++;
+    while (r >= l && a[r] !== 'nuoc') r--;
+    if (x < l || x > r || r - l < 2) continue;
+    const dry = (row: number) => a.slice(l, r + 1).every((_, i) => terrain[row]?.[l + i] !== 'nuoc');
+    if (!dry(top - 1) || !dry(top + 2)) continue; // nước cao hơn 2 ô thì không phải bồn
+    const cross = a[x] === 'tham';
+    if (y === top || y === top + 1) {
+      const files = ['san', y === top ? 'bon-nuoc-t' : 'bon-nuoc-b'];
+      if (cross) return { part: 'cau', files: [...files, 'bon-cau-giua'] };
+      if (x === l && l > 0) files.push('bon-dau-trai'); // bồn dừng giữa sàn thì có thành đầu bồn; chạm khung gỗ thì không
+      if (x === r && r < a.length - 1) files.push('bon-dau-phai');
+      if (x === l) files.push('bon-bot');
+      if (x === r && y === top) files.push('bon-voi');
+      if (x > l && (y === top ? x === l + 1 || x === r - 2 : x === l + 2)) files.push('bon-vit'); // vịt không nằm đè lên đám bọt đầu bồn
+      return { part: 'nuoc', files };
+    }
+    if (terrain[y][x] !== 'tham') return null;
+    const half = y < top ? 't' : 'b';
+    const isRim = (i: number) => i >= l && i <= r && terrain[y][i] === 'tham';
+    const left = x > 0 && !isRim(x - 1), right = x < a.length - 1 && !isRim(x + 1);
+    const files = ['san', `bon-thanh-${half}${left && right ? '-hai' : left ? '-trai' : right ? '-phai' : ''}`];
+    if (cross) return { part: 'cau', files: [...files, `bon-cau-${half}`] };
+    if (half === 't' && x === l) files.push('bon-xa-phong');
+    return { part: 'thanh', files };
+  }
+  return null;
+}
+/** Màu sàn trong trận của từng phòng (D-263): mỗi ô một mảng màu, ô so le đậm hơn chút, để đếm được ô như game gốc.
+ *  tools/gen-o-dia-hinh.js đọc bảng này để tô nền các ô thảm, nước, đồ đạc cùng màu. */
+export const FLOOR_COLOR: Record<string, number> = {
+  bep: 0xe8dec9, 'phong-an': 0xdde7d4, 'phong-khach': 0xdaaf6d, 'phong-ngu': 0xead1ab, 'hanh-lang': 0xd8d2c5,
+  'gac-mai': 0xad8357, gara: 0xc6cacc, 'phong-tam': 0xcfe4e2, 'hien-sau': 0xd08660, 'goc-vuon': 0x9ccf59,
+};
+export const floorColor = (room: string | null) => FLOOR_COLOR[room ?? 'bep'] ?? FLOOR_COLOR.bep;
+export const CHECKER = { color: 0x1f3a44, alpha: 0.07 }; // phủ lên ô so le
+export const GRID_LINE = { color: 0xffffff, alpha: 0.55 }; // đường kẻ giữa các ô
+
+/** Tên các lớp hình của ô trong một phòng, vẽ từ dưới lên: mảnh bồn tắm nếu có, không thì ô tự nối. */
+export function roomTiles(room: string, terrain: readonly (readonly string[])[], x: number, y: number): string[] {
+  const tub = room === 'phong-tam' ? tubTile(terrain, x, y) : null;
+  return tub ? tub.files : autoTiles(terrain, x, y);
+}
+
 /** Hình dùng chung: địa hình phòng bếp (ở thẳng art/), nhà, quân. */
 export const ART_FILES = [
   ...TERRAIN_ART,
@@ -16,6 +90,7 @@ export const UNIT_PNG = ['kien', 'chuot-cong', 'cho', 'meo', 'gau-meo', 'vet', '
 
 /** Quân khi đứng trên sa bàn dùng hình mini (art/saban/, chép từ media/ bằng tools/gen-quan-sa-ban.js, D-250).
  *  Chỗ ngoài sa bàn (sảnh, bảng gọi quân, dải sự kiện) vẫn dùng hình lớn. Trùm chưa có hình mini. */
+export const SABAN_SHEET = { size: 160, frames: 32, fps: 10 }; // dải khung cử động art/saban/<loài>.webp (D-261), khớp tools/gen-quan-sa-ban.js
 export const BOARD_UNITS = ['kien', 'chuot-cong', 'cho', 'soc', 'meo', 'gau-meo', 'vet', 'chim-se', 'bo-cau', 'ngong'];
 
 /** Bộ nhà, cùng bốn tên file. Bộ đang dùng ('') là doanh trại đồ chơi trong art/nha-trai/ (D-251), vẽ to, tràn sang ô bên cạnh.
@@ -25,13 +100,13 @@ export const HOUSE_SETS = ['', 'cu', 'thu', 'tay'] as const;
 export type HouseSet = (typeof HOUSE_SETS)[number];
 export const HOUSE_SET_NAME: Record<HouseSet, string> = { '': 'doanh trại', cu: 'đồ trong nhà (thùng, nồi cơm)', thu: 'thử (lon sữa, hũ gạo)', tay: 'biệt thự (ca men, nồi gang)' };
 /** Cỡ hình bộ doanh trại so với cạnh ô, theo loại nhà: loại to hơn vẽ to hơn (D-249). */
-export const HOUSE_SCALE: Record<string, number> = { nho: 1.5, to: 1.65, lon: 1.9, xang: 1.5 };
+export const HOUSE_SCALE: Record<string, number> = { nho: 1.14, to: 1.25, lon: 1.44, xang: 1.14 }; // gần gọn trong một ô (D-263)
 export const HOUSE_KEY = 'bay-thu-bo-nha'; // bộ nhà người chơi chọn ở Cài đặt của sảnh; không có là bộ đang dùng
 export const readHouseSet = (): HouseSet => {
   try { const v = localStorage.getItem(HOUSE_KEY); return v === 'cu' || v === 'thu' || v === 'tay' ? v : ''; } catch { return ''; }
 };
 
-/** Phòng của từng màn vùng 1 (doc/art/hinh-anh-vung-1.md phần 2). Mỗi phòng một thư mục art/<phong>/ có đủ năm ô địa hình; bếp dùng art/. */
+/** Phòng của từng màn vùng 1 (doc/art/hinh-anh-vung-1.md phần 2). Mỗi phòng một thư mục art/<phong>/ có bộ ô tự nối (autoTiles); bếp chỉ có năm ô rời ở art/. */
 const ROOM_BY_STAGE: Record<number, string> = {
   2: 'phong-an', 3: 'phong-khach', 4: 'gara', 5: 'gac-mai', 6: 'phong-ngu', 7: 'hanh-lang', 8: 'phong-tam', 9: 'hien-sau', 10: 'goc-vuon',
 };

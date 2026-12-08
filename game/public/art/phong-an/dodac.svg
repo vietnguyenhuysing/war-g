@@ -1,7 +1,41 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <!-- Phòng ăn (màn 2): dodac (sinh bằng tools/gen-art-vung-1.js) -->
-  <rect width="100" height="100" fill="#f6efe2"/>
-  <g fill="#d64a3b" opacity="0.55"><rect x="0" y="0" width="10" height="72"/><rect x="0" y="0" width="100" height="10"/><rect x="20" y="0" width="10" height="72"/><rect x="0" y="20" width="100" height="10"/><rect x="40" y="0" width="10" height="72"/><rect x="0" y="40" width="100" height="10"/><rect x="60" y="0" width="10" height="72"/><rect x="0" y="60" width="100" height="10"/><rect x="80" y="0" width="10" height="72"/><rect x="0" y="80" width="100" height="10"/></g>
-  <rect y="72" width="100" height="28" fill="#c94436"/><path d="M0 72 q10 10 20 0 q10 10 20 0 q10 10 20 0 q10 10 20 0 q10 10 20 0" fill="#f6efe2"/>
-  <rect y="92" width="100" height="8" fill="#3b2a1a" opacity="0.35"/>
+  <!-- Phòng ăn (Màn 2): dodac mask=0 (N=0 E=0 S=0 W=0) -->
+  <defs>
+    <clipPath id="dt-phong-an-0"><path d="M 12 6 H 88 Q 94 6 94 12 V 65 H 6 V 12 Q 6 6 12 6 Z"/></clipPath>
+    <clipPath id="df-phong-an-0"><path d="M 12 6 H 88 Q 94 6 94 12 V 88 Q 94 93 89 93 H 11 Q 6 93 6 88 V 12 Q 6 6 12 6 Z"/></clipPath></defs>
+
+  
+  <rect width="100" height="100" fill="#dde7d4"/>
+
+  <!-- Ground contact shadow in front & side -->
+  <rect x="8" y="91" width="88" height="9" rx="3" fill="#1F160F" opacity="0.32"/>
+  <rect x="93" y="10" width="5" height="87" rx="2" fill="#1F160F" opacity="0.18"/>
+
+  <!-- Extruded 3D furniture block -->
+  <g clip-path="url(#df-phong-an-0)">
+    <g clip-path="url(#dt-phong-an-0)">
+    <rect x="6" y="6" width="88" height="59" fill="#FAF4E8"/>
+    <g fill="#D94B3D" opacity="0.45">
+      <rect x="0" y="0" width="12" height="100"/><rect x="24" y="0" width="12" height="100"/>
+      <rect x="48" y="0" width="12" height="100"/><rect x="72" y="0" width="12" height="100"/><rect x="96" y="0" width="12" height="100"/>
+      <rect x="0" y="0" width="100" height="12"/><rect x="0" y="24" width="100" height="12"/>
+      <rect x="0" y="48" width="100" height="12"/><rect x="0" y="72" width="100" height="12"/>
+    </g>
+    <circle cx="50" cy="35.5" r="12" fill="#FFFFFF" stroke="#C9BDA9" stroke-width="2"/>
+    <circle cx="50" cy="35.5" r="7" fill="#F5D08A" opacity="0.5"/></g>
+    
+    <rect x="6" y="65" width="88" height="28" fill="#BA3629"/>
+    <path d="M0 65 q10 11 20 0 q10 11 20 0 q10 11 20 0 q10 11 20 0 q10 11 20 0" fill="#FFFFFF"/>
+    <rect x="6" y="88" width="88" height="5" fill="#7F2018"/>
+    <!-- Sunlit top/left highlight bevel on outer edges -->
+    <rect x="6" y="6" width="88" height="3" fill="#FFFFFF" opacity="0.32"/>
+    <rect x="6" y="6" width="3" height="87" fill="#FFFFFF" opacity="0.18"/>
+  </g>
+
+  <!-- Crisp outer ink border only on non-connected edges -->
+  <line x1="12" y1="6" x2="88" y2="6" stroke="#2A1A10" stroke-width="2.6" stroke-linecap="round"/>
+  <line x1="11" y1="93" x2="89" y2="93" stroke="#2A1A10" stroke-width="2.6" stroke-linecap="round"/>
+  <line x1="6" y1="12" x2="6" y2="88" stroke="#2A1A10" stroke-width="2.6" stroke-linecap="round"/>
+  <line x1="94" y1="12" x2="94" y2="88" stroke="#2A1A10" stroke-width="2.6" stroke-linecap="round"/>
+  <line x1="6" y1="65" x2="94" y2="65" stroke="#2A1A10" stroke-width="2.2"/>
 </svg>

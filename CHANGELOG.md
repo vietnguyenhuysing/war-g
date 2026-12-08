@@ -15,8 +15,21 @@ Cách ghi: mỗi lần làm xong hoặc chốt một việc thì thêm dòng và
 **Máy đánh**
 - Máy biết chiếm nhà chính của người chơi là thắng, nhắm tới nó sớm hơn (nhà trung lập gần vẫn chiếm trước), và dồn đánh quân đang chiếm nhà chính của máy (D-248).
 
+**Giao diện**
+- Thẻ màn ở sảnh đổi "Địch chờ" thành "Phe Ta": mỗi loài bạn có trong ván một hình (D-264, I-925).
+- Giữa sảnh giờ là sa bàn thu nhỏ của màn sắp chơi (như màn chọn bản đồ của game gốc), kèm số nhà mỗi bên; chạm vào xem luật. Hàng "Đội của bạn" đã bỏ, câu thoại của thú vẫn xem ở Bầy thú (D-262, I-923).
+
 **Hình ảnh**
-- Quanh bản đồ trận có viền rộng nửa ô cùng kiểu mặt sàn với ô sát mép, các ô và nhà sát mép không còn khít vào khung (D-252, I-915).
+- Sa bàn bày lại theo game gốc: nhìn chính giữa, ô gần vuông, mỗi ô một mảng màu đếm được, nhà gần gọn trong một ô, quân nhỏ lại và chỉ hiện số khi bị thương. Thay kiểu nhìn xéo một bên và nhà to tràn ô làm trước đó trong ngày (D-263, I-924).
+- Quân trên sa bàn cử động tại chỗ (thở, cánh quạt quay). Quân đã đi lượt này đứng yên; 30 giây không chạm thì cả bàn nghỉ cho đỡ tốn pin (D-261, I-914).
+- Sa bàn trong game nghiêng 50%: hàng xa nhỏ dần, quân và nhà đứng thẳng, số con luôn thấy rõ. Muốn nhìn phẳng như cũ thì đổi ở Cài đặt của sảnh (D-253, I-905).
+- Màn 8 làm lại thành bồn tắm cao 4 ô: hai thành bồn đứng được, giữa là 2 hàng nước có vịt, bọt, vòi; cầu ván bắc dài qua bồn. Thành bồn và cầu đi lại, che chắn như thảm; cả ba bản Thường, Khó, Siêu khó đổi theo. Thành bồn chạy liền, nhà ở đầu bồn đặt lên trên thành (D-258, I-917, I-920).
+- Địa hình 9 phòng vẽ liền mảng: nước, thảm, đồ đạc, gầm nằm kề nhau nối thành một khối thay vì từng ô rời (D-255, I-918).
+- Sa bàn nghiêng giống game gốc hơn: vừa ngả ra sau vừa xéo sang một bên (cạnh phải đứng, cạnh trái xiên) (D-260, I-922).
+- Giữa bản đồ và khung có thêm nửa viên gạch, quân không bước vào: nhà ở mép không còn lấn lên khung (D-259, I-921). Thu nhỏ hết cỡ thấy được trọn bàn.
+- Quanh bản đồ trận là khung gỗ, nghiêng theo bàn; thay cho viền cắt nửa ô (D-254, I-916).
+- Chốt: vào trận giữ cỡ hiện tại, không thu nhỏ cho thấy trọn bàn (D-257, I-918).
+- Quanh bản đồ trận chừa nửa ô, các ô và nhà sát mép không còn khít vào khung (D-252, I-915).
 - Nhà trong game đổi sang bộ doanh trại đồ chơi: lều, nhà máy bay, nhà chỉ huy, bồn lon nước, vẽ to tràn sang ô bên cạnh. Chủ nhà là đế màu phe dưới chân (tròn Trong nhà, vuông Ngoài vườn), nhà có quân đứng thì mờ bớt, vương miện nhà chính rõ hơn. Bộ nhà cũ vẫn đổi lại được ở Cài đặt (D-251, I-910, I-911, I-912).
 - Quân trên sa bàn đổi sang bộ hình mini mới, to và đậm nét hơn, đế phe rộng ra cho dễ phân biệt; sảnh và bảng gọi quân vẫn dùng hình vẽ lớn. Trang [Sa bàn 2.5D](doc/html/sa-ban-2-5d.html) và [Mock nhà vùng 1](doc/html/mock-nha-vung-1.html) đổi theo (D-250, I-913).
 - Chốt: hình nhà được vẽ to, tràn sang ô bên cạnh (D-249, I-912). Trang [Mock nhà vùng 1](doc/html/mock-nha-vung-1.html) phóng nhà to hơn, thêm thanh phóng thêm và hai quân đứng trên nhà để xem; chưa đưa vào game.

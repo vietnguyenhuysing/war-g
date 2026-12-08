@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Góc vườn (Màn 10): dodac mask=6 (N=0 E=1 S=1 W=0) -->
+  <defs>
+    <clipPath id="dt-goc-vuon-6"><path d="M 12 6 H 100 V 100 H 6 V 12 Q 6 6 12 6 Z"/></clipPath>
+    <clipPath id="df-goc-vuon-6"><path d="M 12 6 H 100 V 100 H 6 V 12 Q 6 6 12 6 Z"/></clipPath></defs>
+
+  
+  <rect width="100" height="100" fill="#9ccf59"/>
+
+  <!-- Ground contact shadow in front & side -->
+  
+  
+
+  <!-- Extruded 3D furniture block -->
+  <g clip-path="url(#df-goc-vuon-6)">
+    <g clip-path="url(#dt-goc-vuon-6)">
+    <rect x="6" y="6" width="94" height="94" fill="#4AA138"/>
+    <g stroke="#25611B" stroke-width="2">
+      <circle cx="24" cy="26" r="16" fill="#4AA138"/>
+      <circle cx="76" cy="26" r="16" fill="#4AA138"/>
+      <circle cx="50" cy="22" r="18" fill="#74CC58"/>
+      <circle cx="34" cy="44" r="15" fill="#74CC58"/>
+      <circle cx="68" cy="44" r="15" fill="#4AA138"/>
+      <circle cx="50" cy="40" r="14" fill="#74CC58"/>
+    </g>
+    <circle cx="44" cy="18" r="4.5" fill="#D9F99D" opacity="0.65"/>
+    <circle cx="30" cy="39" r="3.5" fill="#D9F99D" opacity="0.55"/></g>
+    
+    <!-- Sunlit top/left highlight bevel on outer edges -->
+    <rect x="6" y="6" width="94" height="3" fill="#FFFFFF" opacity="0.32"/>
+    <rect x="6" y="6" width="3" height="94" fill="#FFFFFF" opacity="0.18"/>
+  </g>
+
+  <!-- Crisp outer ink border only on non-connected edges -->
+  <line x1="12" y1="6" x2="100" y2="6" stroke="#2A1A10" stroke-width="2.6" stroke-linecap="round"/>
+  
+  <line x1="6" y1="12" x2="6" y2="100" stroke="#2A1A10" stroke-width="2.6" stroke-linecap="round"/>
+  
+  
+</svg>

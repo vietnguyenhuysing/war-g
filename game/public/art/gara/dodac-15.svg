@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Gara (Màn 4): dodac mask=15 (N=1 E=1 S=1 W=1) -->
+  <defs>
+    <clipPath id="dt-gara-15"><path d="M 0 0 H 100 V 100 H 0 V 0 Z"/></clipPath>
+    <clipPath id="df-gara-15"><path d="M 0 0 H 100 V 100 H 0 V 0 Z"/></clipPath></defs>
+
+  
+  <rect width="100" height="100" fill="#c6cacc"/>
+
+  <!-- Ground contact shadow in front & side -->
+  
+  
+
+  <!-- Extruded 3D furniture block -->
+  <g clip-path="url(#df-gara-15)">
+    <g clip-path="url(#dt-gara-15)">
+    <rect x="0" y="0" width="100" height="100" fill="#95A0AC"/>
+    <rect x="0" y="0" width="100" height="5" fill="#B4BEC8"/>
+    <g stroke="#2A1A10" stroke-width="1.8">
+      <circle cx="28" cy="20" r="11" fill="#DC2626"/><ellipse cx="28" cy="18" rx="8" ry="3" fill="#FCA5A5"/>
+      <circle cx="54" cy="19" r="9.5" fill="#2563EB"/><ellipse cx="54" cy="17" rx="6.5" ry="2.5" fill="#93C5FD"/>
+      <rect x="66" y="28" width="24" height="16" rx="2.5" fill="#EA580C"/>
+      <path d="M74 28 V24 H82 V28" fill="none" stroke="#2A1A10" stroke-width="2"/>
+    </g></g>
+    
+    <!-- Sunlit top/left highlight bevel on outer edges -->
+    
+    
+  </g>
+
+  <!-- Crisp outer ink border only on non-connected edges -->
+  
+  
+  
+  
+  
+</svg>

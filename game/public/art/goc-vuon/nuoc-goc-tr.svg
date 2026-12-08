@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Góc vườn (Màn 10): nuoc inner-corner tr -->
+  <defs>
+    <clipPath id="fl-goc-vuon-goc-tr"><path d="M 92 0 H 100 V 6 H 94 Q 92 6 92 4 Z"/></clipPath>
+    <radialGradient id="ao-goc-vuon-goc-tr" cx="92" cy="17" r="22" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0D85C4" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#0D85C4" stop-opacity="0"/>
+    </radialGradient></defs>
+
+  <circle cx="92" cy="17" r="22" fill="url(#ao-goc-vuon-goc-tr)"/>
+  <path d="M 87.6 0 V 14.8 Q 87.6 19.4 92.2 19.4 H 100" fill="none" stroke="#E6F8FF" stroke-width="3.8" opacity="0.32"/>
+  <path d="M 87.8 0 V 14.8 Q 87.8 18.8 91.8 18.8 H 100" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" opacity="0.86"/>
+  <path d="M 89 0 H 92 V 6 H 100 V 17 H 92 Q 89 17 89 14 Z" fill="#7E4D22"/>
+  <rect x="92" y="6" width="8" height="3.2" fill="#522E11" opacity="0.52"/>
+  <path d="M 92 6 H 100 V 8 Q 96 10 92 8.5 Z" fill="#68B034"/>
+  <rect x="91" y="14.6" width="9" height="2.8" fill="#522E11" opacity="0.62"/>
+  <g clip-path="url(#fl-goc-vuon-goc-tr)">
+  <rect width="100" height="100" fill="#9ccf59"/></g>
+  <path d="M 91 0 H 96.5 V 2 H 100 V 7 H 91 Z" fill="#B57B42"/>
+  <line x1="96.5" y1="2.5" x2="100" y2="2.5" stroke="#BBE67B" stroke-width="1.6" opacity="0.85"/>
+  <path d="M 92 0 V 4 Q 92 6 94 6 H 100" fill="none" stroke="#522E11" stroke-width="2.2" stroke-linecap="round"/>
+</svg>

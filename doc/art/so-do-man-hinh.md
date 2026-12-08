@@ -25,7 +25,7 @@ Mỗi ô là một màn hình hoặc một bảng nổi. Ô con là chỗ đi t�
 
 <!--so-do-->
 - Mở game · phase 4 · Lần đầu chạy cảnh hạ máy (I-748), lần sau vào thẳng sảnh. Cầm máy ngang thì nhắc xoay dọc (I-631). Bản có quảng cáo thì lần đầu hỏi đồng ý quảng cáo và quyền riêng tư, sau cảnh mở game (I-783, phase 8)
-  - Sảnh · đã có, bản đầy đủ với số mẫu (D-191, D-224) · Tên game, dòng vùng và tổng sao, thẻ màn sắp chơi, đội mình đứng trên thảm, nút Chơi tiếp, Chọn màn, Cài đặt. Nền là phòng của màn sắp chơi. Phần lớn dần theo phase: xem phần 3
+  - Sảnh · đã có, bản đầy đủ với số mẫu (D-191, D-224) · Tên game, dòng vùng và tổng sao, thẻ màn sắp chơi, sa bàn thu nhỏ của màn (D-262), nút Chơi tiếp, Chọn màn, Cài đặt. Nền là phòng của màn sắp chơi. Phần lớn dần theo phase: xem phần 3
     - Bảng trước trận · đã có, bản sớm (D-212); đủ ở phase 6 · Bảng trượt lên (I-302). Bản sớm: mục tiêu, luật màn (dời bảng luật D-168 ra trước trận), chọn độ khó, nút Vào trận. Phase 6 thêm cấp địch, ba sao, kỹ năng mang theo (D-091), thể lực tốn (D-090), nút Quét nhanh khi màn đã đủ 3 sao (I-778)
       - Trận · đã có · Bản đồ kéo và chụm, bản đồ thu nhỏ, gọi quân, Hoàn tác, Kết thúc lượt, lượt máy có khung cam
         - Bảng luật màn · đã có (D-168) · Vào từ bảng trước trận thì không hiện nữa (D-212); vẫn hiện khi bấm Màn sau hoặc Ván mới trong trận (I-842), và chạm dòng lượt để xem lại

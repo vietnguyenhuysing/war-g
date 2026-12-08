@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Gara (Màn 4): nuoc inner-corner br -->
+  <defs>
+    <clipPath id="fl-gara-goc-br"><path d="M 94 92 H 100 V 100 H 92 V 94 Q 92 92 94 92 Z"/></clipPath>
+    <radialGradient id="ao-gara-goc-br" cx="92" cy="92" r="16" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#24749E" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#24749E" stop-opacity="0"/>
+    </radialGradient></defs>
+
+  <circle cx="92" cy="92" r="16" fill="url(#ao-gara-goc-br)"/>
+  <path d="M 87.8 100 V 93.8 Q 87.8 89.8 91.8 89.8 H 100" fill="none" stroke="#DCEFF7" stroke-width="2" stroke-linecap="round" opacity="0.82"/>
+  <rect x="89" y="92" width="3" height="8" fill="#687078" opacity="0.88"/>
+  <g clip-path="url(#fl-gara-goc-br)">
+  <rect width="100" height="100" fill="#c6cacc"/></g>
+  <path d="M 91 91 H 100 V 95.5 H 96.5 V 100 H 91 Z" fill="#A4ABB1"/>
+  <line x1="96.5" y1="95.2" x2="100" y2="95.2" stroke="#E2E5E7" stroke-width="1.6" opacity="0.8"/>
+  <path d="M 92 100 V 94 Q 92 92 94 92 H 100" fill="none" stroke="#424950" stroke-width="2.2" stroke-linecap="round"/>
+</svg>

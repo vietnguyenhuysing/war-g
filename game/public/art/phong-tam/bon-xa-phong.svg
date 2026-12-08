@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<!-- Bồn tắm màn 8: bon-xa-phong (sinh bằng tools/gen-bon-tam.js) -->
+<defs><linearGradient id="rim" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#DCECF2"/></linearGradient><linearGradient id="inner" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#9EB9C5"/><stop offset="68%" stop-color="#C8DFE8"/><stop offset="100%" stop-color="#E2F1F6"/></linearGradient><linearGradient id="skirt" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#F6FCFE"/><stop offset="48%" stop-color="#D5E6EE"/><stop offset="84%" stop-color="#ACC6D2"/><stop offset="100%" stop-color="#87A4B2"/></linearGradient><linearGradient id="ao" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0B6D9E" stop-opacity="0.46"/><stop offset="60%" stop-color="#0B6D9E" stop-opacity="0.14"/><stop offset="100%" stop-color="#0B6D9E" stop-opacity="0"/></linearGradient><linearGradient id="chrome" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="45%" stop-color="#C8D7DF"/><stop offset="100%" stop-color="#6B8391"/></linearGradient></defs>
+<g transform="translate(20 24) rotate(-16)">
+  <rect x="2" y="5" width="52" height="29" rx="13" fill="#293E4A" opacity="0.22"/>
+  <rect x="0" y="0" width="52" height="29" rx="13" fill="#FB9FA4" stroke="#7C323B" stroke-width="2.6"/>
+  <rect x="8" y="5" width="30" height="8" rx="4" fill="#FFD9DC" opacity="0.9"/>
+</g>
+</svg>

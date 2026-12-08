@@ -21,7 +21,7 @@ function svgFiles(dir, base = '') {
   for (const f of fs.readdirSync(dir).sort()) {
     const p = path.join(dir, f);
     if (fs.statSync(p).isDirectory()) out.push(...svgFiles(p, base + f + '-'));
-    else if (f.endsWith('.svg')) out.push([base + f.slice(0, -4), p]);
+    else if (f.endsWith('.svg') && !/(-\d+|-goc-..|^bon-.*)\.svg$/.test(f)) out.push([base + f.slice(0, -4), p]); // bỏ ô tự nối, mảnh bồn tắm: mock không dùng
   }
   return out;
 }

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Phòng khách (Màn 3): tham mask=11 (N=1 E=1 S=0 W=1) -->
+  <defs><clipPath id="tc-phong-khach-11"><path d="M 0 0 H 100 V 88 H 0 V 0 Z"/></clipPath></defs>
+
+  
+  <rect width="100" height="100" fill="#daaf6d"/>
+
+  <!-- Drop shadow onto floor -->
+  <path d="M 0 0 H 100 V 97 H 0 V 0 Z" fill="#1F160F" opacity="0.24"/>
+
+  <!-- 3D raised thickness edge along bottom -->
+  <path d="M 0 5 H 100 V 94 H 0 V 5 Z" fill="#6E2F26" stroke="#2A1A10" stroke-width="2"/>
+
+  <!-- Raised top mat surface -->
+  <path d="M 0 0 H 100 V 88 H 0 V 0 Z" fill="#B85B4E"/>
+  <g clip-path="url(#tc-phong-khach-11)">
+    
+    <polygon points="50,6 94,50 50,94 6,50" fill="#9C483C" stroke="#EAC072" stroke-width="2.6"/>
+    <polygon points="50,24 76,50 50,76 24,50" fill="#D59858" opacity="0.88"/>
+    <polygon points="50,37 63,50 50,63 37,50" fill="#9C483C"/>
+    <circle cx="50" cy="50" r="3.5" fill="#EAC072"/>
+    <!-- Bright sunlit top/left bevel -->
+    
+    
+    <!-- Stitched gold/cream border on exposed outer sides only -->
+    
+    <path d="M4 83 H96" stroke="#EAC072" stroke-width="2.2" stroke-dasharray="5 3"/>
+    
+    
+  </g>
+  <path d="M 0 0 H 100 V 88 H 0 V 0 Z" fill="none" stroke="#6E2F26" stroke-width="2.2"/>
+</svg>

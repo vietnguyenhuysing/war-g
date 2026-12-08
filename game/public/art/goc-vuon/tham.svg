@@ -1,8 +1,40 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <!-- Góc vườn (màn 10): tham (sinh bằng tools/gen-art-vung-1.js) -->
-  <rect width="100" height="100" fill="#8a6440"/>
-  <g fill="#a37a50"><rect y="8" width="100" height="14" rx="7"/><rect y="42" width="100" height="14" rx="7"/><rect y="76" width="100" height="14" rx="7"/></g>
-  <g fill="#6ab04c" stroke="#2f6b1f" stroke-width="1.2">
-    <path d="M22 12 q-6 -8 -1 -12 q4 4 1 12Z"/><path d="M22 12 q6 -8 1 -12"/><path d="M62 46 q-6 -8 -1 -12 q4 4 1 12Z"/><path d="M80 80 q-6 -8 -1 -12 q4 4 1 12Z"/><path d="M40 80 q6 -8 1 -12 q-4 4 -1 12Z"/>
+  <!-- Góc vườn (Màn 10): tham mask=0 (N=0 E=0 S=0 W=0) -->
+  <defs><clipPath id="tc-goc-vuon-0"><path d="M 15 8 H 85 Q 92 8 92 15 V 81 Q 92 88 85 88 H 15 Q 8 88 8 81 V 15 Q 8 8 15 8 Z"/></clipPath></defs>
+
+  
+  <rect width="100" height="100" fill="#9ccf59"/>
+
+  <!-- Drop shadow onto floor -->
+  <path d="M 17 11 H 87 Q 94 11 94 18 V 93 Q 94 100 87 100 H 17 Q 10 100 10 93 V 18 Q 10 11 17 11 Z" fill="#1F160F" opacity="0.24"/>
+
+  <!-- 3D raised thickness edge along bottom -->
+  <path d="M 15 13 H 85 Q 92 13 92 20 V 87 Q 92 94 85 94 H 15 Q 8 94 8 87 V 20 Q 8 13 15 13 Z" fill="#54351A" stroke="#2A1A10" stroke-width="2"/>
+
+  <!-- Raised top mat surface -->
+  <path d="M 15 8 H 85 Q 92 8 92 15 V 81 Q 92 88 85 88 H 15 Q 8 88 8 81 V 15 Q 8 8 15 8 Z" fill="#8F633B"/>
+  <g clip-path="url(#tc-goc-vuon-0)">
+    
+    <g fill="#B88A5D" opacity="0.65">
+      <rect x="6" y="14" width="88" height="13" rx="6.5"/>
+      <rect x="6" y="44" width="88" height="13" rx="6.5"/>
+      <rect x="6" y="72" width="88" height="13" rx="6.5"/>
+    </g>
+    <g fill="#63B844" stroke="#2A5C1B" stroke-width="1.6" stroke-linejoin="round">
+      <ellipse cx="26" cy="20" rx="6" ry="3.5" transform="rotate(-25 26 20)"/>
+      <ellipse cx="34" cy="20" rx="6" ry="3.5" transform="rotate(25 34 20)"/>
+      <ellipse cx="64" cy="50" rx="6" ry="3.5" transform="rotate(-25 64 50)"/>
+      <ellipse cx="72" cy="50" rx="6" ry="3.5" transform="rotate(25 72 50)"/>
+      <ellipse cx="38" cy="78" rx="6" ry="3.5" transform="rotate(-25 38 78)"/>
+    </g>
+    <!-- Bright sunlit top/left bevel -->
+    <rect x="8" y="8" width="84" height="4" fill="#B88A5D" opacity="0.9"/>
+    <rect x="8" y="8" width="3.5" height="80" fill="#B88A5D" opacity="0.65"/>
+    <!-- Stitched gold/cream border on exposed outer sides only -->
+    <path d="M12 13.5 H88" stroke="#A87A4E" stroke-width="2.2" stroke-dasharray="5 3"/>
+    <path d="M12 83 H88" stroke="#A87A4E" stroke-width="2.2" stroke-dasharray="5 3"/>
+    <path d="M13.5 12 V84" stroke="#A87A4E" stroke-width="2.2" stroke-dasharray="5 3"/>
+    <path d="M86.5 12 V84" stroke="#A87A4E" stroke-width="2.2" stroke-dasharray="5 3"/>
   </g>
+  <path d="M 15 8 H 85 Q 92 8 92 15 V 81 Q 92 88 85 88 H 15 Q 8 88 8 81 V 15 Q 8 8 15 8 Z" fill="none" stroke="#54351A" stroke-width="2.2"/>
 </svg>

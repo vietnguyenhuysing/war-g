@@ -63,7 +63,7 @@ export async function gameToPage(page: Page, gx: number, gy: number) {
 export async function tapTile(page: Page, x: number, y: number) {
   const p = await page.evaluate(([tx, ty]) => {
     const g = (window as any).__game, sc = g.scene.getScene('battle'), L = sc.layoutInfo(), cam = sc.cameras.main;
-    const wx = (tx + 0.5) * L.TILE, wy = (ty + 0.5) * L.TILE, v = cam.worldView;
+    const { x: wx, y: wy } = sc.tileCenter(tx, ty), v = cam.worldView; // giữa ô trên mặt bàn (nghiêng hay phẳng)
     if (wx < v.x + L.TILE / 2 || wx > v.right - L.TILE / 2 || wy < v.y + L.TILE / 2 || wy > v.bottom - L.TILE / 2) cam.centerOn(wx, wy);
     cam.preRender();
     const v2 = cam.worldView;
@@ -79,7 +79,7 @@ export async function tapTile(page: Page, x: number, y: number) {
 export async function holdTile(page: Page, x: number, y: number, ms = 1600) { // dư 0,6 giây để máy bận vẫn kịp
   const p = await page.evaluate(([tx, ty]) => {
     const g = (window as any).__game, sc = g.scene.getScene('battle'), L = sc.layoutInfo(), cam = sc.cameras.main;
-    const wx = (tx + 0.5) * L.TILE, wy = (ty + 0.5) * L.TILE, v = cam.worldView;
+    const { x: wx, y: wy } = sc.tileCenter(tx, ty), v = cam.worldView; // giữa ô trên mặt bàn (nghiêng hay phẳng)
     if (wx < v.x + L.TILE / 2 || wx > v.right - L.TILE / 2 || wy < v.y + L.TILE / 2 || wy > v.bottom - L.TILE / 2) { cam.centerOn(wx, wy); sc.redraw(); }
     cam.preRender();
     const v2 = cam.worldView;

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Gara (Màn 4): gam mask=14 (N=0 E=1 S=1 W=1) -->
+  <defs>
+    <linearGradient id="gam-ao-n-gara-14" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#16191D" stop-opacity="0.46"/>
+      <stop offset="55%" stop-color="#16191D" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#16191D" stop-opacity="0"/>
+    </linearGradient>
+    
+    
+    </defs>
+
+  
+  <rect width="100" height="100" fill="#c6cacc"/>
+
+  <!-- Soft outer cast shadow onto adjacent sunlit floor along exposed sides -->
+  
+  
+
+  <!-- Uniform, completely seam-free shelter floor tint -->
+  <rect x="0" y="18" width="100" height="82" fill="#16191D" opacity="0.38"/>
+  <!-- Soft feathered open-front shadow edge only on exposed South entrance -->
+  
+
+  <!-- Directional ambient occlusion ONLY along exposed outer walls (zero seam on connected edges!) -->
+  <rect x="0" y="18" width="100" height="32" fill="url(#gam-ao-n-gara-14)"/>
+  
+  
+
+  <!-- Recessed back legs tucked under exposed North corners -->
+  
+  
+
+  <!-- Continuous side roof apron rails on exposed West / East edges -->
+  
+  
+
+  <!-- Top overhang apron / canopy on exposed North edge -->
+  
+  <!-- 2.5D Furniture Overhang Beam -->
+  <rect x="0" y="1" width="100" height="17" fill="#7D8792"/>
+  <!-- Top sunlit bevel catching overhead light -->
+  <rect x="0" y="1" width="100" height="5" fill="#FFFFFF" opacity="0.28"/>
+  <!-- Deep underside bevel lip -->
+  <rect x="0" y="14.5" width="100" height="4" fill="#474F58"/>
+  <g fill="#2F353C">
+    <circle cx="25" cy="10.5" r="1.8"/><circle cx="50" cy="10.5" r="1.8"/><circle cx="75" cy="10.5" r="1.8"/>
+  </g>
+  
+  
+  <!-- Crisp outer ink border only on exposed edges -->
+  <line x1="0" y1="1.2" x2="100" y2="1.2" stroke="#24160E" stroke-width="2.4"/>
+  <line x1="0" y1="18.5" x2="100" y2="18.5" stroke="#24160E" stroke-width="2.2"/>
+  
+  
+
+  <!-- Grounded 3D foreground corner posts on exposed South corners -->
+  
+  
+</svg>

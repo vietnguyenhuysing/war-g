@@ -1,15 +1,96 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <!-- Gác mái (màn 5): nuoc (sinh bằng tools/gen-art-vung-1.js) -->
-  <rect width="100" height="100" fill="#b38a5e"/>
-  <rect y="33.3" width="100" height="33.4" fill="#a67e53"/>
-  <g fill="none" stroke="#8f6b44" stroke-width="1.4" stroke-linecap="round" opacity="0.8">
-    <path d="M8 12 Q40 9 70 13"/><path d="M30 24 Q60 27 92 23"/><path d="M5 45 Q35 49 62 45"/><path d="M50 58 Q75 55 96 58"/><path d="M10 78 Q45 75 80 79"/><path d="M20 90 Q50 93 88 90"/>
-    <ellipse cx="78" cy="47" rx="4" ry="2"/>
+  <!-- Gác mái (Màn 5): nuoc mask=0 (N=0 E=0 S=0 W=0) -->
+  <defs>
+    <clipPath id="wc-gac-mai-0"><path d="M 19 6 H 81 Q 92 6 92 17 V 81 Q 92 92 81 92 H 19 Q 8 92 8 81 V 17 Q 8 6 19 6 Z"/></clipPath>
+    <linearGradient id="w-ao-n-gac-mai-0" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2678A1" stop-opacity="0.72"/>
+      <stop offset="48%" stop-color="#2678A1" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#2678A1" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="w-ao-w-gac-mai-0" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2678A1" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#2678A1" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="w-ao-e-gac-mai-0" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0%" stop-color="#2678A1" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#2678A1" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="w-ao-s-gac-mai-0" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#2678A1" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#2678A1" stop-opacity="0"/>
+    </linearGradient></defs>
+
+  <!-- Underlying floor visible around banks -->
+  
+  <rect width="100" height="100" fill="#ad8357"/>
+
+  <!-- Raised 2.5D coping lip around exposed dry edges -->
+  
+  <rect x="5.5" y="2" width="89" height="5" rx="2.5" fill="#9D7147"/>
+  <rect x="5.5" y="91" width="89" height="4.5" rx="2" fill="#9D7147"/>
+  <rect x="3.5" y="2" width="5.5" height="93.5" rx="2" fill="#9D7147"/>
+  <rect x="91" y="2" width="5.5" height="93.5" rx="2" fill="#9D7147"/>
+  <line x1="10" y1="2.5" x2="90" y2="2.5" stroke="#D4AC7E" stroke-width="1.6" opacity="0.85"/>
+  <line x1="10" y1="95.2" x2="90" y2="95.2" stroke="#D4AC7E" stroke-width="1.6" opacity="0.8"/>
+
+  <!-- Recessed 2.5D water basin (completely seam-free on connected edges!) -->
+  <g clip-path="url(#wc-gac-mai-0)">
+    <!-- Vertical cliff bank wall visible ONLY when North edge is dry -->
+    
+    <rect x="8" y="6" width="84" height="13" fill="#6B4828"/>
+    <rect x="8" y="6" width="84" height="3.2" fill="#452C16" opacity="0.52"/>
+    
+    <g stroke="#452C16" stroke-width="1.3" opacity="0.32">
+      <line x1="25" y1="7" x2="25" y2="16"/>
+      <line x1="50" y1="7" x2="50" y2="16"/>
+      <line x1="75" y1="7" x2="75" y2="16"/>
+    </g>
+    <rect x="8" y="14.6" width="84" height="2.8" fill="#452C16" opacity="0.62"/>
+
+    <!-- Uniform luminous water surface (identical hex across connected edges!) -->
+    <path d="M 15 17 H 85 Q 92 17 92 24 V 81 Q 92 92 81 92 H 19 Q 8 92 8 81 V 24 Q 8 17 15 17 Z" fill="#4CAFD6"/>
+
+    <!-- Narrow recessed inner vertical bank bevel on exposed West / East edges -->
+    <rect x="8" y="17" width="3" height="75" fill="#6B4828" opacity="0.88"/>
+    <rect x="89" y="17" width="3" height="75" fill="#6B4828" opacity="0.88"/>
+
+    <!-- Depth & ambient bank shadow ONLY next to exposed dry banks -->
+    <rect x="8" y="17" width="84" height="24" fill="url(#w-ao-n-gac-mai-0)"/>
+    <rect x="11" y="17" width="16" height="75" fill="url(#w-ao-w-gac-mai-0)"/>
+    <rect x="73" y="17" width="16" height="75" fill="url(#w-ao-e-gac-mai-0)"/>
+    <rect x="8" y="82" width="84" height="10" fill="url(#w-ao-s-gac-mai-0)"/>
+
+    <!-- Subtle organic water caustics & sunlit ripples -->
+    
+    <path d="M26 54 Q44 50.5 62 54" fill="none" stroke="#A1DBF0" stroke-width="4" stroke-linecap="round" opacity="0.2"/>
+    <g fill="none" stroke="#DFF3FA" stroke-linecap="round" opacity="0.54">
+      <path d="M26 51 Q44 47.5 62 51" stroke-width="1.9"/>
+      <path d="M42 69 Q56 66 70 69" stroke-width="1.6" opacity="0.78"/>
+    </g>
+
+    <!-- Crisp luminous double-layer shoreline foam ONLY along exposed dry edges -->
+    
+    <line x1="12" y1="19.4" x2="88" y2="19.4" stroke="#DFF3FA" stroke-width="4.2" opacity="0.34"/>
+    <line x1="13" y1="18.8" x2="87" y2="18.8" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" opacity="0.88"/>
+    
+    <line x1="12.4" y1="20" x2="12.4" y2="88" stroke="#DFF3FA" stroke-width="3.4" opacity="0.3"/>
+    <line x1="12.2" y1="21" x2="12.2" y2="88" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" opacity="0.82"/>
+    
+    <line x1="87.6" y1="20" x2="87.6" y2="88" stroke="#DFF3FA" stroke-width="3.4" opacity="0.3"/>
+    <line x1="87.8" y1="21" x2="87.8" y2="88" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" opacity="0.82"/>
+    <line x1="13" y1="89.8" x2="87" y2="89.8" stroke="#DFF3FA" stroke-width="2" stroke-linecap="round" opacity="0.78"/>
   </g>
-  <g stroke="#6f5133" stroke-width="2"><path d="M0 33.3 H100 M0 66.6 H100"/><path d="M32 0 V33.3 M74 33.3 V66.6 M46 66.6 V100"/></g>
-  <g fill="#6f5133"><circle cx="6" cy="16" r="1.6"/><circle cx="94" cy="16" r="1.6"/><circle cx="6" cy="50" r="1.6"/><circle cx="94" cy="50" r="1.6"/><circle cx="6" cy="83" r="1.6"/><circle cx="94" cy="83" r="1.6"/></g>
-  <rect x="0.75" y="0.75" width="98.5" height="98.5" fill="none" stroke="#6f5133" stroke-width="1.5"/>
-  <path d="M10 30 Q8 8 34 10 Q52 2 70 12 Q96 10 92 36 Q102 58 88 74 Q86 96 60 90 Q40 100 24 88 Q2 84 8 62 Q-2 46 10 30Z" fill="#86b5cf" stroke="#5a86a0" stroke-width="2.5"/>
-  <path d="M26 30 Q36 20 50 24" fill="none" stroke="#e6f4fb" stroke-width="5" stroke-linecap="round" opacity="0.9"/>
-  <circle cx="64" cy="64" r="4" fill="#e6f4fb" opacity="0.9"/>
+
+  <!-- Crisp perimeter bank contour ONLY on exposed dry edges -->
+  
+  <g fill="none" stroke="#452C16" stroke-width="2.2" stroke-linecap="round">
+    <line x1="19" y1="6" x2="81" y2="6"/>
+    <line x1="19" y1="92" x2="81" y2="92"/>
+    <line x1="8" y1="17" x2="8" y2="81"/>
+    <line x1="92" y1="17" x2="92" y2="81"/>
+    <path d="M 8 17 Q 8 6 19 6"/>
+    <path d="M 81 6 Q 92 6 92 17"/>
+    <path d="M 92 81 Q 92 92 81 92"/>
+    <path d="M 19 92 Q 8 92 8 81"/>
+  </g>
 </svg>

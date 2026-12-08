@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Góc vườn (Màn 10): nuoc mask=11 (N=1 E=1 S=0 W=1) -->
+  <defs>
+    <clipPath id="wc-goc-vuon-11"><path d="M 0 0 H 100 V 92 H 0 V 0 Z"/></clipPath>
+    
+    
+    
+    <linearGradient id="w-ao-s-goc-vuon-11" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#0D85C4" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#0D85C4" stop-opacity="0"/>
+    </linearGradient></defs>
+
+  <!-- Underlying floor visible around banks -->
+  
+  <rect width="100" height="100" fill="#9ccf59"/>
+
+  <!-- Raised 2.5D coping lip around exposed dry edges -->
+  
+  
+  <rect x="0" y="91" width="100" height="4.5" rx="0" fill="#B57B42"/>
+  
+  
+  
+  <line x1="0" y1="95.2" x2="100" y2="95.2" stroke="#BBE67B" stroke-width="1.6" opacity="0.8"/>
+
+  <!-- Recessed 2.5D water basin (completely seam-free on connected edges!) -->
+  <g clip-path="url(#wc-goc-vuon-11)">
+    <!-- Vertical cliff bank wall visible ONLY when North edge is dry -->
+    
+
+    <!-- Uniform luminous water surface (identical hex across connected edges!) -->
+    <path d="M 0 0 H 100 V 92 H 0 V 0 Z" fill="#2DBCF2"/>
+
+    <!-- Narrow recessed inner vertical bank bevel on exposed West / East edges -->
+    
+    
+
+    <!-- Depth & ambient bank shadow ONLY next to exposed dry banks -->
+    
+    
+    
+    <rect x="0" y="82" width="100" height="10" fill="url(#w-ao-s-goc-vuon-11)"/>
+
+    <!-- Subtle organic water caustics & sunlit ripples -->
+    
+    <path d="M38 45 Q56 41.5 74 45" fill="none" stroke="#8CE0FF" stroke-width="4" stroke-linecap="round" opacity="0.2"/>
+    <g fill="none" stroke="#E6F8FF" stroke-linecap="round" opacity="0.54">
+      <path d="M38 42 Q56 38.5 74 42" stroke-width="1.9"/>
+      <path d="M30 60 Q44 57 58 60" stroke-width="1.6" opacity="0.78"/>
+    </g>
+
+    <!-- Crisp luminous double-layer shoreline foam ONLY along exposed dry edges -->
+    
+    
+    
+    <line x1="0" y1="89.8" x2="100" y2="89.8" stroke="#E6F8FF" stroke-width="2" stroke-linecap="round" opacity="0.78"/>
+  </g>
+
+  <!-- Crisp perimeter bank contour ONLY on exposed dry edges -->
+  
+  <g fill="none" stroke="#522E11" stroke-width="2.2" stroke-linecap="round">
+    
+    <line x1="0" y1="92" x2="100" y2="92"/>
+    
+    
+    
+    
+    
+    
+  </g>
+</svg>

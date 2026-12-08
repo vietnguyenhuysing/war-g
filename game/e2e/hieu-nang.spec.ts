@@ -24,6 +24,23 @@ test('đứng yên thì không vẽ (I-641)', async ({ page }) => {
   expect((await frame(page)) - f0, 'số khung hình vẽ trong 2 giây đứng yên').toBeLessThanOrEqual(1);
 });
 
+test('quân cử động khi đứng yên, lâu không chạm thì nghỉ hẳn (D-261)', async ({ page }) => {
+  await openGame(page, '/?ai=0&anim=1');
+  await frame(page);
+  await page.waitForTimeout(1500);
+  expect(await running(page), 'vòng vẽ vẫn nghỉ, chỉ vẽ theo nhịp cử động').toBe(false);
+  const f0 = await frame(page);
+  await page.waitForTimeout(2000);
+  const drawn = (await frame(page)) - f0;
+  expect(drawn, 'quân vẫn cử động').toBeGreaterThan(5);
+  expect(drawn, 'không quá nhịp 10 lần mỗi giây').toBeLessThanOrEqual(23);
+  await page.evaluate(() => { (window as any).__game.scene.getScene('battle').restAfter = 500; }); // như thể đã lâu không chạm
+  await page.waitForTimeout(1000);
+  const f1 = await frame(page);
+  await page.waitForTimeout(2000);
+  expect((await frame(page)) - f1, 'nghỉ hẳn thì không vẽ nữa').toBeLessThanOrEqual(1);
+});
+
 test('chạm thì thức dậy và vẽ đúng (I-641)', async ({ page }) => {
   await page.waitForTimeout(1500);
   const f0 = await frame(page);

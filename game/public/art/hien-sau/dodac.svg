@@ -1,16 +1,43 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <!-- Hiên sau (màn 9): dodac (sinh bằng tools/gen-art-vung-1.js) -->
-  <rect width="100" height="100" fill="#b8a58c"/>
-  <rect x="1.5" y="1.5" width="46" height="46" rx="1.5" fill="#d98a62"/><rect x="51.5" y="1.5" width="47" height="46" rx="1.5" fill="#d1805a"/>
-  <rect x="1.5" y="51.5" width="46" height="47" rx="1.5" fill="#d1805a"/><rect x="51.5" y="51.5" width="47" height="47" rx="1.5" fill="#d98a62"/>
-  <g fill="#e8a988" opacity="0.5"><ellipse cx="20" cy="30" rx="7" ry="4"/><ellipse cx="76" cy="74" rx="8" ry="5"/></g>
-  <ellipse cx="50" cy="90" rx="34" ry="7" fill="#000" opacity="0.18"/>
-  <path d="M20 54 L80 54 L72 92 L28 92Z" fill="#c0663c" stroke="#6e3418" stroke-width="2.5" stroke-linejoin="round"/>
-  <rect x="16" y="48" width="68" height="10" rx="3" fill="#d2774a" stroke="#6e3418" stroke-width="2.5"/>
-  <g stroke="#2f6b1f" stroke-width="2" stroke-linejoin="round">
-    <ellipse cx="34" cy="34" rx="16" ry="10" fill="#5aa845" transform="rotate(-30 34 34)"/>
-    <ellipse cx="66" cy="34" rx="16" ry="10" fill="#5aa845" transform="rotate(30 66 34)"/>
-    <ellipse cx="50" cy="24" rx="10" ry="18" fill="#6cbf55"/>
+  <!-- Hiên sau (Màn 9): dodac mask=0 (N=0 E=0 S=0 W=0) -->
+  <defs>
+    <clipPath id="dt-hien-sau-0"><path d="M 12 6 H 88 Q 94 6 94 12 V 65 H 6 V 12 Q 6 6 12 6 Z"/></clipPath>
+    <clipPath id="df-hien-sau-0"><path d="M 12 6 H 88 Q 94 6 94 12 V 88 Q 94 93 89 93 H 11 Q 6 93 6 88 V 12 Q 6 6 12 6 Z"/></clipPath></defs>
+
+  
+  <rect width="100" height="100" fill="#d08660"/>
+
+  <!-- Ground contact shadow in front & side -->
+  <rect x="8" y="91" width="88" height="9" rx="3" fill="#1F160F" opacity="0.32"/>
+  <rect x="93" y="10" width="5" height="87" rx="2" fill="#1F160F" opacity="0.18"/>
+
+  <!-- Extruded 3D furniture block -->
+  <g clip-path="url(#df-hien-sau-0)">
+    <g clip-path="url(#dt-hien-sau-0)">
+    <rect x="6" y="6" width="88" height="59" fill="#58A844"/>
+    <g stroke="#2E6E22" stroke-width="2">
+      <circle cx="24" cy="26" r="16" fill="#58A844"/>
+      <circle cx="76" cy="26" r="16" fill="#58A844"/>
+      <circle cx="50" cy="22" r="18" fill="#7CD162"/>
+      <circle cx="34" cy="44" r="15" fill="#7CD162"/>
+      <circle cx="68" cy="44" r="15" fill="#58A844"/>
+      <circle cx="50" cy="40" r="14" fill="#7CD162"/>
+    </g>
+    <circle cx="44" cy="18" r="4.5" fill="#D9F99D" opacity="0.65"/>
+    <circle cx="30" cy="39" r="3.5" fill="#D9F99D" opacity="0.55"/></g>
+    
+    <rect x="6" y="65" width="88" height="28" fill="#C7653A"/>
+    <rect x="6" y="65" width="88" height="7" fill="#DE7F52" stroke="#7A3619" stroke-width="1.6"/>
+    <rect x="6" y="88" width="88" height="5" fill="#7A3619" opacity="0.55"/>
+    <!-- Sunlit top/left highlight bevel on outer edges -->
+    <rect x="6" y="6" width="88" height="3" fill="#FFFFFF" opacity="0.32"/>
+    <rect x="6" y="6" width="3" height="87" fill="#FFFFFF" opacity="0.18"/>
   </g>
-  <path d="M50 44 V14" stroke="#2f6b1f" stroke-width="1.5"/>
+
+  <!-- Crisp outer ink border only on non-connected edges -->
+  <line x1="12" y1="6" x2="88" y2="6" stroke="#2A1A10" stroke-width="2.6" stroke-linecap="round"/>
+  <line x1="11" y1="93" x2="89" y2="93" stroke="#2A1A10" stroke-width="2.6" stroke-linecap="round"/>
+  <line x1="6" y1="12" x2="6" y2="88" stroke="#2A1A10" stroke-width="2.6" stroke-linecap="round"/>
+  <line x1="94" y1="12" x2="94" y2="88" stroke="#2A1A10" stroke-width="2.6" stroke-linecap="round"/>
+  <line x1="6" y1="65" x2="94" y2="65" stroke="#2A1A10" stroke-width="2.2"/>
 </svg>

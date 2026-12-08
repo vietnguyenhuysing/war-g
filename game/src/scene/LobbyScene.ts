@@ -8,13 +8,15 @@ import { MapDef, rulesBrief } from '../core/mapdef';
 import { STAGES, TIERS, TIER_NAME, Tier, baseOf, boostOpen, hasTiers, isStandIn, lastStage, newGame, rememberStage, stageTier, starText, starsOf, tierOf, tierOpen, totalStars, wonSet } from '../core/maps';
 import { buildingAt, canSee, sightOf } from '../core/rules';
 import { ART_FILES, UNIT_PNG, HOUSE_KEY, HOUSE_SETS, HOUSE_SET_NAME, ROOMS, TERRAIN_ART, lightOf, readHouseSet, roomName, roomOf } from './art';
+import { FLAT_KEY } from './tilt';
+import { drawMiniBoard, queueMiniBoard } from './miniBoard';
 import { ART_KEY, BattleScene, COLOR, EMOJI, FONT, H, MODE_KEY, TERRAIN_COLOR, W, txt } from './BattleScene';
 import { CARRY_AT, SKILLS, carriedSkills, carryNewSkills, carrySlots, levelOf, markSeenLevel, rewardsAt, seenLevel, toggleCarry } from '../core/chihuy';
 import { peekSave } from './save';
 import { SEED_WIN, loadSeeds } from '../core/hatgiong';
 import { STAMINA_COST, costOf, loadStamina, nextRegenMs, refillStamina, staminaMaxNow, sweep, sweepTier } from '../core/theluc';
 import {
-  BLUE, BLUE_DK, CREAM, GOLD, GREEN, GREEN_DK, INK, INK_S, NOTE, PAPER, Page, QUOTE, SAMPLE, SUB_S, TABBAR_H,
+  BLUE, BLUE_DK, CREAM, GOLD, GREEN, GREEN_DK, INK, INK_S, NOTE, PAPER, Page, SAMPLE, SUB_S, TABBAR_H,
   boardOpen, chip, drawAd, drawBayThu, drawGift, drawQuests, drawShop, drawTabBar, drawToast, inkBox, pbtn, seg, stamp,
 } from './lobbyPages';
 
@@ -38,7 +40,6 @@ export class LobbyScene extends Phaser.Scene {
   back: LMode = 'home'; // đóng bảng trước trận thì về đúng chỗ cũ (I-302)
   page: Page = 'di'; // tab đang mở ở thanh tab (D-224)
   bt = { view: 'loai' as 'loai' | 'dich' | 'sao', sub: 'Bộ binh', reset: false, filter: 'all', detail: null as string | null, dtab: 'chi-so' as 'chi-so' | 'khac-che' | 'cuong-hoa' };
-  talkIdx: number | null = null; // vị trí quân trên thảm đang hiện bong bóng thoại
   toastMsg = '';
   toastUntil = 0;
   target!: MapDef;
@@ -94,11 +95,11 @@ export class LobbyScene extends Phaser.Scene {
     this.pick = null;
     this.page = 'di';
     this.bt.detail = null;
-    this.talkIdx = null;
     this.toastUntil = 0;
     try { this.artOn = localStorage.getItem(ART_KEY) !== '0'; } catch { this.artOn = true; }
     this.target = continueStage();
     this.queueRoom(roomOf(this.target));
+    queueMiniBoard(this, this.target, newGame(this.target));
     if (this.load.list.size) {
       this.load.once(Phaser.Loader.Events.COMPLETE, () => this.draw());
       this.load.start();
@@ -188,11 +189,12 @@ export class LobbyScene extends Phaser.Scene {
       const cardTop = 212;
       const playY = H - TABBAR_H - 34 - 148;
       const cardBottom = this.drawCard(cardTop, playY - 36);
-      const squad = { top: cardBottom + 20, bottom: playY - 20 };
-      this.drawRoom(squad.top, squad.bottom);
-      this.drawSquad(squad.top, squad.bottom);
+      const mid = { top: cardBottom + 20, bottom: playY - 20 };
+      this.drawRoom();
+      this.bg.add(this.add.rectangle(0, 0, W, H, 0x1a1008, 0.3).setOrigin(0)); // sàn sảnh dịu đi cho sa bàn nổi lên
+      this.drawPreview(mid.top, mid.bottom);
       this.drawTopBar();
-      this.drawFloats(squad.top, squad.bottom);
+      this.drawFloats(mid.top, mid.bottom);
       this.drawPlay(playY);
     } else if (this.page === 'bay-thu') drawBayThu(this);
     else if (this.page === 'nhiem-vu') drawQuests(this);
@@ -208,13 +210,12 @@ export class LobbyScene extends Phaser.Scene {
     (this.input as unknown as { preUpdate?: () => void }).preUpdate?.();
   }
 
-  /** Nền: phòng của màn sắp chơi (I-749). Hàng trên là đồ đạc, hàng dưới nó là gầm, thảm trải chỗ đội mình đứng, còn lại là sàn. */
-  drawRoom(rugTop: number, rugBottom: number) {
+  /** Nền: phòng của màn sắp chơi (I-749). Hàng trên là đồ đạc, hàng dưới nó là gầm, còn lại là sàn. */
+  drawRoom() {
     const room = roomOf(this.target);
     const cols = Math.ceil(W / ROOM_T), rows = Math.ceil(H / ROOM_T);
-    const r0 = Math.floor(rugTop / ROOM_T), r1 = Math.floor((rugBottom - 1) / ROOM_T);
     for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
-      const t = r === 0 ? 'dodac' : r === 1 ? 'gam' : r >= r0 && r <= r1 && c >= 1 && c <= cols - 2 ? 'tham' : 'san';
+      const t = r === 0 ? 'dodac' : r === 1 ? 'gam' : 'san';
       const x = c * ROOM_T, y = r * ROOM_T;
       const k = (room && this.art(`${room}-${t}`)) || this.art(t);
       if (k) this.bg.add(this.add.image(x, y, k).setOrigin(0).setDisplaySize(ROOM_T, ROOM_T));
@@ -283,19 +284,20 @@ export class LobbyScene extends Phaser.Scene {
     items.push(this.add.text(x0 + pad, y, `Phòng: ${roomName(m)} · ${costTxt} · ${seedTxt}`, { ...txt(24, SUB_S, true), fontFamily: `${FONT}, ${EMOJI}` }));
     y += 42;
 
-    // Đường kẻ nét đứt ngăn phần thông tin và hàng quân địch đang chờ
+    // Đường kẻ nét đứt ngăn phần thông tin và hàng quân của người chơi
     const div = this.add.graphics().lineStyle(2, INK, 0.2);
     for (let dx = x0 + pad; dx < x0 + w - pad; dx += 18) div.lineBetween(dx, y, Math.min(dx + 10, x0 + w - pad), y);
     items.push(div);
     y += 14;
 
-    const lbl = this.add.text(x0 + pad, y + 22, 'Địch chờ:', txt(24, '#3d7a37', true));
+    // Phe Ta: mỗi loài trong ván một hình, kể cả quân tới sau (D-264). Quân địch xem ở bảng trước trận và trên sa bàn nhỏ
+    const lbl = this.add.text(x0 + pad, y + 22, 'Phe Ta:', txt(24, '#2458b3', true));
     items.push(lbl);
-    const enemies = this.kinds('ngoai-vuon', 5);
-    const startX = x0 + pad + lbl.width + 46, step = Math.min(82, (w - 2 * pad - lbl.width - 46) / Math.max(1, enemies.length));
-    enemies.forEach((id, i) => {
+    const mine = this.kinds('trong-nha', 6);
+    const startX = x0 + pad + lbl.width + 46, step = Math.min(82, (w - 2 * pad - lbl.width - 46) / Math.max(1, mine.length));
+    mine.forEach((id, i) => {
       const ux = startX + i * step, uy = y + 36;
-      items.push(this.add.rectangle(ux, uy + 24, 62, 20, COLOR['ngoai-vuon']).setStrokeStyle(3, 0xffffff));
+      items.push(this.add.ellipse(ux, uy + 24, 62, 22, COLOR['trong-nha']).setStrokeStyle(3, 0xffffff)); // đế tròn là Trong nhà (I-629)
       items.push(this.unitImage(id, ux, uy, 68));
     });
     y += 78;
@@ -331,50 +333,20 @@ export class LobbyScene extends Phaser.Scene {
     return k ? this.add.image(x, y, k).setDisplaySize(size, size) : this.add.text(x, y, speciesById(id).icon, { fontFamily: EMOJI, fontSize: `${Math.round(size * 0.7)}px` }).setOrigin(0.5);
   }
 
-  /** Đội của mình đứng trên thảm: đội hình tự nhiên, chạm từng con hiện bong bóng thoại tính cách. */
-  drawSquad(top: number, bottom: number) {
-    const s = newGame(this.target);
-    const mine = [...s.units.filter(u => u.side === 'trong-nha').map(u => u.sp), ...(s.reserve ?? []).filter(r => r.side === 'trong-nha').map(r => r.sp)].slice(0, 5);
-    if (!mine.length || bottom - top < 140) return;
-    const size = Math.min(132, bottom - top - 64);
-    const mid = (W - 116) / 2; // chừa mép phải cho hai nắp chai quà & quảng cáo
-    const step = Math.min(size + 8, (W - 196) / Math.max(1, mine.length));
-    const cy = Math.min(bottom - size / 2 - 22, (top + bottom) / 2 + 28);
-    const x0 = mid - ((mine.length - 1) * step) / 2;
-
-    mine.forEach((id, i) => {
-      const x = x0 + i * step;
-      const dy = mine.length > 1 ? (i % 2 === 0 ? 8 : -8) : 0; // đứng so le tự nhiên trên thảm
-      const uy = cy + dy;
-      const talking = this.talkIdx === i;
-      this.layer.add(this.add.ellipse(x, uy + size * 0.36, size * 0.86, size * 0.32, INK, 0.55));
-      this.layer.add(this.add.ellipse(x, uy + size * 0.36, size * 0.8, size * 0.27, COLOR['trong-nha']).setStrokeStyle(talking ? 4 : 3, talking ? GOLD : 0xffffff));
-      this.layer.add(this.unitImage(id, x, talking ? uy - 6 : uy, size));
-      const hitS = Math.max(88, size);
-      this.hit({ x: Math.max(0, x - hitS / 2), y: Math.max(0, uy - hitS / 2), w: hitS, h: hitS }, 'squad-' + i, () => {
-        if (bottom - top < size + 104) {
-          const sp = speciesById(id);
-          return this.say(`${sp.name}: "${QUOTE[id] ?? ''}"`);
-        }
-        this.talkIdx = this.talkIdx === i ? null : i;
-        this.draw();
-      });
-    });
-
-    if (bottom - top < size + 104) return;
-    const headerY = cy - size / 2 - 58;
-    const tid = this.talkIdx !== null ? mine[this.talkIdx] : null;
-    if (tid && QUOTE[tid]) {
-      const sp = speciesById(tid);
-      const q = this.add.text(mid, headerY, `${sp.name}: "${QUOTE[tid]}"`, { ...txt(22, INK_S, true), wordWrap: { width: W - 210 }, align: 'center' }).setOrigin(0.5, 0);
-      const bw = q.width + 36, bh = q.height + 20;
-      const bg = inkBox(this.add.graphics(), mid - bw / 2, headerY - 10, bw, bh, 18, CREAM, 3, 4);
-      this.layer.add([bg, q]);
-    } else {
-      const t = this.add.text(mid, headerY, `Đội của bạn · chạm thú xem thoại`, txt(23, INK_S, true)).setOrigin(0.5, 0);
-      const bg = inkBox(this.add.graphics(), mid - t.width / 2 - 20, t.y - 8, t.width + 40, t.height + 16, 20, CREAM, 3, 3);
-      this.layer.add([bg, t]);
+  /** Sa bàn thu nhỏ của màn sắp chơi (D-262): số nhà mỗi bên ở trên, chạm vào bàn mở bảng trước trận. */
+  drawPreview(top: number, bottom: number) {
+    if (bottom - top < 150) return;
+    const m = this.target, st = newGame(m);
+    const head = bottom - top >= 300 ? 56 : 0;
+    const side = 112; // chừa mép phải cho hai nắp chai quà và quảng cáo, chừa đều hai bên cho bàn nằm giữa
+    const r = drawMiniBoard(this, m, st, { x: side, y: top + head, w: W - 2 * side, h: bottom - top - head - 8 });
+    if (head) {
+      const count = (own: Side | null) => st.buildings.filter(b => (b.owner ?? null) === own).length;
+      const none = count(null);
+      const t = this.add.text(W / 2, r.y - 40, `Nhà: bạn ${count('trong-nha')} · địch ${count('ngoai-vuon')}${none ? ` · trống ${none}` : ''}`, txt(23, INK_S, true)).setOrigin(0.5);
+      this.layer.add([inkBox(this.add.graphics(), W / 2 - t.width / 2 - 20, t.y - t.height / 2 - 8, t.width + 40, t.height + 16, 20, CREAM, 3, 3), t]);
     }
+    this.hit(r, 'ban-nho', () => this.openBrief(m, 'home'));
   }
 
   /** Nút to "Chơi tiếp" (xanh lá) hoặc "Đánh tiếp" (xanh lam khi có ván dở, theo mock 5). */
@@ -660,12 +632,14 @@ export class LobbyScene extends Phaser.Scene {
     this.layer.add(g);
   }
 
-  /** Cài đặt đồng bộ giấy kem viền mực nâu: hình thử, bộ nhà, chơi với máy hay hai người. */
+  /** Cài đặt đồng bộ giấy kem viền mực nâu: hình thử, bộ nhà, sa bàn nghiêng hay phẳng, chơi với máy hay hai người. */
   drawSettings() {
     this.shade();
     let two = false;
     try { two = localStorage.getItem(MODE_KEY) === 'hai-nguoi'; } catch { /* để chơi với máy */ }
     const house = readHouseSet();
+    let flat = false;
+    try { flat = localStorage.getItem(FLAT_KEY) === '1'; } catch { /* để nghiêng */ }
     const items: [string, string, () => void][] = [
       [this.artOn ? '🎨 Hình thử: đang bật' : '🎨 Hình thử: đang tắt (hình khối)', 'art', () => {
         this.artOn = !this.artOn;
@@ -675,6 +649,10 @@ export class LobbyScene extends Phaser.Scene {
       ['🏠 Bộ nhà: ' + HOUSE_SET_NAME[house], 'house', () => {
         const next = HOUSE_SETS[(HOUSE_SETS.indexOf(house) + 1) % HOUSE_SETS.length];
         try { if (next) localStorage.setItem(HOUSE_KEY, next); else localStorage.removeItem(HOUSE_KEY); } catch { /* bỏ qua */ }
+        this.draw();
+      }],
+      [flat ? '🗺 Sa bàn: nhìn phẳng' : '🗺 Sa bàn: nghiêng', 'tilt', () => {
+        try { if (flat) localStorage.removeItem(FLAT_KEY); else localStorage.setItem(FLAT_KEY, '1'); } catch { /* bỏ qua */ }
         this.draw();
       }],
       [two ? '👥 Hai người chung máy' : '🤖 Chơi với máy', 'ai', () => {

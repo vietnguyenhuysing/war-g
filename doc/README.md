@@ -40,7 +40,7 @@
 | [reference/README.md](reference/README.md) | [reference.html](html/reference.html) | Tham khảo hình ảnh từ game gốc: chỉ có link tới trang ảnh chụp, không chứa file hình |
 | [tham-khao-mobile.md](tham-khao-mobile.md) | [tham-khao-mobile.html](html/tham-khao-mobile.html) | Tham khảo game mobile: các hướng nâng cấp quân, cách làm địch mạnh dần, cách cho cày mà không cày quá tay (Fire Emblem Heroes, Langrisser Mobile, Arknights, Kingdom Rush, AFK Arena, Epic Seven, Blue Archive) và gợi ý cho game mình |
 | [toi-uu-mobile.md](toi-uu-mobile.md) | [toi-uu-mobile.html](html/toi-uu-mobile.html) | Kế hoạch tối ưu để game chạy mát, ít hao pin (số đo hiện tại, việc theo mức ưu tiên, cách đo trên điện thoại thật) và danh sách kiểm tra một game mobile tốt kèm tình trạng hiện tại |
-| [art/hinh-anh-vung-1.md](art/hinh-anh-vung-1.md) | [hinh-anh-vung-1.html](html/hinh-anh-vung-1.html) | Hình ảnh vùng 1 (bản đầu): mỗi màn một phòng (sàn, thảm, gầm, đồ đạc, nước, ánh sáng), hình 4 loại nhà và 11 quân; bản thử trong game sinh bằng tools/gen-art-vung-1.js |
+| [art/hinh-anh-vung-1.md](art/hinh-anh-vung-1.md) | [hinh-anh-vung-1.html](html/hinh-anh-vung-1.html) | Hình ảnh vùng 1 (bản đầu): mỗi màn một phòng (sàn, thảm, gầm, đồ đạc, nước, ánh sáng), hình 4 loại nhà và 11 quân; ô địa hình trong game chép bằng tools/gen-o-dia-hinh.js |
 | [art/prompt-hinh-quan.md](art/prompt-hinh-quan.md) | [prompt-hinh-quan.html](html/prompt-hinh-quan.html) | Prompt tạo hình quân bằng AI: prompt đầy đủ cho 11 quân (mười loài và trùm vùng 1), câu thay cho các tư thế, bảng nhân vật cả bộ, ô sàn gạch bông và nhà |
 | [../CLAUDE.md](../CLAUDE.md) | [quy-tac.html](html/quy-tac.html) | Quy tắc làm việc của dự án |
 | [../CHANGELOG.md](../CHANGELOG.md) | [changelog.html](html/changelog.html) | Changelog: những gì đã làm xong và đã chốt, theo ngày |
@@ -77,7 +77,10 @@
 | `sim-vung-1.js` | Giả lập các trận đụng độ chính của vùng 1 ở ba độ khó và ba mức nâng cấp của người chơi, kèm điều kiện thử cho bản Khó (I-587) |
 | `duong-cap-dich.js` | Tính sức mạnh ba kiểu người chơi ở đầu mỗi vùng và đề xuất cấp địch ba độ khó qua 20 vùng (I-607) |
 | `gen-hinh-anh-game.js` | Sinh doc/html/hinh-anh-game.html: mọi file hình trong dự án chia 5 nhóm (vật phẩm, đơn vị, khối môi trường, app, khác); chạy lại khi thêm hoặc đổi hình |
-| `gen-art-vung-1.js` | Sinh hình thử SVG cho năm loại ô của 9 phòng vùng 1 vào game/public/art/<phong>/ (doc/art/hinh-anh-vung-1.md) |
+| `gen-art-vung-1.js` | Đã thay bằng `gen-o-dia-hinh.js`, chạy sẽ dừng ngay (trước đây sinh hình thử năm loại ô cho 9 phòng) |
+| `gen-o-dia-hinh.js` | Chép bộ ô địa hình tự nối của 9 phòng từ media/ vào game/public/art/<phong>/ (D-255) |
+| `gen-quan-sa-ban.js` | Chép hình quân mini từ media/ vào game/public/art/saban/ (bản đứng yên và dải khung cử động, D-250, D-261) và trang sa bàn 2.5D |
+| `gen-bon-tam.js` | Vẽ các mảnh bồn tắm màn 8 (thành, nước, cầu ván, vịt, vòi) vào game/public/art/phong-tam/ (D-258) |
 | `gen-game-data.js` | Sinh dữ liệu loài và bảng khắc chế cho game (`game/src/data/units.json`) từ trang Chỉ số đơn vị (D-111) |
 | `game/editor.html` | Công cụ vẽ bản đồ (D-114): chạy `npm run dev --prefix game` rồi mở http://localhost:5173/editor.html; lưu vào `game/maps/` |
 | `serve-doc.js` | Mở thư mục doc qua http://localhost:8737 để xem thử |

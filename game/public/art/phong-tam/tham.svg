@@ -1,7 +1,33 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <!-- Phòng tắm (màn 8): tham (sinh bằng tools/gen-art-vung-1.js) -->
-  <rect width="100" height="100" fill="#8fbf7a"/>
-  <g fill="none" stroke="#b5d9a3" stroke-width="4" stroke-linecap="round">
-    <path d="M0 22 Q12.5 12 25 22 T50 22 T75 22 T100 22"/><path d="M0 52 Q12.5 42 25 52 T50 52 T75 52 T100 52"/><path d="M0 82 Q12.5 72 25 82 T50 82 T75 82 T100 82"/>
+  <!-- Phòng tắm (Màn 8): tham mask=0 (N=0 E=0 S=0 W=0) -->
+  <defs><clipPath id="tc-phong-tam-0"><path d="M 15 8 H 85 Q 92 8 92 15 V 81 Q 92 88 85 88 H 15 Q 8 88 8 81 V 15 Q 8 8 15 8 Z"/></clipPath></defs>
+
+  
+  <rect width="100" height="100" fill="#cfe4e2"/>
+
+  <!-- Drop shadow onto floor -->
+  <path d="M 17 11 H 87 Q 94 11 94 18 V 93 Q 94 100 87 100 H 17 Q 10 100 10 93 V 18 Q 10 11 17 11 Z" fill="#1F160F" opacity="0.24"/>
+
+  <!-- 3D raised thickness edge along bottom -->
+  <path d="M 15 13 H 85 Q 92 13 92 20 V 87 Q 92 94 85 94 H 15 Q 8 94 8 87 V 20 Q 8 13 15 13 Z" fill="#3F7231" stroke="#2A1A10" stroke-width="2"/>
+
+  <!-- Raised top mat surface -->
+  <path d="M 15 8 H 85 Q 92 8 92 15 V 81 Q 92 88 85 88 H 15 Q 8 88 8 81 V 15 Q 8 8 15 8 Z" fill="#75B462"/>
+  <g clip-path="url(#tc-phong-tam-0)">
+    
+    <g fill="none" stroke="#B6E2A5" stroke-width="4.5" stroke-linecap="round" opacity="0.85">
+      <path d="M0 24 Q12.5 15 25 24 T50 24 T75 24 T100 24"/>
+      <path d="M0 50 Q12.5 41 25 50 T50 50 T75 50 T100 50"/>
+      <path d="M0 76 Q12.5 67 25 76 T50 76 T75 76 T100 76"/>
+    </g>
+    <!-- Bright sunlit top/left bevel -->
+    <rect x="8" y="8" width="84" height="4" fill="#95CE83" opacity="0.9"/>
+    <rect x="8" y="8" width="3.5" height="80" fill="#95CE83" opacity="0.65"/>
+    <!-- Stitched gold/cream border on exposed outer sides only -->
+    <path d="M12 13.5 H88" stroke="#B6E2A5" stroke-width="2.2" stroke-dasharray="5 3"/>
+    <path d="M12 83 H88" stroke="#B6E2A5" stroke-width="2.2" stroke-dasharray="5 3"/>
+    <path d="M13.5 12 V84" stroke="#B6E2A5" stroke-width="2.2" stroke-dasharray="5 3"/>
+    <path d="M86.5 12 V84" stroke="#B6E2A5" stroke-width="2.2" stroke-dasharray="5 3"/>
   </g>
+  <path d="M 15 8 H 85 Q 92 8 92 15 V 81 Q 92 88 85 88 H 15 Q 8 88 8 81 V 15 Q 8 8 15 8 Z" fill="none" stroke="#3F7231" stroke-width="2.2"/>
 </svg>

@@ -109,6 +109,7 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Dải sự kiện xanh dương, xanh lá khi chuyển lượt, quân tới thêm, kết thúc màn; cảnh trời sáng dội bom khi thắng màn 6 | D-231 |
 | Hình quân vẽ mới cho 10 loài (kiến, chuột, chó, sóc, mèo, gấu mèo, vẹt nhỏ, chim sẻ, bồ câu, ngỗng) trong game/public/art/quan/; trùm còn hình thử | D-232, D-233 |
 | Trên sa bàn dùng hình quân mini (game/public/art/saban/); hình vẽ lớn chỉ còn ở sảnh, bảng gọi quân, dải sự kiện; trùm chưa có hình mini | D-250 |
+| Quân trên sa bàn cử động tại chỗ; đã đi lượt này thì đứng yên, 30 giây không chạm thì cả bàn nghỉ | D-261 |
 | Bộ binh lội nước: bước xuống là dừng, đang lội thì mỗi lượt 1 ô | D-227 |
 | Máy chở quân sang bờ người chơi khi hết nhà trống bên mình; máy bay chở tới đúng đích mới thả | D-228 |
 | Màn 8: hai bên gọi được bồ câu, ngỗng từ vòng 2, khi chúng bay vào | D-229 |
@@ -141,9 +142,11 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Mở game là vào sảnh: thẻ màn sắp chơi, nút to Chơi tiếp (có ván dở thì Đánh tiếp), Chọn màn, Cài đặt (hình thử, chơi với máy hay hai người); nền là phòng của màn sắp chơi; trong trận menu ⋯ có Về sảnh | D-191 |
 | Màn 1, 2, 3 vùng 1 chơi được; chọn màn ở sảnh (trước ở menu ⋯), mỗi màn một ván lưu, thắng thì sang màn sau | D-134, D-191 |
 | Bảng trước trận: bấm Chơi tiếp (không có ván dở), chạm thẻ giấy note ở sảnh hoặc chạm một màn thì hiện bảng giấy kem trượt lên: hình nhỏ bản đồ, Thắng khi, Thua khi, chọn độ khó kèm thưởng 🌱, địch đang chờ, khe Kỹ năng đổi ngay tại chỗ, Quét nhanh, nút Vào trận | D-212, D-241, D-242 |
-| Sảnh đầy đủ đồng bộ giấy kem & viền mực: thanh trên (xu là số mẫu; hạt giống thật từ D-236, thể lực thật từ D-241), thanh vùng mở sơ đồ màn theo phòng, nút ⚙, thẻ giấy note, chạm thú trên thảm hiện thoại, nút Đánh tiếp xanh lam khi có ván dở, nút nổi quà và quảng cáo (mẫu), thanh tab nền kem đế vàng gồm Bầy thú (Đội nhà, Sổ tay Ngoài vườn, Bảng sao thật từ D-234), Đi, Nhiệm vụ và Shop (mẫu) | D-224, D-242 |
+| Sảnh đầy đủ đồng bộ giấy kem & viền mực: thanh trên (xu là số mẫu; hạt giống thật từ D-236, thể lực thật từ D-241), thanh vùng mở sơ đồ màn theo phòng, nút ⚙, thẻ giấy note, nút Đánh tiếp xanh lam khi có ván dở, nút nổi quà và quảng cáo (mẫu), thanh tab nền kem đế vàng gồm Bầy thú (Đội nhà, Sổ tay Ngoài vườn, Bảng sao thật từ D-234), Đi, Nhiệm vụ và Shop (mẫu) | D-224, D-242 |
+| Giữa sảnh là sa bàn thu nhỏ của màn sắp chơi kèm số nhà mỗi bên, chạm vào mở bảng trước trận | D-262 |
+| Thẻ màn ở sảnh hiện "Phe Ta": mỗi loài trong ván một hình | D-264 |
 | Giao diện trong màn chơi đồng bộ giấy kem & viền mực với Sảnh: thanh trên có chip tài nguyên và nút `⋯` nắp chai (lượt máy nền cam nhạt); khay dưới có thẻ thông tin bo tròn căn giữa chữ và dãy nút kẹo (`↶ Hoàn tác`, `⚠`, `✨`, `Kết thúc lượt  ▸`); mọi bảng nổi trong trận (`Menu ⋯`, `Gọi quân` có hình quân và báo thiếu `🌾`/`⛽`, `Kỹ năng`, `Luật màn`, `Thông tin ô` giấy note, `Chuyền máy`, `Thắng/Thua`) đều dùng giấy kem viền mực | D-243 |
-| Sa bàn 2.5D cho bản đồ trận | Đã chốt hướng làm bản đồ nghiêng 50%, giữ 10 phòng trong nhà (D-245, I-905); mới có bản mẫu [Sa bàn 2.5D](html/sa-ban-2-5d.html), chưa vào game |
+| Sa bàn 2.5D cho bản đồ trận | Bàn cờ trong game đã nghiêng 50% (D-253), đổi về nhìn phẳng ở Cài đặt; nhìn chính giữa, ô gần vuông, mỗi ô một mảng màu (D-263), có lề (D-259), khung gỗ (D-254) và địa hình tự nối (D-255), màn 8 có bồn tắm cao 4 ô với cầu ván (D-258); khối 3D, mũi tên đường đi, con trỏ 4 góc của [bản mẫu](html/sa-ban-2-5d.html) chưa làm (D-245, I-905) |
 | Màn 8 qua sông bằng lối thảm: Thường 2 ô giữa, Khó 1 ô giữa, Siêu khó 2 lối sát tường | D-247 |
 | Quân vào trận muộn (ví dụ sóc tới từ vòng 3 ở màn 3), đặt bằng công cụ vẽ bản đồ; lượt vừa tới chỉ đi vào chỗ đứng, vòng sau mới đi và đánh | D-135, D-194 |
 | Màn thủ giữ một nhà chỉ định (màn 6: nhà to ở ô (5, 13)); máy chỉ gọi chim sẻ từ vòng 3 ở màn 6 | D-169, D-170 |
@@ -192,9 +195,12 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 |---|---|
 | ~~Thắng khi chiếm hết nhà trên bản đồ; nhà chính chỉ là loại nhà mạnh, không phải điều kiện thắng riêng~~ (đã thay bởi D-248) | D-017 |
 | Mỗi phe có 1 nhà chính 👑 là nhà lớn lúc vào màn: chiếm được nhà chính của địch là thắng ngay, mất nhà chính của mình là thua; chiếm hết nhà vẫn thắng. Màn 1, 6, 7, 10 giữ luật riêng | D-248 |
-| Hình nhà vẽ to, được tràn sang ô bên cạnh, loại to hơn vẽ to hơn | D-249 |
+| Hình nhà gần gọn trong một ô, loại to hơn vẽ to hơn; quân đủ máu không đeo số và thanh máu | D-263 |
 | Nhà trong game là bộ doanh trại đồ chơi (lều, nhà máy bay, nhà chỉ huy, bồn lon nước); chủ nhà hiện bằng đế màu phe dưới chân; xem trước ở [Mock nhà vùng 1](html/mock-nha-vung-1.html) | D-251 |
-| Quanh bản đồ trận có viền rộng nửa ô, lấy mặt của ô sát mép; phía trên một ô khi hàng đầu có nhà | D-252 |
+| Quanh bản đồ trận có lề nửa ô (quân không vào), ngoài lề là khung gỗ | D-252, D-254, D-259 |
+| Sa bàn ngả ra sau, nhìn chính giữa, ô gần như vuông; mỗi ô một mảng màu của phòng | D-253, D-263 |
+| Địa hình 9 phòng vẽ liền mảng; màn 8 là bồn tắm cao 4 ô: thành bồn đứng được, cầu ván, cả hai tính như thảm | D-255, D-258 |
+| Vào trận giữ cỡ ô đủ to để chạm, không thu nhỏ cho thấy trọn bàn | D-257 |
 | Không kết thúc sớm: phải chiếm hết mới thắng (đã thay bởi D-182: hết đường gỡ là thua) | D-018, D-182 |
 | Chỉ bộ binh chiếm được nhà | D-026 (thay D-022) |
 | Chiếm theo game gốc: chiếm là lệnh riêng, mỗi lượt trừ máu nhà bằng số cá thể, rời đi thì nhà đầy lại | D-027 |

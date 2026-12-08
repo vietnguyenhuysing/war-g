@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Hành lang (Màn 7): nuoc inner-corner tl -->
+  <defs>
+    <clipPath id="fl-hanh-lang-goc-tl"><path d="M 0 0 H 8 V 4 Q 8 6 6 6 H 0 Z"/></clipPath>
+    <radialGradient id="ao-hanh-lang-goc-tl" cx="8" cy="17" r="22" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E7FB5" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#1E7FB5" stop-opacity="0"/>
+    </radialGradient></defs>
+
+  <!-- Soft concave corner depth shadow on water -->
+  <circle cx="8" cy="17" r="22" fill="url(#ao-hanh-lang-goc-tl)"/>
+  <!-- Continuous shoreline foam turning the inner corner -->
+  <path d="M 12.4 0 V 14.8 Q 12.4 19.4 7.8 19.4 H 0" fill="none" stroke="#E8F7FF" stroke-width="3.8" opacity="0.32"/>
+  <path d="M 12.2 0 V 14.8 Q 12.2 18.8 8.2 18.8 H 0" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" opacity="0.86"/>
+  <!-- Recessed vertical cliff & inner side bevel meeting North & West banks -->
+  <path d="M 8 0 H 11 V 14 Q 11 17 8 17 H 0 V 6 H 8 Z" fill="#827A6A"/>
+  <rect x="0" y="6" width="8" height="3.2" fill="#544E42" opacity="0.52"/>
+  
+  <rect x="0" y="14.6" width="9" height="2.8" fill="#544E42" opacity="0.62"/>
+  <!-- Underlying floor corner -->
+  <g clip-path="url(#fl-hanh-lang-goc-tl)">
+  <rect width="100" height="100" fill="#d8d2c5"/></g>
+  <!-- Raised coping lip corner -->
+  <path d="M 3.5 0 H 9 V 7 H 0 V 2 H 3.5 Z" fill="#BCB4A3"/>
+  <line x1="0" y1="2.5" x2="3.5" y2="2.5" stroke="#FAF8F3" stroke-width="1.6" opacity="0.85"/>
+  <!-- Crisp bank contour seamlessly joining (8,0) to (0,6) -->
+  <path d="M 8 0 V 4 Q 8 6 6 6 H 0" fill="none" stroke="#544E42" stroke-width="2.2" stroke-linecap="round"/>
+</svg>

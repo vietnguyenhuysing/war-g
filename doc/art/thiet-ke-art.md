@@ -14,7 +14,7 @@ Trang liên quan: [Hình ảnh vùng 1](hinh-anh-vung-1.md) (phòng, sàn, đồ
 4. **Không chỉ dựa vào màu** (I-727, I-629). Trong nhà: đế **tròn** xanh dương, đồ mới bóng. Ngoài vườn: đế **vuông** xanh lá, đồ chắp vá băng keo, dây thun.
 5. **Nền nhạt, quân đậm.** Sàn và đồ vật nền không được tranh mắt với quân.
 6. **Vui, không đau.** Bị hạ thì chạy tán loạn hoặc mờ đi, không máu me (I-383).
-7. **Tiết kiệm pin** (D-115). Không có hoạt ảnh chạy mãi. Mỗi cử động có điểm dừng.
+7. **Tiết kiệm pin** (D-115). Không có hoạt ảnh chạy mãi. Mỗi cử động có điểm dừng: quân trên sa bàn thở và quay cánh quạt (D-261) nhưng thôi sau 30 giây không ai chạm.
 
 ### Bảng màu đang dùng
 
@@ -48,7 +48,7 @@ Trang liên quan: [Hình ảnh vùng 1](hinh-anh-vung-1.md) (phòng, sàn, đồ
 |---|---|---|
 | Màn tải | Hàng kiến khiêng hạt cơm làm thanh tải (I-821), tên game ghép bằng nắp chai (I-822) | đề xuất |
 | Mở game lần đầu | Cảnh hạ máy từ tầm người xuống tầm con kiến (I-748), chạm là bỏ qua | đề xuất |
-| Sảnh | Nền là phòng của màn sắp chơi; tên game; thẻ màn; đội mình đứng trên thảm; nút to kiểu kẹo (D-191) | đã làm |
+| Sảnh | Nền là phòng của màn sắp chơi; tên game; thẻ màn; sa bàn thu nhỏ của màn (D-262); nút to kiểu kẹo (D-191) | đã làm |
 | Bảng trước trận | Bảng trượt lên: hình nhỏ bản đồ, thắng khi, thua khi, chọn độ khó, địch đang chờ, nút Vào trận (D-212) | đã làm |
 | Chọn màn | Tab ba độ khó, 10 màn hai cột, sao, dấu ⏸ cho ván dở | đã làm |
 | Cài đặt | Bảng nổi: hình thử, chơi với máy | đã làm |
@@ -67,7 +67,7 @@ Bố cục từng màn hình đã vẽ thử trong [Mock màn hình](../html/moc
 | Nút chính | Viên kẹo bo tròn lớn, viền trắng, mép dưới đậm | Sảnh, bảng trước trận | đã làm |
 | Nút phụ | Bo tròn, nền tối, viền trắng | Sảnh | đã làm |
 | Thẻ | Nền kem, viền trắng, đổ bóng nhẹ | Thẻ màn ở sảnh | đã làm |
-| Nhãn viên thuốc | Nền tối mờ, chữ trắng | Dòng vùng, tổng sao, "Đội của bạn" | đã làm |
+| Nhãn viên thuốc | Nền tối mờ, chữ trắng | Dòng vùng, tổng sao, số nhà trên sa bàn nhỏ | đã làm |
 | Bảng trượt | Trượt từ dưới lên, có vạch nắm | Bảng trước trận | đã làm |
 | Sao | Vàng là đã có, viền rỗng là chưa (D-184) | Chọn màn, sảnh | đã làm |
 | Bộ biểu tượng riêng | Vẽ thay emoji: lương thực, xăng, khoá, cài đặt, quà | Mọi nơi | đề xuất |
@@ -76,7 +76,8 @@ Bố cục từng màn hình đã vẽ thử trong [Mock màn hình](../html/moc
 
 - Giao diện làm từ đồ trong nhà (I-733): bảng là giấy note dán tủ lạnh, nút là nắp chai, lương thực là bánh quy, xăng là can nhựa nhỏ.
 - **Đã đồng bộ ngoài trận và trong trận (D-242, D-243):** cả Sảnh lẫn thanh trên, khay điều khiển dưới và mọi bảng nổi trong màn chơi (`Menu ⋯`, `Gọi quân`, `Kỹ năng`, `Luật màn`, `Thông tin ô`, `Kết quả trận`) đều dùng chung nền giấy kem ấm (`#f7ecd3` / `#fffaf0`), viền mực nâu (`#2a1a10`) và nút kẹo nổi khối (I-844).
-- **Hướng sa bàn 2.5D cho bàn cờ (D-245, I-902, I-905):** mặt bàn nghiêng **50%** có phối cảnh trong khung gỗ; sông, thảm, cầu tự nối ô; tủ, nhà, gầm, cây là khối có chiều cao và bóng đổ; mũi tên đường đi đỏ và con trỏ 4 góc. Giữ bối cảnh 10 phòng. Bản mẫu xem ở [Sa bàn 2.5D](../html/sa-ban-2-5d.html) (chưa vào game).
+- **Hướng sa bàn 2.5D cho bàn cờ (D-245, I-902, I-905):** mặt bàn nghiêng **50%** có phối cảnh trong khung gỗ; sông, thảm, cầu tự nối ô; tủ, nhà, gầm, cây là khối có chiều cao và bóng đổ; mũi tên đường đi đỏ và con trỏ 4 góc. Giữ bối cảnh 10 phòng. Bản mẫu xem ở [Sa bàn 2.5D](../html/sa-ban-2-5d.html). Trong game đã có độ nghiêng (D-253) xéo sang một bên (D-260), lề gạch (D-259), khung gỗ (D-254), địa hình tự nối (D-255) và bồn tắm màn 8 (D-258); khối 3D, mũi tên đường đi chưa làm.
+- **Cách bày đang dùng trong trận (D-263):** nhìn chính giữa, ô gần như vuông; sàn là một màu trơn cho mỗi phòng (bảng `FLOOR_COLOR` trong `game/src/scene/art.ts`) có ô so le và đường kẻ; nhà gần gọn trong một ô; quân đủ máu không đeo số và thanh máu.
 
 ## 2. Giao diện trong màn chơi
 
@@ -144,7 +145,7 @@ Nguyên tắc: **bàn cờ là nhân vật chính**. Thông tin nào đọc đư
 
 ## 3. Art từng đơn vị
 
-> **Trên sa bàn (D-250):** quân vẽ bằng bộ hình mini trong `game/public/art/saban/` (chép từ `media/sa-ban-11-loai-svg-128px/` bằng `node tools/gen-quan-sa-ban.js`). Phần dưới đây tả hình lớn, dùng ở sảnh, bảng gọi quân, dải sự kiện.
+> **Trên sa bàn (D-250):** quân vẽ bằng bộ hình mini trong `game/public/art/saban/` (chép từ `media/sa-ban-11-loai-svg-128px/` bằng `node tools/gen-quan-sa-ban.js`). Quân cử động tại chỗ bằng dải 32 khung mỗi loài chụp từ cử động của hình gốc (D-261). Phần dưới đây tả hình lớn, dùng ở sảnh, bảng gọi quân, dải sự kiện.
 
 ### 3.1. Khuôn chung
 

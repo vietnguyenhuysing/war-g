@@ -12,10 +12,10 @@
     "..t....t..",
     "..........",
     "..........",
-    "tttttt....",
+    "tttttttttt",
     "~~~~~t~~~~",
     "~~~~~t~~~~",
-    ".....ttttt",
+    "tttttttttt",
     "..........",
     "..........",
     "..........",
@@ -230,12 +230,12 @@
   "hints": [
     {
       "round": 1,
-      "text": "Bản Khó: lối qua sông hẹp lại còn 1 ô ở giữa, dễ bị chặn. Bồ câu đang trên đường tới: chở quân bay qua chỗ địch không canh."
+      "text": "Bản Khó: chỉ còn 1 cây cầu ở giữa, dễ bị chặn. Bồ câu đang trên đường tới: chở quân bay qua chỗ địch không canh."
     },
     {
       "round": 2,
       "text": "Bồ câu vừa bay tới: cho quân đi vào ô bồ câu để lên máy bay, bay qua nước rồi chọn Thả; thả xa chỗ sóc, chim sẻ với tới. Địch cũng có ngỗng chở quân sang: bắn rơi ngỗng thì mất luôn quân trên đó."
     }
   ],
-  "note": "Bản Khó: lối thảm qua sông chỉ rộng 1 ô ở giữa (D-247), dễ bị chặn. Bồ câu, ngỗng không có từ đầu: vòng 2 bay vào, bồ câu từ mép dưới, ngỗng từ mép trên; hai bên chỉ gọi được bồ câu, ngỗng từ vòng 2 (I-867, D-229)."
+  "note": "Bản Khó: qua bồn chỉ có 1 cầu ván ở giữa (D-247, D-258), dễ bị chặn; hai thành bồn là thảm đứng được. Bồ câu, ngỗng không có từ đầu: vòng 2 bay vào, bồ câu từ mép dưới, ngỗng từ mép trên; hai bên chỉ gọi được bồ câu, ngỗng từ vòng 2 (I-867, D-229)."
 }

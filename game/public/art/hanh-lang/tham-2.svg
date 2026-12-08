@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Hành lang (Màn 7): tham mask=2 (N=0 E=1 S=0 W=0) -->
+  <defs><clipPath id="tc-hanh-lang-2"><path d="M 15 8 H 100 V 88 H 15 Q 8 88 8 81 V 15 Q 8 8 15 8 Z"/></clipPath></defs>
+
+  
+  <rect width="100" height="100" fill="#d8d2c5"/>
+
+  <!-- Drop shadow onto floor -->
+  <path d="M 17 11 H 102 V 100 H 17 Q 10 100 10 93 V 18 Q 10 11 17 11 Z" fill="#1F160F" opacity="0.24"/>
+
+  <!-- 3D raised thickness edge along bottom -->
+  <path d="M 15 13 H 100 V 94 H 15 Q 8 94 8 87 V 20 Q 8 13 15 13 Z" fill="#5E1B18" stroke="#2A1A10" stroke-width="2"/>
+
+  <!-- Raised top mat surface -->
+  <path d="M 15 8 H 100 V 88 H 15 Q 8 88 8 81 V 15 Q 8 8 15 8 Z" fill="#A23934"/>
+  <g clip-path="url(#tc-hanh-lang-2)">
+    
+    <g fill="#872B27" opacity="0.85">
+      <rect y="12" width="100" height="10"/><rect y="36" width="100" height="10"/>
+      <rect y="60" width="100" height="10"/><rect y="82" width="100" height="10"/>
+    </g>
+    <polygon points="50,24 64,50 50,76 36,50" fill="#C4534D" stroke="#E8C268" stroke-width="2.4"/>
+    <!-- Bright sunlit top/left bevel -->
+    <rect x="8" y="8" width="92" height="4" fill="#C4534D" opacity="0.9"/>
+    <rect x="8" y="8" width="3.5" height="80" fill="#C4534D" opacity="0.65"/>
+    <!-- Stitched gold/cream border on exposed outer sides only -->
+    <path d="M12 13.5 H96" stroke="#E8C268" stroke-width="2.2" stroke-dasharray="5 3"/>
+    <path d="M12 83 H96" stroke="#E8C268" stroke-width="2.2" stroke-dasharray="5 3"/>
+    <path d="M13.5 12 V84" stroke="#E8C268" stroke-width="2.2" stroke-dasharray="5 3"/>
+    
+  </g>
+  <path d="M 15 8 H 100 V 88 H 15 Q 8 88 8 81 V 15 Q 8 8 15 8 Z" fill="none" stroke="#5E1B18" stroke-width="2.2"/>
+</svg>

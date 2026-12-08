@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Phòng ngủ (Màn 6): dodac mask=2 (N=0 E=1 S=0 W=0) -->
+  <defs>
+    <clipPath id="dt-phong-ngu-2"><path d="M 12 6 H 100 V 65 H 6 V 12 Q 6 6 12 6 Z"/></clipPath>
+    <clipPath id="df-phong-ngu-2"><path d="M 12 6 H 100 V 93 H 11 Q 6 93 6 88 V 12 Q 6 6 12 6 Z"/></clipPath></defs>
+
+  
+  <rect width="100" height="100" fill="#ead1ab"/>
+
+  <!-- Ground contact shadow in front & side -->
+  <rect x="8" y="91" width="94" height="9" rx="3" fill="#1F160F" opacity="0.32"/>
+  
+
+  <!-- Extruded 3D furniture block -->
+  <g clip-path="url(#df-phong-ngu-2)">
+    <g clip-path="url(#dt-phong-ngu-2)">
+    <rect x="6" y="6" width="94" height="59" fill="#F7F3EB"/>
+    <rect x="6" y="6" width="94" height="6" fill="#FFFFFF"/>
+    <g fill="none" stroke="#E4DDD0" stroke-width="1.8" stroke-linecap="round" opacity="0.7">
+      <path d="M8 24 Q34 19 56 25 T94 22"/>
+      <path d="M6 42 Q28 47 54 41 T94 44"/>
+    </g></g>
+    
+    <rect x="6" y="65" width="94" height="28" fill="#DDD5C5"/>
+    <rect x="6" y="65" width="94" height="3.5" fill="#A89E8B"/>
+    <rect x="14" y="71" width="78" height="17" rx="2" fill="none" stroke="#A89E8B" stroke-width="1.5" opacity="0.7"/>
+    <circle cx="50" cy="79.56" r="4.4" fill="#D9AE52" stroke="#A89E8B" stroke-width="1.6"/>
+    <!-- Sunlit top/left highlight bevel on outer edges -->
+    <rect x="6" y="6" width="94" height="3" fill="#FFFFFF" opacity="0.32"/>
+    <rect x="6" y="6" width="3" height="87" fill="#FFFFFF" opacity="0.18"/>
+  </g>
+
+  <!-- Crisp outer ink border only on non-connected edges -->
+  <line x1="12" y1="6" x2="100" y2="6" stroke="#2A1A10" stroke-width="2.6" stroke-linecap="round"/>
+  <line x1="11" y1="93" x2="100" y2="93" stroke="#2A1A10" stroke-width="2.6" stroke-linecap="round"/>
+  <line x1="6" y1="12" x2="6" y2="88" stroke="#2A1A10" stroke-width="2.6" stroke-linecap="round"/>
+  
+  <line x1="6" y1="65" x2="100" y2="65" stroke="#2A1A10" stroke-width="2.2"/>
+</svg>

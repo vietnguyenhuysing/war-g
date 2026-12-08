@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Hiên sau (Màn 9): nuoc inner-corner tl -->
+  <defs>
+    <clipPath id="fl-hien-sau-goc-tl"><path d="M 0 0 H 8 V 4 Q 8 6 6 6 H 0 Z"/></clipPath>
+    <radialGradient id="ao-hien-sau-goc-tl" cx="8" cy="17" r="22" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E80B0" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#1E80B0" stop-opacity="0"/>
+    </radialGradient></defs>
+
+  <!-- Soft concave corner depth shadow on water -->
+  <circle cx="8" cy="17" r="22" fill="url(#ao-hien-sau-goc-tl)"/>
+  <!-- Continuous shoreline foam turning the inner corner -->
+  <path d="M 12.4 0 V 14.8 Q 12.4 19.4 7.8 19.4 H 0" fill="none" stroke="#E4F6FF" stroke-width="3.8" opacity="0.32"/>
+  <path d="M 12.2 0 V 14.8 Q 12.2 18.8 8.2 18.8 H 0" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" opacity="0.86"/>
+  <!-- Recessed vertical cliff & inner side bevel meeting North & West banks -->
+  <path d="M 8 0 H 11 V 14 Q 11 17 8 17 H 0 V 6 H 8 Z" fill="#8C4C2D"/>
+  <rect x="0" y="6" width="8" height="3.2" fill="#592D17" opacity="0.52"/>
+  
+  <rect x="0" y="14.6" width="9" height="2.8" fill="#592D17" opacity="0.62"/>
+  <!-- Underlying floor corner -->
+  <g clip-path="url(#fl-hien-sau-goc-tl)">
+  <rect width="100" height="100" fill="#d08660"/></g>
+  <!-- Raised coping lip corner -->
+  <path d="M 3.5 0 H 9 V 7 H 0 V 2 H 3.5 Z" fill="#C97B53"/>
+  <line x1="0" y1="2.5" x2="3.5" y2="2.5" stroke="#F0AE8A" stroke-width="1.6" opacity="0.85"/>
+  <!-- Crisp bank contour seamlessly joining (8,0) to (0,6) -->
+  <path d="M 8 0 V 4 Q 8 6 6 6 H 0" fill="none" stroke="#592D17" stroke-width="2.2" stroke-linecap="round"/>
+</svg>

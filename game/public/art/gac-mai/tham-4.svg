@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Gác mái (Màn 5): tham mask=4 (N=0 E=0 S=1 W=0) -->
+  <defs><clipPath id="tc-gac-mai-4"><path d="M 15 8 H 85 Q 92 8 92 15 V 100 H 8 V 15 Q 8 8 15 8 Z"/></clipPath></defs>
+
+  
+  <rect width="100" height="100" fill="#ad8357"/>
+
+  <!-- Drop shadow onto floor -->
+  <path d="M 17 11 H 87 Q 94 11 94 18 V 103 H 10 V 18 Q 10 11 17 11 Z" fill="#1F160F" opacity="0.24"/>
+
+  <!-- 3D raised thickness edge along bottom -->
+  
+
+  <!-- Raised top mat surface -->
+  <path d="M 15 8 H 85 Q 92 8 92 15 V 100 H 8 V 15 Q 8 8 15 8 Z" fill="#A86755"/>
+  <g clip-path="url(#tc-gac-mai-4)">
+    
+    <rect x="0" y="0" width="50" height="50" fill="#A86755"/>
+    <rect x="50" y="0" width="50" height="50" fill="#7C9368"/>
+    <rect x="0" y="50" width="50" height="50" fill="#C99F61"/>
+    <rect x="50" y="50" width="50" height="50" fill="#697F9E"/>
+    <path d="M50 0 V100 M0 50 H100" stroke="#F5E7CE" stroke-width="2.2" stroke-dasharray="5 4"/>
+    <!-- Bright sunlit top/left bevel -->
+    <rect x="8" y="8" width="84" height="4" fill="#C99F61" opacity="0.9"/>
+    <rect x="8" y="8" width="3.5" height="92" fill="#C99F61" opacity="0.65"/>
+    <!-- Stitched gold/cream border on exposed outer sides only -->
+    <path d="M12 13.5 H88" stroke="#F5E7CE" stroke-width="2.2" stroke-dasharray="5 3"/>
+    
+    <path d="M13.5 12 V96" stroke="#F5E7CE" stroke-width="2.2" stroke-dasharray="5 3"/>
+    <path d="M86.5 12 V96" stroke="#F5E7CE" stroke-width="2.2" stroke-dasharray="5 3"/>
+  </g>
+  <path d="M 15 8 H 85 Q 92 8 92 15 V 100 H 8 V 15 Q 8 8 15 8 Z" fill="none" stroke="#5D3C2E" stroke-width="2.2"/>
+</svg>

@@ -323,13 +323,15 @@ test('thể lực và quét nhanh: quét ×5 màn 4 được 🌱 750 tốn ⚡4
   expect(await v()).toBe(44);
 });
 
-test('thẻ giấy note mở bảng trước trận, chạm thú trên thảm hiện thoại, sổ tay Ngoài vườn xem chỉ số và khắc tinh của địch', async ({ page }) => {
+test('sa bàn nhỏ và thẻ giấy note đều mở bảng trước trận, sổ tay Ngoài vườn xem chỉ số và khắc tinh của địch', async ({ page }) => {
   await withProgress(page, ['vung-1-man-1', 'vung-1-man-2', 'vung-1-man-3', 'vung-1-man-4']); // tới màn 5: đã gặp Chuột, Sóc, Gấu mèo; chưa gặp Chim sẻ (màn 6)
-  // Chạm thú trên thảm hiện câu thoại tính cách của quân đứng đầu màn 5
-  await tapLobby(page, 'squad-0');
+  // Sa bàn nhỏ của màn 5: có số nhà mỗi bên, chạm vào mở bảng trước trận
   let s = await L(page);
-  expect(s.texts.some(t => t.includes(': "')) || s.toast).toBe(true);
+  expect(s.texts.some(t => t.startsWith('Nhà: bạn '))).toBe(true);
   await allInside(page);
+  await tapLobby(page, 'ban-nho');
+  expect((await L(page)).mode).toBe('brief');
+  await tapLobby(page, 'brief-close');
   // Chạm thẻ giấy note mở thẳng bảng trước trận
   await tapLobby(page, 'card-brief');
   expect((await L(page)).mode).toBe('brief');
