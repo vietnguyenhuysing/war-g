@@ -189,7 +189,8 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 
 | Chốt | Mã |
 |---|---|
-| Thắng khi chiếm hết nhà trên bản đồ; nhà chính chỉ là loại nhà mạnh, không phải điều kiện thắng riêng | D-017 |
+| ~~Thắng khi chiếm hết nhà trên bản đồ; nhà chính chỉ là loại nhà mạnh, không phải điều kiện thắng riêng~~ (đã thay bởi D-248) | D-017 |
+| Mỗi phe có 1 nhà chính 👑 là nhà lớn lúc vào màn: chiếm được nhà chính của địch là thắng ngay, mất nhà chính của mình là thua; chiếm hết nhà vẫn thắng. Màn 1, 6, 7, 10 giữ luật riêng | D-248 |
 | Không kết thúc sớm: phải chiếm hết mới thắng (đã thay bởi D-182: hết đường gỡ là thua) | D-018, D-182 |
 | Chỉ bộ binh chiếm được nhà | D-026 (thay D-022) |
 | Chiếm theo game gốc: chiếm là lệnh riêng, mỗi lượt trừ máu nhà bằng số cá thể, rời đi thì nhà đầy lại | D-027 |

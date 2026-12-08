@@ -71,18 +71,21 @@ export function guideNow(m: MapDef, s: State): { i: number; step: GuideStep; uni
 export function rulesBrief(m: MapDef, s: State): { title: string; win: string[]; lose: string[] } | null {
   const r = m.rules;
   const khongBao = ['buildFrom', 'enemyBuildFrom', 'bossHeal']; // luật không đổi cách thắng thua thì không bật bảng luật (D-229)
-  if (!r || !Object.keys(r).some(k => !khongBao.includes(k)) || m.guide?.length) return null;
+  const main = s.mainAt?.['trong-nha'] && s.mainAt['ngoai-vuon'] ? s.mainAt : null; // nhà chính (D-248)
+  if (m.guide?.length || (!main && (!r || !Object.keys(r).some(k => !khongBao.includes(k))))) return null;
   const win: string[] = [], lose: string[] = [];
   const at = (p: { x: number; y: number }) => { const b = s.buildings.find(x => x.x === p.x && x.y === p.y); return `${b ? BUILDING[b.kind].name.toLowerCase() : 'nhà'} ở ô (${p.x + 1}, ${p.y + 1})`; };
-  if (r.surviveRounds) win.push(r.holdAt ? `Giữ được ${at(r.holdAt)} tới hết vòng ${r.surviveRounds}.` : `Giữ được ít nhất một nhà lớn tới hết vòng ${r.surviveRounds}.`);
-  if (r.winAt) win.push(`Chiếm được ${at(r.winAt)}: thắng ngay.`);
-  if (r.killAll) win.push('Hạ hết quân địch.');
+  if (main) win.push(`Chiếm được nhà chính 👑 của địch (ô ${main['ngoai-vuon']!.x + 1}, ${main['ngoai-vuon']!.y + 1}): thắng ngay.`);
+  if (r?.surviveRounds) win.push(r.holdAt ? `Giữ được ${at(r.holdAt)} tới hết vòng ${r.surviveRounds}.` : `Giữ được ít nhất một nhà lớn tới hết vòng ${r.surviveRounds}.`);
+  if (r?.winAt) win.push(`Chiếm được ${at(r.winAt)}: thắng ngay.`);
+  if (r?.killAll) win.push('Hạ hết quân địch.');
   win.push(win.length ? 'Hoặc chiếm hết nhà trên bản đồ.' : 'Chiếm hết nhà trên bản đồ.');
   // địch không có và không chiếm được nhà gọi quân nào: hạ hết quân địch là thắng (luật D-182), ghi rõ cho người chơi (D-208)
-  if (!r.killAll && !s.buildings.some(b => BUILDING[b.kind].build && b.owner !== 'trong-nha')) win.push('Hoặc hạ hết quân địch: địch không có nhà gọi quân.');
-  if (r.holdAt) lose.push(`Mất ${at(r.holdAt)}.`); // D-170
-  else if (r.loseIfLostLon) lose.push('Mất hết nhà lớn của mình.');
-  if (r.timeoutLoser === 'trong-nha') lose.push(`Hết ${m.turnLimit} lượt mà chưa thắng.`);
+  if (!r?.killAll && !s.buildings.some(b => BUILDING[b.kind].build && b.owner !== 'trong-nha')) win.push('Hoặc hạ hết quân địch: địch không có nhà gọi quân.');
+  if (main) lose.push(`Mất nhà chính 👑 của mình (ô ${main['trong-nha']!.x + 1}, ${main['trong-nha']!.y + 1}).`); // D-248
+  if (r?.holdAt) lose.push(`Mất ${at(r.holdAt)}.`); // D-170
+  else if (r?.loseIfLostLon) lose.push('Mất hết nhà lớn của mình.');
+  if (r?.timeoutLoser === 'trong-nha') lose.push(`Hết ${m.turnLimit} lượt mà chưa thắng.`);
   const t = tierLabel(m);
   return { title: (m.stage ? `Màn ${m.stage}${t ? ` (${t})` : ''}: ${m.name}` : m.name), win, lose };
 }
@@ -162,6 +165,8 @@ export function stateFromMap(m: MapDef, boost?: Boost | null, skills: string[] =
     for (let x = 0; x < m.w; x++) s.terrain[y][x] = CHAR_TERRAIN[row[x]] ?? 'san';
   }
   for (const b of m.buildings) s.buildings.push({ ...b, hp: BUILDING[b.kind].hp, capBy: null });
+  const main = mainOf(m);
+  if (main) s.mainAt = main;
   for (const u of m.units) {
     const side = u.sp && spSide(u.sp);
     if (!side) continue;
@@ -170,6 +175,22 @@ export function stateFromMap(m: MapDef, boost?: Boost | null, skills: string[] =
   }
   startTurn(s); // lượt 1 nhận phần của lượt đó (D-073)
   return s;
+}
+
+/**
+ * Nhà chính của mỗi phe (D-248): nhà lớn phe đó có lúc vào màn. Chỉ áp khi mỗi phe có đúng một nhà lớn,
+ * và màn không có luật thắng thua riêng (màn 1 hạ hết quân, màn 6 giữ nhà, màn 7 câu đố, màn 10 ổ trùm).
+ */
+export function mainOf(m: MapDef): Partial<Record<Side, { x: number; y: number }>> | null {
+  const r = m.rules;
+  if (r && (r.killAll || r.holdAt || r.surviveRounds || r.loseIfLostLon || r.timeoutLoser || r.winAt)) return null;
+  const out: Partial<Record<Side, { x: number; y: number }>> = {};
+  for (const sd of SIDES) {
+    const lon = m.buildings.filter(b => b.kind === 'lon' && b.owner === sd);
+    if (lon.length !== 1) return null;
+    out[sd] = { x: lon[0].x, y: lon[0].y };
+  }
+  return out;
 }
 
 const spSide = (id: string): Side | null => { try { return speciesById(id).side; } catch { return null; } };

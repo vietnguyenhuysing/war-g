@@ -262,7 +262,9 @@ describe('bảng luật của màn (D-168)', () => {
     expect(b7.win.join(' '), 'màn 7: hạ hết quân địch cũng thắng (D-208)').toMatch(/hạ hết quân địch/);
     const b10 = rulesBrief(man10, newGame(man10))!;
     expect(b10.win[0]).toMatch(/thắng ngay/);
-    expect(rulesBrief(STAGES[1], newGame(STAGES[1]))).toBeNull(); // màn 2: chỉ chiếm hết nhà
+    const b2 = rulesBrief(STAGES[1], newGame(STAGES[1]))!; // màn 2: luật nhà chính (D-248)
+    expect(b2.win[0]).toMatch(/nhà chính.*thắng ngay/);
+    expect(b2.lose[0]).toMatch(/Mất nhà chính/);
     expect(rulesBrief(STAGES[0], newGame(STAGES[0]))).toBeNull(); // màn 1: dắt tay
   });
 

@@ -24,7 +24,7 @@
   ],
   "buildings": [
     {
-      "kind": "to",
+      "kind": "lon",
       "x": 4,
       "y": 1,
       "owner": "ngoai-vuon"

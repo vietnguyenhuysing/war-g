@@ -14,7 +14,7 @@ Thay cho bảng 7 màn cũ trong [regions.md](regions.md) (I-136), vì đội h�
 | Số màn | **10 màn** (đã chốt, D-046). Mỗi màn dạy đúng một điều mới |
 | Bản đồ | Màn hình dọc, khung nhìn khoảng 8 x 11 ô; bản đồ được lớn hơn và kéo để cuộn (D-113). Màn 4 trong core game là 12 x 16 |
 | Địa hình dùng ở vùng này | Sàn, thảm, gầm tủ và gầm ghế, đồ đạc, nhà, nước (bước tốn: [units.md](units.md) phần 7) |
-| Cách thắng mặc định | Chiếm hết nhà trên bản đồ (D-017, D-018). Vài màn có mục tiêu khác, ghi ở từng màn |
+| Cách thắng mặc định | Chiếm được nhà chính 👑 của địch (nhà lớn của địch lúc vào màn), hoặc chiếm hết nhà trên bản đồ; mất nhà chính của mình là thua (D-248). Màn 1, 6, 7, 10 có mục tiêu riêng, không có nhà chính |
 | Loại nhà | Nhà lớn (70 máu, 3.000 lương thực mỗi lượt, gọi được quân), nhà to (50 máu, 2.000 lương thực, gọi được quân), nhà nhỏ (35 máu, 1.000 lương thực) (I-327, D-071, D-202). Đủ chỉ số và hình ở trang [Công trình](cong-trinh.md) |
 | Chấm sao | Màn 1, 2, 3 là màn làm quen: chỉ một độ khó, thắng một lần được luôn 3 sao, không quét nhanh (D-095). Từ màn 4 theo độ khó (D-081): mỗi màn có Dễ, Thường, Khó trên cùng bản đồ; thắng Dễ được 1 sao, Thường 2 sao, Khó 3 sao. Thường địch cao hơn Dễ 2 cấp, Khó cao hơn 4 cấp (D-082): ở vùng 1 là cấp 1, 3, 5. Thắng Dễ mở màn sau và bản Thường, thắng Thường mở bản Khó; bản Khó có thêm một điều kiện riêng (D-083, I-553) |
 | Nâng cấp | Mở từ màn 3 (D-080): sao của màn 1 và 2 vẫn tính, 2 sao một cấp của bảng sao (D-079, D-085). Trần cấp binh chủng ở vùng 1 là 2 (D-086). Thứ tự mở ô ở vùng 1: trang [Nâng cấp](nang-cap.md) phần 4 |
@@ -230,9 +230,9 @@ Số đơn vị ghi theo đội đủ quân. "Gọi được" là binh chủng m
 | Mình có sẵn | Kiến, chó, vẹt nhỏ, nhà lớn; 2 bồ câu bay vào từ mép dưới ở vòng 2 (D-225; trước là có sẵn từ đầu, D-100) |
 | Gọi được | Bộ binh, xe jeep, xe tăng, trực thăng; máy bay vận chuyển từ vòng 2, khi bồ câu bay vào (D-229). Địch gọi được bộ binh, xe jeep; ngỗng từ vòng 2 |
 | Địch | Chuột, sóc, chim sẻ, gấu mèo, giữ nhà ở bờ bên kia; 2 ngỗng bay vào từ mép trên ở vòng 2, máy biết chở quân qua nước (D-225); chiếm hết nhà trống bên mình thì chở quân sang đánh nhà mình (D-228) |
-| Nhà | 5: nhà lớn của mình và 1 nhà nhỏ ở bờ này; 1 nhà to, 2 nhà nhỏ ở bờ kia |
+| Nhà | Nhà lớn của mình ở bờ này, nhà lớn và 2 nhà nhỏ của địch ở bờ kia, cùng nhà trung lập hai bờ. Bản Thường, Khó: nhà to của địch đổi thành nhà lớn để làm nhà chính (D-248) |
 | Lương thực đầu màn | Lượt 1 nhận 3.000 lương thực và 10 xăng (nhà lớn, D-073) |
-| Thắng | Chiếm hết nhà |
+| Thắng | Chiếm nhà chính 👑 của địch, hoặc chiếm hết nhà (D-248) |
 | Giới hạn lượt | 99 |
 | Dạy | Lên máy bay, bay qua nước, thả bộ binh xuống cạnh nhà địch. Máy bay bồ câu bị xe jeep sóc bắn mất 75% máu nên phải thả ở chỗ xe jeep sóc chưa với tới |
 | Ghi chú thiết kế | Bản đồ có nhà ở chỗ đi bộ không tới kịp (I-432). Lội nước vẫn được nhưng mỗi lượt chỉ một ô, để người chơi tự thấy máy bay nhanh hơn hẳn |

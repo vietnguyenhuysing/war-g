@@ -190,6 +190,12 @@ var c=bar.querySelector('.dl-tabs button.cur');if(c){var t=c.parentNode;t.scroll
 <p>Những gì đã làm xong và đã chốt, theo ngày, mới nhất ở trên. Mã D-xxx là quyết định (doc/decisions.md), I-xxx là ý tưởng (doc/ideas.md); muốn biết vì sao thì mở mã đó.</p>
 <p>Cách ghi: mỗi lần làm xong hoặc chốt một việc thì thêm dòng vào ngày hôm đó, trong cùng commit với việc đó (quy tắc ở CLAUDE.md). Mỗi ngày chia nhóm: <strong>Luật chơi</strong>, <strong>Màn chơi</strong>, <strong>Máy đánh</strong>, <strong>Giao diện</strong>, <strong>Hình ảnh</strong>, <strong>Công cụ</strong>, <strong>Tài liệu</strong>; nhóm nào không có thì bỏ.</p>
 <h2 id="2026-12-08"><a class="anchor" href="#2026-12-08">#</a>2026-12-08</h2>
+<p><strong>Luật chơi</strong></p>
+<ul><li>Mỗi màn hai bên có 1 nhà chính 👑 (nhà lớn lúc vào màn): chiếm được nhà chính của địch là thắng ngay, không phải chiếm hết nhà; mất nhà chính của mình là thua. Màn 1, 6, 7, 10 giữ luật riêng. Bảng luật đầu màn và bảng thông tin khi chạm vào nhà ghi rõ luật này (<a class="code" href="decisions.html#D-248">D-248</a>, <a class="code" href="ideas.html#I-909">I-909</a>).</li></ul>
+<p><strong>Màn chơi</strong></p>
+<ul><li>Màn 8 bản Thường và Khó: nhà to của địch ở bờ kia thành nhà lớn, làm nhà chính của địch (<a class="code" href="decisions.html#D-248">D-248</a>).</li></ul>
+<p><strong>Máy đánh</strong></p>
+<ul><li>Máy biết chiếm nhà chính của người chơi là thắng, nhắm tới nó sớm hơn (nhà trung lập gần vẫn chiếm trước), và dồn đánh quân đang chiếm nhà chính của máy (<a class="code" href="decisions.html#D-248">D-248</a>).</li></ul>
 <p><strong>Hình ảnh</strong></p>
 <ul><li>Trang mới <a href="../../doc/html/mock-nha-vung-1.html">Mock nhà vùng 1</a>: tách nền 20 hình nhà bánh ngọt, đồ uống trong <code>art/Vung_1</code> và đặt thử lên bàn cờ đúng cỡ điện thoại, chọn hình cho từng loại nhà, so được với bộ đang dùng; chưa đưa vào game (<a class="code" href="ideas.html#I-907">I-907</a>).</li></ul>
 <p><strong>Công cụ</strong></p>

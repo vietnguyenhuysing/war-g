@@ -7,9 +7,9 @@
 //  - Mỗi nước được chấm điểm bằng "giá trị": máu gây cho địch, hạ quân, chiếm nhà, trừ máu mình mất, trừ rủi ro bị đánh
 //    ở ô đứng cuối nước, cộng điểm đi gần mục tiêu hơn. Nước điểm cao nhất của mọi quân chưa đi được chọn.
 //  - Ba hành vi cho từng quân (AiMode): tấn công, giữ chỗ (quanh nhà mình), đứng yên (như trùm, D-066).
-import { AiMode, BUILDING, KieuDi, SPECIES, Side, Species, TERRAIN } from './data';
+import { AiMode, BUILDING, KieuDi, SPECIES, Side, Species, TERRAIN, other } from './data';
 import {
-  AiKhon, AiTune, Building, Rng, State, Unit, attack, buildable, buildingAt, buy, canHit, capture, counterPct, endTurn, forecast, inside, key,
+  AiKhon, AiTune, Building, Rng, State, Unit, attack, buildable, buildingAt, buy, canHit, capture, counterPct, endTurn, forecast, inside, key, mainHouse,
   canBoard, canSee, choCan, choDung, dropCargo, dropTiles, maxHp, moveCost, moveUnit, passCost, rawDamage, reachable, sightOf, soCon, sp, threatOf, unitAt, wait,
 } from './rules';
 
@@ -22,6 +22,8 @@ export const AI_CONFIG = {
   killBonus: 0.35, // thêm theo phần trăm giá quân địch hạ được
   defendWeight: 1.5, // đánh kẻ đang đứng trên nhà mình để chiếm: thưởng theo giá nhà bị đe doạ, tỉ lệ với phần máu kẻ đó mất (chiếm chậm đi)
   defendKill: 0.5, // hạ luôn kẻ đang chiếm thì thưởng thêm chừng này phần giá nhà
+  mainGoalNear: 0.6, // quân chiếm nhà chia nhà: đường tới nhà chính của bên kia tính bằng chừng này phần (D-248), nhà trung lập gần vẫn chiếm trước
+  mainDefend: 6, // kẻ đang chiếm nhà chính của mình (D-248): giá nhà đó tính gấp chừng này lần khi đánh để giữ nhà
   lossWeight: 1.0, // máu mình mất tính nặng bằng bao nhiêu so với máu gây cho địch
   riskWeight: { 'tan-cong': 0.55, 'giu-cho': 0.1, 'dung-yen': 0 } as Record<AiMode, number>, // càng cao càng sợ đứng chỗ nguy hiểm
   healWeight: 0.8, // thưởng cho việc đứng trên nhà mình để hồi máu
@@ -214,6 +216,7 @@ function nearestTarget(ctx: Ctx, u: Unit, targets: Building[]): { x: number; y: 
  */
 function winsByCapture(s: State, side: Side, b: Building): boolean {
   if (s.buildings.every(x => x === b || x.owner === side)) return true;
+  if (b === mainHouse(s, other(side))) return true; // nhà chính của bên kia (D-248)
   const r = s.rules;
   if (!r) return false;
   if (side === 'ngoai-vuon' && r.loseIfLostLon && b.kind === 'lon' && b.owner === 'trong-nha' && !s.buildings.some(x => x !== b && x.kind === 'lon' && x.owner === 'trong-nha')) return true;
@@ -238,9 +241,10 @@ function assignGoals(ctx: Ctx) {
   const capturers = mine.filter(u => sp(u).chiemNha && modeOf(u) === 'tan-cong');
   if (ctx.keys.length) assignAttackerCapturers(ctx, capturers, targets);
   const pairs: { d: number; u: Unit; b: Building }[] = [];
+  const theirMain = mainHouse(s, other(side));
   if (!ctx.keys.length) for (const u of capturers) for (const b of targets) {
     const d = b.capBy === u.uid ? -1 : field(ctx, sp(u).kieuDi, [b]).get(key(u.x, u.y)) ?? Infinity; // đang chiếm dở thì giữ nguyên nhà đó
-    pairs.push({ d, u, b });
+    pairs.push({ d: b === theirMain && d > 0 ? d * AI_CONFIG.mainGoalNear : d, u, b }); // nhà chính của bên kia: tính như gần hơn, chiếm là thắng (D-248)
   }
   const keyB = (b: Building) => (isKeyBuilding(s, side, b) ? 0 : 1);
   pairs.sort((a, b) => keyB(a.b) - keyB(b.b) || a.d - b.d); // nhà then chốt theo luật màn được nhận quân trước (D-167)
@@ -538,7 +542,7 @@ function evalUnit(ctx: Ctx, u: Unit): Cand | null {
         const f = forecast(s, u, e);
         let gain = (f.dmg / mh(e)) * value(sp(e)) + (f.kill ? AI_CONFIG.killBonus * value(sp(e)) : 0);
         if (threatensMine(ctx, e)) {
-          const eb = buildingValue(buildingAt(s, e.x, e.y)!);
+          const ob = buildingAt(s, e.x, e.y)!, eb = buildingValue(ob) * (ob === mainHouse(s, side) ? AI_CONFIG.mainDefend : 1);
           gain += eb * AI_CONFIG.defendWeight * (f.dmg / mh(e)) + (f.kill ? eb * AI_CONFIG.defendKill : 0);
         }
         const reach = ctx.attackable.get(e.uid);

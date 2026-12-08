@@ -36,6 +36,8 @@ export async function openGame(page: Page, url = '/?ai=0') {
     const g = (window as any).__game;
     return !!g && !!g.scene.getScene('battle')?.s;
   });
+  // màn có nhà chính (D-248) hay luật riêng thì vào ván mới bật bảng luật: đóng như người chơi bấm Bắt đầu, để bài thử thao tác khác không bị chặn
+  await page.evaluate(() => { const sc = (window as any).__game.scene.getScene('battle'); if (sc.rulesCard) { sc.rulesCard = false; sc.redraw(); } });
 }
 
 /** Trạng thái trận rút gọn để so sánh. */

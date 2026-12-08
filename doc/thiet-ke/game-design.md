@@ -17,7 +17,7 @@ Nguyên tắc chung (D-032): mọi thứ đều tách nhánh và cấu hình đ�
 | Hình ảnh | Động vật nhân hoá, hơi bựa (D-013) |
 | Bạo kích | Không có (D-014) |
 | Né tránh | Xác suất cộng dồn, mọi quân đều có; hai chỉ số là tỷ lệ né và tỷ lệ giảm sát thương (D-019, thay D-016) |
-| Điều kiện thắng | Chiếm hết các cứ điểm trên map; nhà chính chỉ là một loại nhà mạnh (D-017). Không có kết thúc sớm (D-018) |
+| Điều kiện thắng | Chiếm được nhà chính 👑 của địch (nhà lớn lúc vào màn), hoặc chiếm hết các cứ điểm trên map; mất nhà chính của mình là thua (D-248, thay D-017). Bên kia hết đường gỡ cũng thắng (D-182, thay D-018) |
 | Cách làm | Theo phase (D-015) |
 | Xăng | Để gọi quân có máy móc và dùng item; quân thường chỉ tốn lương thực (D-021) |
 | Ai chiếm được nhà | Chỉ quân lính bộ (D-026, thay D-022) |

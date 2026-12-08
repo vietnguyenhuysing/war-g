@@ -39,7 +39,7 @@ Số là đề xuất, chưa chốt, trừ dòng xăng mỗi lượt đã chốt
 | Thủ cộng cho đơn vị mặt đất đứng trên | +10 | +20 | +30 | +10 | +40 | +10 |
 | Hồi máu đầu lượt cho đơn vị phe mình đứng trên | 2 phần mười tổng máu | 2 phần mười | 2 phần mười | 4 phần mười | 2 phần mười | 2 phần mười |
 | Gọi quân | Không | Có, mọi binh chủng | Có, mọi binh chủng | Không | Không | Không |
-| Chức năng riêng | – | – | Không có luật riêng (D-017) | Hồi máu gấp đôi | Đầu lượt chủ nhà, bắn mọi đơn vị địch đứng kề (số chưa có) | Làm kho xăng chung tăng nhanh hơn (D-057, D-060) |
+| Chức năng riêng | – | – | Nhà lớn của mỗi phe lúc vào màn là nhà chính 👑: bị chiếm là thua (D-248, thay D-017) | Hồi máu gấp đôi | Đầu lượt chủ nhà, bắn mọi đơn vị địch đứng kề (số chưa có) | Làm kho xăng chung tăng nhanh hơn (D-057, D-060) |
 | Vai trong màn | Nhà lấy chắc ở vòng ngoài, nhà tranh chấp rẻ | Nhà gọi quân thứ hai, đáng tranh | Nhà xuất phát của mỗi phe; nhà lớn trung lập ở giữa là điểm tranh chính (I-208) | Trạm nghỉ giữa đường | Chốt chặn trên lối đi hẹp | Phe nào muốn dùng nhiều xe, máy bay thì phải giữ được nó |
 
 Cách tính ở bảng trên:

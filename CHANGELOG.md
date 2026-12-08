@@ -6,6 +6,15 @@ Cách ghi: mỗi lần làm xong hoặc chốt một việc thì thêm dòng và
 
 ## 2026-12-08
 
+**Luật chơi**
+- Mỗi màn hai bên có 1 nhà chính 👑 (nhà lớn lúc vào màn): chiếm được nhà chính của địch là thắng ngay, không phải chiếm hết nhà; mất nhà chính của mình là thua. Màn 1, 6, 7, 10 giữ luật riêng. Bảng luật đầu màn và bảng thông tin khi chạm vào nhà ghi rõ luật này (D-248, I-909).
+
+**Màn chơi**
+- Màn 8 bản Thường và Khó: nhà to của địch ở bờ kia thành nhà lớn, làm nhà chính của địch (D-248).
+
+**Máy đánh**
+- Máy biết chiếm nhà chính của người chơi là thắng, nhắm tới nó sớm hơn (nhà trung lập gần vẫn chiếm trước), và dồn đánh quân đang chiếm nhà chính của máy (D-248).
+
 **Hình ảnh**
 - Trang mới [Mock nhà vùng 1](doc/html/mock-nha-vung-1.html): tách nền 20 hình nhà bánh ngọt, đồ uống trong `art/Vung_1` và đặt thử lên bàn cờ đúng cỡ điện thoại, chọn hình cho từng loại nhà, so được với bộ đang dùng; chưa đưa vào game (I-907).
 

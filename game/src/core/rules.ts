@@ -47,6 +47,7 @@ export interface State {
   name: string;
   reserve?: Reserve[]; // quân chưa vào trận, xuất hiện từ vòng from (D-135, như sóc tới từ lượt 3 ở màn 3)
   rules?: MapRules; // luật thắng thua riêng của màn (D-146)
+  mainAt?: Partial<Record<Side, { x: number; y: number }>>; // nhà chính của mỗi phe (D-248): chiếm được nhà chính của bên kia là thắng, mất nhà chính của mình là thua
   boost?: Boost; // phần cộng cho phe Trong nhà lúc dựng ván: bảng sao (D-234) và cấp binh chủng (D-236); không ghi là gốc
   hatGiong?: number; // hạt giống đã nhận khi thắng ván này (D-236), ghi để không nhận hai lần
   theLuc?: number; // thể lực đã trả khi bắt đầu ván này với máy (D-090)
@@ -577,10 +578,17 @@ const holdsLon = (s: State, side: Side) => s.buildings.some(b => b.kind === 'lon
 const holdsKey = (s: State) => { const h = s.rules?.holdAt; return h ? buildingAt(s, h.x, h.y)?.owner === 'trong-nha' : holdsLon(s, 'trong-nha'); };
 const keyName = (s: State) => { const h = s.rules?.holdAt, b = h && buildingAt(s, h.x, h.y); return b ? BUILDING[b.kind].name.toLowerCase() : 'nhà lớn'; };
 
-/** Thắng khi chiếm hết nhà (D-017), hoặc khi bên kia hết đường gỡ (D-182, thay D-018). Màn có luật riêng (D-146): chiếm được nhà ở winAt là thắng, mất hết nhà lớn là thua. */
+/** Nhà ở ô nhà chính của phe side (D-248), không có thì null. */
+export const mainHouse = (s: State, side: Side): Building | null => { const p = s.mainAt?.[side]; return p ? buildingAt(s, p.x, p.y) ?? null : null; };
+/** Nhà b có phải nhà chính của một phe không (D-248). */
+export const isMainHouse = (s: State, b: { x: number; y: number }) => SIDES.some(sd => { const p = s.mainAt?.[sd]; return !!p && p.x === b.x && p.y === b.y; });
+
+/** Thắng khi chiếm hết nhà (D-017), khi chiếm được nhà chính của bên kia (D-248), hoặc khi bên kia hết đường gỡ (D-182, thay D-018). Màn có luật riêng (D-146): chiếm được nhà ở winAt là thắng, mất hết nhà lớn là thua. */
 export function checkWin(s: State) {
   for (const side of SIDES) if (s.buildings.every(b => b.owner === side)) { s.winner = side; log(s, 'Thắng!'); }
   if (s.winner) return;
+  const lost = SIDES.find(sd => { const h = mainHouse(s, sd); return !!h && h.owner !== sd; });
+  if (lost) { s.winner = other(lost); log(s, lost === 'trong-nha' ? 'Mất nhà chính: thua' : 'Chiếm được nhà chính của địch: thắng!'); return; }
   const r = s.rules, w = r?.winAt && buildingAt(s, r.winAt.x, r.winAt.y);
   if (w && w.owner === 'trong-nha') { s.winner = 'trong-nha'; log(s, `Chiếm được ${BUILDING[w.kind].name}: thắng!`); return; }
   checkKillAll(s);

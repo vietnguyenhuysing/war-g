@@ -10,7 +10,7 @@ import { SAVE_KEY, SAVE_VERSION, mapSig, peekSave, saveKeyOf } from './save';
 import {
   Approach, AttackResult, Building, State, Unit, approachTiles, attack, attackTargets, buildable, buildingAt, buy, canCapture, capture, clone, endTurn, entryPath,
   canBoard, canHit, canSee, choDung, dropCargo, dropTiles, forecast, key, maxHp, moveUnit, pathTo, reachable, roundsLeft, sightOf, soCon, sp, threatOf, thuOf, unitAt, wait,
-  lastAttack, fuelMax, canSwap, freshUnits, incomeOf, skillReady, useSkill,
+  lastAttack, fuelMax, isMainHouse, canSwap, freshUnits, incomeOf, skillReady, useSkill,
 } from '../core/rules';
 import { skillById } from '../core/chihuy';
 import { SEED_WIN, addSeeds } from '../core/hatgiong';
@@ -1081,6 +1081,7 @@ export class BattleScene extends Phaser.Scene {
           }
           this.addB(this.add.text(px + 3, py + 1, BUILDING[b.kind].icon, { fontFamily: EMOJI, fontSize: '30px', resolution: 2 }));
         }
+        if (isMainHouse(this.s, b)) this.addB(this.add.text(px + 1, py - 2, '👑', { fontFamily: EMOJI, fontSize: '30px', resolution: 2 })); // nhà chính (D-248)
       }
       if (light) this.addB(this.add.rectangle(px, py, TILE, TILE, light.color, light.alpha).setOrigin(0)); // ánh sáng của phòng: phủ nền, quân vẽ sau nên vẫn rõ
       if (m.k === 'drop' && m.tiles.some(p => p.x === x && p.y === y)) this.addB(this.add.rectangle(px, py, TILE - 2, TILE - 2, 0x3fb950, 0.45).setOrigin(0).setStrokeStyle(4, 0x1a7f37)); // ô thả quân
@@ -2037,13 +2038,14 @@ export class BattleScene extends Phaser.Scene {
     if (b) {
       const d = BUILDING[b.kind];
       const lines = [b.owner ? `Của ${SIDE_NAME[b.owner]}` : 'Chưa ai giữ', `Máu nhà ${b.hp}/${d.hp}`];
+      if (isMainHouse(s, b)) lines.unshift('👑 Nhà chính: chiếm được nhà chính của địch là thắng ngay, mất nhà chính của mình là thua'); // D-248
       const cap = this.captureLine(b);
       if (cap) lines.push(cap);
       const more = b.owner === 'trong-nha' ? s.boost?.nha[b.kind] ?? 0 : 0; // phần cộng của ô nhà ở bảng sao (D-087)
       const gain = [d.food ? `+${(d.food + more).toLocaleString('vi-VN')} lương thực${more ? ` (đã cộng ${more})` : ''}` : '', d.fuel ? `+${d.fuel + (d.food ? 0 : more)} xăng` : ''].filter(Boolean).join(', ');
       if (gain) lines.push(`Mỗi lượt cho ${gain}`);
       lines.push(`Thủ +${d.thu} cho quân mặt đất đứng trên`, `Hồi ${d.heal} phần mười máu mỗi lượt cho quân của chủ nhà`, d.build ? 'Gọi được quân' : 'Không gọi được quân');
-      return { x, y, title: `${d.icon} ${d.name}`, lines };
+      return { x, y, title: `${d.icon} ${d.name}${isMainHouse(s, b) ? ' · Nhà chính' : ''}`, lines };
     }
     const t = TERRAIN[s.terrain[y][x]], c = t.cost;
     const step = (v: number | null) => (v === null ? '–' : String(v));
