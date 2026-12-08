@@ -196,7 +196,9 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | ~~Thắng khi chiếm hết nhà trên bản đồ; nhà chính chỉ là loại nhà mạnh, không phải điều kiện thắng riêng~~ (đã thay bởi D-248) | D-017 |
 | Mỗi phe có 1 nhà chính 👑 là nhà lớn lúc vào màn: chiếm được nhà chính của địch là thắng ngay, mất nhà chính của mình là thua; chiếm hết nhà vẫn thắng. Màn 1, 6, 7, 10 giữ luật riêng | D-248 |
 | Hình nhà gần gọn trong một ô, loại to hơn vẽ to hơn; quân đủ máu không đeo số và thanh máu | D-263 |
-| Nhà trong game là bộ doanh trại đồ chơi (lều, nhà máy bay, nhà chỉ huy, bồn lon nước); chủ nhà hiện bằng đế màu phe dưới chân; xem trước ở [Mock nhà vùng 1](html/mock-nha-vung-1.html) | D-251 |
+| Nhà trong game đang thử bộ lính ba phe: hình đổi màu theo chủ, ô nhà có chủ tô màu phe; bộ doanh trại bật lại được ở Cài đặt | D-265 |
+| Nhà che quân đứng cạnh; chỉ quân đứng trên nhà mới đè lên nhà | D-266 |
+| Mỗi phe nhiều nhất một trụ sở (nhà lớn), không có trụ sở vô chủ | D-267 |
 | Quanh bản đồ trận có lề nửa ô (quân không vào), ngoài lề là khung gỗ | D-252, D-254, D-259 |
 | Sa bàn ngả ra sau, nhìn chính giữa, ô gần như vuông; mỗi ô một mảng màu của phòng | D-253, D-263 |
 | Địa hình 9 phòng vẽ liền mảng; màn 8 là bồn tắm cao 4 ô: thành bồn đứng được, cầu ván, cả hai tính như thảm | D-255, D-258 |

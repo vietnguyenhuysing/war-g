@@ -80,6 +80,7 @@
 | `gen-art-vung-1.js` | Đã thay bằng `gen-o-dia-hinh.js`, chạy sẽ dừng ngay (trước đây sinh hình thử năm loại ô cho 9 phòng) |
 | `gen-o-dia-hinh.js` | Chép bộ ô địa hình tự nối của 9 phòng từ media/ vào game/public/art/<phong>/ (D-255) |
 | `gen-quan-sa-ban.js` | Chép hình quân mini từ media/ vào game/public/art/saban/ (bản đứng yên và dải khung cử động, D-250, D-261) và trang sa bàn 2.5D |
+| `gen-nha-phe.js` | Chép bộ nhà lính ba phe từ media/ vào game/public/art/nha-phe/ (D-265) |
 | `gen-bon-tam.js` | Vẽ các mảnh bồn tắm màn 8 (thành, nước, cầu ván, vịt, vòi) vào game/public/art/phong-tam/ (D-258) |
 | `gen-game-data.js` | Sinh dữ liệu loài và bảng khắc chế cho game (`game/src/data/units.json`) từ trang Chỉ số đơn vị (D-111) |
 | `game/editor.html` | Công cụ vẽ bản đồ (D-114): chạy `npm run dev --prefix game` rồi mở http://localhost:5173/editor.html; lưu vào `game/maps/` |

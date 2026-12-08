@@ -60,7 +60,7 @@
       "owner": "trong-nha"
     },
     {
-      "kind": "lon",
+      "kind": "to",
       "x": 0,
       "y": 4,
       "owner": null
@@ -72,7 +72,7 @@
       "owner": null
     },
     {
-      "kind": "lon",
+      "kind": "to",
       "x": 9,
       "y": 9,
       "owner": null

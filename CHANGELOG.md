@@ -11,16 +11,19 @@ Cách ghi: mỗi lần làm xong hoặc chốt một việc thì thêm dòng và
 - Mỗi màn hai bên có 1 nhà chính 👑 (nhà lớn lúc vào màn): chiếm được nhà chính của địch là thắng ngay, không phải chiếm hết nhà; mất nhà chính của mình là thua. Màn 1, 6, 7, 10 giữ luật riêng. Bảng luật đầu màn và bảng thông tin khi chạm vào nhà ghi rõ luật này (D-248, I-909).
 
 **Màn chơi**
+- Mỗi bên chỉ còn một trụ sở: màn 6 đổi căn phía dưới của địch thành doanh trại lớn, màn 8 đổi hai căn vô chủ. Ván chơi dở của hai màn này bắt đầu lại (D-267, I-928).
 - Màn 8 bản Thường và Khó: nhà to của địch ở bờ kia thành nhà lớn, làm nhà chính của địch (D-248).
 
 **Máy đánh**
 - Máy biết chiếm nhà chính của người chơi là thắng, nhắm tới nó sớm hơn (nhà trung lập gần vẫn chiếm trước), và dồn đánh quân đang chiếm nhà chính của máy (D-248).
 
 **Giao diện**
+- Nhà che quân đứng cạnh; chỉ quân đứng trên nhà mới đè lên nhà. Thanh máu và số con luôn thấy được (D-266, I-927).
 - Thẻ màn ở sảnh đổi "Địch chờ" thành "Phe Ta": mỗi loài bạn có trong ván một hình (D-264, I-925).
 - Giữa sảnh giờ là sa bàn thu nhỏ của màn sắp chơi (như màn chọn bản đồ của game gốc), kèm số nhà mỗi bên; chạm vào xem luật. Hàng "Đội của bạn" đã bỏ, câu thoại của thú vẫn xem ở Bầy thú (D-262, I-923).
 
 **Hình ảnh**
+- Thử bộ nhà mới "lính ba phe": nhà đổi màu theo chủ (xanh dương, xanh lá, vô chủ), ô nhà có chủ tô màu phe; sa bàn nhỏ ở sảnh dùng cùng bộ. Muốn so với bộ doanh trại thì đổi ở Cài đặt (D-265, I-926).
 - Sa bàn bày lại theo game gốc: nhìn chính giữa, ô gần vuông, mỗi ô một mảng màu đếm được, nhà gần gọn trong một ô, quân nhỏ lại và chỉ hiện số khi bị thương. Thay kiểu nhìn xéo một bên và nhà to tràn ô làm trước đó trong ngày (D-263, I-924).
 - Quân trên sa bàn cử động tại chỗ (thở, cánh quạt quay). Quân đã đi lượt này đứng yên; 30 giây không chạm thì cả bàn nghỉ cho đỡ tốn pin (D-261, I-914).
 - Sa bàn trong game nghiêng 50%: hàng xa nhỏ dần, quân và nhà đứng thẳng, số con luôn thấy rõ. Muốn nhìn phẳng như cũ thì đổi ở Cài đặt của sảnh (D-253, I-905).

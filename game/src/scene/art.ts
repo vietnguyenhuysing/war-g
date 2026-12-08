@@ -96,15 +96,28 @@ export const BOARD_UNITS = ['kien', 'chuot-cong', 'cho', 'soc', 'meo', 'gau-meo'
 /** Bộ nhà, cùng bốn tên file. Bộ đang dùng ('') là doanh trại đồ chơi trong art/nha-trai/ (D-251), vẽ to, tràn sang ô bên cạnh.
  *  Các bộ còn lại để so, vẽ vừa ô: 'cu' đồ trong nhà (art/); 'thu' (I-849) lon sữa, hũ gạo (art/nha-thu/); 'tay' (I-851) ca men, nồi gang (art/nha-tay/). */
 export const HOUSE_TRY = ['nha-nho', 'nha-to', 'nha-lon', 'nha-xang'];
-export const HOUSE_SETS = ['', 'cu', 'thu', 'tay'] as const;
+export const HOUSE_SETS = ['', 'trai', 'cu', 'thu', 'tay'] as const;
 export type HouseSet = (typeof HOUSE_SETS)[number];
-export const HOUSE_SET_NAME: Record<HouseSet, string> = { '': 'doanh trại', cu: 'đồ trong nhà (thùng, nồi cơm)', thu: 'thử (lon sữa, hũ gạo)', tay: 'biệt thự (ca men, nồi gang)' };
-/** Cỡ hình bộ doanh trại so với cạnh ô, theo loại nhà: loại to hơn vẽ to hơn (D-249). */
+export const HOUSE_SET_NAME: Record<HouseSet, string> = { '': 'lính ba phe', trai: 'doanh trại', cu: 'đồ trong nhà (thùng, nồi cơm)', thu: 'thử (lon sữa, hũ gạo)', tay: 'biệt thự (ca men, nồi gang)' };
+/** Cỡ hình hai bộ nhà vẽ to (lính ba phe, doanh trại) so với cạnh ô, theo loại nhà: loại to hơn vẽ to hơn (D-249). */
 export const HOUSE_SCALE: Record<string, number> = { nho: 1.14, to: 1.25, lon: 1.44, xang: 1.14 }; // gần gọn trong một ô (D-263)
 export const HOUSE_KEY = 'bay-thu-bo-nha'; // bộ nhà người chơi chọn ở Cài đặt của sảnh; không có là bộ đang dùng
 export const readHouseSet = (): HouseSet => {
-  try { const v = localStorage.getItem(HOUSE_KEY); return v === 'cu' || v === 'thu' || v === 'tay' ? v : ''; } catch { return ''; }
+  try { const v = localStorage.getItem(HOUSE_KEY); return v === 'trai' || v === 'cu' || v === 'thu' || v === 'tay' ? v : ''; } catch { return ''; }
 };
+
+export const bigHouses = (set: HouseSet) => set === '' || set === 'trai'; // vẽ theo HOUSE_SCALE; các bộ còn lại vừa một ô
+
+/** Khoá hình của một nhà trong bộ đang chọn. Bộ lính ba phe (D-265) mỗi chủ một hình: chủ nhà đọc ngay trên hình. */
+export const houseKey = (set: HouseSet, kind: string, owner: string | null | undefined) =>
+  set === '' ? `art-phe-${owner ?? 'vo-chu'}-nha-${kind}` : set === 'cu' ? `art-nha-${kind}` : `art-${set}-nha-${kind}`;
+
+/** Các file hình phải nạp cho một bộ nhà (đường dẫn tính từ art/). Bộ 'cu' đã nằm trong ART_FILES. */
+export function houseFiles(set: HouseSet): { key: string; file: string; ext: 'svg' | 'png' }[] {
+  if (set === 'cu') return [];
+  if (set === '') return ['trong-nha', 'ngoai-vuon', 'vo-chu'].flatMap(o => HOUSE_TRY.map(f => ({ key: `art-phe-${o}-${f}`, file: `nha-phe/${o}/${f}`, ext: 'svg' as const })));
+  return HOUSE_TRY.map(f => ({ key: `art-${set}-${f}`, file: `nha-${set}/${f}`, ext: set === 'trai' ? 'png' as const : 'svg' as const }));
+}
 
 /** Phòng của từng màn vùng 1 (doc/art/hinh-anh-vung-1.md phần 2). Mỗi phòng một thư mục art/<phong>/ có bộ ô tự nối (autoTiles); bếp chỉ có năm ô rời ở art/. */
 const ROOM_BY_STAGE: Record<number, string> = {

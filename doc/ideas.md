@@ -315,7 +315,7 @@ Một danh sách ý tưởng về hình ảnh, gameplay và giữ chân, kèm y�
 | I-205 | 2026-11-13 | Trang bị và phương tiện làm từ đồ gia dụng: robot hút bụi là xe, quạt máy, nồi làm mũ, lon nước, bật lửa | mới | Mở rộng ví dụ của I-165; hợp với bản đồ trong nhà (I-137) |
 | I-206 | 2026-11-13 | Nhà chính thực ra chỉ là một loại nhà có máu và tài nguyên nhận được mỗi lượt vượt trội. Một số màn có thêm 1 đến 2 nhà loại này trên map để bên chiếm được snowball | đã chốt | D-017. Làm rõ I-178 |
 | I-207 | 2026-11-13 | Kết thúc sớm: khi một bên không còn quân và không còn nhà nào gọi được quân thì ván tự kết thúc, bên kia thắng, không phải đi chiếm nốt từng nhà | loại | Đã quyết định không kết thúc sớm, phải chiếm cho hết (D-018) |
-| I-208 | 2026-11-13 | Nhà lớn trung lập đặt ở giữa bản đồ, cách đều hai bên, để thành điểm tranh chấp chính của màn | mới | Cách đặt cho I-206: snowball đến từ việc thắng trận giữa bản đồ, không đến từ vị trí xuất phát |
+| I-208 | 2026-11-13 | Nhà lớn trung lập đặt ở giữa bản đồ, cách đều hai bên, để thành điểm tranh chấp chính của màn | loại | Cách đặt cho I-206: snowball đến từ việc thắng trận giữa bản đồ, không đến từ vị trí xuất phát. Loại vì mỗi phe chỉ một trụ sở, không đặt trụ sở vô chủ (D-267) |
 | I-209 | 2026-11-13 | Gọi loại nhà này là "nhà lớn" thay cho "nhà chính", vì nó không còn là nhà duy nhất của mỗi bên | mới | Tên trong tài liệu; tên trong game tính sau |
 
 ### Các phương án tính né tránh
@@ -1162,4 +1162,7 @@ Tài liệu nhiều lên, sắp không biết thông tin nằm ở trang nào.
 | I-923 | 2026-12-08 | Ở sảnh, thay hàng đội quân bằng bản đồ thu nhỏ của màn, giống màn chọn bản đồ của game gốc | đã làm (D-262) | |
 | I-924 | 2026-12-08 | Bày sa bàn trong trận theo game gốc: nhìn chính giữa (hai cạnh bàn xiên đều), ô gần như vuông, mỗi ô một mảng màu dễ đếm, nhà và quân gọn trong một ô, quân đủ máu thì không hiện số và thanh máu | đã làm (D-263) | Đụng tới D-249 (nhà to), D-253 (độ nghiêng), D-260 (xéo một bên) |
 | I-925 | 2026-12-08 | Thẻ màn ở sảnh đổi "Địch chờ" thành "Phe Ta": các đơn vị mình có trong ván, mỗi loại một hình | đã làm (D-264) | |
+| I-926 | 2026-12-08 | Đổi sang bộ nhà "lính ba phe": mỗi loại nhà có hình riêng cho đội nhà, ngoài vườn và vô chủ | đã làm (D-265) | Đang thử |
+| I-927 | 2026-12-08 | Quân đứng cạnh nhà thì vẽ dưới nhà; chỉ quân đứng trên nhà mới đè lên | đã làm (D-266) | |
+| I-928 | 2026-12-08 | Chỉnh lại các màn: mỗi bên chỉ một trụ sở chính, các căn hình trụ sở khác đổi thành doanh trại lớn | đã làm (D-267) | |
 | I-929 | 2026-12-08 | Giảm bước đi của sóc (9 xuống 7) và chim sẻ (8 xuống 6): chim sẻ đi 8 ô rồi đánh thêm 1 ô thì vùng nguy hiểm vươn 9 ô, gần kín bàn cờ | đã làm (D-268) | Chủ dự án chốt số |

@@ -43,9 +43,17 @@ describe('nhà chính (D-248)', () => {
     expect(s.winner).toBe('ngoai-vuon');
   });
 
-  it('chiếm nhà lớn khác (không phải nhà chính) thì chưa thắng: màn 8 có nhà lớn trung lập', () => {
+  it('mỗi phe nhiều nhất một trụ sở (nhà lớn), không có trụ sở vô chủ (D-267)', () => {
+    for (const m of [...STAGES, ...VARIANTS]) {
+      const chu = m.buildings.filter(b => b.kind === 'lon').map(b => b.owner);
+      expect(chu.length, `${m.id}: trụ sở thừa`).toBe(new Set(chu).size);
+      expect(chu, `${m.id}: trụ sở vô chủ`).not.toContain(null);
+    }
+  });
+
+  it('chiếm doanh trại khác (không phải nhà chính) thì chưa thắng', () => {
     const s = fresh(8);
-    const n = s.buildings.find(b => b.kind === 'lon' && b.owner === null)!;
+    const n = s.buildings.find(b => b.kind === 'to' && b.owner === null)!;
     expect(isMainHouse(s, n)).toBe(false);
     n.owner = 'ngoai-vuon';
     checkWin(s);

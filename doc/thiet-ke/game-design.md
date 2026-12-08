@@ -293,7 +293,7 @@ Hai điều rút ra:
 | Đề xuất | Nhiều loại nhà, mỗi loại một chức năng (I-177) | 1, 5 |
 | Đề xuất | Nhà chính: mỗi bên một căn lúc đầu màn, cho nhiều tài nguyên (I-178) | 1 |
 | Đã chốt | Nhà chính chỉ là một loại nhà có máu và tài nguyên mỗi lượt vượt trội, không có luật riêng. Một số màn có thêm 1 đến 2 nhà loại này trên map để bên chiếm được snowball (I-206, D-017) | 1 |
-| Đề xuất | Nhà lớn trung lập đặt giữa bản đồ, cách đều hai bên, làm điểm tranh chấp chính (I-208) | 1, 3 |
+| Đã thay | Mỗi phe một trụ sở (nhà lớn), không có nhà lớn vô chủ (D-267). Ý cũ: ~~nhà lớn trung lập đặt giữa bản đồ làm điểm tranh chính~~ (I-208) | 1, 3 |
 | Đề xuất | Nhà thường: to, vừa, nhỏ; cho tài nguyên cố định tuỳ loại (I-179) | 1 |
 | Đề xuất | Nhà cứu thương (I-180) | 5 |
 | Đề xuất | Nhà phòng thủ mạnh (I-181) | 5 |

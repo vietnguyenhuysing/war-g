@@ -5,7 +5,7 @@
 import { buildingAt, canSee, sightOf } from '../core/rules';
 import type { newGame } from '../core/maps';
 import { MapDef } from '../core/mapdef';
-import { BOARD_UNITS, CHECKER, GRID_LINE, HOUSE_TRY, TERRAIN_ART, floorColor, readHouseSet, roomOf, roomTiles } from './art';
+import { BOARD_UNITS, CHECKER, GRID_LINE, TERRAIN_ART, floorColor, houseFiles, houseKey, readHouseSet, roomOf, roomTiles } from './art';
 import { COLOR, TERRAIN_COLOR } from './BattleScene';
 import type { LobbyScene } from './LobbyScene';
 import { tiltStrips } from './strips';
@@ -25,10 +25,9 @@ export function queueMiniBoard(l: LobbyScene, m: MapDef, s: ReturnType<typeof ne
     s.terrain.forEach((row, y) => row.forEach((_, x) => roomTiles(room, s.terrain, x, y).forEach(f => files.add(f))));
     for (const f of files) svg(`art-mini-${room}-${f}`, `${room}/${f}.svg`);
   }
-  const set = readHouseSet();
-  if (set !== 'cu') for (const f of HOUSE_TRY) {
-    if (set) svg(`art-${set}-${f}`, `nha-${set}/${f}.svg`);
-    else if (!l.textures.exists(`art-trai-${f}`)) l.load.image(`art-trai-${f}`, `${base}nha-trai/${f}.png`);
+  for (const h of houseFiles(readHouseSet())) {
+    if (h.ext === 'svg') svg(h.key.replace('art-', 'art-mini-'), `${h.file}.svg`); // khoá riêng: cảnh trận nạp cùng hình ở cỡ lớn hơn
+    else if (!l.textures.exists(h.key)) l.load.image(h.key, `${base}${h.file}.png`);
   }
   for (const u of [...s.units]) if (BOARD_UNITS.includes(u.sp)) svg(`art-mini-quan-${u.sp}`, `saban/${u.sp}.svg`);
 }
@@ -64,6 +63,7 @@ export function drawMiniBoard(l: LobbyScene, m: MapDef, s: ReturnType<typeof new
     if (!keys.length) ground.add(l.add.rectangle(px, py, T, T, TERRAIN_COLOR[t]).setOrigin(0));
     for (const key of keys) ground.add(l.add.image(px, py, key).setOrigin(0).setDisplaySize(T, T));
   }
+  if (readHouseSet() === '') for (const b of s.buildings) if (b.owner) ground.add(l.add.rectangle(b.x * T + 2, b.y * T + 2, T - 4, T - 4, COLOR[b.owner], 0.8).setOrigin(0).setStrokeStyle(4, COLOR[b.owner], 1)); // ô nhà tô màu chủ, như trong trận
   const grid = l.add.graphics().fillStyle(CHECKER.color, CHECKER.alpha);
   for (let y = 0; y < s.h; y++) for (let x = y % 2 ? 0 : 1; x < s.w; x += 2) grid.fillRect(x * T, y * T, T, T);
   grid.lineStyle(2, GRID_LINE.color, GRID_LINE.alpha);
@@ -87,8 +87,8 @@ export function drawMiniBoard(l: LobbyScene, m: MapDef, s: ReturnType<typeof new
     if (!b && !u) continue;
     const c = persp.proj((x + 0.5) * T, (y + 0.5) * T), size = T * c.s, foot = c.y + size * 0.34;
     if (b) {
-      const key = set === 'cu' ? l.art(`nha-${b.kind}`) : l.art(`${set || 'trai'}-nha-${b.kind}`);
-      if (b.owner) base(c.x, foot, b.owner, size * 1.1);
+      const id = houseKey(set, b.kind, b.owner).slice(4), key = l.art('mini-' + id) ?? l.art(id);
+      if (b.owner && (set !== '' || !key)) base(c.x, foot, b.owner, size * 1.1); // bộ lính ba phe tự mang màu chủ
       else if (!key) slab.add(l.add.rectangle(c.x, c.y, size * 0.7, size * 0.55, 0xf3ecd8).setStrokeStyle(3, 0x3e2e20));
       if (key) slab.add(l.add.image(c.x, foot + size * 0.12, key).setOrigin(0.5, 1).setDisplaySize(size * 1.3, size * 1.3).setAlpha(u ? 0.75 : 1));
     }
