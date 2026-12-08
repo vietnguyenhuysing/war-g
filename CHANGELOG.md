@@ -16,6 +16,7 @@ Cách ghi: mỗi lần làm xong hoặc chốt một việc thì thêm dòng và
 - Máy biết chiếm nhà chính của người chơi là thắng, nhắm tới nó sớm hơn (nhà trung lập gần vẫn chiếm trước), và dồn đánh quân đang chiếm nhà chính của máy (D-248).
 
 **Hình ảnh**
+- Trang [Mock nhà vùng 1](doc/html/mock-nha-vung-1.html) thêm bộ doanh trại đồ chơi 5 căn (nhà chỉ huy, lều lính, nhà máy bay, kho đạn, bồn nhiên liệu), chuyển qua lại với bộ bánh ngọt; chưa đưa vào game.
 - Trang mới [Mock nhà vùng 1](doc/html/mock-nha-vung-1.html): tách nền 20 hình nhà bánh ngọt, đồ uống trong `art/Vung_1` và đặt thử lên bàn cờ đúng cỡ điện thoại, chọn hình cho từng loại nhà, so được với bộ đang dùng; chưa đưa vào game (I-907).
 
 **Công cụ**

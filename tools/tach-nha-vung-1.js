@@ -28,9 +28,13 @@ const SHEETS = [
   { file: 'trạm xăng.png', bg: 'caro', tol: 8, size: 256, cells: [
     ['xang-ca-phe-den', 0, 0, 370, 520], ['xang-latte', 370, 0, 690, 520], ['xang-tra-sua', 690, 0, 4000, 520],
     ['xang-capuccino', 0, 520, 515, 4000], ['xang-socola', 515, 520, 4000, 4000]] },
+  // 5 căn, ảnh đã trong suốt sẵn; chữ ở dưới và dấu ✦ nằm ngoài dải y chứa nhà
+  { file: 'nha_v2.png', bg: 'trong', dai: [440, 1000], minPart: 1500, size: 384, cells: [
+    ['v2-chi-huy', 0, 0, 562, 4000], ['v2-nha-linh', 562, 0, 1095, 4000], ['v2-may-bay', 1095, 0, 1628, 4000],
+    ['v2-kho-dan', 1628, 0, 2160, 4000], ['v2-bon-xang', 2160, 0, 4000, 4000]] },
 ];
 
-function cut({ url, bg, cells, size, bo, tol = 16 }) {
+function cut({ url, bg, cells, size, bo, tol = 16, dai, minPart = 220 }) {
   return new Promise((resolve) => {
     const img = new Image();
     img.onload = () => {
@@ -46,6 +50,7 @@ function cut({ url, bg, cells, size, bo, tol = 16 }) {
         const hi = Math.max(r, gg, b), lo = Math.min(r, gg, b);
         if (bg === 'toi') return hi < 16;
         if (bg === 'trang') return lo > 236;
+        if (bg === 'trong') return d[i * 4 + 3] < 128; // bỏ cả quầng mờ quanh đế
         // Ô caro là xám trung tính; màu kem của đĩa, ly ấm hơn nên ngưỡng hẹp là giữ được
         return lo > 132 && hi - lo < tol;
       };
@@ -62,6 +67,9 @@ function cut({ url, bg, cells, size, bo, tol = 16 }) {
         if (y > 0) push(i - w);
         if (y < h - 1) push(i + w);
       }
+      // Ảnh trong suốt sẵn thì bỏ mọi điểm trong, kể cả khe kín giữa các phần của nhà
+      if (bg === 'trong') for (let i = 0; i < w * h; i++) if (isBg(i)) gone[i] = 1;
+      if (dai) for (let i = 0; i < w * h; i++) { const y = Math.floor(i / w); if (y < dai[0] || y > dai[1]) gone[i] = 1; }
       // Gom các mảnh còn lại, xếp mỗi mảnh vào nhà chứa tâm của nó
       const owner = new Int16Array(w * h).fill(-1);
       const seen = new Uint8Array(w * h);
@@ -80,7 +88,7 @@ function cut({ url, bg, cells, size, bo, tol = 16 }) {
           }
         }
         const cx = sx / part.length, cy = sy / part.length;
-        if (part.length < 220) continue; // hạt bụi do nén ảnh
+        if (part.length < minPart) continue; // hạt bụi do nén ảnh
         if (bo && cx > bo[0] && cy > bo[1]) continue; // dấu ✦ của công cụ tạo ảnh ở góc
         const k = cells.findIndex((q) => cx >= q[1] && cy >= q[2] && cx < q[3] && cy < q[4]);
         for (const i of part) owner[i] = k;
@@ -100,7 +108,7 @@ function cut({ url, bg, cells, size, bo, tol = 16 }) {
         for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
           const i = y * w + x, j = (y - y0) * bw + (x - x0);
           if (owner[i] !== k) continue;
-          od.data.set([d[i * 4], d[i * 4 + 1], d[i * 4 + 2], 255], j * 4);
+          od.data.set([d[i * 4], d[i * 4 + 1], d[i * 4 + 2], bg === 'trong' ? d[i * 4 + 3] : 255], j * 4);
         }
         og.putImageData(od, 0, 0);
         // Khung vuông, đáy hình sát đáy khung để các nhà đứng thẳng hàng; thu nhỏ từng nửa cho đỡ răng cưa
@@ -133,7 +141,7 @@ function cut({ url, bg, cells, size, bo, tol = 16 }) {
     const buf = fs.readFileSync(path.join(SRC, s.file));
     const mime = buf[0] === 0xff ? 'image/jpeg' : 'image/png';
     const url = `data:${mime};base64,${buf.toString('base64')}`;
-    for (const [name, b64] of await page.evaluate(cut, { url, bg: s.bg, cells: s.cells, size: s.size, bo: s.bo, tol: s.tol })) {
+    for (const [name, b64] of await page.evaluate(cut, { url, bg: s.bg, cells: s.cells, size: s.size, bo: s.bo, tol: s.tol, dai: s.dai, minPart: s.minPart })) {
       fs.writeFileSync(path.join(OUT, name + '.png'), Buffer.from(b64, 'base64'));
       console.log(`wrote doc/art/nha-vung-1/${name}.png`);
     }
