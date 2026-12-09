@@ -559,108 +559,133 @@ function groupStat(group: string, ups: Ups, stars: number, lv: number): { done: 
   return { done: rows.reduce((t, s) => t + (ups[s.id] ?? 0), 0), max: rows.reduce((t, s) => t + s.max, 0), ok: rows.some(s => canUpgrade(s, ups, stars).ok) };
 }
 
-/** Bảng sao (D-084, D-085, D-087, D-088, D-091, D-234; giao diện theo gói thiết kế D-272). Nội dung (thẻ cấp, lưới nhánh, thẻ nâng cấp) cuộn được và xếp thoáng như bản mẫu; đầu trang và thanh Đặt lại đứng yên. */
+/** Bố cục Bảng sao kiểu game di động hiện đại (D-273): thẻ cấp chỉ huy gọn và dải nhánh vuốt ngang luôn ghim ở trên, chỉ danh sách thẻ nâng cấp cuộn dọc. Thêm binh chủng thì dải dài ra, không đẩy danh sách xuống. */
+const HERO_H = 162; // thẻ cấp chỉ huy: phần trên 116 + dải chân thẻ 46
+const STRIP = { w: 112, h: 118, gap: 10, sep: 14 };
+
+/** Bảng sao (D-084, D-085, D-087, D-088, D-091, D-234; giao diện D-272, bố cục D-273). */
 function drawStarBoard(l: LobbyScene) {
   const stars = totalStars(), ups = loadUps(), pr = progress(stars), lv = pr.level, open = boardOpen();
   const flash = l.bt.flash; l.bt.flash = '';
-  const real = l.layer, box = l.add.container(0, 0), before = new Set(Object.keys(l.rects));
-  l.layer = box; // mọi thứ vẽ tiếp theo nằm trong hộp cuộn
-  const heroEnd = drawHero(l, 214, stars, pr, lv);
-  let y = heroEnd + 22, showBar = false;
-  const barH = 76, barY = H - TABBAR_H - barH - 6, spent = spentOf(ups);
-  if (!open) {
+  const real = l.layer, HERO_Y = 214, heroEnd = HERO_Y + HERO_H + 5;
+  if (!open) { // trước màn 3: chỉ thẻ cấp và lời giải thích, không có dải nhánh
+    bayThuHead(l);
+    drawHero(l, HERO_Y, stars, pr, lv);
+    const y = heroEnd + 22;
     sbox(l, 24, y, W - 48, 150, 20, SC.hi, SC.line, 2, SC.lip, 4);
     ico(l, 'lock', 24 + 52, y + 44, 44);
     T(l, 24 + 92, y + 24, 'Bảng sao mở khi tới màn 3', 28, INK_S, true);
     T(l, 24 + 28, y + 76, 'Màn 1 và 2 chơi trên số gốc để học luật.\nSao của hai màn đó vẫn được tính.', 24, SCS.sub);
-    y += 170;
-  } else {
-    T(l, 28, y + 4, 'Chọn nhánh nâng cấp', 22, SCS.sub, true);
-    T(l, W - 28, y + 6, 'Kiếm thêm ★ từ màn chơi', 19, SCS.mute, false, { fontFamily: MONO }).setOrigin(1, 0);
-    y += 44;
-    // Lưới 4 cột × 2 hàng: năm binh chủng, lương thực, xăng, kỹ năng
-    const tabs: string[] = [...GROUPS, 'Kỹ năng'];
-    if (!tabs.includes(l.bt.sub)) l.bt.sub = tabs[0];
-    const gap = 12, tw = Math.floor((W - 48 - 3 * gap) / 4), th = 130, isz = 56;
-    tabs.forEach((k, i) => {
-      const x = 24 + (i % 4) * (tw + gap), ty = y + Math.floor(i / 4) * (th + gap), on = l.bt.sub === k, st = groupStat(k, ups, stars, lv);
-      if (on) sbox(l, x, ty, tw, th, 18, 0xfffbeb, SC.ink, 3, SC.ink, 4);
-      else sbox(l, x, ty, tw, th, 18, SC.card, 0xe4d8c3, 2, SC.lip, 3);
-      const [name, isUnit, soft] = GROUP_ICON[k], cy = ty + 14 + isz / 2;
-      if (soft) { sbox(l, x + tw / 2 - isz / 2, cy - isz / 2, isz, isz, 14, soft, soft, 0, 0, 0); ico(l, name, x + tw / 2, cy, isz * 0.6); }
-      else if (isUnit) l.layer.add(l.unitImage(name, x + tw / 2, cy, isz + 8));
-      else ico(l, name, x + tw / 2, cy, isz);
-      const ly = ty + 14 + isz + 8;
-      T(l, x + tw / 2, ly, k, 22, INK_S, true).setOrigin(0.5, 0);
-      T(l, x + tw / 2, ly + 28, st.max ? `${st.done}/${st.max}` : '0', 18, SCS.mute, false, { fontFamily: MONO }).setOrigin(0.5, 0);
-      if (st.ok) { // chấm cam: nhánh này có ô nâng được ngay
-        l.layer.add(l.add.circle(x + tw - 12, ty + 12, 15, SC.gold3).setStrokeStyle(2, 0xffffff));
-        T(l, x + tw - 12, ty + 12, '!', 20, '#ffffff', true).setOrigin(0.5);
-      }
-      l.hit({ x, y: ty, w: tw, h: th }, 'sao-the-' + k, () => { l.bt.sub = k; l.bt.reset = false; l.bt.scroll = 0; l.draw(); });
-    });
-    y += 2 * th + gap + 24;
-    if (l.bt.sub === 'Kỹ năng') { drawSkills(l, y, lv); y += 420; }
-    else {
-      const rows = SLOTS.filter(s => s.group === l.bt.sub), rh = 136; // thẻ cao 120, cách nhau 16
-      rows.forEach((s, i) => slotCard(l, s, y + i * rh, rh - 16, ups, stars, lv, flash === s.id));
-      y += rows.length * rh;
-      showBar = true;
-    }
+    if (l.bt.road) drawRoad(l, heroEnd + 8, lv);
+    return;
+  }
+  const stripY = heroEnd + 14, listTop = stripY + STRIP.h + 20;
+  const barH = 76, barY = H - TABBAR_H - barH - 6, spent = spentOf(ups);
+  const tabs: string[] = [...GROUPS, 'Kỹ năng'];
+  if (!tabs.includes(l.bt.sub)) l.bt.sub = tabs[0];
+
+  // ---- danh sách thẻ nâng cấp: cuộn dọc
+  const box = l.add.container(0, 0), before = new Set(Object.keys(l.rects));
+  l.layer = box;
+  let y = listTop + 6;
+  const g = l.bt.sub, st = groupStat(g, ups, stars, lv);
+  T(l, 28, y + 2, g, 30, INK_S, true);
+  T(l, W - 28, y + 8, g === 'Kỹ năng' ? `mang ${st.done}/${st.max}` : `${st.done}/${st.max} đã nâng`, 20, SCS.mute, false, { fontFamily: MONO }).setOrigin(1, 0);
+  y += 56;
+  let showBar = false;
+  if (g === 'Kỹ năng') { drawSkills(l, y, lv); y += 420; }
+  else {
+    const rows = SLOTS.filter(s => s.group === g), rh = 136; // thẻ cao 120, cách nhau 16
+    rows.forEach((s, i) => slotCard(l, s, y + i * rh, rh - 16, ups, stars, lv, flash === s.id));
+    y += rows.length * rh;
+    showBar = true;
   }
   l.layer = real; real.add(box);
   const viewBottom = showBar ? barY - 6 : H - TABBAR_H;
-  if (l.bt.road) l.bt.scroll = 0; // Lộ trình mở: nội dung về đầu để bảng ghi khớp thẻ cấp
+  if (l.bt.road) l.bt.scroll = 0;
   l.scrollBox = box; l.scrollMax = l.bt.road ? 0 : Math.max(0, y + 8 - viewBottom);
   l.scrollTo(l.bt.scroll);
-  // nút nằm ngoài vùng nhìn thấy (chưa cuộn tới) không ghi vào rects
-  for (const k of Object.keys(l.rects)) if (!before.has(k) && l.rects[k].y + l.rects[k].h - l.bt.scroll > viewBottom) delete l.rects[k];
-  // che phần nội dung tràn lên đầu trang và xuống thanh Đặt lại (nền phẳng một màu), rồi vẽ đầu trang, thanh Đặt lại đè lên
-  real.add(l.add.rectangle(0, -60, W, 266, SC.canvas).setOrigin(0).setInteractive());
+  for (const k of Object.keys(l.rects)) if (!before.has(k) && l.rects[k].y + l.rects[k].h - l.bt.scroll > viewBottom) delete l.rects[k]; // chưa cuộn tới thì chưa ghi
+
+  // ---- che phần danh sách tràn lên trên và xuống thanh Đặt lại (nền phẳng), rồi vẽ phần đứng yên đè lên
+  real.add(l.add.rectangle(0, -60, W, listTop + 60 - 4, SC.canvas).setOrigin(0).setInteractive());
   if (showBar) real.add(l.add.rectangle(0, viewBottom, W, H - TABBAR_H - viewBottom, SC.canvas).setOrigin(0).setInteractive());
   bayThuHead(l);
+  drawHero(l, HERO_Y, stars, pr, lv);
+  drawStrip(l, stripY, tabs, ups, stars, lv);
   if (showBar) drawResetBar(l, barY, barH, spent);
   if (l.bt.road) drawRoad(l, heroEnd + 8, lv);
 }
 
-/** Thẻ Cấp chỉ huy: khiên cấp, thanh tiến độ đổ màu, dải chân thẻ ghi mốc mở khoá kế tiếp, nút Lộ trình. Trả về mép dưới thẻ. */
-function drawHero(l: LobbyScene, y: number, stars: number, pr: { level: number; have: number; need: number }, lv: number, roomy = true): number {
-  const x = 24, w = W - 48, pad = roomy ? u(12) : u(9), bs = roomy ? u(60) : u(50), topH = bs + 2 * pad, footH = roomy ? u(30) : u(26), h = topH + footH;
-  sbox(l, x, y, w, h, 24, SC.card, SC.line, 2, 0xe5dac5, 5);
+/** Dải nhánh nâng cấp vuốt ngang: quân, rồi lương thực và xăng, rồi kỹ năng. Nhánh đang chọn tự cuộn vào khung nhìn. */
+function drawStrip(l: LobbyScene, y: number, tabs: string[], ups: Ups, stars: number, lv: number) {
+  const real = l.layer, sb = l.add.container(0, 0), { w, h, gap, sep } = STRIP;
+  const xs: number[] = []; let x = 24;
+  tabs.forEach((_, i) => { if (i === GROUPS.length - 2 || i === GROUPS.length) x += sep; xs.push(x); x += w + gap; }); // cách một nhịp trước Lương thực và trước Kỹ năng
+  const total = x - gap + 24, max = Math.max(0, total - W);
+  const sel = xs[tabs.indexOf(l.bt.sub)];
+  let sx = l.bt.stripX;
+  if (sel - sx < 16) sx = sel - 16; else if (sel + w - sx > W - 16) sx = sel + w - W + 16;
+  sx = Math.max(0, Math.min(max, sx)); l.bt.stripX = sx;
+  l.layer = sb;
+  l.stripTiles = {};
+  tabs.forEach((k, i) => {
+    const tx = xs[i], on = l.bt.sub === k, s = groupStat(k, ups, stars, lv);
+    if (on) sbox(l, tx, y, w, h, 18, 0xfffbeb, SC.ink, 3, SC.ink, 4);
+    else sbox(l, tx, y, w, h, 18, SC.card, 0xe4d8c3, 2, SC.lip, 3);
+    const [name, isUnit, soft] = GROUP_ICON[k], isz = 58, cy = y + 12 + isz / 2;
+    if (soft) { sbox(l, tx + w / 2 - isz / 2, cy - isz / 2, isz, isz, 14, soft, soft, 0, 0, 0); ico(l, name, tx + w / 2, cy, isz * 0.6); }
+    else if (isUnit) l.layer.add(l.unitImage(name, tx + w / 2, cy, isz + 8));
+    else ico(l, name, tx + w / 2, cy, isz);
+    T(l, tx + w / 2, y + 12 + isz + 6, k, 19, INK_S, true).setOrigin(0.5, 0);
+    T(l, tx + w / 2, y + 12 + isz + 28, s.max ? `${s.done}/${s.max}` : '0', 17, SCS.mute, false, { fontFamily: MONO }).setOrigin(0.5, 0);
+    if (s.ok) { // chấm cam: nhánh này có ô nâng được ngay
+      l.layer.add(l.add.circle(tx + w - 10, y + 10, 14, SC.gold3).setStrokeStyle(2, 0xffffff));
+      T(l, tx + w - 10, y + 10, '!', 19, '#ffffff', true).setOrigin(0.5);
+    }
+    l.hit({ x: tx, y, w, h }, 'sao-the-' + k, () => { l.bt.sub = k; l.bt.reset = false; l.bt.scroll = 0; l.draw(); });
+    l.stripTiles['sao-the-' + k] = { x: tx, y, w, h };
+  });
+  l.layer = real; real.add(sb);
+  l.stripBox = sb; l.stripMax = max; l.stripY = y; l.stripH = h + 8;
+  l.scrollStripTo(sx);
+}
+
+/** Thẻ Cấp chỉ huy gọn: khiên cấp, thanh tiến độ đổ màu, dải chân thẻ ghi mốc mở khoá kế tiếp, nút Lộ trình. */
+function drawHero(l: LobbyScene, y: number, stars: number, pr: { level: number; have: number; need: number }, lv: number) {
+  const x = 24, w = W - 48, pad = 16, bs = 84, footH = HERO_H - (bs + 2 * pad);
+  sbox(l, x, y, w, HERO_H, 24, SC.card, SC.line, 2, 0xe5dac5, 5);
   // khiên cấp: nền vàng đổ màu, viền cam đậm, chữ CẤP, số lớn, sao nhỏ góc trên phải
   const bx = x + pad, by = y + pad;
   sbox(l, bx, by, bs, bs, 22, SC.gold3, SC.goldLine, 3, SC.goldLip, 5);
   grad(l, bx + 3, by + 3, bs - 6, bs - 6, 19, '#fde047', '#f59e0b', 'v');
-  T(l, bx + bs / 2, by + (roomy ? 14 : 9), 'CẤP', roomy ? 17 : 15, '#7c2d12', true).setOrigin(0.5, 0);
-  T(l, bx + bs / 2, by + bs / 2 + (roomy ? 12 : 10), String(lv), roomy ? 44 : 38, INK_S, true).setOrigin(0.5);
-  ico(l, 'star', bx + bs - 8, by + 10, 28);
+  T(l, bx + bs / 2, by + 9, 'CẤP', 15, '#7c2d12', true).setOrigin(0.5, 0);
+  T(l, bx + bs / 2, by + bs / 2 + 10, String(lv), 38, INK_S, true).setOrigin(0.5);
+  ico(l, 'star', bx + bs - 8, by + 10, 26);
   // phải: tiêu đề, tỷ số sao, thanh tiến độ, dòng còn bao nhiêu sao, nút Lộ trình
-  const cx = bx + bs + 20, cw = x + w - pad - cx;
-  T(l, cx, y + pad - 2, 'Cấp chỉ huy', 28, INK_S, true);
+  const cx = bx + bs + 18, cw = x + w - pad - cx;
+  T(l, cx, y + pad - 4, 'Cấp chỉ huy', 26, INK_S, true);
   const left = pr.need ? pr.need - pr.have : 0, total = stars + left;
-  ico(l, 'star', x + w - pad - 14, y + pad + 14, 30);
-  T(l, x + w - pad - 34, y + pad - 2, pr.need ? `${stars}/${total}` : String(stars), 25, INK_S, true, { fontFamily: MONO }).setOrigin(1, 0);
-  const bh = roomy ? u(12) + 4 : u(10), by2 = y + pad + (roomy ? 44 : 38), frac = pr.need ? stars / total : 1; // thanh: sao đã kiếm trên sao tới cấp kế (như mock)
+  ico(l, 'star', x + w - pad - 13, y + pad + 10, 28);
+  T(l, x + w - pad - 32, y + pad - 3, pr.need ? `${stars}/${total}` : String(stars), 24, INK_S, true, { fontFamily: MONO }).setOrigin(1, 0);
+  const bh = 22, by2 = y + pad + 36, frac = pr.need ? stars / total : 1; // thanh: sao đã kiếm trên sao tới cấp kế
   sbox(l, cx, by2, cw, bh, bh / 2, SC.muted, 0xdfd2bc, 2, 0, 0);
   if (frac > 0) grad(l, cx + 3, by2 + 3, Math.max(bh - 6, (cw - 6) * frac), bh - 6, (bh - 6) / 2, '#f59e0b', '#fde047', 'h');
-  const sub = pr.need ? `Còn ${left} ★ lên cấp ${lv + 1}` : `Đủ cấp ${MAX_LEVEL}`;
-  T(l, cx, by2 + bh + (roomy ? 12 : 8), sub, 22, SCS.sub, true);
-  // Lộ trình: chữ có mũi tên, không viền
-  const rb = { x: x + w - pad - 190, y: by2 + bh + 2, w: 190, h: 52 };
-  T(l, rb.x + rb.w - 34, rb.y + rb.h / 2 + 4, 'Lộ trình', 23, INK_S, true).setOrigin(1, 0.5);
-  chevron(l, rb.x + rb.w - 14, rb.y + rb.h / 2 + 4, l.bt.road ? 'up' : 'down');
+  T(l, cx, by2 + bh + 8, pr.need ? `Còn ${left} ★ lên cấp ${lv + 1}` : `Đủ cấp ${MAX_LEVEL}`, 21, SCS.sub, true);
+  const rb = { x: x + w - pad - 190, y: by2 + bh - 4, w: 190, h: 46 };
+  T(l, rb.x + rb.w - 32, rb.y + rb.h / 2, 'Lộ trình', 22, INK_S, true).setOrigin(1, 0.5);
+  chevron(l, rb.x + rb.w - 13, rb.y + rb.h / 2, l.bt.road ? 'up' : 'down');
   l.hit(rb, 'sao-lo-trinh', () => { l.bt.road = !l.bt.road; l.draw(); });
   // dải chân thẻ: mốc mở khoá kế tiếp, chạm để mở Lộ trình
-  const fy = y + topH, g = l.add.graphics();
+  const fy = y + bs + 2 * pad, g = l.add.graphics();
   g.fillStyle(SC.hi, 1).fillRoundedRect(x + 2, fy, w - 4, footH - 2, { tl: 0, tr: 0, bl: 22, br: 22 });
   g.fillStyle(0xf0e7d5, 1).fillRect(x + 2, fy, w - 4, 2);
   l.layer.add(g);
-  l.layer.add(l.add.star(x + pad + 16, fy + footH / 2, 4, 5, 13, SC.gold3));
+  l.layer.add(l.add.star(x + pad + 14, fy + footH / 2, 4, 4.5, 12, SC.gold3));
   const next = pr.need ? rewardsAt(lv + 1).join(' · ') : '';
-  T(l, x + pad + 44, fy + footH / 2 + 1, next ? `Cấp ${lv + 1} mở: ${next}` : pr.need ? `Cấp ${lv + 1}: chưa có mốc mở` : 'Đã mở hết mọi mốc', 22, INK_S, true, { wordWrap: { width: w - 2 * pad - 90 }, maxLines: 1 }).setOrigin(0, 0.5);
+  T(l, x + pad + 40, fy + footH / 2 + 1, next ? `Cấp ${lv + 1} mở: ${next}` : pr.need ? `Cấp ${lv + 1}: chưa có mốc mở` : 'Đã mở hết mọi mốc', 21, INK_S, true, { wordWrap: { width: w - 2 * pad - 84 }, maxLines: 1 }).setOrigin(0, 0.5);
   chevron(l, x + w - pad - 8, fy + footH / 2, 'right', 0x8b7a68);
   l.hit({ x, y: fy, w, h: footH }, 'sao-lo-trinh-chan', () => { l.bt.road = !l.bt.road; l.draw(); });
-  return y + h + 5;
 }
 
 /** Bảng Lộ trình: các mốc mở khoá sắp tới, phủ lên danh sách; chạm đâu cũng đóng. */

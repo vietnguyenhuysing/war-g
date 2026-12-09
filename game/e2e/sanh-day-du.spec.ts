@@ -135,6 +135,7 @@ test('bảng sao: cấp theo sao đã kiếm, nâng ô trừ sao trong túi, đ�
   expect(s.texts).toContain('+2%');
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem('bay-thu-chi-huy') ?? '{}')['mau:Bộ binh'])).toBe(2);
   await allInside(page);
+  await page.evaluate(() => { const l = (window as any).__game.scene.getScene('lobby'); l.scrollStripTo(l.stripMax); }); // dải nhánh vuốt ngang: Kỹ năng ở cuối
   await tapLobby(page, 'sao-the-Kỹ năng');
   s = await L(page);
   expect(s.texts).toContain('★ Hành quân gấp'); // chưa chọn lần nào: mang sẵn kỹ năng đã mở (D-235)
@@ -144,6 +145,7 @@ test('bảng sao: cấp theo sao đã kiếm, nâng ô trừ sao trong túi, đ�
   expect(s.texts.some(t => t.startsWith('Đang mang 1/1'))).toBe(true);
   await tapLobby(page, 'ky-nang-5'); // chạm lần nữa: mang lại
   await expect.poll(async () => (await L(page)).texts).toContain('★ Hành quân gấp');
+  await page.evaluate(() => { const l = (window as any).__game.scene.getScene('lobby'); l.scrollStripTo(0); });
   await tapLobby(page, 'sao-the-Bộ binh');
   await tapLobby(page, 'sao-dat-lai');
   await expect.poll(async () => (await L(page)).texts).toContain('Hoàn 2 ★'); // chạm lần đầu chỉ hỏi lại: Huỷ | Hoàn X ★

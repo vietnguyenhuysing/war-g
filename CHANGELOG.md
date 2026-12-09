@@ -21,6 +21,7 @@ Cách ghi: mỗi lần làm xong hoặc chốt một việc thì thêm dòng và
 - Bảng sao sát bản mẫu hơn (D-272): thanh tiến độ cấp chỉ huy tính theo sao đã kiếm trên sao tới cấp kế (10/12 là 83%); thanh chọn Đội nhà, Ngoài vườn, Bảng sao có icon; dòng "Chọn nhánh nâng cấp" trên lưới; số dùng chữ đều nét; Lộ trình là chữ có mũi tên và dải mốc chạm được; ô sao có dấu +; màn thấp thì xếp gọn để thẻ nâng cấp vừa.
 - Bảng sao cuộn được (D-272): thẻ cấp chỉ huy, lưới nhánh và thẻ nâng cấp xếp thoáng như bản mẫu trên mọi cỡ màn hình, kéo hoặc lăn chuột để xem thẻ phía dưới; đầu trang và thanh Đặt lại đứng yên. Trước đó màn thấp bị nén nên các thẻ khít và chồng nhau.
 - Lưới nhánh của Bảng sao dùng hình đại diện của quân (cùng hình ở thẻ Đội nhà) thay cho hình chuyển động trong gói thiết kế (D-272).
+- Bố cục Bảng sao mới (D-273, I-934): thẻ cấp chỉ huy gọn và dải nhánh vuốt ngang ghim ở trên, chỉ danh sách thẻ nâng cấp cuộn dọc; thêm binh chủng thì dải dài ra, không đẩy danh sách xuống. Thay lưới 4 x 2.
 
 **Công cụ**
 - Công cụ vẽ bản đồ có ô "Cấp địch"; bảng độ khó đo người nâng cấp vừa phải, thêm cờ --nguoi=thieu và --cap=1 (D-270).
