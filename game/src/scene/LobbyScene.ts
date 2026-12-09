@@ -17,7 +17,7 @@ import { SEED_WIN, loadSeeds } from '../core/hatgiong';
 import { STAMINA_COST, costOf, loadStamina, nextRegenMs, refillStamina, staminaMaxNow, sweep, sweepTier } from '../core/theluc';
 import {
   BLUE, BLUE_DK, CREAM, GOLD, GREEN, GREEN_DK, INK, INK_S, NOTE, PAPER, Page, SAMPLE, SUB_S, TABBAR_H,
-  boardOpen, chip, drawAd, drawBayThu, drawGift, drawQuests, drawShop, drawTabBar, drawToast, inkBox, pbtn, seg, stamp,
+  UI_ICONS, UI_UNITS, boardOpen, chip, drawAd, drawBayThu, drawGift, drawQuests, drawShop, drawTabBar, drawToast, inkBox, pbtn, seg, stamp,
 } from './lobbyPages';
 
 const IDLE_MS = 600; // như cảnh trận (I-641): không có thao tác thì vòng vẽ nghỉ
@@ -39,7 +39,7 @@ export class LobbyScene extends Phaser.Scene {
   pick: MapDef | null = null; // màn đang xem ở bảng trước trận (I-778)
   back: LMode = 'home'; // đóng bảng trước trận thì về đúng chỗ cũ (I-302)
   page: Page = 'di'; // tab đang mở ở thanh tab (D-224)
-  bt = { view: 'loai' as 'loai' | 'dich' | 'sao', sub: 'Bộ binh', reset: false, filter: 'all', detail: null as string | null, dtab: 'chi-so' as 'chi-so' | 'khac-che' | 'cuong-hoa' };
+  bt = { view: 'loai' as 'loai' | 'dich' | 'sao', sub: 'Bộ binh', reset: false, road: false, flash: '', filter: 'all', detail: null as string | null, dtab: 'chi-so' as 'chi-so' | 'khac-che' | 'cuong-hoa' };
   toastMsg = '';
   toastUntil = 0;
   target!: MapDef;
@@ -56,6 +56,8 @@ export class LobbyScene extends Phaser.Scene {
   preload() {
     this.load.maxParallelDownloads = 64;
     for (const f of ART_FILES) this.queueArt('art-' + f, f);
+    for (const f of UI_ICONS) this.load.svg('ui-' + f, `${import.meta.env.BASE_URL}art/ui/${f}.svg`, { width: 96, height: 96 }); // icon và hình quân của Bảng sao (D-272)
+    for (const f of UI_UNITS) this.load.svg('ui-u-' + f, `${import.meta.env.BASE_URL}art/ui/u-${f}.svg`, { width: 128, height: 128 });
     this.queueRoom(roomOf(continueStage()));
   }
 
