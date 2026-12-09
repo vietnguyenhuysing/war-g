@@ -217,9 +217,9 @@ var c=bar.querySelector('.dl-tabs button.cur');if(c){var t=c.parentNode;t.scroll
 <p>Số máy đã chọn (ngày 2026-11-27; Siêu khó màn 4, 5, 6, 9 sửa ngày 2026-11-29, <a class="code" href="decisions.html#D-199">D-199</a>, <a class="code" href="decisions.html#D-200">D-200</a>; chỉnh lại sau khi giảm máu nhà ngày 2026-12-01, <a class="code" href="decisions.html#D-206">D-206</a>):</p>
 <div class="tw"><table><thead><tr><th>Màn</th><th>Thường</th><th>Khó</th><th>Siêu khó</th></tr></thead><tbody>
 <tr><td>4</td><td>mức 2, đông hơn tối đa 4 con</td><td>mức 2, đông hơn tối đa 4 con</td><td>mức 1, đông hơn tối đa 3 con; tắt đoán nước (<a class="code" href="decisions.html#D-200">D-200</a>)</td></tr>
-<tr><td>5</td><td>mức 2, đông hơn tối đa 3 con</td><td>mức 1, gọi 2 quân mỗi lượt, từ vòng 4</td><td>mức 2, gọi 3 quân mỗi lượt, đông hơn tối đa 3 con, từ vòng 3</td></tr>
+<tr><td>5</td><td>mức 2, đông hơn tối đa 3 con</td><td>mức 3, gọi quân từ vòng 5 (<a class="code" href="decisions.html#D-271">D-271</a>)</td><td>mức 3, gọi quân từ vòng 4 (<a class="code" href="decisions.html#D-271">D-271</a>)</td></tr>
 <tr><td>6</td><td>mức 2, gọi 1 quân mỗi lượt, từ vòng 3</td><td>mức 1, gọi 1 quân mỗi lượt, từ vòng 4</td><td>mức 1, gọi 1 quân mỗi lượt, từ vòng 5</td></tr>
-<tr><td>7</td><td>máy không gọi quân</td><td>máy không gọi quân</td><td>máy không gọi quân</td></tr>
+<tr><td>7</td><td>máy không gọi quân</td><td>máy không gọi quân</td><td>máy không gọi quân; giới hạn 8 lượt (<a class="code" href="decisions.html#D-271">D-271</a>)</td></tr>
 <tr><td>8</td><td>mức 1</td><td>mức 1, đông hơn tối đa 4 con</td><td>mức 1, gọi 2 quân mỗi lượt, đông hơn tối đa 2 con</td></tr>
 <tr><td>9</td><td>mức 3 (gọi tự do như người chơi)</td><td>mức 2, máy dồn đòn</td><td>mức 3, đủ cách đánh khôn</td></tr>
 </tbody></table></div>
@@ -273,8 +273,8 @@ var c=bar.querySelector('.dl-tabs button.cur');if(c){var t=c.parentNode;t.scroll
 <tr><td>4</td><td>Khó</td><td>bản đồ riêng</td><td>2</td><td>100%</td><td>0%</td><td>0%</td><td>23.7</td><td>28.6</td><td>✗ dễ quá, dài quá</td></tr>
 <tr><td>4</td><td>Siêu khó</td><td>bản đồ riêng</td><td>2</td><td>53%</td><td>20%</td><td>28%</td><td>34.7</td><td>39.6</td><td>✗ hoà nhiều, dài quá</td></tr>
 <tr><td>5</td><td>Thường</td><td>bản đồ thường</td><td>2</td><td>100%</td><td>0%</td><td>0%</td><td>9.9</td><td>20.5</td><td>✗ dễ quá, dài quá</td></tr>
-<tr><td>5</td><td>Khó</td><td>bản đồ riêng</td><td>3</td><td>55%</td><td>0%</td><td>45%</td><td>17.2</td><td>24.2</td><td>✗ khó quá, hoà nhiều</td></tr>
-<tr><td>5</td><td>Siêu khó</td><td>bản đồ riêng</td><td>3</td><td>33%</td><td>38%</td><td>30%</td><td>20.7</td><td>23.4</td><td>✗ khó quá, hoà nhiều</td></tr>
+<tr><td>5</td><td>Khó</td><td>bản đồ riêng</td><td>3</td><td>85%</td><td>0%</td><td>15%</td><td>11.3</td><td>23.3</td><td>✗ hoà nhiều</td></tr>
+<tr><td>5</td><td>Siêu khó</td><td>bản đồ riêng</td><td>3</td><td>45%</td><td>25%</td><td>30%</td><td>23.7</td><td>26.3</td><td>✗ hoà nhiều</td></tr>
 <tr><td>6</td><td>Thường</td><td>bản đồ thường</td><td>1</td><td>95%</td><td>5%</td><td>0%</td><td class="c-none">–</td><td>11.0</td><td>✓</td></tr>
 <tr><td>6</td><td>Khó</td><td>bản đồ riêng</td><td>1</td><td>83%</td><td>18%</td><td>0%</td><td class="c-none">–</td><td>11.0</td><td>✓</td></tr>
 <tr><td>6</td><td>Siêu khó</td><td>bản đồ riêng</td><td>1</td><td>63%</td><td>38%</td><td>0%</td><td class="c-none">–</td><td>13.0</td><td>✗ dễ quá</td></tr>
@@ -288,8 +288,8 @@ var c=bar.querySelector('.dl-tabs button.cur');if(c){var t=c.parentNode;t.scroll
 <tr><td>9</td><td>Khó</td><td>bản đồ riêng</td><td>2</td><td>78%</td><td>18%</td><td>5%</td><td>27.5</td><td>33.2</td><td>✗ dài quá</td></tr>
 <tr><td>9</td><td>Siêu khó</td><td>bản đồ riêng</td><td>3</td><td>73%</td><td>23%</td><td>5%</td><td>20.0</td><td>28.0</td><td>✗ dễ quá</td></tr>
 <tr><td>10</td><td>Thường</td><td>bản đồ thường</td><td>2</td><td>98%</td><td>0%</td><td>3%</td><td>32.2</td><td>37.6</td><td>✗ dễ quá, dài quá</td></tr>
-<tr><td>10</td><td>Khó</td><td>bản đồ riêng</td><td>2</td><td>43%</td><td>10%</td><td>48%</td><td>40.7</td><td>44.2</td><td>✗ khó quá, hoà nhiều, dài quá</td></tr>
-<tr><td>10</td><td>Siêu khó</td><td>bản đồ riêng</td><td>3</td><td>15%</td><td>15%</td><td>70%</td><td>50.2</td><td>57.5</td><td>✗ khó quá, hoà nhiều, dài quá</td></tr>
+<tr><td>10</td><td>Khó</td><td>bản đồ riêng</td><td>2</td><td>90%</td><td>0%</td><td>10%</td><td>34.3</td><td>38.8</td><td>✗ dễ quá, dài quá</td></tr>
+<tr><td>10</td><td>Siêu khó</td><td>bản đồ riêng</td><td>3</td><td>50%</td><td>33%</td><td>18%</td><td>33.0</td><td>37.2</td><td>✗ hoà nhiều, dài quá</td></tr>
 </tbody></table></div>
 </main>
 <footer>Trang này sinh tự động từ doc/thiet-ke/do-kho.md. Nội dung chỉ sửa ở file gốc rồi chạy lại <code>node tools/gen-doc-html.js</code>.</footer>

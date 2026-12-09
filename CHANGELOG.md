@@ -21,6 +21,9 @@ Cách ghi: mỗi lần làm xong hoặc chốt một việc thì thêm dòng và
 **Công cụ**
 - Công cụ vẽ bản đồ có ô "Cấp địch"; bảng độ khó đo người nâng cấp vừa phải, thêm cờ --nguoi=thieu và --cap=1 (D-270).
 
+**Màn chơi**
+- Chỉnh độ khó sau khi địch có cấp (D-271): màn 5 Khó gọi quân từ vòng 5, Siêu khó từ vòng 4; màn 10 Khó từ vòng 5, Siêu khó từ vòng 7; màn 7 Siêu khó 8 lượt. Giả lập: màn 5 thắng 100/85/45%, màn 10 thắng 98/90/50%; màn 8 vẫn dễ cả ba bản, cần sửa bản đồ.
+
 
 ## 2026-12-08
 

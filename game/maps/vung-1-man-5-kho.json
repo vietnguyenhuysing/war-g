@@ -204,10 +204,10 @@
   "win": "Chiếm hết nhà",
   "rules": {
     "enemyBuildFrom": {
-      "Bộ binh": 4,
-      "Xe jeep": 4,
-      "Xe tăng": 4,
-      "Trực thăng": 4
+      "Bộ binh": 5,
+      "Xe jeep": 5,
+      "Xe tăng": 5,
+      "Trực thăng": 5
     }
   },
   "hints": [

@@ -58,9 +58,9 @@ Số máy đã chọn (ngày 2026-11-27; Siêu khó màn 4, 5, 6, 9 sửa ngày 
 | Màn | Thường | Khó | Siêu khó |
 |---|---|---|---|
 | 4 | mức 2, đông hơn tối đa 4 con | mức 2, đông hơn tối đa 4 con | mức 1, đông hơn tối đa 3 con; tắt đoán nước (D-200) |
-| 5 | mức 2, đông hơn tối đa 3 con | mức 1, gọi 2 quân mỗi lượt, từ vòng 4 | mức 2, gọi 3 quân mỗi lượt, đông hơn tối đa 3 con, từ vòng 3 |
+| 5 | mức 2, đông hơn tối đa 3 con | mức 3, gọi quân từ vòng 5 (D-271) | mức 3, gọi quân từ vòng 4 (D-271) |
 | 6 | mức 2, gọi 1 quân mỗi lượt, từ vòng 3 | mức 1, gọi 1 quân mỗi lượt, từ vòng 4 | mức 1, gọi 1 quân mỗi lượt, từ vòng 5 |
-| 7 | máy không gọi quân | máy không gọi quân | máy không gọi quân |
+| 7 | máy không gọi quân | máy không gọi quân | máy không gọi quân; giới hạn 8 lượt (D-271) |
 | 8 | mức 1 | mức 1, đông hơn tối đa 4 con | mức 1, gọi 2 quân mỗi lượt, đông hơn tối đa 2 con |
 | 9 | mức 3 (gọi tự do như người chơi) | mức 2, máy dồn đòn | mức 3, đủ cách đánh khôn |
 
@@ -143,8 +143,8 @@ Lần chạy gần nhất: 2026-12-09, 40 ván mỗi bản. **2/23 bản đạt 
 | 4 | Khó | bản đồ riêng | 2 | 100% | 0% | 0% | 23.7 | 28.6 | ✗ dễ quá, dài quá |
 | 4 | Siêu khó | bản đồ riêng | 2 | 53% | 20% | 28% | 34.7 | 39.6 | ✗ hoà nhiều, dài quá |
 | 5 | Thường | bản đồ thường | 2 | 100% | 0% | 0% | 9.9 | 20.5 | ✗ dễ quá, dài quá |
-| 5 | Khó | bản đồ riêng | 3 | 55% | 0% | 45% | 17.2 | 24.2 | ✗ khó quá, hoà nhiều |
-| 5 | Siêu khó | bản đồ riêng | 3 | 33% | 38% | 30% | 20.7 | 23.4 | ✗ khó quá, hoà nhiều |
+| 5 | Khó | bản đồ riêng | 3 | 85% | 0% | 15% | 11.3 | 23.3 | ✗ hoà nhiều |
+| 5 | Siêu khó | bản đồ riêng | 3 | 45% | 25% | 30% | 23.7 | 26.3 | ✗ hoà nhiều |
 | 6 | Thường | bản đồ thường | 1 | 95% | 5% | 0% | - | 11.0 | ✓ |
 | 6 | Khó | bản đồ riêng | 1 | 83% | 18% | 0% | - | 11.0 | ✓ |
 | 6 | Siêu khó | bản đồ riêng | 1 | 63% | 38% | 0% | - | 13.0 | ✗ dễ quá |
@@ -158,6 +158,6 @@ Lần chạy gần nhất: 2026-12-09, 40 ván mỗi bản. **2/23 bản đạt 
 | 9 | Khó | bản đồ riêng | 2 | 78% | 18% | 5% | 27.5 | 33.2 | ✗ dài quá |
 | 9 | Siêu khó | bản đồ riêng | 3 | 73% | 23% | 5% | 20.0 | 28.0 | ✗ dễ quá |
 | 10 | Thường | bản đồ thường | 2 | 98% | 0% | 3% | 32.2 | 37.6 | ✗ dễ quá, dài quá |
-| 10 | Khó | bản đồ riêng | 2 | 43% | 10% | 48% | 40.7 | 44.2 | ✗ khó quá, hoà nhiều, dài quá |
-| 10 | Siêu khó | bản đồ riêng | 3 | 15% | 15% | 70% | 50.2 | 57.5 | ✗ khó quá, hoà nhiều, dài quá |
+| 10 | Khó | bản đồ riêng | 2 | 90% | 0% | 10% | 34.3 | 38.8 | ✗ dễ quá, dài quá |
+| 10 | Siêu khó | bản đồ riêng | 3 | 50% | 33% | 18% | 33.0 | 37.2 | ✗ hoà nhiều, dài quá |
 <!--/ket-qua-->

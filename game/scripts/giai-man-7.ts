@@ -3,7 +3,9 @@
 // và lúc đi thật là khác nhau, nên không "chọn may".
 //   cd game && npx vite-node scripts/giai-man-7.ts -- [số ván=10] [số cách mỗi lượt=40] [số lần đánh thử=8] [--ban=kho|sieu-kho]
 import { AI_CONFIG, AiAction, applyAction, nextAction, seeded } from '../src/core/ai';
-import { STAGES, Tier, newGame, stageTier } from '../src/core/maps';
+import { capDichPhanTram, emptyBoost } from '../src/core/data';
+import { STAGES, Tier, stageTier } from '../src/core/maps';
+import { capDichOf, stateFromMap } from '../src/core/mapdef';
 import { Rng, State, clone, endTurn, sp } from '../src/core/rules';
 
 const num = process.argv.slice(2).filter(a => /^\d+$/.test(a)).map(Number);
@@ -16,6 +18,13 @@ const bo = process.argv.find(a => a.startsWith("--bo="))?.slice(5); // thử b�
 let m = luot ? { ...m0, turnLimit: luot } : m0;
 if (bo) m = { ...m, units: m.units.filter(u => !bo.split(";").includes(`${u.x},${u.y}`)) };
 if (them) m = { ...m, units: [...m.units, ...them.split(";").map(t => { const [sp, xy] = t.split("@"); const [x, y] = xy.split(",").map(Number); return { sp, x, y, ai: "giu-cho" as const }; })] };
+// Người chơi nâng cấp vừa phải (như bảng độ khó, D-270): quân mình cộng máu và Công đúng bằng phần cấp địch; --nguoi=thieu: chưa nâng cấp
+const nguoi = process.argv.find(a => a.startsWith('--nguoi='))?.slice(8) ?? 'chuan';
+const nguoiBoost = (cap: number) => {
+  const b = emptyBoost(), p = nguoi === 'thieu' ? 0 : capDichPhanTram(cap);
+  for (const k of ['Bộ binh', 'Xe jeep', 'Xe tăng', 'Trực thăng', 'Máy bay vận chuyển']) { b.mau[k] = p; b.cong[k] = p; }
+  return b;
+};
 console.log(`Bản đồ: ${m.id}`);
 const ME = 'trong-nha';
 const JITTERS = [25, 120, 300, 700, 1500];
@@ -79,7 +88,7 @@ let won = 0;
 const t0 = Date.now();
 let sample: string[] | null = null;
 for (let g = 0; g < GAMES; g++) {
-  const s = newGame(m), real = seeded(900000 + g), log: string[] = [];
+  const s = stateFromMap(m, nguoiBoost(capDichOf(m)), []), real = seeded(900000 + g), log: string[] = [];
   while (!s.winner) {
     if (s.side === ME) {
       log.push(`— Vòng ${s.round}`);

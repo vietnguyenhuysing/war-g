@@ -103,20 +103,20 @@
     "trong-nha": 0,
     "ngoai-vuon": 0
   },
-  "turnLimit": 9,
+  "turnLimit": 8,
   "canBuild": {
     "trong-nha": [],
     "ngoai-vuon": []
   },
   "aiBuy": true,
-  "win": "Chiếm hết 3 nhà, hoặc hạ hết quân địch, trong 9 lượt; quá 9 lượt là thua",
+  "win": "Chiếm hết 3 nhà, hoặc hạ hết quân địch, trong 8 lượt; quá 8 lượt là thua",
   "rules": {
     "timeoutLoser": "trong-nha"
   },
   "hints": [
     {
       "round": 1,
-      "text": "Có sương mù, và quân địch tràn lên đánh. Chỉ có 1 đội kiến: giữ kiến sau lưng các con khác, kịp chiếm 3 nhà trong 9 lượt hoặc hạ hết quân địch."
+      "text": "Có sương mù, và quân địch tràn lên đánh. Chỉ có 1 đội kiến: giữ kiến sau lưng các con khác, kịp chiếm 3 nhà trong 8 lượt hoặc hạ hết quân địch."
     }
   ],
   "note": "Bản Siêu khó (I-866): 1 đội kiến, có sương mù, 7 lượt; mọi quân địch tấn công (không giữ chỗ), có thêm gấu mèo ở ô (6, 10).",

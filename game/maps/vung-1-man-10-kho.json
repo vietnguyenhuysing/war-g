@@ -176,7 +176,14 @@
       "x": 6,
       "y": 0
     },
-    "bossHeal": 75
+    "bossHeal": 75,
+    "enemyBuildFrom": {
+      "Bộ binh": 5,
+      "Xe jeep": 5,
+      "Xe tăng": 5,
+      "Trực thăng": 5,
+      "Máy bay vận chuyển": 5
+    }
   },
   "hints": [
     {

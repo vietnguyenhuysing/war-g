@@ -198,10 +198,10 @@
   "win": "Chiếm hết nhà",
   "rules": {
     "enemyBuildFrom": {
-      "Bộ binh": 3,
-      "Xe jeep": 3,
-      "Xe tăng": 3,
-      "Trực thăng": 3
+      "Bộ binh": 4,
+      "Xe jeep": 4,
+      "Xe tăng": 4,
+      "Trực thăng": 4
     }
   },
   "hints": [
