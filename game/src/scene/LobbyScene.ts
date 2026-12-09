@@ -39,8 +39,13 @@ export class LobbyScene extends Phaser.Scene {
   pick: MapDef | null = null; // màn đang xem ở bảng trước trận (I-778)
   back: LMode = 'home'; // đóng bảng trước trận thì về đúng chỗ cũ (I-302)
   page: Page = 'di'; // tab đang mở ở thanh tab (D-224)
-  bt = { view: 'loai' as 'loai' | 'dich' | 'sao', sub: 'Bộ binh', reset: false, road: false, flash: '', filter: 'all', detail: null as string | null, dtab: 'chi-so' as 'chi-so' | 'khac-che' | 'cuong-hoa' };
+  bt = { view: 'loai' as 'loai' | 'dich' | 'sao', sub: 'Bộ binh', reset: false, road: false, flash: '', scroll: 0, filter: 'all', detail: null as string | null, dtab: 'chi-so' as 'chi-so' | 'khac-che' | 'cuong-hoa' };
   toastMsg = '';
+  /** Vùng cuộn của Bảng sao (D-272): hộp chứa nội dung, mức cuộn tối đa, đang kéo hay không. */
+  scrollBox: Phaser.GameObjects.Container | null = null;
+  scrollMax = 0;
+  dragged = false;
+  private dragFrom = { y: 0, scroll: 0 };
   toastUntil = 0;
   target!: MapDef;
   artOn = true;
@@ -74,8 +79,21 @@ export class LobbyScene extends Phaser.Scene {
   create() {
     for (const ev of ['pointerdown', 'pointermove', 'wheel', 'touchstart', 'touchmove']) this.game.canvas.addEventListener(ev, () => this.wake(), { passive: true });
     this.events.on(Phaser.Scenes.Events.WAKE, () => this.refresh());
+    this.input.on('pointerdown', (p: Phaser.Input.Pointer) => { this.dragged = false; this.dragFrom = { y: p.y, scroll: this.bt.scroll }; });
+    this.input.on('pointermove', (p: Phaser.Input.Pointer) => {
+      if (!p.isDown || this.scrollMax <= 0) return;
+      if (Math.abs(p.y - this.dragFrom.y) > 14) this.dragged = true;
+      if (this.dragged) this.scrollTo(this.dragFrom.scroll - (p.y - this.dragFrom.y));
+    });
+    this.input.on('wheel', (_p: unknown, _o: unknown, _dx: number, dy: number) => { if (this.scrollMax > 0) this.scrollTo(this.bt.scroll + dy); });
     this.game.events.on(Phaser.Core.Events.VISIBLE, () => { if (this.scene.isActive()) this.wake(); }); // app chạy ngầm rồi mở lại: vẽ lại sảnh
     this.refresh();
+  }
+
+  /** Cuộn vùng nội dung của Bảng sao tới mức v (giữ trong [0, tối đa]). */
+  scrollTo(v: number) {
+    this.bt.scroll = Math.max(0, Math.min(this.scrollMax, v));
+    if (this.scrollBox) this.scrollBox.y = -this.bt.scroll;
   }
 
   wake() {
@@ -183,6 +201,7 @@ export class LobbyScene extends Phaser.Scene {
     this.wake();
     this.bg?.destroy();
     this.layer?.destroy();
+    this.scrollBox = null; this.scrollMax = 0;
     this.bg = this.add.container(0, 0);
     this.layer = this.add.container(0, 0);
     this.rects = {};
@@ -374,7 +393,7 @@ export class LobbyScene extends Phaser.Scene {
   /** Vùng chạm vô hình; ghi chỗ vào rects cho bài thử. */
   hit(r: Rect, name: string, cb: () => void) {
     this.rects[name] = r;
-    this.layer.add(this.add.rectangle(r.x, r.y, r.w, r.h, 0x000000, 0).setOrigin(0).setInteractive().on('pointerup', (_p: unknown, _x: unknown, _y: unknown, e: Phaser.Types.Input.EventData) => { e?.stopPropagation(); cb(); }));
+    this.layer.add(this.add.rectangle(r.x, r.y, r.w, r.h, 0x000000, 0).setOrigin(0).setInteractive().on('pointerup', (_p: unknown, _x: unknown, _y: unknown, e: Phaser.Types.Input.EventData) => { e?.stopPropagation(); if (this.dragged) return; cb(); }));
   }
 
   /** Nút bảng nổi đồng bộ giấy kem viền mực nâu. */
