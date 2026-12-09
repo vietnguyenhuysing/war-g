@@ -39,19 +39,16 @@ export class LobbyScene extends Phaser.Scene {
   pick: MapDef | null = null; // màn đang xem ở bảng trước trận (I-778)
   back: LMode = 'home'; // đóng bảng trước trận thì về đúng chỗ cũ (I-302)
   page: Page = 'di'; // tab đang mở ở thanh tab (D-224)
-  bt = { view: 'loai' as 'loai' | 'dich' | 'sao', sub: 'Bộ binh', reset: false, road: false, flash: '', scroll: 0, stripX: 0, filter: 'all', detail: null as string | null, dtab: 'chi-so' as 'chi-so' | 'khac-che' | 'cuong-hoa' };
+  bt = { view: 'loai' as 'loai' | 'dich' | 'sao', sub: '', reset: false, road: false, flash: '', scroll: 0, filter: 'all', detail: null as string | null, dtab: 'chi-so' as 'chi-so' | 'khac-che' | 'cuong-hoa' };
   toastMsg = '';
   /** Vùng cuộn của Bảng sao (D-272): hộp chứa nội dung, mức cuộn tối đa, đang kéo hay không. */
   scrollBox: Phaser.GameObjects.Container | null = null;
   scrollMax = 0;
   dragged = false;
-  /** Dải nhánh vuốt ngang của Bảng sao (D-273): hộp chứa, mức cuộn tối đa, chỗ trên màn hình, chỗ gốc từng ô. */
-  stripBox: Phaser.GameObjects.Container | null = null;
-  stripMax = 0;
-  stripY = 0;
-  stripH = 0;
-  stripTiles: Record<string, Rect> = {};
-  private dragFrom = { x: 0, y: 0, scroll: 0, strip: 0, onStrip: false, axis: '' };
+  /** Chỗ gốc của các vùng chạm nằm trong vùng cuộn, và khung nhìn của nó: cuộn xong thì tính lại chỗ trên màn hình (vùng ra khỏi khung thì bỏ). */
+  scrollRects: Record<string, Rect> = {};
+  scrollView = { top: 0, bottom: 0 };
+  private dragFrom = { y: 0, scroll: 0 };
   toastUntil = 0;
   target!: MapDef;
   artOn = true;
@@ -84,19 +81,13 @@ export class LobbyScene extends Phaser.Scene {
   create() {
     for (const ev of ['pointerdown', 'pointermove', 'wheel', 'touchstart', 'touchmove']) this.game.canvas.addEventListener(ev, () => this.wake(), { passive: true });
     this.events.on(Phaser.Scenes.Events.WAKE, () => this.refresh());
-    const onStrip = (y: number) => this.stripMax > 0 && y >= this.stripY && y <= this.stripY + this.stripH;
-    this.input.on('pointerdown', (p: Phaser.Input.Pointer) => { this.dragged = false; this.dragFrom = { x: p.x, y: p.y, scroll: this.bt.scroll, strip: this.bt.stripX, onStrip: onStrip(p.y), axis: '' }; });
+    this.input.on('pointerdown', (p: Phaser.Input.Pointer) => { this.dragged = false; this.dragFrom = { y: p.y, scroll: this.bt.scroll }; });
     this.input.on('pointermove', (p: Phaser.Input.Pointer) => {
-      if (!p.isDown) return;
-      const f = this.dragFrom, dx = p.x - f.x, dy = p.y - f.y;
-      if (!f.axis && (Math.abs(dx) > 14 || Math.abs(dy) > 14)) { f.axis = f.onStrip ? 'x' : 'y'; this.dragged = true; }
-      if (f.axis === 'x') this.scrollStripTo(f.strip - dx);
-      else if (f.axis === 'y' && this.scrollMax > 0) this.scrollTo(f.scroll - dy);
+      if (!p.isDown || this.scrollMax <= 0) return;
+      if (Math.abs(p.y - this.dragFrom.y) > 14) this.dragged = true;
+      if (this.dragged) this.scrollTo(this.dragFrom.scroll - (p.y - this.dragFrom.y));
     });
-    this.input.on('wheel', (p: Phaser.Input.Pointer, _o: unknown, dx: number, dy: number) => {
-      if (onStrip(p.y)) this.scrollStripTo(this.bt.stripX + (dx || dy));
-      else if (this.scrollMax > 0) this.scrollTo(this.bt.scroll + dy);
-    });
+    this.input.on('wheel', (_p: unknown, _o: unknown, _dx: number, dy: number) => { if (this.scrollMax > 0) this.scrollTo(this.bt.scroll + dy); });
     this.game.events.on(Phaser.Core.Events.VISIBLE, () => { if (this.scene.isActive()) this.wake(); }); // app chạy ngầm rồi mở lại: vẽ lại sảnh
     this.refresh();
   }
@@ -105,15 +96,9 @@ export class LobbyScene extends Phaser.Scene {
   scrollTo(v: number) {
     this.bt.scroll = Math.max(0, Math.min(this.scrollMax, v));
     if (this.scrollBox) this.scrollBox.y = -this.bt.scroll;
-  }
-
-  /** Vuốt dải nhánh ngang tới mức v; cập nhật chỗ các ô cho bài thử (ô ra ngoài màn hình thì bỏ khỏi rects). */
-  scrollStripTo(v: number) {
-    this.bt.stripX = Math.max(0, Math.min(this.stripMax, v));
-    if (this.stripBox) this.stripBox.x = -this.bt.stripX;
-    for (const [k, r] of Object.entries(this.stripTiles)) {
-      const x = r.x - this.bt.stripX;
-      if (x >= 0 && x + r.w <= W) this.rects[k] = { ...r, x }; else delete this.rects[k];
+    for (const [k, r] of Object.entries(this.scrollRects)) {
+      const y = r.y - this.bt.scroll;
+      if (y >= this.scrollView.top && y + r.h <= this.scrollView.bottom) this.rects[k] = { ...r, y }; else delete this.rects[k];
     }
   }
 
@@ -222,7 +207,7 @@ export class LobbyScene extends Phaser.Scene {
     this.wake();
     this.bg?.destroy();
     this.layer?.destroy();
-    this.scrollBox = null; this.scrollMax = 0; this.stripBox = null; this.stripMax = 0; this.stripTiles = {};
+    this.scrollBox = null; this.scrollMax = 0; this.scrollRects = {};
     this.bg = this.add.container(0, 0);
     this.layer = this.add.container(0, 0);
     this.rects = {};
