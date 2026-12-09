@@ -147,6 +147,7 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Thẻ màn ở sảnh hiện "Phe Ta": mỗi loài trong ván một hình | D-264 |
 | Giao diện trong màn chơi đồng bộ giấy kem & viền mực với Sảnh: thanh trên có chip tài nguyên và nút `⋯` nắp chai (lượt máy nền cam nhạt); khay dưới có thẻ thông tin bo tròn căn giữa chữ và dãy nút kẹo (`↶ Hoàn tác`, `⚠`, `✨`, `Kết thúc lượt  ▸`); mọi bảng nổi trong trận (`Menu ⋯`, `Gọi quân` có hình quân và báo thiếu `🌾`/`⛽`, `Kỹ năng`, `Luật màn`, `Thông tin ô` giấy note, `Chuyền máy`, `Thắng/Thua`) đều dùng giấy kem viền mực | D-243 |
 | Sa bàn 2.5D cho bản đồ trận | Bàn cờ trong game đã nghiêng 50% (D-253), đổi về nhìn phẳng ở Cài đặt; nhìn chính giữa, ô gần vuông, mỗi ô một mảng màu (D-263), có lề (D-259), khung gỗ (D-254) và địa hình tự nối (D-255), màn 8 có bồn tắm cao 4 ô với cầu ván (D-258); khối 3D, mũi tên đường đi, con trỏ 4 góc của [bản mẫu](html/sa-ban-2-5d.html) chưa làm (D-245, I-905) |
+| Sa bàn 2.5D thử cho màn 1 đến 4 trên nhánh riêng, không gộp code; ảnh và điều rút ra ở trang [Sa bàn thử màn 1 đến 4](html/sa-ban-trong-game.html) | D-246 |
 | Màn 8 qua sông bằng lối thảm: Thường 2 ô giữa, Khó 1 ô giữa, Siêu khó 2 lối sát tường | D-247 |
 | Quân vào trận muộn (ví dụ sóc tới từ vòng 3 ở màn 3), đặt bằng công cụ vẽ bản đồ; lượt vừa tới chỉ đi vào chỗ đứng, vòng sau mới đi và đánh | D-135, D-194 |
 | Màn thủ giữ một nhà chỉ định (màn 6: nhà to ở ô (5, 13)); máy chỉ gọi chim sẻ từ vòng 3 ở màn 6 | D-169, D-170 |

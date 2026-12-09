@@ -43,6 +43,7 @@ const PAGES = [
   ['toi-uu-mobile.md', 'toi-uu-mobile.html'],
   ['art/prompt-hinh-quan.md', 'prompt-hinh-quan.html'],
   ['art/thiet-ke-art.md', 'thiet-ke-art.html'],
+  ['art/sa-ban-trong-game.md', 'sa-ban-trong-game.html'],
   ['art/quy-chuan-art.md', 'quy-chuan-art.html'],
   ['art/cong-cu-art.md', 'cong-cu-art.html'],
   ['art/hinh-anh-vung-1.md', 'hinh-anh-vung-1.html'],
@@ -85,6 +86,11 @@ function inline(src, ctx) {
   s = s.replace(/!\[([^\]]*)\]\(([^)\s]+\.svg)\)/g, (m, alt, h) => {
     const data = fs.readFileSync(path.resolve(__dirname, '..', 'doc', ctx.srcDir, h)).toString('base64');
     return hold(`<img class="art-img" alt="${esc(alt)}" src="data:image/svg+xml;base64,${data}">`);
+  });
+  // Ảnh chụp màn hình (jpg, png): cũng nhúng thẳng, hiện cỡ to
+  s = s.replace(/!\[([^\]]*)\]\(([^)\s]+\.(jpg|png))\)/g, (m, alt, h, ext) => {
+    const data = fs.readFileSync(path.resolve(__dirname, '..', 'doc', ctx.srcDir, h)).toString('base64');
+    return hold(`<img class="shot-img" alt="${esc(alt)}" src="data:image/${ext === 'jpg' ? 'jpeg' : 'png'};base64,${data}">`);
   });
   s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, t, h) => {
     const href = mapHref(h, ctx.srcDir, ctx.outName);
@@ -292,6 +298,7 @@ tbody tr:last-child td{border-bottom:0}
 tbody tr:hover td{background:color-mix(in srgb,var(--head) 60%,transparent)}
 tr:target td{background:var(--hl)!important}
 .tw.wide table{min-width:760px}
+.shot-img{width:100%;max-width:300px;height:auto;display:block;border:1px solid #cbbf9f;border-radius:12px}
 .art-img{width:96px;height:96px;display:block;background:#e8e0cc;border-radius:10px}
 .copybox{position:relative}.copybox pre{padding-top:40px;max-height:320px;overflow:auto;white-space:pre-wrap}
 .copy{position:absolute;top:8px;right:8px;font:600 13px system-ui,sans-serif;padding:5px 14px;border-radius:999px;border:1px solid var(--line);background:var(--head);color:var(--ink);cursor:pointer}

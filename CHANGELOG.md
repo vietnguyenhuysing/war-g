@@ -9,6 +9,10 @@ Cách ghi: mỗi lần làm xong hoặc chốt một việc thì thêm dòng và
 **Hình ảnh**
 - Thử bản 3 của bộ nhà lính ba phe thay bản đầu: trụ sở mái vòm trắng vương miện vàng, doanh trại lớn, trạm tiền đồn nhỏ, trạm nhiên liệu; vẫn ba hình theo chủ (D-269, I-930).
 
+**Tài liệu**
+- Trang Sa bàn thử màn 1 đến 4: ảnh chụp bản thử sa bàn 2.5D trên nhánh riêng và điều rút ra (khối thấp hơn, mờ khối khi che quân, nhà giữ hình đồ trong nhà). Code của bản thử không gộp vì game chính đã có sa bàn (D-246, I-931).
+
+
 ## 2026-12-08
 
 **Luật chơi**

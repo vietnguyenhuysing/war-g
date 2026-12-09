@@ -30,6 +30,7 @@ const GROUPS = [
   ]],
   ['Hình ảnh', [
     ['thiet-ke-art.html', 'Thiết kế art', 'dung', 'Sổ art: giao diện ngoài trận, giao diện trong màn chơi, hình từng đơn vị; phần ghi đề xuất là chưa làm, chưa chốt.'],
+    ['sa-ban-trong-game.html', 'Sa bàn thử màn 1 đến 4', 'dung', 'Ảnh chụp bản thử sa bàn 2.5D cho màn 1 đến 4 trên nhánh riêng, không gộp code vào game chính; điều rút ra để so với sa bàn có sẵn (D-246).'],
     ['quy-chuan-art.html', 'Quy chuẩn art', 'dung', 'Quy chuẩn và prompt chuẩn để tạo hình bằng AI cho đồng nhất: quân, tư thế, nhà, ô địa hình, giao diện (D-215).'],
     ['hinh-anh-vung-1.html', 'Hình ảnh vùng 1', 'dung', 'Hướng đã chốt (D-190): phòng, sàn, đồ đạc, ánh sáng của 10 màn, hình nhà và quân; có bản thử trong game (I-741 đến I-747).'],
     ['hinh-anh-game.html', 'Kho hình trong game', 'dung', 'Mọi file hình của dự án chia 5 nhóm: vật phẩm, đơn vị, khối môi trường, app, khác; sinh bằng tools/gen-hinh-anh-game.js.'],
@@ -91,6 +92,7 @@ const MD = {
   'art/prompt-hinh-quan.md': 'prompt-hinh-quan.html',
   'art/hinh-anh-vung-1.md': 'hinh-anh-vung-1.html',
   'art/thiet-ke-art.md': 'thiet-ke-art.html',
+  'art/sa-ban-trong-game.md': 'sa-ban-trong-game.html',
   'art/quy-chuan-art.md': 'quy-chuan-art.html',
   'art/cong-cu-art.md': 'cong-cu-art.html',
   'art/so-do-man-hinh.md': 'so-do-man-hinh.html',
