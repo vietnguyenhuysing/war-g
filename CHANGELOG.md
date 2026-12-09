@@ -4,6 +4,11 @@ Những gì đã làm xong và đã chốt, theo ngày, mới nhất ở trên. 
 
 Cách ghi: mỗi lần làm xong hoặc chốt một việc thì thêm dòng vào ngày hôm đó, trong cùng commit với việc đó (quy tắc ở CLAUDE.md). Mỗi ngày chia nhóm: **Luật chơi**, **Màn chơi**, **Máy đánh**, **Giao diện**, **Hình ảnh**, **Công cụ**, **Tài liệu**; nhóm nào không có thì bỏ.
 
+## 2026-12-09
+
+**Hình ảnh**
+- Thử bản 3 của bộ nhà lính ba phe thay bản đầu: trụ sở mái vòm trắng vương miện vàng, doanh trại lớn, trạm tiền đồn nhỏ, trạm nhiên liệu; vẫn ba hình theo chủ (D-269, I-930).
+
 ## 2026-12-08
 
 **Luật chơi**

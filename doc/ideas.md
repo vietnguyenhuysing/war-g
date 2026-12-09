@@ -1166,3 +1166,4 @@ Tài liệu nhiều lên, sắp không biết thông tin nằm ở trang nào.
 | I-927 | 2026-12-08 | Quân đứng cạnh nhà thì vẽ dưới nhà; chỉ quân đứng trên nhà mới đè lên | đã làm (D-266) | |
 | I-928 | 2026-12-08 | Chỉnh lại các màn: mỗi bên chỉ một trụ sở chính, các căn hình trụ sở khác đổi thành doanh trại lớn | đã làm (D-267) | |
 | I-929 | 2026-12-08 | Giảm bước đi của sóc (9 xuống 7) và chim sẻ (8 xuống 6): chim sẻ đi 8 ô rồi đánh thêm 1 ô thì vùng nguy hiểm vươn 9 ô, gần kín bàn cờ | đã làm (D-268) | Chủ dự án chốt số |
+| I-930 | 2026-12-09 | Thử bản 3 của bộ nhà lính ba phe thay bản đầu | đã làm (D-269) | Đang thử |
