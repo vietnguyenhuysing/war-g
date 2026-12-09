@@ -477,12 +477,11 @@ const SC = { canvas: 0xfaf4e6, card: 0xfffdf8, muted: 0xede4d2, locked: 0xf1e8d6
 const SCS = { sub: '#6e5d4f', mute: '#8b7a68', pos: '#15803d', neg: '#b45309', danger: '#dc2626', off: '#9a8a78' };
 /** Chữ số đều nét (thay cho tabular-nums, canvas không có): dùng cho số sao, đếm lần nâng, chỉ số. */
 const MONO = 'ui-monospace, Consolas, "Courier New", monospace';
-/** Tên file icon (art/ui/<tên>.svg) và hình quân (art/ui/u-<tên>.svg) của gói thiết kế; nạp ở LobbyScene.preload. */
+/** Tên file icon (art/ui/<tên>.svg) của gói thiết kế; nạp ở LobbyScene.preload. */
 export const UI_ICONS = ['bolt', 'coin', 'eye', 'fuel', 'heart', 'home', 'leaf', 'lock', 'map', 'paw', 'quest', 'reset', 'shield', 'shop', 'speed', 'sprout', 'star', 'star-o', 'sword'];
-export const UI_UNITS = ['bo-binh-kien', 'xe-jeep-cho', 'xe-tang-meo', 'truc-thang-vet', 'may-bay-bo-cau'];
 /** Thẻ nhóm: hình, có nằm trong ô pastel không (lương thực, xăng, kỹ năng), màu ô. */
 const GROUP_ICON: Record<string, [string, boolean, number]> = {
-  'Bộ binh': ['bo-binh-kien', true, 0], 'Xe jeep': ['xe-jeep-cho', true, 0], 'Xe tăng': ['xe-tang-meo', true, 0], 'Trực thăng': ['truc-thang-vet', true, 0], 'Máy bay': ['may-bay-bo-cau', true, 0],
+  'Bộ binh': ['kien', true, 0], 'Xe jeep': ['cho', true, 0], 'Xe tăng': ['meo', true, 0], 'Trực thăng': ['vet', true, 0], 'Máy bay': ['bo-cau', true, 0], // hình đại diện của quân (cùng hình ở thẻ Đội nhà)
   'Lương thực': ['sprout', false, 0xdcfce7], 'Xăng': ['fuel', false, 0xffedd5], 'Kỹ năng': ['bolt', false, 0xf3e8ff],
 };
 
@@ -589,7 +588,8 @@ function drawStarBoard(l: LobbyScene) {
       else sbox(l, x, ty, tw, th, 18, SC.card, 0xe4d8c3, 2, SC.lip, 3);
       const [name, isUnit, soft] = GROUP_ICON[k], cy = ty + 14 + isz / 2;
       if (soft) { sbox(l, x + tw / 2 - isz / 2, cy - isz / 2, isz, isz, 14, soft, soft, 0, 0, 0); ico(l, name, x + tw / 2, cy, isz * 0.6); }
-      else ico(l, name, x + tw / 2, cy, isz, isUnit);
+      else if (isUnit) l.layer.add(l.unitImage(name, x + tw / 2, cy, isz + 8));
+      else ico(l, name, x + tw / 2, cy, isz);
       const ly = ty + 14 + isz + 8;
       T(l, x + tw / 2, ly, k, 22, INK_S, true).setOrigin(0.5, 0);
       T(l, x + tw / 2, ly + 28, st.max ? `${st.done}/${st.max}` : '0', 18, SCS.mute, false, { fontFamily: MONO }).setOrigin(0.5, 0);
