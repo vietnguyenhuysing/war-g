@@ -84,12 +84,27 @@ export function applyBoost(s: Species, b: Boost, skills: readonly string[] = [])
   return { ...s, mauCon: total / s.con, cong: r3(s.cong * (1 + (b.cong[k] ?? 0))), thu: s.thu + (b.thu[k] ?? 0), gia, giaGoc: s.gia, buoc, phan };
 }
 
+/** Phần cộng của quân địch ở cấp cap (D-082, D-108): máu và Công mỗi cá thể cộng RULES.capDichPhan mỗi cấp trên 1; Thủ, giá, bước không đổi. Cấp 1 là số gốc. */
+export function capDichPhanTram(cap: number): number { return Math.max(0, Math.round(cap) - 1) * RULES.capDichPhan; }
+export function applyCapDich(s: Species, cap: number): Species {
+  const p = capDichPhanTram(cap);
+  if (!p) return s;
+  const total = Math.round(s.con * s.mauCon * (1 + p));
+  return { ...s, mauCon: total / s.con, cong: Math.round(s.cong * (1 + p) * 1000) / 1000 };
+}
+
 let BOOSTED: Map<string, Species> | null = null;
-/** Bật phần cộng cho phe Trong nhà (null là gốc). Gọi khi dựng ván mới hoặc mở ván lưu; mọi chỗ đọc loài qua speciesById đều thấy số đã cộng. */
-export function setBoost(b: Boost | null | undefined, skills: readonly string[] = []) {
+/**
+ * Bật phần cộng cho phe Trong nhà (null là gốc) và cấp của quân địch (cấp 1 hoặc bỏ trống là gốc, D-082).
+ * Gọi khi dựng ván mới hoặc mở ván lưu; mọi chỗ đọc loài qua speciesById đều thấy số đã cộng.
+ */
+export function setBoost(b: Boost | null | undefined, skills: readonly string[] = [], capDich = 1) {
   const sk = skills.filter(x => x === 'cho-kheo' || x === 'can-tra'); // kỹ năng đổi chỉ số loài
-  if (boostEmpty(b) && !sk.length) { BOOSTED = null; return; }
-  BOOSTED = new Map(SPECIES.filter(s => s.side === 'trong-nha' && !s.boss).map(s => [s.id, applyBoost(s, b ?? emptyBoost(), sk)]));
+  const dich = capDichPhanTram(capDich) > 0;
+  if (boostEmpty(b) && !sk.length && !dich) { BOOSTED = null; return; }
+  const mine = SPECIES.filter(s => s.side === 'trong-nha' && !s.boss).map((s): [string, Species] => [s.id, applyBoost(s, b ?? emptyBoost(), sk)]);
+  const foes = dich ? SPECIES.filter(s => s.side === 'ngoai-vuon' && !s.boss).map((s): [string, Species] => [s.id, applyCapDich(s, capDich)]) : [];
+  BOOSTED = new Map([...mine, ...foes]);
 }
 export const speciesById = (id: string): Species => {
   const s = BOOSTED?.get(id) ?? SPECIES.find(x => x.id === id);
@@ -119,6 +134,7 @@ export const BUILDING: Record<BuildingKind, BuildingDef> = {
 };
 
 export const RULES = {
+  capDichPhan: 0.03, // mỗi cấp trên 1 cộng chừng này phần máu và Công mỗi cá thể cho quân địch (D-082, D-108); trùm có bộ số đặt tay nên không cộng
   thuMax: 60, // D-050
   neMax: 40, // D-050, D-019
   khoXangMax: 300, // kho xăng chung (cong-trinh.md phần 3, số đề xuất)

@@ -186,8 +186,8 @@ bar.addEventListener('mouseleave',function(){show(home);});
 var c=bar.querySelector('.dl-tabs button.cur');if(c){var t=c.parentNode;t.scrollLeft=Math.max(0,c.offsetLeft-t.offsetLeft-24);}})();</script><div class="dl-st st-dung"><b>Đang dùng</b><span>Mục tiêu tỉ lệ thắng, hoà, độ dài ván của bản Thường, Khó, Siêu khó và kết quả giả lập từng màn (D-186, D-195). Đã chốt gì và tìm ở đâu: <a href="tong-quan.html">Tổng quan</a>.</span></div><!--/dl-nav-->
 <main>
 <h1>Độ khó từng màn</h1>
-<details class="toc" open><summary>Các phần trong trang</summary><ul><li class="l2"><a href="#cach-do">Cách đo</a></li><li class="l2"><a href="#cach-chinh-mot-ban-lech-muc-tieu">Cách chỉnh một bản lệch mục tiêu</a></li><li class="l2"><a href="#thiet-ke-ban-kho-sieu-kho-man-6-den-9-ban-dau-d-188">Thiết kế bản Khó, Siêu khó màn 6 đến 9 (bản đầu, D-188)</a></li><li class="l2"><a href="#ket-qua">Kết quả</a></li></ul></details>
-
+<details class="toc" open><summary>Các phần trong trang</summary><ul><li class="l2"><a href="#cach-do">Cách đo</a></li><li class="l2"><a href="#cach-chinh-mot-ban-lech-muc-tieu">Cách chỉnh một bản lệch mục tiêu</a></li><li class="l2"><a href="#thiet-ke-ban-kho-sieu-kho-man-6-den-9-ban-dau-d-188">Thiết kế bản Khó, Siêu khó màn 6 đến 9 (bản đầu, D-188)</a></li><li class="l2"><a href="#cap-dich-d-270">Cấp địch (D-270)</a></li><li class="l2"><a href="#ket-qua">Kết quả</a></li></ul></details>
+<div class="filter"><input id="q" type="search" placeholder="Tìm trong các bảng (gõ không dấu cũng được)" autocomplete="off"><span class="n" id="n"></span></div>
 <p>Mục tiêu của từng bản: tỉ lệ thắng (<a class="code" href="decisions.html#D-186">D-186</a>), hoà và độ dài ván (<a class="code" href="decisions.html#D-195">D-195</a>), cho người chơi nâng cấp vừa phải theo tiến độ, tức là vừa tới màn đã vào chơi bản khó ngay:</p>
 <div class="tw wide"><table><thead><tr><th>Bản</th><th>Thắng khoảng</th><th>Khoảng chấp nhận</th><th>Hoà tối đa</th><th>Ván thắng tối đa</th></tr></thead><tbody>
 <tr><td>Thường</td><td>90%</td><td>85 đến 95%</td><td>10%</td><td>20 vòng</td></tr>
@@ -200,7 +200,7 @@ var c=bar.querySelector('.dl-tabs button.cur');if(c){var t=c.parentNode;t.scroll
 <p>Cột <strong>Vòng ngã ngũ</strong> (<a class="code" href="decisions.html#D-196">D-196</a>) chỉ để đọc: vòng đầu tiên bên mình giữ từ 3/4 số nhà trở lên, trung bình trên các ván thắng. Lấy Vòng khi thắng trừ Vòng ngã ngũ là ra <strong>đuôi ván</strong>, tức phần đã thắng thế mà còn phải đánh nốt. Ván dài mà ngã ngũ muộn là hai bên giằng co, nên chỉnh bản đồ hoặc mức máy. Ván dài mà ngã ngũ sớm là đuôi ván dài (<a class="code" href="ideas.html#I-764">I-764</a>). Màn thủ, màn câu đố ít khi tới 3/4 số nhà nên để trống.</p>
 <p>Người chơi cày nhiều (nâng cấp mạnh) thì bản Khó dễ như bản Thường: như vậy là đúng ý, không cần chỉnh.</p>
 <h2 id="cach-do"><a class="anchor" href="#cach-do">#</a>Cách đo</h2>
-<ul><li>Máy chơi thay người chơi với kiểu &quot;người chơi chuẩn&quot;: chưa nâng cấp, mỗi lượt gọi tối đa 1 quân, không giới hạn tổng số quân. Từ khi thắng thế (giữ từ 3/4 số nhà) thì gọi thả cửa, như người thật dồn quân kết thúc ván (<a class="code" href="decisions.html#D-197">D-197</a>). Kiểu này giống người vừa tới màn; thử kiểu gọi 2 quân mỗi lượt thì màn 2, 4 đều thắng 100%, không phân biệt được màn dễ màn khó.</li><li>Máy địch chơi đúng như trong game: theo mức máy và chỉnh tay của từng bản đồ (<a class="code" href="decisions.html#D-187">D-187</a>), cột &quot;Mức máy&quot; trong bảng.</li><li>Bản Khó, Siêu khó chưa vẽ bản đồ riêng thì đo trên bản tạm (bản đồ thường, mức máy cao hơn).</li><li>Đây là ước lượng: người thật chơi khác máy. Bản nào lệch mục tiêu thì chơi thử để xác nhận trước khi sửa.</li><li>Số vòng là của máy chơi thay, người thật có thể nhanh hơn, nên &quot;dài quá&quot; cần chơi thử để xác nhận.</li><li>Chạy lại: trong thư mục game, <code>npm run do-kho</code> (cả vùng 1) hoặc <code>npm run do-kho -- 4 5</code> (vài màn), rồi chạy <code>node tools/gen-doc-html.js</code> ở thư mục gốc.</li></ul>
+<ul><li>Máy chơi thay người chơi với kiểu &quot;người chơi chuẩn&quot;: nâng cấp vừa phải, tức quân mình cộng máu và Công đúng bằng phần cấp địch của bản (<a class="code" href="decisions.html#D-270">D-270</a>; bản Thường địch cấp 1 nên là chưa nâng cấp), mỗi lượt gọi tối đa 1 quân, không giới hạn tổng số quân. Từ khi thắng thế (giữ từ 3/4 số nhà) thì gọi thả cửa, như người thật dồn quân kết thúc ván (<a class="code" href="decisions.html#D-197">D-197</a>). Kiểu này giống người vừa tới màn; thử kiểu gọi 2 quân mỗi lượt thì màn 2, 4 đều thắng 100%, không phân biệt được màn dễ màn khó.</li><li>Máy địch chơi đúng như trong game: theo mức máy và chỉnh tay của từng bản đồ (<a class="code" href="decisions.html#D-187">D-187</a>), cột &quot;Mức máy&quot; trong bảng.</li><li>Bản Khó, Siêu khó chưa vẽ bản đồ riêng thì đo trên bản tạm (bản đồ thường, mức máy cao hơn).</li><li>Đây là ước lượng: người thật chơi khác máy. Bản nào lệch mục tiêu thì chơi thử để xác nhận trước khi sửa.</li><li>Số vòng là của máy chơi thay, người thật có thể nhanh hơn, nên &quot;dài quá&quot; cần chơi thử để xác nhận.</li><li>Chạy lại: trong thư mục game, <code>npm run do-kho</code> (cả vùng 1) hoặc <code>npm run do-kho -- 4 5</code> (vài màn), rồi chạy <code>node tools/gen-doc-html.js</code> ở thư mục gốc.</li></ul>
 <h2 id="cach-chinh-mot-ban-lech-muc-tieu"><a class="anchor" href="#cach-chinh-mot-ban-lech-muc-tieu">#</a>Cách chỉnh một bản lệch mục tiêu</h2>
 <p>Hai cách, nên làm theo thứ tự:</p>
 <ol><li><strong>Bản đồ</strong> (bạn vẽ): nhà, quân địch đóng ở đâu, quân dự bị ra lúc nào. Đây là cái làm các bản khác nhau thật sự.</li><li><strong>Mức máy</strong> (<a class="code" href="decisions.html#D-187">D-187</a>, trong công cụ vẽ, mục Mức máy và Chỉnh tay): máy gọi quân nhiều hay ít. Để tinh chỉnh tỉ lệ thắng.</li><li><strong>Cách đánh</strong> (<a class="code" href="decisions.html#D-198">D-198</a>, <a class="code" href="decisions.html#D-200">D-200</a>, mục Cách đánh trong công cụ vẽ): Thường từ màn 4 cận thị; Khó dồn đòn; Siêu khó dồn đòn, nhử, đoán nước, bao vây, đổi quân. Tắt bớt một cách đánh là núm chỉnh nhỏ hơn mức máy: Siêu khó màn 4 tắt đoán nước thì thắng 27% thành 47%, còn bớt một con đông hơn thì nhảy lên 97%. Chi tiết ở trang <a href="may-danh.html">Máy đánh</a>.</li></ol>
@@ -237,36 +237,83 @@ var c=bar.querySelector('.dl-tabs button.cur');if(c){var t=c.parentNode;t.scroll
 </tbody></table></div>
 <p>Đo được:</p>
 <ul><li>Màn 6, 9: bảng độ khó (bảng dưới).</li><li>Màn 7: bộ giải câu đố (<code>npx vite-node scripts/giai-man-7.ts -- 20 40 8 --ban=kho</code>; thêm <code>--luot=6</code> để thử giới hạn lượt khác, <code>--them=gau-meo@5,9</code> để thử thêm quân), chơi như người giỏi. Từ <a class="code" href="decisions.html#D-207">D-207</a> (mọi quân đi thêm 1 ô): Thường 7 lượt thắng 90%, Khó 6 lượt 60%, Siêu khó 7 lượt 35%. Trước đó (8 lượt): 17/20, 7/10, khoảng 5/9. Máy chơi thay của bảng dưới chơi câu đố kém hơn bộ giải nhiều.</li><li>Màn 8: chưa đo được, máy chơi thay không biết chở quân (ván nào cũng hoà). Cần chơi thử.</li><li>Màn 9: khúc mắc (ngỗng) gần như không làm máy chơi thay thua thêm, nên độ khó màn 9 hiện chủ yếu nhờ số máy. Cần chơi thử xem người thật có thấy khác không.</li></ul>
+<h2 id="cap-dich-d-270"><a class="anchor" href="#cap-dich-d-270">#</a>Cấp địch (<a class="code" href="decisions.html#D-270">D-270</a>)</h2>
+<p>Từ ngày 2026-12-09 quân địch có cấp: vùng 1 Thường cấp 1, Khó cấp 3 (+6% máu và Công), Siêu khó cấp 5 (+12%). Tỉ lệ thắng của máy chơi thay (40 ván, màn 4 đến 10) theo ba kiểu đo:</p>
+<div class="tw wide"><table><thead><tr><th>Màn</th><th>Bản</th><th>Cấp địch</th><th>Không có cấp địch</th><th>Người chơi chuẩn của bản</th><th>Chưa nâng cấp gì</th></tr></thead><tbody>
+<tr><td>4</td><td>Thường</td><td>1</td><td>90%</td><td>90%</td><td>90%</td></tr>
+<tr><td>4</td><td>Khó</td><td>3</td><td>98%</td><td>100%</td><td>53%</td></tr>
+<tr><td>4</td><td>Siêu khó</td><td>5</td><td>40%</td><td>53%</td><td>0%</td></tr>
+<tr><td>5</td><td>Thường</td><td>1</td><td>100%</td><td>100%</td><td>100%</td></tr>
+<tr><td>5</td><td>Khó</td><td>3</td><td>63%</td><td>55%</td><td>10%</td></tr>
+<tr><td>5</td><td>Siêu khó</td><td>5</td><td>33%</td><td>33%</td><td>0%</td></tr>
+<tr><td>6</td><td>Thường</td><td>1</td><td>95%</td><td>95%</td><td>95%</td></tr>
+<tr><td>6</td><td>Khó</td><td>3</td><td>88%</td><td>83%</td><td>78%</td></tr>
+<tr><td>6</td><td>Siêu khó</td><td>5</td><td>63%</td><td>63%</td><td>20%</td></tr>
+<tr><td>7</td><td>Thường</td><td>1</td><td>63%</td><td>63%</td><td>63%</td></tr>
+<tr><td>7</td><td>Khó</td><td>3</td><td>0%</td><td>3%</td><td>3%</td></tr>
+<tr><td>7</td><td>Siêu khó</td><td>5</td><td>3%</td><td>0%</td><td>0%</td></tr>
+<tr><td>8</td><td>Thường</td><td>1</td><td>100%</td><td>100%</td><td>100%</td></tr>
+<tr><td>8</td><td>Khó</td><td>3</td><td>100%</td><td>100%</td><td>98%</td></tr>
+<tr><td>8</td><td>Siêu khó</td><td>5</td><td>98%</td><td>100%</td><td>98%</td></tr>
+<tr><td>9</td><td>Thường</td><td>1</td><td>100%</td><td>100%</td><td>100%</td></tr>
+<tr><td>9</td><td>Khó</td><td>3</td><td>80%</td><td>78%</td><td>50%</td></tr>
+<tr><td>9</td><td>Siêu khó</td><td>5</td><td>75%</td><td>73%</td><td>13%</td></tr>
+<tr><td>10</td><td>Thường</td><td>1</td><td>98%</td><td>98%</td><td>98%</td></tr>
+<tr><td>10</td><td>Khó</td><td>3</td><td>55%</td><td>43%</td><td>18%</td></tr>
+<tr><td>10</td><td>Siêu khó</td><td>5</td><td>18%</td><td>15%</td><td>3%</td></tr>
+</tbody></table></div>
+<p>Cách đọc:</p>
+<ul><li><strong>Cột &quot;Người chơi chuẩn của bản&quot;</strong> là bảng kết quả ở dưới. Gần như bằng cột &quot;Không có cấp địch&quot; (lệch trong khoảng nhiễu của 40 ván, khoảng ±13%): hai bên cùng +x% thì cân bằng đã chỉnh vẫn đúng.</li><li><strong>Cột &quot;Chưa nâng cấp gì&quot;</strong> cho thấy sức nặng của cấp địch: bản Khó và Siêu khó khó hẳn lên, bản Thường giữ nguyên. Bản Khó là chỗ người chơi bắt đầu cần nâng cấp.</li><li>Số của máy chơi thay, người thật nâng cấp không đều giữa các binh chủng nên kết quả sẽ khác; cần chơi thử để xem Khó cấp 3 có công bằng với người vừa thắng Thường không (giá lên cấp binh chủng đã gấp ba, <a class="code" href="decisions.html#D-239">D-239</a>).</li><li>Chạy lại: <code>npm run do-kho -- 4 5 --nguoi=thieu</code> (chưa nâng cấp), <code>npm run do-kho -- 4 5 --cap=1</code> (như chưa có cấp địch); cả hai chỉ in ra, không ghi vào trang.</li></ul>
 <h2 id="ket-qua"><a class="anchor" href="#ket-qua">#</a>Kết quả</h2>
-<p>Lần chạy gần nhất: 2026-12-08, 40 ván mỗi bản. <strong>4/23 bản đạt mục tiêu.</strong></p>
+<p>Lần chạy gần nhất: 2026-12-09, 40 ván mỗi bản. <strong>2/23 bản đạt mục tiêu.</strong></p>
 <div class="tw wide"><table><thead><tr><th>Màn</th><th>Bản</th><th>Bản đồ</th><th>Mức máy</th><th>Thắng</th><th>Thua</th><th>Hoà (hết lượt)</th><th>Vòng ngã ngũ</th><th>Vòng khi thắng</th><th>Đạt</th></tr></thead><tbody>
-<tr><td>2</td><td>Thường</td><td>bản đồ thường</td><td>1</td><td>100%</td><td>0%</td><td>0%</td><td>8.8</td><td>18.4</td><td>✗ dễ quá</td></tr>
-<tr><td>3</td><td>Thường</td><td>bản đồ thường</td><td>1</td><td>100%</td><td>0%</td><td>0%</td><td>6.2</td><td>15.1</td><td>✗ dễ quá</td></tr>
-<tr><td>4</td><td>Thường</td><td>bản đồ thường</td><td>2</td><td>90%</td><td>0%</td><td>10%</td><td>15.6</td><td>30.9</td><td>✗ dài quá</td></tr>
-<tr><td>4</td><td>Khó</td><td>bản đồ riêng</td><td>2</td><td>100%</td><td>0%</td><td>0%</td><td>18.9</td><td>35.5</td><td>✗ dễ quá, dài quá</td></tr>
-<tr><td>4</td><td>Siêu khó</td><td>bản đồ riêng</td><td>2</td><td>85%</td><td>0%</td><td>15%</td><td>38.3</td><td>43.5</td><td>✗ dễ quá, hoà nhiều, dài quá</td></tr>
-<tr><td>5</td><td>Thường</td><td>bản đồ thường</td><td>2</td><td>95%</td><td>0%</td><td>5%</td><td>11.2</td><td>18.5</td><td>✓</td></tr>
-<tr><td>5</td><td>Khó</td><td>bản đồ riêng</td><td>3</td><td>100%</td><td>0%</td><td>0%</td><td>10.7</td><td>17.3</td><td>✗ dễ quá</td></tr>
-<tr><td>5</td><td>Siêu khó</td><td>bản đồ riêng</td><td>3</td><td>60%</td><td>0%</td><td>40%</td><td>21.1</td><td>27.4</td><td>✗ hoà nhiều</td></tr>
+<tr><td>2</td><td>Thường</td><td>bản đồ thường</td><td>1</td><td>48%</td><td>43%</td><td>10%</td><td>11.2</td><td>17.9</td><td>✗ khó quá</td></tr>
+<tr><td>3</td><td>Thường</td><td>bản đồ thường</td><td>1</td><td>70%</td><td>15%</td><td>15%</td><td>20.2</td><td>31.4</td><td>✗ khó quá, hoà nhiều, dài quá</td></tr>
+<tr><td>4</td><td>Thường</td><td>bản đồ thường</td><td>2</td><td>90%</td><td>0%</td><td>10%</td><td>17.9</td><td>25.0</td><td>✗ dài quá</td></tr>
+<tr><td>4</td><td>Khó</td><td>bản đồ riêng</td><td>2</td><td>100%</td><td>0%</td><td>0%</td><td>23.7</td><td>28.6</td><td>✗ dễ quá, dài quá</td></tr>
+<tr><td>4</td><td>Siêu khó</td><td>bản đồ riêng</td><td>2</td><td>53%</td><td>20%</td><td>28%</td><td>34.7</td><td>39.6</td><td>✗ hoà nhiều, dài quá</td></tr>
+<tr><td>5</td><td>Thường</td><td>bản đồ thường</td><td>2</td><td>100%</td><td>0%</td><td>0%</td><td>9.9</td><td>20.5</td><td>✗ dễ quá, dài quá</td></tr>
+<tr><td>5</td><td>Khó</td><td>bản đồ riêng</td><td>3</td><td>55%</td><td>0%</td><td>45%</td><td>17.2</td><td>24.2</td><td>✗ khó quá, hoà nhiều</td></tr>
+<tr><td>5</td><td>Siêu khó</td><td>bản đồ riêng</td><td>3</td><td>33%</td><td>38%</td><td>30%</td><td>20.7</td><td>23.4</td><td>✗ khó quá, hoà nhiều</td></tr>
 <tr><td>6</td><td>Thường</td><td>bản đồ thường</td><td>1</td><td>95%</td><td>5%</td><td>0%</td><td class="c-none">–</td><td>11.0</td><td>✓</td></tr>
-<tr><td>6</td><td>Khó</td><td>bản đồ riêng</td><td>1</td><td>75%</td><td>25%</td><td>0%</td><td class="c-none">–</td><td>11.0</td><td>✓</td></tr>
-<tr><td>6</td><td>Siêu khó</td><td>bản đồ riêng</td><td>1</td><td>55%</td><td>45%</td><td>0%</td><td class="c-none">–</td><td>13.0</td><td>✓</td></tr>
-<tr><td>7</td><td>Thường</td><td>bản đồ thường</td><td>3</td><td>30%</td><td>70%</td><td>0%</td><td class="c-none">–</td><td>6.8</td><td>✗ khó quá</td></tr>
-<tr><td>7</td><td>Khó</td><td>bản đồ riêng</td><td>3</td><td>15%</td><td>85%</td><td>0%</td><td class="c-none">–</td><td>5.0</td><td>✗ khó quá</td></tr>
+<tr><td>6</td><td>Khó</td><td>bản đồ riêng</td><td>1</td><td>83%</td><td>18%</td><td>0%</td><td class="c-none">–</td><td>11.0</td><td>✓</td></tr>
+<tr><td>6</td><td>Siêu khó</td><td>bản đồ riêng</td><td>1</td><td>63%</td><td>38%</td><td>0%</td><td class="c-none">–</td><td>13.0</td><td>✗ dễ quá</td></tr>
+<tr><td>7</td><td>Thường</td><td>bản đồ thường</td><td>3</td><td>63%</td><td>38%</td><td>0%</td><td class="c-none">–</td><td>5.8</td><td>✗ khó quá</td></tr>
+<tr><td>7</td><td>Khó</td><td>bản đồ riêng</td><td>3</td><td>3%</td><td>98%</td><td>0%</td><td class="c-none">–</td><td>5.0</td><td>✗ khó quá</td></tr>
 <tr><td>7</td><td>Siêu khó</td><td>bản đồ riêng</td><td>3</td><td>0%</td><td>100%</td><td>0%</td><td class="c-none">–</td><td class="c-none">–</td><td>✗ khó quá</td></tr>
-<tr><td>8</td><td>Thường</td><td>bản đồ thường</td><td>1</td><td>100%</td><td>0%</td><td>0%</td><td>23.9</td><td>28.9</td><td>✗ dễ quá, dài quá</td></tr>
-<tr><td>8</td><td>Khó</td><td>bản đồ riêng</td><td>2</td><td>100%</td><td>0%</td><td>0%</td><td>28.9</td><td>33.2</td><td>✗ dễ quá, dài quá</td></tr>
-<tr><td>8</td><td>Siêu khó</td><td>bản đồ riêng</td><td>2</td><td>100%</td><td>0%</td><td>0%</td><td>25.1</td><td>28.0</td><td>✗ dễ quá</td></tr>
-<tr><td>9</td><td>Thường</td><td>bản đồ thường</td><td>3</td><td>90%</td><td>5%</td><td>5%</td><td>12.3</td><td>20.3</td><td>✗ dài quá</td></tr>
-<tr><td>9</td><td>Khó</td><td>bản đồ riêng</td><td>2</td><td>85%</td><td>0%</td><td>15%</td><td>20.4</td><td>31.0</td><td>✗ hoà nhiều, dài quá</td></tr>
-<tr><td>9</td><td>Siêu khó</td><td>bản đồ riêng</td><td>3</td><td>35%</td><td>65%</td><td>0%</td><td>12.3</td><td>25.6</td><td>✗ khó quá</td></tr>
-<tr><td>10</td><td>Thường</td><td>bản đồ thường</td><td>2</td><td>95%</td><td>0%</td><td>5%</td><td>29.5</td><td>31.9</td><td>✗ dài quá</td></tr>
-<tr><td>10</td><td>Khó</td><td>bản đồ riêng</td><td>2</td><td>60%</td><td>0%</td><td>40%</td><td>45.6</td><td>48.0</td><td>✗ khó quá, hoà nhiều, dài quá</td></tr>
-<tr><td>10</td><td>Siêu khó</td><td>bản đồ riêng</td><td>3</td><td>15%</td><td>0%</td><td>85%</td><td>25.5</td><td>43.3</td><td>✗ khó quá, hoà nhiều, dài quá</td></tr>
+<tr><td>8</td><td>Thường</td><td>bản đồ thường</td><td>1</td><td>100%</td><td>0%</td><td>0%</td><td>23.4</td><td>26.8</td><td>✗ dễ quá, dài quá</td></tr>
+<tr><td>8</td><td>Khó</td><td>bản đồ riêng</td><td>2</td><td>100%</td><td>0%</td><td>0%</td><td>29.9</td><td>32.8</td><td>✗ dễ quá, dài quá</td></tr>
+<tr><td>8</td><td>Siêu khó</td><td>bản đồ riêng</td><td>2</td><td>100%</td><td>0%</td><td>0%</td><td>22.9</td><td>25.2</td><td>✗ dễ quá</td></tr>
+<tr><td>9</td><td>Thường</td><td>bản đồ thường</td><td>3</td><td>100%</td><td>0%</td><td>0%</td><td>15.7</td><td>22.5</td><td>✗ dễ quá, dài quá</td></tr>
+<tr><td>9</td><td>Khó</td><td>bản đồ riêng</td><td>2</td><td>78%</td><td>18%</td><td>5%</td><td>27.5</td><td>33.2</td><td>✗ dài quá</td></tr>
+<tr><td>9</td><td>Siêu khó</td><td>bản đồ riêng</td><td>3</td><td>73%</td><td>23%</td><td>5%</td><td>20.0</td><td>28.0</td><td>✗ dễ quá</td></tr>
+<tr><td>10</td><td>Thường</td><td>bản đồ thường</td><td>2</td><td>98%</td><td>0%</td><td>3%</td><td>32.2</td><td>37.6</td><td>✗ dễ quá, dài quá</td></tr>
+<tr><td>10</td><td>Khó</td><td>bản đồ riêng</td><td>2</td><td>43%</td><td>10%</td><td>48%</td><td>40.7</td><td>44.2</td><td>✗ khó quá, hoà nhiều, dài quá</td></tr>
+<tr><td>10</td><td>Siêu khó</td><td>bản đồ riêng</td><td>3</td><td>15%</td><td>15%</td><td>70%</td><td>50.2</td><td>57.5</td><td>✗ khó quá, hoà nhiều, dài quá</td></tr>
 </tbody></table></div>
 </main>
 <footer>Trang này sinh tự động từ doc/thiet-ke/do-kho.md. Nội dung chỉ sửa ở file gốc rồi chạy lại <code>node tools/gen-doc-html.js</code>.</footer>
-
+<script>
+(function(){
+  var box=document.getElementById('q');if(!box)return;
+  var sel=document.getElementById('st'),cnt=document.getElementById('n');
+  var rows=[].slice.call(document.querySelectorAll('main tbody tr'));
+  var norm=function(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase();};
+  var txt=rows.map(function(r){return norm(r.textContent);});
+  function run(){
+    var q=norm(box.value.trim()),s=sel?sel.value:'',n=0;
+    rows.forEach(function(r,i){
+      var ok=(!q||txt[i].indexOf(q)>=0)&&(!s||r.querySelector('.pill.'+s));
+      r.classList.toggle('hide',!ok);if(ok)n++;
+    });
+    document.querySelectorAll('main .tw').forEach(function(t){
+      t.classList.toggle('hide',!t.querySelector('tbody tr:not(.hide)'));
+    });
+    cnt.textContent=(q||s)?n+' dòng khớp':rows.length+' dòng';
+  }
+  box.addEventListener('input',run);if(sel)sel.addEventListener('change',run);run();
+})();
+</script>
 
 <!--dl-codes--><script>(function(){var cur="do-kho.html";
 var re=/\b([ID])-(\d{3})\b/g,skip={A:1,SCRIPT:1,STYLE:1,TEXTAREA:1,INPUT:1,SELECT:1,OPTION:1};

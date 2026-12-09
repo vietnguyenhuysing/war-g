@@ -6,16 +6,19 @@
 //   cd game && npm run do-kho -- 4 5 --muc=2    (thử mọi bản ở một mức máy (D-187), chỉ in ra, không ghi vào trang)
 //   cd game && npm run do-kho -- 4 5 --muc=2 --so=armyLead:2,buysPerTurn:1   (thử đổi số của mức đó, chỉ in ra)
 //   cd game && npm run do-kho -- 6 --tu=5        (thử cho máy chỉ gọi quân từ vòng 5, chỉ in ra)
-// Người chơi chuẩn: máy chơi thay người, chưa nâng cấp (người vừa tới màn), mỗi lượt gọi tối đa 1 quân, không giới hạn tổng số quân.
+//   cd game && npm run do-kho -- 4 5 --cap=1       (đo như chưa có cấp địch: mọi bản địch cấp 1, chỉ in ra)
+//   cd game && npm run do-kho -- 4 5 --nguoi=thieu  (người chơi chưa nâng cấp gì, đánh với địch có cấp, chỉ in ra)
+// Người chơi chuẩn: máy chơi thay người, nâng cấp vừa phải (D-186): quân mình được cộng máu và Công đúng bằng phần cấp địch của bản (D-082, D-108),
+// nên bản Thường (địch cấp 1) là không nâng cấp gì. Mỗi lượt gọi tối đa 1 quân, không giới hạn tổng số quân.
 // Từ khi đã thắng thế (giữ từ 3/4 số nhà) thì gọi thả cửa, như người thật dồn quân kết thúc ván (D-197).
 // (Thêm giới hạn "không đông hơn địch quá N con" thì hai bên máy ghìm nhau tới hết 99 vòng, không giống người thật.)
 // Đây là ước lượng: người thật chơi khác máy, nên số chính xác vẫn phải chơi thử.
 import fs from 'node:fs';
 import path from 'node:path';
 import { AI_CONFIG, runAiTurn, seeded } from '../src/core/ai';
-import { SPECIES } from '../src/core/data';
-import { STAGES, TIERS, TIER_NAME, Tier, hasTiers, isStandIn, newGame, stageTier } from '../src/core/maps';
-import { levelOf } from '../src/core/mapdef';
+import { SPECIES, capDichPhanTram, emptyBoost } from '../src/core/data';
+import { STAGES, TIERS, TIER_NAME, Tier, hasTiers, isStandIn, stageTier } from '../src/core/maps';
+import { capDichOf, levelOf, stateFromMap } from '../src/core/mapdef';
 
 /** Tỉ lệ thắng mục tiêu của từng bản (D-186), tính theo phần trăm. */
 export const TARGET: Record<Tier, { aim: number; lo: number; hi: number }> = {
@@ -44,6 +47,14 @@ if (buoc) for (const S of SPECIES) if (!S.boss && (!args.includes('--cham') || S
 const them = args.find(a => a.startsWith('--them='))?.slice(7);
 const bo = args.find(a => a.startsWith('--bo='))?.slice(5);
 const chiem = args.find(a => a.startsWith('--chiem='))?.slice(8);
+const nguoi = args.find(a => a.startsWith('--nguoi='))?.slice(8) ?? 'chuan'; // chuan: nâng cấp bằng phần địch cộng; thieu: chưa nâng cấp gì
+/** Người chơi nâng cấp vừa phải: máu và Công mọi binh chủng cộng đúng phần cấp địch của bản đồ (D-082, D-108). */
+const nguoiBoost = (cap: number) => {
+  const b = emptyBoost(), p = nguoi === 'thieu' ? 0 : capDichPhanTram(cap);
+  for (const k of ['Bộ binh', 'Xe jeep', 'Xe tăng', 'Trực thăng', 'Máy bay vận chuyển']) { b.mau[k] = p; b.cong[k] = p; }
+  return b;
+};
+const capGhi = args.find(a => a.startsWith('--cap='))?.slice(6); // thử: ép cấp địch của mọi bản đồ
 const only = args.filter(a => /^\d+$/.test(a)).map(Number);
 const stages = only.length ? only : [2, 3, 4, 5, 6, 7, 8, 9, 10];
 const BASE = { armyLead: AI_CONFIG.armyLead, buysPerTurn: AI_CONFIG.buysPerTurn };
@@ -56,7 +67,8 @@ for (const n of stages) {
     if (tier !== 'thuong' && !hasTiers(base)) continue;
     if (banOnly && tier !== banOnly) continue; // --ban=kho: chỉ đo một bản
     const m0 = stageTier(base, tier);
-    let m = muc ? { ...m0, aiLevel: muc, aiTune: undefined } : m0; // thử mức máy: bỏ chỉnh tay của bản đồ, để --so có tác dụng
+    const m1 = capGhi ? { ...m0, capDich: Number(capGhi) } : m0;
+    let m = muc ? { ...m1, aiLevel: muc, aiTune: undefined } : m1; // thử mức máy: bỏ chỉnh tay của bản đồ, để --so có tác dụng
     if (them) m = { ...m, units: [...m.units, ...them.split(";").map(t => { const [sp, xy] = t.split("@"); const [x, y] = xy.split(",").map(Number); return { sp, x, y }; })] }; // thử thêm quân: loài@x,y;...
     if (bo) m = { ...m, units: m.units.filter(u => !bo.split(";").includes(`${u.x},${u.y}`)) }; // thử bỏ quân ở ô: x,y;...
     if (chiem) m = { ...m, buildings: m.buildings.map(b => (chiem.split(";").includes(`${b.x},${b.y}`) ? { ...b, owner: "ngoai-vuon" as const } : b)) }; // thử cho địch giữ sẵn nhà ở ô: x,y;...
@@ -68,7 +80,7 @@ for (const n of stages) {
     let win = 0, lose = 0, draw = 0, winRounds = 0, decided = 0, decidedN = 0;
     const t0 = Date.now();
     for (let g = 0; g < van; g++) {
-      const s = newGame(m);
+      const s = stateFromMap(m, nguoiBoost(capDichOf(m)), []);
       const rng = seeded(5000 + g);
       let firm = 0; // vòng ngã ngũ (D-196, I-763): vòng đầu tiên bên mình giữ từ DECIDED_SHARE số nhà trở lên
       for (let i = 0; i < 2 * 120 && !s.winner; i++) {
@@ -93,11 +105,11 @@ for (const n of stages) {
     const firmAvg = decidedN && decidedN * 2 >= win ? (decided / decidedN).toFixed(1) : '-';
     const line = `| ${n} | ${TIER_NAME[tier]} | ${mapNote} | ${levelOf(m)} | ${w}% | ${pc(lose)}% | ${d}% | ${firmAvg} | ${win ? len.toFixed(1) : '-'} | ${miss.length ? `✗ ${verdict}` : '✓'} |`;
     rows.push({ key: `${n}|${tier}`, line });
-    console.log(`Màn ${n} ${TIER_NAME[tier]} (${mapNote}, mức máy ${levelOf(m)}): thắng ${w}%, thua ${pc(lose)}%, hoà ${d}%, ngã ngũ vòng ${firmAvg}, ván thắng ${win ? len.toFixed(1) : '-'} vòng, ${verdict} [${((Date.now() - t0) / 1000).toFixed(0)}s]`);
+    console.log(`Màn ${n} ${TIER_NAME[tier]} (${mapNote}, mức máy ${levelOf(m)}, địch cấp ${capDichOf(m)}): thắng ${w}%, thua ${pc(lose)}%, hoà ${d}%, ngã ngũ vòng ${firmAvg}, ván thắng ${win ? len.toFixed(1) : '-'} vòng, ${verdict} [${((Date.now() - t0) / 1000).toFixed(0)}s]`);
   }
 }
 
-if (muc || tu || buoc || them || bo || chiem) process.exit(0); // thử mức máy: không ghi vào trang
+if (muc || tu || buoc || them || bo || chiem || capGhi || nguoi === 'thieu') process.exit(0); // thử mức máy: không ghi vào trang
 // Ghi vào trang: chạy vài màn thì giữ dòng cũ của các màn khác
 const DOC = path.resolve(__dirname, '../../doc/thiet-ke/do-kho.md');
 const doc = fs.readFileSync(DOC, 'utf8').replace(/\r\n/g, '\n');

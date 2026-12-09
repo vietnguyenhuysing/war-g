@@ -48,6 +48,7 @@ export interface State {
   reserve?: Reserve[]; // quân chưa vào trận, xuất hiện từ vòng from (D-135, như sóc tới từ lượt 3 ở màn 3)
   rules?: MapRules; // luật thắng thua riêng của màn (D-146)
   mainAt?: Partial<Record<Side, { x: number; y: number }>>; // nhà chính của mỗi phe (D-248): chiếm được nhà chính của bên kia là thắng, mất nhà chính của mình là thua
+  capDich?: number; // cấp của quân địch lúc dựng ván (D-082, D-108); không ghi là cấp 1, số gốc
   boost?: Boost; // phần cộng cho phe Trong nhà lúc dựng ván: bảng sao (D-234) và cấp binh chủng (D-236); không ghi là gốc
   hatGiong?: number; // hạt giống đã nhận khi thắng ván này (D-236), ghi để không nhận hai lần
   theLuc?: number; // thể lực đã trả khi bắt đầu ván này với máy (D-090)

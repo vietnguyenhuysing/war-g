@@ -3,8 +3,8 @@
 // Giữa là thẻ giấy note màn sắp chơi (chạm mở bảng trước trận); đội mình đứng trên thảm (chạm thú hiện câu thoại tính cách), hai nút nổi quà và quảng cáo bên phải;
 // nút Chơi tiếp (xanh lá) hoặc Đánh tiếp (xanh lam khi có ván dở); dưới cùng là thanh tab Bầy thú, Đi, Nhiệm vụ, Shop.
 import Phaser from 'phaser';
-import { SIDE_NAME, Side, speciesById } from '../core/data';
-import { MapDef, rulesBrief } from '../core/mapdef';
+import { SIDE_NAME, Side, capDichPhanTram, speciesById } from '../core/data';
+import { MapDef, capDichOf, rulesBrief } from '../core/mapdef';
 import { STAGES, TIERS, TIER_NAME, Tier, baseOf, boostOpen, hasTiers, isStandIn, lastStage, newGame, rememberStage, stageTier, starText, starsOf, tierOf, tierOpen, totalStars, wonSet } from '../core/maps';
 import { buildingAt, canSee, sightOf } from '../core/rules';
 import { ART_FILES, UNIT_PNG, HOUSE_KEY, HOUSE_SETS, HOUSE_SET_NAME, ROOMS, TERRAIN_ART, lightOf, readHouseSet, roomName, roomOf } from './art';
@@ -487,7 +487,8 @@ export class LobbyScene extends Phaser.Scene {
 
     // Địch đang chờ xếp gọn một hàng ngang
     const ey = y;
-    const elbl = text(L, ey + 18, `Địch chờ · ${SIDE_NAME['ngoai-vuon']}:`, txt(23, '#3d7a37', true));
+    const cap = capDichOf(m); // địch có cấp (D-082): bản Khó, Siêu khó mạnh hơn bản Thường
+    const elbl = text(L, ey + 18, cap > 1 ? `Địch cấp ${cap} (+${Math.round(capDichPhanTram(cap) * 100)}%):` : `Địch chờ · ${SIDE_NAME['ngoai-vuon']}:`, txt(23, '#3d7a37', true));
     const enemies = this.kinds('ngoai-vuon', 5, m);
     const ex0 = L + elbl.width + 42, estep = Math.min(78, (IW - elbl.width - 42) / Math.max(1, enemies.length));
     enemies.forEach((id, i) => later.push(top => {

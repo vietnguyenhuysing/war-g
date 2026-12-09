@@ -243,7 +243,7 @@ export class BattleScene extends Phaser.Scene {
 
   loadGame(): State | null {
     const st = peekSave(BattleScene.startMap ?? DEFAULT_MAP);
-    setBoost(st?.boost, st?.skills); // ván lưu giữ nguyên phần cộng cấp chỉ huy lúc dựng (D-234); không có ván lưu thì newGame sẽ đặt
+    setBoost(st?.boost, st?.skills, st?.capDich); // ván lưu giữ nguyên phần cộng cấp chỉ huy lúc dựng (D-234); không có ván lưu thì newGame sẽ đặt
     if (st) st.fog = fogOf(BattleScene.startMap ?? DEFAULT_MAP); // sương mù là của bản đồ, không phải của ván: luôn theo bản đồ hiện tại (D-125)
     return st;
   }

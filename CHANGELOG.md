@@ -12,6 +12,15 @@ Cách ghi: mỗi lần làm xong hoặc chốt một việc thì thêm dòng và
 **Tài liệu**
 - Trang Sa bàn thử màn 1 đến 4: ảnh chụp bản thử sa bàn 2.5D trên nhánh riêng và điều rút ra (khối thấp hơn, mờ khối khi che quân, nhà giữ hình đồ trong nhà). Code của bản thử không gộp vì game chính đã có sa bàn (D-246, I-931).
 
+**Luật chơi**
+- Quân địch có cấp (D-270, I-720): +3% máu và Công mỗi cấp trên 1; vùng 1 Thường cấp 1, Khó cấp 3 (+6%), Siêu khó cấp 5 (+12%); màn 1 đến 3 và trùm không đổi. Người chưa nâng cấp thấy bản Khó, Siêu khó khó hẳn lên.
+
+**Giao diện**
+- Bảng trước trận ghi "Địch cấp N (+x%)" cạnh các loài địch (D-270).
+
+**Công cụ**
+- Công cụ vẽ bản đồ có ô "Cấp địch"; bảng độ khó đo người nâng cấp vừa phải, thêm cờ --nguoi=thieu và --cap=1 (D-270).
+
 
 ## 2026-12-08
 

@@ -22,6 +22,7 @@ export interface MapDef {
   fog?: boolean; // sương mù (I-669); không ghi thì theo fogDefault (D-125: không có)
   aiLevel?: 1 | 2 | 3; // mức máy (D-187): 1 giới hạn D-130, 2 nấc giữa, 3 hung hăng; không ghi thì theo levelDefault
   aiAggro?: boolean; // cách ghi cũ (D-180), thay bởi aiLevel: true là mức 3, false là mức 1
+  capDich?: number; // cấp của quân địch (D-082, D-108): ghi đè cấp theo bản độ khó và vùng (capDichDefault); không ghi thì theo mặc định
   aiTune?: AiTune; // chỉnh tay (D-187): số quân máy gọi mỗi lượt, số con máy được đông hơn người chơi; không ghi thì theo mức máy
   aiKhon?: Partial<AiKhon>; // cách đánh của máy (D-198, D-200): ghi đè từng hành vi; không ghi thì theo khonDefault
   rules?: MapRules; // luật thắng thua riêng của màn (D-146)
@@ -145,17 +146,35 @@ export const fogOf = (m: MapDef): boolean => m.fog ?? fogDefault(m);
 
 /** Máy đông quân hơn người chơi tối đa bao nhiêu con theo bản độ khó (D-230): Thường 2, Khó 4, Siêu khó 6. Thay cho số của mức máy (D-130, D-187); số quân gọi mỗi lượt vẫn theo mức máy. */
 export const ARMY_LEAD: Record<MapDef['variant'], number> = { de: 2, chung: 2, thuong: 2, kho: 4, 'sieu-kho': 6 };
+/**
+ * Cấp quân địch theo vùng (D-108; D-183 đổi tên bản): [Thường, Khó, Siêu khó]. Từ D-183 ba bản là Thường, Khó, Siêu khó (bỏ Dễ), nên ba cột lấy theo thứ tự
+ * Dễ, Thường, Khó của D-108. Mỗi cấp trên 1 cộng RULES.capDichPhan máu và Công. Vùng 1: 1, 3, 5 (0%, +6%, +12%). Số chỉnh được (D-032).
+ */
+export const CAP_DICH: Record<number, [number, number, number]> = {
+  1: [1, 3, 5], 2: [1, 3, 5], 3: [1, 3, 5], 4: [1, 3, 5], 5: [2, 4, 6], 6: [2, 4, 6], 7: [3, 5, 7], 8: [3, 5, 8], 9: [3, 5, 8], 10: [4, 6, 9],
+  11: [4, 7, 9], 12: [4, 7, 11], 13: [4, 7, 11], 14: [4, 8, 12], 15: [4, 8, 12], 16: [6, 10, 13], 17: [6, 10, 13], 18: [6, 10, 13], 19: [6, 11, 13], 20: [6, 11, 13],
+};
+/** Cấp quân địch của bản đồ: bản đồ ghi riêng thì theo bản đồ; màn làm quen (màn 1 đến 3 vùng 1, không có độ khó) và bản đồ chưa gán màn là cấp 1. */
+export function capDichOf(m: Pick<MapDef, 'region' | 'stage' | 'variant' | 'capDich'>): number {
+  if (m.capDich !== undefined) return Math.max(1, Math.round(m.capDich));
+  if (!m.stage || m.stage <= 3) return 1; // màn làm quen: một độ khó, địch số gốc (D-095)
+  const row = CAP_DICH[m.region ?? 1] ?? CAP_DICH[20];
+  return row[m.variant === 'kho' ? 1 : m.variant === 'sieu-kho' ? 2 : 0];
+}
+
 /** Bộ số gọi quân của bản đồ: giới hạn đông hơn theo bản độ khó, bản đồ ghi riêng trong chỉnh tay thì theo bản đồ. */
 export const tuneOf = (m: MapDef): AiTune => ({ armyLead: ARMY_LEAD[m.variant] ?? 2, ...m.aiTune });
 
 /** Dựng ván từ bản đồ. boost là phần cộng của cấp chỉ huy cho phe Trong nhà (D-234); bỏ trống là số gốc (bài thử, giả lập, công cụ vẽ). */
 export function stateFromMap(m: MapDef, boost?: Boost | null, skills: string[] = []): State {
-  setBoost(boost, skills); // luôn đặt lại, để ván trước còn nâng thì không rò sang ván này
+  const capDich = capDichOf(m);
+  setBoost(boost, skills, capDich); // luôn đặt lại, để ván trước còn nâng thì không rò sang ván này
   const s: State = {
     w: m.w, h: m.h, terrain: [], buildings: [], units: [],
     side: SIDES[0], round: 1, food: { ...m.startFood }, fuel: { ...m.startFuel },
     nextUid: 1, winner: null, log: [], turnLimit: m.turnLimit, canBuild: m.canBuild, aiBuy: m.aiBuy ?? true, aiLevel: levelOf(m), aiTune: tuneOf(m), ...(Object.values(khonOf(m)).some(Boolean) ? { aiKhon: khonOf(m) } : {}), fog: fogOf(m), name: m.name, ...(m.rules ? { rules: { ...m.rules } } : {}),
     ...(boost && !boostEmpty(boost) ? { boost } : {}),
+    ...(capDich > 1 ? { capDich } : {}), // cấp quân địch (D-082): ván lưu giữ nguyên số cũ
     ...(skills.length ? { skills: [...skills], skillUsed: [], region: m.region ?? 1 } : {}), // kỹ năng mang vào trận (D-235)
   };
   if (s.boost) { s.food['trong-nha'] += s.boost.food0; s.fuel['trong-nha'] += s.boost.fuel0; }

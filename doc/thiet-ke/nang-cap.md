@@ -434,7 +434,18 @@ Khoảng cách giữa người không cày và người cày nhiều tăng từ 
 - Bản Dễ cả game chỉ từ cấp 1 lên 6: cái khó của bản Dễ ở các vùng sau đến từ loài mới, luật vùng và đội hình, không từ cấp.
 - Giả định: hạt giống chia đều cho 4 binh chủng chiến đấu, sao nâng đều cả bảng. Người dồn cho 1, 2 binh chủng thì mạnh hơn ở các binh chủng đó.
 
-Trước khi vào màn, màn hình chuẩn bị hiện "Địch cấp 4, bầy của bạn: bộ binh 4, xe jeep 3, ..." và tô đỏ binh chủng đang thấp hơn, để người chơi biết nên cày gì.
+Trước khi vào màn, màn hình chuẩn bị hiện "Địch cấp 4, bầy của bạn: bộ binh 4, xe jeep 3, ..." và tô đỏ binh chủng đang thấp hơn, để người chơi biết nên cày gì. Phần so với bầy của bạn chưa có (I-932).
+
+### Trong game (D-270)
+
+Cấp địch chạy thật từ ngày 2026-12-09.
+
+- **Cách cộng:** quân địch thường (không phải trùm) cộng 3% máu và 3% Công mỗi cá thể cho mỗi cấp trên 1, ví dụ cấp 3 là +6%: chuột 300 máu thành 318. Thủ, giá, bước và số con không đổi. Mọi nơi đọc chỉ số loài (đánh nhau, dự báo, bảng thông tin, máy) đều thấy số đã cộng.
+- **Cấp theo bản:** ba cột Thường, Khó, Siêu khó lấy theo thứ tự Dễ, Thường, Khó của bảng D-108 (từ D-183 không còn bản Dễ). Vùng 1: Thường cấp 1 (số gốc), Khó cấp 3 (+6%), Siêu khó cấp 5 (+12%). Màn 1 đến 3 vùng 1 là màn làm quen, không có độ khó, luôn cấp 1 (D-095).
+- **Chỉnh riêng:** bản đồ ghi `capDich` thì theo bản đồ (ô "Cấp địch" ở công cụ vẽ). Bảng cấp theo vùng nằm trong `CAP_DICH` ở game/src/core/mapdef.ts, cộng mỗi cấp ở `RULES.capDichPhan` trong data.ts (D-032).
+- **Ván lưu:** cấp ghi vào ván lúc dựng, mở lại vẫn đúng số cũ.
+- **Hiện cho người chơi:** bảng trước trận ghi "Địch cấp N (+x%)" cạnh các loài địch.
+- **Cân bằng:** người nâng cấp ngang cấp địch thì thắng thua gần như cũ (hai bên cùng +x%). Người chưa nâng cấp gì thì Khó và Siêu khó khó hẳn lên: xem bảng ở trang [Độ khó](do-kho.md).
 
 ## 8. Quét nhanh và thể lực
 

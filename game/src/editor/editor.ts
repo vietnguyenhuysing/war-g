@@ -2,7 +2,7 @@
 // Lưu thẳng vào game/maps/<id>.json; game chơi thử bằng /?map=<id>.
 import { AI_MODES, AI_MODE_NAME, AiMode, BUILDING, BuildingKind, SPECIES, SIDE_NAME, SIDES, Side, Species, TERRAIN, TerrainId, other, speciesById } from '../core/data';
 import { levelConfig } from '../core/ai';
-import { ALL_KINDS, CHAR_TERRAIN, MapDef, TERRAIN_CHAR, LEVEL_NAME, ARMY_LEAD, emptyMap, levelDefault, levelOf, fogDefault, fogOf, khonDefault, khonOf, KHON_NAME } from '../core/mapdef';
+import { ALL_KINDS, CHAR_TERRAIN, MapDef, capDichOf, TERRAIN_CHAR, LEVEL_NAME, ARMY_LEAD, emptyMap, levelDefault, levelOf, fogDefault, fogOf, khonDefault, khonOf, KHON_NAME } from '../core/mapdef';
 import { SIZE_GROUPS } from './sizes';
 import type { AiKhon } from '../core/rules';
 import { DEFAULT_MAP } from '../core/maps';
@@ -244,6 +244,7 @@ function renderRight() {
     <div class="row"><label>Thắng khi</label><input id="mWin" style="flex:1" value="${m.win.replace(/"/g, '&quot;')}" /></div>
     <div class="row"><label>Máy gọi quân</label><label style="min-width:0;color:var(--text);display:inline-flex;gap:4px"><input type="checkbox" id="mAiBuy" ${m.aiBuy ? 'checked' : ''}/> Cho máy gọi thêm quân (cần nhà gọi quân, lương thực, xăng)</label></div>
     <div class="row"><label>Mức máy</label><select id="mLevel" style="flex:1">${([1, 2, 3] as const).map(l => `<option value="${l}">${LEVEL_NAME[l]}${l === levelDefault(m) ? ' (mặc định)' : ''}</option>`).join('')}</select></div>
+    <div class="row"><label>Cấp địch</label><span><input id="mCapDich" type="number" min="1" max="20" style="width:56px" placeholder="${capDichOf({ ...m, capDich: undefined })}" value="${m.capDich ?? ''}" /> (để trống: theo bản và vùng, vùng 1 Thường 1, Khó 3, Siêu khó 5; mỗi cấp trên 1 cộng 3% máu và Công cho quân địch, D-082, D-108)</span></div>
     <div class="row"><label>Chỉnh tay</label><span>Gọi mỗi lượt tối đa <input id="mTuneBuy" type="number" min="1" max="99" style="width:56px" placeholder="${levelConfig(levelOf(m)).buysPerTurn >= 99 ? '∞' : levelConfig(levelOf(m)).buysPerTurn}" value="${m.aiTune?.buysPerTurn ?? ''}" /> quân, đông hơn người chơi tối đa <input id="mTuneLead" type="number" min="0" max="99" style="width:56px" placeholder="${ARMY_LEAD[m.variant] ?? 2}" value="${m.aiTune?.armyLead ?? ''}" /> con (để trống: gọi liên tục, đông hơn theo bản độ khó: Thường 2, Khó 4, Siêu khó 6; quân dưới 25% máu không tính)</span></div>
     <div class="row"><label>Cách đánh</label><span>${(Object.keys(KHON_NAME) as (keyof AiKhon)[]).map(k => `<label style="min-width:0;color:var(--text);display:flex;gap:4px"><input type="checkbox" data-khon="${k}" ${khonOf(m)[k] ? 'checked' : ''}/> ${KHON_NAME[k]}${khonDefault(m)[k] ? ' (mặc định bật)' : ''}</label>`).join('')}<span style="color:var(--muted)">Mặc định: bản Thường từ màn 4 cận thị; bản Khó dồn đòn; bản Siêu khó dồn đòn, nhử, đoán nước, bao vây, đổi quân (D-198, D-200)</span></span></div>
     <div class="row"><label>Sương mù</label><label style="min-width:0;color:var(--text);display:inline-flex;gap:4px"><input type="checkbox" id="mFog" ${fogOf(m) ? 'checked' : ''}/> Mỗi phe chỉ thấy quanh quân và nhà của mình (chỉ bật ở màn đặc biệt hoặc bản khó, D-125)</label></div>
@@ -274,6 +275,8 @@ function renderRight() {
   aiBuyBox.onchange = () => { pushUndo(); m.aiBuy = aiBuyBox.checked; saveDraft(); renderCheck(); };
   const levelSel = $('mLevel') as HTMLSelectElement;
   levelSel.onchange = () => { pushUndo(); const l = +levelSel.value as 1 | 2 | 3; delete m.aiAggro; if (l === levelDefault(m)) delete m.aiLevel; else m.aiLevel = l; changed(); }; // giống mặc định của màn thì không ghi vào file (D-187); vẽ lại để ô chỉnh tay hiện số của mức mới
+  const capEl = $<HTMLInputElement>('mCapDich');
+  capEl.onchange = () => { pushUndo(); if (capEl.value === '') delete m.capDich; else m.capDich = Math.max(1, Math.min(20, Math.round(+capEl.value) || 1)); changed(); }; // cấp địch ghi riêng (D-082); trống là theo bản và vùng
   for (const [id, key] of [['mTuneBuy', 'buysPerTurn'], ['mTuneLead', 'armyLead']] as const) {
     const el = $<HTMLInputElement>(id);
     el.onchange = () => {
