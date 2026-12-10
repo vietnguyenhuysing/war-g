@@ -125,15 +125,14 @@ test('bảng sao: cấp theo sao đã kiếm, nâng ô trừ sao trong túi, đ�
   expect(s.texts).toContain('Còn 2 ★ lên cấp 6');
   expect(s.texts).toContain('Cây nâng cấp'); // bảng là một cây đi từ dưới lên, tự cuộn tới nút đang nâng
   expect(s.texts).toContain('Máu bộ binh');
-  expect(s.texts).toContain('Nâng Máu bộ binh 3 lần'); // Công bộ binh nằm trên Máu bộ binh: chưa mở khoá
-  expect(s.texts).toContain('Bậc I · 0/5');
-  await tapLobby(page, 'sao-mau:Bộ binh');
-  await tapLobby(page, 'sao-mau:Bộ binh');
+  expect(s.texts).toContain('Bậc I · lần 1/5 · +1% Công'); // mỗi lần nâng là một nút; Công bộ binh nằm ngay trên Máu bộ binh, chưa mở
+  // năm nút đầu của cây theo thứ tự: Máu bộ binh, Công bộ binh, Lương thực đầu trận, Máu xe jeep, rồi Máu bộ binh lần 2
+  for (const n of ['sao-mau:Bộ binh', 'sao-cong:Bộ binh', 'sao-lt-dau', 'sao-mau:Xe jeep', 'sao-mau:Bộ binh']) await tapLobby(page, n);
   s = await L(page);
-  expect(s.texts).toContain('8');
-  expect(s.texts).toContain('Bậc I · 2/5');
-  expect(s.texts).toContain('+2%');
-  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('bay-thu-chi-huy') ?? '{}')['mau:Bộ binh'])).toBe(2);
+  expect(s.texts).toContain('5');
+  expect(s.texts).toContain('Bậc I · lần 2/5 · +1% máu'); // nút Máu bộ binh lần 2 đã nâng
+  const ups = await page.evaluate(() => JSON.parse(localStorage.getItem('bay-thu-chi-huy') ?? '{}'));
+  expect(ups).toEqual({ 'mau:Bộ binh': 2, 'cong:Bộ binh': 1, 'lt-dau': 1, 'mau:Xe jeep': 1 });
   await allInside(page);
   await tapLobby(page, 'sao-ky-nang');
   s = await L(page);
@@ -146,7 +145,7 @@ test('bảng sao: cấp theo sao đã kiếm, nâng ô trừ sao trong túi, đ�
   await expect.poll(async () => (await L(page)).texts).toContain('★ Hành quân gấp');
   await tapLobby(page, 'sao-cay');
   await tapLobby(page, 'sao-dat-lai');
-  await expect.poll(async () => (await L(page)).texts).toContain('Hoàn 2 ★'); // chạm lần đầu chỉ hỏi lại: Huỷ | Hoàn X ★
+  await expect.poll(async () => (await L(page)).texts).toContain('Hoàn 5 ★'); // chạm lần đầu chỉ hỏi lại: Huỷ | Hoàn X ★
   expect(await page.evaluate(() => localStorage.getItem('bay-thu-chi-huy'))).not.toBe('{}');
   await tapLobby(page, 'sao-dat-lai-huy'); // Huỷ: không trả gì
   expect(await page.evaluate(() => localStorage.getItem('bay-thu-chi-huy'))).not.toBe('{}');

@@ -1,7 +1,7 @@
 // Bài thử cấp chỉ huy (D-084, D-085, D-087, D-088, D-234): bảng cấp, 27 ô nâng, giá, và phần cộng đưa vào ván.
 import { afterEach, describe, expect, it } from 'vitest';
 import { BUILDING, setBoost, speciesById } from '../src/core/data';
-import { TREE, TREE_NEED, nodeCount, nodeLock, CARRY_AT, MAX_LEVEL, SKILLS, SLOTS, boostOf, canUpgrade, levelOf, pocketOf, progress, rewardsAt, slotById, spentOf, starsToReach, upgradeCost } from '../src/core/chihuy';
+import { TREE, nodeDone, nodeLock, CARRY_AT, MAX_LEVEL, SKILLS, SLOTS, boostOf, canUpgrade, levelOf, pocketOf, progress, rewardsAt, slotById, spentOf, starsToReach, upgradeCost } from '../src/core/chihuy';
 import { STAGES, boostOpen } from '../src/core/maps';
 import { stateFromMap } from '../src/core/mapdef';
 import { attack, buildable, buy, endTurn, fuelMax, maxHp, spawn, startTurn } from '../src/core/rules';
@@ -22,17 +22,16 @@ describe('bảng cấp (D-085)', () => {
 });
 
 describe('27 ô nâng (D-087, D-088)', () => {
-  it('đủ 27 ô; cây có 27 nút Bậc I rồi 15 nút Bậc II ở trên đỉnh, mỗi ô xuất hiện đúng số bậc của nó', () => {
+  it('đủ 27 ô; cây có 135 nút Bậc I rồi 75 nút Bậc II ở trên đỉnh, mỗi nút là một lần nâng', () => {
     expect(SLOTS.length).toBe(27);
     expect(new Set(SLOTS.map(s => s.id)).size).toBe(27);
-    expect(TREE.length).toBe(42);
-    expect(TREE.slice(0, 27).every(t => t.tier === 1)).toBe(true);
-    expect(TREE.slice(27).every(t => t.tier === 2 && t.slot.max === 10)).toBe(true);
-    expect(SLOTS.filter(s => s.max === 10).length).toBe(15);
-    expect(TREE.filter(t => t.tier === 1).map(t => t.slot.id).sort()).toEqual(SLOTS.map(s => s.id).sort());
+    expect(TREE.length).toBe(210);
+    expect(TREE.slice(0, 135).every(t => t.level <= 5)).toBe(true);
+    expect(TREE.slice(135).every(t => t.level >= 6 && t.slot.max === 10)).toBe(true);
+    for (const s of SLOTS) expect(TREE.filter(t => t.slot === s).map(t => t.level)).toEqual(Array.from({ length: s.max }, (_, i) => i + 1)); // lần nâng của mỗi ô nằm đúng thứ tự 1, 2, 3, ...
   });
-  it('đáy cây theo thứ tự D-109: Máu bộ binh, Công bộ binh, Lương thực đầu trận, Máu xe jeep, ...', () => {
-    expect(TREE.slice(0, 15).map(t => t.slot.id)).toEqual(['mau:Bộ binh', 'cong:Bộ binh', 'lt-dau', 'mau:Xe jeep', 'mau:Xe tăng', 'mau:Trực thăng', 'cong:Trực thăng', 'cong:Xe tăng', 'nha:nho', 'cong:Xe jeep', 'nguon-xang', 'thu:Bộ binh', 'nha:to', 'gia:Bộ binh', 'kho-xang']);
+  it('đáy cây theo thứ tự D-109 trộn các ô: Máu bộ binh, Công bộ binh, Lương thực đầu trận, Máu xe jeep, Máu bộ binh lần 2, Máu xe tăng, ...', () => {
+    expect(TREE.slice(0, 8).map(t => `${t.slot.id}#${t.level}`)).toEqual(['mau:Bộ binh#1', 'cong:Bộ binh#1', 'lt-dau#1', 'mau:Xe jeep#1', 'mau:Bộ binh#2', 'mau:Xe tăng#1', 'cong:Bộ binh#2', 'mau:Trực thăng#1']);
   });
   it('giá nâng: ô 5 lần tốn 7 sao, ô 10 lần tốn 21; nâng đầy cả bảng 399 sao (189 tầng 1, 210 tầng 2)', () => {
     expect([1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(upgradeCost)).toEqual([1, 1, 1, 2, 2, 2, 3, 3, 3, 3]);
@@ -41,27 +40,27 @@ describe('27 ô nâng (D-087, D-088)', () => {
     expect(spentOf(full)).toBe(399);
     expect(spentOf(t1)).toBe(189);
   });
-  it('cây (D-275): nút đầu luôn mở; nút trên chỉ mở khi nút dưới đã nâng đủ TREE_NEED lần; thiếu sao thì báo thiếu', () => {
+  it('cây (D-276): nút đầu luôn mở; nút trên chỉ mở khi nút ngay dưới đã nâng; thiếu sao thì báo thiếu', () => {
     const mau = slotById('mau:Bộ binh')!, cong = slotById('cong:Bộ binh')!, lt = slotById('lt-dau')!;
-    expect(TREE_NEED).toBe(3);
     expect(canUpgrade(mau, {}, 0).ok).toBe(false); // nút đầu mở nhưng túi rỗng
     expect(canUpgrade(mau, {}, 0).why).toMatch(/Thiếu sao/);
     expect(canUpgrade(mau, {}, 2)).toMatchObject({ ok: true, cost: 1 });
-    expect(canUpgrade(cong, {}, 100).ok).toBe(false); // nút Công bộ binh nằm trên Máu bộ binh: chưa nâng nút dưới
-    expect(canUpgrade(cong, {}, 100).why).toBe('Nâng Máu bộ binh 3 lần');
-    expect(canUpgrade(cong, { 'mau:Bộ binh': 2 }, 100).ok).toBe(false);
-    expect(canUpgrade(cong, { 'mau:Bộ binh': 3 }, 100).ok).toBe(true); // đủ 3 lần là mở nút trên
-    expect(canUpgrade(lt, { 'mau:Bộ binh': 5, 'cong:Bộ binh': 2 }, 100).why).toBe('Nâng Công bộ binh 3 lần');
-    expect(nodeCount(TREE[0], { 'mau:Bộ binh': 7 })).toBe(5);
-    expect(nodeLock(1, { 'mau:Bộ binh': 3 })).toBe('');
+    expect(canUpgrade(cong, {}, 100).why).toBe('Nâng Máu bộ binh lần 1 trước'); // Công bộ binh lần 1 nằm trên Máu bộ binh lần 1
+    expect(canUpgrade(cong, { 'mau:Bộ binh': 1 }, 100).ok).toBe(true);
+    expect(canUpgrade(lt, { 'mau:Bộ binh': 1, 'cong:Bộ binh': 0 }, 100).why).toBe('Nâng Công bộ binh lần 1 trước');
+    // Máu bộ binh lần 2 nằm sau Máu xe jeep lần 1: muốn nâng thêm Máu bộ binh phải nâng đủ các nút nằm dưới
+    expect(canUpgrade(mau, { 'mau:Bộ binh': 1, 'cong:Bộ binh': 1, 'lt-dau': 1 }, 100).why).toBe('Nâng Máu xe jeep lần 1 trước');
+    expect(canUpgrade(mau, { 'mau:Bộ binh': 1, 'cong:Bộ binh': 1, 'lt-dau': 1, 'mau:Xe jeep': 1 }, 100)).toMatchObject({ ok: true, cost: 1 });
+    expect(nodeDone(TREE[0], { 'mau:Bộ binh': 1 })).toBe(true);
+    expect(nodeDone(TREE[4], { 'mau:Bộ binh': 1 })).toBe(false);
+    expect(nodeLock(0, {})).toBe('');
   });
-  it('Bậc II: ô phải đủ 5 lần Bậc I, và nút Bậc II dưới nó phải đủ TREE_NEED lần', () => {
-    const mau = slotById('mau:Bộ binh')!, i2 = TREE.findIndex(t => t.slot === mau && t.tier === 2);
-    expect(i2).toBe(27);
+  it('Bậc II (lần 6 tới 10) nằm trên đỉnh Bậc I: phải đủ 5 lần Bậc I và nâng hết nút dưới đó', () => {
+    const mau = slotById('mau:Bộ binh')!, i6 = TREE.findIndex(t => t.slot === mau && t.level === 6);
+    expect(i6).toBeGreaterThanOrEqual(135);
     const tier1Full = Object.fromEntries(SLOTS.map(s => [s.id, 5]));
-    expect(canUpgrade(mau, tier1Full, 500)).toMatchObject({ ok: true, cost: 2 }); // Bậc I đủ và nút dưới (giá gọi máy bay) đã đủ
-    expect(canUpgrade(mau, { ...tier1Full, 'gia:Máy bay': 2 }, 500).why).toBe('Nâng Giảm giá gọi máy bay vận chuyển 3 lần');
-    expect(nodeLock(i2, { 'mau:Bộ binh': 3 })).toBe('Nâng Máu bộ binh Bậc I đủ 5 lần');
+    expect(canUpgrade(mau, tier1Full, 500)).toMatchObject({ ok: true, cost: 2 }); // mọi nút Bậc I đã nâng và Máu bộ binh lần 6 là nút đầu của Bậc II
+    expect(canUpgrade(mau, { ...tier1Full, 'gia:Máy bay': 4 }, 500).ok).toBe(false); // còn nút Bậc I dưới đó chưa nâng
     expect(pocketOf(10, { 'mau:Bộ binh': 5 })).toBe(10 - 7);
   });
   it('mỗi cấp có phần thưởng ghi được; kỹ năng ở cấp 5, 10, ..., 70', () => {

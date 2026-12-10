@@ -48,6 +48,8 @@ export class LobbyScene extends Phaser.Scene {
   /** Chỗ gốc của các vùng chạm nằm trong vùng cuộn, và khung nhìn của nó: cuộn xong thì tính lại chỗ trên màn hình (vùng ra khỏi khung thì bỏ). */
   scrollRects: Record<string, Rect> = {};
   scrollView = { top: 0, bottom: 0 };
+  /** Phần cây đã vẽ (toạ độ nội dung); cuộn ra khỏi thì vẽ lại cho kịp (cây có hơn 200 nút). */
+  scrollWin: { a: number; b: number } | null = null;
   private dragFrom = { y: 0, scroll: 0 };
   toastUntil = 0;
   target!: MapDef;
@@ -93,13 +95,15 @@ export class LobbyScene extends Phaser.Scene {
   }
 
   /** Cuộn vùng nội dung của Bảng sao tới mức v (giữ trong [0, tối đa]). */
-  scrollTo(v: number) {
+  scrollTo(v: number, redraw = true) {
     this.bt.scroll = Math.max(0, Math.min(this.scrollMax, v));
     if (this.scrollBox) this.scrollBox.y = -this.bt.scroll;
     for (const [k, r] of Object.entries(this.scrollRects)) {
       const y = r.y - this.bt.scroll;
       if (y >= this.scrollView.top && y + r.h <= this.scrollView.bottom) this.rects[k] = { ...r, y }; else delete this.rects[k];
     }
+    const w = this.scrollWin;
+    if (redraw && w && (this.bt.scroll + this.scrollView.top < w.a || this.bt.scroll + this.scrollView.bottom > w.b)) this.draw();
   }
 
   wake() {
@@ -207,7 +211,7 @@ export class LobbyScene extends Phaser.Scene {
     this.wake();
     this.bg?.destroy();
     this.layer?.destroy();
-    this.scrollBox = null; this.scrollMax = 0; this.scrollRects = {};
+    this.scrollBox = null; this.scrollMax = 0; this.scrollRects = {}; this.scrollWin = null;
     this.bg = this.add.container(0, 0);
     this.layer = this.add.container(0, 0);
     this.rects = {};

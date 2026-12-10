@@ -1,6 +1,6 @@
 // Cấp chỉ huy (doc/thiet-ke/nang-cap.md phần 4; D-084, D-085, D-087, D-088, D-091, D-234).
 // Tổng sao đã kiếm cho cấp (tối đa 70, mở kỹ năng và ô mang); sao trong túi (sao đã kiếm trừ sao đã tiêu) dùng để nâng ô.
-// Các ô nâng xếp thành một cây dài đi từ dưới lên (D-275): nút trên chỉ mở khi nút ngay dưới đã nâng đủ TREE_NEED lần.
+// Các lần nâng xếp thành một cây dài đi từ dưới lên (D-275, D-276): mỗi nút là một lần nâng nhỏ của một ô, nút trên chỉ mở khi nút ngay dưới đã nâng.
 // Kết quả cuối cùng là Boost (phần cộng cho phe Trong nhà) đưa vào ván lúc dựng. Không phụ thuộc Phaser, chạy được bằng test.
 import type { Boost } from './data';
 
@@ -29,7 +29,7 @@ export interface Slot {
   group: Group;
   icon: string;
   name: string;
-  max: 5 | 10; // số lần nâng tối đa; mỗi tầng 5 lần, mỗi tầng là một nút của cây
+  max: 5 | 10; // số lần nâng tối đa (mỗi lần nâng là một nút của cây); Bậc I là lần 1 tới 5, Bậc II là lần 6 tới 10
   per: string; // mỗi lần nâng cộng gì, để hiện
   value: (n: number) => string; // tổng đã cộng sau n lần
   apply: (b: Boost, n: number) => void;
@@ -79,28 +79,31 @@ export const SLOTS: Slot[] = ORDER_1.map(id => {
 });
 export const slotById = (id: string): Slot | undefined => SLOTS.find(s => s.id === id);
 
-// ---------- cây nâng cấp (D-275) ----------
-/** Số lần nâng ở một nút để mở nút ngay trên nó. Đặt 5 là phải nâng đủ nút dưới mới lên được; đặt 1 là chỉ cần chạm qua. */
-export const TREE_NEED = 3;
-/** Một nút của cây: một tầng (Bậc I hoặc II, mỗi bậc 5 lần nâng) của một ô. */
-export interface TreeNode { slot: Slot; tier: 1 | 2 }
-/** Cả cây, từ nút đầu tiên (dưới cùng) lên đỉnh. */
-export const TREE: TreeNode[] = [
-  ...ORDER_1.map(id => ({ slot: slotById(id)!, tier: 1 as const })),
-  ...ORDER_2.map(id => ({ slot: slotById(id)!, tier: 2 as const })),
-];
-/** Số lần đã nâng trong nút (0 tới 5). */
-export const nodeCount = (nd: TreeNode, ups: Ups): number => Math.max(0, Math.min(5, (ups[nd.slot.id] ?? 0) - (nd.tier - 1) * 5));
-/** Lý do nút i chưa mở; chuỗi rỗng là đang mở. */
-export function nodeLock(i: number, ups: Ups): string {
-  const nd = TREE[i];
-  if (nd.tier === 2 && (ups[nd.slot.id] ?? 0) < 5) return `Nâng ${nd.slot.name} Bậc I đủ 5 lần`;
-  if (i === 0) return '';
-  const prev = TREE[i - 1];
-  return nodeCount(prev, ups) >= TREE_NEED ? '' : `Nâng ${prev.slot.name}${prev.tier === 2 ? ' Bậc II' : ''} ${TREE_NEED} lần`;
+// ---------- cây nâng cấp (D-275, D-276) ----------
+/** Khoảng cách trên cây (tính theo số ô) giữa hai lần nâng liên tiếp của cùng một ô, ở Bậc I và Bậc II. Lớn thì các lần nâng của một ô nằm xa nhau, cây trộn nhiều ô hơn; nhỏ thì một ô được nâng liền vài lần. */
+export const TREE_GAP: [number, number] = [4, 3];
+/** Một nút của cây: lần nâng thứ level (1 tới max) của một ô. */
+export interface TreeNode { slot: Slot; level: number }
+function buildTree(): TreeNode[] {
+  const tier = (order: string[], from: number, gap: number) => {
+    const out: { slot: Slot; level: number; key: number; i: number }[] = [];
+    order.forEach((id, i) => { for (let j = 0; j < 5; j++) out.push({ slot: slotById(id)!, level: from + j, key: i + j * gap, i }); });
+    return out.sort((a, b) => a.key - b.key || a.i - b.i);
+  };
+  return [...tier(ORDER_1, 1, TREE_GAP[0]), ...tier(ORDER_2, 6, TREE_GAP[1])].map(({ slot, level }) => ({ slot, level }));
 }
-/** Nút kế của ô s khi nâng thêm một lần (theo số lần đã nâng n); không có thì nâng đủ rồi. */
-export const nodeIndexFor = (s: Slot, n: number): number => (n >= s.max ? -1 : TREE.findIndex(t => t.slot === s && t.tier === (n < 5 ? 1 : 2)));
+/** Cả cây, từ nút đầu tiên (dưới cùng) lên đỉnh: 135 nút Bậc I rồi 75 nút Bậc II. Lần nâng của một ô luôn nằm theo đúng thứ tự 1, 2, 3, ... */
+export const TREE: TreeNode[] = buildTree();
+/** Nút đã nâng chưa (ô đã nâng tới hoặc quá lần của nút). */
+export const nodeDone = (nd: TreeNode, ups: Ups): boolean => (ups[nd.slot.id] ?? 0) >= nd.level;
+/** Lý do nút i chưa mở (nút ngay dưới chưa nâng); chuỗi rỗng là đang mở. */
+export function nodeLock(i: number, ups: Ups): string {
+  if (i <= 0) return '';
+  const prev = TREE[i - 1];
+  return nodeDone(prev, ups) ? '' : `Nâng ${prev.slot.name} lần ${prev.level} trước`;
+}
+/** Nút kế của ô s khi nâng thêm một lần (theo số lần đã nâng n); -1 là đã nâng đủ. */
+export const nodeIndexFor = (s: Slot, n: number): number => (n >= s.max ? -1 : TREE.findIndex(t => t.slot === s && t.level === n + 1));
 
 /** Giá của lần nâng thứ n (1 tới 10): lần 1 tới 3 là 1 sao, lần 4 tới 6 là 2 sao, lần 7 tới 10 là 3 sao. Nâng đầy 5 lần tốn 7 sao, 10 lần tốn 21 sao (D-087). */
 export const upgradeCost = (n: number): number => (n <= 3 ? 1 : n <= 6 ? 2 : 3);

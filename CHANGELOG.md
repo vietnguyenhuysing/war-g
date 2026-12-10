@@ -24,6 +24,7 @@ Cách ghi: mỗi lần làm xong hoặc chốt một việc thì thêm dòng và
 - Bố cục Bảng sao mới (D-273, I-934): thẻ cấp chỉ huy gọn và dải nhánh vuốt ngang ghim ở trên, chỉ danh sách thẻ nâng cấp cuộn dọc; thêm binh chủng thì dải dài ra, không đẩy danh sách xuống. Thay lưới 4 x 2.
 - Bảng sao đổi tiếp (D-274, I-935): màn chính là danh sách đơn vị (hình đại diện, tên, thanh đã nâng, nhãn "Nâng được"); chạm một đơn vị mới ra bảng nâng cấp riêng của nó, có nút quay lại. Thay dải nhánh vuốt ngang.
 - Bảng sao thành một cây dài đi từ dưới lên (D-275, I-936): mỗi nút là Bậc I hoặc Bậc II của một ô (Máu bộ binh, Máu xe jeep, Công bộ binh, ...), nâng đủ 3 lần nút dưới mới mở nút trên; ô nâng không còn mở theo cấp chỉ huy. Trục dọc, vòng tròn hình đơn vị, tự cuộn tới nút đang nâng, nút chuyển Cây nâng cấp | Kỹ năng.
+- Mỗi lần nâng là một nút riêng của cây (D-276, I-937): 210 nút, 135 nút Bậc I ở dưới và 75 nút Bậc II ở trên, trộn các ô cho hợp lý (Máu bộ binh, Công bộ binh, Lương thực đầu trận, Máu xe jeep, Máu bộ binh lần 2, ...); nút trên mở khi nút ngay dưới đã nâng. Nút đang mở là thẻ to có nút nâng, nút đã nâng thu gọn, nút chưa mở chìm và ghi giá.
 
 **Công cụ**
 - Công cụ vẽ bản đồ có ô "Cấp địch"; bảng độ khó đo người nâng cấp vừa phải, thêm cờ --nguoi=thieu và --cap=1 (D-270).
