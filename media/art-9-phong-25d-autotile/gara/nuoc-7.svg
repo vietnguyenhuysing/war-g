@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Gara (Màn 4): nuoc mask=7 (N=1 E=1 S=1 W=0) -->
+  <defs>
+    <clipPath id="wc-gara-7"><path d="M 8 0 H 100 V 100 H 8 V 0 Z"/></clipPath>
+    
+    <linearGradient id="w-ao-w-gara-7" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#24749E" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#24749E" stop-opacity="0"/>
+    </linearGradient>
+    
+    </defs>
+
+  <!-- Underlying floor visible around banks -->
+  
+  <rect width="100" height="100" fill="#CBCED0"/>
+  <path d="M2 2 H98 V6 H6 V98 H2 Z" fill="#E2E5E7" opacity="0.65"/>
+  <path d="M98 2 V98 H2 V94 H94 V2 Z" fill="#969BA0" opacity="0.35"/>
+  <g fill="#7D848B" opacity="0.45">
+    <circle cx="16" cy="20" r="1.8"/><circle cx="70" cy="14" r="1.4"/><circle cx="42" cy="44" r="1.6"/>
+    <circle cx="84" cy="60" r="2"/><circle cx="24" cy="76" r="1.4"/><circle cx="58" cy="86" r="1.6"/>
+  </g>
+  <ellipse cx="64" cy="66" rx="18" ry="10" fill="#2D3136" opacity="0.09"/>
+  <rect x="0.75" y="0.75" width="98.5" height="98.5" fill="none" stroke="#969BA0" stroke-width="1.6"/>
+
+  <!-- Raised 2.5D coping lip around exposed dry edges -->
+  
+  
+  
+  <rect x="3.5" y="0" width="5.5" height="100" rx="0" fill="#A4ABB1"/>
+  
+  
+  
+
+  <!-- Recessed 2.5D water basin (completely seam-free on connected edges!) -->
+  <g clip-path="url(#wc-gara-7)">
+    <!-- Vertical cliff bank wall visible ONLY when North edge is dry -->
+    
+
+    <!-- Uniform luminous water surface (identical hex across connected edges!) -->
+    <path d="M 8 0 H 100 V 100 H 8 V 0 Z" fill="#45A9D6"/>
+
+    <!-- Narrow recessed inner vertical bank bevel on exposed West / East edges -->
+    <rect x="8" y="0" width="3" height="100" fill="#687078" opacity="0.88"/>
+    
+
+    <!-- Depth & ambient bank shadow ONLY next to exposed dry banks -->
+    
+    <rect x="11" y="0" width="16" height="100" fill="url(#w-ao-w-gara-7)"/>
+    
+    
+
+    <!-- Subtle organic water caustics & sunlit ripples -->
+    
+    <path d="M38 49 Q56 45.5 74 49" fill="none" stroke="#9ED8F0" stroke-width="4" stroke-linecap="round" opacity="0.2"/>
+    <g fill="none" stroke="#DCEFF7" stroke-linecap="round" opacity="0.54">
+      <path d="M38 46 Q56 42.5 74 46" stroke-width="1.9"/>
+      <path d="M30 64 Q44 61 58 64" stroke-width="1.6" opacity="0.78"/>
+    </g>
+
+    <!-- Crisp luminous double-layer shoreline foam ONLY along exposed dry edges -->
+    
+    
+    <line x1="12.4" y1="0" x2="12.4" y2="100" stroke="#DCEFF7" stroke-width="3.4" opacity="0.3"/>
+    <line x1="12.2" y1="0" x2="12.2" y2="100" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" opacity="0.82"/>
+    
+    
+  </g>
+
+  <!-- Crisp perimeter bank contour ONLY on exposed dry edges -->
+  
+  <g fill="none" stroke="#424950" stroke-width="2.2" stroke-linecap="round">
+    
+    
+    <line x1="8" y1="0" x2="8" y2="100"/>
+    
+    
+    
+    
+    
+  </g>
+</svg>

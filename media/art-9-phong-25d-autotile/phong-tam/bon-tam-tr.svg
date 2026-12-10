@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Phòng tắm (Màn 8): bon-tam-tr -->
+  <defs>
+    <linearGradient id="bt-tr-rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#DCECF2"/>
+    </linearGradient>
+    <linearGradient id="bt-tr-inner" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9EB9C5"/>
+      <stop offset="68%" stop-color="#C8DFE8"/>
+      <stop offset="100%" stop-color="#E2F1F6"/>
+    </linearGradient>
+    <linearGradient id="bt-tr-skirt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F6FCFE"/>
+      <stop offset="48%" stop-color="#D5E6EE"/>
+      <stop offset="84%" stop-color="#ACC6D2"/>
+      <stop offset="100%" stop-color="#87A4B2"/>
+    </linearGradient>
+    <linearGradient id="bt-tr-ao" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0B6D9E" stop-opacity="0.46"/>
+      <stop offset="60%" stop-color="#0B6D9E" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#0B6D9E" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="bt-tr-chrome" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="45%" stop-color="#C8D7DF"/>
+      <stop offset="100%" stop-color="#6B8391"/>
+    </linearGradient></defs>
+
+  
+  <rect width="100" height="100" fill="#9DB8C2"/>
+    <rect x="1.5" y="1.5" width="22" height="22" rx="2.5" fill="#CBE6EF"/>
+    <path d="M3.5 3.5 H21.5 M3.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="1.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 3.5 H46.5 M28.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="1.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M53.5 3.5 H71.5 M53.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="1.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M78.5 3.5 H96.5 M78.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="1.5" y="26.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M3.5 28.5 H21.5 M3.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="26.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 28.5 H46.5 M28.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="26.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M53.5 28.5 H71.5 M53.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="26.5" width="22" height="22" rx="2.5" fill="#CBE6EF"/>
+    <path d="M78.5 28.5 H96.5 M78.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="1.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M3.5 53.5 H21.5 M3.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 53.5 H46.5 M28.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M53.5 53.5 H71.5 M53.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M78.5 53.5 H96.5 M78.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="1.5" y="76.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M3.5 78.5 H21.5 M3.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="76.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 78.5 H46.5 M28.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="76.5" width="22" height="22" rx="2.5" fill="#CBE6EF"/>
+    <path d="M53.5 78.5 H71.5 M53.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="76.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M78.5 78.5 H96.5 M78.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+  <!-- Soft outer floor shadow on right curve -->
+  <path d="M 0 18 H 52 Q 90 18 90 56 V 100 H 0 Z" fill="#1D323D" opacity="0.22"/>
+  <!-- Rounded top-right glossy porcelain rim deck -->
+  <path d="M 0 14 H 48 Q 88 14 88 56 V 100 H 0 Z" fill="url(#bt-tr-rim)"/>
+  <path d="M 0 17.5 H 46 Q 80 17.5 84 52" fill="none" stroke="#FFFFFF" stroke-width="3.8" stroke-linecap="round" opacity="0.9"/>
+  <!-- Recessed curved inner ceramic wall -->
+  <path d="M 0 32 H 36 Q 66 32 66 62 V 100 H 0 Z" fill="url(#bt-tr-inner)"/>
+  <path d="M 0 34 H 36 Q 64 34 64 62" fill="none" stroke="#6F8F9E" stroke-width="3.5" opacity="0.38"/>
+  <!-- Curved right turquoise bathwater -->
+  <path d="M 0 56 H 34 Q 58 56 58 80 V 100 H 0 Z" fill="#38C4F2"/>
+  <rect x="0" y="56" width="58" height="22" fill="url(#bt-tr-ao)"/>
+  <path d="M 0 57.4 H 34 Q 56 57.4 56 80 V 100" fill="none" stroke="#FFFFFF" stroke-width="1.8" opacity="0.86"/>
+  <!-- Splash suds under chrome faucet -->
+  <g stroke="#7EC2DC" stroke-width="1.3">
+    <circle cx="30" cy="84" r="9.5" fill="#FFFFFF"/>
+    <circle cx="42" cy="88" r="8" fill="#F2FBFF"/>
+    <circle cx="20" cy="91" r="7" fill="#FFFFFF"/>
+    <circle cx="38" cy="76" r="7" fill="#FFFFFF"/>
+  </g>
+  <!-- Crisp outer & inner porcelain contours -->
+  <path d="M 0 14 H 48 Q 88 14 88 56 V 100" fill="none" stroke="#293E4A" stroke-width="2.6"/>
+  <path d="M 0 32 H 36 Q 66 32 66 62 V 100" fill="none" stroke="#4D6E7D" stroke-width="2.2"/>
+  <!-- 3D Chrome Faucet, Hot/Cold Knobs & Sparkling Water Stream -->
+  <g>
+    <!-- Pouring sparkling stream -->
+    <path d="M 35 76 Q 30 80 30 90" fill="none" stroke="#8EE5FF" stroke-width="5.5" stroke-linecap="round" opacity="0.74"/>
+    <path d="M 35 76 Q 30 80 30 90" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" opacity="0.94"/>
+    <!-- Chrome escutcheon plate on right rim -->
+    <rect x="64" y="54" width="19" height="44" rx="9.5" fill="url(#bt-tr-chrome)" stroke="#293E4A" stroke-width="2"/>
+    <!-- Hot knob (red) -->
+    <circle cx="73.5" cy="64" r="6" fill="url(#bt-tr-chrome)" stroke="#293E4A" stroke-width="1.7"/>
+    <circle cx="73.5" cy="64" r="2.2" fill="#EF4444"/>
+    <!-- Cold knob (blue) -->
+    <circle cx="73.5" cy="89" r="6" fill="url(#bt-tr-chrome)" stroke="#293E4A" stroke-width="1.7"/>
+    <circle cx="73.5" cy="89" r="2.2" fill="#2563EB"/>
+    <!-- Curved chrome gooseneck spout -->
+    <path d="M 74 76.5 H 49 Q 35 76.5 35 70" fill="none" stroke="#293E4A" stroke-width="10.5" stroke-linecap="round"/>
+    <path d="M 74 76.5 H 49 Q 35 76.5 35 70" fill="none" stroke="url(#bt-tr-chrome)" stroke-width="6.8" stroke-linecap="round"/>
+    <path d="M 72 74.8 H 50 Q 39 74.8 37 70.5" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.9"/>
+    <circle cx="73.5" cy="76.5" r="5.5" fill="url(#bt-tr-chrome)" stroke="#293E4A" stroke-width="1.7"/>
+  </g>
+</svg>

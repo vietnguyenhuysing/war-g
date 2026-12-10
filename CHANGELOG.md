@@ -4,6 +4,11 @@ Những gì đã làm xong và đã chốt, theo ngày, mới nhất ở trên. 
 
 Cách ghi: mỗi lần làm xong hoặc chốt một việc thì thêm dòng vào ngày hôm đó, trong cùng commit với việc đó (quy tắc ở CLAUDE.md). Mỗi ngày chia nhóm: **Luật chơi**, **Màn chơi**, **Máy đánh**, **Giao diện**, **Hình ảnh**, **Công cụ**, **Tài liệu**; nhóm nào không có thì bỏ.
 
+## 2026-12-10
+
+**Hình ảnh**
+- Cất vào `media/` các bộ hình gốc đang dùng để làm art: ô địa hình sa bàn 2.5D tự nối (9 phòng), mặt sàn, nhà và lính ba phe (bản SVG và bản 3), hình 11 loài sa bàn cỡ 64 và 128 điểm ảnh, bộ quy chuẩn giao diện Bảng sao; bỏ một ảnh bồ câu đồ chơi cũ.
+
 ## 2026-12-09
 
 **Hình ảnh**

@@ -1,0 +1,102 @@
+{
+  "version": 5,
+  "bitmask": {
+    "N": 1,
+    "E": 2,
+    "S": 4,
+    "W": 8,
+    "formula": "mask = (sameTop ? 1 : 0) | (sameRight ? 2 : 0) | (sameBottom ? 4 : 0) | (sameLeft ? 8 : 0)",
+    "fileRule": "mask === 0 ? `${terrain}.svg` : `${terrain}-${mask}.svg`",
+    "bridgeWaterRule": "N/S matches nuoc or cau-ngang; E/W matches nuoc or cau-doc"
+  },
+  "waterInnerCorners": {
+    "files": [
+      "nuoc-goc-tl.svg",
+      "nuoc-goc-tr.svg",
+      "nuoc-goc-br.svg",
+      "nuoc-goc-bl.svg"
+    ],
+    "rule": "Overlay transparent cap when two adjacent cardinal edges connect to water but the diagonal cell between them is not nuoc (e.g. N && E && !NE -> nuoc-goc-tr.svg)"
+  },
+  "specialProps": {
+    "phong-tam": {
+      "composite": "bon-tam.svg",
+      "gridSize": [
+        10,
+        2
+      ],
+      "modularTiles": {
+        "topRow": [
+          "bon-tam-tl.svg",
+          "bon-tam-tm.svg",
+          "bon-tam-vit.svg",
+          "bon-tam-cau-t.svg",
+          "bon-tam-tr.svg"
+        ],
+        "bottomRow": [
+          "bon-tam-bl.svg",
+          "bon-tam-bm.svg",
+          "bon-tam-cau-b.svg",
+          "bon-tam-br.svg"
+        ]
+      }
+    }
+  },
+  "connectableTerrains": [
+    "nuoc",
+    "tham",
+    "dodac",
+    "gam"
+  ],
+  "bridges": [
+    "cau-ngang.svg",
+    "cau-doc.svg"
+  ],
+  "rooms": [
+    {
+      "id": "phong-an",
+      "name": "Phòng ăn",
+      "stage": "Màn 2"
+    },
+    {
+      "id": "phong-khach",
+      "name": "Phòng khách",
+      "stage": "Màn 3"
+    },
+    {
+      "id": "gara",
+      "name": "Gara",
+      "stage": "Màn 4"
+    },
+    {
+      "id": "gac-mai",
+      "name": "Gác mái",
+      "stage": "Màn 5"
+    },
+    {
+      "id": "phong-ngu",
+      "name": "Phòng ngủ",
+      "stage": "Màn 6"
+    },
+    {
+      "id": "hanh-lang",
+      "name": "Hành lang",
+      "stage": "Màn 7"
+    },
+    {
+      "id": "phong-tam",
+      "name": "Phòng tắm",
+      "stage": "Màn 8"
+    },
+    {
+      "id": "hien-sau",
+      "name": "Hiên sau",
+      "stage": "Màn 9"
+    },
+    {
+      "id": "goc-vuon",
+      "name": "Góc vườn",
+      "stage": "Màn 10"
+    }
+  ]
+}

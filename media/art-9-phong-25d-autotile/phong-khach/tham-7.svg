@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Phòng khách (Màn 3): tham mask=7 (N=1 E=1 S=1 W=0) -->
+  <defs><clipPath id="tc-phong-khach-7"><path d="M 8 0 H 100 V 100 H 8 V 0 Z"/></clipPath></defs>
+
+  
+  <rect width="100" height="100" fill="#E6BC7B"/>
+  <rect y="33.3" width="100" height="33.4" fill="#D9AC67"/>
+  <rect y="0" width="100" height="3.5" fill="#F5D7A2" opacity="0.65"/>
+  <rect y="33.3" width="100" height="3" fill="#F5D7A2" opacity="0.55"/>
+  <rect y="66.6" width="100" height="3" fill="#F5D7A2" opacity="0.55"/>
+  <g fill="none" stroke="#C2914C" stroke-width="1.5" stroke-linecap="round" opacity="0.6">
+    <path d="M8 14 Q42 10 74 15"/><path d="M24 25 Q58 28 92 24"/>
+    <path d="M6 48 Q38 52 68 47"/><path d="M52 59 Q78 56 96 59"/>
+    <path d="M12 80 Q46 76 82 81"/><path d="M22 91 Q54 94 90 90"/>
+  </g>
+  <g stroke="#A6783A" stroke-width="2">
+    <path d="M0 33.3 H100 M0 66.6 H100"/>
+    <path d="M32 0 V33.3 M74 33.3 V66.6 M46 66.6 V100"/>
+  </g>
+  <rect x="0.75" y="0.75" width="98.5" height="98.5" fill="none" stroke="#A6783A" stroke-width="1.5"/>
+
+  <!-- Drop shadow onto floor -->
+  <path d="M 10 0 H 102 V 100 H 10 V 0 Z" fill="#1F160F" opacity="0.24"/>
+
+  <!-- 3D raised thickness edge along bottom -->
+  
+
+  <!-- Raised top mat surface -->
+  <path d="M 8 0 H 100 V 100 H 8 V 0 Z" fill="#B85B4E"/>
+  <g clip-path="url(#tc-phong-khach-7)">
+    
+    <polygon points="50,6 94,50 50,94 6,50" fill="#9C483C" stroke="#EAC072" stroke-width="2.6"/>
+    <polygon points="50,24 76,50 50,76 24,50" fill="#D59858" opacity="0.88"/>
+    <polygon points="50,37 63,50 50,63 37,50" fill="#9C483C"/>
+    <circle cx="50" cy="50" r="3.5" fill="#EAC072"/>
+    <!-- Bright sunlit top/left bevel -->
+    
+    <rect x="8" y="0" width="3.5" height="100" fill="#D47B6E" opacity="0.65"/>
+    <!-- Stitched gold/cream border on exposed outer sides only -->
+    
+    
+    <path d="M13.5 4 V96" stroke="#EAC072" stroke-width="2.2" stroke-dasharray="5 3"/>
+    
+  </g>
+  <path d="M 8 0 H 100 V 100 H 8 V 0 Z" fill="none" stroke="#6E2F26" stroke-width="2.2"/>
+</svg>

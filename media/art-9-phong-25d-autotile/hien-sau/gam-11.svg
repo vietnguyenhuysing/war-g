@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Hiên sau (Màn 9): gam mask=11 (N=1 E=1 S=0 W=1) -->
+  <defs>
+    
+    
+    
+    <linearGradient id="gam-fade-s-hien-sau-11" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#211813" stop-opacity="0.38"/>
+      <stop offset="65%" stop-color="#211813" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#211813" stop-opacity="0"/>
+    </linearGradient></defs>
+
+  
+  <rect width="100" height="100" fill="#9C8A74"/>
+  <g>
+    <rect x="2" y="2" width="46.5" height="46.5" rx="3" fill="#DE8C62"/>
+    <rect x="51.5" y="2" width="46.5" height="46.5" rx="3" fill="#D27D54"/>
+    <rect x="2" y="51.5" width="46.5" height="46.5" rx="3" fill="#D27D54"/>
+    <rect x="51.5" y="51.5" width="46.5" height="46.5" rx="3" fill="#DE8C62"/>
+  </g>
+  <g fill="none" stroke="#F0AE8A" stroke-width="2.4" stroke-linecap="round" opacity="0.7">
+    <path d="M5 44 V5 H44"/><path d="M54.5 44 V5 H93.5"/>
+    <path d="M5 93.5 V54.5 H44"/><path d="M54.5 93.5 V54.5 H93.5"/>
+  </g>
+  <g fill="none" stroke="#C26E47" stroke-width="2.4" stroke-linecap="round" opacity="0.65">
+    <path d="M6 46.5 H46.5 V6"/><path d="M55.5 46.5 H96 V6"/>
+    <path d="M6 96 H46.5 V55.5"/><path d="M55.5 96 H96 V55.5"/>
+  </g>
+
+  <!-- Soft outer cast shadow onto adjacent sunlit floor along exposed sides -->
+  
+  
+
+  <!-- Uniform, completely seam-free shelter floor tint -->
+  <rect x="0" y="0" width="100" height="90" fill="#211813" opacity="0.38"/>
+  <!-- Soft feathered open-front shadow edge only on exposed South entrance -->
+  <rect x="0" y="90" width="100" height="7" fill="url(#gam-fade-s-hien-sau-11)"/>
+
+  <!-- Directional ambient occlusion ONLY along exposed outer walls (zero seam on connected edges!) -->
+  
+  
+  
+
+  <!-- Recessed back legs tucked under exposed North corners -->
+  
+  
+
+  <!-- Continuous side roof apron rails on exposed West / East edges -->
+  
+  
+
+  <!-- Top overhang apron / canopy on exposed North edge -->
+  
+
+  <!-- Grounded 3D foreground corner posts on exposed South corners -->
+  
+  
+</svg>

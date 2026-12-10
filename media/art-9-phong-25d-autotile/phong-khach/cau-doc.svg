@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Phòng khách (Màn 3): cau-doc -->
+  <defs>
+    <linearGradient id="br-n-phong-khach-doc" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1E82BF" stop-opacity="0.72"/>
+      <stop offset="50%" stop-color="#1E82BF" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#1E82BF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="br-s-phong-khach-doc" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#1E82BF" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#1E82BF" stop-opacity="0"/>
+    </linearGradient></defs>
+
+  
+  <rect width="100" height="100" fill="#E6BC7B"/>
+  <rect y="33.3" width="100" height="33.4" fill="#D9AC67"/>
+  <rect y="0" width="100" height="3.5" fill="#F5D7A2" opacity="0.65"/>
+  <rect y="33.3" width="100" height="3" fill="#F5D7A2" opacity="0.55"/>
+  <rect y="66.6" width="100" height="3" fill="#F5D7A2" opacity="0.55"/>
+  <g fill="none" stroke="#C2914C" stroke-width="1.5" stroke-linecap="round" opacity="0.6">
+    <path d="M8 14 Q42 10 74 15"/><path d="M24 25 Q58 28 92 24"/>
+    <path d="M6 48 Q38 52 68 47"/><path d="M52 59 Q78 56 96 59"/>
+    <path d="M12 80 Q46 76 82 81"/><path d="M22 91 Q54 94 90 90"/>
+  </g>
+  <g stroke="#A6783A" stroke-width="2">
+    <path d="M0 33.3 H100 M0 66.6 H100"/>
+    <path d="M32 0 V33.3 M74 33.3 V66.6 M46 66.6 V100"/>
+  </g>
+  <rect x="0.75" y="0.75" width="98.5" height="98.5" fill="none" stroke="#A6783A" stroke-width="1.5"/>
+  <!-- Matching Top & Bottom dry bank coping lips -->
+  <rect x="0" y="2" width="100" height="5" fill="#C99853"/>
+  <rect x="0" y="91" width="100" height="4.5" fill="#C99853"/>
+  <line x1="0" y1="2.5" x2="100" y2="2.5" stroke="#F5D7A2" stroke-width="1.6" opacity="0.85"/>
+  <line x1="0" y1="95.2" x2="100" y2="95.2" stroke="#F5D7A2" stroke-width="1.6" opacity="0.8"/>
+
+  <!-- Matching recessed North cliff wall & seamless horizontal river -->
+  <rect x="0" y="6" width="100" height="11" fill="#8A5D2A"/>
+  <rect x="0" y="6" width="100" height="3.2" fill="#593916" opacity="0.52"/>
+  <rect x="0" y="14.6" width="100" height="2.8" fill="#593916" opacity="0.62"/>
+  <rect x="0" y="17" width="100" height="75" fill="#3DB8EE"/>
+  <rect x="0" y="17" width="100" height="24" fill="url(#br-n-phong-khach-doc)"/>
+  <rect x="0" y="82" width="100" height="10" fill="url(#br-s-phong-khach-doc)"/>
+  <line x1="0" y1="18.8" x2="100" y2="18.8" stroke="#FFFFFF" stroke-width="1.8" opacity="0.86"/>
+  <line x1="0" y1="89.8" x2="100" y2="89.8" stroke="#E5F7FF" stroke-width="2" opacity="0.78"/>
+  <line x1="0" y1="6" x2="100" y2="6" stroke="#593916" stroke-width="2.2"/>
+  <line x1="0" y1="92" x2="100" y2="92" stroke="#593916" stroke-width="2.2"/>
+
+  <!-- Side shadow onto water -->
+  <rect x="83" y="17" width="9" height="75" fill="#073759" opacity="0.28"/>
+  <!-- Bridge deck crossing cleanly from North bank to South bank -->
+  <rect x="17" y="0" width="66" height="100" fill="#C99256"/>
+  <rect x="17" y="0" width="5" height="100" fill="#FFFFFF" opacity="0.2"/>
+  <g stroke="#8A5B2C" stroke-width="2">
+    <line x1="17" y1="20" x2="83" y2="20"/><line x1="17" y1="40" x2="83" y2="40"/>
+    <line x1="17" y1="60" x2="83" y2="60"/><line x1="17" y1="80" x2="83" y2="80"/>
+  </g>
+  <!-- Left & right 3D side rails -->
+  <rect x="11" y="0" width="8" height="100" fill="#EBC89A" stroke="#24160E" stroke-width="2"/>
+  <rect x="81" y="0" width="8" height="100" fill="#EBC89A" stroke="#24160E" stroke-width="2"/>
+  <!-- Posts -->
+  <g fill="#6B421D" stroke="#24160E" stroke-width="1.6">
+    <rect x="9" y="14" width="12" height="8" rx="1.5"/><rect x="9" y="78" width="12" height="8" rx="1.5"/>
+    <rect x="79" y="14" width="12" height="8" rx="1.5"/><rect x="79" y="78" width="12" height="8" rx="1.5"/>
+  </g>
+</svg>

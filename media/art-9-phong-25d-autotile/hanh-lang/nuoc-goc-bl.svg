@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Hành lang (Màn 7): nuoc inner-corner bl -->
+  <defs>
+    <clipPath id="fl-hanh-lang-goc-bl"><path d="M 0 92 H 6 Q 8 92 8 94 V 100 H 0 Z"/></clipPath>
+    <radialGradient id="ao-hanh-lang-goc-bl" cx="8" cy="92" r="16" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E7FB5" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#1E7FB5" stop-opacity="0"/>
+    </radialGradient></defs>
+
+  <circle cx="8" cy="92" r="16" fill="url(#ao-hanh-lang-goc-bl)"/>
+  <path d="M 12.2 100 V 93.8 Q 12.2 89.8 8.2 89.8 H 0" fill="none" stroke="#E8F7FF" stroke-width="2" stroke-linecap="round" opacity="0.82"/>
+  <rect x="8" y="92" width="3" height="8" fill="#827A6A" opacity="0.88"/>
+  <g clip-path="url(#fl-hanh-lang-goc-bl)">
+  <rect width="100" height="100" fill="#EFEAE0"/>
+  <rect x="0" y="0" width="50" height="50" fill="#C7C0B0"/>
+  <rect x="50" y="50" width="50" height="50" fill="#C7C0B0"/>
+  <path d="M2 2 H48 V5 H5 V48 H2 Z M52 2 H98 V5 H55 V48 H52 Z M2 52 H48 V55 H5 V98 H2 Z M52 52 H98 V55 H55 V98 H52 Z" fill="#FAF8F3" opacity="0.55"/>
+  <path d="M8 42 L40 10 M58 92 L90 60" stroke="#FAF8F3" stroke-width="2.5" opacity="0.35" stroke-linecap="round"/>
+  <path d="M50 0 V100 M0 50 H100" stroke="#9E9685" stroke-width="1.5"/>
+  <rect x="0.75" y="0.75" width="98.5" height="98.5" fill="none" stroke="#9E9685" stroke-width="1.5"/></g>
+  <path d="M 0 91 H 9 V 100 H 3.5 V 95.5 H 0 Z" fill="#BCB4A3"/>
+  <line x1="0" y1="95.2" x2="3.5" y2="95.2" stroke="#FAF8F3" stroke-width="1.6" opacity="0.8"/>
+  <path d="M 8 100 V 94 Q 8 92 6 92 H 0" fill="none" stroke="#544E42" stroke-width="2.2" stroke-linecap="round"/>
+</svg>

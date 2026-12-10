@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Phòng tắm (Màn 8): bon-tam-cau-t -->
+  <defs>
+    <linearGradient id="bt-cau-t-rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#DCECF2"/>
+    </linearGradient>
+    <linearGradient id="bt-cau-t-inner" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9EB9C5"/>
+      <stop offset="68%" stop-color="#C8DFE8"/>
+      <stop offset="100%" stop-color="#E2F1F6"/>
+    </linearGradient>
+    <linearGradient id="bt-cau-t-skirt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F6FCFE"/>
+      <stop offset="48%" stop-color="#D5E6EE"/>
+      <stop offset="84%" stop-color="#ACC6D2"/>
+      <stop offset="100%" stop-color="#87A4B2"/>
+    </linearGradient>
+    <linearGradient id="bt-cau-t-ao" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0B6D9E" stop-opacity="0.46"/>
+      <stop offset="60%" stop-color="#0B6D9E" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#0B6D9E" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="bt-cau-t-chrome" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="45%" stop-color="#C8D7DF"/>
+      <stop offset="100%" stop-color="#6B8391"/>
+    </linearGradient></defs>
+
+  
+  <rect width="100" height="100" fill="#9DB8C2"/>
+    <rect x="1.5" y="1.5" width="22" height="22" rx="2.5" fill="#CBE6EF"/>
+    <path d="M3.5 3.5 H21.5 M3.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="1.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 3.5 H46.5 M28.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="1.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M53.5 3.5 H71.5 M53.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="1.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M78.5 3.5 H96.5 M78.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="1.5" y="26.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M3.5 28.5 H21.5 M3.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="26.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 28.5 H46.5 M28.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="26.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M53.5 28.5 H71.5 M53.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="26.5" width="22" height="22" rx="2.5" fill="#CBE6EF"/>
+    <path d="M78.5 28.5 H96.5 M78.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="1.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M3.5 53.5 H21.5 M3.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 53.5 H46.5 M28.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M53.5 53.5 H71.5 M53.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M78.5 53.5 H96.5 M78.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="1.5" y="76.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M3.5 78.5 H21.5 M3.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="76.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 78.5 H46.5 M28.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="76.5" width="22" height="22" rx="2.5" fill="#CBE6EF"/>
+    <path d="M53.5 78.5 H71.5 M53.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="76.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M78.5 78.5 H96.5 M78.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+  <!-- Top glossy porcelain rim -->
+  <rect x="0" y="14" width="100" height="18" fill="url(#bt-cau-t-rim)"/>
+  <line x1="0" y1="17.5" x2="100" y2="17.5" stroke="#FFFFFF" stroke-width="3.6" opacity="0.92"/>
+  <!-- Recessed inner back ceramic wall -->
+  <rect x="0" y="32" width="100" height="24" fill="url(#bt-cau-t-inner)"/>
+  <rect x="0" y="32" width="100" height="4" fill="#6F8F9E" opacity="0.4"/>
+  <rect x="0" y="53.5" width="100" height="3" fill="#4E7385" opacity="0.45"/>
+  <!-- Uniform turquoise bathwater (meets bottom row at y=100 seamlessly) -->
+  <rect x="0" y="56" width="100" height="44" fill="#38C4F2"/>
+  <rect x="0" y="56" width="100" height="22" fill="url(#bt-cau-t-ao)"/>
+  <!-- Shoreline foam along inner back waterline -->
+  <line x1="0" y1="58" x2="100" y2="58" stroke="#E6F9FF" stroke-width="4" opacity="0.34"/>
+  <line x1="0" y1="57.4" x2="100" y2="57.4" stroke="#FFFFFF" stroke-width="1.8" opacity="0.88"/>
+  <!-- Crisp horizontal porcelain rim contours -->
+  <line x1="0" y1="14" x2="100" y2="14" stroke="#293E4A" stroke-width="2.6"/>
+  <line x1="0" y1="32" x2="100" y2="32" stroke="#4D6E7D" stroke-width="2.2"/>
+  
+  
+  <!-- Cast shadow of bathtub bridge onto inner wall & bathwater -->
+  <rect x="85" y="18" width="11" height="82" fill="#0A4F73" opacity="0.32"/>
+  <!-- 2.5D Spa Teak/Bamboo Bridge Deck crossing OVER top porcelain rim -->
+  <rect x="16" y="0" width="68" height="100" fill="#D4A366"/>
+  <rect x="16" y="0" width="6" height="100" fill="#F1D4A7" opacity="0.55"/>
+  <g stroke="#996934" stroke-width="2">
+    <line x1="16" y1="16" x2="84" y2="16"/>
+    <line x1="16" y1="32" x2="84" y2="32"/>
+    <line x1="16" y1="48" x2="84" y2="48"/>
+    <line x1="16" y1="64" x2="84" y2="64"/>
+    <line x1="16" y1="80" x2="84" y2="80"/>
+    <line x1="16" y1="96" x2="84" y2="96"/>
+  </g>
+  <!-- 3D side rails & rim clamp brackets gripping top porcelain rim -->
+  <rect x="10" y="0" width="8.5" height="100" fill="#F4E2C6" stroke="#2B1D12" stroke-width="2"/>
+  <rect x="81.5" y="0" width="8.5" height="100" fill="#F4E2C6" stroke="#2B1D12" stroke-width="2"/>
+  <rect x="15.5" y="0" width="2.8" height="100" fill="#B5854D" opacity="0.65"/>
+  <rect x="87" y="0" width="2.8" height="100" fill="#B5854D" opacity="0.65"/>
+  <!-- Sturdy bridge anchor posts resting on the top bathtub rim -->
+  <g fill="#8C5D2E" stroke="#2B1D12" stroke-width="1.8">
+    <rect x="8" y="13" width="12.5" height="12" rx="2"/>
+    <rect x="79.5" y="13" width="12.5" height="12" rx="2"/>
+  </g>
+  <g fill="#F6DFC0" opacity="0.7">
+    <rect x="10" y="15" width="8" height="3" rx="1"/>
+    <rect x="81.5" y="15" width="8" height="3" rx="1"/>
+  </g>
+</svg>

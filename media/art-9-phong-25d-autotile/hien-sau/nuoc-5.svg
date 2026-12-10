@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Hiên sau (Màn 9): nuoc mask=5 (N=1 E=0 S=1 W=0) -->
+  <defs>
+    <clipPath id="wc-hien-sau-5"><path d="M 8 0 H 92 V 100 H 8 V 0 Z"/></clipPath>
+    
+    <linearGradient id="w-ao-w-hien-sau-5" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1E80B0" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#1E80B0" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="w-ao-e-hien-sau-5" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0%" stop-color="#1E80B0" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#1E80B0" stop-opacity="0"/>
+    </linearGradient>
+    </defs>
+
+  <!-- Underlying floor visible around banks -->
+  
+  <rect width="100" height="100" fill="#9C8A74"/>
+  <g>
+    <rect x="2" y="2" width="46.5" height="46.5" rx="3" fill="#DE8C62"/>
+    <rect x="51.5" y="2" width="46.5" height="46.5" rx="3" fill="#D27D54"/>
+    <rect x="2" y="51.5" width="46.5" height="46.5" rx="3" fill="#D27D54"/>
+    <rect x="51.5" y="51.5" width="46.5" height="46.5" rx="3" fill="#DE8C62"/>
+  </g>
+  <g fill="none" stroke="#F0AE8A" stroke-width="2.4" stroke-linecap="round" opacity="0.7">
+    <path d="M5 44 V5 H44"/><path d="M54.5 44 V5 H93.5"/>
+    <path d="M5 93.5 V54.5 H44"/><path d="M54.5 93.5 V54.5 H93.5"/>
+  </g>
+  <g fill="none" stroke="#C26E47" stroke-width="2.4" stroke-linecap="round" opacity="0.65">
+    <path d="M6 46.5 H46.5 V6"/><path d="M55.5 46.5 H96 V6"/>
+    <path d="M6 96 H46.5 V55.5"/><path d="M55.5 96 H96 V55.5"/>
+  </g>
+
+  <!-- Raised 2.5D coping lip around exposed dry edges -->
+  
+  
+  
+  <rect x="3.5" y="0" width="5.5" height="100" rx="0" fill="#C97B53"/>
+  <rect x="91" y="0" width="5.5" height="100" rx="0" fill="#C97B53"/>
+  
+  
+
+  <!-- Recessed 2.5D water basin (completely seam-free on connected edges!) -->
+  <g clip-path="url(#wc-hien-sau-5)">
+    <!-- Vertical cliff bank wall visible ONLY when North edge is dry -->
+    
+
+    <!-- Uniform luminous water surface (identical hex across connected edges!) -->
+    <path d="M 8 0 H 92 V 100 H 8 V 0 Z" fill="#3DB7E8"/>
+
+    <!-- Narrow recessed inner vertical bank bevel on exposed West / East edges -->
+    <rect x="8" y="0" width="3" height="100" fill="#8C4C2D" opacity="0.88"/>
+    <rect x="89" y="0" width="3" height="100" fill="#8C4C2D" opacity="0.88"/>
+
+    <!-- Depth & ambient bank shadow ONLY next to exposed dry banks -->
+    
+    <rect x="11" y="0" width="16" height="100" fill="url(#w-ao-w-hien-sau-5)"/>
+    <rect x="73" y="0" width="16" height="100" fill="url(#w-ao-e-hien-sau-5)"/>
+    
+
+    <!-- Subtle organic water caustics & sunlit ripples -->
+    
+    <g fill="none" stroke="#E4F6FF" stroke-linecap="round" opacity="0.54">
+      <path d="M26 28 Q44 24.5 60 28" stroke-width="1.9"/>
+      <path d="M40 70 Q56 66.5 74 70" stroke-width="1.8"/>
+    </g>
+    <path d="M32 50 Q50 47 68 50" fill="none" stroke="#9ADCF7" stroke-width="3.6" stroke-linecap="round" opacity="0.2"/>
+
+    <!-- Crisp luminous double-layer shoreline foam ONLY along exposed dry edges -->
+    
+    
+    <line x1="12.4" y1="0" x2="12.4" y2="100" stroke="#E4F6FF" stroke-width="3.4" opacity="0.3"/>
+    <line x1="12.2" y1="0" x2="12.2" y2="100" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" opacity="0.82"/>
+    
+    <line x1="87.6" y1="0" x2="87.6" y2="100" stroke="#E4F6FF" stroke-width="3.4" opacity="0.3"/>
+    <line x1="87.8" y1="0" x2="87.8" y2="100" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" opacity="0.82"/>
+    
+  </g>
+
+  <!-- Crisp perimeter bank contour ONLY on exposed dry edges -->
+  
+  <g fill="none" stroke="#592D17" stroke-width="2.2" stroke-linecap="round">
+    
+    
+    <line x1="8" y1="0" x2="8" y2="100"/>
+    <line x1="92" y1="0" x2="92" y2="100"/>
+    
+    
+    
+    
+  </g>
+</svg>

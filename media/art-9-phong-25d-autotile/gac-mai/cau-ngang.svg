@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Gác mái (Màn 5): cau-ngang -->
+  <defs>
+    <linearGradient id="br-w-gac-mai-ngang" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2678A1" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#2678A1" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="br-e-gac-mai-ngang" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0%" stop-color="#2678A1" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#2678A1" stop-opacity="0"/>
+    </linearGradient></defs>
+
+  
+  <rect width="100" height="100" fill="#BC9062"/>
+  <rect y="33.3" width="100" height="33.4" fill="#AD8254"/>
+  <rect y="0" width="100" height="3" fill="#D4AC7E" opacity="0.45"/>
+  <rect y="33.3" width="100" height="3" fill="#D4AC7E" opacity="0.4"/>
+  <rect y="66.6" width="100" height="3" fill="#D4AC7E" opacity="0.4"/>
+  <g fill="none" stroke="#8F663E" stroke-width="1.6" stroke-linecap="round" opacity="0.7">
+    <path d="M6 13 Q38 9 76 15"/><path d="M28 24 Q62 27 94 23"/>
+    <path d="M4 47 Q40 51 68 46"/><ellipse cx="78" cy="48" rx="5" ry="2.5"/>
+    <path d="M10 79 Q48 75 84 80"/>
+  </g>
+  <g stroke="#745232" stroke-width="2.2">
+    <path d="M0 33.3 H100 M0 66.6 H100"/>
+    <path d="M32 0 V33.3 M74 33.3 V66.6 M46 66.6 V100"/>
+  </g>
+  <g fill="#745232">
+    <circle cx="7" cy="16" r="2"/><circle cx="93" cy="16" r="2"/>
+    <circle cx="7" cy="50" r="2"/><circle cx="93" cy="50" r="2"/>
+    <circle cx="7" cy="83" r="2"/><circle cx="93" cy="83" r="2"/>
+  </g>
+  <rect x="0.75" y="0.75" width="98.5" height="98.5" fill="none" stroke="#745232" stroke-width="1.6"/>
+  <!-- Matching Left & Right dry bank coping lips -->
+  <rect x="3.5" y="0" width="5.5" height="100" fill="#9D7147"/>
+  <rect x="91" y="0" width="5.5" height="100" fill="#9D7147"/>
+
+  <!-- Seamless vertical river channel matching nuoc-5 -->
+  <rect x="8" y="0" width="84" height="100" fill="#4CAFD6"/>
+  <rect x="8" y="0" width="3" height="100" fill="#6B4828" opacity="0.88"/>
+  <rect x="89" y="0" width="3" height="100" fill="#6B4828" opacity="0.88"/>
+  <rect x="11" y="0" width="16" height="100" fill="url(#br-w-gac-mai-ngang)"/>
+  <rect x="73" y="0" width="16" height="100" fill="url(#br-e-gac-mai-ngang)"/>
+  <line x1="12.2" y1="0" x2="12.2" y2="100" stroke="#FFFFFF" stroke-width="1.5" opacity="0.8"/>
+  <line x1="87.8" y1="0" x2="87.8" y2="100" stroke="#FFFFFF" stroke-width="1.5" opacity="0.8"/>
+  <line x1="8" y1="0" x2="8" y2="100" stroke="#452C16" stroke-width="2.2"/>
+  <line x1="92" y1="0" x2="92" y2="100" stroke="#452C16" stroke-width="2.2"/>
+  <path d="M26 9 Q44 6 60 9 M40 92 Q58 89 74 92" stroke="#DFF3FA" stroke-width="1.9" fill="none" stroke-linecap="round" opacity="0.65"/>
+
+  <!-- Bridge drop shadow onto water -->
+  <rect x="8" y="76" width="84" height="11" fill="#073759" opacity="0.32"/>
+  <!-- Bridge deck resting flush onto left & right banks -->
+  <rect x="0" y="20" width="100" height="56" fill="#B98752"/>
+  <rect x="0" y="20" width="100" height="5" fill="#FFFFFF" opacity="0.22"/>
+  <g stroke="#7C542B" stroke-width="2">
+    <line x1="20" y1="20" x2="20" y2="76"/><line x1="40" y1="20" x2="40" y2="76"/>
+    <line x1="60" y1="20" x2="60" y2="76"/><line x1="80" y1="20" x2="80" y2="76"/>
+  </g>
+  <!-- Top & bottom 3D side rails -->
+  <rect x="0" y="14" width="100" height="8" fill="#DFB98A" stroke="#24160E" stroke-width="2"/>
+  <rect x="0" y="72" width="100" height="9" fill="#DFB98A" stroke="#24160E" stroke-width="2"/>
+  <rect x="0" y="79" width="100" height="4.5" fill="#5C3B1A"/>
+  <!-- Posts -->
+  <g fill="#5C3B1A" stroke="#24160E" stroke-width="1.6">
+    <rect x="13" y="11" width="8" height="12" rx="1.5"/><rect x="79" y="11" width="8" height="12" rx="1.5"/>
+    <rect x="13" y="69" width="8" height="13" rx="1.5"/><rect x="79" y="69" width="8" height="13" rx="1.5"/>
+  </g>
+</svg>

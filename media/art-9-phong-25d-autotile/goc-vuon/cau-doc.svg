@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Góc vườn (Màn 10): cau-doc -->
+  <defs>
+    <linearGradient id="br-n-goc-vuon-doc" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0D85C4" stop-opacity="0.72"/>
+      <stop offset="50%" stop-color="#0D85C4" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0D85C4" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="br-s-goc-vuon-doc" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#0D85C4" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#0D85C4" stop-opacity="0"/>
+    </linearGradient></defs>
+
+  
+  <rect width="100" height="100" fill="#9FD35B"/>
+  <path d="M2 2 H98 V6 H6 V98 H2 Z" fill="#BBE67B" opacity="0.55"/>
+  <path d="M98 2 V98 H2 V95 H95 V2 Z" fill="#74AA34" opacity="0.38"/>
+  <ellipse cx="30" cy="30" rx="20" ry="12" fill="#BBE67B" opacity="0.5"/>
+  <ellipse cx="74" cy="70" rx="22" ry="12" fill="#8FC64A" opacity="0.6"/>
+  <g fill="none" stroke="#5B9427" stroke-width="2.2" stroke-linecap="round">
+    <path d="M14 25 L16 17 M18 25 L19 15 M22 25 L20 18"/>
+    <path d="M64 20 L66 12 M68 20 L69 10 M72 20 L70 13"/>
+    <path d="M32 58 L34 50 M36 58 L37 48 M40 58 L38 51"/>
+    <path d="M76 52 L78 44 M80 52 L81 42 M84 52 L82 45"/>
+    <path d="M18 84 L20 76 M22 84 L23 74 M26 84 L24 77"/>
+    <path d="M60 88 L62 80 M64 88 L65 78 M68 88 L66 81"/>
+  </g>
+  <circle cx="48" cy="24" r="3.2" fill="#FFFDF0"/><circle cx="48" cy="24" r="1.4" fill="#F59E0B"/>
+  <circle cx="84" cy="82" r="2.6" fill="#FFFDF0"/><circle cx="84" cy="82" r="1.1" fill="#F59E0B"/>
+  <rect x="0.75" y="0.75" width="98.5" height="98.5" fill="none" stroke="#74AA34" stroke-width="1.2" opacity="0.6"/>
+  <!-- Matching Top & Bottom dry bank coping lips -->
+  <rect x="0" y="2" width="100" height="5" fill="#B57B42"/>
+  <rect x="0" y="91" width="100" height="4.5" fill="#B57B42"/>
+  <line x1="0" y1="2.5" x2="100" y2="2.5" stroke="#BBE67B" stroke-width="1.6" opacity="0.85"/>
+  <line x1="0" y1="95.2" x2="100" y2="95.2" stroke="#BBE67B" stroke-width="1.6" opacity="0.8"/>
+
+  <!-- Matching recessed North cliff wall & seamless horizontal river -->
+  <rect x="0" y="6" width="100" height="11" fill="#7E4D22"/>
+  <rect x="0" y="6" width="100" height="3.2" fill="#522E11" opacity="0.52"/>
+  <rect x="0" y="14.6" width="100" height="2.8" fill="#522E11" opacity="0.62"/>
+  <rect x="0" y="17" width="100" height="75" fill="#2DBCF2"/>
+  <rect x="0" y="17" width="100" height="24" fill="url(#br-n-goc-vuon-doc)"/>
+  <rect x="0" y="82" width="100" height="10" fill="url(#br-s-goc-vuon-doc)"/>
+  <line x1="0" y1="18.8" x2="100" y2="18.8" stroke="#FFFFFF" stroke-width="1.8" opacity="0.86"/>
+  <line x1="0" y1="89.8" x2="100" y2="89.8" stroke="#E6F8FF" stroke-width="2" opacity="0.78"/>
+  <line x1="0" y1="6" x2="100" y2="6" stroke="#522E11" stroke-width="2.2"/>
+  <line x1="0" y1="92" x2="100" y2="92" stroke="#522E11" stroke-width="2.2"/>
+
+  <!-- Side shadow onto water -->
+  <rect x="83" y="17" width="9" height="75" fill="#073759" opacity="0.28"/>
+  <!-- Bridge deck crossing cleanly from North bank to South bank -->
+  <rect x="17" y="0" width="66" height="100" fill="#C89154"/>
+  <rect x="17" y="0" width="5" height="100" fill="#FFFFFF" opacity="0.2"/>
+  <g stroke="#855829" stroke-width="2">
+    <line x1="17" y1="20" x2="83" y2="20"/><line x1="17" y1="40" x2="83" y2="40"/>
+    <line x1="17" y1="60" x2="83" y2="60"/><line x1="17" y1="80" x2="83" y2="80"/>
+  </g>
+  <!-- Left & right 3D side rails -->
+  <rect x="11" y="0" width="8" height="100" fill="#E8C595" stroke="#24160E" stroke-width="2"/>
+  <rect x="81" y="0" width="8" height="100" fill="#E8C595" stroke="#24160E" stroke-width="2"/>
+  <!-- Posts -->
+  <g fill="#633D18" stroke="#24160E" stroke-width="1.6">
+    <rect x="9" y="14" width="12" height="8" rx="1.5"/><rect x="9" y="78" width="12" height="8" rx="1.5"/>
+    <rect x="79" y="14" width="12" height="8" rx="1.5"/><rect x="79" y="78" width="12" height="8" rx="1.5"/>
+  </g>
+</svg>

@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Phòng tắm (Màn 8): bon-tam-bl -->
+  <defs>
+    <linearGradient id="bt-bl-rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#DCECF2"/>
+    </linearGradient>
+    <linearGradient id="bt-bl-inner" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9EB9C5"/>
+      <stop offset="68%" stop-color="#C8DFE8"/>
+      <stop offset="100%" stop-color="#E2F1F6"/>
+    </linearGradient>
+    <linearGradient id="bt-bl-skirt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F6FCFE"/>
+      <stop offset="48%" stop-color="#D5E6EE"/>
+      <stop offset="84%" stop-color="#ACC6D2"/>
+      <stop offset="100%" stop-color="#87A4B2"/>
+    </linearGradient>
+    <linearGradient id="bt-bl-ao" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0B6D9E" stop-opacity="0.46"/>
+      <stop offset="60%" stop-color="#0B6D9E" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#0B6D9E" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="bt-bl-chrome" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="45%" stop-color="#C8D7DF"/>
+      <stop offset="100%" stop-color="#6B8391"/>
+    </linearGradient></defs>
+
+  
+  <rect width="100" height="100" fill="#9DB8C2"/>
+    <rect x="1.5" y="1.5" width="22" height="22" rx="2.5" fill="#CBE6EF"/>
+    <path d="M3.5 3.5 H21.5 M3.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="1.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 3.5 H46.5 M28.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="1.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M53.5 3.5 H71.5 M53.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="1.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M78.5 3.5 H96.5 M78.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="1.5" y="26.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M3.5 28.5 H21.5 M3.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="26.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 28.5 H46.5 M28.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="26.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M53.5 28.5 H71.5 M53.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="26.5" width="22" height="22" rx="2.5" fill="#CBE6EF"/>
+    <path d="M78.5 28.5 H96.5 M78.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="1.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M3.5 53.5 H21.5 M3.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 53.5 H46.5 M28.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M53.5 53.5 H71.5 M53.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M78.5 53.5 H96.5 M78.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="1.5" y="76.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M3.5 78.5 H21.5 M3.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="76.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 78.5 H46.5 M28.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="76.5" width="22" height="22" rx="2.5" fill="#CBE6EF"/>
+    <path d="M53.5 78.5 H71.5 M53.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="76.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M78.5 78.5 H96.5 M78.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+  <!-- Grounded outer floor shadow -->
+  <path d="M 100 86 H 50 Q 12 86 12 50 V 95 H 100 Z" fill="#162832" opacity="0.28"/>
+  <!-- Curved outer porcelain skirt on bottom-left -->
+  <path d="M 12 0 V 50 Q 12 88 52 88 H 100 V 0 Z" fill="url(#bt-bl-skirt)"/>
+  <path d="M 28 60 Q 34 78 56 81 H 100" fill="none" stroke="#7A97A5" stroke-width="2" opacity="0.65"/>
+  <path d="M 24 52 Q 30 70 48 75" fill="none" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" opacity="0.45"/>
+  <!-- Curved glossy front porcelain rim deck -->
+  <path d="M 12 0 V 20 Q 12 58 52 58 H 100 V 0 Z" fill="url(#bt-bl-rim)"/>
+  <path d="M 52 54.2 H 100" stroke="#FFFFFF" stroke-width="3" opacity="0.82"/>
+  <!-- Sloped inner backrest ceramic wall & turquoise bathwater -->
+  <path d="M 34 0 V 14 Q 34 42 64 42 H 100 V 0 Z" fill="url(#bt-bl-inner)"/>
+  <path d="M 42 0 V 12 Q 42 42 66 42 H 100 V 0 Z" fill="#38C4F2"/>
+  <path d="M 45 0 V 12 Q 45 39.2 66 39.2 H 100" fill="none" stroke="#E8FAFF" stroke-width="2.4" opacity="0.82"/>
+  <!-- Suds continuing smoothly from tl -->
+  <g stroke="#7EC2DC" stroke-width="1.3">
+    <circle cx="56" cy="4" r="8.5" fill="#F2FBFF"/>
+    <circle cx="64" cy="14" r="8" fill="#FFFFFF"/>
+    <circle cx="54" cy="24" r="7.5" fill="#FFFFFF"/>
+    <circle cx="74" cy="24" r="6" fill="#F2FBFF"/>
+    <circle cx="88" cy="30" r="4.5" fill="#FFFFFF"/>
+  </g>
+  <!-- Crisp contours joining tl at y=0 & bm at x=100 -->
+  <path d="M 12 0 V 50 Q 12 88 52 88 H 100" fill="none" stroke="#293E4A" stroke-width="2.8"/>
+  <path d="M 12 18 Q 12 58 52 58 H 100" fill="none" stroke="#293E4A" stroke-width="2.4"/>
+  <path d="M 34 0 V 14 Q 34 42 64 42 H 100" fill="none" stroke="#4D6E7D" stroke-width="2.2"/>
+</svg>

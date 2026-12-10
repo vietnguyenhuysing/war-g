@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Gara (Màn 4): dodac mask=8 (N=0 E=0 S=0 W=1) -->
+  <defs>
+    <clipPath id="dt-gara-8"><path d="M 0 6 H 88 Q 94 6 94 12 V 65 H 0 V 6 Z"/></clipPath>
+    <clipPath id="df-gara-8"><path d="M 0 6 H 88 Q 94 6 94 12 V 88 Q 94 93 89 93 H 0 V 6 Z"/></clipPath></defs>
+
+  
+  <rect width="100" height="100" fill="#CBCED0"/>
+  <path d="M2 2 H98 V6 H6 V98 H2 Z" fill="#E2E5E7" opacity="0.65"/>
+  <path d="M98 2 V98 H2 V94 H94 V2 Z" fill="#969BA0" opacity="0.35"/>
+  <g fill="#7D848B" opacity="0.45">
+    <circle cx="16" cy="20" r="1.8"/><circle cx="70" cy="14" r="1.4"/><circle cx="42" cy="44" r="1.6"/>
+    <circle cx="84" cy="60" r="2"/><circle cx="24" cy="76" r="1.4"/><circle cx="58" cy="86" r="1.6"/>
+  </g>
+  <ellipse cx="64" cy="66" rx="18" ry="10" fill="#2D3136" opacity="0.09"/>
+  <rect x="0.75" y="0.75" width="98.5" height="98.5" fill="none" stroke="#969BA0" stroke-width="1.6"/>
+
+  <!-- Ground contact shadow in front & side -->
+  <rect x="0" y="91" width="94" height="9" rx="3" fill="#1F160F" opacity="0.32"/>
+  <rect x="93" y="10" width="5" height="87" rx="2" fill="#1F160F" opacity="0.18"/>
+
+  <!-- Extruded 3D furniture block -->
+  <g clip-path="url(#df-gara-8)">
+    <g clip-path="url(#dt-gara-8)">
+    <rect x="0" y="6" width="94" height="59" fill="#95A0AC"/>
+    <rect x="0" y="6" width="94" height="5" fill="#B4BEC8"/>
+    <g stroke="#2A1A10" stroke-width="1.8">
+      <circle cx="28" cy="26" r="11" fill="#DC2626"/><ellipse cx="28" cy="24" rx="8" ry="3" fill="#FCA5A5"/>
+      <circle cx="54" cy="25" r="9.5" fill="#2563EB"/><ellipse cx="54" cy="23" rx="6.5" ry="2.5" fill="#93C5FD"/>
+      <rect x="66" y="34" width="24" height="16" rx="2.5" fill="#EA580C"/>
+      <path d="M74 34 V30 H82 V34" fill="none" stroke="#2A1A10" stroke-width="2"/>
+    </g></g>
+    
+    <rect x="0" y="65" width="94" height="28" fill="#5B6570"/>
+    <rect x="0" y="65" width="94" height="3.5" fill="#363D45"/>
+    <rect x="6" y="74" width="82" height="10" rx="2" fill="#47515C" stroke="#363D45" stroke-width="1.5"/>
+    <circle cx="12" cy="79" r="2" fill="#CBD5E1"/>
+    <circle cx="82" cy="79" r="2" fill="#CBD5E1"/>
+    <!-- Sunlit top/left highlight bevel on outer edges -->
+    <rect x="0" y="6" width="94" height="3" fill="#FFFFFF" opacity="0.32"/>
+    
+  </g>
+
+  <!-- Crisp outer ink border only on non-connected edges -->
+  <line x1="0" y1="6" x2="88" y2="6" stroke="#2A1A10" stroke-width="2.6" stroke-linecap="round"/>
+  <line x1="0" y1="93" x2="89" y2="93" stroke="#2A1A10" stroke-width="2.6" stroke-linecap="round"/>
+  
+  <line x1="94" y1="12" x2="94" y2="88" stroke="#2A1A10" stroke-width="2.6" stroke-linecap="round"/>
+  <line x1="0" y1="65" x2="94" y2="65" stroke="#2A1A10" stroke-width="2.2"/>
+</svg>

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Hiên sau (Màn 9): dodac mask=13 (N=1 E=0 S=1 W=1) -->
+  <defs>
+    <clipPath id="dt-hien-sau-13"><path d="M 0 0 H 94 V 100 H 0 V 0 Z"/></clipPath>
+    <clipPath id="df-hien-sau-13"><path d="M 0 0 H 94 V 100 H 0 V 0 Z"/></clipPath></defs>
+
+  
+  <rect width="100" height="100" fill="#9C8A74"/>
+  <g>
+    <rect x="2" y="2" width="46.5" height="46.5" rx="3" fill="#DE8C62"/>
+    <rect x="51.5" y="2" width="46.5" height="46.5" rx="3" fill="#D27D54"/>
+    <rect x="2" y="51.5" width="46.5" height="46.5" rx="3" fill="#D27D54"/>
+    <rect x="51.5" y="51.5" width="46.5" height="46.5" rx="3" fill="#DE8C62"/>
+  </g>
+  <g fill="none" stroke="#F0AE8A" stroke-width="2.4" stroke-linecap="round" opacity="0.7">
+    <path d="M5 44 V5 H44"/><path d="M54.5 44 V5 H93.5"/>
+    <path d="M5 93.5 V54.5 H44"/><path d="M54.5 93.5 V54.5 H93.5"/>
+  </g>
+  <g fill="none" stroke="#C26E47" stroke-width="2.4" stroke-linecap="round" opacity="0.65">
+    <path d="M6 46.5 H46.5 V6"/><path d="M55.5 46.5 H96 V6"/>
+    <path d="M6 96 H46.5 V55.5"/><path d="M55.5 96 H96 V55.5"/>
+  </g>
+
+  <!-- Ground contact shadow in front & side -->
+  
+  <rect x="93" y="4" width="5" height="100" rx="2" fill="#1F160F" opacity="0.18"/>
+
+  <!-- Extruded 3D furniture block -->
+  <g clip-path="url(#df-hien-sau-13)">
+    <g clip-path="url(#dt-hien-sau-13)">
+    <rect x="0" y="0" width="94" height="100" fill="#58A844"/>
+    <g stroke="#2E6E22" stroke-width="2">
+      <circle cx="24" cy="20" r="16" fill="#58A844"/>
+      <circle cx="76" cy="20" r="16" fill="#58A844"/>
+      <circle cx="50" cy="16" r="18" fill="#7CD162"/>
+      <circle cx="34" cy="38" r="15" fill="#7CD162"/>
+      <circle cx="68" cy="38" r="15" fill="#58A844"/>
+      <circle cx="50" cy="34" r="14" fill="#7CD162"/>
+    </g>
+    <circle cx="44" cy="12" r="4.5" fill="#D9F99D" opacity="0.65"/>
+    <circle cx="30" cy="33" r="3.5" fill="#D9F99D" opacity="0.55"/></g>
+    
+    <!-- Sunlit top/left highlight bevel on outer edges -->
+    
+    
+  </g>
+
+  <!-- Crisp outer ink border only on non-connected edges -->
+  
+  
+  
+  <line x1="94" y1="0" x2="94" y2="100" stroke="#2A1A10" stroke-width="2.6" stroke-linecap="round"/>
+  
+</svg>

@@ -1,0 +1,1393 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 200">
+  <!-- Phòng tắm (Màn 8): Bồn tắm lớn 10×2 giữa bản đồ kèm cầu bắc ngang -->
+  <defs>
+    <linearGradient id="bt-full-rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#DCECF2"/>
+    </linearGradient>
+    <linearGradient id="bt-full-inner" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9EB9C5"/>
+      <stop offset="68%" stop-color="#C8DFE8"/>
+      <stop offset="100%" stop-color="#E2F1F6"/>
+    </linearGradient>
+    <linearGradient id="bt-full-skirt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F6FCFE"/>
+      <stop offset="48%" stop-color="#D5E6EE"/>
+      <stop offset="84%" stop-color="#ACC6D2"/>
+      <stop offset="100%" stop-color="#87A4B2"/>
+    </linearGradient>
+    <linearGradient id="bt-full-ao" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0B6D9E" stop-opacity="0.46"/>
+      <stop offset="60%" stop-color="#0B6D9E" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#0B6D9E" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="bt-full-chrome" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="45%" stop-color="#C8D7DF"/>
+      <stop offset="100%" stop-color="#6B8391"/>
+    </linearGradient></defs>
+<g transform="translate(0 0)">
+  
+  <rect width="100" height="100" fill="#9DB8C2"/>
+    <rect x="1.5" y="1.5" width="22" height="22" rx="2.5" fill="#CBE6EF"/>
+    <path d="M3.5 3.5 H21.5 M3.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="1.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 3.5 H46.5 M28.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="1.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M53.5 3.5 H71.5 M53.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="1.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M78.5 3.5 H96.5 M78.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="1.5" y="26.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M3.5 28.5 H21.5 M3.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="26.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 28.5 H46.5 M28.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="26.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M53.5 28.5 H71.5 M53.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="26.5" width="22" height="22" rx="2.5" fill="#CBE6EF"/>
+    <path d="M78.5 28.5 H96.5 M78.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="1.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M3.5 53.5 H21.5 M3.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 53.5 H46.5 M28.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M53.5 53.5 H71.5 M53.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M78.5 53.5 H96.5 M78.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="1.5" y="76.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M3.5 78.5 H21.5 M3.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="76.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 78.5 H46.5 M28.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="76.5" width="22" height="22" rx="2.5" fill="#CBE6EF"/>
+    <path d="M53.5 78.5 H71.5 M53.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="76.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M78.5 78.5 H96.5 M78.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+  <!-- Soft outer floor shadow on left curve -->
+  <path d="M 100 18 H 48 Q 10 18 10 56 V 100 H 100 Z" fill="#1D323D" opacity="0.22"/>
+  <!-- Rounded top-left glossy porcelain rim deck -->
+  <path d="M 100 14 H 52 Q 12 14 12 56 V 100 H 100 Z" fill="url(#bt-full-rim)"/>
+  <path d="M 100 17.5 H 54 Q 20 17.5 16 52" fill="none" stroke="#FFFFFF" stroke-width="3.8" stroke-linecap="round" opacity="0.9"/>
+  <!-- Recessed curved inner backrest wall -->
+  <path d="M 100 32 H 64 Q 34 32 34 62 V 100 H 100 Z" fill="url(#bt-full-inner)"/>
+  <path d="M 100 34 H 64 Q 36 34 36 62" fill="none" stroke="#6F8F9E" stroke-width="3.5" opacity="0.38"/>
+  <!-- Curved left turquoise bathwater -->
+  <path d="M 100 56 H 66 Q 42 56 42 80 V 100 H 100 Z" fill="#38C4F2"/>
+  <rect x="42" y="56" width="58" height="22" fill="url(#bt-full-ao)"/>
+  <path d="M 100 57.4 H 66 Q 44 57.4 44 80 V 100" fill="none" stroke="#FFFFFF" stroke-width="1.8" opacity="0.86"/>
+  <!-- Fluffy soap bubble cluster tucked into backrest corner -->
+  <g stroke="#7EC2DC" stroke-width="1.3">
+    <circle cx="58" cy="70" r="11" fill="#FFFFFF"/>
+    <circle cx="72" cy="64" r="9" fill="#F2FBFF"/>
+    <circle cx="50" cy="84" r="10" fill="#F7FDFF"/>
+    <circle cx="65" cy="81" r="8" fill="#FFFFFF"/>
+    <circle cx="56" cy="96" r="8.5" fill="#F2FBFF"/>
+    <circle cx="76" cy="76" r="6.5" fill="#FFFFFF"/>
+  </g>
+  <!-- Pastel coral soap bar resting on back-left porcelain ledge -->
+  <g transform="translate(22 20) rotate(-18)">
+    <rect x="1" y="3" width="22" height="12" rx="5.5" fill="#293E4A" opacity="0.22"/>
+    <rect x="0" y="0" width="22" height="12" rx="5.5" fill="#FB9FA4" stroke="#7C323B" stroke-width="1.7"/>
+    <rect x="3.5" y="2" width="13" height="3.5" rx="1.8" fill="#FFD9DC" opacity="0.88"/>
+  </g>
+  <!-- Crisp outer & inner porcelain contours joining tm at x=100 & bl at y=100 -->
+  <path d="M 100 14 H 52 Q 12 14 12 56 V 100" fill="none" stroke="#293E4A" stroke-width="2.6"/>
+  <path d="M 100 32 H 64 Q 34 32 34 62 V 100" fill="none" stroke="#4D6E7D" stroke-width="2.2"/></g>
+<g transform="translate(0 100)">
+  
+  <rect width="100" height="100" fill="#9DB8C2"/>
+    <rect x="1.5" y="1.5" width="22" height="22" rx="2.5" fill="#CBE6EF"/>
+    <path d="M3.5 3.5 H21.5 M3.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="1.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 3.5 H46.5 M28.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="1.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M53.5 3.5 H71.5 M53.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="1.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M78.5 3.5 H96.5 M78.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="1.5" y="26.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M3.5 28.5 H21.5 M3.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="26.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 28.5 H46.5 M28.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="26.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M53.5 28.5 H71.5 M53.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="26.5" width="22" height="22" rx="2.5" fill="#CBE6EF"/>
+    <path d="M78.5 28.5 H96.5 M78.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="1.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M3.5 53.5 H21.5 M3.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 53.5 H46.5 M28.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M53.5 53.5 H71.5 M53.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M78.5 53.5 H96.5 M78.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="1.5" y="76.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M3.5 78.5 H21.5 M3.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="76.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 78.5 H46.5 M28.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="76.5" width="22" height="22" rx="2.5" fill="#CBE6EF"/>
+    <path d="M53.5 78.5 H71.5 M53.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="76.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M78.5 78.5 H96.5 M78.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+  <!-- Grounded outer floor shadow -->
+  <path d="M 100 86 H 50 Q 12 86 12 50 V 95 H 100 Z" fill="#162832" opacity="0.28"/>
+  <!-- Curved outer porcelain skirt on bottom-left -->
+  <path d="M 12 0 V 50 Q 12 88 52 88 H 100 V 0 Z" fill="url(#bt-full-skirt)"/>
+  <path d="M 28 60 Q 34 78 56 81 H 100" fill="none" stroke="#7A97A5" stroke-width="2" opacity="0.65"/>
+  <path d="M 24 52 Q 30 70 48 75" fill="none" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" opacity="0.45"/>
+  <!-- Curved glossy front porcelain rim deck -->
+  <path d="M 12 0 V 20 Q 12 58 52 58 H 100 V 0 Z" fill="url(#bt-full-rim)"/>
+  <path d="M 52 54.2 H 100" stroke="#FFFFFF" stroke-width="3" opacity="0.82"/>
+  <!-- Sloped inner backrest ceramic wall & turquoise bathwater -->
+  <path d="M 34 0 V 14 Q 34 42 64 42 H 100 V 0 Z" fill="url(#bt-full-inner)"/>
+  <path d="M 42 0 V 12 Q 42 42 66 42 H 100 V 0 Z" fill="#38C4F2"/>
+  <path d="M 45 0 V 12 Q 45 39.2 66 39.2 H 100" fill="none" stroke="#E8FAFF" stroke-width="2.4" opacity="0.82"/>
+  <!-- Suds continuing smoothly from tl -->
+  <g stroke="#7EC2DC" stroke-width="1.3">
+    <circle cx="56" cy="4" r="8.5" fill="#F2FBFF"/>
+    <circle cx="64" cy="14" r="8" fill="#FFFFFF"/>
+    <circle cx="54" cy="24" r="7.5" fill="#FFFFFF"/>
+    <circle cx="74" cy="24" r="6" fill="#F2FBFF"/>
+    <circle cx="88" cy="30" r="4.5" fill="#FFFFFF"/>
+  </g>
+  <!-- Crisp contours joining tl at y=0 & bm at x=100 -->
+  <path d="M 12 0 V 50 Q 12 88 52 88 H 100" fill="none" stroke="#293E4A" stroke-width="2.8"/>
+  <path d="M 12 18 Q 12 58 52 58 H 100" fill="none" stroke="#293E4A" stroke-width="2.4"/>
+  <path d="M 34 0 V 14 Q 34 42 64 42 H 100" fill="none" stroke="#4D6E7D" stroke-width="2.2"/></g>
+<g transform="translate(100 0)">
+  
+  <rect width="100" height="100" fill="#9DB8C2"/>
+    <rect x="1.5" y="1.5" width="22" height="22" rx="2.5" fill="#CBE6EF"/>
+    <path d="M3.5 3.5 H21.5 M3.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="1.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 3.5 H46.5 M28.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="1.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M53.5 3.5 H71.5 M53.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="1.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M78.5 3.5 H96.5 M78.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="1.5" y="26.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M3.5 28.5 H21.5 M3.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="26.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 28.5 H46.5 M28.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="26.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M53.5 28.5 H71.5 M53.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="26.5" width="22" height="22" rx="2.5" fill="#CBE6EF"/>
+    <path d="M78.5 28.5 H96.5 M78.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="1.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M3.5 53.5 H21.5 M3.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 53.5 H46.5 M28.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M53.5 53.5 H71.5 M53.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M78.5 53.5 H96.5 M78.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="1.5" y="76.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M3.5 78.5 H21.5 M3.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="76.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 78.5 H46.5 M28.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="76.5" width="22" height="22" rx="2.5" fill="#CBE6EF"/>
+    <path d="M53.5 78.5 H71.5 M53.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="76.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M78.5 78.5 H96.5 M78.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+  <!-- Top glossy porcelain rim -->
+  <rect x="0" y="14" width="100" height="18" fill="url(#bt-full-rim)"/>
+  <line x1="0" y1="17.5" x2="100" y2="17.5" stroke="#FFFFFF" stroke-width="3.6" opacity="0.92"/>
+  <!-- Recessed inner back ceramic wall -->
+  <rect x="0" y="32" width="100" height="24" fill="url(#bt-full-inner)"/>
+  <rect x="0" y="32" width="100" height="4" fill="#6F8F9E" opacity="0.4"/>
+  <rect x="0" y="53.5" width="100" height="3" fill="#4E7385" opacity="0.45"/>
+  <!-- Uniform turquoise bathwater (meets bottom row at y=100 seamlessly) -->
+  <rect x="0" y="56" width="100" height="44" fill="#38C4F2"/>
+  <rect x="0" y="56" width="100" height="22" fill="url(#bt-full-ao)"/>
+  <!-- Shoreline foam along inner back waterline -->
+  <line x1="0" y1="58" x2="100" y2="58" stroke="#E6F9FF" stroke-width="4" opacity="0.34"/>
+  <line x1="0" y1="57.4" x2="100" y2="57.4" stroke="#FFFFFF" stroke-width="1.8" opacity="0.88"/>
+  <!-- Crisp horizontal porcelain rim contours -->
+  <line x1="0" y1="14" x2="100" y2="14" stroke="#293E4A" stroke-width="2.6"/>
+  <line x1="0" y1="32" x2="100" y2="32" stroke="#4D6E7D" stroke-width="2.2"/>
+  
+  <!-- Gentle translucent water shimmer & stray bubbles -->
+  <g fill="none" stroke="#B8EFFF" stroke-linecap="round" opacity="0.34">
+    <path d="M 16 74 Q 42 70 68 74" stroke-width="3.6"/>
+  </g>
+  <g fill="none" stroke="#FFFFFF" stroke-linecap="round" opacity="0.66">
+    <path d="M 20 71 Q 44 67.5 68 71" stroke-width="1.8"/>
+    <path d="M 48 90 Q 68 87 86 90" stroke-width="1.6" opacity="0.8"/>
+  </g>
+  <g stroke="#7EC2DC" stroke-width="1.2">
+    <circle cx="24" cy="62" r="4.5" fill="#FFFFFF"/>
+    <circle cx="31" cy="59" r="3.2" fill="#F2FBFF"/>
+  </g>
+  </g>
+<g transform="translate(100 100)">
+  
+  <rect width="100" height="100" fill="#9DB8C2"/>
+    <rect x="1.5" y="1.5" width="22" height="22" rx="2.5" fill="#CBE6EF"/>
+    <path d="M3.5 3.5 H21.5 M3.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="1.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 3.5 H46.5 M28.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="1.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M53.5 3.5 H71.5 M53.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="1.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M78.5 3.5 H96.5 M78.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="1.5" y="26.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M3.5 28.5 H21.5 M3.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="26.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 28.5 H46.5 M28.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="26.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M53.5 28.5 H71.5 M53.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="26.5" width="22" height="22" rx="2.5" fill="#CBE6EF"/>
+    <path d="M78.5 28.5 H96.5 M78.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="1.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M3.5 53.5 H21.5 M3.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 53.5 H46.5 M28.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M53.5 53.5 H71.5 M53.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M78.5 53.5 H96.5 M78.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="1.5" y="76.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M3.5 78.5 H21.5 M3.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="76.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 78.5 H46.5 M28.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="76.5" width="22" height="22" rx="2.5" fill="#CBE6EF"/>
+    <path d="M53.5 78.5 H71.5 M53.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="76.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M78.5 78.5 H96.5 M78.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+  <!-- Grounded dark contact shadow under front porcelain wall -->
+  <rect x="0" y="86" width="100" height="10" fill="#162832" opacity="0.3"/>
+  <!-- Uniform turquoise bathwater (meets top row at y=0 seamlessly!) -->
+  <rect x="0" y="0" width="100" height="42" fill="#38C4F2"/>
+  <line x1="0" y1="39.2" x2="100" y2="39.2" stroke="#E8FAFF" stroke-width="2.4" opacity="0.82"/>
+  <!-- Glossy white front porcelain rim -->
+  <rect x="0" y="42" width="100" height="16" fill="url(#bt-full-rim)"/>
+  <line x1="0" y1="54.2" x2="100" y2="54.2" stroke="#FFFFFF" stroke-width="3" opacity="0.82"/>
+  <!-- Thick sculpted 2.5D outer front porcelain skirt / wall -->
+  <rect x="0" y="58" width="100" height="30" fill="url(#bt-full-skirt)"/>
+  <line x1="0" y1="81" x2="100" y2="81" stroke="#7A97A5" stroke-width="2" opacity="0.65"/>
+  <!-- Crisp horizontal porcelain rim & base contours -->
+  <line x1="0" y1="42" x2="100" y2="42" stroke="#4D6E7D" stroke-width="2.2"/>
+  <line x1="0" y1="58" x2="100" y2="58" stroke="#293E4A" stroke-width="2.4"/>
+  <line x1="0" y1="88" x2="100" y2="88" stroke="#293E4A" stroke-width="2.8"/>
+  
+  <!-- Gentle bottom-half bathwater shimmer & bubbles -->
+  <g fill="none" stroke="#B8EFFF" stroke-linecap="round" opacity="0.34">
+    <path d="M 28 20 Q 54 16 80 20" stroke-width="3.4"/>
+  </g>
+  <g fill="none" stroke="#FFFFFF" stroke-linecap="round" opacity="0.65">
+    <path d="M 32 17 Q 54 14 76 17" stroke-width="1.7"/>
+  </g>
+  <g stroke="#7EC2DC" stroke-width="1.2">
+    <circle cx="68" cy="30" r="4.8" fill="#FFFFFF"/>
+    <circle cx="76" cy="33" r="3.4" fill="#F2FBFF"/>
+  </g></g>
+<g transform="translate(200 0)">
+  
+  <rect width="100" height="100" fill="#9DB8C2"/>
+    <rect x="1.5" y="1.5" width="22" height="22" rx="2.5" fill="#CBE6EF"/>
+    <path d="M3.5 3.5 H21.5 M3.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="1.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 3.5 H46.5 M28.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="1.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M53.5 3.5 H71.5 M53.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="1.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M78.5 3.5 H96.5 M78.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="1.5" y="26.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M3.5 28.5 H21.5 M3.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="26.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 28.5 H46.5 M28.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="26.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M53.5 28.5 H71.5 M53.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="26.5" width="22" height="22" rx="2.5" fill="#CBE6EF"/>
+    <path d="M78.5 28.5 H96.5 M78.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="1.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M3.5 53.5 H21.5 M3.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 53.5 H46.5 M28.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M53.5 53.5 H71.5 M53.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M78.5 53.5 H96.5 M78.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="1.5" y="76.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M3.5 78.5 H21.5 M3.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="76.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 78.5 H46.5 M28.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="76.5" width="22" height="22" rx="2.5" fill="#CBE6EF"/>
+    <path d="M53.5 78.5 H71.5 M53.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="76.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M78.5 78.5 H96.5 M78.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+  <!-- Top glossy porcelain rim -->
+  <rect x="0" y="14" width="100" height="18" fill="url(#bt-full-rim)"/>
+  <line x1="0" y1="17.5" x2="100" y2="17.5" stroke="#FFFFFF" stroke-width="3.6" opacity="0.92"/>
+  <!-- Recessed inner back ceramic wall -->
+  <rect x="0" y="32" width="100" height="24" fill="url(#bt-full-inner)"/>
+  <rect x="0" y="32" width="100" height="4" fill="#6F8F9E" opacity="0.4"/>
+  <rect x="0" y="53.5" width="100" height="3" fill="#4E7385" opacity="0.45"/>
+  <!-- Uniform turquoise bathwater (meets bottom row at y=100 seamlessly) -->
+  <rect x="0" y="56" width="100" height="44" fill="#38C4F2"/>
+  <rect x="0" y="56" width="100" height="22" fill="url(#bt-full-ao)"/>
+  <!-- Shoreline foam along inner back waterline -->
+  <line x1="0" y1="58" x2="100" y2="58" stroke="#E6F9FF" stroke-width="4" opacity="0.34"/>
+  <line x1="0" y1="57.4" x2="100" y2="57.4" stroke="#FFFFFF" stroke-width="1.8" opacity="0.88"/>
+  <!-- Crisp horizontal porcelain rim contours -->
+  <line x1="0" y1="14" x2="100" y2="14" stroke="#293E4A" stroke-width="2.6"/>
+  <line x1="0" y1="32" x2="100" y2="32" stroke="#4D6E7D" stroke-width="2.2"/>
+  
+  <!-- Cute bobbing yellow rubber duck -->
+  <g transform="translate(50 78)">
+    <ellipse cx="0" cy="11" rx="20" ry="6.5" fill="none" stroke="#E8FAFF" stroke-width="2" opacity="0.88"/>
+    <ellipse cx="1" cy="10" rx="13" ry="4.8" fill="#0B6D9E" opacity="0.32"/>
+    <path d="M -14 5 Q -16 -3 -9 -3 L -4 -2 Q 8 -3 13 3 Q 15 11 4 12 L -7 12 Q -15 12 -14 5 Z" fill="#FACC15" stroke="#3E2A0F" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M -5 3 Q 2 1 5 6 Q 1 9 -5 7" fill="#EAB308" stroke="#3E2A0F" stroke-width="1.4" stroke-linecap="round"/>
+    <circle cx="6" cy="-7" r="8.5" fill="#FDE047" stroke="#3E2A0F" stroke-width="2"/>
+    <ellipse cx="3.5" cy="-10.5" rx="3" ry="1.8" fill="#FEF9C3" opacity="0.9"/>
+    <path d="M 13 -8 Q 20 -7 19 -4 Q 15 -2 12 -4 Z" fill="#F97316" stroke="#3E2A0F" stroke-width="1.7" stroke-linejoin="round"/>
+    <circle cx="9.5" cy="-8.2" r="1.8" fill="#1F160D"/>
+    <circle cx="10.1" cy="-8.8" r="0.65" fill="#FFFFFF"/>
+  </g>
+  <!-- Little floating soap bubbles beside duck -->
+  <g stroke="#7EC2DC" stroke-width="1.2">
+    <circle cx="18" cy="68" r="5" fill="#FFFFFF"/>
+    <circle cx="25" cy="64" r="3.5" fill="#F2FBFF"/>
+    <circle cx="82" cy="86" r="4.2" fill="#FFFFFF"/>
+  </g>
+  </g>
+<g transform="translate(200 100)">
+  
+  <rect width="100" height="100" fill="#9DB8C2"/>
+    <rect x="1.5" y="1.5" width="22" height="22" rx="2.5" fill="#CBE6EF"/>
+    <path d="M3.5 3.5 H21.5 M3.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="1.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 3.5 H46.5 M28.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="1.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M53.5 3.5 H71.5 M53.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="1.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M78.5 3.5 H96.5 M78.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="1.5" y="26.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M3.5 28.5 H21.5 M3.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="26.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 28.5 H46.5 M28.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="26.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M53.5 28.5 H71.5 M53.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="26.5" width="22" height="22" rx="2.5" fill="#CBE6EF"/>
+    <path d="M78.5 28.5 H96.5 M78.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="1.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M3.5 53.5 H21.5 M3.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 53.5 H46.5 M28.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M53.5 53.5 H71.5 M53.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M78.5 53.5 H96.5 M78.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="1.5" y="76.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M3.5 78.5 H21.5 M3.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="76.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 78.5 H46.5 M28.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="76.5" width="22" height="22" rx="2.5" fill="#CBE6EF"/>
+    <path d="M53.5 78.5 H71.5 M53.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="76.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M78.5 78.5 H96.5 M78.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+  <!-- Grounded dark contact shadow under front porcelain wall -->
+  <rect x="0" y="86" width="100" height="10" fill="#162832" opacity="0.3"/>
+  <!-- Uniform turquoise bathwater (meets top row at y=0 seamlessly!) -->
+  <rect x="0" y="0" width="100" height="42" fill="#38C4F2"/>
+  <line x1="0" y1="39.2" x2="100" y2="39.2" stroke="#E8FAFF" stroke-width="2.4" opacity="0.82"/>
+  <!-- Glossy white front porcelain rim -->
+  <rect x="0" y="42" width="100" height="16" fill="url(#bt-full-rim)"/>
+  <line x1="0" y1="54.2" x2="100" y2="54.2" stroke="#FFFFFF" stroke-width="3" opacity="0.82"/>
+  <!-- Thick sculpted 2.5D outer front porcelain skirt / wall -->
+  <rect x="0" y="58" width="100" height="30" fill="url(#bt-full-skirt)"/>
+  <line x1="0" y1="81" x2="100" y2="81" stroke="#7A97A5" stroke-width="2" opacity="0.65"/>
+  <!-- Crisp horizontal porcelain rim & base contours -->
+  <line x1="0" y1="42" x2="100" y2="42" stroke="#4D6E7D" stroke-width="2.2"/>
+  <line x1="0" y1="58" x2="100" y2="58" stroke="#293E4A" stroke-width="2.4"/>
+  <line x1="0" y1="88" x2="100" y2="88" stroke="#293E4A" stroke-width="2.8"/>
+  
+  <!-- Gentle bottom-half bathwater shimmer & bubbles -->
+  <g fill="none" stroke="#B8EFFF" stroke-linecap="round" opacity="0.34">
+    <path d="M 28 20 Q 54 16 80 20" stroke-width="3.4"/>
+  </g>
+  <g fill="none" stroke="#FFFFFF" stroke-linecap="round" opacity="0.65">
+    <path d="M 32 17 Q 54 14 76 17" stroke-width="1.7"/>
+  </g>
+  <g stroke="#7EC2DC" stroke-width="1.2">
+    <circle cx="68" cy="30" r="4.8" fill="#FFFFFF"/>
+    <circle cx="76" cy="33" r="3.4" fill="#F2FBFF"/>
+  </g></g>
+<g transform="translate(300 0)">
+  
+  <rect width="100" height="100" fill="#9DB8C2"/>
+    <rect x="1.5" y="1.5" width="22" height="22" rx="2.5" fill="#CBE6EF"/>
+    <path d="M3.5 3.5 H21.5 M3.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="1.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 3.5 H46.5 M28.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="1.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M53.5 3.5 H71.5 M53.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="1.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M78.5 3.5 H96.5 M78.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="1.5" y="26.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M3.5 28.5 H21.5 M3.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="26.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 28.5 H46.5 M28.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="26.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M53.5 28.5 H71.5 M53.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="26.5" width="22" height="22" rx="2.5" fill="#CBE6EF"/>
+    <path d="M78.5 28.5 H96.5 M78.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="1.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M3.5 53.5 H21.5 M3.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 53.5 H46.5 M28.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M53.5 53.5 H71.5 M53.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M78.5 53.5 H96.5 M78.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="1.5" y="76.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M3.5 78.5 H21.5 M3.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="76.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 78.5 H46.5 M28.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="76.5" width="22" height="22" rx="2.5" fill="#CBE6EF"/>
+    <path d="M53.5 78.5 H71.5 M53.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="76.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M78.5 78.5 H96.5 M78.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+  <!-- Top glossy porcelain rim -->
+  <rect x="0" y="14" width="100" height="18" fill="url(#bt-full-rim)"/>
+  <line x1="0" y1="17.5" x2="100" y2="17.5" stroke="#FFFFFF" stroke-width="3.6" opacity="0.92"/>
+  <!-- Recessed inner back ceramic wall -->
+  <rect x="0" y="32" width="100" height="24" fill="url(#bt-full-inner)"/>
+  <rect x="0" y="32" width="100" height="4" fill="#6F8F9E" opacity="0.4"/>
+  <rect x="0" y="53.5" width="100" height="3" fill="#4E7385" opacity="0.45"/>
+  <!-- Uniform turquoise bathwater (meets bottom row at y=100 seamlessly) -->
+  <rect x="0" y="56" width="100" height="44" fill="#38C4F2"/>
+  <rect x="0" y="56" width="100" height="22" fill="url(#bt-full-ao)"/>
+  <!-- Shoreline foam along inner back waterline -->
+  <line x1="0" y1="58" x2="100" y2="58" stroke="#E6F9FF" stroke-width="4" opacity="0.34"/>
+  <line x1="0" y1="57.4" x2="100" y2="57.4" stroke="#FFFFFF" stroke-width="1.8" opacity="0.88"/>
+  <!-- Crisp horizontal porcelain rim contours -->
+  <line x1="0" y1="14" x2="100" y2="14" stroke="#293E4A" stroke-width="2.6"/>
+  <line x1="0" y1="32" x2="100" y2="32" stroke="#4D6E7D" stroke-width="2.2"/>
+  
+  <!-- Gentle translucent water shimmer & stray bubbles -->
+  <g fill="none" stroke="#B8EFFF" stroke-linecap="round" opacity="0.34">
+    <path d="M 16 74 Q 42 70 68 74" stroke-width="3.6"/>
+  </g>
+  <g fill="none" stroke="#FFFFFF" stroke-linecap="round" opacity="0.66">
+    <path d="M 20 71 Q 44 67.5 68 71" stroke-width="1.8"/>
+    <path d="M 48 90 Q 68 87 86 90" stroke-width="1.6" opacity="0.8"/>
+  </g>
+  <g stroke="#7EC2DC" stroke-width="1.2">
+    <circle cx="24" cy="62" r="4.5" fill="#FFFFFF"/>
+    <circle cx="31" cy="59" r="3.2" fill="#F2FBFF"/>
+  </g>
+  </g>
+<g transform="translate(300 100)">
+  
+  <rect width="100" height="100" fill="#9DB8C2"/>
+    <rect x="1.5" y="1.5" width="22" height="22" rx="2.5" fill="#CBE6EF"/>
+    <path d="M3.5 3.5 H21.5 M3.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="1.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 3.5 H46.5 M28.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="1.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M53.5 3.5 H71.5 M53.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="1.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M78.5 3.5 H96.5 M78.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="1.5" y="26.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M3.5 28.5 H21.5 M3.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="26.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 28.5 H46.5 M28.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="26.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M53.5 28.5 H71.5 M53.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="26.5" width="22" height="22" rx="2.5" fill="#CBE6EF"/>
+    <path d="M78.5 28.5 H96.5 M78.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="1.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M3.5 53.5 H21.5 M3.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 53.5 H46.5 M28.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M53.5 53.5 H71.5 M53.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M78.5 53.5 H96.5 M78.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="1.5" y="76.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M3.5 78.5 H21.5 M3.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="76.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 78.5 H46.5 M28.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="76.5" width="22" height="22" rx="2.5" fill="#CBE6EF"/>
+    <path d="M53.5 78.5 H71.5 M53.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="76.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M78.5 78.5 H96.5 M78.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+  <!-- Grounded dark contact shadow under front porcelain wall -->
+  <rect x="0" y="86" width="100" height="10" fill="#162832" opacity="0.3"/>
+  <!-- Uniform turquoise bathwater (meets top row at y=0 seamlessly!) -->
+  <rect x="0" y="0" width="100" height="42" fill="#38C4F2"/>
+  <line x1="0" y1="39.2" x2="100" y2="39.2" stroke="#E8FAFF" stroke-width="2.4" opacity="0.82"/>
+  <!-- Glossy white front porcelain rim -->
+  <rect x="0" y="42" width="100" height="16" fill="url(#bt-full-rim)"/>
+  <line x1="0" y1="54.2" x2="100" y2="54.2" stroke="#FFFFFF" stroke-width="3" opacity="0.82"/>
+  <!-- Thick sculpted 2.5D outer front porcelain skirt / wall -->
+  <rect x="0" y="58" width="100" height="30" fill="url(#bt-full-skirt)"/>
+  <line x1="0" y1="81" x2="100" y2="81" stroke="#7A97A5" stroke-width="2" opacity="0.65"/>
+  <!-- Crisp horizontal porcelain rim & base contours -->
+  <line x1="0" y1="42" x2="100" y2="42" stroke="#4D6E7D" stroke-width="2.2"/>
+  <line x1="0" y1="58" x2="100" y2="58" stroke="#293E4A" stroke-width="2.4"/>
+  <line x1="0" y1="88" x2="100" y2="88" stroke="#293E4A" stroke-width="2.8"/>
+  
+  <!-- Gentle bottom-half bathwater shimmer & bubbles -->
+  <g fill="none" stroke="#B8EFFF" stroke-linecap="round" opacity="0.34">
+    <path d="M 28 20 Q 54 16 80 20" stroke-width="3.4"/>
+  </g>
+  <g fill="none" stroke="#FFFFFF" stroke-linecap="round" opacity="0.65">
+    <path d="M 32 17 Q 54 14 76 17" stroke-width="1.7"/>
+  </g>
+  <g stroke="#7EC2DC" stroke-width="1.2">
+    <circle cx="68" cy="30" r="4.8" fill="#FFFFFF"/>
+    <circle cx="76" cy="33" r="3.4" fill="#F2FBFF"/>
+  </g></g>
+<g transform="translate(400 0)">
+  
+  <rect width="100" height="100" fill="#9DB8C2"/>
+    <rect x="1.5" y="1.5" width="22" height="22" rx="2.5" fill="#CBE6EF"/>
+    <path d="M3.5 3.5 H21.5 M3.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="1.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 3.5 H46.5 M28.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="1.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M53.5 3.5 H71.5 M53.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="1.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M78.5 3.5 H96.5 M78.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="1.5" y="26.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M3.5 28.5 H21.5 M3.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="26.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 28.5 H46.5 M28.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="26.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M53.5 28.5 H71.5 M53.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="26.5" width="22" height="22" rx="2.5" fill="#CBE6EF"/>
+    <path d="M78.5 28.5 H96.5 M78.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="1.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M3.5 53.5 H21.5 M3.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 53.5 H46.5 M28.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M53.5 53.5 H71.5 M53.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M78.5 53.5 H96.5 M78.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="1.5" y="76.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M3.5 78.5 H21.5 M3.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="76.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 78.5 H46.5 M28.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="76.5" width="22" height="22" rx="2.5" fill="#CBE6EF"/>
+    <path d="M53.5 78.5 H71.5 M53.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="76.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M78.5 78.5 H96.5 M78.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+  <!-- Top glossy porcelain rim -->
+  <rect x="0" y="14" width="100" height="18" fill="url(#bt-full-rim)"/>
+  <line x1="0" y1="17.5" x2="100" y2="17.5" stroke="#FFFFFF" stroke-width="3.6" opacity="0.92"/>
+  <!-- Recessed inner back ceramic wall -->
+  <rect x="0" y="32" width="100" height="24" fill="url(#bt-full-inner)"/>
+  <rect x="0" y="32" width="100" height="4" fill="#6F8F9E" opacity="0.4"/>
+  <rect x="0" y="53.5" width="100" height="3" fill="#4E7385" opacity="0.45"/>
+  <!-- Uniform turquoise bathwater (meets bottom row at y=100 seamlessly) -->
+  <rect x="0" y="56" width="100" height="44" fill="#38C4F2"/>
+  <rect x="0" y="56" width="100" height="22" fill="url(#bt-full-ao)"/>
+  <!-- Shoreline foam along inner back waterline -->
+  <line x1="0" y1="58" x2="100" y2="58" stroke="#E6F9FF" stroke-width="4" opacity="0.34"/>
+  <line x1="0" y1="57.4" x2="100" y2="57.4" stroke="#FFFFFF" stroke-width="1.8" opacity="0.88"/>
+  <!-- Crisp horizontal porcelain rim contours -->
+  <line x1="0" y1="14" x2="100" y2="14" stroke="#293E4A" stroke-width="2.6"/>
+  <line x1="0" y1="32" x2="100" y2="32" stroke="#4D6E7D" stroke-width="2.2"/>
+  
+  
+  <!-- Cast shadow of bathtub bridge onto inner wall & bathwater -->
+  <rect x="85" y="18" width="11" height="82" fill="#0A4F73" opacity="0.32"/>
+  <!-- 2.5D Spa Teak/Bamboo Bridge Deck crossing OVER top porcelain rim -->
+  <rect x="16" y="0" width="68" height="100" fill="#D4A366"/>
+  <rect x="16" y="0" width="6" height="100" fill="#F1D4A7" opacity="0.55"/>
+  <g stroke="#996934" stroke-width="2">
+    <line x1="16" y1="16" x2="84" y2="16"/>
+    <line x1="16" y1="32" x2="84" y2="32"/>
+    <line x1="16" y1="48" x2="84" y2="48"/>
+    <line x1="16" y1="64" x2="84" y2="64"/>
+    <line x1="16" y1="80" x2="84" y2="80"/>
+    <line x1="16" y1="96" x2="84" y2="96"/>
+  </g>
+  <!-- 3D side rails & rim clamp brackets gripping top porcelain rim -->
+  <rect x="10" y="0" width="8.5" height="100" fill="#F4E2C6" stroke="#2B1D12" stroke-width="2"/>
+  <rect x="81.5" y="0" width="8.5" height="100" fill="#F4E2C6" stroke="#2B1D12" stroke-width="2"/>
+  <rect x="15.5" y="0" width="2.8" height="100" fill="#B5854D" opacity="0.65"/>
+  <rect x="87" y="0" width="2.8" height="100" fill="#B5854D" opacity="0.65"/>
+  <!-- Sturdy bridge anchor posts resting on the top bathtub rim -->
+  <g fill="#8C5D2E" stroke="#2B1D12" stroke-width="1.8">
+    <rect x="8" y="13" width="12.5" height="12" rx="2"/>
+    <rect x="79.5" y="13" width="12.5" height="12" rx="2"/>
+  </g>
+  <g fill="#F6DFC0" opacity="0.7">
+    <rect x="10" y="15" width="8" height="3" rx="1"/>
+    <rect x="81.5" y="15" width="8" height="3" rx="1"/>
+  </g></g>
+<g transform="translate(400 100)">
+  
+  <rect width="100" height="100" fill="#9DB8C2"/>
+    <rect x="1.5" y="1.5" width="22" height="22" rx="2.5" fill="#CBE6EF"/>
+    <path d="M3.5 3.5 H21.5 M3.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="1.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 3.5 H46.5 M28.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="1.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M53.5 3.5 H71.5 M53.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="1.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M78.5 3.5 H96.5 M78.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="1.5" y="26.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M3.5 28.5 H21.5 M3.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="26.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 28.5 H46.5 M28.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="26.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M53.5 28.5 H71.5 M53.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="26.5" width="22" height="22" rx="2.5" fill="#CBE6EF"/>
+    <path d="M78.5 28.5 H96.5 M78.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="1.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M3.5 53.5 H21.5 M3.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 53.5 H46.5 M28.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M53.5 53.5 H71.5 M53.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M78.5 53.5 H96.5 M78.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="1.5" y="76.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M3.5 78.5 H21.5 M3.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="76.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 78.5 H46.5 M28.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="76.5" width="22" height="22" rx="2.5" fill="#CBE6EF"/>
+    <path d="M53.5 78.5 H71.5 M53.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="76.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M78.5 78.5 H96.5 M78.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+  <!-- Grounded dark contact shadow under front porcelain wall -->
+  <rect x="0" y="86" width="100" height="10" fill="#162832" opacity="0.3"/>
+  <!-- Uniform turquoise bathwater (meets top row at y=0 seamlessly!) -->
+  <rect x="0" y="0" width="100" height="42" fill="#38C4F2"/>
+  <line x1="0" y1="39.2" x2="100" y2="39.2" stroke="#E8FAFF" stroke-width="2.4" opacity="0.82"/>
+  <!-- Glossy white front porcelain rim -->
+  <rect x="0" y="42" width="100" height="16" fill="url(#bt-full-rim)"/>
+  <line x1="0" y1="54.2" x2="100" y2="54.2" stroke="#FFFFFF" stroke-width="3" opacity="0.82"/>
+  <!-- Thick sculpted 2.5D outer front porcelain skirt / wall -->
+  <rect x="0" y="58" width="100" height="30" fill="url(#bt-full-skirt)"/>
+  <line x1="0" y1="81" x2="100" y2="81" stroke="#7A97A5" stroke-width="2" opacity="0.65"/>
+  <!-- Crisp horizontal porcelain rim & base contours -->
+  <line x1="0" y1="42" x2="100" y2="42" stroke="#4D6E7D" stroke-width="2.2"/>
+  <line x1="0" y1="58" x2="100" y2="58" stroke="#293E4A" stroke-width="2.4"/>
+  <line x1="0" y1="88" x2="100" y2="88" stroke="#293E4A" stroke-width="2.8"/>
+  
+  <!-- Cast shadow of bridge onto water & front porcelain skirt -->
+  <rect x="85" y="0" width="11" height="90" fill="#0A4F73" opacity="0.3"/>
+  <!-- Grounded floor shadow beneath bridge exit ramp -->
+  <rect x="11" y="92" width="78" height="7" rx="3" fill="#162832" opacity="0.32"/>
+  <!-- 2.5D Spa Teak/Bamboo Bridge Deck crossing OVER front porcelain rim -->
+  <rect x="16" y="0" width="68" height="86" fill="#D4A366"/>
+  <rect x="16" y="0" width="6" height="86" fill="#F1D4A7" opacity="0.55"/>
+  <!-- Sloped front step-down apron onto bathroom mosaic floor -->
+  <rect x="15" y="84" width="70" height="12" rx="2" fill="#B68246" stroke="#2B1D12" stroke-width="2"/>
+  <line x1="17" y1="88" x2="83" y2="88" stroke="#E5BE8A" stroke-width="2" opacity="0.65"/>
+  <g stroke="#996934" stroke-width="2">
+    <line x1="16" y1="12" x2="84" y2="12"/>
+    <line x1="16" y1="28" x2="84" y2="28"/>
+    <line x1="16" y1="44" x2="84" y2="44"/>
+    <line x1="16" y1="60" x2="84" y2="60"/>
+    <line x1="16" y1="76" x2="84" y2="76"/>
+  </g>
+  <!-- 3D side rails continuing down to front posts -->
+  <rect x="10" y="0" width="8.5" height="88" fill="#F4E2C6" stroke="#2B1D12" stroke-width="2"/>
+  <rect x="81.5" y="0" width="8.5" height="88" fill="#F4E2C6" stroke="#2B1D12" stroke-width="2"/>
+  <rect x="15.5" y="0" width="2.8" height="88" fill="#B5854D" opacity="0.65"/>
+  <rect x="87" y="0" width="2.8" height="88" fill="#B5854D" opacity="0.65"/>
+  <!-- Front anchor posts resting over the front porcelain rim -->
+  <g fill="#8C5D2E" stroke="#2B1D12" stroke-width="1.8">
+    <rect x="8" y="45" width="12.5" height="12" rx="2"/>
+    <rect x="79.5" y="45" width="12.5" height="12" rx="2"/>
+    <rect x="8" y="79" width="12.5" height="12" rx="2"/>
+    <rect x="79.5" y="79" width="12.5" height="12" rx="2"/>
+  </g>
+  <g fill="#F6DFC0" opacity="0.7">
+    <rect x="10" y="47" width="8" height="3" rx="1"/>
+    <rect x="81.5" y="47" width="8" height="3" rx="1"/>
+    <rect x="10" y="81" width="8" height="3" rx="1"/>
+    <rect x="81.5" y="81" width="8" height="3" rx="1"/>
+  </g></g>
+<g transform="translate(500 0)">
+  
+  <rect width="100" height="100" fill="#9DB8C2"/>
+    <rect x="1.5" y="1.5" width="22" height="22" rx="2.5" fill="#CBE6EF"/>
+    <path d="M3.5 3.5 H21.5 M3.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="1.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 3.5 H46.5 M28.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="1.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M53.5 3.5 H71.5 M53.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="1.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M78.5 3.5 H96.5 M78.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="1.5" y="26.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M3.5 28.5 H21.5 M3.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="26.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 28.5 H46.5 M28.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="26.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M53.5 28.5 H71.5 M53.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="26.5" width="22" height="22" rx="2.5" fill="#CBE6EF"/>
+    <path d="M78.5 28.5 H96.5 M78.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="1.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M3.5 53.5 H21.5 M3.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 53.5 H46.5 M28.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M53.5 53.5 H71.5 M53.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M78.5 53.5 H96.5 M78.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="1.5" y="76.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M3.5 78.5 H21.5 M3.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="76.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 78.5 H46.5 M28.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="76.5" width="22" height="22" rx="2.5" fill="#CBE6EF"/>
+    <path d="M53.5 78.5 H71.5 M53.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="76.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M78.5 78.5 H96.5 M78.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+  <!-- Top glossy porcelain rim -->
+  <rect x="0" y="14" width="100" height="18" fill="url(#bt-full-rim)"/>
+  <line x1="0" y1="17.5" x2="100" y2="17.5" stroke="#FFFFFF" stroke-width="3.6" opacity="0.92"/>
+  <!-- Recessed inner back ceramic wall -->
+  <rect x="0" y="32" width="100" height="24" fill="url(#bt-full-inner)"/>
+  <rect x="0" y="32" width="100" height="4" fill="#6F8F9E" opacity="0.4"/>
+  <rect x="0" y="53.5" width="100" height="3" fill="#4E7385" opacity="0.45"/>
+  <!-- Uniform turquoise bathwater (meets bottom row at y=100 seamlessly) -->
+  <rect x="0" y="56" width="100" height="44" fill="#38C4F2"/>
+  <rect x="0" y="56" width="100" height="22" fill="url(#bt-full-ao)"/>
+  <!-- Shoreline foam along inner back waterline -->
+  <line x1="0" y1="58" x2="100" y2="58" stroke="#E6F9FF" stroke-width="4" opacity="0.34"/>
+  <line x1="0" y1="57.4" x2="100" y2="57.4" stroke="#FFFFFF" stroke-width="1.8" opacity="0.88"/>
+  <!-- Crisp horizontal porcelain rim contours -->
+  <line x1="0" y1="14" x2="100" y2="14" stroke="#293E4A" stroke-width="2.6"/>
+  <line x1="0" y1="32" x2="100" y2="32" stroke="#4D6E7D" stroke-width="2.2"/>
+  
+  
+  <!-- Cast shadow of bathtub bridge onto inner wall & bathwater -->
+  <rect x="85" y="18" width="11" height="82" fill="#0A4F73" opacity="0.32"/>
+  <!-- 2.5D Spa Teak/Bamboo Bridge Deck crossing OVER top porcelain rim -->
+  <rect x="16" y="0" width="68" height="100" fill="#D4A366"/>
+  <rect x="16" y="0" width="6" height="100" fill="#F1D4A7" opacity="0.55"/>
+  <g stroke="#996934" stroke-width="2">
+    <line x1="16" y1="16" x2="84" y2="16"/>
+    <line x1="16" y1="32" x2="84" y2="32"/>
+    <line x1="16" y1="48" x2="84" y2="48"/>
+    <line x1="16" y1="64" x2="84" y2="64"/>
+    <line x1="16" y1="80" x2="84" y2="80"/>
+    <line x1="16" y1="96" x2="84" y2="96"/>
+  </g>
+  <!-- 3D side rails & rim clamp brackets gripping top porcelain rim -->
+  <rect x="10" y="0" width="8.5" height="100" fill="#F4E2C6" stroke="#2B1D12" stroke-width="2"/>
+  <rect x="81.5" y="0" width="8.5" height="100" fill="#F4E2C6" stroke="#2B1D12" stroke-width="2"/>
+  <rect x="15.5" y="0" width="2.8" height="100" fill="#B5854D" opacity="0.65"/>
+  <rect x="87" y="0" width="2.8" height="100" fill="#B5854D" opacity="0.65"/>
+  <!-- Sturdy bridge anchor posts resting on the top bathtub rim -->
+  <g fill="#8C5D2E" stroke="#2B1D12" stroke-width="1.8">
+    <rect x="8" y="13" width="12.5" height="12" rx="2"/>
+    <rect x="79.5" y="13" width="12.5" height="12" rx="2"/>
+  </g>
+  <g fill="#F6DFC0" opacity="0.7">
+    <rect x="10" y="15" width="8" height="3" rx="1"/>
+    <rect x="81.5" y="15" width="8" height="3" rx="1"/>
+  </g></g>
+<g transform="translate(500 100)">
+  
+  <rect width="100" height="100" fill="#9DB8C2"/>
+    <rect x="1.5" y="1.5" width="22" height="22" rx="2.5" fill="#CBE6EF"/>
+    <path d="M3.5 3.5 H21.5 M3.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="1.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 3.5 H46.5 M28.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="1.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M53.5 3.5 H71.5 M53.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="1.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M78.5 3.5 H96.5 M78.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="1.5" y="26.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M3.5 28.5 H21.5 M3.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="26.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 28.5 H46.5 M28.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="26.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M53.5 28.5 H71.5 M53.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="26.5" width="22" height="22" rx="2.5" fill="#CBE6EF"/>
+    <path d="M78.5 28.5 H96.5 M78.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="1.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M3.5 53.5 H21.5 M3.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 53.5 H46.5 M28.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M53.5 53.5 H71.5 M53.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M78.5 53.5 H96.5 M78.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="1.5" y="76.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M3.5 78.5 H21.5 M3.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="76.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 78.5 H46.5 M28.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="76.5" width="22" height="22" rx="2.5" fill="#CBE6EF"/>
+    <path d="M53.5 78.5 H71.5 M53.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="76.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M78.5 78.5 H96.5 M78.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+  <!-- Grounded dark contact shadow under front porcelain wall -->
+  <rect x="0" y="86" width="100" height="10" fill="#162832" opacity="0.3"/>
+  <!-- Uniform turquoise bathwater (meets top row at y=0 seamlessly!) -->
+  <rect x="0" y="0" width="100" height="42" fill="#38C4F2"/>
+  <line x1="0" y1="39.2" x2="100" y2="39.2" stroke="#E8FAFF" stroke-width="2.4" opacity="0.82"/>
+  <!-- Glossy white front porcelain rim -->
+  <rect x="0" y="42" width="100" height="16" fill="url(#bt-full-rim)"/>
+  <line x1="0" y1="54.2" x2="100" y2="54.2" stroke="#FFFFFF" stroke-width="3" opacity="0.82"/>
+  <!-- Thick sculpted 2.5D outer front porcelain skirt / wall -->
+  <rect x="0" y="58" width="100" height="30" fill="url(#bt-full-skirt)"/>
+  <line x1="0" y1="81" x2="100" y2="81" stroke="#7A97A5" stroke-width="2" opacity="0.65"/>
+  <!-- Crisp horizontal porcelain rim & base contours -->
+  <line x1="0" y1="42" x2="100" y2="42" stroke="#4D6E7D" stroke-width="2.2"/>
+  <line x1="0" y1="58" x2="100" y2="58" stroke="#293E4A" stroke-width="2.4"/>
+  <line x1="0" y1="88" x2="100" y2="88" stroke="#293E4A" stroke-width="2.8"/>
+  
+  <!-- Cast shadow of bridge onto water & front porcelain skirt -->
+  <rect x="85" y="0" width="11" height="90" fill="#0A4F73" opacity="0.3"/>
+  <!-- Grounded floor shadow beneath bridge exit ramp -->
+  <rect x="11" y="92" width="78" height="7" rx="3" fill="#162832" opacity="0.32"/>
+  <!-- 2.5D Spa Teak/Bamboo Bridge Deck crossing OVER front porcelain rim -->
+  <rect x="16" y="0" width="68" height="86" fill="#D4A366"/>
+  <rect x="16" y="0" width="6" height="86" fill="#F1D4A7" opacity="0.55"/>
+  <!-- Sloped front step-down apron onto bathroom mosaic floor -->
+  <rect x="15" y="84" width="70" height="12" rx="2" fill="#B68246" stroke="#2B1D12" stroke-width="2"/>
+  <line x1="17" y1="88" x2="83" y2="88" stroke="#E5BE8A" stroke-width="2" opacity="0.65"/>
+  <g stroke="#996934" stroke-width="2">
+    <line x1="16" y1="12" x2="84" y2="12"/>
+    <line x1="16" y1="28" x2="84" y2="28"/>
+    <line x1="16" y1="44" x2="84" y2="44"/>
+    <line x1="16" y1="60" x2="84" y2="60"/>
+    <line x1="16" y1="76" x2="84" y2="76"/>
+  </g>
+  <!-- 3D side rails continuing down to front posts -->
+  <rect x="10" y="0" width="8.5" height="88" fill="#F4E2C6" stroke="#2B1D12" stroke-width="2"/>
+  <rect x="81.5" y="0" width="8.5" height="88" fill="#F4E2C6" stroke="#2B1D12" stroke-width="2"/>
+  <rect x="15.5" y="0" width="2.8" height="88" fill="#B5854D" opacity="0.65"/>
+  <rect x="87" y="0" width="2.8" height="88" fill="#B5854D" opacity="0.65"/>
+  <!-- Front anchor posts resting over the front porcelain rim -->
+  <g fill="#8C5D2E" stroke="#2B1D12" stroke-width="1.8">
+    <rect x="8" y="45" width="12.5" height="12" rx="2"/>
+    <rect x="79.5" y="45" width="12.5" height="12" rx="2"/>
+    <rect x="8" y="79" width="12.5" height="12" rx="2"/>
+    <rect x="79.5" y="79" width="12.5" height="12" rx="2"/>
+  </g>
+  <g fill="#F6DFC0" opacity="0.7">
+    <rect x="10" y="47" width="8" height="3" rx="1"/>
+    <rect x="81.5" y="47" width="8" height="3" rx="1"/>
+    <rect x="10" y="81" width="8" height="3" rx="1"/>
+    <rect x="81.5" y="81" width="8" height="3" rx="1"/>
+  </g></g>
+<g transform="translate(600 0)">
+  
+  <rect width="100" height="100" fill="#9DB8C2"/>
+    <rect x="1.5" y="1.5" width="22" height="22" rx="2.5" fill="#CBE6EF"/>
+    <path d="M3.5 3.5 H21.5 M3.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="1.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 3.5 H46.5 M28.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="1.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M53.5 3.5 H71.5 M53.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="1.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M78.5 3.5 H96.5 M78.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="1.5" y="26.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M3.5 28.5 H21.5 M3.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="26.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 28.5 H46.5 M28.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="26.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M53.5 28.5 H71.5 M53.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="26.5" width="22" height="22" rx="2.5" fill="#CBE6EF"/>
+    <path d="M78.5 28.5 H96.5 M78.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="1.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M3.5 53.5 H21.5 M3.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 53.5 H46.5 M28.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M53.5 53.5 H71.5 M53.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M78.5 53.5 H96.5 M78.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="1.5" y="76.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M3.5 78.5 H21.5 M3.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="76.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 78.5 H46.5 M28.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="76.5" width="22" height="22" rx="2.5" fill="#CBE6EF"/>
+    <path d="M53.5 78.5 H71.5 M53.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="76.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M78.5 78.5 H96.5 M78.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+  <!-- Top glossy porcelain rim -->
+  <rect x="0" y="14" width="100" height="18" fill="url(#bt-full-rim)"/>
+  <line x1="0" y1="17.5" x2="100" y2="17.5" stroke="#FFFFFF" stroke-width="3.6" opacity="0.92"/>
+  <!-- Recessed inner back ceramic wall -->
+  <rect x="0" y="32" width="100" height="24" fill="url(#bt-full-inner)"/>
+  <rect x="0" y="32" width="100" height="4" fill="#6F8F9E" opacity="0.4"/>
+  <rect x="0" y="53.5" width="100" height="3" fill="#4E7385" opacity="0.45"/>
+  <!-- Uniform turquoise bathwater (meets bottom row at y=100 seamlessly) -->
+  <rect x="0" y="56" width="100" height="44" fill="#38C4F2"/>
+  <rect x="0" y="56" width="100" height="22" fill="url(#bt-full-ao)"/>
+  <!-- Shoreline foam along inner back waterline -->
+  <line x1="0" y1="58" x2="100" y2="58" stroke="#E6F9FF" stroke-width="4" opacity="0.34"/>
+  <line x1="0" y1="57.4" x2="100" y2="57.4" stroke="#FFFFFF" stroke-width="1.8" opacity="0.88"/>
+  <!-- Crisp horizontal porcelain rim contours -->
+  <line x1="0" y1="14" x2="100" y2="14" stroke="#293E4A" stroke-width="2.6"/>
+  <line x1="0" y1="32" x2="100" y2="32" stroke="#4D6E7D" stroke-width="2.2"/>
+  
+  <!-- Gentle translucent water shimmer & stray bubbles -->
+  <g fill="none" stroke="#B8EFFF" stroke-linecap="round" opacity="0.34">
+    <path d="M 16 74 Q 42 70 68 74" stroke-width="3.6"/>
+  </g>
+  <g fill="none" stroke="#FFFFFF" stroke-linecap="round" opacity="0.66">
+    <path d="M 20 71 Q 44 67.5 68 71" stroke-width="1.8"/>
+    <path d="M 48 90 Q 68 87 86 90" stroke-width="1.6" opacity="0.8"/>
+  </g>
+  <g stroke="#7EC2DC" stroke-width="1.2">
+    <circle cx="24" cy="62" r="4.5" fill="#FFFFFF"/>
+    <circle cx="31" cy="59" r="3.2" fill="#F2FBFF"/>
+  </g>
+  </g>
+<g transform="translate(600 100)">
+  
+  <rect width="100" height="100" fill="#9DB8C2"/>
+    <rect x="1.5" y="1.5" width="22" height="22" rx="2.5" fill="#CBE6EF"/>
+    <path d="M3.5 3.5 H21.5 M3.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="1.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 3.5 H46.5 M28.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="1.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M53.5 3.5 H71.5 M53.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="1.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M78.5 3.5 H96.5 M78.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="1.5" y="26.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M3.5 28.5 H21.5 M3.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="26.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 28.5 H46.5 M28.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="26.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M53.5 28.5 H71.5 M53.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="26.5" width="22" height="22" rx="2.5" fill="#CBE6EF"/>
+    <path d="M78.5 28.5 H96.5 M78.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="1.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M3.5 53.5 H21.5 M3.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 53.5 H46.5 M28.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M53.5 53.5 H71.5 M53.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M78.5 53.5 H96.5 M78.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="1.5" y="76.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M3.5 78.5 H21.5 M3.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="76.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 78.5 H46.5 M28.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="76.5" width="22" height="22" rx="2.5" fill="#CBE6EF"/>
+    <path d="M53.5 78.5 H71.5 M53.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="76.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M78.5 78.5 H96.5 M78.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+  <!-- Grounded dark contact shadow under front porcelain wall -->
+  <rect x="0" y="86" width="100" height="10" fill="#162832" opacity="0.3"/>
+  <!-- Uniform turquoise bathwater (meets top row at y=0 seamlessly!) -->
+  <rect x="0" y="0" width="100" height="42" fill="#38C4F2"/>
+  <line x1="0" y1="39.2" x2="100" y2="39.2" stroke="#E8FAFF" stroke-width="2.4" opacity="0.82"/>
+  <!-- Glossy white front porcelain rim -->
+  <rect x="0" y="42" width="100" height="16" fill="url(#bt-full-rim)"/>
+  <line x1="0" y1="54.2" x2="100" y2="54.2" stroke="#FFFFFF" stroke-width="3" opacity="0.82"/>
+  <!-- Thick sculpted 2.5D outer front porcelain skirt / wall -->
+  <rect x="0" y="58" width="100" height="30" fill="url(#bt-full-skirt)"/>
+  <line x1="0" y1="81" x2="100" y2="81" stroke="#7A97A5" stroke-width="2" opacity="0.65"/>
+  <!-- Crisp horizontal porcelain rim & base contours -->
+  <line x1="0" y1="42" x2="100" y2="42" stroke="#4D6E7D" stroke-width="2.2"/>
+  <line x1="0" y1="58" x2="100" y2="58" stroke="#293E4A" stroke-width="2.4"/>
+  <line x1="0" y1="88" x2="100" y2="88" stroke="#293E4A" stroke-width="2.8"/>
+  
+  <!-- Gentle bottom-half bathwater shimmer & bubbles -->
+  <g fill="none" stroke="#B8EFFF" stroke-linecap="round" opacity="0.34">
+    <path d="M 28 20 Q 54 16 80 20" stroke-width="3.4"/>
+  </g>
+  <g fill="none" stroke="#FFFFFF" stroke-linecap="round" opacity="0.65">
+    <path d="M 32 17 Q 54 14 76 17" stroke-width="1.7"/>
+  </g>
+  <g stroke="#7EC2DC" stroke-width="1.2">
+    <circle cx="68" cy="30" r="4.8" fill="#FFFFFF"/>
+    <circle cx="76" cy="33" r="3.4" fill="#F2FBFF"/>
+  </g></g>
+<g transform="translate(700 0)">
+  
+  <rect width="100" height="100" fill="#9DB8C2"/>
+    <rect x="1.5" y="1.5" width="22" height="22" rx="2.5" fill="#CBE6EF"/>
+    <path d="M3.5 3.5 H21.5 M3.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="1.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 3.5 H46.5 M28.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="1.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M53.5 3.5 H71.5 M53.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="1.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M78.5 3.5 H96.5 M78.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="1.5" y="26.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M3.5 28.5 H21.5 M3.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="26.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 28.5 H46.5 M28.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="26.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M53.5 28.5 H71.5 M53.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="26.5" width="22" height="22" rx="2.5" fill="#CBE6EF"/>
+    <path d="M78.5 28.5 H96.5 M78.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="1.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M3.5 53.5 H21.5 M3.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 53.5 H46.5 M28.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M53.5 53.5 H71.5 M53.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M78.5 53.5 H96.5 M78.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="1.5" y="76.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M3.5 78.5 H21.5 M3.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="76.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 78.5 H46.5 M28.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="76.5" width="22" height="22" rx="2.5" fill="#CBE6EF"/>
+    <path d="M53.5 78.5 H71.5 M53.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="76.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M78.5 78.5 H96.5 M78.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+  <!-- Top glossy porcelain rim -->
+  <rect x="0" y="14" width="100" height="18" fill="url(#bt-full-rim)"/>
+  <line x1="0" y1="17.5" x2="100" y2="17.5" stroke="#FFFFFF" stroke-width="3.6" opacity="0.92"/>
+  <!-- Recessed inner back ceramic wall -->
+  <rect x="0" y="32" width="100" height="24" fill="url(#bt-full-inner)"/>
+  <rect x="0" y="32" width="100" height="4" fill="#6F8F9E" opacity="0.4"/>
+  <rect x="0" y="53.5" width="100" height="3" fill="#4E7385" opacity="0.45"/>
+  <!-- Uniform turquoise bathwater (meets bottom row at y=100 seamlessly) -->
+  <rect x="0" y="56" width="100" height="44" fill="#38C4F2"/>
+  <rect x="0" y="56" width="100" height="22" fill="url(#bt-full-ao)"/>
+  <!-- Shoreline foam along inner back waterline -->
+  <line x1="0" y1="58" x2="100" y2="58" stroke="#E6F9FF" stroke-width="4" opacity="0.34"/>
+  <line x1="0" y1="57.4" x2="100" y2="57.4" stroke="#FFFFFF" stroke-width="1.8" opacity="0.88"/>
+  <!-- Crisp horizontal porcelain rim contours -->
+  <line x1="0" y1="14" x2="100" y2="14" stroke="#293E4A" stroke-width="2.6"/>
+  <line x1="0" y1="32" x2="100" y2="32" stroke="#4D6E7D" stroke-width="2.2"/>
+  
+  <!-- Gentle translucent water shimmer & stray bubbles -->
+  <g fill="none" stroke="#B8EFFF" stroke-linecap="round" opacity="0.34">
+    <path d="M 16 74 Q 42 70 68 74" stroke-width="3.6"/>
+  </g>
+  <g fill="none" stroke="#FFFFFF" stroke-linecap="round" opacity="0.66">
+    <path d="M 20 71 Q 44 67.5 68 71" stroke-width="1.8"/>
+    <path d="M 48 90 Q 68 87 86 90" stroke-width="1.6" opacity="0.8"/>
+  </g>
+  <g stroke="#7EC2DC" stroke-width="1.2">
+    <circle cx="24" cy="62" r="4.5" fill="#FFFFFF"/>
+    <circle cx="31" cy="59" r="3.2" fill="#F2FBFF"/>
+  </g>
+  </g>
+<g transform="translate(700 100)">
+  
+  <rect width="100" height="100" fill="#9DB8C2"/>
+    <rect x="1.5" y="1.5" width="22" height="22" rx="2.5" fill="#CBE6EF"/>
+    <path d="M3.5 3.5 H21.5 M3.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="1.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 3.5 H46.5 M28.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="1.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M53.5 3.5 H71.5 M53.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="1.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M78.5 3.5 H96.5 M78.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="1.5" y="26.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M3.5 28.5 H21.5 M3.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="26.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 28.5 H46.5 M28.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="26.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M53.5 28.5 H71.5 M53.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="26.5" width="22" height="22" rx="2.5" fill="#CBE6EF"/>
+    <path d="M78.5 28.5 H96.5 M78.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="1.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M3.5 53.5 H21.5 M3.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 53.5 H46.5 M28.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M53.5 53.5 H71.5 M53.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M78.5 53.5 H96.5 M78.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="1.5" y="76.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M3.5 78.5 H21.5 M3.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="76.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 78.5 H46.5 M28.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="76.5" width="22" height="22" rx="2.5" fill="#CBE6EF"/>
+    <path d="M53.5 78.5 H71.5 M53.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="76.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M78.5 78.5 H96.5 M78.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+  <!-- Grounded dark contact shadow under front porcelain wall -->
+  <rect x="0" y="86" width="100" height="10" fill="#162832" opacity="0.3"/>
+  <!-- Uniform turquoise bathwater (meets top row at y=0 seamlessly!) -->
+  <rect x="0" y="0" width="100" height="42" fill="#38C4F2"/>
+  <line x1="0" y1="39.2" x2="100" y2="39.2" stroke="#E8FAFF" stroke-width="2.4" opacity="0.82"/>
+  <!-- Glossy white front porcelain rim -->
+  <rect x="0" y="42" width="100" height="16" fill="url(#bt-full-rim)"/>
+  <line x1="0" y1="54.2" x2="100" y2="54.2" stroke="#FFFFFF" stroke-width="3" opacity="0.82"/>
+  <!-- Thick sculpted 2.5D outer front porcelain skirt / wall -->
+  <rect x="0" y="58" width="100" height="30" fill="url(#bt-full-skirt)"/>
+  <line x1="0" y1="81" x2="100" y2="81" stroke="#7A97A5" stroke-width="2" opacity="0.65"/>
+  <!-- Crisp horizontal porcelain rim & base contours -->
+  <line x1="0" y1="42" x2="100" y2="42" stroke="#4D6E7D" stroke-width="2.2"/>
+  <line x1="0" y1="58" x2="100" y2="58" stroke="#293E4A" stroke-width="2.4"/>
+  <line x1="0" y1="88" x2="100" y2="88" stroke="#293E4A" stroke-width="2.8"/>
+  
+  <!-- Gentle bottom-half bathwater shimmer & bubbles -->
+  <g fill="none" stroke="#B8EFFF" stroke-linecap="round" opacity="0.34">
+    <path d="M 28 20 Q 54 16 80 20" stroke-width="3.4"/>
+  </g>
+  <g fill="none" stroke="#FFFFFF" stroke-linecap="round" opacity="0.65">
+    <path d="M 32 17 Q 54 14 76 17" stroke-width="1.7"/>
+  </g>
+  <g stroke="#7EC2DC" stroke-width="1.2">
+    <circle cx="68" cy="30" r="4.8" fill="#FFFFFF"/>
+    <circle cx="76" cy="33" r="3.4" fill="#F2FBFF"/>
+  </g></g>
+<g transform="translate(800 0)">
+  
+  <rect width="100" height="100" fill="#9DB8C2"/>
+    <rect x="1.5" y="1.5" width="22" height="22" rx="2.5" fill="#CBE6EF"/>
+    <path d="M3.5 3.5 H21.5 M3.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="1.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 3.5 H46.5 M28.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="1.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M53.5 3.5 H71.5 M53.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="1.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M78.5 3.5 H96.5 M78.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="1.5" y="26.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M3.5 28.5 H21.5 M3.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="26.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 28.5 H46.5 M28.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="26.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M53.5 28.5 H71.5 M53.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="26.5" width="22" height="22" rx="2.5" fill="#CBE6EF"/>
+    <path d="M78.5 28.5 H96.5 M78.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="1.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M3.5 53.5 H21.5 M3.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 53.5 H46.5 M28.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M53.5 53.5 H71.5 M53.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M78.5 53.5 H96.5 M78.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="1.5" y="76.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M3.5 78.5 H21.5 M3.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="76.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 78.5 H46.5 M28.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="76.5" width="22" height="22" rx="2.5" fill="#CBE6EF"/>
+    <path d="M53.5 78.5 H71.5 M53.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="76.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M78.5 78.5 H96.5 M78.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+  <!-- Top glossy porcelain rim -->
+  <rect x="0" y="14" width="100" height="18" fill="url(#bt-full-rim)"/>
+  <line x1="0" y1="17.5" x2="100" y2="17.5" stroke="#FFFFFF" stroke-width="3.6" opacity="0.92"/>
+  <!-- Recessed inner back ceramic wall -->
+  <rect x="0" y="32" width="100" height="24" fill="url(#bt-full-inner)"/>
+  <rect x="0" y="32" width="100" height="4" fill="#6F8F9E" opacity="0.4"/>
+  <rect x="0" y="53.5" width="100" height="3" fill="#4E7385" opacity="0.45"/>
+  <!-- Uniform turquoise bathwater (meets bottom row at y=100 seamlessly) -->
+  <rect x="0" y="56" width="100" height="44" fill="#38C4F2"/>
+  <rect x="0" y="56" width="100" height="22" fill="url(#bt-full-ao)"/>
+  <!-- Shoreline foam along inner back waterline -->
+  <line x1="0" y1="58" x2="100" y2="58" stroke="#E6F9FF" stroke-width="4" opacity="0.34"/>
+  <line x1="0" y1="57.4" x2="100" y2="57.4" stroke="#FFFFFF" stroke-width="1.8" opacity="0.88"/>
+  <!-- Crisp horizontal porcelain rim contours -->
+  <line x1="0" y1="14" x2="100" y2="14" stroke="#293E4A" stroke-width="2.6"/>
+  <line x1="0" y1="32" x2="100" y2="32" stroke="#4D6E7D" stroke-width="2.2"/>
+  
+  <!-- Gentle translucent water shimmer & stray bubbles -->
+  <g fill="none" stroke="#B8EFFF" stroke-linecap="round" opacity="0.34">
+    <path d="M 16 74 Q 42 70 68 74" stroke-width="3.6"/>
+  </g>
+  <g fill="none" stroke="#FFFFFF" stroke-linecap="round" opacity="0.66">
+    <path d="M 20 71 Q 44 67.5 68 71" stroke-width="1.8"/>
+    <path d="M 48 90 Q 68 87 86 90" stroke-width="1.6" opacity="0.8"/>
+  </g>
+  <g stroke="#7EC2DC" stroke-width="1.2">
+    <circle cx="24" cy="62" r="4.5" fill="#FFFFFF"/>
+    <circle cx="31" cy="59" r="3.2" fill="#F2FBFF"/>
+  </g>
+  </g>
+<g transform="translate(800 100)">
+  
+  <rect width="100" height="100" fill="#9DB8C2"/>
+    <rect x="1.5" y="1.5" width="22" height="22" rx="2.5" fill="#CBE6EF"/>
+    <path d="M3.5 3.5 H21.5 M3.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="1.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 3.5 H46.5 M28.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="1.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M53.5 3.5 H71.5 M53.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="1.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M78.5 3.5 H96.5 M78.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="1.5" y="26.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M3.5 28.5 H21.5 M3.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="26.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 28.5 H46.5 M28.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="26.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M53.5 28.5 H71.5 M53.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="26.5" width="22" height="22" rx="2.5" fill="#CBE6EF"/>
+    <path d="M78.5 28.5 H96.5 M78.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="1.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M3.5 53.5 H21.5 M3.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 53.5 H46.5 M28.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M53.5 53.5 H71.5 M53.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M78.5 53.5 H96.5 M78.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="1.5" y="76.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M3.5 78.5 H21.5 M3.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="76.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 78.5 H46.5 M28.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="76.5" width="22" height="22" rx="2.5" fill="#CBE6EF"/>
+    <path d="M53.5 78.5 H71.5 M53.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="76.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M78.5 78.5 H96.5 M78.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+  <!-- Grounded dark contact shadow under front porcelain wall -->
+  <rect x="0" y="86" width="100" height="10" fill="#162832" opacity="0.3"/>
+  <!-- Uniform turquoise bathwater (meets top row at y=0 seamlessly!) -->
+  <rect x="0" y="0" width="100" height="42" fill="#38C4F2"/>
+  <line x1="0" y1="39.2" x2="100" y2="39.2" stroke="#E8FAFF" stroke-width="2.4" opacity="0.82"/>
+  <!-- Glossy white front porcelain rim -->
+  <rect x="0" y="42" width="100" height="16" fill="url(#bt-full-rim)"/>
+  <line x1="0" y1="54.2" x2="100" y2="54.2" stroke="#FFFFFF" stroke-width="3" opacity="0.82"/>
+  <!-- Thick sculpted 2.5D outer front porcelain skirt / wall -->
+  <rect x="0" y="58" width="100" height="30" fill="url(#bt-full-skirt)"/>
+  <line x1="0" y1="81" x2="100" y2="81" stroke="#7A97A5" stroke-width="2" opacity="0.65"/>
+  <!-- Crisp horizontal porcelain rim & base contours -->
+  <line x1="0" y1="42" x2="100" y2="42" stroke="#4D6E7D" stroke-width="2.2"/>
+  <line x1="0" y1="58" x2="100" y2="58" stroke="#293E4A" stroke-width="2.4"/>
+  <line x1="0" y1="88" x2="100" y2="88" stroke="#293E4A" stroke-width="2.8"/>
+  
+  <!-- Gentle bottom-half bathwater shimmer & bubbles -->
+  <g fill="none" stroke="#B8EFFF" stroke-linecap="round" opacity="0.34">
+    <path d="M 28 20 Q 54 16 80 20" stroke-width="3.4"/>
+  </g>
+  <g fill="none" stroke="#FFFFFF" stroke-linecap="round" opacity="0.65">
+    <path d="M 32 17 Q 54 14 76 17" stroke-width="1.7"/>
+  </g>
+  <g stroke="#7EC2DC" stroke-width="1.2">
+    <circle cx="68" cy="30" r="4.8" fill="#FFFFFF"/>
+    <circle cx="76" cy="33" r="3.4" fill="#F2FBFF"/>
+  </g></g>
+<g transform="translate(900 0)">
+  
+  <rect width="100" height="100" fill="#9DB8C2"/>
+    <rect x="1.5" y="1.5" width="22" height="22" rx="2.5" fill="#CBE6EF"/>
+    <path d="M3.5 3.5 H21.5 M3.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="1.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 3.5 H46.5 M28.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="1.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M53.5 3.5 H71.5 M53.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="1.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M78.5 3.5 H96.5 M78.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="1.5" y="26.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M3.5 28.5 H21.5 M3.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="26.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 28.5 H46.5 M28.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="26.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M53.5 28.5 H71.5 M53.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="26.5" width="22" height="22" rx="2.5" fill="#CBE6EF"/>
+    <path d="M78.5 28.5 H96.5 M78.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="1.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M3.5 53.5 H21.5 M3.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 53.5 H46.5 M28.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M53.5 53.5 H71.5 M53.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M78.5 53.5 H96.5 M78.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="1.5" y="76.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M3.5 78.5 H21.5 M3.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="76.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 78.5 H46.5 M28.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="76.5" width="22" height="22" rx="2.5" fill="#CBE6EF"/>
+    <path d="M53.5 78.5 H71.5 M53.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="76.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M78.5 78.5 H96.5 M78.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+  <!-- Soft outer floor shadow on right curve -->
+  <path d="M 0 18 H 52 Q 90 18 90 56 V 100 H 0 Z" fill="#1D323D" opacity="0.22"/>
+  <!-- Rounded top-right glossy porcelain rim deck -->
+  <path d="M 0 14 H 48 Q 88 14 88 56 V 100 H 0 Z" fill="url(#bt-full-rim)"/>
+  <path d="M 0 17.5 H 46 Q 80 17.5 84 52" fill="none" stroke="#FFFFFF" stroke-width="3.8" stroke-linecap="round" opacity="0.9"/>
+  <!-- Recessed curved inner ceramic wall -->
+  <path d="M 0 32 H 36 Q 66 32 66 62 V 100 H 0 Z" fill="url(#bt-full-inner)"/>
+  <path d="M 0 34 H 36 Q 64 34 64 62" fill="none" stroke="#6F8F9E" stroke-width="3.5" opacity="0.38"/>
+  <!-- Curved right turquoise bathwater -->
+  <path d="M 0 56 H 34 Q 58 56 58 80 V 100 H 0 Z" fill="#38C4F2"/>
+  <rect x="0" y="56" width="58" height="22" fill="url(#bt-full-ao)"/>
+  <path d="M 0 57.4 H 34 Q 56 57.4 56 80 V 100" fill="none" stroke="#FFFFFF" stroke-width="1.8" opacity="0.86"/>
+  <!-- Splash suds under chrome faucet -->
+  <g stroke="#7EC2DC" stroke-width="1.3">
+    <circle cx="30" cy="84" r="9.5" fill="#FFFFFF"/>
+    <circle cx="42" cy="88" r="8" fill="#F2FBFF"/>
+    <circle cx="20" cy="91" r="7" fill="#FFFFFF"/>
+    <circle cx="38" cy="76" r="7" fill="#FFFFFF"/>
+  </g>
+  <!-- Crisp outer & inner porcelain contours -->
+  <path d="M 0 14 H 48 Q 88 14 88 56 V 100" fill="none" stroke="#293E4A" stroke-width="2.6"/>
+  <path d="M 0 32 H 36 Q 66 32 66 62 V 100" fill="none" stroke="#4D6E7D" stroke-width="2.2"/>
+  <!-- 3D Chrome Faucet, Hot/Cold Knobs & Sparkling Water Stream -->
+  <g>
+    <!-- Pouring sparkling stream -->
+    <path d="M 35 76 Q 30 80 30 90" fill="none" stroke="#8EE5FF" stroke-width="5.5" stroke-linecap="round" opacity="0.74"/>
+    <path d="M 35 76 Q 30 80 30 90" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" opacity="0.94"/>
+    <!-- Chrome escutcheon plate on right rim -->
+    <rect x="64" y="54" width="19" height="44" rx="9.5" fill="url(#bt-full-chrome)" stroke="#293E4A" stroke-width="2"/>
+    <!-- Hot knob (red) -->
+    <circle cx="73.5" cy="64" r="6" fill="url(#bt-full-chrome)" stroke="#293E4A" stroke-width="1.7"/>
+    <circle cx="73.5" cy="64" r="2.2" fill="#EF4444"/>
+    <!-- Cold knob (blue) -->
+    <circle cx="73.5" cy="89" r="6" fill="url(#bt-full-chrome)" stroke="#293E4A" stroke-width="1.7"/>
+    <circle cx="73.5" cy="89" r="2.2" fill="#2563EB"/>
+    <!-- Curved chrome gooseneck spout -->
+    <path d="M 74 76.5 H 49 Q 35 76.5 35 70" fill="none" stroke="#293E4A" stroke-width="10.5" stroke-linecap="round"/>
+    <path d="M 74 76.5 H 49 Q 35 76.5 35 70" fill="none" stroke="url(#bt-full-chrome)" stroke-width="6.8" stroke-linecap="round"/>
+    <path d="M 72 74.8 H 50 Q 39 74.8 37 70.5" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.9"/>
+    <circle cx="73.5" cy="76.5" r="5.5" fill="url(#bt-full-chrome)" stroke="#293E4A" stroke-width="1.7"/>
+  </g></g>
+<g transform="translate(900 100)">
+  
+  <rect width="100" height="100" fill="#9DB8C2"/>
+    <rect x="1.5" y="1.5" width="22" height="22" rx="2.5" fill="#CBE6EF"/>
+    <path d="M3.5 3.5 H21.5 M3.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="1.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 3.5 H46.5 M28.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="1.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M53.5 3.5 H71.5 M53.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="1.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M78.5 3.5 H96.5 M78.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="1.5" y="26.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M3.5 28.5 H21.5 M3.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="26.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 28.5 H46.5 M28.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="26.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M53.5 28.5 H71.5 M53.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="26.5" width="22" height="22" rx="2.5" fill="#CBE6EF"/>
+    <path d="M78.5 28.5 H96.5 M78.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="1.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M3.5 53.5 H21.5 M3.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 53.5 H46.5 M28.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M53.5 53.5 H71.5 M53.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M78.5 53.5 H96.5 M78.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="1.5" y="76.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M3.5 78.5 H21.5 M3.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="76.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 78.5 H46.5 M28.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="76.5" width="22" height="22" rx="2.5" fill="#CBE6EF"/>
+    <path d="M53.5 78.5 H71.5 M53.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="76.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M78.5 78.5 H96.5 M78.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+  <!-- Grounded outer floor shadow -->
+  <path d="M 0 86 H 50 Q 88 86 88 50 V 95 H 0 Z" fill="#162832" opacity="0.28"/>
+  <!-- Curved outer porcelain skirt on bottom-right -->
+  <path d="M 88 0 V 50 Q 88 88 48 88 H 0 V 0 Z" fill="url(#bt-full-skirt)"/>
+  <path d="M 72 60 Q 66 78 44 81 H 0" fill="none" stroke="#7A97A5" stroke-width="2" opacity="0.65"/>
+  <path d="M 76 52 Q 70 70 52 75" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.34"/>
+  <!-- Curved glossy front porcelain rim deck -->
+  <path d="M 88 0 V 20 Q 88 58 48 58 H 0 V 0 Z" fill="url(#bt-full-rim)"/>
+  <path d="M 0 54.2 H 48" stroke="#FFFFFF" stroke-width="3" opacity="0.82"/>
+  <!-- Inner ceramic curve & turquoise bathwater -->
+  <path d="M 66 0 V 14 Q 66 42 36 42 H 0 V 0 Z" fill="url(#bt-full-inner)"/>
+  <path d="M 58 0 V 12 Q 58 42 34 42 H 0 V 0 Z" fill="#38C4F2"/>
+  <path d="M 55 0 V 12 Q 55 39.2 34 39.2 H 0" fill="none" stroke="#E8FAFF" stroke-width="2.4" opacity="0.82"/>
+  <!-- Underwater chrome drain ring -->
+  <g opacity="0.66">
+    <circle cx="32" cy="18" r="8" fill="#7D9CAA" stroke="#2D576B" stroke-width="1.6"/>
+    <circle cx="32" cy="18" r="4.2" fill="#1B5570"/>
+    <circle cx="32" cy="18" r="1.4" fill="#A9C9D6"/>
+  </g>
+  <!-- Foam bubbles drifting near right end -->
+  <g stroke="#7EC2DC" stroke-width="1.3">
+    <circle cx="44" cy="4" r="6.5" fill="#F2FBFF"/>
+    <circle cx="14" cy="28" r="5" fill="#FFFFFF"/>
+  </g>
+  <!-- Crisp contours joining tr at y=0 & bm at x=0 -->
+  <path d="M 88 0 V 50 Q 88 88 48 88 H 0" fill="none" stroke="#293E4A" stroke-width="2.8"/>
+  <path d="M 88 18 Q 88 58 48 58 H 0" fill="none" stroke="#293E4A" stroke-width="2.4"/>
+  <path d="M 66 0 V 14 Q 66 42 36 42 H 0" fill="none" stroke="#4D6E7D" stroke-width="2.2"/></g>
+</svg>

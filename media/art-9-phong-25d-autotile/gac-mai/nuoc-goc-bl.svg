@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Gác mái (Màn 5): nuoc inner-corner bl -->
+  <defs>
+    <clipPath id="fl-gac-mai-goc-bl"><path d="M 0 92 H 6 Q 8 92 8 94 V 100 H 0 Z"/></clipPath>
+    <radialGradient id="ao-gac-mai-goc-bl" cx="8" cy="92" r="16" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2678A1" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#2678A1" stop-opacity="0"/>
+    </radialGradient></defs>
+
+  <circle cx="8" cy="92" r="16" fill="url(#ao-gac-mai-goc-bl)"/>
+  <path d="M 12.2 100 V 93.8 Q 12.2 89.8 8.2 89.8 H 0" fill="none" stroke="#DFF3FA" stroke-width="2" stroke-linecap="round" opacity="0.82"/>
+  <rect x="8" y="92" width="3" height="8" fill="#6B4828" opacity="0.88"/>
+  <g clip-path="url(#fl-gac-mai-goc-bl)">
+  <rect width="100" height="100" fill="#BC9062"/>
+  <rect y="33.3" width="100" height="33.4" fill="#AD8254"/>
+  <rect y="0" width="100" height="3" fill="#D4AC7E" opacity="0.45"/>
+  <rect y="33.3" width="100" height="3" fill="#D4AC7E" opacity="0.4"/>
+  <rect y="66.6" width="100" height="3" fill="#D4AC7E" opacity="0.4"/>
+  <g fill="none" stroke="#8F663E" stroke-width="1.6" stroke-linecap="round" opacity="0.7">
+    <path d="M6 13 Q38 9 76 15"/><path d="M28 24 Q62 27 94 23"/>
+    <path d="M4 47 Q40 51 68 46"/><ellipse cx="78" cy="48" rx="5" ry="2.5"/>
+    <path d="M10 79 Q48 75 84 80"/>
+  </g>
+  <g stroke="#745232" stroke-width="2.2">
+    <path d="M0 33.3 H100 M0 66.6 H100"/>
+    <path d="M32 0 V33.3 M74 33.3 V66.6 M46 66.6 V100"/>
+  </g>
+  <g fill="#745232">
+    <circle cx="7" cy="16" r="2"/><circle cx="93" cy="16" r="2"/>
+    <circle cx="7" cy="50" r="2"/><circle cx="93" cy="50" r="2"/>
+    <circle cx="7" cy="83" r="2"/><circle cx="93" cy="83" r="2"/>
+  </g>
+  <rect x="0.75" y="0.75" width="98.5" height="98.5" fill="none" stroke="#745232" stroke-width="1.6"/></g>
+  <path d="M 0 91 H 9 V 100 H 3.5 V 95.5 H 0 Z" fill="#9D7147"/>
+  <line x1="0" y1="95.2" x2="3.5" y2="95.2" stroke="#D4AC7E" stroke-width="1.6" opacity="0.8"/>
+  <path d="M 8 100 V 94 Q 8 92 6 92 H 0" fill="none" stroke="#452C16" stroke-width="2.2" stroke-linecap="round"/>
+</svg>

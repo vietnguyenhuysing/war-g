@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Góc vườn (Màn 10): nuoc inner-corner tl -->
+  <defs>
+    <clipPath id="fl-goc-vuon-goc-tl"><path d="M 0 0 H 8 V 4 Q 8 6 6 6 H 0 Z"/></clipPath>
+    <radialGradient id="ao-goc-vuon-goc-tl" cx="8" cy="17" r="22" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0D85C4" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#0D85C4" stop-opacity="0"/>
+    </radialGradient></defs>
+
+  <!-- Soft concave corner depth shadow on water -->
+  <circle cx="8" cy="17" r="22" fill="url(#ao-goc-vuon-goc-tl)"/>
+  <!-- Continuous shoreline foam turning the inner corner -->
+  <path d="M 12.4 0 V 14.8 Q 12.4 19.4 7.8 19.4 H 0" fill="none" stroke="#E6F8FF" stroke-width="3.8" opacity="0.32"/>
+  <path d="M 12.2 0 V 14.8 Q 12.2 18.8 8.2 18.8 H 0" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" opacity="0.86"/>
+  <!-- Recessed vertical cliff & inner side bevel meeting North & West banks -->
+  <path d="M 8 0 H 11 V 14 Q 11 17 8 17 H 0 V 6 H 8 Z" fill="#7E4D22"/>
+  <rect x="0" y="6" width="8" height="3.2" fill="#522E11" opacity="0.52"/>
+  <path d="M 0 6 H 8 V 8.5 Q 4 10 0 8 Z" fill="#68B034"/>
+  <rect x="0" y="14.6" width="9" height="2.8" fill="#522E11" opacity="0.62"/>
+  <!-- Underlying floor corner -->
+  <g clip-path="url(#fl-goc-vuon-goc-tl)">
+  <rect width="100" height="100" fill="#9FD35B"/>
+  <path d="M2 2 H98 V6 H6 V98 H2 Z" fill="#BBE67B" opacity="0.55"/>
+  <path d="M98 2 V98 H2 V95 H95 V2 Z" fill="#74AA34" opacity="0.38"/>
+  <ellipse cx="30" cy="30" rx="20" ry="12" fill="#BBE67B" opacity="0.5"/>
+  <ellipse cx="74" cy="70" rx="22" ry="12" fill="#8FC64A" opacity="0.6"/>
+  <g fill="none" stroke="#5B9427" stroke-width="2.2" stroke-linecap="round">
+    <path d="M14 25 L16 17 M18 25 L19 15 M22 25 L20 18"/>
+    <path d="M64 20 L66 12 M68 20 L69 10 M72 20 L70 13"/>
+    <path d="M32 58 L34 50 M36 58 L37 48 M40 58 L38 51"/>
+    <path d="M76 52 L78 44 M80 52 L81 42 M84 52 L82 45"/>
+    <path d="M18 84 L20 76 M22 84 L23 74 M26 84 L24 77"/>
+    <path d="M60 88 L62 80 M64 88 L65 78 M68 88 L66 81"/>
+  </g>
+  <circle cx="48" cy="24" r="3.2" fill="#FFFDF0"/><circle cx="48" cy="24" r="1.4" fill="#F59E0B"/>
+  <circle cx="84" cy="82" r="2.6" fill="#FFFDF0"/><circle cx="84" cy="82" r="1.1" fill="#F59E0B"/>
+  <rect x="0.75" y="0.75" width="98.5" height="98.5" fill="none" stroke="#74AA34" stroke-width="1.2" opacity="0.6"/></g>
+  <!-- Raised coping lip corner -->
+  <path d="M 3.5 0 H 9 V 7 H 0 V 2 H 3.5 Z" fill="#B57B42"/>
+  <line x1="0" y1="2.5" x2="3.5" y2="2.5" stroke="#BBE67B" stroke-width="1.6" opacity="0.85"/>
+  <!-- Crisp bank contour seamlessly joining (8,0) to (0,6) -->
+  <path d="M 8 0 V 4 Q 8 6 6 6 H 0" fill="none" stroke="#522E11" stroke-width="2.2" stroke-linecap="round"/>
+</svg>

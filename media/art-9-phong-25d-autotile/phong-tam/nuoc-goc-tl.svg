@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Phòng tắm (Màn 8): nuoc inner-corner tl -->
+  <defs>
+    <clipPath id="fl-phong-tam-goc-tl"><path d="M 0 0 H 8 V 4 Q 8 6 6 6 H 0 Z"/></clipPath>
+    <radialGradient id="ao-phong-tam-goc-tl" cx="8" cy="17" r="22" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0E85C8" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#0E85C8" stop-opacity="0"/>
+    </radialGradient></defs>
+
+  <!-- Soft concave corner depth shadow on water -->
+  <circle cx="8" cy="17" r="22" fill="url(#ao-phong-tam-goc-tl)"/>
+  <!-- Continuous shoreline foam turning the inner corner -->
+  <path d="M 12.4 0 V 14.8 Q 12.4 19.4 7.8 19.4 H 0" fill="none" stroke="#EBF9FF" stroke-width="3.8" opacity="0.32"/>
+  <path d="M 12.2 0 V 14.8 Q 12.2 18.8 8.2 18.8 H 0" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" opacity="0.86"/>
+  <!-- Recessed vertical cliff & inner side bevel meeting North & West banks -->
+  <path d="M 8 0 H 11 V 14 Q 11 17 8 17 H 0 V 6 H 8 Z" fill="#7FA7B8"/>
+  <rect x="0" y="6" width="8" height="3.2" fill="#4A7385" opacity="0.52"/>
+  
+  <rect x="0" y="14.6" width="9" height="2.8" fill="#4A7385" opacity="0.62"/>
+  <!-- Underlying floor corner -->
+  <g clip-path="url(#fl-phong-tam-goc-tl)">
+  <rect width="100" height="100" fill="#9DB8C2"/>
+    <rect x="1.5" y="1.5" width="22" height="22" rx="2.5" fill="#CBE6EF"/>
+    <path d="M3.5 3.5 H21.5 M3.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="1.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 3.5 H46.5 M28.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="1.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M53.5 3.5 H71.5 M53.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="1.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M78.5 3.5 H96.5 M78.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="1.5" y="26.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M3.5 28.5 H21.5 M3.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="26.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 28.5 H46.5 M28.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="26.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M53.5 28.5 H71.5 M53.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="26.5" width="22" height="22" rx="2.5" fill="#CBE6EF"/>
+    <path d="M78.5 28.5 H96.5 M78.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="1.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M3.5 53.5 H21.5 M3.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 53.5 H46.5 M28.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M53.5 53.5 H71.5 M53.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M78.5 53.5 H96.5 M78.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="1.5" y="76.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M3.5 78.5 H21.5 M3.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="76.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 78.5 H46.5 M28.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="76.5" width="22" height="22" rx="2.5" fill="#CBE6EF"/>
+    <path d="M53.5 78.5 H71.5 M53.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="76.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M78.5 78.5 H96.5 M78.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/></g>
+  <!-- Raised coping lip corner -->
+  <path d="M 3.5 0 H 9 V 7 H 0 V 2 H 3.5 Z" fill="#CBE0E7"/>
+  <line x1="0" y1="2.5" x2="3.5" y2="2.5" stroke="#FFFFFF" stroke-width="1.6" opacity="0.85"/>
+  <!-- Crisp bank contour seamlessly joining (8,0) to (0,6) -->
+  <path d="M 8 0 V 4 Q 8 6 6 6 H 0" fill="none" stroke="#4A7385" stroke-width="2.2" stroke-linecap="round"/>
+</svg>

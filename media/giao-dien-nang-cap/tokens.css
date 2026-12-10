@@ -1,0 +1,30 @@
+:root {
+  /* Surface & Canvas */
+  --star-bg-canvas: #FAF4E6;
+  --star-bg-card: #FFFDF8;
+  --star-bg-muted: #EDE4D2;
+  --star-bg-locked: #F1E8D6;
+  --star-bg-highlight: #FEF9E7;
+
+  /* Borders & Ink */
+  --star-border-soft: #DFD1B8;
+  --star-border-subtle: #E6DAC4;
+  --star-ink-primary: #2A1A10;
+  --star-ink-secondary: #6E5D4F;
+  --star-ink-muted: #8B7A68;
+
+  /* Gold Star CTA & Progress */
+  --star-gold-light: #FDE047;
+  --star-gold-main: #FBBF24;
+  --star-gold-deep: #F59E0B;
+  --star-gold-border: #B45309;
+  --star-gold-shadow: #92400E;
+  --star-tier2-orange: #EA580C;
+  --star-positive: #15803D;
+  --star-danger: #DC2626;
+
+  /* Shadows (tactile tabletop lip, no heavy black stroke everywhere) */
+  --star-shadow-card: 0 2px 0 #E6DAC4;
+  --star-shadow-hero: 0 3px 0 #E5DAC5;
+  --star-shadow-cta: 0 3px 0 #92400E;
+}

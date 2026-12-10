@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Phòng tắm (Màn 8): cau-doc -->
+  <defs>
+    <linearGradient id="br-n-phong-tam-doc" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0E85C8" stop-opacity="0.72"/>
+      <stop offset="50%" stop-color="#0E85C8" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0E85C8" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="br-s-phong-tam-doc" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#0E85C8" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#0E85C8" stop-opacity="0"/>
+    </linearGradient></defs>
+
+  
+  <rect width="100" height="100" fill="#9DB8C2"/>
+    <rect x="1.5" y="1.5" width="22" height="22" rx="2.5" fill="#CBE6EF"/>
+    <path d="M3.5 3.5 H21.5 M3.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="1.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 3.5 H46.5 M28.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="1.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M53.5 3.5 H71.5 M53.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="1.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M78.5 3.5 H96.5 M78.5 3.5 V19.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="1.5" y="26.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M3.5 28.5 H21.5 M3.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="26.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 28.5 H46.5 M28.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="26.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M53.5 28.5 H71.5 M53.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="26.5" width="22" height="22" rx="2.5" fill="#CBE6EF"/>
+    <path d="M78.5 28.5 H96.5 M78.5 28.5 V44.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="1.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M3.5 53.5 H21.5 M3.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 53.5 H46.5 M28.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M53.5 53.5 H71.5 M53.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="51.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M78.5 53.5 H96.5 M78.5 53.5 V69.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="1.5" y="76.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M3.5 78.5 H21.5 M3.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="26.5" y="76.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M28.5 78.5 H46.5 M28.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="51.5" y="76.5" width="22" height="22" rx="2.5" fill="#CBE6EF"/>
+    <path d="M53.5 78.5 H71.5 M53.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="76.5" y="76.5" width="22" height="22" rx="2.5" fill="#EDF6F8"/>
+    <path d="M78.5 78.5 H96.5 M78.5 78.5 V94.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+  <!-- Matching Top & Bottom dry bank coping lips -->
+  <rect x="0" y="2" width="100" height="5" fill="#CBE0E7"/>
+  <rect x="0" y="91" width="100" height="4.5" fill="#CBE0E7"/>
+  <line x1="0" y1="2.5" x2="100" y2="2.5" stroke="#FFFFFF" stroke-width="1.6" opacity="0.85"/>
+  <line x1="0" y1="95.2" x2="100" y2="95.2" stroke="#FFFFFF" stroke-width="1.6" opacity="0.8"/>
+
+  <!-- Matching recessed North cliff wall & seamless horizontal river -->
+  <rect x="0" y="6" width="100" height="11" fill="#7FA7B8"/>
+  <rect x="0" y="6" width="100" height="3.2" fill="#4A7385" opacity="0.52"/>
+  <rect x="0" y="14.6" width="100" height="2.8" fill="#4A7385" opacity="0.62"/>
+  <rect x="0" y="17" width="100" height="75" fill="#2EB7F2"/>
+  <rect x="0" y="17" width="100" height="24" fill="url(#br-n-phong-tam-doc)"/>
+  <rect x="0" y="82" width="100" height="10" fill="url(#br-s-phong-tam-doc)"/>
+  <line x1="0" y1="18.8" x2="100" y2="18.8" stroke="#FFFFFF" stroke-width="1.8" opacity="0.86"/>
+  <line x1="0" y1="89.8" x2="100" y2="89.8" stroke="#EBF9FF" stroke-width="2" opacity="0.78"/>
+  <line x1="0" y1="6" x2="100" y2="6" stroke="#4A7385" stroke-width="2.2"/>
+  <line x1="0" y1="92" x2="100" y2="92" stroke="#4A7385" stroke-width="2.2"/>
+
+  <!-- Side shadow onto water -->
+  <rect x="83" y="17" width="9" height="75" fill="#073759" opacity="0.28"/>
+  <!-- Bridge deck crossing cleanly from North bank to South bank -->
+  <rect x="17" y="0" width="66" height="100" fill="#C9DFEC"/>
+  <rect x="17" y="0" width="5" height="100" fill="#FFFFFF" opacity="0.2"/>
+  <g stroke="#7C9FB3" stroke-width="2">
+    <line x1="17" y1="20" x2="83" y2="20"/><line x1="17" y1="40" x2="83" y2="40"/>
+    <line x1="17" y1="60" x2="83" y2="60"/><line x1="17" y1="80" x2="83" y2="80"/>
+  </g>
+  <!-- Left & right 3D side rails -->
+  <rect x="11" y="0" width="8" height="100" fill="#F4FAFC" stroke="#24160E" stroke-width="2"/>
+  <rect x="81" y="0" width="8" height="100" fill="#F4FAFC" stroke="#24160E" stroke-width="2"/>
+  <!-- Posts -->
+  <g fill="#55778A" stroke="#24160E" stroke-width="1.6">
+    <rect x="9" y="14" width="12" height="8" rx="1.5"/><rect x="9" y="78" width="12" height="8" rx="1.5"/>
+    <rect x="79" y="14" width="12" height="8" rx="1.5"/><rect x="79" y="78" width="12" height="8" rx="1.5"/>
+  </g>
+</svg>

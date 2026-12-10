@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Phòng ngủ (Màn 6): nuoc mask=4 (N=0 E=0 S=1 W=0) -->
+  <defs>
+    <clipPath id="wc-phong-ngu-4"><path d="M 19 6 H 81 Q 92 6 92 17 V 100 H 8 V 17 Q 8 6 19 6 Z"/></clipPath>
+    <linearGradient id="w-ao-n-phong-ngu-4" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#238BC4" stop-opacity="0.72"/>
+      <stop offset="48%" stop-color="#238BC4" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#238BC4" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="w-ao-w-phong-ngu-4" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#238BC4" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#238BC4" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="w-ao-e-phong-ngu-4" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0%" stop-color="#238BC4" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#238BC4" stop-opacity="0"/>
+    </linearGradient>
+    </defs>
+
+  <!-- Underlying floor visible around banks -->
+  
+  <rect width="100" height="100" fill="#F2DCBA"/>
+  <rect y="33.3" width="100" height="33.4" fill="#E9CFA7"/>
+  <rect y="0" width="100" height="3.5" fill="#FBF0DC" opacity="0.65"/>
+  <rect y="33.3" width="100" height="3" fill="#FBF0DC" opacity="0.55"/>
+  <rect y="66.6" width="100" height="3" fill="#FBF0DC" opacity="0.55"/>
+  <g fill="none" stroke="#D9B684" stroke-width="1.5" stroke-linecap="round" opacity="0.6">
+    <path d="M8 14 Q42 10 74 15"/><path d="M24 25 Q58 28 92 24"/>
+    <path d="M6 48 Q38 52 68 47"/><path d="M52 59 Q78 56 96 59"/>
+    <path d="M12 80 Q46 76 82 81"/><path d="M22 91 Q54 94 90 90"/>
+  </g>
+  <g stroke="#C5A270" stroke-width="2">
+    <path d="M0 33.3 H100 M0 66.6 H100"/>
+    <path d="M32 0 V33.3 M74 33.3 V66.6 M46 66.6 V100"/>
+  </g>
+  <rect x="0.75" y="0.75" width="98.5" height="98.5" fill="none" stroke="#C5A270" stroke-width="1.5"/>
+
+  <!-- Raised 2.5D coping lip around exposed dry edges -->
+  
+  <rect x="5.5" y="2" width="89" height="5" rx="2.5" fill="#D9B98B"/>
+  
+  <rect x="3.5" y="2" width="5.5" height="98" rx="2" fill="#D9B98B"/>
+  <rect x="91" y="2" width="5.5" height="98" rx="2" fill="#D9B98B"/>
+  <line x1="10" y1="2.5" x2="90" y2="2.5" stroke="#FBF0DC" stroke-width="1.6" opacity="0.85"/>
+  
+
+  <!-- Recessed 2.5D water basin (completely seam-free on connected edges!) -->
+  <g clip-path="url(#wc-phong-ngu-4)">
+    <!-- Vertical cliff bank wall visible ONLY when North edge is dry -->
+    
+    <rect x="8" y="6" width="84" height="13" fill="#9F7D4E"/>
+    <rect x="8" y="6" width="84" height="3.2" fill="#6B512D" opacity="0.52"/>
+    
+    <g stroke="#6B512D" stroke-width="1.3" opacity="0.32">
+      <line x1="25" y1="7" x2="25" y2="16"/>
+      <line x1="50" y1="7" x2="50" y2="16"/>
+      <line x1="75" y1="7" x2="75" y2="16"/>
+    </g>
+    <rect x="8" y="14.6" width="84" height="2.8" fill="#6B512D" opacity="0.62"/>
+
+    <!-- Uniform luminous water surface (identical hex across connected edges!) -->
+    <path d="M 15 17 H 85 Q 92 17 92 24 V 100 H 8 V 24 Q 8 17 15 17 Z" fill="#48BDF0"/>
+
+    <!-- Narrow recessed inner vertical bank bevel on exposed West / East edges -->
+    <rect x="8" y="17" width="3" height="83" fill="#9F7D4E" opacity="0.88"/>
+    <rect x="89" y="17" width="3" height="83" fill="#9F7D4E" opacity="0.88"/>
+
+    <!-- Depth & ambient bank shadow ONLY next to exposed dry banks -->
+    <rect x="8" y="17" width="84" height="24" fill="url(#w-ao-n-phong-ngu-4)"/>
+    <rect x="11" y="17" width="16" height="83" fill="url(#w-ao-w-phong-ngu-4)"/>
+    <rect x="73" y="17" width="16" height="83" fill="url(#w-ao-e-phong-ngu-4)"/>
+    
+
+    <!-- Subtle organic water caustics & sunlit ripples -->
+    
+    <path d="M26 58 Q44 54.5 62 58" fill="none" stroke="#A6E3FF" stroke-width="4" stroke-linecap="round" opacity="0.2"/>
+    <g fill="none" stroke="#EBF8FF" stroke-linecap="round" opacity="0.54">
+      <path d="M26 55 Q44 51.5 62 55" stroke-width="1.9"/>
+      <path d="M42 73 Q56 70 70 73" stroke-width="1.6" opacity="0.78"/>
+    </g>
+
+    <!-- Crisp luminous double-layer shoreline foam ONLY along exposed dry edges -->
+    
+    <line x1="12" y1="19.4" x2="88" y2="19.4" stroke="#EBF8FF" stroke-width="4.2" opacity="0.34"/>
+    <line x1="13" y1="18.8" x2="87" y2="18.8" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" opacity="0.88"/>
+    
+    <line x1="12.4" y1="20" x2="12.4" y2="100" stroke="#EBF8FF" stroke-width="3.4" opacity="0.3"/>
+    <line x1="12.2" y1="21" x2="12.2" y2="100" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" opacity="0.82"/>
+    
+    <line x1="87.6" y1="20" x2="87.6" y2="100" stroke="#EBF8FF" stroke-width="3.4" opacity="0.3"/>
+    <line x1="87.8" y1="21" x2="87.8" y2="100" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" opacity="0.82"/>
+    
+  </g>
+
+  <!-- Crisp perimeter bank contour ONLY on exposed dry edges -->
+  
+  <g fill="none" stroke="#6B512D" stroke-width="2.2" stroke-linecap="round">
+    <line x1="19" y1="6" x2="81" y2="6"/>
+    
+    <line x1="8" y1="17" x2="8" y2="100"/>
+    <line x1="92" y1="17" x2="92" y2="100"/>
+    <path d="M 8 17 Q 8 6 19 6"/>
+    <path d="M 81 6 Q 92 6 92 17"/>
+    
+    
+  </g>
+</svg>

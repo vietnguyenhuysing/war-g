@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Phòng khách (Màn 3): gam mask=7 (N=1 E=1 S=1 W=0) -->
+  <defs>
+    
+    <linearGradient id="gam-ao-w-phong-khach-7" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1A140F" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#1A140F" stop-opacity="0"/>
+    </linearGradient>
+    
+    </defs>
+
+  
+  <rect width="100" height="100" fill="#E6BC7B"/>
+  <rect y="33.3" width="100" height="33.4" fill="#D9AC67"/>
+  <rect y="0" width="100" height="3.5" fill="#F5D7A2" opacity="0.65"/>
+  <rect y="33.3" width="100" height="3" fill="#F5D7A2" opacity="0.55"/>
+  <rect y="66.6" width="100" height="3" fill="#F5D7A2" opacity="0.55"/>
+  <g fill="none" stroke="#C2914C" stroke-width="1.5" stroke-linecap="round" opacity="0.6">
+    <path d="M8 14 Q42 10 74 15"/><path d="M24 25 Q58 28 92 24"/>
+    <path d="M6 48 Q38 52 68 47"/><path d="M52 59 Q78 56 96 59"/>
+    <path d="M12 80 Q46 76 82 81"/><path d="M22 91 Q54 94 90 90"/>
+  </g>
+  <g stroke="#A6783A" stroke-width="2">
+    <path d="M0 33.3 H100 M0 66.6 H100"/>
+    <path d="M32 0 V33.3 M74 33.3 V66.6 M46 66.6 V100"/>
+  </g>
+  <rect x="0.75" y="0.75" width="98.5" height="98.5" fill="none" stroke="#A6783A" stroke-width="1.5"/>
+
+  <!-- Soft outer cast shadow onto adjacent sunlit floor along exposed sides -->
+  <rect x="0" y="0" width="4" height="100" fill="#1A140F" opacity="0.16"/>
+  
+
+  <!-- Uniform, completely seam-free shelter floor tint -->
+  <rect x="4" y="0" width="96" height="100" fill="#1A140F" opacity="0.38"/>
+  <!-- Soft feathered open-front shadow edge only on exposed South entrance -->
+  
+
+  <!-- Directional ambient occlusion ONLY along exposed outer walls (zero seam on connected edges!) -->
+  
+  <rect x="4" y="0" width="18" height="100" fill="url(#gam-ao-w-phong-khach-7)"/>
+  
+
+  <!-- Recessed back legs tucked under exposed North corners -->
+  
+  
+
+  <!-- Continuous side roof apron rails on exposed West / East edges -->
+  
+  <!-- 2.5D side roof apron rail (left) -->
+  <rect x="4" y="0" width="6" height="100" fill="#7D4E31"/>
+  <rect x="4.8" y="0" width="2" height="100" fill="#FFFFFF" opacity="0.26"/>
+  <rect x="8.2" y="0" width="1.8" height="100" fill="#4B2C19"/>
+  <line x1="4" y1="0" x2="4" y2="100" stroke="#24160E" stroke-width="2.2"/>
+  <line x1="10" y1="0" x2="10" y2="100" stroke="#24160E" stroke-width="1.6"/>
+  
+
+  <!-- Top overhang apron / canopy on exposed North edge -->
+  
+
+  <!-- Grounded 3D foreground corner posts on exposed South corners -->
+  
+  
+</svg>

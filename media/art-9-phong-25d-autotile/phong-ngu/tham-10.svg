@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Phòng ngủ (Màn 6): tham mask=10 (N=0 E=1 S=0 W=1) -->
+  <defs><clipPath id="tc-phong-ngu-10"><path d="M 0 8 H 100 V 88 H 0 V 8 Z"/></clipPath></defs>
+
+  
+  <rect width="100" height="100" fill="#F2DCBA"/>
+  <rect y="33.3" width="100" height="33.4" fill="#E9CFA7"/>
+  <rect y="0" width="100" height="3.5" fill="#FBF0DC" opacity="0.65"/>
+  <rect y="33.3" width="100" height="3" fill="#FBF0DC" opacity="0.55"/>
+  <rect y="66.6" width="100" height="3" fill="#FBF0DC" opacity="0.55"/>
+  <g fill="none" stroke="#D9B684" stroke-width="1.5" stroke-linecap="round" opacity="0.6">
+    <path d="M8 14 Q42 10 74 15"/><path d="M24 25 Q58 28 92 24"/>
+    <path d="M6 48 Q38 52 68 47"/><path d="M52 59 Q78 56 96 59"/>
+    <path d="M12 80 Q46 76 82 81"/><path d="M22 91 Q54 94 90 90"/>
+  </g>
+  <g stroke="#C5A270" stroke-width="2">
+    <path d="M0 33.3 H100 M0 66.6 H100"/>
+    <path d="M32 0 V33.3 M74 33.3 V66.6 M46 66.6 V100"/>
+  </g>
+  <rect x="0.75" y="0.75" width="98.5" height="98.5" fill="none" stroke="#C5A270" stroke-width="1.5"/>
+
+  <!-- Drop shadow onto floor -->
+  <path d="M 0 11 H 100 V 100 H 0 V 11 Z" fill="#1F160F" opacity="0.24"/>
+
+  <!-- 3D raised thickness edge along bottom -->
+  <path d="M 0 13 H 100 V 94 H 0 V 13 Z" fill="#A45E70" stroke="#2A1A10" stroke-width="2"/>
+
+  <!-- Raised top mat surface -->
+  <path d="M 0 8 H 100 V 88 H 0 V 8 Z" fill="#E39EB0"/>
+  <g clip-path="url(#tc-phong-ngu-10)">
+    
+    <g fill="#FCEBF0" opacity="0.85">
+      <circle cx="24" cy="24" r="7"/><circle cx="76" cy="24" r="7"/>
+      <circle cx="50" cy="50" r="7.5"/><circle cx="24" cy="76" r="7"/><circle cx="76" cy="76" r="7"/>
+    </g>
+    <g fill="#FFF5F8" opacity="0.65">
+      <circle cx="22" cy="22" r="2.2"/><circle cx="74" cy="22" r="2.2"/><circle cx="48" cy="48" r="2.4"/>
+    </g>
+    <!-- Bright sunlit top/left bevel -->
+    <rect x="0" y="8" width="100" height="4" fill="#F4BCCB" opacity="0.9"/>
+    
+    <!-- Stitched gold/cream border on exposed outer sides only -->
+    <path d="M4 13.5 H96" stroke="#FCEBF0" stroke-width="2.2" stroke-dasharray="5 3"/>
+    <path d="M4 83 H96" stroke="#FCEBF0" stroke-width="2.2" stroke-dasharray="5 3"/>
+    
+    
+  </g>
+  <path d="M 0 8 H 100 V 88 H 0 V 8 Z" fill="none" stroke="#A45E70" stroke-width="2.2"/>
+</svg>

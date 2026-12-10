@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Gác mái (Màn 5): dodac mask=7 (N=1 E=1 S=1 W=0) -->
+  <defs>
+    <clipPath id="dt-gac-mai-7"><path d="M 6 0 H 100 V 100 H 6 V 0 Z"/></clipPath>
+    <clipPath id="df-gac-mai-7"><path d="M 6 0 H 100 V 100 H 6 V 0 Z"/></clipPath></defs>
+
+  
+  <rect width="100" height="100" fill="#BC9062"/>
+  <rect y="33.3" width="100" height="33.4" fill="#AD8254"/>
+  <rect y="0" width="100" height="3" fill="#D4AC7E" opacity="0.45"/>
+  <rect y="33.3" width="100" height="3" fill="#D4AC7E" opacity="0.4"/>
+  <rect y="66.6" width="100" height="3" fill="#D4AC7E" opacity="0.4"/>
+  <g fill="none" stroke="#8F663E" stroke-width="1.6" stroke-linecap="round" opacity="0.7">
+    <path d="M6 13 Q38 9 76 15"/><path d="M28 24 Q62 27 94 23"/>
+    <path d="M4 47 Q40 51 68 46"/><ellipse cx="78" cy="48" rx="5" ry="2.5"/>
+    <path d="M10 79 Q48 75 84 80"/>
+  </g>
+  <g stroke="#745232" stroke-width="2.2">
+    <path d="M0 33.3 H100 M0 66.6 H100"/>
+    <path d="M32 0 V33.3 M74 33.3 V66.6 M46 66.6 V100"/>
+  </g>
+  <g fill="#745232">
+    <circle cx="7" cy="16" r="2"/><circle cx="93" cy="16" r="2"/>
+    <circle cx="7" cy="50" r="2"/><circle cx="93" cy="50" r="2"/>
+    <circle cx="7" cy="83" r="2"/><circle cx="93" cy="83" r="2"/>
+  </g>
+  <rect x="0.75" y="0.75" width="98.5" height="98.5" fill="none" stroke="#745232" stroke-width="1.6"/>
+
+  <!-- Ground contact shadow in front & side -->
+  
+  
+
+  <!-- Extruded 3D furniture block -->
+  <g clip-path="url(#df-gac-mai-7)">
+    <g clip-path="url(#dt-gac-mai-7)">
+    <rect x="6" y="0" width="94" height="100" fill="#A67242"/>
+    <rect x="6" y="0" width="94" height="6" fill="#C48D59"/>
+    <rect x="20" y="0" width="9" height="100" fill="#4D331B"/>
+    <rect x="71" y="0" width="9" height="100" fill="#4D331B"/>
+    <rect x="19" y="22" width="11" height="9" rx="1.8" fill="#E4BC5D" stroke="#2A1A10" stroke-width="1.6"/>
+    <rect x="70" y="22" width="11" height="9" rx="1.8" fill="#E4BC5D" stroke="#2A1A10" stroke-width="1.6"/></g>
+    
+    <!-- Sunlit top/left highlight bevel on outer edges -->
+    
+    <rect x="6" y="0" width="3" height="100" fill="#FFFFFF" opacity="0.18"/>
+  </g>
+
+  <!-- Crisp outer ink border only on non-connected edges -->
+  
+  
+  <line x1="6" y1="0" x2="6" y2="100" stroke="#2A1A10" stroke-width="2.6" stroke-linecap="round"/>
+  
+  
+</svg>

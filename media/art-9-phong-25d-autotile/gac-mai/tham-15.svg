@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Gác mái (Màn 5): tham mask=15 (N=1 E=1 S=1 W=1) -->
+  <defs><clipPath id="tc-gac-mai-15"><path d="M 0 0 H 100 V 100 H 0 V 0 Z"/></clipPath></defs>
+
+  
+  <rect width="100" height="100" fill="#BC9062"/>
+  <rect y="33.3" width="100" height="33.4" fill="#AD8254"/>
+  <rect y="0" width="100" height="3" fill="#D4AC7E" opacity="0.45"/>
+  <rect y="33.3" width="100" height="3" fill="#D4AC7E" opacity="0.4"/>
+  <rect y="66.6" width="100" height="3" fill="#D4AC7E" opacity="0.4"/>
+  <g fill="none" stroke="#8F663E" stroke-width="1.6" stroke-linecap="round" opacity="0.7">
+    <path d="M6 13 Q38 9 76 15"/><path d="M28 24 Q62 27 94 23"/>
+    <path d="M4 47 Q40 51 68 46"/><ellipse cx="78" cy="48" rx="5" ry="2.5"/>
+    <path d="M10 79 Q48 75 84 80"/>
+  </g>
+  <g stroke="#745232" stroke-width="2.2">
+    <path d="M0 33.3 H100 M0 66.6 H100"/>
+    <path d="M32 0 V33.3 M74 33.3 V66.6 M46 66.6 V100"/>
+  </g>
+  <g fill="#745232">
+    <circle cx="7" cy="16" r="2"/><circle cx="93" cy="16" r="2"/>
+    <circle cx="7" cy="50" r="2"/><circle cx="93" cy="50" r="2"/>
+    <circle cx="7" cy="83" r="2"/><circle cx="93" cy="83" r="2"/>
+  </g>
+  <rect x="0.75" y="0.75" width="98.5" height="98.5" fill="none" stroke="#745232" stroke-width="1.6"/>
+
+  <!-- Drop shadow onto floor -->
+  <path d="M 0 0 H 100 V 100 H 0 V 0 Z" fill="#1F160F" opacity="0.24"/>
+
+  <!-- 3D raised thickness edge along bottom -->
+  
+
+  <!-- Raised top mat surface -->
+  <path d="M 0 0 H 100 V 100 H 0 V 0 Z" fill="#A86755"/>
+  <g clip-path="url(#tc-gac-mai-15)">
+    
+    <rect x="0" y="0" width="50" height="50" fill="#A86755"/>
+    <rect x="50" y="0" width="50" height="50" fill="#7C9368"/>
+    <rect x="0" y="50" width="50" height="50" fill="#C99F61"/>
+    <rect x="50" y="50" width="50" height="50" fill="#697F9E"/>
+    <path d="M50 0 V100 M0 50 H100" stroke="#F5E7CE" stroke-width="2.2" stroke-dasharray="5 4"/>
+    <!-- Bright sunlit top/left bevel -->
+    
+    
+    <!-- Stitched gold/cream border on exposed outer sides only -->
+    
+    
+    
+    
+  </g>
+  <path d="M 0 0 H 100 V 100 H 0 V 0 Z" fill="none" stroke="#5D3C2E" stroke-width="2.2"/>
+</svg>

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Gara (Màn 4): tham mask=10 (N=0 E=1 S=0 W=1) -->
+  <defs><clipPath id="tc-gara-10"><path d="M 0 8 H 100 V 88 H 0 V 8 Z"/></clipPath></defs>
+
+  
+  <rect width="100" height="100" fill="#CBCED0"/>
+  <path d="M2 2 H98 V6 H6 V98 H2 Z" fill="#E2E5E7" opacity="0.65"/>
+  <path d="M98 2 V98 H2 V94 H94 V2 Z" fill="#969BA0" opacity="0.35"/>
+  <g fill="#7D848B" opacity="0.45">
+    <circle cx="16" cy="20" r="1.8"/><circle cx="70" cy="14" r="1.4"/><circle cx="42" cy="44" r="1.6"/>
+    <circle cx="84" cy="60" r="2"/><circle cx="24" cy="76" r="1.4"/><circle cx="58" cy="86" r="1.6"/>
+  </g>
+  <ellipse cx="64" cy="66" rx="18" ry="10" fill="#2D3136" opacity="0.09"/>
+  <rect x="0.75" y="0.75" width="98.5" height="98.5" fill="none" stroke="#969BA0" stroke-width="1.6"/>
+
+  <!-- Drop shadow onto floor -->
+  <path d="M 0 11 H 100 V 100 H 0 V 11 Z" fill="#1F160F" opacity="0.24"/>
+
+  <!-- 3D raised thickness edge along bottom -->
+  <path d="M 0 13 H 100 V 94 H 0 V 13 Z" fill="#23272C" stroke="#2A1A10" stroke-width="2"/>
+
+  <!-- Raised top mat surface -->
+  <path d="M 0 8 H 100 V 88 H 0 V 8 Z" fill="#464C54"/>
+  <g clip-path="url(#tc-gara-10)">
+    
+    <g fill="#383D44">
+      <rect x="0" y="14" width="100" height="8"/><rect x="0" y="38" width="100" height="8"/>
+      <rect x="0" y="62" width="100" height="8"/><rect x="0" y="84" width="100" height="8"/>
+    </g>
+    <g stroke="#FACC15" stroke-width="3" opacity="0.85">
+      <path d="M12 18 L24 18 M54 42 L68 42 M26 66 L40 66 M72 18 L84 18"/>
+    </g>
+    <!-- Bright sunlit top/left bevel -->
+    <rect x="0" y="8" width="100" height="4" fill="#646C76" opacity="0.9"/>
+    
+    <!-- Stitched gold/cream border on exposed outer sides only -->
+    <path d="M4 13.5 H96" stroke="#EAB308" stroke-width="2.2" stroke-dasharray="5 3"/>
+    <path d="M4 83 H96" stroke="#EAB308" stroke-width="2.2" stroke-dasharray="5 3"/>
+    
+    
+  </g>
+  <path d="M 0 8 H 100 V 88 H 0 V 8 Z" fill="none" stroke="#23272C" stroke-width="2.2"/>
+</svg>

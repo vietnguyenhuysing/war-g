@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Gara (Màn 4): gam mask=11 (N=1 E=1 S=0 W=1) -->
+  <defs>
+    
+    
+    
+    <linearGradient id="gam-fade-s-gara-11" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#16191D" stop-opacity="0.38"/>
+      <stop offset="65%" stop-color="#16191D" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#16191D" stop-opacity="0"/>
+    </linearGradient></defs>
+
+  
+  <rect width="100" height="100" fill="#CBCED0"/>
+  <path d="M2 2 H98 V6 H6 V98 H2 Z" fill="#E2E5E7" opacity="0.65"/>
+  <path d="M98 2 V98 H2 V94 H94 V2 Z" fill="#969BA0" opacity="0.35"/>
+  <g fill="#7D848B" opacity="0.45">
+    <circle cx="16" cy="20" r="1.8"/><circle cx="70" cy="14" r="1.4"/><circle cx="42" cy="44" r="1.6"/>
+    <circle cx="84" cy="60" r="2"/><circle cx="24" cy="76" r="1.4"/><circle cx="58" cy="86" r="1.6"/>
+  </g>
+  <ellipse cx="64" cy="66" rx="18" ry="10" fill="#2D3136" opacity="0.09"/>
+  <rect x="0.75" y="0.75" width="98.5" height="98.5" fill="none" stroke="#969BA0" stroke-width="1.6"/>
+
+  <!-- Soft outer cast shadow onto adjacent sunlit floor along exposed sides -->
+  
+  
+
+  <!-- Uniform, completely seam-free shelter floor tint -->
+  <rect x="0" y="0" width="100" height="90" fill="#16191D" opacity="0.38"/>
+  <!-- Soft feathered open-front shadow edge only on exposed South entrance -->
+  <rect x="0" y="90" width="100" height="7" fill="url(#gam-fade-s-gara-11)"/>
+
+  <!-- Directional ambient occlusion ONLY along exposed outer walls (zero seam on connected edges!) -->
+  
+  
+  
+
+  <!-- Recessed back legs tucked under exposed North corners -->
+  
+  
+
+  <!-- Continuous side roof apron rails on exposed West / East edges -->
+  
+  
+
+  <!-- Top overhang apron / canopy on exposed North edge -->
+  
+
+  <!-- Grounded 3D foreground corner posts on exposed South corners -->
+  
+  
+</svg>

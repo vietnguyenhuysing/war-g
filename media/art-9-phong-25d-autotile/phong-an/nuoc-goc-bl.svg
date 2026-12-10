@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Phòng ăn (Màn 2): nuoc inner-corner bl -->
+  <defs>
+    <clipPath id="fl-phong-an-goc-bl"><path d="M 0 92 H 6 Q 8 92 8 94 V 100 H 0 Z"/></clipPath>
+    <radialGradient id="ao-phong-an-goc-bl" cx="8" cy="92" r="16" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E88C8" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#1E88C8" stop-opacity="0"/>
+    </radialGradient></defs>
+
+  <circle cx="8" cy="92" r="16" fill="url(#ao-phong-an-goc-bl)"/>
+  <path d="M 12.2 100 V 93.8 Q 12.2 89.8 8.2 89.8 H 0" fill="none" stroke="#E6F7FF" stroke-width="2" stroke-linecap="round" opacity="0.82"/>
+  <rect x="8" y="92" width="3" height="8" fill="#8C7A5B" opacity="0.88"/>
+  <g clip-path="url(#fl-phong-an-goc-bl)">
+  <rect width="100" height="100" fill="#E7EFE0"/>
+  <rect x="2" y="2" width="96" height="96" rx="3" fill="#E7EFE0"/>
+  <path d="M2 2 H98 V5 H5 V98 H2 Z" fill="#F6FAF2" opacity="0.85"/>
+  <path d="M98 2 V98 H2 V95 H95 V2 Z" fill="#B8C9AE" opacity="0.45"/>
+  <g fill="#DCE7D2" opacity="0.75">
+    <circle cx="0" cy="0" r="18"/><circle cx="100" cy="0" r="18"/><circle cx="0" cy="100" r="18"/><circle cx="100" cy="100" r="18"/>
+  </g>
+  <polygon points="50,30 70,50 50,70 30,50" fill="#DCE7D2" opacity="0.8"/>
+  <polygon points="50,39 61,50 50,61 39,50" fill="#E9C79B" opacity="0.65"/>
+  <circle cx="50" cy="50" r="4" fill="#F6FAF2"/>
+  <rect x="0.75" y="0.75" width="98.5" height="98.5" fill="none" stroke="#B8C9AE" stroke-width="1.5"/></g>
+  <path d="M 0 91 H 9 V 100 H 3.5 V 95.5 H 0 Z" fill="#C5B89D"/>
+  <line x1="0" y1="95.2" x2="3.5" y2="95.2" stroke="#F6FAF2" stroke-width="1.6" opacity="0.8"/>
+  <path d="M 8 100 V 94 Q 8 92 6 92 H 0" fill="none" stroke="#5E4F37" stroke-width="2.2" stroke-linecap="round"/>
+</svg>
