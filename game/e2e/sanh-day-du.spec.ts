@@ -124,13 +124,13 @@ test('bảng sao: cấp theo sao đã kiếm, nâng ô trừ sao trong túi, đ�
   expect(s.texts).toContain('10/12'); // thẻ cấp chỉ huy: sao đã kiếm trên sao tới cấp kế
   expect(s.texts).toContain('Còn 2 ★ lên cấp 6');
   expect(s.texts).toContain('Cây nâng cấp'); // bảng là một cây đi từ dưới lên, tự cuộn tới nút đang nâng
-  expect(s.texts).toContain('Máu bộ binh');
-  expect(s.texts).toContain('Bậc I · lần 1/5 · +1% Công'); // mỗi lần nâng là một nút; Công bộ binh nằm ngay trên Máu bộ binh, chưa mở
+  expect(s.texts).toContain('Lương thực đầu trận'); // ô đặc biệt có ghi tên; ô Máu, Công, Thủ chỉ có icon và mức tăng
+  expect(s.texts).toContain('+1%'); // mỗi lần nâng là một nút chỉ có icon, mức tăng, số sao; chỉ số cơ bản không chú thích thêm
+  expect(s.texts).not.toContain('Nâng cấp');
   // năm nút đầu của cây theo thứ tự: Máu bộ binh, Công bộ binh, Lương thực đầu trận, Máu xe jeep, rồi Máu bộ binh lần 2
   for (const n of ['sao-mau:Bộ binh', 'sao-cong:Bộ binh', 'sao-lt-dau', 'sao-mau:Xe jeep', 'sao-mau:Bộ binh']) await tapLobby(page, n);
   s = await L(page);
   expect(s.texts).toContain('5');
-  expect(s.texts).toContain('Bậc I · lần 2/5 · +1% máu'); // nút Máu bộ binh lần 2 đã nâng
   const ups = await page.evaluate(() => JSON.parse(localStorage.getItem('bay-thu-chi-huy') ?? '{}'));
   expect(ups).toEqual({ 'mau:Bộ binh': 2, 'cong:Bộ binh': 1, 'lt-dau': 1, 'mau:Xe jeep': 1 });
   await allInside(page);

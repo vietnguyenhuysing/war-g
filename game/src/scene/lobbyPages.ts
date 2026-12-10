@@ -561,7 +561,7 @@ function groupStat(group: string, ups: Ups, stars: number, lv: number): { done: 
 
 /** Bảng sao dạng cây (D-275, D-276): một cây dài đi từ dưới lên, mỗi nút là một lần nâng nhỏ của một ô (Máu bộ binh lần 1, Công bộ binh lần 1, ...). Nút trên chỉ mở khi nút ngay dưới đã nâng. Cuộn dọc; vào bảng tự cuộn tới nút đang nâng. Chỉ vẽ phần cây gần khung nhìn, cuộn xa thì vẽ lại. */
 const HERO_H = 162; // thẻ cấp chỉ huy: phần trên 116 + dải chân thẻ 46
-const ROWH = { done: 80, lock: 92, cur: 156 }; // chiều cao dòng của nút đã nâng, chưa mở, đang mở
+const ROWH = { done: 80, lock: 80, cur: 104 }; // chiều cao dòng của nút đã nâng, chưa mở, đang mở
 const MARK_H = 84; // dải ngăn giữa Bậc I và Bậc II
 const CARD_X = 124; // thẻ của nút nằm bên phải trục cây
 const SPINE_X = 68;
@@ -672,57 +672,49 @@ function drawTree(l: LobbyScene, ups: Ups, stars: number, lay: TreeLayout, win: 
   TREE.forEach((nd, i) => { if (seen(i)) nodeRow(l, nd, i, ys[i], hs[i], st[i], ups, stars, flash); });
 }
 
-/** Một nút: vòng tròn hình đơn vị trên trục; thẻ bên phải có ba dạng: đã nâng (gọn, vàng), đang mở (to, có nút nâng), chưa mở (chìm, ghi giá). */
+/** Chữ của nút: ô chỉ số cơ bản (Máu, Công, Thủ) chỉ cần icon và mức tăng ("+1%"); ô đặc biệt (lương thực, xăng, nhà, giảm giá, hồi máu) ghi cả mức tăng đầy đủ và tên ô để hiểu là gì. Hình đơn vị đã nằm trên trục cây. */
+function nodeText(s: Slot): { amount: string; note: string } {
+  const basic = ['mau', 'cong', 'thu'].includes(s.id.split(':')[0]);
+  return basic ? { amount: s.per.split(' ')[0], note: '' } : { amount: s.per, note: s.name };
+}
+
+/** Một nút: vòng tròn hình đơn vị trên trục; thẻ bên phải chỉ có icon chỉ số, mức tăng, số sao cần. Ba dạng: đã nâng (tick), đang mở (viền cam, nút nâng), chưa mở (chìm). */
 function nodeRow(l: LobbyScene, nd: TreeNode, i: number, y: number, rowH: number, state: RowState, ups: Ups, stars: number, flash: string) {
-  const s = nd.slot, x = CARD_X, w = W - 24 - x, cy = y + rowH / 2, k = ((nd.level - 1) % 5) + 1, bac = nd.level > 5 ? 'II' : 'I';
+  const s = nd.slot, x = CARD_X, w = W - 24 - x, cy = y + rowH / 2, h = rowH - 14, top = y + 7;
   const [uname, isUnit] = GROUP_ICON[s.group], look = slotLook(s.id), rx = x + w - 18, mono = { fontFamily: MONO };
+  const { amount, note } = nodeText(s), cost = upgradeCost(nd.level);
   // hình đơn vị trên trục
-  const isz = state === 'cur' ? 58 : 42;
+  const isz = state === 'cur' ? 56 : 42;
   if (isUnit) { const im = l.unitImage(uname, SPINE_X, cy, isz); if (state === 'lock') im.setAlpha(0.35); l.layer.add(im); }
   else { const im = ico(l, uname, SPINE_X, cy, isz * 0.7); if (state === 'lock') im?.setAlpha(0.4); }
   if (state === 'lock') { l.layer.add(l.add.circle(SPINE_X + 20, cy + 20, 12, 0xfffaf0).setStrokeStyle(2, 0xd9cdb6)); ico(l, 'lock', SPINE_X + 20, cy + 20, 16); }
   else if (state === 'done') { l.layer.add(l.add.circle(SPINE_X + 20, cy + 20, 12, 0x1a7f37).setStrokeStyle(2, 0xffffff)); T(l, SPINE_X + 20, cy + 20, '✓', 15, '#ffffff', true).setOrigin(0.5); }
   if (nd.level > 5) { l.layer.add(l.add.circle(SPINE_X - 22, cy - 22, 11, SC.orange).setStrokeStyle(2, 0xffffff)); T(l, SPINE_X - 22, cy - 22, 'II', 12, '#ffffff', true, mono).setOrigin(0.5); }
-  const sub = `Bậc ${bac} · lần ${k}/5 · ${s.per}`;
-
-  if (state === 'done') {
-    const h = rowH - 16, hit = flash === s.id && (ups[s.id] ?? 0) === nd.level;
-    sbox(l, x, y + 8, w, h, 18, SC.card, hit ? 0xd97706 : SC.line, hit ? 3 : 2, 0, 0);
-    fit(T(l, x + 20, cy - 24, s.name, 22, INK_S, true), w - 100);
-    fit(T(l, x + 20, cy + 4, sub, 18, SCS.mute, false, mono), w - 100);
-    T(l, rx, cy, '✓', 28, SCS.pos, true).setOrigin(1, 0.5);
+  // thẻ: icon chỉ số | mức tăng (và tên nếu đặc biệt) | bên phải
+  const ib = Math.min(60, h - 16), ix = x + 14, iy = cy - ib / 2, tx = ix + ib + 16;
+  const dim = state === 'lock', hit = state === 'done' && flash === s.id && (ups[s.id] ?? 0) === nd.level;
+  if (dim) sbox(l, x, top, w, h, 18, SC.locked, 0xe4d9c5, 2, 0, 0); // chìm, không bóng đáy
+  else sbox(l, x, top, w, h, 20, SC.card, state === 'cur' ? 0xf59e0b : hit ? 0xd97706 : SC.line, state === 'cur' || hit ? 3 : 2, state === 'cur' ? SC.lip : 0, state === 'cur' ? 4 : 0);
+  sbox(l, ix, iy, ib, ib, 14, dim ? 0xeae2d2 : look.bg, dim ? 0xeae2d2 : look.bg, 0, 0, 0);
+  ico(l, look.icon, ix + ib / 2, iy + ib / 2, ib * 0.62)?.setAlpha(dim ? 0.4 : 1);
+  const maxW = (state === 'cur' ? rx - 120 - 14 : rx - 80) - tx;
+  fit(T(l, tx, note ? cy - 30 : cy - 18, amount, note ? 28 : 32, dim ? SCS.sub : state === 'cur' ? SCS.neg : INK_S, true, mono), maxW);
+  if (note) fit(T(l, tx, cy + 8, note, 20, SCS.mute), maxW);
+  if (state === 'done') { T(l, rx, cy, '✓', 28, SCS.pos, true).setOrigin(1, 0.5); return; }
+  if (state === 'lock') {
+    const why = nodeLock(i, ups);
+    ico(l, 'star', rx - 46, cy, 24)?.setAlpha(0.4);
+    T(l, rx - 28, cy, String(cost), 26, SCS.off, true, mono).setOrigin(0, 0.5);
+    l.hit({ x, y: top, w, h }, 'sao-nut-' + i, () => l.say(`${s.name} lần ${nd.level}: ${why}.`));
     return;
   }
-  if (state === 'lock') { // nền chìm, không bóng đáy
-    const h = rowH - 16, why = nodeLock(i, ups), cost = upgradeCost(nd.level);
-    sbox(l, x, y + 8, w, h, 18, SC.locked, 0xe4d9c5, 2, 0, 0);
-    fit(T(l, x + 20, cy - 24, s.name, 22, SCS.sub, true), w - 150);
-    fit(T(l, x + 20, cy + 4, sub, 18, SCS.mute, false, mono), w - 150);
-    ico(l, 'star', rx - 40, cy, 24)?.setAlpha(0.4);
-    T(l, rx - 22, cy, String(cost), 24, SCS.off, true, mono).setOrigin(0, 0.5);
-    l.hit({ x, y: y + 8, w, h }, 'sao-nut-' + i, () => l.say(`${s.name} lần ${nd.level}: ${why}.`));
-    return;
-  }
-  // đang mở: thẻ to, chỉ số hiện tại → kế, 5 chấm của bậc, nút nâng
-  const h = rowH - 16, top = y + 8, ib = 60, ix = x + 16, iy = cy - ib / 2, tx = ix + ib + 14, bw = u(74);
-  sbox(l, x, top, w, h, 20, SC.card, 0xf59e0b, 3, SC.lip, 4);
-  sbox(l, ix, iy, ib, ib, 14, look.bg, look.bg, 0, 0, 0);
-  ico(l, look.icon, ix + ib / 2, iy + ib / 2, ib * 0.62);
-  fit(T(l, tx, cy - 54, s.name, 26, INK_S, true), rx - bw - 14 - tx);
-  const total = ups[s.id] ?? 0;
-  const a = T(l, tx, cy - 16, total ? s.value(total) : '0', 21, SCS.pos, true, mono);
-  const b = T(l, tx + a.width + 6, cy - 16, '→', 21, SCS.mute, true, mono);
-  T(l, tx + a.width + 6 + b.width + 6, cy - 16, s.value(total + 1), 21, SCS.neg, true, mono);
-  T(l, tx, cy + 16, `Bậc ${bac} · lần ${k}/5`, 19, SCS.mute);
-  for (let j = 0; j < 5; j++) l.layer.add(l.add.graphics().fillStyle(j < k - 1 ? (nd.level > 5 ? SC.orange : SC.gold3) : SC.dim, 1).fillRoundedRect(tx + 168 + j * 27, cy + 22, 22, 12, 5));
-  T(l, tx, cy + 44, s.per, 18, SCS.mute);
-  const c = canUpgrade(s, ups, stars), bh = Math.min(u(44) + 6, h - 16), bx = rx - bw, by = cy - bh / 2, cost = c.cost || upgradeCost(nd.level);
+  // đang mở: nút giá, vàng khi đủ sao, xám kem khi thiếu
+  const c = canUpgrade(s, ups, stars), bw = 118, bh = Math.min(72, h - 18), bx = rx - bw, by = cy - bh / 2;
   if (c.ok) { sbox(l, bx, by, bw, bh, 18, SC.gold3, SC.goldLine, 3, SC.goldLip, 5); grad(l, bx + 3, by + 3, bw - 6, bh - 6, 15, '#fde047', '#f59e0b', 'v'); }
   else sbox(l, bx, by, bw, bh, 18, 0xf2eadf, 0xddd1bc, 2, 0, 0);
-  const si = ico(l, 'star', bx + bw / 2 - 22, by + bh / 2 - 12, 26);
+  const si = ico(l, 'star', bx + 36, by + bh / 2, 32);
   if (!c.ok) si?.setAlpha(0.45);
-  T(l, bx + bw / 2 - 6, by + bh / 2 - 12, String(cost), 26, c.ok ? INK_S : SCS.off, true, mono).setOrigin(0, 0.5);
-  T(l, bx + bw / 2, by + bh / 2 + 17, c.ok ? 'Nâng cấp' : 'Thiếu sao', 19, c.ok ? INK_S : SCS.off, true).setOrigin(0.5);
+  T(l, bx + 60, by + bh / 2, String(cost), 32, c.ok ? INK_S : SCS.off, true, mono).setOrigin(0, 0.5);
   l.hit({ x: bx, y: by, w: bw, h: bh }, 'sao-' + s.id, () => {
     const now = loadUps(), cc = canUpgrade(s, now, totalStars());
     if (!cc.ok) return l.say(cc.why);
