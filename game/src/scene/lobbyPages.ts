@@ -6,7 +6,7 @@ import { RULES, SIDE_NAME, SPECIES, Side, Species, TERRAIN, applyBoost } from '.
 import { STAGES, boostNow, levelCapNow, reachRegion, totalStars, wonSet } from '../core/maps';
 import { LEVEL_MAX, LEVEL_PRICE, PROMOTE_AT, bonusAt, canLevel, levelOf, levelUp, loadLevels, loadSeeds } from '../core/hatgiong';
 import { counterPct } from '../core/rules';
-import { CARRY_AT, GROUPS, MAX_LEVEL, SKILLS, SLOTS, Slot, Ups, canUpgrade, capOf, carriedSkills, carrySlots, toggleCarry, loadUps, pocketOf, progress, rewardsAt, saveUps, spentOf, upgradeCost } from '../core/chihuy';
+import { CARRY_AT, GROUPS, MAX_LEVEL, SKILLS, SLOTS, Slot, Ups, TREE, TREE_NEED, TreeNode, canUpgrade, nodeCount, nodeLock, carriedSkills, carrySlots, toggleCarry, loadUps, pocketOf, progress, rewardsAt, saveUps, spentOf, upgradeCost } from '../core/chihuy';
 import type { LobbyScene } from './LobbyScene';
 
 export type Page = 'di' | 'bay-thu' | 'nhiem-vu' | 'shop';
@@ -178,7 +178,7 @@ function bayThuHead(l: LobbyScene) {
   seg(l, 24, 114, W - 48, 78, [
     ['Đội nhà', 'bt-loai', l.bt.view === 'loai', () => { l.bt.view = 'loai'; l.bt.scroll = 0; l.draw(); }, 'home'],
     ['Ngoài vườn', 'bt-dich', l.bt.view === 'dich', () => { l.bt.view = 'dich'; l.bt.scroll = 0; l.draw(); }, 'leaf'],
-    ['Bảng sao', 'bt-sao', l.bt.view === 'sao', () => { l.bt.view = 'sao'; l.draw(); }, 'star-o'],
+    ['Bảng sao', 'bt-sao', l.bt.view === 'sao', () => { l.bt.view = 'sao'; l.bt.auto = true; l.draw(); }, 'star-o'],
   ], 24);
 }
 
@@ -559,17 +559,23 @@ function groupStat(group: string, ups: Ups, stars: number, lv: number): { done: 
   return { done: rows.reduce((t, s) => t + (ups[s.id] ?? 0), 0), max: rows.reduce((t, s) => t + s.max, 0), ok: rows.some(s => canUpgrade(s, ups, stars).ok) };
 }
 
-/** Bố cục Bảng sao (D-274, thay D-273): màn chính là danh sách đơn vị; chạm một đơn vị mới ra bảng nâng cấp riêng của nó, có nút quay lại. Thêm binh chủng thì danh sách dài ra và cuộn dọc. */
+/** Bảng sao dạng cây (D-275, thay D-274): một cây dài đi từ dưới lên, mỗi nút là một tính năng dùng sao để nâng (Bậc I hoặc II của một ô). Nút trên chỉ mở khi nút ngay dưới đã nâng đủ TREE_NEED lần. Cuộn dọc; vào bảng thì tự cuộn tới nút đang nâng dở. */
 const HERO_H = 162; // thẻ cấp chỉ huy: phần trên 116 + dải chân thẻ 46
-const ROW = { h: 116, gap: 12 };
-const BOARD_TOP = 206; // phần đứng yên phía trên (đầu trang, thanh chọn hoặc hàng quay lại) kết thúc ở đây
+const NODE_H = 148; // mỗi nút chiếm một dòng cao thế này
+const CARD = { x: 124, h: 128 }; // thẻ của nút nằm bên phải trục cây
+const SPINE_X = 68;
+const TOGGLE_Y = 392;
+const VIEW_TOP = TOGGLE_Y + 64 + 14; // phần đứng yên phía trên (đầu trang, thẻ cấp, nút chuyển Cây | Kỹ năng) kết thúc ở đây
 
-/** Bảng sao (D-084, D-085, D-087, D-088, D-091, D-234; giao diện D-272, bố cục D-274). */
+/** Cắt chữ vừa chỗ bằng cách thu nhỏ khi dài quá. */
+const fit = (t: Phaser.GameObjects.Text, maxW: number) => { if (t.width > maxW) t.setScale(maxW / t.width); return t; };
+
+/** Bảng sao (D-084, D-085, D-087, D-088, D-091, D-234; giao diện D-272, cây D-275). */
 function drawStarBoard(l: LobbyScene) {
   const stars = totalStars(), ups = loadUps(), pr = progress(stars), lv = pr.level, open = boardOpen();
   const flash = l.bt.flash; l.bt.flash = '';
   const real = l.layer, HERO_Y = 214, heroEnd = HERO_Y + HERO_H + 5;
-  if (!open) { // trước màn 3: chỉ thẻ cấp và lời giải thích, không có danh sách đơn vị
+  if (!open) { // trước màn 3: chỉ thẻ cấp và lời giải thích, không có cây
     bayThuHead(l);
     drawHero(l, HERO_Y, stars, pr, lv);
     const y = heroEnd + 22;
@@ -580,87 +586,117 @@ function drawStarBoard(l: LobbyScene) {
     if (l.bt.road) drawRoad(l, heroEnd + 8, lv);
     return;
   }
-  const tabs: string[] = [...GROUPS, 'Kỹ năng'];
-  const g = tabs.includes(l.bt.sub) ? l.bt.sub : ''; // '' là màn danh sách đơn vị
+  const skills = l.bt.sub === 'Kỹ năng';
   const barH = 76, barY = H - TABBAR_H - barH - 6, spent = spentOf(ups);
+  const viewBottom = skills ? H - TABBAR_H : barY - 6, viewH = viewBottom - VIEW_TOP;
+  const N = TREE.length, top0 = VIEW_TOP + 40; // nút cuối (đỉnh cây) nằm trên cùng
+  const rowTop = (i: number) => top0 + (N - 1 - i) * NODE_H;
   const box = l.add.container(0, 0), before = new Set(Object.keys(l.rects));
   l.layer = box;
-  let y: number, showBar = true;
-  if (!g) {
-    drawHero(l, HERO_Y, stars, pr, lv);
-    y = heroEnd + 24;
-    T(l, 28, y, 'Chọn đơn vị để nâng cấp', 28, INK_S, true);
-    T(l, W - 28, y + 6, 'Kiếm thêm ★ từ màn chơi', 19, SCS.mute, false, { fontFamily: MONO }).setOrigin(1, 0);
-    y += 52;
-    const sections: [string, string[]][] = [['Quân', tabs.slice(0, GROUPS.length - 2)], ['Hậu cần', tabs.slice(GROUPS.length - 2, GROUPS.length)], ['Kỹ năng', ['Kỹ năng']]];
-    for (const [title, keys] of sections) {
-      if (title !== 'Kỹ năng') { T(l, 30, y, title, 21, SCS.mute, true); y += 34; }
-      for (const k of keys) { unitRow(l, k, y, groupStat(k, ups, stars, lv)); y += ROW.h + ROW.gap; }
-      y += 8;
-    }
-  } else {
-    y = BOARD_TOP + 10;
-    if (g === 'Kỹ năng') { drawSkills(l, y, lv); y += 420; showBar = false; }
-    else {
-      const rows = SLOTS.filter(s => s.group === g), rh = 136; // thẻ cao 120, cách nhau 16
-      rows.forEach((s, i) => slotCard(l, s, y + i * rh, rh - 16, ups, stars, lv, flash === s.id));
-      y += rows.length * rh;
-    }
-  }
+  let contentEnd: number;
+  if (skills) { drawSkills(l, VIEW_TOP + 10, lv); contentEnd = VIEW_TOP + 10 + 420; }
+  else { drawTree(l, ups, stars, rowTop, top0, flash); contentEnd = rowTop(0) + NODE_H + 60; }
   l.layer = real; real.add(box);
-  const viewBottom = showBar ? barY - 6 : H - TABBAR_H;
   if (l.bt.road) l.bt.scroll = 0;
-  l.scrollBox = box; l.scrollMax = l.bt.road ? 0 : Math.max(0, y + 8 - viewBottom);
-  l.scrollView = { top: BOARD_TOP, bottom: viewBottom };
+  l.scrollMax = l.bt.road ? 0 : Math.max(0, contentEnd - viewBottom);
+  if (!skills && l.bt.auto) { // vào bảng: cuộn tới nút thấp nhất chưa nâng đủ, đặt ở khoảng 70% chiều cao khung nhìn
+    const f = TREE.findIndex(nd => nodeCount(nd, ups) < 5), at = f < 0 ? N - 1 : f;
+    l.bt.scroll = rowTop(at) + NODE_H / 2 - (VIEW_TOP + viewH * 0.7);
+    l.bt.auto = false;
+  }
+  l.scrollBox = box;
+  l.scrollView = { top: VIEW_TOP, bottom: viewBottom };
   l.scrollRects = {};
   for (const k of Object.keys(l.rects)) if (!before.has(k)) l.scrollRects[k] = { ...l.rects[k] };
   l.scrollTo(l.bt.scroll);
 
-  // ---- che phần nội dung tràn lên trên và xuống thanh Đặt lại (nền phẳng), rồi vẽ phần đứng yên đè lên
-  real.add(l.add.rectangle(0, -60, W, BOARD_TOP + 60, SC.canvas).setOrigin(0).setInteractive());
-  if (showBar) real.add(l.add.rectangle(0, viewBottom, W, H - TABBAR_H - viewBottom, SC.canvas).setOrigin(0).setInteractive());
-  if (!g) bayThuHead(l); else drawDetailHead(l, g, groupStat(g, ups, stars, lv));
-  if (showBar) drawResetBar(l, barY, barH, spent);
-  if (l.bt.road && !g) drawRoad(l, heroEnd + 8, lv);
+  // ---- che phần cây tràn lên trên và xuống thanh Đặt lại (nền phẳng), rồi vẽ phần đứng yên đè lên
+  real.add(l.add.rectangle(0, -60, W, VIEW_TOP + 60, SC.canvas).setOrigin(0).setInteractive());
+  if (!skills) real.add(l.add.rectangle(0, viewBottom, W, H - TABBAR_H - viewBottom, SC.canvas).setOrigin(0).setInteractive());
+  bayThuHead(l);
+  drawHero(l, HERO_Y, stars, pr, lv);
+  const st = groupStat('Kỹ năng', ups, stars, lv);
+  seg(l, 24, TOGGLE_Y, W - 48, 64, [
+    ['Cây nâng cấp', 'sao-cay', !skills, () => { l.bt.sub = ''; l.bt.auto = true; l.bt.road = false; l.draw(); }],
+    [`Kỹ năng ${st.done}/${st.max}`, 'sao-ky-nang', skills, () => { l.bt.sub = 'Kỹ năng'; l.bt.scroll = 0; l.bt.road = false; l.draw(); }],
+  ], 22);
+  if (!skills) drawResetBar(l, barY, barH, spent);
+  if (l.bt.road) drawRoad(l, heroEnd + 8, lv);
 }
 
-/** Một dòng đơn vị ở danh sách: hình đại diện, tên, thanh đã nâng, chấm "Nâng được" khi còn ô nâng được ngay, mũi tên vào bảng riêng. */
-function unitRow(l: LobbyScene, k: string, y: number, s: { done: number; max: number; ok: boolean }) {
-  const x = 24, w = W - 48, h = ROW.h, [name, isUnit, soft] = GROUP_ICON[k];
-  sbox(l, x, y, w, h, 22, SC.card, 0xe4d8c3, 2, SC.lip, 4);
-  const isz = 84, cx = x + 20 + isz / 2, cy = y + h / 2;
-  if (soft) { sbox(l, cx - isz / 2 + 4, cy - isz / 2 + 4, isz - 8, isz - 8, 18, soft, soft, 0, 0, 0); ico(l, name, cx, cy, isz * 0.5); }
-  else if (isUnit) l.layer.add(l.unitImage(name, cx, cy, isz));
-  else ico(l, name, cx, cy, isz);
-  const tx = x + 20 + isz + 22;
-  T(l, tx, y + 18, k, 30, INK_S, true);
-  const bw = 250, by = y + 68, bh = 16, frac = s.max ? Math.min(1, s.done / s.max) : 0;
-  sbox(l, tx, by, bw, bh, bh / 2, SC.muted, 0xdfd2bc, 2, 0, 0);
-  if (frac > 0) grad(l, tx + 2, by + 2, Math.max(bh - 4, (bw - 4) * frac), bh - 4, (bh - 4) / 2, '#f59e0b', '#fde047', 'h');
-  T(l, tx + bw + 14, by + bh / 2, k === 'Kỹ năng' ? `mang ${s.done}/${s.max}` : `${s.done}/${s.max}`, 20, SCS.mute, false, { fontFamily: MONO }).setOrigin(0, 0.5);
-  if (s.ok) { // còn ô nâng được ngay
-    const pw = 136, ph = 40, px = x + w - 52 - pw, py = cy - ph / 2;
-    sbox(l, px, py, pw, ph, ph / 2, 0xfef3c7, 0xf59e0b, 2, 0, 0);
-    T(l, px + pw / 2, cy, 'Nâng được', 20, '#9a3412', true).setOrigin(0.5);
+/** Vẽ cây: trục dọc nối các nút, mỗi nút một vòng tròn hình đơn vị trên trục và một thẻ bên phải. Đoạn trục vàng là đã mở lối lên. */
+function drawTree(l: LobbyScene, ups: Ups, stars: number, rowTop: (i: number) => number, top0: number, flash: string) {
+  const N = TREE.length, cyOf = (i: number) => rowTop(i) + CARD.h / 2;
+  T(l, SPINE_X, top0 - 28, 'Đỉnh cây', 19, SCS.mute, true, { fontFamily: MONO }).setOrigin(0.5, 0.5);
+  const g = l.add.graphics();
+  for (let i = 0; i < N; i++) {
+    const y1 = i + 1 < N ? cyOf(i + 1) : top0 - 14, y2 = i === 0 ? cyOf(0) + NODE_H / 2 + 6 : cyOf(i);
+    g.fillStyle(nodeCount(TREE[i], ups) >= TREE_NEED ? 0xfbbf24 : 0xe2d6bf, 1).fillRoundedRect(SPINE_X - 5, y1, 10, y2 - y1 + 1, 5);
   }
-  chevron(l, x + w - 30, cy, 'right', 0x8b7a68);
-  l.hit({ x, y, w, h }, 'sao-the-' + k, () => { l.bt.sub = k; l.bt.reset = false; l.bt.road = false; l.bt.scroll = 0; l.draw(); });
+  l.layer.add(g);
+  T(l, SPINE_X, cyOf(0) + NODE_H / 2 + 14, 'Khởi đầu', 19, SCS.mute, true, { fontFamily: MONO }).setOrigin(0.5, 0);
+  TREE.forEach((nd, i) => nodeCard(l, nd, i, rowTop(i), ups, stars, flash === nd.slot.id));
 }
 
-/** Đầu trang bảng nâng cấp của một đơn vị: tên trang và số liệu như mọi trang Bầy thú, rồi hàng quay lại, hình đại diện, tên, số đã nâng. */
-function drawDetailHead(l: LobbyScene, g: string, st: { done: number; max: number }) {
-  header(l, 'Bầy thú');
-  bayThuTop(l);
-  const [name, isUnit, soft] = GROUP_ICON[g], y = 118, h = 78;
-  sbox(l, 24, y, h, h, 22, SC.card, 0xe4d8c3, 2, SC.lip, 4);
-  chevron(l, 24 + h / 2 - 2, y + h / 2, 'left', 0x6e5d4f, 9);
-  l.hit({ x: 24, y, w: h, h }, 'sao-quay-lai', () => { l.bt.sub = ''; l.bt.reset = false; l.bt.scroll = 0; l.draw(); });
-  const cx = 24 + h + 22 + 34, cy = y + h / 2;
-  if (soft) { sbox(l, cx - 30, cy - 30, 60, 60, 16, soft, soft, 0, 0, 0); ico(l, name, cx, cy, 36); }
-  else if (isUnit) l.layer.add(l.unitImage(name, cx, cy, 72));
-  else ico(l, name, cx, cy, 60);
-  T(l, cx + 52, y + 6, g, 34, INK_S, true);
-  T(l, cx + 52, y + 50, g === 'Kỹ năng' ? `mang ${st.done}/${st.max}` : `${st.done}/${st.max} đã nâng`, 21, SCS.mute, false, { fontFamily: MONO });
+/** Một nút: vòng tròn trên trục (đã nâng đủ là vàng có dấu tick, đang mở viền vàng, chưa mở xám mờ có khoá) và thẻ nâng cấp bên phải. */
+function nodeCard(l: LobbyScene, nd: TreeNode, i: number, y: number, ups: Ups, stars: number, flash: boolean) {
+  const s = nd.slot, n = nodeCount(nd, ups), done = n >= 5, why = nodeLock(i, ups), locked = !!why;
+  const x = CARD.x, h = CARD.h, w = W - 24 - x, cy = y + h / 2;
+  // vòng tròn trên trục
+  const R = 38, circle = l.add.graphics();
+  if (done) circle.fillStyle(SC.goldLine, 1).fillCircle(SPINE_X, cy, R + 3).fillStyle(0xfbbf24, 1).fillCircle(SPINE_X, cy, R);
+  else if (locked) circle.fillStyle(0xd9cdb6, 1).fillCircle(SPINE_X, cy, R + 2).fillStyle(0xeae2d2, 1).fillCircle(SPINE_X, cy, R - 1);
+  else circle.fillStyle(0xf59e0b, 1).fillCircle(SPINE_X, cy, R + 3).fillStyle(SC.card, 1).fillCircle(SPINE_X, cy, R - 1);
+  l.layer.add(circle);
+  const [uname, isUnit] = GROUP_ICON[s.group];
+  if (isUnit) { const im = l.unitImage(uname, SPINE_X, cy, 60); if (locked) im.setAlpha(0.35); l.layer.add(im); }
+  else { const im = ico(l, uname, SPINE_X, cy, 40); if (locked) im?.setAlpha(0.4); }
+  if (locked) { l.layer.add(l.add.circle(SPINE_X + 26, cy + 26, 15, 0xfffaf0).setStrokeStyle(2, 0xd9cdb6)); ico(l, 'lock', SPINE_X + 26, cy + 26, 20); }
+  else if (done) { l.layer.add(l.add.circle(SPINE_X + 26, cy + 26, 15, 0x1a7f37).setStrokeStyle(2, 0xffffff)); T(l, SPINE_X + 26, cy + 26, '✓', 19, '#ffffff', true).setOrigin(0.5); }
+  if (nd.tier === 2) { l.layer.add(l.add.circle(SPINE_X - 27, cy - 27, 14, SC.orange).setStrokeStyle(2, 0xffffff)); T(l, SPINE_X - 27, cy - 27, 'II', 15, '#ffffff', true, { fontFamily: MONO }).setOrigin(0.5); }
+
+  const ib = 60, ix = x + 16, iy = cy - ib / 2, tx = ix + ib + 14, rx = x + w - 18, look = slotLook(s.id);
+  const name = s.name + (nd.tier === 2 ? ' II' : '');
+  if (locked) { // nền chìm, không bóng đáy
+    sbox(l, x, y, w, h, 20, SC.locked, 0xe4d9c5, 2, 0, 0);
+    sbox(l, ix, iy, ib, ib, 14, 0xeae2d2, 0xeae2d2, 0, 0, 0);
+    ico(l, look.icon, ix + ib / 2, iy + ib / 2, ib * 0.55)?.setAlpha(0.4);
+    fit(T(l, tx, cy - 40, name, 25, SCS.sub, true), w - (tx - x) - 18);
+    ico(l, 'lock', tx + 11, cy + 14, 22);
+    T(l, tx + 30, cy + 2, why, 20, SCS.mute, false, { wordWrap: { width: w - (tx - x) - 50 } });
+    l.hit({ x, y, w, h }, 'sao-nut-' + i, () => l.say(`${name}: ${why}.`));
+    return;
+  }
+  sbox(l, x, y, w, h, 20, SC.card, flash ? 0xd97706 : SC.line, flash ? 3 : 2, SC.lip, 4);
+  sbox(l, ix, iy, ib, ib, 14, look.bg, look.bg, 0, 0, 0);
+  ico(l, look.icon, ix + ib / 2, iy + ib / 2, ib * 0.62);
+  const bw = u(74), nameMax = (done ? rx - 70 : rx - bw - 14) - tx;
+  fit(T(l, tx, cy - 52, name, 25, INK_S, true), nameMax);
+  const total = ups[s.id] ?? 0, can = !done, mono = { fontFamily: MONO };
+  const a = T(l, tx, cy - 14, total ? s.value(total) : '0', 21, SCS.pos, true, mono);
+  let sx = tx + a.width;
+  if (can) {
+    const b = T(l, sx + 6, cy - 14, '→', 21, SCS.mute, true, mono); sx += 6 + b.width + 6;
+    const d = T(l, sx, cy - 14, s.value(total + 1), 21, SCS.neg, true, mono); sx += d.width;
+  }
+  T(l, tx, cy + 18, `Bậc ${nd.tier === 2 ? 'II' : 'I'} · ${n}/5`, 19, SCS.mute);
+  const pw = 30, pg = 6;
+  for (let k = 0; k < 5; k++) l.layer.add(l.add.graphics().fillStyle(k < n ? (nd.tier === 2 ? SC.orange : SC.gold3) : SC.dim, 1).fillRoundedRect(tx + 110 + k * (pw + pg), cy + 22, pw, 12, 5));
+  if (done) { T(l, rx, cy, '✓ đủ', 25, SCS.pos, true).setOrigin(1, 0.5); return; }
+  // nút nâng cấp (vàng, bóng đáy) hoặc thiếu sao (xám kem)
+  const c = canUpgrade(s, ups, stars), bh = Math.min(u(44) + 6, h - 16), bx = rx - bw, by = cy - bh / 2, cost = c.cost || upgradeCost(total + 1);
+  if (c.ok) { sbox(l, bx, by, bw, bh, 18, SC.gold3, SC.goldLine, 3, SC.goldLip, 5); grad(l, bx + 3, by + 3, bw - 6, bh - 6, 15, '#fde047', '#f59e0b', 'v'); }
+  else sbox(l, bx, by, bw, bh, 18, 0xf2eadf, 0xddd1bc, 2, 0, 0);
+  const si = ico(l, 'star', bx + bw / 2 - 22, by + bh / 2 - 12, 26);
+  if (!c.ok) si?.setAlpha(0.45);
+  T(l, bx + bw / 2 - 6, by + bh / 2 - 12, String(cost), 26, c.ok ? INK_S : SCS.off, true, mono).setOrigin(0, 0.5);
+  T(l, bx + bw / 2, by + bh / 2 + 17, c.ok ? 'Nâng cấp' : 'Thiếu sao', 19, c.ok ? INK_S : SCS.off, true).setOrigin(0.5);
+  l.hit({ x: bx, y: by, w: bw, h: bh }, 'sao-' + s.id, () => {
+    const now = loadUps(), cc = canUpgrade(s, now, totalStars());
+    if (!cc.ok) return l.say(cc.why);
+    now[s.id] = (now[s.id] ?? 0) + 1;
+    saveUps(now); l.bt.reset = false; l.bt.flash = s.id; l.draw();
+  });
 }
 
 /** Thẻ Cấp chỉ huy gọn: khiên cấp, thanh tiến độ đổ màu, dải chân thẻ ghi mốc mở khoá kế tiếp, nút Lộ trình. */
@@ -694,8 +730,9 @@ function drawHero(l: LobbyScene, y: number, stars: number, pr: { level: number; 
   g.fillStyle(0xf0e7d5, 1).fillRect(x + 2, fy, w - 4, 2);
   l.layer.add(g);
   l.layer.add(l.add.star(x + pad + 14, fy + footH / 2, 4, 4.5, 12, SC.gold3));
-  const next = pr.need ? rewardsAt(lv + 1).join(' · ') : '';
-  T(l, x + pad + 40, fy + footH / 2 + 1, next ? `Cấp ${lv + 1} mở: ${next}` : pr.need ? `Cấp ${lv + 1}: chưa có mốc mở` : 'Đã mở hết mọi mốc', 21, INK_S, true, { wordWrap: { width: w - 2 * pad - 84 }, maxLines: 1 }).setOrigin(0, 0.5);
+  let nl = lv + 1; while (nl <= MAX_LEVEL && !rewardsAt(nl).length) nl++; // mốc kế tiếp có quà (kỹ năng, ô mang)
+  const next = nl <= MAX_LEVEL ? rewardsAt(nl).join(' · ') : '';
+  T(l, x + pad + 40, fy + footH / 2 + 1, next ? `Cấp ${nl} mở: ${next}` : 'Đã mở hết mọi mốc', 21, INK_S, true, { wordWrap: { width: w - 2 * pad - 84 }, maxLines: 1 }).setOrigin(0, 0.5);
   chevron(l, x + w - pad - 8, fy + footH / 2, 'right', 0x8b7a68);
   l.hit({ x, y: fy, w, h: footH }, 'sao-lo-trinh-chan', () => { l.bt.road = !l.bt.road; l.draw(); });
 }
@@ -721,85 +758,6 @@ function slotLook(id: string): { icon: string; bg: number } {
   if (k === 'hoi') return { icon: 'heart', bg: 0xfce7f3 };
   if (k === 'xang-dau' || k === 'nguon-xang' || k === 'kho-xang') return { icon: 'fuel', bg: 0xffedd5 };
   return { icon: 'sprout', bg: 0xdcfce7 };
-}
-
-/** Thanh bậc hai cụm [5 đoạn Bậc I] | [5 đoạn Bậc II]; Bậc II mờ khi chưa đủ cấp. */
-function tierBar(l: LobbyScene, x: number, y: number, n: number, max: number, cap: number) {
-  const sw = 26, sg = 5, sh = 12;
-  const cluster = (x0: number, from: number, color: number, dim: boolean) => {
-    for (let i = 0; i < 5; i++) {
-      const on = from + i < n;
-      l.layer.add(l.add.graphics().fillStyle(on ? color : SC.dim, 1).fillRoundedRect(x0 + i * (sw + sg), y, sw, sh, 5).setAlpha(dim && !on ? 0.45 : 1));
-    }
-  };
-  cluster(x, 0, SC.gold3, false);
-  if (max > 5) {
-    const x2 = x + 5 * (sw + sg) + 14;
-    l.layer.add(l.add.rectangle(x2 - 14 - sg / 2 + 7, y + sh / 2, 3, sh + 8, 0xcdbf9f));
-    cluster(x2, 5, SC.orange, cap < 10);
-  }
-  return 5 * (sw + sg) + (max > 5 ? 14 + 5 * (sw + sg) : 0) - sg;
-}
-
-/** Một thẻ nâng cấp, ba trạng thái: mở và nâng được, chạm trần Bậc I, chưa mở khoá. */
-function slotCard(l: LobbyScene, s: Slot, y: number, h: number, ups: Ups, stars: number, lv: number, flash: boolean) {
-  const n = ups[s.id] ?? 0, cap = capOf(s, lv), c = canUpgrade(s, ups, stars), x = 24, w = W - 48, locked = cap === 0;
-  const ib = Math.min(u(44), h - 24), ix = x + 18, iy = y + (h - ib) / 2, tx = ix + ib + 16;
-  const look = slotLook(s.id), midY = y + h / 2;
-  if (locked) { // C: nền chìm, không bóng đáy để lùi mắt về sau
-    sbox(l, x, y, w, h, 20, SC.locked, 0xe4d9c5, 2, 0, 0);
-    sbox(l, ix, iy, ib, ib, 14, 0xeae2d2, 0xeae2d2, 0, 0, 0);
-    ico(l, 'lock', ix + ib / 2, iy + ib / 2, ib * 0.62);
-    T(l, tx, y + h / 2 - 28, s.name, 25, SCS.sub, true);
-    T(l, tx, y + h / 2 + 6, s.per, 21, SCS.mute);
-    const lt = T(l, x + w - 22, midY - 18, `Cấp ${s.open1}`, 25, SCS.sub, true, { fontFamily: MONO }).setOrigin(1, 0.5);
-    ico(l, 'lock', lt.x - lt.width - 18, midY - 18, 26);
-    T(l, x + w - 22, midY + 14, 'để mở khoá', 20, SCS.mute).setOrigin(1, 0.5);
-    l.hit({ x, y, w, h }, 'sao-' + s.id, () => l.say(`${s.name}: mở ở cấp ${s.open1}.`));
-    return;
-  }
-  sbox(l, x, y, w, h, 20, SC.card, flash ? 0xd97706 : SC.line, flash ? 3 : 2, SC.lip, 4);
-  sbox(l, ix, iy, ib, ib, 14, look.bg, look.bg, 0, 0, 0);
-  ico(l, look.icon, ix + ib / 2, iy + ib / 2, ib * 0.62);
-  const tight = h < 96, top = y + (tight ? 5 : Math.max(8, (h - 78) / 2)), g1 = tight ? 27 : 32, g2 = tight ? 54 : 66; // thẻ thấp (màn hình ngắn): xếp sát hơn
-  T(l, tx, top, s.name, 25, INK_S, true);
-  // dòng chỉ số: hiện tại → bậc kế
-  const cur = n ? s.value(n) : '0', can = n < cap, tier2 = n > 5 || (n === 5 && can), tier = tier2 ? 'II' : 'I', inTier = tier2 ? n - 5 : n;
-  const mono = { fontFamily: MONO };
-  const a = T(l, tx, top + g1, cur, 21, SCS.pos, true, mono);
-  let sx = tx + a.width;
-  if (can) {
-    const b = T(l, sx + 6, top + g1, '→', 21, SCS.mute, true, mono); sx += 6 + b.width + 6;
-    const d = T(l, sx, top + g1, s.value(n + 1), 21, SCS.neg, true, mono); sx += d.width;
-  }
-  T(l, sx + 12, top + g1 + 1, n >= s.max ? 'Bậc đủ' : `Bậc ${tier} · ${inTier}/5`, 19, SCS.mute);
-  tierBar(l, tx, top + g2, n, s.max, cap);
-  // phải
-  const rx = x + w - 18;
-  if (n >= s.max) { T(l, rx, midY, '✓ đủ', 25, SCS.pos, true).setOrigin(1, 0.5); return; }
-  if (n >= cap) { // B: chạm trần Bậc I, khối khoá mềm
-    const bw = 150, bh = Math.min(u(44), h - 20), bx = rx - bw, by = midY - bh / 2;
-    sbox(l, bx, by, bw, bh, 16, 0xf4ece0, 0xe4d9c5, 2, 0, 0);
-    ico(l, 'lock', bx + 24, by + bh / 2, 28);
-    T(l, bx + 44, by + bh / 2 - 12, `Cấp ${s.open2}`, 23, SCS.sub, true, mono).setOrigin(0, 0.5);
-    T(l, bx + 44, by + bh / 2 + 14, 'mở Bậc II', 19, SCS.mute).setOrigin(0, 0.5);
-    l.hit({ x, y, w, h }, 'sao-' + s.id, () => l.say(`${s.name}: Bậc II mở ở cấp ${s.open2}.`));
-    return;
-  }
-  // A: nút nâng cấp (vàng, bóng đáy) hoặc thiếu sao (xám kem)
-  const bw = u(74), bh = Math.min(u(44) + 6, h - 16), bx = rx - bw, by = midY - bh / 2, cost = c.cost || upgradeCost(n + 1);
-  if (c.ok) { sbox(l, bx, by, bw, bh, 18, SC.gold3, SC.goldLine, 3, SC.goldLip, 5); grad(l, bx + 3, by + 3, bw - 6, bh - 6, 15, '#fde047', '#f59e0b', 'v'); }
-  else sbox(l, bx, by, bw, bh, 18, 0xf2eadf, 0xddd1bc, 2, 0, 0);
-  const si = ico(l, 'star', bx + bw / 2 - 22, by + bh / 2 - 12, 26);
-  if (!c.ok) si?.setAlpha(0.45);
-  T(l, bx + bw / 2 - 6, by + bh / 2 - 12, String(cost), 26, c.ok ? INK_S : SCS.off, true, mono).setOrigin(0, 0.5);
-  T(l, bx + bw / 2, by + bh / 2 + 17, c.ok ? 'Nâng cấp' : 'Thiếu sao', 19, c.ok ? INK_S : SCS.off, true).setOrigin(0.5);
-  l.hit({ x: bx, y: by, w: bw, h: bh }, 'sao-' + s.id, () => {
-    const now = loadUps(), cc = canUpgrade(s, now, totalStars());
-    if (!cc.ok) return l.say(cc.why);
-    now[s.id] = (now[s.id] ?? 0) + 1;
-    saveUps(now); l.bt.reset = false; l.bt.flash = s.id; l.draw();
-  });
 }
 
 /** Thanh phụ trên thanh tab: đã phân bổ bao nhiêu sao, nút Đặt lại bảng; chạm một lần chuyển sang xác nhận Huỷ | Hoàn X. */

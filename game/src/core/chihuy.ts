@@ -1,5 +1,6 @@
 // Cấp chỉ huy (doc/thiet-ke/nang-cap.md phần 4; D-084, D-085, D-087, D-088, D-091, D-234).
-// Tổng sao đã kiếm cho cấp (tối đa 70); mỗi cấp mở một ô nâng hoặc tầng hai của một ô; sao trong túi (sao đã kiếm trừ sao đã tiêu) dùng để nâng ô.
+// Tổng sao đã kiếm cho cấp (tối đa 70, mở kỹ năng và ô mang); sao trong túi (sao đã kiếm trừ sao đã tiêu) dùng để nâng ô.
+// Các ô nâng xếp thành một cây dài đi từ dưới lên (D-275): nút trên chỉ mở khi nút ngay dưới đã nâng đủ TREE_NEED lần.
 // Kết quả cuối cùng là Boost (phần cộng cho phe Trong nhà) đưa vào ván lúc dựng. Không phụ thuộc Phaser, chạy được bằng test.
 import type { Boost } from './data';
 
@@ -28,14 +29,12 @@ export interface Slot {
   group: Group;
   icon: string;
   name: string;
-  max: 5 | 10; // số lần nâng tối đa; mỗi tầng 5 lần
+  max: 5 | 10; // số lần nâng tối đa; mỗi tầng 5 lần, mỗi tầng là một nút của cây
   per: string; // mỗi lần nâng cộng gì, để hiện
-  open1: number; // cấp mở tầng 1 (lần nâng 1 tới 5)
-  open2: number; // cấp mở tầng 2 (lần nâng 6 tới 10); 0 là ô chỉ có tầng 1
   value: (n: number) => string; // tổng đã cộng sau n lần
   apply: (b: Boost, n: number) => void;
 }
-type Def = Omit<Slot, 'open1' | 'open2' | 'group'> & { group: Group };
+type Def = Slot;
 const pct = (p: number) => (n: number) => `${p < 0 ? '−' : '+'}${Math.round(Math.abs(p) * n * 10) / 10}%`;
 const plus = (u: number, tail = '') => (n: number) => `+${u * n}${tail}`;
 const add = (r: Record<string, number>, k: string, v: number) => { r[k] = (r[k] ?? 0) + v; };
@@ -61,34 +60,52 @@ DEFS.push(
   { id: 'hoi', group: 'Lương thực', icon: '🩹', name: 'Giá hồi máu trên nhà', max: 10, per: '−5% lương thực hồi máu', value: pct(-5), apply: (b, n) => { b.hoi += 0.05 * n; } },
 );
 
-/** Thứ tự mở tầng 1: ô thứ i mở ở cấp i + 1 (27 ô, cấp 1 tới 27). Cấp 1 tới 15 theo D-109, cấp 16 tới 27 là đề xuất (D-234). */
+/** Thứ tự các nút Bậc I của cây, từ dưới lên (27 nút). Cấp 1 tới 15 theo D-109, phần sau là đề xuất (D-234). Đổi thứ tự ở đây là đổi cây. */
 export const ORDER_1 = [
   'mau:Bộ binh', 'cong:Bộ binh', 'lt-dau', 'mau:Xe jeep', 'mau:Xe tăng', 'mau:Trực thăng', 'cong:Trực thăng', 'cong:Xe tăng',
   'nha:nho', 'cong:Xe jeep', 'nguon-xang', 'thu:Bộ binh', 'nha:to', 'gia:Bộ binh', 'kho-xang',
   'xang-dau', 'thu:Xe jeep', 'hoi', 'thu:Xe tăng', 'mau:Máy bay', 'gia:Xe jeep', 'nha:lon', 'thu:Trực thăng', 'gia:Xe tăng', 'thu:Máy bay', 'gia:Trực thăng', 'gia:Máy bay',
 ];
-/** Thứ tự mở tầng 2 của 15 ô nâng 10 lần: ô thứ j mở ở cấp 28 + j (cấp 28 tới 42), theo thứ tự ô đã mở ở tầng 1. */
+/** Thứ tự các nút Bậc II (lần nâng 6 tới 10) của 15 ô nâng 10 lần; nằm trên đỉnh các nút Bậc I. */
 export const ORDER_2 = [
   'mau:Bộ binh', 'cong:Bộ binh', 'lt-dau', 'mau:Xe jeep', 'mau:Xe tăng', 'mau:Trực thăng', 'cong:Trực thăng', 'cong:Xe tăng',
   'nha:nho', 'cong:Xe jeep', 'kho-xang', 'nha:to', 'hoi', 'nha:lon', 'mau:Máy bay',
 ];
-export const TIER2_FROM = 28;
 
-export const SLOTS: Slot[] = ORDER_1.map((id, i) => {
+export const SLOTS: Slot[] = ORDER_1.map(id => {
   const d = DEFS.find(x => x.id === id);
   if (!d) throw new Error('Không có ô ' + id);
-  const j = ORDER_2.indexOf(id);
-  return { ...d, open1: i + 1, open2: j >= 0 ? TIER2_FROM + j : 0 };
+  return d;
 });
 export const slotById = (id: string): Slot | undefined => SLOTS.find(s => s.id === id);
 
+// ---------- cây nâng cấp (D-275) ----------
+/** Số lần nâng ở một nút để mở nút ngay trên nó. Đặt 5 là phải nâng đủ nút dưới mới lên được; đặt 1 là chỉ cần chạm qua. */
+export const TREE_NEED = 3;
+/** Một nút của cây: một tầng (Bậc I hoặc II, mỗi bậc 5 lần nâng) của một ô. */
+export interface TreeNode { slot: Slot; tier: 1 | 2 }
+/** Cả cây, từ nút đầu tiên (dưới cùng) lên đỉnh. */
+export const TREE: TreeNode[] = [
+  ...ORDER_1.map(id => ({ slot: slotById(id)!, tier: 1 as const })),
+  ...ORDER_2.map(id => ({ slot: slotById(id)!, tier: 2 as const })),
+];
+/** Số lần đã nâng trong nút (0 tới 5). */
+export const nodeCount = (nd: TreeNode, ups: Ups): number => Math.max(0, Math.min(5, (ups[nd.slot.id] ?? 0) - (nd.tier - 1) * 5));
+/** Lý do nút i chưa mở; chuỗi rỗng là đang mở. */
+export function nodeLock(i: number, ups: Ups): string {
+  const nd = TREE[i];
+  if (nd.tier === 2 && (ups[nd.slot.id] ?? 0) < 5) return `Nâng ${nd.slot.name} Bậc I đủ 5 lần`;
+  if (i === 0) return '';
+  const prev = TREE[i - 1];
+  return nodeCount(prev, ups) >= TREE_NEED ? '' : `Nâng ${prev.slot.name}${prev.tier === 2 ? ' Bậc II' : ''} ${TREE_NEED} lần`;
+}
+/** Nút kế của ô s khi nâng thêm một lần (theo số lần đã nâng n); không có thì nâng đủ rồi. */
+export const nodeIndexFor = (s: Slot, n: number): number => (n >= s.max ? -1 : TREE.findIndex(t => t.slot === s && t.tier === (n < 5 ? 1 : 2)));
+
 /** Giá của lần nâng thứ n (1 tới 10): lần 1 tới 3 là 1 sao, lần 4 tới 6 là 2 sao, lần 7 tới 10 là 3 sao. Nâng đầy 5 lần tốn 7 sao, 10 lần tốn 21 sao (D-087). */
 export const upgradeCost = (n: number): number => (n <= 3 ? 1 : n <= 6 ? 2 : 3);
-/** Số lần nâng tối đa của ô ở cấp lv: 0 là chưa mở, 5 là mới tầng 1, 10 là cả hai tầng. */
-export const capOf = (s: Slot, lv: number): number => (lv < s.open1 ? 0 : s.max === 5 || !s.open2 || lv < s.open2 ? 5 : 10);
-
 export type Ups = Record<string, number>;
-const clampUps = (ups: Ups, lv: number): Ups => Object.fromEntries(SLOTS.map(s => [s.id, Math.max(0, Math.min(ups[s.id] ?? 0, capOf(s, lv)))]));
+const clampUps = (ups: Ups): Ups => Object.fromEntries(SLOTS.map(s => [s.id, Math.max(0, Math.min(ups[s.id] ?? 0, s.max))]));
 export function spentOf(ups: Ups): number {
   let t = 0;
   for (const s of SLOTS) for (let n = 1; n <= (ups[s.id] ?? 0); n++) t += upgradeCost(n);
@@ -97,19 +114,19 @@ export function spentOf(ups: Ups): number {
 /** Sao trong túi: đã kiếm trừ đã tiêu. */
 export const pocketOf = (stars: number, ups: Ups): number => Math.max(0, stars - spentOf(ups));
 
-/** Nâng ô thêm một lần được không; không được thì nói lý do. */
+/** Nâng ô thêm một lần được không: nút của cây phải mở và túi đủ sao; không được thì nói lý do. */
 export function canUpgrade(s: Slot, ups: Ups, stars: number): { ok: boolean; why: string; cost: number } {
-  const lv = levelOf(stars), n = ups[s.id] ?? 0, cap = capOf(s, lv);
-  if (cap === 0) return { ok: false, why: `Mở ở cấp ${s.open1}`, cost: 0 };
+  const n = ups[s.id] ?? 0;
   if (n >= s.max) return { ok: false, why: 'Đã nâng đủ', cost: 0 };
-  if (n >= cap) return { ok: false, why: `Tầng hai mở ở cấp ${s.open2}`, cost: 0 };
+  const lock = nodeLock(nodeIndexFor(s, n), ups);
+  if (lock) return { ok: false, why: lock, cost: 0 };
   const cost = upgradeCost(n + 1), have = pocketOf(stars, ups);
   return have >= cost ? { ok: true, why: '', cost } : { ok: false, why: `Thiếu sao: cần ${cost}, túi có ${have}`, cost };
 }
 
-/** Phần cộng của cả bảng, chỉ tính số lần nâng đã mở (cấp tụt thì ô bị đóng cũng không còn cộng). */
-export function boostOf(ups: Ups, stars: number): Boost {
-  const lv = levelOf(stars), u = clampUps(ups, lv);
+/** Phần cộng của cả bảng, tính theo số lần đã nâng của từng ô (stars giữ cho khớp chỗ gọi). */
+export function boostOf(ups: Ups, _stars?: number): Boost {
+  const u = clampUps(ups);
   const b: Boost = { mau: {}, cong: {}, thu: {}, gia: {}, food0: 0, fuel0: 0, nha: {}, khoXang: 0, hoi: 0 };
   for (const s of SLOTS) if (u[s.id]) s.apply(b, u[s.id]);
   return b;
@@ -138,13 +155,9 @@ export const skillById = (id: string): Skill | undefined => SKILLS.find(k => k.i
 /** Cấp mở thêm một ô mang kỹ năng (D-091). */
 export const CARRY_AT = [5, 15, 30, 50];
 
-/** Những gì cấp lv mở ra, để báo khi lên cấp và để in bảng cấp. */
+/** Những gì cấp lv mở ra (kỹ năng, ô mang), để báo khi lên cấp và để in bảng cấp. Các ô nâng không còn mở theo cấp mà theo cây (D-275). */
 export function rewardsAt(lv: number): string[] {
   const out: string[] = [];
-  const a = SLOTS.find(s => s.open1 === lv);
-  if (a) out.push(`Ô mới: ${a.name}`);
-  const b = SLOTS.find(s => s.open2 === lv);
-  if (b) out.push(`Tầng hai: ${b.name}`);
   const k = SKILLS.find(s => s.level === lv);
   if (k) out.push(`Kỹ năng: ${k.name}`);
   if (CARRY_AT.includes(lv)) out.push('Thêm một ô mang kỹ năng');

@@ -108,6 +108,7 @@ Trang này trả lời hai câu: **đã chốt những gì** và **muốn tìm g
 | Màn 9 là màn thường: hai bên đủ năm binh chủng, địch gọi được mọi binh chủng | D-226 |
 | Quân địch có cấp: +3% máu và Công mỗi cấp; vùng 1 Thường 1, Khó 3, Siêu khó 5 (0%, +6%, +12%); màn 1 đến 3 cấp 1; bảng độ khó giờ đo người nâng cấp vừa phải | D-270 |
 | Giao diện Bảng sao theo gói thiết kế media/giao-dien-nang-cap: nền kem, khiên cấp, lưới 4 x 2 có hình quân, thẻ nâng cấp ba trạng thái, đặt lại hai bước | D-272 |
+| Bảng sao là một cây dài đi từ dưới lên: mỗi nút là Bậc I hoặc II của một ô, nâng đủ 3 lần nút dưới mới mở nút trên; ô nâng không còn mở theo cấp chỉ huy (thay danh sách đơn vị D-274) | D-275 |
 | Dải sự kiện xanh dương, xanh lá khi chuyển lượt, quân tới thêm, kết thúc màn; cảnh trời sáng dội bom khi thắng màn 6 | D-231 |
 | Hình quân vẽ mới cho 10 loài (kiến, chuột, chó, sóc, mèo, gấu mèo, vẹt nhỏ, chim sẻ, bồ câu, ngỗng) trong game/public/art/quan/; trùm còn hình thử | D-232, D-233 |
 | Trên sa bàn dùng hình quân mini (game/public/art/saban/); hình vẽ lớn chỉ còn ở sảnh, bảng gọi quân, dải sự kiện; trùm chưa có hình mini | D-250 |

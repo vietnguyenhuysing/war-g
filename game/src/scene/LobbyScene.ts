@@ -39,7 +39,7 @@ export class LobbyScene extends Phaser.Scene {
   pick: MapDef | null = null; // màn đang xem ở bảng trước trận (I-778)
   back: LMode = 'home'; // đóng bảng trước trận thì về đúng chỗ cũ (I-302)
   page: Page = 'di'; // tab đang mở ở thanh tab (D-224)
-  bt = { view: 'loai' as 'loai' | 'dich' | 'sao', sub: '', reset: false, road: false, flash: '', scroll: 0, filter: 'all', detail: null as string | null, dtab: 'chi-so' as 'chi-so' | 'khac-che' | 'cuong-hoa' };
+  bt = { view: 'loai' as 'loai' | 'dich' | 'sao', sub: '', auto: true, reset: false, road: false, flash: '', scroll: 0, filter: 'all', detail: null as string | null, dtab: 'chi-so' as 'chi-so' | 'khac-che' | 'cuong-hoa' };
   toastMsg = '';
   /** Vùng cuộn của Bảng sao (D-272): hộp chứa nội dung, mức cuộn tối đa, đang kéo hay không. */
   scrollBox: Phaser.GameObjects.Container | null = null;
